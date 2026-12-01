@@ -33,8 +33,8 @@ git clone https://github.com/yogibubu/nano-matrix-suite.git
 cd nano-matrix-suite
 python3 -m venv .venv
 . .venv/bin/activate
-python tools/build/build_matrix_wheelhouse.py wheelhouse
 python -m pip install --only-binary=pyscf pyscf==2.14.0
+python tools/build/build_matrix_wheelhouse.py wheelhouse
 python -m pip install --find-links wheelhouse matrix-cli==0.1.0rc8
 python -m pip check
 matrix --help
