@@ -1,0 +1,79 @@
+{
+  "corrected-lite": {
+    "schema": "matrix.keymaker.corrected_lite_model_retries.v1",
+    "retries": [
+      [
+        "hnc",
+        "15-l2f12-lite-internal-recovery",
+        "l2-lite-f12-molpro",
+        "L2_lite-F12"
+      ],
+      [
+        "n2o",
+        "15-l2f12-lite-internal-recovery",
+        "l2-lite-f12-molpro",
+        "L2_lite-F12"
+      ],
+      [
+        "h2o2",
+        "16-pl2f12-lite-internal-recovery",
+        "pl2-lite-f12-molpro",
+        "PL2_lite-F12"
+      ],
+      [
+        "n2o",
+        "16-pl2f12-lite-internal-recovery",
+        "pl2-lite-f12-molpro",
+        "PL2_lite-F12"
+      ]
+    ],
+    "status_file": "corrected-lite-retry-status.json",
+    "lock_file": ".corrected-lite-retries.lock",
+    "predecessor": "run_canonical_f12_after_internal_recovery.py",
+    "waiting_status": "WAITING_FOR_CANONICAL_RECOVERY"
+  },
+  "fundamental": {
+    "schema": "matrix.keymaker.fundamental_model_retries.v1",
+    "retries": [
+      [
+        "hnc",
+        "08-l2f12-retry",
+        "pcs2-molpro",
+        "L2F12"
+      ],
+      [
+        "hnc",
+        "09-l2f12-lite-retry",
+        "l2-lite-f12-molpro",
+        "L2F12_lite"
+      ],
+      [
+        "n2o",
+        "08-l2f12-retry",
+        "pcs2-molpro",
+        "L2F12"
+      ],
+      [
+        "n2o",
+        "09-l2f12-lite-retry",
+        "l2-lite-f12-molpro",
+        "L2F12_lite"
+      ],
+      [
+        "h2o2",
+        "10-pl2f12-lite-retry",
+        "pl2-lite-f12-molpro",
+        "PL2F12_lite"
+      ],
+      [
+        "n2o",
+        "10-pl2f12-lite-retry",
+        "pl2-lite-f12-molpro",
+        "PL2F12_lite"
+      ]
+    ],
+    "status_file": "fundamental-model-retry-status.json",
+    "lock_file": ".fundamental-model-retries.lock",
+    "include_requested_calculations": true
+  }
+}

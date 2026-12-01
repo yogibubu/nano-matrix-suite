@@ -1,0 +1,1761 @@
+{
+  "status": "pair_feedback_ansatz_qualified_on_fixed_models_not_global_proof",
+  "stages": 2,
+  "reference_solver": "numpy.linalg.eigh; qualification only",
+  "scalar_hdc_energies_revalidated": false,
+  "occupation_formula_derived": true,
+  "production_occupation_compiler_implemented": false,
+  "cases": [
+    {
+      "name": "isolated_dc_pair",
+      "reference_energies_cm": [
+        -0.07703296142690082,
+        2.0770329614269007
+      ],
+      "minimum_projector_fidelity_first_stage": 1.0000000000000004,
+      "minimum_projector_fidelity_two_stage": 1.0000000000000004,
+      "maximum_absolute_line_probability_error_first_stage": 2.220446049250313e-16,
+      "maximum_absolute_line_probability_error_two_stage": 2.220446049250313e-16,
+      "source_probability_sum_error": 2.220446049250313e-16,
+      "tensor_transformation_error": 0.0,
+      "diagnostics": {
+        "method": "fixed_two_stage_pair_composition",
+        "ansatz": "collective_feedback",
+        "environment_dressing": true,
+        "collective_dc_exposure_first_stage": true,
+        "residual_feedback": true,
+        "residual_collective_regularization": false,
+        "residual_regularization_bias_order": null,
+        "stages": 2,
+        "elementary_pair_rotation_count": 4,
+        "state_count": 2,
+        "pair_count": 1,
+        "pair_order": [
+          [
+            0,
+            1
+          ]
+        ],
+        "blocks": [
+          0,
+          0
+        ],
+        "pair_shift_source": "dc_reference_limit",
+        "spectral_solver_used": false,
+        "convergence_loop_used": false,
+        "production_qualified": false,
+        "global_continuity": "not_certified",
+        "unresolved_pair_frames_first_stage": [],
+        "unresolved_pair_frames_residual_stage": [],
+        "unitarity_frobenius": 1.0546703674189272e-17,
+        "off_diagonal_input_cm": 0.5656854249492381,
+        "off_diagonal_after_first_stage_cm": 1.1444015991403186e-17,
+        "off_diagonal_after_residual_stage_cm": 2.945905394128273e-17
+      },
+      "bare_composition": {
+        "reference_energies_cm": [
+          -0.07703296142690082,
+          2.0770329614269007
+        ],
+        "minimum_projector_fidelity_first_stage": 1.0000000000000004,
+        "minimum_projector_fidelity_two_stage": 1.0000000000000004,
+        "maximum_absolute_line_probability_error_first_stage": 2.220446049250313e-16,
+        "maximum_absolute_line_probability_error_two_stage": 2.220446049250313e-16,
+        "source_probability_sum_error": 2.220446049250313e-16,
+        "tensor_transformation_error": 0.0,
+        "diagnostics": {
+          "method": "fixed_two_stage_pair_composition",
+          "ansatz": "bare",
+          "environment_dressing": false,
+          "collective_dc_exposure_first_stage": false,
+          "residual_feedback": false,
+          "residual_collective_regularization": false,
+          "residual_regularization_bias_order": null,
+          "stages": 2,
+          "elementary_pair_rotation_count": 4,
+          "state_count": 2,
+          "pair_count": 1,
+          "pair_order": [
+            [
+              0,
+              1
+            ]
+          ],
+          "blocks": [
+            0,
+            0
+          ],
+          "pair_shift_source": "dc_reference_limit",
+          "spectral_solver_used": false,
+          "convergence_loop_used": false,
+          "production_qualified": false,
+          "global_continuity": "not_certified",
+          "unresolved_pair_frames_first_stage": [],
+          "unresolved_pair_frames_residual_stage": [],
+          "unitarity_frobenius": 1.0546703674189272e-17,
+          "off_diagonal_input_cm": 0.5656854249492381,
+          "off_diagonal_after_first_stage_cm": 1.1444015991403186e-17,
+          "off_diagonal_after_residual_stage_cm": 2.945905394128273e-17
+        }
+      },
+      "frozen_collective_composition": {
+        "reference_energies_cm": [
+          -0.07703296142690082,
+          2.0770329614269007
+        ],
+        "minimum_projector_fidelity_first_stage": 1.0000000000000004,
+        "minimum_projector_fidelity_two_stage": 1.0000000000000004,
+        "maximum_absolute_line_probability_error_first_stage": 2.220446049250313e-16,
+        "maximum_absolute_line_probability_error_two_stage": 2.220446049250313e-16,
+        "source_probability_sum_error": 2.220446049250313e-16,
+        "tensor_transformation_error": 0.0,
+        "diagnostics": {
+          "method": "fixed_two_stage_pair_composition",
+          "ansatz": "collective",
+          "environment_dressing": true,
+          "collective_dc_exposure_first_stage": true,
+          "residual_feedback": false,
+          "residual_collective_regularization": false,
+          "residual_regularization_bias_order": null,
+          "stages": 2,
+          "elementary_pair_rotation_count": 4,
+          "state_count": 2,
+          "pair_count": 1,
+          "pair_order": [
+            [
+              0,
+              1
+            ]
+          ],
+          "blocks": [
+            0,
+            0
+          ],
+          "pair_shift_source": "dc_reference_limit",
+          "spectral_solver_used": false,
+          "convergence_loop_used": false,
+          "production_qualified": false,
+          "global_continuity": "not_certified",
+          "unresolved_pair_frames_first_stage": [],
+          "unresolved_pair_frames_residual_stage": [],
+          "unitarity_frobenius": 1.0546703674189272e-17,
+          "off_diagonal_input_cm": 0.5656854249492381,
+          "off_diagonal_after_first_stage_cm": 1.1444015991403186e-17,
+          "off_diagonal_after_residual_stage_cm": 2.945905394128273e-17
+        }
+      }
+    },
+    {
+      "name": "isolated_complex_resonant_dc_pair",
+      "reference_energies_cm": [
+        -0.4,
+        0.4
+      ],
+      "minimum_projector_fidelity_first_stage": 0.9999999999999996,
+      "minimum_projector_fidelity_two_stage": 0.9999999999999996,
+      "maximum_absolute_line_probability_error_first_stage": 2.220446049250313e-16,
+      "maximum_absolute_line_probability_error_two_stage": 2.220446049250313e-16,
+      "source_probability_sum_error": 2.220446049250313e-16,
+      "tensor_transformation_error": 0.0,
+      "diagnostics": {
+        "method": "fixed_two_stage_pair_composition",
+        "ansatz": "collective_feedback",
+        "environment_dressing": true,
+        "collective_dc_exposure_first_stage": true,
+        "residual_feedback": true,
+        "residual_collective_regularization": false,
+        "residual_regularization_bias_order": null,
+        "stages": 2,
+        "elementary_pair_rotation_count": 4,
+        "state_count": 2,
+        "pair_count": 1,
+        "pair_order": [
+          [
+            0,
+            1
+          ]
+        ],
+        "blocks": [
+          0,
+          0
+        ],
+        "pair_shift_source": "dc_reference_limit",
+        "spectral_solver_used": false,
+        "convergence_loop_used": false,
+        "production_qualified": false,
+        "global_continuity": "not_certified",
+        "unresolved_pair_frames_first_stage": [],
+        "unresolved_pair_frames_residual_stage": [],
+        "unitarity_frobenius": 1.1121504685767382e-16,
+        "off_diagonal_input_cm": 0.5656854249492381,
+        "off_diagonal_after_first_stage_cm": 1.1714448752323567e-16,
+        "off_diagonal_after_residual_stage_cm": 7.088501627078957e-17
+      },
+      "bare_composition": {
+        "reference_energies_cm": [
+          -0.4,
+          0.4
+        ],
+        "minimum_projector_fidelity_first_stage": 0.9999999999999996,
+        "minimum_projector_fidelity_two_stage": 0.9999999999999996,
+        "maximum_absolute_line_probability_error_first_stage": 2.220446049250313e-16,
+        "maximum_absolute_line_probability_error_two_stage": 2.220446049250313e-16,
+        "source_probability_sum_error": 2.220446049250313e-16,
+        "tensor_transformation_error": 0.0,
+        "diagnostics": {
+          "method": "fixed_two_stage_pair_composition",
+          "ansatz": "bare",
+          "environment_dressing": false,
+          "collective_dc_exposure_first_stage": false,
+          "residual_feedback": false,
+          "residual_collective_regularization": false,
+          "residual_regularization_bias_order": null,
+          "stages": 2,
+          "elementary_pair_rotation_count": 4,
+          "state_count": 2,
+          "pair_count": 1,
+          "pair_order": [
+            [
+              0,
+              1
+            ]
+          ],
+          "blocks": [
+            0,
+            0
+          ],
+          "pair_shift_source": "dc_reference_limit",
+          "spectral_solver_used": false,
+          "convergence_loop_used": false,
+          "production_qualified": false,
+          "global_continuity": "not_certified",
+          "unresolved_pair_frames_first_stage": [],
+          "unresolved_pair_frames_residual_stage": [],
+          "unitarity_frobenius": 1.1121504685767382e-16,
+          "off_diagonal_input_cm": 0.5656854249492381,
+          "off_diagonal_after_first_stage_cm": 1.1714448752323567e-16,
+          "off_diagonal_after_residual_stage_cm": 7.088501627078957e-17
+        }
+      },
+      "frozen_collective_composition": {
+        "reference_energies_cm": [
+          -0.4,
+          0.4
+        ],
+        "minimum_projector_fidelity_first_stage": 0.9999999999999996,
+        "minimum_projector_fidelity_two_stage": 0.9999999999999996,
+        "maximum_absolute_line_probability_error_first_stage": 2.220446049250313e-16,
+        "maximum_absolute_line_probability_error_two_stage": 2.220446049250313e-16,
+        "source_probability_sum_error": 2.220446049250313e-16,
+        "tensor_transformation_error": 0.0,
+        "diagnostics": {
+          "method": "fixed_two_stage_pair_composition",
+          "ansatz": "collective",
+          "environment_dressing": true,
+          "collective_dc_exposure_first_stage": true,
+          "residual_feedback": false,
+          "residual_collective_regularization": false,
+          "residual_regularization_bias_order": null,
+          "stages": 2,
+          "elementary_pair_rotation_count": 4,
+          "state_count": 2,
+          "pair_count": 1,
+          "pair_order": [
+            [
+              0,
+              1
+            ]
+          ],
+          "blocks": [
+            0,
+            0
+          ],
+          "pair_shift_source": "dc_reference_limit",
+          "spectral_solver_used": false,
+          "convergence_loop_used": false,
+          "production_qualified": false,
+          "global_continuity": "not_certified",
+          "unresolved_pair_frames_first_stage": [],
+          "unresolved_pair_frames_residual_stage": [],
+          "unitarity_frobenius": 1.1121504685767382e-16,
+          "off_diagonal_input_cm": 0.5656854249492381,
+          "off_diagonal_after_first_stage_cm": 1.1714448752323567e-16,
+          "off_diagonal_after_residual_stage_cm": 7.088501627078957e-17
+        }
+      }
+    },
+    {
+      "name": "isolated_supplied_shift_not_new_scalar_model",
+      "reference_energies_cm": [
+        -0.10000000000000002,
+        2.1
+      ],
+      "minimum_projector_fidelity_first_stage": 0.9999999999999998,
+      "minimum_projector_fidelity_two_stage": 0.9999999999999998,
+      "maximum_absolute_line_probability_error_first_stage": 0.0,
+      "maximum_absolute_line_probability_error_two_stage": 0.0,
+      "source_probability_sum_error": 2.220446049250313e-16,
+      "tensor_transformation_error": 0.0,
+      "diagnostics": {
+        "method": "fixed_two_stage_pair_composition",
+        "ansatz": "collective_feedback",
+        "environment_dressing": true,
+        "collective_dc_exposure_first_stage": true,
+        "residual_feedback": true,
+        "residual_collective_regularization": false,
+        "residual_regularization_bias_order": null,
+        "stages": 2,
+        "elementary_pair_rotation_count": 4,
+        "state_count": 2,
+        "pair_count": 1,
+        "pair_order": [
+          [
+            0,
+            1
+          ]
+        ],
+        "blocks": [
+          0,
+          0
+        ],
+        "pair_shift_source": "supplied_pair_displacements",
+        "spectral_solver_used": false,
+        "convergence_loop_used": false,
+        "production_qualified": false,
+        "global_continuity": "not_certified",
+        "unresolved_pair_frames_first_stage": [],
+        "unresolved_pair_frames_residual_stage": [],
+        "unitarity_frobenius": 1.5735304923775647e-16,
+        "off_diagonal_input_cm": 0.6480740698407861,
+        "off_diagonal_after_first_stage_cm": 1.0969264306316386e-17,
+        "off_diagonal_after_residual_stage_cm": 1.7763087520748934e-17
+      },
+      "bare_composition": {
+        "reference_energies_cm": [
+          -0.10000000000000002,
+          2.1
+        ],
+        "minimum_projector_fidelity_first_stage": 0.9999999999999998,
+        "minimum_projector_fidelity_two_stage": 0.9999999999999998,
+        "maximum_absolute_line_probability_error_first_stage": 0.0,
+        "maximum_absolute_line_probability_error_two_stage": 0.0,
+        "source_probability_sum_error": 2.220446049250313e-16,
+        "tensor_transformation_error": 0.0,
+        "diagnostics": {
+          "method": "fixed_two_stage_pair_composition",
+          "ansatz": "bare",
+          "environment_dressing": false,
+          "collective_dc_exposure_first_stage": false,
+          "residual_feedback": false,
+          "residual_collective_regularization": false,
+          "residual_regularization_bias_order": null,
+          "stages": 2,
+          "elementary_pair_rotation_count": 4,
+          "state_count": 2,
+          "pair_count": 1,
+          "pair_order": [
+            [
+              0,
+              1
+            ]
+          ],
+          "blocks": [
+            0,
+            0
+          ],
+          "pair_shift_source": "supplied_pair_displacements",
+          "spectral_solver_used": false,
+          "convergence_loop_used": false,
+          "production_qualified": false,
+          "global_continuity": "not_certified",
+          "unresolved_pair_frames_first_stage": [],
+          "unresolved_pair_frames_residual_stage": [],
+          "unitarity_frobenius": 1.5735304923775647e-16,
+          "off_diagonal_input_cm": 0.6480740698407861,
+          "off_diagonal_after_first_stage_cm": 1.0969264306316386e-17,
+          "off_diagonal_after_residual_stage_cm": 1.7763087520748934e-17
+        }
+      },
+      "frozen_collective_composition": {
+        "reference_energies_cm": [
+          -0.10000000000000002,
+          2.1
+        ],
+        "minimum_projector_fidelity_first_stage": 0.9999999999999998,
+        "minimum_projector_fidelity_two_stage": 0.9999999999999998,
+        "maximum_absolute_line_probability_error_first_stage": 0.0,
+        "maximum_absolute_line_probability_error_two_stage": 0.0,
+        "source_probability_sum_error": 2.220446049250313e-16,
+        "tensor_transformation_error": 0.0,
+        "diagnostics": {
+          "method": "fixed_two_stage_pair_composition",
+          "ansatz": "collective",
+          "environment_dressing": true,
+          "collective_dc_exposure_first_stage": true,
+          "residual_feedback": false,
+          "residual_collective_regularization": false,
+          "residual_regularization_bias_order": null,
+          "stages": 2,
+          "elementary_pair_rotation_count": 4,
+          "state_count": 2,
+          "pair_count": 1,
+          "pair_order": [
+            [
+              0,
+              1
+            ]
+          ],
+          "blocks": [
+            0,
+            0
+          ],
+          "pair_shift_source": "supplied_pair_displacements",
+          "spectral_solver_used": false,
+          "convergence_loop_used": false,
+          "production_qualified": false,
+          "global_continuity": "not_certified",
+          "unresolved_pair_frames_first_stage": [],
+          "unresolved_pair_frames_residual_stage": [],
+          "unitarity_frobenius": 1.5735304923775647e-16,
+          "off_diagonal_input_cm": 0.6480740698407861,
+          "off_diagonal_after_first_stage_cm": 1.0969264306316386e-17,
+          "off_diagonal_after_residual_stage_cm": 1.7763087520748934e-17
+        }
+      }
+    },
+    {
+      "name": "two_disjoint_pairs",
+      "reference_energies_cm": [
+        -0.07703296142690082,
+        2.0770329614269007,
+        4.83380962103094,
+        7.16619037896906
+      ],
+      "minimum_projector_fidelity_first_stage": 0.9999999999999998,
+      "minimum_projector_fidelity_two_stage": 1.0,
+      "maximum_absolute_line_probability_error_first_stage": 2.220446049250313e-16,
+      "maximum_absolute_line_probability_error_two_stage": 2.220446049250313e-16,
+      "source_probability_sum_error": 2.220446049250313e-16,
+      "tensor_transformation_error": 0.0,
+      "diagnostics": {
+        "method": "fixed_two_stage_pair_composition",
+        "ansatz": "collective_feedback",
+        "environment_dressing": true,
+        "collective_dc_exposure_first_stage": true,
+        "residual_feedback": true,
+        "residual_collective_regularization": false,
+        "residual_regularization_bias_order": null,
+        "stages": 2,
+        "elementary_pair_rotation_count": 8,
+        "state_count": 4,
+        "pair_count": 2,
+        "pair_order": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "blocks": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "pair_shift_source": "dc_reference_limit",
+        "spectral_solver_used": false,
+        "convergence_loop_used": false,
+        "production_qualified": false,
+        "global_continuity": "not_certified",
+        "unresolved_pair_frames_first_stage": [],
+        "unresolved_pair_frames_residual_stage": [],
+        "unitarity_frobenius": 1.0546703674189272e-17,
+        "off_diagonal_input_cm": 1.019803902718557,
+        "off_diagonal_after_first_stage_cm": 4.711667381038491e-16,
+        "off_diagonal_after_residual_stage_cm": 3.1539728757828893e-16
+      },
+      "bare_composition": {
+        "reference_energies_cm": [
+          -0.07703296142690082,
+          2.0770329614269007,
+          4.83380962103094,
+          7.16619037896906
+        ],
+        "minimum_projector_fidelity_first_stage": 0.9999999999999998,
+        "minimum_projector_fidelity_two_stage": 1.0,
+        "maximum_absolute_line_probability_error_first_stage": 2.220446049250313e-16,
+        "maximum_absolute_line_probability_error_two_stage": 2.220446049250313e-16,
+        "source_probability_sum_error": 2.220446049250313e-16,
+        "tensor_transformation_error": 0.0,
+        "diagnostics": {
+          "method": "fixed_two_stage_pair_composition",
+          "ansatz": "bare",
+          "environment_dressing": false,
+          "collective_dc_exposure_first_stage": false,
+          "residual_feedback": false,
+          "residual_collective_regularization": false,
+          "residual_regularization_bias_order": null,
+          "stages": 2,
+          "elementary_pair_rotation_count": 8,
+          "state_count": 4,
+          "pair_count": 2,
+          "pair_order": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "blocks": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "pair_shift_source": "dc_reference_limit",
+          "spectral_solver_used": false,
+          "convergence_loop_used": false,
+          "production_qualified": false,
+          "global_continuity": "not_certified",
+          "unresolved_pair_frames_first_stage": [],
+          "unresolved_pair_frames_residual_stage": [],
+          "unitarity_frobenius": 1.0546703674189272e-17,
+          "off_diagonal_input_cm": 1.019803902718557,
+          "off_diagonal_after_first_stage_cm": 4.711667381038491e-16,
+          "off_diagonal_after_residual_stage_cm": 3.1539728757828893e-16
+        }
+      },
+      "frozen_collective_composition": {
+        "reference_energies_cm": [
+          -0.07703296142690082,
+          2.0770329614269007,
+          4.83380962103094,
+          7.16619037896906
+        ],
+        "minimum_projector_fidelity_first_stage": 0.9999999999999998,
+        "minimum_projector_fidelity_two_stage": 1.0,
+        "maximum_absolute_line_probability_error_first_stage": 2.220446049250313e-16,
+        "maximum_absolute_line_probability_error_two_stage": 2.220446049250313e-16,
+        "source_probability_sum_error": 2.220446049250313e-16,
+        "tensor_transformation_error": 0.0,
+        "diagnostics": {
+          "method": "fixed_two_stage_pair_composition",
+          "ansatz": "collective",
+          "environment_dressing": true,
+          "collective_dc_exposure_first_stage": true,
+          "residual_feedback": false,
+          "residual_collective_regularization": false,
+          "residual_regularization_bias_order": null,
+          "stages": 2,
+          "elementary_pair_rotation_count": 8,
+          "state_count": 4,
+          "pair_count": 2,
+          "pair_order": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "blocks": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "pair_shift_source": "dc_reference_limit",
+          "spectral_solver_used": false,
+          "convergence_loop_used": false,
+          "production_qualified": false,
+          "global_continuity": "not_certified",
+          "unresolved_pair_frames_first_stage": [],
+          "unresolved_pair_frames_residual_stage": [],
+          "unitarity_frobenius": 1.0546703674189272e-17,
+          "off_diagonal_input_cm": 1.019803902718557,
+          "off_diagonal_after_first_stage_cm": 4.711667381038491e-16,
+          "off_diagonal_after_residual_stage_cm": 3.1539728757828893e-16
+        }
+      }
+    },
+    {
+      "name": "nonresonant_chain",
+      "reference_energies_cm": [
+        -0.07767189244431685,
+        2.0476539706444026,
+        5.030017921799915
+      ],
+      "minimum_projector_fidelity_first_stage": 0.9999990116416957,
+      "minimum_projector_fidelity_two_stage": 0.9999999999999996,
+      "maximum_absolute_line_probability_error_first_stage": 0.0001391224114867251,
+      "maximum_absolute_line_probability_error_two_stage": 6.661338147750939e-16,
+      "source_probability_sum_error": 4.440892098500626e-16,
+      "tensor_transformation_error": 0.0,
+      "diagnostics": {
+        "method": "fixed_two_stage_pair_composition",
+        "ansatz": "collective_feedback",
+        "environment_dressing": true,
+        "collective_dc_exposure_first_stage": true,
+        "residual_feedback": true,
+        "residual_collective_regularization": false,
+        "residual_regularization_bias_order": null,
+        "stages": 2,
+        "elementary_pair_rotation_count": 12,
+        "state_count": 3,
+        "pair_count": 3,
+        "pair_order": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "blocks": [
+          0,
+          0,
+          0
+        ],
+        "pair_shift_source": "dc_reference_limit",
+        "spectral_solver_used": false,
+        "convergence_loop_used": false,
+        "production_qualified": false,
+        "global_continuity": "not_certified",
+        "unresolved_pair_frames_first_stage": [],
+        "unresolved_pair_frames_residual_stage": [],
+        "unitarity_frobenius": 4.096606082457117e-16,
+        "off_diagonal_input_cm": 0.7071067811865476,
+        "off_diagonal_after_first_stage_cm": 0.004933273384963665,
+        "off_diagonal_after_residual_stage_cm": 2.9865388123558083e-16
+      },
+      "bare_composition": {
+        "reference_energies_cm": [
+          -0.07767189244431685,
+          2.0476539706444026,
+          5.030017921799915
+        ],
+        "minimum_projector_fidelity_first_stage": 0.9999923824635869,
+        "minimum_projector_fidelity_two_stage": 0.9999999999656455,
+        "maximum_absolute_line_probability_error_first_stage": 0.0005738598990725347,
+        "maximum_absolute_line_probability_error_two_stage": 1.3373115479442532e-06,
+        "source_probability_sum_error": 0.0,
+        "tensor_transformation_error": 0.0,
+        "diagnostics": {
+          "method": "fixed_two_stage_pair_composition",
+          "ansatz": "bare",
+          "environment_dressing": false,
+          "collective_dc_exposure_first_stage": false,
+          "residual_feedback": false,
+          "residual_collective_regularization": false,
+          "residual_regularization_bias_order": null,
+          "stages": 2,
+          "elementary_pair_rotation_count": 12,
+          "state_count": 3,
+          "pair_count": 3,
+          "pair_order": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "blocks": [
+            0,
+            0,
+            0
+          ],
+          "pair_shift_source": "dc_reference_limit",
+          "spectral_solver_used": false,
+          "convergence_loop_used": false,
+          "production_qualified": false,
+          "global_continuity": "not_certified",
+          "unresolved_pair_frames_first_stage": [],
+          "unresolved_pair_frames_residual_stage": [],
+          "unitarity_frobenius": 3.1730551753364787e-16,
+          "off_diagonal_input_cm": 0.7071067811865476,
+          "off_diagonal_after_first_stage_cm": 0.01474189968678357,
+          "off_diagonal_after_residual_stage_cm": 2.2087724821093526e-05
+        }
+      },
+      "frozen_collective_composition": {
+        "reference_energies_cm": [
+          -0.07767189244431685,
+          2.0476539706444026,
+          5.030017921799915
+        ],
+        "minimum_projector_fidelity_first_stage": 0.9999990116416957,
+        "minimum_projector_fidelity_two_stage": 0.9999999999999996,
+        "maximum_absolute_line_probability_error_first_stage": 0.0001391224114867251,
+        "maximum_absolute_line_probability_error_two_stage": 3.470308415631784e-11,
+        "source_probability_sum_error": 3.3306690738754696e-16,
+        "tensor_transformation_error": 0.0,
+        "diagnostics": {
+          "method": "fixed_two_stage_pair_composition",
+          "ansatz": "collective",
+          "environment_dressing": true,
+          "collective_dc_exposure_first_stage": true,
+          "residual_feedback": false,
+          "residual_collective_regularization": false,
+          "residual_regularization_bias_order": null,
+          "stages": 2,
+          "elementary_pair_rotation_count": 12,
+          "state_count": 3,
+          "pair_count": 3,
+          "pair_order": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "blocks": [
+            0,
+            0,
+            0
+          ],
+          "pair_shift_source": "dc_reference_limit",
+          "spectral_solver_used": false,
+          "convergence_loop_used": false,
+          "production_qualified": false,
+          "global_continuity": "not_certified",
+          "unresolved_pair_frames_first_stage": [],
+          "unresolved_pair_frames_residual_stage": [],
+          "unitarity_frobenius": 3.957686673054977e-16,
+          "off_diagonal_input_cm": 0.7071067811865476,
+          "off_diagonal_after_first_stage_cm": 0.004933273384963665,
+          "off_diagonal_after_residual_stage_cm": 2.050011206954524e-09
+        }
+      }
+    },
+    {
+      "name": "resonant_chain",
+      "reference_energies_cm": [
+        -0.31132196649322447,
+        0.11695306102258346,
+        0.49436890547064105
+      ],
+      "minimum_projector_fidelity_first_stage": 0.8122294775704123,
+      "minimum_projector_fidelity_two_stage": 0.9999999991862374,
+      "maximum_absolute_line_probability_error_first_stage": 0.16665972559248726,
+      "maximum_absolute_line_probability_error_two_stage": 1.4566991262399132e-05,
+      "source_probability_sum_error": 0.0,
+      "tensor_transformation_error": 0.0,
+      "diagnostics": {
+        "method": "fixed_two_stage_pair_composition",
+        "ansatz": "collective_feedback",
+        "environment_dressing": true,
+        "collective_dc_exposure_first_stage": true,
+        "residual_feedback": true,
+        "residual_collective_regularization": false,
+        "residual_regularization_bias_order": null,
+        "stages": 2,
+        "elementary_pair_rotation_count": 12,
+        "state_count": 3,
+        "pair_count": 3,
+        "pair_order": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "blocks": [
+          0,
+          0,
+          0
+        ],
+        "pair_shift_source": "dc_reference_limit",
+        "spectral_solver_used": false,
+        "convergence_loop_used": false,
+        "production_qualified": false,
+        "global_continuity": "not_certified",
+        "unresolved_pair_frames_first_stage": [],
+        "unresolved_pair_frames_residual_stage": [],
+        "unitarity_frobenius": 3.394117135580673e-16,
+        "off_diagonal_input_cm": 0.552268050859363,
+        "off_diagonal_after_first_stage_cm": 0.23676376638814112,
+        "off_diagonal_after_residual_stage_cm": 1.5226641095160868e-05
+      },
+      "bare_composition": {
+        "reference_energies_cm": [
+          -0.31132196649322447,
+          0.11695306102258346,
+          0.49436890547064105
+        ],
+        "minimum_projector_fidelity_first_stage": 0.8792461301480353,
+        "minimum_projector_fidelity_two_stage": 0.999668800034954,
+        "maximum_absolute_line_probability_error_first_stage": 0.15812617858013028,
+        "maximum_absolute_line_probability_error_two_stage": 0.010374593539731192,
+        "source_probability_sum_error": 5.551115123125783e-16,
+        "tensor_transformation_error": 0.0,
+        "diagnostics": {
+          "method": "fixed_two_stage_pair_composition",
+          "ansatz": "bare",
+          "environment_dressing": false,
+          "collective_dc_exposure_first_stage": false,
+          "residual_feedback": false,
+          "residual_collective_regularization": false,
+          "residual_regularization_bias_order": null,
+          "stages": 2,
+          "elementary_pair_rotation_count": 12,
+          "state_count": 3,
+          "pair_count": 3,
+          "pair_order": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "blocks": [
+            0,
+            0,
+            0
+          ],
+          "pair_shift_source": "dc_reference_limit",
+          "spectral_solver_used": false,
+          "convergence_loop_used": false,
+          "production_qualified": false,
+          "global_continuity": "not_certified",
+          "unresolved_pair_frames_first_stage": [],
+          "unresolved_pair_frames_residual_stage": [],
+          "unitarity_frobenius": 6.53099571298535e-16,
+          "off_diagonal_input_cm": 0.552268050859363,
+          "off_diagonal_after_first_stage_cm": 0.19700151655775155,
+          "off_diagonal_after_residual_stage_cm": 0.00972462191174361
+        }
+      },
+      "frozen_collective_composition": {
+        "reference_energies_cm": [
+          -0.31132196649322447,
+          0.11695306102258346,
+          0.49436890547064105
+        ],
+        "minimum_projector_fidelity_first_stage": 0.8122294775704123,
+        "minimum_projector_fidelity_two_stage": 0.9999754840253182,
+        "maximum_absolute_line_probability_error_first_stage": 0.16665972559248726,
+        "maximum_absolute_line_probability_error_two_stage": 0.0037832662589434296,
+        "source_probability_sum_error": 2.220446049250313e-16,
+        "tensor_transformation_error": 0.0,
+        "diagnostics": {
+          "method": "fixed_two_stage_pair_composition",
+          "ansatz": "collective",
+          "environment_dressing": true,
+          "collective_dc_exposure_first_stage": true,
+          "residual_feedback": false,
+          "residual_collective_regularization": false,
+          "residual_regularization_bias_order": null,
+          "stages": 2,
+          "elementary_pair_rotation_count": 12,
+          "state_count": 3,
+          "pair_count": 3,
+          "pair_order": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "blocks": [
+            0,
+            0,
+            0
+          ],
+          "pair_shift_source": "dc_reference_limit",
+          "spectral_solver_used": false,
+          "convergence_loop_used": false,
+          "production_qualified": false,
+          "global_continuity": "not_certified",
+          "unresolved_pair_frames_first_stage": [],
+          "unresolved_pair_frames_residual_stage": [],
+          "unitarity_frobenius": 3.911238971825518e-16,
+          "off_diagonal_input_cm": 0.552268050859363,
+          "off_diagonal_after_first_stage_cm": 0.23676376638814112,
+          "off_diagonal_after_residual_stage_cm": 0.005316714433100119
+        }
+      }
+    },
+    {
+      "name": "resonant_star",
+      "reference_energies_cm": [
+        -0.5,
+        0.0,
+        0.5
+      ],
+      "minimum_projector_fidelity_first_stage": 0.6220764321477134,
+      "minimum_projector_fidelity_two_stage": 0.9999994512832062,
+      "maximum_absolute_line_probability_error_first_stage": 0.2042045877710466,
+      "maximum_absolute_line_probability_error_two_stage": 3.451822492772649e-05,
+      "source_probability_sum_error": 0.0,
+      "tensor_transformation_error": 0.0,
+      "diagnostics": {
+        "method": "fixed_two_stage_pair_composition",
+        "ansatz": "collective_feedback",
+        "environment_dressing": true,
+        "collective_dc_exposure_first_stage": true,
+        "residual_feedback": true,
+        "residual_collective_regularization": false,
+        "residual_regularization_bias_order": null,
+        "stages": 2,
+        "elementary_pair_rotation_count": 12,
+        "state_count": 3,
+        "pair_count": 3,
+        "pair_order": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "blocks": [
+          0,
+          0,
+          0
+        ],
+        "pair_shift_source": "dc_reference_limit",
+        "spectral_solver_used": false,
+        "convergence_loop_used": false,
+        "production_qualified": false,
+        "global_continuity": "not_certified",
+        "unresolved_pair_frames_first_stage": [],
+        "unresolved_pair_frames_residual_stage": [],
+        "unitarity_frobenius": 3.366483757395286e-16,
+        "off_diagonal_input_cm": 0.7071067811865476,
+        "off_diagonal_after_first_stage_cm": 0.3929485232093917,
+        "off_diagonal_after_residual_stage_cm": 0.0005241711962675223
+      },
+      "bare_composition": {
+        "reference_energies_cm": [
+          -0.5,
+          0.0,
+          0.5
+        ],
+        "minimum_projector_fidelity_first_stage": 0.5582103145538347,
+        "minimum_projector_fidelity_two_stage": 0.9852745673282255,
+        "maximum_absolute_line_probability_error_first_stage": 0.2925180492925099,
+        "maximum_absolute_line_probability_error_two_stage": 0.03205132075523731,
+        "source_probability_sum_error": 2.220446049250313e-16,
+        "tensor_transformation_error": 0.0,
+        "diagnostics": {
+          "method": "fixed_two_stage_pair_composition",
+          "ansatz": "bare",
+          "environment_dressing": false,
+          "collective_dc_exposure_first_stage": false,
+          "residual_feedback": false,
+          "residual_collective_regularization": false,
+          "residual_regularization_bias_order": null,
+          "stages": 2,
+          "elementary_pair_rotation_count": 12,
+          "state_count": 3,
+          "pair_count": 3,
+          "pair_order": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "blocks": [
+            0,
+            0,
+            0
+          ],
+          "pair_shift_source": "dc_reference_limit",
+          "spectral_solver_used": false,
+          "convergence_loop_used": false,
+          "production_qualified": false,
+          "global_continuity": "not_certified",
+          "unresolved_pair_frames_first_stage": [
+            [
+              1,
+              2
+            ]
+          ],
+          "unresolved_pair_frames_residual_stage": [],
+          "unitarity_frobenius": 5.441637293781147e-16,
+          "off_diagonal_input_cm": 0.7071067811865476,
+          "off_diagonal_after_first_stage_cm": 0.4971397696238382,
+          "off_diagonal_after_residual_stage_cm": 0.10176219182166903
+        }
+      },
+      "frozen_collective_composition": {
+        "reference_energies_cm": [
+          -0.5,
+          0.0,
+          0.5
+        ],
+        "minimum_projector_fidelity_first_stage": 0.6220764321477134,
+        "minimum_projector_fidelity_two_stage": 0.9962922200488221,
+        "maximum_absolute_line_probability_error_first_stage": 0.2042045877710466,
+        "maximum_absolute_line_probability_error_two_stage": 0.008891387094211604,
+        "source_probability_sum_error": 0.0,
+        "tensor_transformation_error": 0.0,
+        "diagnostics": {
+          "method": "fixed_two_stage_pair_composition",
+          "ansatz": "collective",
+          "environment_dressing": true,
+          "collective_dc_exposure_first_stage": true,
+          "residual_feedback": false,
+          "residual_collective_regularization": false,
+          "residual_regularization_bias_order": null,
+          "stages": 2,
+          "elementary_pair_rotation_count": 12,
+          "state_count": 3,
+          "pair_count": 3,
+          "pair_order": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "blocks": [
+            0,
+            0,
+            0
+          ],
+          "pair_shift_source": "dc_reference_limit",
+          "spectral_solver_used": false,
+          "convergence_loop_used": false,
+          "production_qualified": false,
+          "global_continuity": "not_certified",
+          "unresolved_pair_frames_first_stage": [],
+          "unresolved_pair_frames_residual_stage": [],
+          "unitarity_frobenius": 4.847398134056132e-16,
+          "off_diagonal_input_cm": 0.7071067811865476,
+          "off_diagonal_after_first_stage_cm": 0.3929485232093917,
+          "off_diagonal_after_residual_stage_cm": 0.04328975557572313
+        }
+      }
+    },
+    {
+      "name": "resonant_triangle",
+      "reference_energies_cm": [
+        -0.2609471554396595,
+        -0.014971617257197754,
+        0.5759187726968571
+      ],
+      "minimum_projector_fidelity_first_stage": 0.867937306751979,
+      "minimum_projector_fidelity_two_stage": 0.9999999842199351,
+      "maximum_absolute_line_probability_error_first_stage": 0.07428764978952451,
+      "maximum_absolute_line_probability_error_two_stage": 5.8521305009245905e-05,
+      "source_probability_sum_error": 0.0,
+      "tensor_transformation_error": 0.0,
+      "diagnostics": {
+        "method": "fixed_two_stage_pair_composition",
+        "ansatz": "collective_feedback",
+        "environment_dressing": true,
+        "collective_dc_exposure_first_stage": true,
+        "residual_feedback": true,
+        "residual_collective_regularization": false,
+        "residual_regularization_bias_order": null,
+        "stages": 2,
+        "elementary_pair_rotation_count": 12,
+        "state_count": 3,
+        "pair_count": 3,
+        "pair_order": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "blocks": [
+          0,
+          0,
+          0
+        ],
+        "pair_shift_source": "dc_reference_limit",
+        "spectral_solver_used": false,
+        "convergence_loop_used": false,
+        "production_qualified": false,
+        "global_continuity": "not_certified",
+        "unresolved_pair_frames_first_stage": [],
+        "unresolved_pair_frames_residual_stage": [],
+        "unitarity_frobenius": 4.610637955920126e-16,
+        "off_diagonal_input_cm": 0.5916079783099616,
+        "off_diagonal_after_first_stage_cm": 0.2552576408286653,
+        "off_diagonal_after_residual_stage_cm": 0.00010506846288392014
+      },
+      "bare_composition": {
+        "reference_energies_cm": [
+          -0.2609471554396595,
+          -0.014971617257197754,
+          0.5759187726968571
+        ],
+        "minimum_projector_fidelity_first_stage": 0.8977420334694095,
+        "minimum_projector_fidelity_two_stage": 0.9957763178034017,
+        "maximum_absolute_line_probability_error_first_stage": 0.12177430122082539,
+        "maximum_absolute_line_probability_error_two_stage": 0.043301858029973495,
+        "source_probability_sum_error": 2.220446049250313e-16,
+        "tensor_transformation_error": 0.0,
+        "diagnostics": {
+          "method": "fixed_two_stage_pair_composition",
+          "ansatz": "bare",
+          "environment_dressing": false,
+          "collective_dc_exposure_first_stage": false,
+          "residual_feedback": false,
+          "residual_collective_regularization": false,
+          "residual_regularization_bias_order": null,
+          "stages": 2,
+          "elementary_pair_rotation_count": 12,
+          "state_count": 3,
+          "pair_count": 3,
+          "pair_order": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "blocks": [
+            0,
+            0,
+            0
+          ],
+          "pair_shift_source": "dc_reference_limit",
+          "spectral_solver_used": false,
+          "convergence_loop_used": false,
+          "production_qualified": false,
+          "global_continuity": "not_certified",
+          "unresolved_pair_frames_first_stage": [],
+          "unresolved_pair_frames_residual_stage": [],
+          "unitarity_frobenius": 4.964189482033627e-16,
+          "off_diagonal_input_cm": 0.5916079783099616,
+          "off_diagonal_after_first_stage_cm": 0.26994417007974975,
+          "off_diagonal_after_residual_stage_cm": 0.040521277832561355
+        }
+      },
+      "frozen_collective_composition": {
+        "reference_energies_cm": [
+          -0.2609471554396595,
+          -0.014971617257197754,
+          0.5759187726968571
+        ],
+        "minimum_projector_fidelity_first_stage": 0.867937306751979,
+        "minimum_projector_fidelity_two_stage": 0.9995346978039585,
+        "maximum_absolute_line_probability_error_first_stage": 0.07428764978952451,
+        "maximum_absolute_line_probability_error_two_stage": 0.012221553680360736,
+        "source_probability_sum_error": 1.1102230246251565e-16,
+        "tensor_transformation_error": 0.0,
+        "diagnostics": {
+          "method": "fixed_two_stage_pair_composition",
+          "ansatz": "collective",
+          "environment_dressing": true,
+          "collective_dc_exposure_first_stage": true,
+          "residual_feedback": false,
+          "residual_collective_regularization": false,
+          "residual_regularization_bias_order": null,
+          "stages": 2,
+          "elementary_pair_rotation_count": 12,
+          "state_count": 3,
+          "pair_count": 3,
+          "pair_order": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "blocks": [
+            0,
+            0,
+            0
+          ],
+          "pair_shift_source": "dc_reference_limit",
+          "spectral_solver_used": false,
+          "convergence_loop_used": false,
+          "production_qualified": false,
+          "global_continuity": "not_certified",
+          "unresolved_pair_frames_first_stage": [],
+          "unresolved_pair_frames_residual_stage": [],
+          "unitarity_frobenius": 3.4461159301511513e-16,
+          "off_diagonal_input_cm": 0.5916079783099616,
+          "off_diagonal_after_first_stage_cm": 0.2552576408286653,
+          "off_diagonal_after_residual_stage_cm": 0.01790888979231109
+        }
+      }
+    },
+    {
+      "name": "complex_resonant_triangle",
+      "reference_energies_cm": [
+        -0.33736445029171536,
+        0.11488268340012835,
+        0.5224817668915869
+      ],
+      "minimum_projector_fidelity_first_stage": 0.799794444325592,
+      "minimum_projector_fidelity_two_stage": 0.9999999884719748,
+      "maximum_absolute_line_probability_error_first_stage": 0.11662035181018637,
+      "maximum_absolute_line_probability_error_two_stage": 4.243350794433387e-05,
+      "source_probability_sum_error": 0.0,
+      "tensor_transformation_error": 0.0,
+      "diagnostics": {
+        "method": "fixed_two_stage_pair_composition",
+        "ansatz": "collective_feedback",
+        "environment_dressing": true,
+        "collective_dc_exposure_first_stage": true,
+        "residual_feedback": true,
+        "residual_collective_regularization": false,
+        "residual_regularization_bias_order": null,
+        "stages": 2,
+        "elementary_pair_rotation_count": 12,
+        "state_count": 3,
+        "pair_count": 3,
+        "pair_order": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "blocks": [
+          0,
+          0,
+          0
+        ],
+        "pair_shift_source": "dc_reference_limit",
+        "spectral_solver_used": false,
+        "convergence_loop_used": false,
+        "production_qualified": false,
+        "global_continuity": "not_certified",
+        "unresolved_pair_frames_first_stage": [],
+        "unresolved_pair_frames_residual_stage": [],
+        "unitarity_frobenius": 6.688748209352441e-16,
+        "off_diagonal_input_cm": 0.5916079783099616,
+        "off_diagonal_after_first_stage_cm": 0.2748299222767777,
+        "off_diagonal_after_residual_stage_cm": 6.190154110322585e-05
+      },
+      "bare_composition": {
+        "reference_energies_cm": [
+          -0.33736445029171536,
+          0.11488268340012835,
+          0.5224817668915869
+        ],
+        "minimum_projector_fidelity_first_stage": 0.8658254940810718,
+        "minimum_projector_fidelity_two_stage": 0.9834944192853579,
+        "maximum_absolute_line_probability_error_first_stage": 0.09456253784454072,
+        "maximum_absolute_line_probability_error_two_stage": 0.04496370753181933,
+        "source_probability_sum_error": 1.1102230246251565e-15,
+        "tensor_transformation_error": 0.0,
+        "diagnostics": {
+          "method": "fixed_two_stage_pair_composition",
+          "ansatz": "bare",
+          "environment_dressing": false,
+          "collective_dc_exposure_first_stage": false,
+          "residual_feedback": false,
+          "residual_collective_regularization": false,
+          "residual_regularization_bias_order": null,
+          "stages": 2,
+          "elementary_pair_rotation_count": 12,
+          "state_count": 3,
+          "pair_count": 3,
+          "pair_order": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "blocks": [
+            0,
+            0,
+            0
+          ],
+          "pair_shift_source": "dc_reference_limit",
+          "spectral_solver_used": false,
+          "convergence_loop_used": false,
+          "production_qualified": false,
+          "global_continuity": "not_certified",
+          "unresolved_pair_frames_first_stage": [],
+          "unresolved_pair_frames_residual_stage": [],
+          "unitarity_frobenius": 1.029063933835659e-15,
+          "off_diagonal_input_cm": 0.5916079783099616,
+          "off_diagonal_after_first_stage_cm": 0.3583749765206719,
+          "off_diagonal_after_residual_stage_cm": 0.08339472902850005
+        }
+      },
+      "frozen_collective_composition": {
+        "reference_energies_cm": [
+          -0.33736445029171536,
+          0.11488268340012835,
+          0.5224817668915869
+        ],
+        "minimum_projector_fidelity_first_stage": 0.799794444325592,
+        "minimum_projector_fidelity_two_stage": 0.9998383274135919,
+        "maximum_absolute_line_probability_error_first_stage": 0.11662035181018637,
+        "maximum_absolute_line_probability_error_two_stage": 0.006709844975209628,
+        "source_probability_sum_error": 0.0,
+        "tensor_transformation_error": 0.0,
+        "diagnostics": {
+          "method": "fixed_two_stage_pair_composition",
+          "ansatz": "collective",
+          "environment_dressing": true,
+          "collective_dc_exposure_first_stage": true,
+          "residual_feedback": false,
+          "residual_collective_regularization": false,
+          "residual_regularization_bias_order": null,
+          "stages": 2,
+          "elementary_pair_rotation_count": 12,
+          "state_count": 3,
+          "pair_count": 3,
+          "pair_order": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "blocks": [
+            0,
+            0,
+            0
+          ],
+          "pair_shift_source": "dc_reference_limit",
+          "spectral_solver_used": false,
+          "convergence_loop_used": false,
+          "production_qualified": false,
+          "global_continuity": "not_certified",
+          "unresolved_pair_frames_first_stage": [],
+          "unresolved_pair_frames_residual_stage": [],
+          "unitarity_frobenius": 4.272916553455145e-16,
+          "off_diagonal_input_cm": 0.5916079783099616,
+          "off_diagonal_after_first_stage_cm": 0.2748299222767777,
+          "off_diagonal_after_residual_stage_cm": 0.009988332679476358
+        }
+      }
+    },
+    {
+      "name": "four_state_loop",
+      "reference_energies_cm": [
+        -0.27066095621033737,
+        -0.0344402295824115,
+        0.27797619742570884,
+        0.6271249883670399
+      ],
+      "minimum_projector_fidelity_first_stage": 0.42673743367086575,
+      "minimum_projector_fidelity_two_stage": 0.9999860474923656,
+      "maximum_absolute_line_probability_error_first_stage": 0.3818511475495623,
+      "maximum_absolute_line_probability_error_two_stage": 0.0021320803445513126,
+      "source_probability_sum_error": 2.220446049250313e-16,
+      "tensor_transformation_error": 0.0,
+      "diagnostics": {
+        "method": "fixed_two_stage_pair_composition",
+        "ansatz": "collective_feedback",
+        "environment_dressing": true,
+        "collective_dc_exposure_first_stage": true,
+        "residual_feedback": true,
+        "residual_collective_regularization": false,
+        "residual_regularization_bias_order": null,
+        "stages": 2,
+        "elementary_pair_rotation_count": 24,
+        "state_count": 4,
+        "pair_count": 6,
+        "pair_order": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "blocks": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "pair_shift_source": "dc_reference_limit",
+        "spectral_solver_used": false,
+        "convergence_loop_used": false,
+        "production_qualified": false,
+        "global_continuity": "not_certified",
+        "unresolved_pair_frames_first_stage": [],
+        "unresolved_pair_frames_residual_stage": [],
+        "unitarity_frobenius": 6.461990476867812e-16,
+        "off_diagonal_input_cm": 0.6363961030678927,
+        "off_diagonal_after_first_stage_cm": 0.34568600218959805,
+        "off_diagonal_after_residual_stage_cm": 0.0016676284068960975
+      },
+      "bare_composition": {
+        "reference_energies_cm": [
+          -0.27066095621033737,
+          -0.0344402295824115,
+          0.27797619742570884,
+          0.6271249883670399
+        ],
+        "minimum_projector_fidelity_first_stage": 0.5357159476543617,
+        "minimum_projector_fidelity_two_stage": 0.976164617914572,
+        "maximum_absolute_line_probability_error_first_stage": 0.2703075877105766,
+        "maximum_absolute_line_probability_error_two_stage": 0.12674371990573752,
+        "source_probability_sum_error": 2.220446049250313e-16,
+        "tensor_transformation_error": 0.0,
+        "diagnostics": {
+          "method": "fixed_two_stage_pair_composition",
+          "ansatz": "bare",
+          "environment_dressing": false,
+          "collective_dc_exposure_first_stage": false,
+          "residual_feedback": false,
+          "residual_collective_regularization": false,
+          "residual_regularization_bias_order": null,
+          "stages": 2,
+          "elementary_pair_rotation_count": 24,
+          "state_count": 4,
+          "pair_count": 6,
+          "pair_order": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "blocks": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "pair_shift_source": "dc_reference_limit",
+          "spectral_solver_used": false,
+          "convergence_loop_used": false,
+          "production_qualified": false,
+          "global_continuity": "not_certified",
+          "unresolved_pair_frames_first_stage": [],
+          "unresolved_pair_frames_residual_stage": [],
+          "unitarity_frobenius": 5.627022436019997e-16,
+          "off_diagonal_input_cm": 0.6363961030678927,
+          "off_diagonal_after_first_stage_cm": 0.34810671279323285,
+          "off_diagonal_after_residual_stage_cm": 0.09746186041298723
+        }
+      },
+      "frozen_collective_composition": {
+        "reference_energies_cm": [
+          -0.27066095621033737,
+          -0.0344402295824115,
+          0.27797619742570884,
+          0.6271249883670399
+        ],
+        "minimum_projector_fidelity_first_stage": 0.42673743367086575,
+        "minimum_projector_fidelity_two_stage": 0.9795992873962763,
+        "maximum_absolute_line_probability_error_first_stage": 0.3818511475495623,
+        "maximum_absolute_line_probability_error_two_stage": 0.10589852389677856,
+        "source_probability_sum_error": 0.0,
+        "tensor_transformation_error": 0.0,
+        "diagnostics": {
+          "method": "fixed_two_stage_pair_composition",
+          "ansatz": "collective",
+          "environment_dressing": true,
+          "collective_dc_exposure_first_stage": true,
+          "residual_feedback": false,
+          "residual_collective_regularization": false,
+          "residual_regularization_bias_order": null,
+          "stages": 2,
+          "elementary_pair_rotation_count": 24,
+          "state_count": 4,
+          "pair_count": 6,
+          "pair_order": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "blocks": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "pair_shift_source": "dc_reference_limit",
+          "spectral_solver_used": false,
+          "convergence_loop_used": false,
+          "production_qualified": false,
+          "global_continuity": "not_certified",
+          "unresolved_pair_frames_first_stage": [],
+          "unresolved_pair_frames_residual_stage": [],
+          "unitarity_frobenius": 5.413811316017268e-16,
+          "off_diagonal_input_cm": 0.6363961030678927,
+          "off_diagonal_after_first_stage_cm": 0.34568600218959805,
+          "off_diagonal_after_residual_stage_cm": 0.058959654302775256
+        }
+      }
+    }
+  ],
+  "supplied_energy_check": {
+    "pair_model_difference_frobenius_cm": 5.806298011425874e-17,
+    "energies_modified": false,
+    "prescribed_eigenpair_residual_cm": 4.477603233993732e-16
+  },
+  "symmetry_partner_factorization_error": 0.0,
+  "diagonal_rephasing_projector_error": 7.263982428410944e-16,
+  "reversed_order_projector_difference": 0.00025275605363195394,
+  "shared_path_scaling": [
+    {
+      "coupling_scale": 0.04,
+      "first_stage_coefficient": 0.011997380325425524,
+      "corrected_coefficient": 0.01199832988014602,
+      "reference_coefficient": 0.011998329880146019,
+      "perturbative_limit": 0.012
+    },
+    {
+      "coupling_scale": 0.02,
+      "first_stage_coefficient": 0.011999344903692434,
+      "corrected_coefficient": 0.011999582417511527,
+      "reference_coefficient": 0.011999582417511524,
+      "perturbative_limit": 0.012
+    },
+    {
+      "coupling_scale": 0.01,
+      "first_stage_coefficient": 0.011999836214814421,
+      "corrected_coefficient": 0.011999895601094508,
+      "reference_coefficient": 0.011999895601094514,
+      "perturbative_limit": 0.012
+    }
+  ],
+  "embedded_pair_continuity": {
+    "status": "tested_rays_converge",
+    "physical_spectrum_at_center": [
+      -0.4142135623730951,
+      0.0,
+      2.414213562373095
+    ],
+    "scan": [
+      {
+        "step": 0.001,
+        "approximate_projector_span": 0.00011595901325481934,
+        "bare_projector_span": 0.19784478096279756,
+        "physical_projector_span": 0.00011595901325463665
+      },
+      {
+        "step": 1e-06,
+        "approximate_projector_span": 1.1847105208136952e-10,
+        "bare_projector_span": 0.19821213536639537,
+        "physical_projector_span": 1.1847082169915392e-10
+      },
+      {
+        "step": 1e-09,
+        "approximate_projector_span": 6.676368797273667e-16,
+        "bare_projector_span": 0.198212559041848,
+        "physical_projector_span": 6.532057785845001e-16
+      }
+    ],
+    "global_continuity_proved": false
+  },
+  "resonant_star_continuity": {
+    "status": "tested_rays_converge",
+    "physical_spectrum_at_center": [
+      -0.5,
+      0.0,
+      0.5
+    ],
+    "scan": [
+      {
+        "step": 0.001,
+        "approximate_projector_span": 0.022264494157581447,
+        "bare_projector_span": 0.324874949801879,
+        "physical_projector_span": 0.022260904563440233
+      },
+      {
+        "step": 1e-06,
+        "approximate_projector_span": 2.226675478859709e-05,
+        "bare_projector_span": 0.3328636657014327,
+        "physical_projector_span": 2.226243472613749e-05
+      },
+      {
+        "step": 1e-09,
+        "approximate_projector_span": 2.226675566599622e-08,
+        "bare_projector_span": 0.3328721106994201,
+        "physical_projector_span": 2.226243475905752e-08
+      }
+    ],
+    "global_continuity_proved": false
+  },
+  "invalid_inputs": [
+    {
+      "case": "nonhermitian",
+      "rejected": true
+    },
+    {
+      "case": "unspecified_phase_at_positive_shift",
+      "rejected": true
+    },
+    {
+      "case": "forbidden_sector_coupling",
+      "rejected": true
+    },
+    {
+      "case": "imaginary_diagonal",
+      "rejected": true
+    }
+  ],
+  "source_sha256": "647afc529cbf01403100c1e298cc2e5663f4511cc04a7e5bd2e8e2f9c99584e8",
+  "qualification_sha256": "38213a77c5c5820f68e6ad201a03114f8636580a4a317999f2b256491dd98e85",
+  "numpy_version": "2.3.5"
+}

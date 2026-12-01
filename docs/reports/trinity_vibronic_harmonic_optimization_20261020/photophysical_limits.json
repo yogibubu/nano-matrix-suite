@@ -1,0 +1,158 @@
+{
+  "radiative": {
+    "schema": "matrix.trinity.harmonic_radiative_rate.v1",
+    "rate_s_1": 16209015.07423609,
+    "radiative_lifetime_s": 6.169406317534249e-08,
+    "lines": [
+      {
+        "initial_quanta": [
+          0
+        ],
+        "final_quanta": [
+          0
+        ],
+        "wavenumber_cm": 20000.0,
+        "rate_s_1": 16209015.07423609
+      }
+    ],
+    "diagnostics": {
+      "TI": {
+        "initial_population_retained": 1.0,
+        "strength_sum_rule": {
+          "FC": 1.0,
+          "HT": 0.0,
+          "interference": 0.0,
+          "total": 1.0
+        },
+        "computed_strength_au2": 1.0,
+        "reported_strength_au2": 1.0,
+        "component_totals_au2": {
+          "FC": 1.0,
+          "HT": 0.0,
+          "interference": 0.0
+        },
+        "captured_fraction": 1.0,
+        "target_fraction": 0.999,
+        "converged": true,
+        "transition_budget_exhausted": false,
+        "evaluated_transitions": 9,
+        "cached_integrals": 9,
+        "workers": 1,
+        "requested_worker_limit": 4,
+        "selection_backend": "compiled combinatorial unranking",
+        "amplitude_backend": "numba nogil shared DAG",
+        "initial_states": 1,
+        "final_states": 9,
+        "maximum_class": 2,
+        "maximum_initial_quanta": 2,
+        "maximum_final_quanta": 8
+      },
+      "excluded_nonpositive_photon_lines": 0,
+      "energy_cubed_moment_convergence_requires_larger_progression": true,
+      "spin_population_average_applied": false,
+      "environment": "vacuum electric-dipole spontaneous emission"
+    },
+    "provenance": {}
+  },
+  "nonradiative_TI": {
+    "schema": "matrix.trinity.harmonic_nonradiative_rate.v1",
+    "method": "TI",
+    "rate_s_1": 90974390219.62439,
+    "coupling_density_hartree2_per_cm": 1.5957691216057309e-12,
+    "gaussian_sigma_cm": 100,
+    "lorentz_hwhm_cm": 0.0,
+    "diagnostics": {
+      "TI": {
+        "initial_population_retained": 1.0,
+        "strength_sum_rule": {
+          "FC": 4.0000000000000007e-10,
+          "HT": 0.0,
+          "interference": 0.0,
+          "total": 4.0000000000000007e-10
+        },
+        "computed_strength_au2": 4.0000000000000007e-10,
+        "reported_strength_au2": 4.0000000000000007e-10,
+        "component_totals_au2": {
+          "FC": 4.0000000000000007e-10,
+          "HT": 0.0,
+          "interference": 0.0
+        },
+        "captured_fraction": 1.0,
+        "target_fraction": 0.999,
+        "converged": true,
+        "transition_budget_exhausted": false,
+        "evaluated_transitions": 9,
+        "cached_integrals": 9,
+        "workers": 1,
+        "requested_worker_limit": 4,
+        "selection_backend": "compiled combinatorial unranking",
+        "amplitude_backend": "numba nogil shared DAG",
+        "initial_states": 1,
+        "final_states": 9,
+        "maximum_class": 2,
+        "maximum_initial_quanta": 2,
+        "maximum_final_quanta": 8
+      },
+      "energy_conservation_sampling": "direct Voigt sum",
+      "missing_rate_upper_bound_s_1": 0.0
+    },
+    "channel_weights": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "scope": "harmonic broadened golden-rule rate for the supplied weak-coupling operator; not a bath model or strong-coupling population dynamics",
+    "provenance": {}
+  },
+  "nonradiative_TD": {
+    "schema": "matrix.trinity.harmonic_nonradiative_rate.v1",
+    "method": "TD",
+    "rate_s_1": 90974390219.62442,
+    "coupling_density_hartree2_per_cm": 1.5957691216057313e-12,
+    "gaussian_sigma_cm": 100,
+    "lorentz_hwhm_cm": 0.0,
+    "diagnostics": {
+      "TD": {
+        "zero_time_sum_rule": {
+          "FC": 4.0000000000000007e-10,
+          "HT": 0.0,
+          "interference": 0.0,
+          "total": 4.0000000000000007e-10
+        },
+        "zero_time_error": 0.0,
+        "minimum_contraction_distance": 1.0,
+        "chunk_size": 8,
+        "estimated_chunk_workspace_bytes": 3072,
+        "estimated_parallel_workspace_bytes": 12288,
+        "workers": 4,
+        "linear_solve_rhs": 4,
+        "active_gaussian_dimension": 1,
+        "blas_threads": 1,
+        "finite_state_sum_used": false,
+        "time_window_tail_ratio": 0.0,
+        "tail_tolerance": 1e-06,
+        "time_window_converged": true,
+        "frequency_step_cm": 4.071827333958936,
+        "relative_nyquist_cm": 16678.204759907603,
+        "integrated_strength_au2": 3.99999999999717e-10,
+        "negative_density_area_au2": 2.6378708815656297e-25,
+        "clipped_negative_density": false,
+        "fft_carrier_demodulated": true,
+        "fft_backend": "scipy pocketfft batched hfft",
+        "fft_workers": 3,
+        "fft_batch_size": 3,
+        "scope": "time-step/aliasing convergence requires a separate finer-grid comparison"
+      },
+      "energy_conservation_sampling": "linear interpolation at zero energy",
+      "grid_spacing_to_linewidth": 0.040718273339589356,
+      "time_step_window_and_linewidth_convergence_required": true
+    },
+    "channel_weights": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "scope": "harmonic broadened golden-rule rate for the supplied weak-coupling operator; not a bath model or strong-coupling population dynamics",
+    "provenance": {}
+  }
+}

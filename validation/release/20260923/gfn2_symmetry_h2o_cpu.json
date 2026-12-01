@@ -1,0 +1,66 @@
+{
+  "schema": "matrix.gfn2.symmetry-benchmark.v1",
+  "repeats": 1,
+  "host": "laptop.example.invalid",
+  "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+  "hardware": "local-cpu",
+  "backend": "cpu",
+  "runtime": {
+    "git_commit": "c4c025e2968c0aa4c18e080f30ec58164c603d56",
+    "python": "3.13.11 | packaged by Anaconda, Inc. | (main, Dec 10 2025, 21:21:08) [Clang 20.1.8 ]",
+    "package_versions": {
+      "numpy": "2.3.5",
+      "torch": "2.13.0",
+      "cupy-cuda12x": null,
+      "cupy": null
+    },
+    "device": {
+      "mps_available": true,
+      "cuda_available": false
+    },
+    "backend": "cpu"
+  },
+  "thread_limits": {
+    "VECLIB_MAXIMUM_THREADS": null,
+    "OMP_NUM_THREADS": null
+  },
+  "records": [
+    {
+      "system": "H2O",
+      "point_group": "C2V",
+      "atoms": 3,
+      "ao_dimension": 6,
+      "block_labels": [
+        "A1",
+        "B1",
+        "B2"
+      ],
+      "block_dimensions": [
+        3,
+        1,
+        2
+      ],
+      "full_matrix_bytes": 288,
+      "blocked_matrix_bytes": 112,
+      "memory_reduction": 2.5714285714285716,
+      "full_iscf_seconds": 0.7230489159701392,
+      "blocked_iscf_seconds": 0.9505690410733223,
+      "iscf_speedup": 0.7606485007693057,
+      "full_iterations": 21,
+      "blocked_iterations": 21,
+      "energy_error_hartree": 1.7763568394002505e-15,
+      "gradient_error_hartree_per_bohr": 7.840950111415168e-16,
+      "backend": "cpu",
+      "parity_tolerances": {
+        "energy_hartree": 5e-10,
+        "gradient_hartree_per_bohr": 5e-07,
+        "precision_note": "float64"
+      },
+      "full_total_seconds": 1.4148947909707204,
+      "blocked_total_seconds": 1.5957817089511082,
+      "blocked_device_transfers": 0,
+      "blocked_peak_device_bytes": 0,
+      "blocked_peak_rss_bytes": 249233408
+    }
+  ]
+}

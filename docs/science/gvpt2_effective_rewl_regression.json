@@ -1,0 +1,215 @@
+{
+  "schema": "matrix.gvpt2-effective-rewl-regression.v1",
+  "timestamp_utc": "2026-10-21T21:25:32.494205+00:00",
+  "base_commit": "a1b29626784d70b5d64fd3fede7cdfc4c4a34c55",
+  "scope": "Compiled energy-map and sampling regression against exact synthetic finite domains; not molecular validation",
+  "passed": 9,
+  "failures": 0,
+  "errors": 0,
+  "seconds": 2.192,
+  "runtime": {
+    "python": "3.13.11",
+    "numpy": "2.3.5",
+    "numba": "0.62.1",
+    "scipy": "1.18.0",
+    "machine": "arm64",
+    "threads": 4,
+    "threading_layer": "workqueue"
+  },
+  "command": "NUMBA_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=4 python -m pytest -q tests/test_matrix_gvpt2_effective_rewl.py tests/test_matrix_hdc_thermal_production.py -k 'effective_rewl or rewl'",
+  "source_sha256": {
+    "packages/matrix-sentinel/src/matrix_sentinel/_effective_quantum_wl_cpu.py": "f8af72129a52e65f1c20c06d9acc01e33710e38106eb6b65439940602c51441a",
+    "packages/matrix-sentinel/src/matrix_sentinel/effective_quantum_rewl.py": "9351247763eeb26133a68682e51df9474b0bbf9e756bdeb9c82fc9c5f9d4e011",
+    "packages/matrix-sentinel/src/matrix_sentinel/quantum_rewl.py": "66a1f8fd7d2d0974e2a94f0c6ca44c822c0dd6d63f8faf9528421673974211ca",
+    "packages/matrix-trinity/src/matrix_trinity/gvpt2_rate_model.py": "3154d1feacb3c32b018d2f206afd0700b43729bba55599a4ac8c9f902768f93e",
+    "packages/matrix-trinity/src/matrix_trinity/gvpt2_rates.py": "f5e2d2fc871d30911739ce48ca710394556405f93fbdedd78b6ecc37dab936e1",
+    "tests/test_matrix_gvpt2_effective_rewl.py": "e6c286122a1d5f3de7e7f2e8f726276eb06dbdd8de11f708cad9f662f65b8464"
+  },
+  "checks": [
+    {
+      "name": "test_compiled_energy_counts_and_enclosure_match_full_model",
+      "seconds": 0.091,
+      "passed": true,
+      "metrics": {
+        "compiled_energy": {
+          "states": 15,
+          "counts": [
+            9,
+            6
+          ],
+          "maximum_error_cm": 5.684341886080802e-14,
+          "enclosure_cm": [
+            -54.67667500410922,
+            1117.7875000041092
+          ],
+          "observed_energy_range_cm": [
+            17.0,
+            604.9888
+          ]
+        }
+      }
+    },
+    {
+      "name": "test_global_composition_proposal_covers_uniform_simplex",
+      "seconds": 1.163,
+      "passed": true,
+      "metrics": {}
+    },
+    {
+      "name": "test_single_category_full_energy_and_roundtrip",
+      "seconds": 0.045,
+      "passed": true,
+      "metrics": {
+        "single_category": {
+          "states": 15,
+          "maximum_relative_error": 0.015353083387634081,
+          "partition_relative_errors": [
+            0.0011445063047037518,
+            0.006436862593735437,
+            0.015353083387634081
+          ],
+          "first_moment_relative_errors": [
+            0.0028498852134308805,
+            0.002430209793769733,
+            0.0005092553909895603
+          ],
+          "second_moment_relative_errors": [
+            0.002699835238196835,
+            0.003476691402131027,
+            0.003378521393716971
+          ],
+          "partition_relative_standard_errors": [
+            0.0011721613672753348,
+            0.004295060324013887,
+            0.0065288150193774964
+          ],
+          "final_modification_factor": 0.001953125,
+          "exchange_attempts": [],
+          "exchange_accepts": []
+        }
+      }
+    },
+    {
+      "name": "test_interleaved_parity_windows_rates_and_checkpoint",
+      "seconds": 0.115,
+      "passed": true,
+      "metrics": {
+        "interleaved_parity": {
+          "states": 15,
+          "maximum_relative_error": 0.004496095629281882,
+          "partition_relative_errors": [
+            0.00013058451366787516,
+            0.0009452225089814359,
+            0.004496095629281882
+          ],
+          "first_moment_relative_errors": [
+            8.643187179480094e-05,
+            0.001990276101760502,
+            0.0017931928238883454
+          ],
+          "second_moment_relative_errors": [
+            0.001732525664045692,
+            0.0008013345275228456,
+            0.0038202112540834943
+          ],
+          "partition_relative_standard_errors": [
+            0.0011404815490926518,
+            0.006364571747504066,
+            0.015343093219322007
+          ],
+          "final_modification_factor": 0.001953125,
+          "exchange_attempts": [
+            29
+          ],
+          "exchange_accepts": [
+            29
+          ]
+        },
+        "rate_observable": {
+          "maximum_standardized_error": 2.052771987428203,
+          "comparison": "exact within-bin mean; six-sigma snapshot allowance"
+        },
+        "checkpoint": {
+          "bitwise_block_boundary_resume": true,
+          "frozen_bias_preserved": true,
+          "changed_energy_rejected": true,
+          "rates_observable_checked": true,
+          "exact_category_counts": [
+            9,
+            6
+          ]
+        }
+      }
+    },
+    {
+      "name": "test_domains_and_memory_controls_reject_unsafe_inference",
+      "seconds": 0.0,
+      "passed": true,
+      "metrics": {}
+    },
+    {
+      "name": "test_nonmonotone_energy_with_negative_origin",
+      "seconds": 0.024,
+      "passed": true,
+      "metrics": {
+        "nonmonotone": {
+          "states": 5,
+          "maximum_relative_error": 0.00148214996783258,
+          "partition_relative_errors": [
+            3.978060337050948e-05,
+            0.0002366337872035107,
+            0.0006643283380138865
+          ],
+          "first_moment_relative_errors": [
+            0.00044055143847532285,
+            0.0008114006715919109,
+            0.00148214996783258
+          ],
+          "second_moment_relative_errors": [
+            0.0003279912849356581,
+            0.00012268725073805165,
+            0.00014182714098665006
+          ],
+          "partition_relative_standard_errors": [
+            0.0006419332755499697,
+            0.002718451775984244,
+            0.005655890281404095
+          ],
+          "final_modification_factor": 0.001953125,
+          "exchange_attempts": [],
+          "exchange_accepts": []
+        }
+      }
+    },
+    {
+      "name": "test_rewl_frozen_measurement_and_complex_microcanonical_properties",
+      "seconds": 0.236,
+      "passed": true,
+      "metrics": {}
+    },
+    {
+      "name": "test_rewl_budget_failure_never_measures_or_calls_observables",
+      "seconds": 0.001,
+      "passed": true,
+      "metrics": {}
+    },
+    {
+      "name": "test_rewl_explicit_energy_cut_must_satisfy_the_thermal_bound",
+      "seconds": 0.0,
+      "passed": true,
+      "metrics": {}
+    }
+  ],
+  "notes": [
+    "Integer state-count normalization is exact on the declared finite domain.",
+    "Thermal sums are statistical estimates; rates use block-boundary snapshots with separate sampling errors.",
+    "Checkpoint equivalence is checked at matching block boundaries.",
+    "No molecule-specific correction or new electronic-structure calculation was used."
+  ],
+  "staged_snapshot_verification": {
+    "passed": 9,
+    "failures": 0,
+    "seconds": 8.36,
+    "scope": "Same nine regressions rerun from index-exported sources, without unstaged worktree changes"
+  }
+}

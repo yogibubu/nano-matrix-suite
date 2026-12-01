@@ -1,0 +1,112 @@
+{
+  "schema": "matrix.lock.synthetic_initial_assignment_example.v1",
+  "synthetic": true,
+  "experimental_validation": false,
+  "inputs": {
+    "rotational_constants_MHz": [
+      1000.0,
+      700.0,
+      500.0
+    ],
+    "reference_constants_MHz": [
+      1000.5,
+      700.2,
+      500.0
+    ],
+    "J_max": 3,
+    "torsional_grid_points": 9,
+    "potential": "600*(1-cos(q)) MHz",
+    "F_MHz": 5000.0,
+    "rho": 0.0,
+    "dipole_au": [
+      1.0,
+      0.7,
+      0.3
+    ],
+    "experimental_sigma_MHz": 0.02,
+    "quartic_S_MHz": [
+      0.001,
+      0.0002,
+      0.0003,
+      0.0001,
+      5e-05
+    ],
+    "matching_model_sigma_MHz": 5.0,
+    "relative_intensity_threshold": 0.05
+  },
+  "peak_count": 38,
+  "catalogue_count": 72,
+  "assignment_status_counts": {
+    "accepted": 30,
+    "ambiguous": 8
+  },
+  "accepted_correct_count": 30,
+  "initial_assigned_rms_MHz": 1.3067419391924535,
+  "combination_differences": {
+    "weighted_rms": 6.755758425889835e-09,
+    "independent_cycles": 15,
+    "inconsistent_components": [],
+    "interpretation": "zero cycle count gives no independent combination-difference evidence"
+  },
+  "refinement_status": "completed",
+  "recovered_shifts_MHz": {
+    "R.offset.0.0": 0.5000117094649723,
+    "R.offset.1.1": 0.20001140595301214
+  },
+  "stages": [
+    {
+      "name": "rotation-A",
+      "lam_states": 1,
+      "status": "accepted",
+      "rms_MHz": 0.4944818724972915,
+      "rank": 1,
+      "optimizer_state": {
+        "values": [
+          0.49832162840805233
+        ],
+        "scales": [
+          1.0
+        ],
+        "trust_radius": 1.0,
+        "damping": 0.0
+      },
+      "handoff": {
+        "minimum_principal_overlap": 0.9999999999941858,
+        "minimum_state_overlap": 0.9999999999883715
+      },
+      "postfit_handoff": {
+        "minimum_principal_overlap": 0.9999999516130578,
+        "minimum_state_overlap": 0.9999999032261179
+      }
+    },
+    {
+      "name": "rotation-AB",
+      "lam_states": 3,
+      "status": "accepted",
+      "rms_MHz": 3.896863467946368e-05,
+      "rank": 2,
+      "optimizer_state": {
+        "values": [
+          0.5000117094649723,
+          0.20001140595301214
+        ],
+        "scales": [
+          1.0,
+          1.0
+        ],
+        "trust_radius": 1.0,
+        "damping": 0.0
+      },
+      "handoff": {
+        "minimum_principal_overlap": 0.9999999999999993,
+        "minimum_state_overlap": 0.9999999999999987
+      },
+      "postfit_handoff": {
+        "minimum_principal_overlap": 0.9999999516106681,
+        "minimum_state_overlap": 0.9999999032213386
+      }
+    }
+  ],
+  "elapsed_seconds": 0.05262949992902577,
+  "scope": "deterministic algorithm illustration with known ground truth; not molecular predictive accuracy"
+}

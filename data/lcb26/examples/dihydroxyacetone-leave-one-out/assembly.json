@@ -1,0 +1,117 @@
+{
+  "schema": "oracle.xyz.assembly.v1",
+  "target_smiles": "OCC(=O)CO",
+  "atom_count": 12,
+  "target_heavy_atoms": 6,
+  "covered_heavy_atoms": 6,
+  "max_fragment_atoms": 100,
+  "min_overlap_atoms": 3,
+  "uff_status": 0,
+  "uff_message": "converged",
+  "relaxation_method": "SWITCH_ANALYTIC_STERIC",
+  "search": {
+    "method": "beam-search",
+    "beam_width": 1024,
+    "fragment_workers": 12
+  },
+  "pose_optimization": {
+    "iterations": 1,
+    "converged": true,
+    "max_overlap_rmsd_angstrom": 0.0
+  },
+  "quality": {
+    "status": "PASS",
+    "warnings": []
+  },
+  "atom_provenance": [
+    {
+      "target_atom": 1,
+      "sources": [
+        "data/lcb26/geometries/PL2/erythrulose-as-scp-s-scp-scp.xyz#match=0:source_atom=1"
+      ]
+    },
+    {
+      "target_atom": 2,
+      "sources": [
+        "data/lcb26/geometries/PL2/erythrulose-as-scp-s-scp-scp.xyz#match=0:source_atom=2"
+      ]
+    },
+    {
+      "target_atom": 3,
+      "sources": [
+        "data/lcb26/geometries/PL2/erythrulose-as-scp-s-scp-scp.xyz#match=0:source_atom=3"
+      ]
+    },
+    {
+      "target_atom": 4,
+      "sources": [
+        "data/lcb26/geometries/PL2/erythrulose-as-scp-s-scp-scp.xyz#match=0:source_atom=5"
+      ]
+    },
+    {
+      "target_atom": 5,
+      "sources": [
+        "data/lcb26/geometries/PL2/erythrulose-as-scp-s-scp-scp.xyz#match=0:source_atom=4"
+      ]
+    },
+    {
+      "target_atom": 6,
+      "sources": [
+        "data/lcb26/geometries/PL2/erythrulose-as-scp-s-scp-scp.xyz#match=0:source_atom=6"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "source": "data/lcb26/geometries/PL2/erythrulose-as-scp-s-scp-scp.xyz",
+      "match_index": 0,
+      "target_atoms": [
+        1,
+        2,
+        3,
+        5,
+        4,
+        6
+      ],
+      "overlap_atoms": [],
+      "new_atoms": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source_atom_count": 16,
+      "source_heavy_atom_count": 6,
+      "overlap_rmsd_angstrom": 0.0,
+      "source_to_target_atoms": [
+        {
+          "source_atom": 1,
+          "target_atom": 1
+        },
+        {
+          "source_atom": 2,
+          "target_atom": 2
+        },
+        {
+          "source_atom": 3,
+          "target_atom": 3
+        },
+        {
+          "source_atom": 4,
+          "target_atom": 5
+        },
+        {
+          "source_atom": 7,
+          "target_atom": 4
+        },
+        {
+          "source_atom": 8,
+          "target_atom": 6
+        }
+      ],
+      "extraction": "maximum_common_subgraph"
+    }
+  ]
+}

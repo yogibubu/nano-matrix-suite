@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.qc_pes_refinement.v1",
+  "type": "object",
+  "required": [
+    "schema",
+    "verified",
+    "parameter_names",
+    "updated_values",
+    "updated_qm_covariance",
+    "refinement_id",
+    "qc_results_sha256"
+  ],
+  "properties": {
+    "schema": {
+      "const": "matrix.lock.qc_pes_refinement.v1"
+    },
+    "verified": {
+      "type": "boolean"
+    },
+    "parameter_names": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "updated_values": {
+      "type": "object"
+    },
+    "updated_qm_covariance": {
+      "type": "array"
+    },
+    "refinement_id": {
+      "type": "string"
+    },
+    "qc_results_sha256": {
+      "type": "string"
+    }
+  }
+}

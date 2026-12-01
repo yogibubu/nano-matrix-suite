@@ -1,0 +1,510 @@
+diff --git a/benchmarks/trinity_raman_translation_check.py b/benchmarks/trinity_raman_translation_check.py
+index 7d4e46568..b3676a92c 100644
+--- a/benchmarks/trinity_raman_translation_check.py
++++ b/benchmarks/trinity_raman_translation_check.py
+@@ -242,10 +242,10 @@ def run(data_root):
+         if r["geometry_derivative_step_s"] == 1e-3
+     )
+     report["numerical_geometry_note"] = (
+-        "The full replay uses the historical finite-difference geometry derivatives (step 1e-4). "
+-        "Their roundoff is amplified in metric and curvature derivatives. Frequency changes "
++        "Both geometry derivative steps 1e-4 and 1e-3 are retained. The historical 1e-4 step "
++        "shows amplified roundoff in metric and curvature derivatives. Its frequency changes "
+         "are reported independently and do not meet the strict 1e-4 cm^-1 criterion. "
+-        "The fixed-force-field replay isolates translation of Raman property acquisition; "
++        "The 1e-3-step frequency criterion is evaluated separately. The fixed-force-field replay isolates translation of Raman property acquisition; "
+         "modal phases are matched before comparing derivative tensors."
+     )
+     report["passes"] = report["strict_frequency_translation_pass_at_1e_3"] and all(
+diff --git a/benchmarks/trinity_tars_extended_check.py b/benchmarks/trinity_tars_extended_check.py
+index 8e9e639d3..bc3ff3ece 100644
+--- a/benchmarks/trinity_tars_extended_check.py
++++ b/benchmarks/trinity_tars_extended_check.py
+@@ -268,6 +268,84 @@ def run(tars_root):
+             )
+         )
+ 
++    # Independent eigenvectors and transition moments for an isolated Fermi polyad.
++    resonant_properties = []
++    for n in (2, 3, 4):
++        w = np.array([613.0, 1219.0, 1523.0, 2381.0])[:n]
++        f3 = np.zeros((n,) * 3)
++        f3[0, 0, 1] = f3[0, 1, 0] = f3[1, 0, 0] = 60.0
++        z3 = np.zeros_like(f3)
++        z4 = np.zeros((n,) * 4)
++        field = modal_field(w, f3, z4, z3, z4)
++        fw, _m, fa, fb, fc, fd = _modalize_sonic_field(field)
++        tw = wfromcm(fw)
++        result = solve_sonic_gvpt2(field, max_quanta=2, resonance_policy="gdv")
++        with redirect_stdout(io.StringIO()):
++            reference = make_gvpt2(
++                tw,
++                anh_x_matrix(tw, fa, fb, fc, fd, xpt2=1),
++                fa,
++                fb,
++                fc,
++                fd,
++                maxquanta=2,
++                reson="auto",
++            )
++        mu1 = rng.normal(size=(9, n)) * 0.2
++        mu2 = np.stack([sym(rng.normal(size=(n, n)) * 0.02) for _ in range(9)])
++        mu3 = np.zeros((9, n, n, n))
++        spectrum = sonic_gvpt2_spectrum(
++            result,
++            field=field,
++            dipole=SonicPropertyDerivatives(mu1[:3], mu2[:3], mu3[:3]),
++            polarizability=SonicPropertyDerivatives(mu1[3:], mu2[3:], mu3[3:]),
++        )
++        mass = []
++        for arr in (mu1, mu2, mu3):
++            val = arr.copy()
++            for inds in itertools.product(range(n), repeat=arr.ndim - 1):
++                indices = tuple(i + 1 for i in inds) + (0,) * (4 - len(inds))
++                val[(slice(None), *inds)] /= conv_d34x(1.0, tw, *indices)
++            mass.append(val)
++        pairs = [(r["i"], r["j"]) for r in reference["resonances"]]
++        moments = [
++            transition_moments_for_states(
++                tw,
++                fa,
++                fb,
++                reference["states"],
++                mass[0][sl],
++                mu2=mass[1][sl],
++                mu3=mass[2][sl],
++                resonant_pairs=pairs,
++            )
++            for sl in (slice(0, 3), slice(3, 6), slice(6, 9))
++        ]
++        tars = reference["eigenvectors"].T @ np.concatenate(moments, axis=1)
++        ti = np.argsort(reference["energies"])
++        mi = np.argsort(spectrum.transition_energies_cm)[1:]
++        resonant_properties.append(
++            dict(
++                modes=n,
++                transitions=len(mi),
++                selected_edges=len(pairs),
++                maximum_frequency_difference_cm=float(
++                    np.max(abs(spectrum.transition_energies_cm[mi] - reference["energies"][ti]))
++                ),
++                maximum_ir_squared_moment_difference=float(
++                    np.max(
++                        abs(
++                            np.sum(spectrum.dipole_moments_au[mi] ** 2, axis=1)
++                            - np.sum(tars[ti, :3] ** 2, axis=1)
++                        )
++                    )
++                ),
++                maximum_raman_difference_ang6=float(
++                    np.max(abs(spectrum.raman_strength_ang6[mi] - _raman_strength(tars[ti, 3:])))
++                ),
++            )
++        )
++
+     # Ordering and failure cases use exactly translation-invariant Cartesian data.
+     jac = rng.normal(size=(6, 4, 3))
+     jac -= jac.mean(axis=1, keepdims=True)
+@@ -318,6 +396,7 @@ def run(tars_root):
+         algebra=rows,
+         cartesian_properties=properties,
+         polyads=polyads,
++        resonant_properties=resonant_properties,
+         raman_acquisition=dict(
+             layouts=layouts,
+             rejected=rejected,
+@@ -357,6 +436,13 @@ def run(tars_root):
+         "(factor 2 in strength). Independent normalized oscillator elements confirm TRINITY. "
+         "All three-quanta numerical differences are retained above; TARS is unchanged."
+     )
++    report["resonant_property_comparison_pass"] = all(
++        r["selected_edges"] > 0
++        and r["maximum_frequency_difference_cm"] < 1e-6
++        and r["maximum_ir_squared_moment_difference"] < 1e-10
++        and r["maximum_raman_difference_ang6"] < 1e-10
++        for r in resonant_properties
++    )
+     report["passes"] = all(
+         report[k]
+         for k in (
+@@ -364,6 +450,7 @@ def run(tars_root):
+             "property_comparison_pass",
+             "polyad_comparison_pass",
+             "independent_three_quanta_pass",
++            "resonant_property_comparison_pass",
+         )
+     )
+     return report
+diff --git a/packages/matrix-link/src/matrix_link/fragment_oniom.py b/packages/matrix-link/src/matrix_link/fragment_oniom.py
+index 94dab9a61..6337605f2 100644
+--- a/packages/matrix-link/src/matrix_link/fragment_oniom.py
++++ b/packages/matrix-link/src/matrix_link/fragment_oniom.py
+@@ -94,6 +94,8 @@ class CappedSubtractiveEvaluation:
+     energy_hartree: float
+     gradient_hartree_per_bohr: np.ndarray
+     link_atom_count: int
++    hessian_hartree_per_bohr2: np.ndarray | None = None
++    component_results: tuple[object, ...] = ()
+     component_labels: tuple[str, str, str] = (
+         "low_real",
+         "high_model",
+@@ -114,7 +116,9 @@ class ResidentCappedSubtractiveSession:
+         low_real_calculator: object,
+         high_model_calculator: object,
+         low_model_calculator: object,
++        link_atom_scale: float = GAUSSIAN_ONIOM_LINK_SCALE,
+     ) -> None:
++        self.link_atom_scale = float(link_atom_scale)
+         self.atoms = tuple(str(atom) for atom in atoms)
+         self.model_atom_indices = tuple(dict.fromkeys(int(atom) for atom in model_atom_indices))
+         self.covalent_bonds = tuple(
+@@ -125,6 +129,7 @@ class ResidentCappedSubtractiveSession:
+             coordinates_angstrom,
+             model_atom_indices=self.model_atom_indices,
+             covalent_bonds=self.covalent_bonds,
++            link_atom_scale=self.link_atom_scale,
+         )
+         self.capped_atoms = initial.atoms
+         self.link_atoms = initial.link_atoms
+@@ -132,19 +137,21 @@ class ResidentCappedSubtractiveSession:
+         self.high_model_calculator = high_model_calculator
+         self.low_model_calculator = low_model_calculator
+ 
+-    def evaluate(self, coordinates_angstrom: np.ndarray) -> CappedSubtractiveEvaluation:
++    def evaluate(self, coordinates_angstrom: np.ndarray, *, compute_hessian: bool = False) -> CappedSubtractiveEvaluation:
+         coordinates = np.asarray(coordinates_angstrom, dtype=float)
+         capped = build_hydrogen_capped_fragment(
+             self.atoms,
+             coordinates,
+             model_atom_indices=self.model_atom_indices,
+             covalent_bonds=self.covalent_bonds,
++            link_atom_scale=self.link_atom_scale,
+         )
+         if capped.atoms != self.capped_atoms or capped.link_atoms != self.link_atoms:
+             raise RuntimeError("resident capped-subtractive boundary topology changed")
+-        low_real = self.low_real_calculator.evaluate(coordinates)
+-        high_model = self.high_model_calculator.evaluate(capped.coordinates_angstrom)
+-        low_model = self.low_model_calculator.evaluate(capped.coordinates_angstrom)
++        options = {"compute_hessian": True} if compute_hessian else {}
++        low_real = self.low_real_calculator.evaluate(coordinates, **options)
++        high_model = self.high_model_calculator.evaluate(capped.coordinates_angstrom, **options)
++        low_model = self.low_model_calculator.evaluate(capped.coordinates_angstrom, **options)
+         projection = _fragment_cartesian_projection(
+             self.model_atom_indices,
+             self.link_atoms,
+@@ -161,7 +168,25 @@ class ResidentCappedSubtractiveSession:
+         ).reshape(-1)
+         if gradient.size != projection.shape[1]:
+             raise ValueError("real-system calculator gradient has the wrong dimension")
++        hessian = None
++        if compute_hessian:
++            matrices = [getattr(item, "hessian_hartree_per_bohr2", None)
++                        for item in (low_real, high_model, low_model)]
++            if any(item is None for item in matrices):
++                raise RuntimeError("every QM/QM component must supply an analytic Hessian")
++            real_h, high_h, low_h = (np.asarray(item, dtype=float) for item in matrices)
++            if real_h.shape != (projection.shape[1],) * 2 or any(
++                item.shape != (projection.shape[0],) * 2 for item in (high_h, low_h)
++            ):
++                raise ValueError("QM/QM component Hessian has wrong dimension")
++            hessian = real_h + projection.T @ (high_h - low_h) @ projection
++            if not np.all(np.isfinite(hessian)):
++                raise ValueError("QM/QM Hessian contains non-finite values")
++        if not np.all(np.isfinite(gradient + projection.T @ local_correction)):
++            raise ValueError("QM/QM gradient contains non-finite values")
+         return CappedSubtractiveEvaluation(
++            hessian_hartree_per_bohr2=hessian,
++            component_results=(low_real, high_model, low_model),
+             energy_hartree=(
+                 float(low_real.energy_hartree)
+                 + float(high_model.energy_hartree)
+@@ -171,6 +196,18 @@ class ResidentCappedSubtractiveSession:
+             link_atom_count=len(self.link_atoms),
+         )
+ 
++    def accept(self, component_results) -> None:
++        """Advance all three references using the explicitly accepted evaluation."""
++        if component_results is None or len(component_results) != 3:
++            raise ValueError("accepted QM/QM point lacks its three component results")
++        calculators = (self.low_real_calculator, self.high_model_calculator, self.low_model_calculator)
++        for calculator, result in zip(calculators, component_results, strict=True):
++            if hasattr(calculator, "validate_accept"):
++                calculator.validate_accept(result)
++        for calculator, result in zip(calculators, component_results, strict=True):
++            if hasattr(calculator, "accept"):
++                calculator.accept(result)
++
+ 
+ def build_hydrogen_capped_fragment(
+     atoms: Sequence[str],
+diff --git a/packages/matrix-link/src/matrix_link/optimizer.py b/packages/matrix-link/src/matrix_link/optimizer.py
+index e2335ec6c..0f22fa04e 100644
+--- a/packages/matrix-link/src/matrix_link/optimizer.py
++++ b/packages/matrix-link/src/matrix_link/optimizer.py
+@@ -1439,11 +1439,13 @@ def _prepare_resident_oniom_component(
+ ):
+     """Create one persistent calculator for a capped subtractive component."""
+ 
++    from .qmqm_component import CappedQMComponent
++
+     name = _normalized_backend_name(spec.name)
+     if name == "matrix_gfn2":
+         from .resident_calculators import create_resident_calculator
+ 
+-        return create_resident_calculator(
++        calculator = create_resident_calculator(
+             "matrix_gfn2",
+             atoms,
+             coordinates_angstrom,
+@@ -1455,17 +1457,19 @@ def _prepare_resident_oniom_component(
+             linear_scaling_threshold=spec.matrix_gfn2_linear_scaling_threshold,
+             alpb_solvent=spec.matrix_gfn2_alpb_solvent,
+         )
++        return CappedQMComponent(spec, calculator, topology_directory)
+     if name in {"gfnff", "gfnff_reference"}:
+-        return _prepare_gfnff_session(
++        calculator = _prepare_gfnff_session(
+             spec,
+             atoms,
+             coordinates_angstrom,
+             topology_directory=topology_directory,
+         )
++        return CappedQMComponent(spec, calculator, topology_directory)
+     if name in {"gaussian", "g16"}:
+-        return _GaussianResidentCalculator(spec, atoms, topology_directory)
++        return CappedQMComponent(spec, _GaussianResidentCalculator(spec, atoms, topology_directory), topology_directory)
+     raise ValueError(
+-        "resident capped-subtractive components require MATRIX-GFN2 or GFN-FF"
++        "resident capped-subtractive components require MATRIX-GFN2, GFN-FF or Gaussian/GDV"
+     )
+ 
+ 
+@@ -1479,7 +1483,7 @@ class _GaussianResidentCalculator:
+         self.run_dir.mkdir(parents=True, exist_ok=True)
+         self._counter = 0
+ 
+-    def evaluate(self, coordinates_angstrom: np.ndarray):
++    def evaluate(self, coordinates_angstrom: np.ndarray, *, spec=None):
+         from .scan import ScanPoint, _run_gaussian_scan_point
+ 
+         point_index = self._counter
+@@ -1490,7 +1494,7 @@ class _GaussianResidentCalculator:
+             displacement=0.0,
+             coordinates_angstrom=np.asarray(coordinates_angstrom, dtype=float),
+         )
+-        result = _run_gaussian_scan_point(self.spec, self.atoms, point, point_dir)
++        result = _run_gaussian_scan_point(self.spec if spec is None else spec, self.atoms, point, point_dir)
+         if result.energy_hartree is None or result.gradient_hartree_per_bohr is None:
+             raise RuntimeError("Gaussian/GDV ONIOM model term returned no analytic gradient")
+         return result
+@@ -1781,6 +1785,8 @@ class GeometryEvaluationService:
+                 build_hydrogen_capped_fragment,
+             )
+ 
++            if self.backend.electronic_state != 0:
++                raise ValueError("QM/QM electronic states must be specified on each component")
+             low_real_spec, high_model_spec, low_model_spec = tuple(
+                 term.backend for term in self.backend.composite_terms
+             )
+@@ -1817,6 +1823,7 @@ class GeometryEvaluationService:
+                 low_real_calculator=low_real_calculator,
+                 high_model_calculator=high_model_calculator,
+                 low_model_calculator=low_model_calculator,
++                link_atom_scale=self.backend.oniom_link_atom_scale,
+             )
+         if (
+             self.backend is not None
+@@ -5350,6 +5357,12 @@ class GeometryEvaluationService:
+                     vector,
+                     requested_properties=requested_properties,
+                 )
++            if (cached is not None
++                and getattr(self, "_capped_subtractive_session", None) is not None
++                and cached.result.scf_state is None):
++                # Disk cache records omit the in-process component references.
++                # Reevaluate before permitting this point to advance APOC.
++                cached = None
+             if cached is not None:
+                 # A cache hit returns the evaluated Cartesian point together
+                 # with its optimizer coordinates.  Re-realizing the requested
+@@ -5791,6 +5804,10 @@ class GeometryEvaluationService:
+     def accept_electronic_state(self, evaluation: OptimizerEvaluation) -> None:
+         """Advance electronic and SCF references only after LINK accepts a geometry."""
+ 
++        if getattr(self, "_capped_subtractive_session", None) is not None:
++            self._capped_subtractive_session.accept(evaluation.result.scf_state)
++            return
++
+         if getattr(self, "_std2_session", None) is not None:
+             self._std2_session.accept(evaluation.result)
+             return
+@@ -6182,6 +6199,14 @@ class GeometryEvaluationService:
+     ) -> PointEvaluationResult:
+         backend = self.backend if backend_override is None else backend_override
+         assert backend is not None
++        if _normalized_backend_name(backend.name) == "capped_subtractive":
++            from matrix_apoc import StateContinuityError
++            try:
++                return self._evaluate_builtin_backend(
++                    point, tag=tag, requested_properties=requested_properties,
++                    backend_override=backend)
++            except StateContinuityError as exc:
++                raise ElectronicStateResolutionError(str(exc)) from exc
+         if _normalized_backend_name(backend.name) == "std2":
+             if backend_override is not None and backend_override != self.backend:
+                 raise ValueError("std2 does not accept an unbound backend override")
+@@ -6381,13 +6406,14 @@ class GeometryEvaluationService:
+                 if backend.properties
+                 else {"energy", "gradient"}
+             )
+-            unsupported = requested - {"energy", "gradient"}
++            unsupported = requested - {"energy", "gradient", "hessian"}
+             if unsupported:
+                 raise ValueError(
+                     "unsupported capped-subtractive point properties: "
+                     + ", ".join(sorted(unsupported))
+                 )
+-            evaluation = self._capped_subtractive_session.evaluate(point.coordinates_angstrom)
++            evaluation = self._capped_subtractive_session.evaluate(
++                point.coordinates_angstrom, compute_hessian="hessian" in requested)
+             include_gradient = "gradient" in requested
+             return PointEvaluationResult(
+                 point_index=point.index,
+@@ -6398,12 +6424,15 @@ class GeometryEvaluationService:
+                 ),
+                 backend_coordinates_angstrom=point.coordinates_angstrom,
+                 source="resident capped subtractive ONIOM",
++                hessian_hartree_per_bohr2=evaluation.hessian_hartree_per_bohr2,
++                scf_state=evaluation.component_results,
+                 execution={
++                    "component_states": [dict(getattr(item, "execution", {})) for item in evaluation.component_results],
++                    "hessian_source": "analytic_projected_three_term" if "hessian" in requested else None,
+                     "engine": "resident_capped_subtractive",
+                     "formula": "low_real+high_model-low_model",
+                     "component_backends": [term.backend.name for term in backend.composite_terms],
+                     "link_atom_count": evaluation.link_atom_count,
+-                    "process_launches": 0,
+                     "energy_evaluations": 3,
+                     "gradient_evaluations": 3 if include_gradient else 0,
+                     "optimizer_transport": "direct_in_process_no_scan_artifacts",
+@@ -10678,7 +10707,9 @@ def optimize_geometry(
+         gap_control_requested = bool(
+             settings.excited_state_gap_control
+             and backend is not None
+-            and int(backend.electronic_state) > 0
++            and (int(backend.electronic_state) > 0 or (
++                _normalized_backend_name(backend.name) == "capped_subtractive"
++                and any(term.backend.electronic_state > 0 for term in backend.composite_terms)))
+         )
+         previous_gap_control = electronic_gap_control_active
+         if gap_control_requested and electronic_state_gap is not None:
+@@ -14795,13 +14826,16 @@ def _evaluate_final_cartesian_hessian(
+         "std2",
+         "gfnff",
+         "gfnff_reference",
+-        "capped_subtractive",
+         "openmm",
+         "pyfock",
+     } or (backend_name == "pyscf" and getattr(service, "_pyscf_session", None) is not None)
+     gradient_only_backend = gradient_only_backend or (
+         backend_name == "matrix_gfn2" and int(backend.electronic_state) > 0
+     )
++    if backend_name == "capped_subtractive":
++        gradient_only_backend = any(
++            _normalized_backend_name(term.backend.name) in {"gfnff", "gfnff_reference"}
++            for term in backend.composite_terms)
+     if not gradient_only_backend:
+         exact = service.evaluate(
+             q,
+@@ -24079,6 +24113,17 @@ def _electronic_state_gap_hartree(
+ ) -> float | None:
+     """Return the nearest reported excited-state gap for the active root."""
+ 
++    if backend is not None and _normalized_backend_name(backend.name) == "capped_subtractive":
++        # Component gaps are conservative trust controls, not an excitation
++        # spectrum of the composite Hamiltonian.
++        components = evaluation.result.execution.get("component_states", ())
++        gaps = []
++        for term, execution in zip(backend.composite_terms, components, strict=True):
++            local = replace(evaluation, result=replace(evaluation.result, execution=dict(execution)))
++            gap = _electronic_state_gap_hartree(local, term.backend)
++            if gap is not None:
++                gaps.append(gap)
++        return min(gaps) if gaps else None
+     if backend is None or int(backend.electronic_state) <= 0:
+         return None
+     execution = dict(evaluation.result.execution)
+diff --git a/packages/matrix-link/src/matrix_link/scan.py b/packages/matrix-link/src/matrix_link/scan.py
+index 885014652..5236fee57 100644
+--- a/packages/matrix-link/src/matrix_link/scan.py
++++ b/packages/matrix-link/src/matrix_link/scan.py
+@@ -297,6 +297,7 @@ class QMScanBackend:
+     state_tracking_root_increment: int = 2
+     state_tracking_max_roots: int | None = None
+     state_tracking_max_displacement_halvings: int = 3
++    tda_spectral_range_ev: float = 7.0
+     two_photon_spectral_range_ev: float = 20.0
+     restart_artifact: Path | None = None
+     initial_scf_density_artifact: Path | None = None
+@@ -324,6 +325,8 @@ class QMScanBackend:
+         # from silently changing frames, units, or stencil conventions.
+         if self.gaussian_nosymm_authorized:
+             raise ValueError("Gaussian symmetry cannot be disabled")
++        if not np.isfinite(self.tda_spectral_range_ev) or self.tda_spectral_range_ev <= 0:
++            raise ValueError("TDA spectral range must be finite and positive")
+         if float(self.two_photon_spectral_range_ev) <= 0.0:
+             raise ValueError("two-photon spectral range must be positive")
+         requested_gradient_mode = str(self.gradient_mode).strip().casefold()
+@@ -361,8 +364,8 @@ class QMScanBackend:
+                 raise ValueError(
+                     "capped_subtractive terms must be low_real, high_model, low_model"
+                 )
+-        if not 0.0 < float(self.oniom_link_atom_scale) < 1.0:
+-            raise ValueError("oniom_link_atom_scale must lie strictly between zero and one")
++            if self.electronic_state != 0:
++                raise ValueError("QM/QM states must be specified separately on each component")
+             if tuple(term.coefficient for term in terms) != (1.0, 1.0, -1.0):
+                 raise ValueError(
+                     "capped_subtractive coefficients must be +1, +1, -1"
+@@ -371,6 +374,8 @@ class QMScanBackend:
+                 raise ValueError(
+                     "capped_subtractive requires model atoms and covalent topology bonds"
+                 )
++        if not 0.0 < float(self.oniom_link_atom_scale) < 1.0:
++            raise ValueError("oniom_link_atom_scale must lie strictly between zero and one")
+         matrix_gfn2_solver_mode = (
+             str(self.matrix_gfn2_solver_mode).strip().casefold().replace("_", "-")
+         )
+diff --git a/packages/matrix-trinity/src/matrix_trinity/__init__.py b/packages/matrix-trinity/src/matrix_trinity/__init__.py
+index ad1d0686f..c204db889 100644
+--- a/packages/matrix-trinity/src/matrix_trinity/__init__.py
++++ b/packages/matrix-trinity/src/matrix_trinity/__init__.py
+@@ -10,14 +10,20 @@ TRINITY_LONG_NAME = (
+ 
+ 
+ _LAZY_EXPORT_GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
+-    ("x_diagnostics", (
+-        "AnharmonicityContribution", "AnharmonicityDiagnostics",
+-        "sonic_vpt2_x_diagnostics",
+-    )),
+-    ("raman_derivatives", (
+-        "RamanDerivativeLayout", "validate_cartesian_polarizability_jacobian",
+-        "decode_polarizability_derivatives", "polarizability_jacobian_from_gaussian_fchk",
+-    )),
++    (
++        "x_diagnostics",
++        (
++            "AnharmonicityContribution", "AnharmonicityDiagnostics",
++            "sonic_vpt2_x_diagnostics",
++        ),
++    ),
++    (
++        "raman_derivatives",
++        (
++            "RamanDerivativeLayout", "validate_cartesian_polarizability_jacobian",
++            "decode_polarizability_derivatives", "polarizability_jacobian_from_gaussian_fchk",
++        ),
++    ),
+     (
+         "lock_handoff",
+         ("build_lock_surface_from_esalc_scan",),

@@ -1,0 +1,83 @@
+[build-system]
+requires = ["setuptools==84.0.0", "wheel==0.48.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "matrix-gui"
+version = "0.1.0rc8"
+description = "MATRIX desktop shell and tool-window orchestration"
+requires-python = ">=3.11"
+dependencies = [
+  "matrix-apoc==0.1.0rc8",
+  "matrix-architect==0.1.0rc8",
+  "matrix-chem==0.1.0rc8",
+  "matrix-core==0.1.0rc8",
+  "matrix-epoc==0.1.0rc8",
+  "matrix-cypher==0.1.0rc8",
+  "matrix-dvr==0.1.0rc8",
+  "matrix-et==0.1.0rc8",
+  "matrix-fragments==0.1.0rc8",
+  "matrix-gaussian==0.1.0rc8",
+  "matrix-gf==0.1.0rc8",
+  "matrix-gfn2==0.1.0rc8",
+  "matrix-kinetics==0.1.0rc8",
+  "matrix-link==0.1.0rc8",
+  "matrix-mifune==0.1.0rc8",
+  "matrix-morpheus==0.1.0rc8",
+  "matrix-mrcc==0.1.0rc8",
+  "matrix-oracle==0.1.0rc8",
+  "matrix-orca==0.1.0rc8",
+  "matrix-pyscf[runtime]==0.1.0rc8",
+  "matrix-smith==0.1.0rc8",
+  "matrix-switch==0.1.0rc8",
+  "matrix-qm==0.1.0rc8",
+  "matrix-rovib==0.1.0rc8",
+  "matrix-sentinel==0.1.0rc8",
+  "matrix-seraph==0.1.0rc8",
+  "matrix-thermo==0.1.0rc8",
+  "matrix-trinity==0.1.0rc8",
+  "matrix-turbomole==0.1.0rc8",
+  "matrix-vpt2-vci==0.1.0rc8",
+  "matrix-zaff==0.1.0rc8",
+  "reportlab>=4.0",
+]
+
+[project.optional-dependencies]
+validation = ["matrix-xtb[validation]==0.1.0rc8"]
+qt = ["PySide6>=6.7"]
+ml = [
+  "aimnet>=0.2",
+  "pyfock==0.1.7",
+]
+openmm = [
+  "openmm>=8.5; python_version >= '3.12'",
+  "openmmml>=1.6; python_version >= '3.12'",
+]
+desktop = [
+  "PySide6>=6.7",
+  "aimnet>=0.2",
+  "openmm>=8.5; python_version >= '3.12'",
+  "openmmml>=1.6; python_version >= '3.12'",
+  "pyfock==0.1.7",
+]
+
+[project.scripts]
+matrix-gui = "matrix_gui.app:main"
+matrix-keymaker = "matrix_gui.keymaker_cli:main"
+matrix-keymaker-app = "matrix_gui.web_app:main"
+matrix-keymaker-setup = "matrix_gui.setup_cli:main"
+matrix-keymaker-sentinel-adapter = "matrix_gui.owner_engines.owner_bridge:sentinel_main"
+matrix-keymaker-mifune-adapter = "matrix_gui.owner_engines.owner_bridge:mifune_main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+matrix_gui = ["assets/*.png", "assets/*.svg", "web/*.html", "web/*.css", "web/*.js", "data/*.md"]
+
+[tool.ruff]
+extend = "../../pyproject.toml"
+
+[tool.ruff.lint]
+# Keep the Keymaker/Qt orchestration layer free of stale split-module state.
+extend-select = ["F"]

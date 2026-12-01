@@ -1,0 +1,114 @@
+{
+  "system": "imidazole",
+  "geometry": "imidazole.xyz",
+  "production_commit": "c609f5455",
+  "quest_repository": "https://github.com/pfloos/QUESTDB",
+  "quest_commit": "460482bcc6231dab41fe32188dc43959a7c2bdaa",
+  "license": "CC BY-SA 4.0",
+  "cases": [
+    {
+      "method": "PBE0",
+      "basis": "aug-cc-pVDZ"
+    },
+    {
+      "method": "PBE0",
+      "basis": "aug-cc-pVTZ"
+    }
+  ],
+  "response_scale": 0.9,
+  "radial_model": "original exponent-two Ohno J and K",
+  "targets": [
+    {
+      "metadata_index": 0,
+      "state": "^1A''",
+      "family": "rydberg",
+      "type": "p3s",
+      "ordinal_in_family": 1,
+      "tbe_ev": 5.694999999999999,
+      "reference_strength": 0.001,
+      "reference_intensity_level": "f [LR-CC3/AVTZ]",
+      "reference_method": "CC4/6-31+G(d) + [CCSDT/AVTZ - CCSDT/6-31+G(d)]"
+    },
+    {
+      "metadata_index": 1,
+      "state": "^1A'",
+      "family": "rydberg",
+      "type": "p3p",
+      "ordinal_in_family": 1,
+      "tbe_ev": 6.391,
+      "reference_strength": 0.124,
+      "reference_intensity_level": "f [LR-CC3/AVTZ]",
+      "reference_method": "CC4/6-31+G(d) + [CCSDT/AVTZ - CCSDT/6-31+G(d)]"
+    },
+    {
+      "metadata_index": 2,
+      "state": "^1A''",
+      "family": "rydberg",
+      "type": "p3p",
+      "ordinal_in_family": 2,
+      "tbe_ev": 6.503,
+      "reference_strength": 0.028,
+      "reference_intensity_level": "f [LR-CC3/AVTZ]",
+      "reference_method": "CC4/6-31+G(d) + [CCSDT/AVTZ - CCSDT/6-31+G(d)]"
+    },
+    {
+      "metadata_index": 3,
+      "state": "^1A''",
+      "family": "npi",
+      "type": "npi",
+      "ordinal_in_family": 1,
+      "tbe_ev": 6.715,
+      "reference_strength": 0.004,
+      "reference_intensity_level": "f [LR-CC3/AVTZ]",
+      "reference_method": "CC4/6-31+G(d) + [CCSDT/AVTZ - CCSDT/6-31+G(d)]"
+    },
+    {
+      "metadata_index": 4,
+      "state": "^1A'",
+      "family": "ppi",
+      "type": "ppi",
+      "ordinal_in_family": 1,
+      "tbe_ev": 6.844,
+      "reference_strength": 0.035,
+      "reference_intensity_level": "f [LR-CC3/AVTZ]",
+      "reference_method": "CC4/6-31+G(d) + [CCSDT/AVTZ - CCSDT/6-31+G(d)]"
+    },
+    {
+      "metadata_index": 5,
+      "state": "^1A'",
+      "family": "rydberg",
+      "type": "n3s",
+      "ordinal_in_family": 1,
+      "tbe_ev": 7.039000000000001,
+      "reference_strength": 0.029,
+      "reference_intensity_level": "f [LR-CC3/AVTZ]",
+      "reference_method": "CC4/6-31+G(d) + [CCSDT/AVTZ - CCSDT/6-31+G(d)]"
+    }
+  ],
+  "reference_intensity_level": "LR-CCSD/aug-cc-pVTZ; diagnostic comparison, not exact intensities",
+  "windows_ev": [
+    50.0,
+    100.0
+  ],
+  "roots": 24,
+  "eigen_residual_hartree": 1e-09,
+  "convergence": {
+    "energy_ev": 0.01,
+    "strength_absolute": 0.0001,
+    "strength_relative": 0.01,
+    "overlap": 0.9,
+    "margin": 0.1,
+    "reference": "full supplied virtual space"
+  },
+  "assignment": "Fixed ordinal within symmetry/character family; overlap tracking across models/windows; never nearest TBE energy. Unavailable/ambiguous assignments remain unresolved.",
+  "scope": "Fresh imported-reference validation; no parameter fitting. Prior GFN2-only calibrations do not enter this model. All selected singlet states retained including unresolved targets.",
+  "input_sha256": {
+    "imidazole.xyz": "e21a90cfc72cc1e93540e33c12111d2a9458e2011a4e646eebf9aaedfb07c6ee",
+    "QUEST_LICENSE": "23ee78c8bae49cf08ea2f0c84945c66b987ebe4520881fb51b3dad4fb43d07c2",
+    "Imidazole.json": "20bab464ab6f881c2e931b3004d9f2e0958e28cfcd55c391ad18c5a7b43705b0"
+  },
+  "parity_protocol_amendment": {
+    "created_utc": "2026-10-22T13:32:37.434709+00:00",
+    "reason": "Thymine has Cs symmetry with exchanged methyl hydrogens outside plane. Use exact Cs symmetry projectors for hole/particle parity for every validation molecule; thresholds unchanged, no excitation energies enter assignment. Frozen before inspecting new thymine/cytosine response results."
+  }
+}

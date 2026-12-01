@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.calpgm_native_catalog.v1",
+  "type": "object",
+  "required": ["schema", "temperature_K", "dipole_debye", "transitions"],
+  "properties": {
+    "schema": {"const": "matrix.lock.calpgm_native_catalog.v1"},
+    "temperature_K": {"type": "number", "exclusiveMinimum": 0},
+    "dipole_debye": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number"}},
+    "transitions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["lower_J", "lower_level", "upper_J", "upper_level", "frequency_MHz", "line_strength_D2", "intensity", "relative_intensity"],
+        "properties": {
+          "lower_J": {"type": "integer", "minimum": 0},
+          "lower_level": {"type": "integer", "minimum": 0},
+          "upper_J": {"type": "integer", "minimum": 0},
+          "upper_level": {"type": "integer", "minimum": 0},
+          "frequency_MHz": {"type": "number", "exclusiveMinimum": 0},
+          "line_strength_D2": {"type": "number", "minimum": 0},
+          "intensity": {"type": "number", "minimum": 0},
+          "log10_intensity_nm2_MHz": {"type": "number"},
+          "partition_function": {"type": "number", "exclusiveMinimum": 0},
+          "calculated_partition_function": {"type": "number", "exclusiveMinimum": 0},
+          "relative_intensity": {"type": "number", "minimum": 0, "maximum": 100}
+        }
+      }
+    }
+  }
+}

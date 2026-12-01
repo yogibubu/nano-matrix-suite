@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.ram36_operator_registry_validation.v1",
+  "title": "LOCK RAM36 operator registry validation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "source_equation",
+    "terms",
+    "hermiticity_errors_MHz",
+    "reverse_order_parity_errors_MHz",
+    "solver_J2_shift_errors_MHz",
+    "grouped_parameter",
+    "grouped_parameter_derivative_errors",
+    "acceptance",
+    "passed"
+  ],
+  "properties": {
+    "schema": {"const": "matrix.lock.ram36_operator_registry_validation.v1"},
+    "source_equation": {"type": "string"},
+    "terms": {"type": "array"},
+    "hermiticity_errors_MHz": {"type": "object"},
+    "reverse_order_parity_errors_MHz": {"type": "object"},
+    "solver_J2_shift_errors_MHz": {"type": "object"},
+    "grouped_parameter": {"type": "object"},
+    "grouped_parameter_derivative_errors": {"type": "object"},
+    "acceptance": {"type": "object", "additionalProperties": {"type": "boolean"}},
+    "passed": {"type": "boolean"}
+  }
+}

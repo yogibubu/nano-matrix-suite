@@ -1,0 +1,2813 @@
+{
+  "schema": "matrix.tda.posthoc_model_analysis.v1",
+  "driver_sha256": "1fb8622588e3cb367a844e8bae04ebe727185a88b74b0bb31b85776761892634",
+  "source_module_sha256": "1a28d4200ac781e59d635e8ce281d37e98026255ee562295cdcf28c221d37311",
+  "correction_module_sha256": "8881d93226092b3ce3dac4397253639591f5fbb547c1fcb3e871e3b07081dc17",
+  "decisions": {
+    "gap_model": "qualification-only candidate; no gap slope in production API",
+    "source_model": "diagnostic only; not a default n/sigma assignment"
+  },
+  "policy": {
+    "source_population_threshold": 0.8,
+    "source_sensitivity": [
+      0.75,
+      0.8,
+      0.85
+    ],
+    "sigma_gap_reference_ev": 5.0,
+    "regression_weighting": "equal molecule weights",
+    "families": {
+      "cyclopropene": "cyclic",
+      "borole": "cyclic",
+      "diazirine": "cyclic",
+      "pyridinium": "aromatic_cation",
+      "HSiF": "carbene_silylene",
+      "CClF": "carbene_silylene",
+      "SiCl2": "carbene_silylene",
+      "HCCl": "carbene_silylene",
+      "CF2": "carbene_silylene",
+      "CCl2": "carbene_silylene",
+      "HCF": "carbene_silylene"
+    }
+  },
+  "primary_type_audit": {
+    "source": "https://arxiv.org/html/2011.14675v2",
+    "table": "Table 2",
+    "sigma_records": [
+      "CClF",
+      "SiCl2",
+      "HCCl",
+      "CF2",
+      "CCl2",
+      "HCF"
+    ],
+    "unpooled_ambiguous": [
+      "Formaldehyde nspi",
+      "Diazete nspi"
+    ]
+  },
+  "cases": [
+    {
+      "system": "formamide",
+      "charge": 0,
+      "geometry_sha256": "f00f3a687b4b740bc5d7ca80f16bd04d3a1fddf36b4ffcf81e8d916db0a1db8d",
+      "localization_sweeps": 5,
+      "localization_converged": true,
+      "density_error": 1.1102230246251565e-15,
+      "localized_n_candidates": 3,
+      "invariance": {
+        "phase_max_weight_difference": 0.0,
+        "rigid_frame_max_weight_difference": 5.017500591453228e-06
+      }
+    },
+    {
+      "system": "glyoxal",
+      "charge": 0,
+      "geometry_sha256": "d4b612021f8ac8aea4c815ca621bf131dc26ab373086b20efbb0b43bfa44f09b",
+      "localization_sweeps": 5,
+      "localization_converged": true,
+      "density_error": 1.1102230246251565e-15,
+      "localized_n_candidates": 4
+    },
+    {
+      "system": "methanimine",
+      "charge": 0,
+      "geometry_sha256": "6edd2d3a9b8aaab3b81f1714fc629c72e64853e4ca4f270f94759fa2dd3ea502",
+      "localization_sweeps": 4,
+      "localization_converged": true,
+      "density_error": 6.661338147750939e-16,
+      "localized_n_candidates": 1
+    },
+    {
+      "system": "nitrosomethane_1",
+      "charge": 0,
+      "geometry_sha256": "f74fdd75d28172196aff184b219aefa2481d6cdd26c0bbbfded22d50d4403185",
+      "localization_sweeps": 5,
+      "localization_converged": true,
+      "density_error": 6.661338147750939e-16,
+      "localized_n_candidates": 3
+    },
+    {
+      "system": "pyridine",
+      "charge": 0,
+      "geometry_sha256": "17f85c3d3058bcb5b9b641289e5a31f36edeef99119bba0f3df6dcd6ec54871a",
+      "localization_sweeps": 11,
+      "localization_converged": true,
+      "density_error": 8.881784197001252e-16,
+      "localized_n_candidates": 1
+    },
+    {
+      "system": "pyrazine",
+      "charge": 0,
+      "geometry_sha256": "36341ad7c94dd7267aae841ae19724f0faf48638baea01d8fb5424c9de8e080e",
+      "localization_sweeps": 60,
+      "localization_converged": false,
+      "density_error": 2.3314683517128287e-15,
+      "localized_n_candidates": 2
+    },
+    {
+      "system": "pyrimidine",
+      "charge": 0,
+      "geometry_sha256": "e3cb7babe53942641c523217bc9d1b853e5dcb30400d134149b5ded4f6eea5a6",
+      "localization_sweeps": 6,
+      "localization_converged": true,
+      "density_error": 1.3322676295501878e-15,
+      "localized_n_candidates": 2
+    },
+    {
+      "system": "furan",
+      "charge": 0,
+      "geometry_sha256": "81569196e1f0a100f68aaefd07672141d6835be944bfb27faac44d3194e3dc92",
+      "localization_sweeps": 6,
+      "localization_converged": true,
+      "density_error": 6.661338147750939e-16,
+      "localized_n_candidates": 2
+    },
+    {
+      "system": "thiophene",
+      "charge": 0,
+      "geometry_sha256": "21f7098117c0c2f7317de12713c72b2827a8bbe78e757b16226a781a37855857",
+      "localization_sweeps": 7,
+      "localization_converged": true,
+      "density_error": 6.661338147750939e-16,
+      "localized_n_candidates": 2
+    },
+    {
+      "system": "cyclopentadiene",
+      "charge": 0,
+      "geometry_sha256": "0a0f04c43efea6cff33c9bd5ffd018c9adb119e5c7d5fd1cad07d3757fa980e9",
+      "localization_sweeps": 6,
+      "localization_converged": true,
+      "density_error": 1.3322676295501878e-15,
+      "localized_n_candidates": 0
+    },
+    {
+      "system": "carbonyl_fluoride",
+      "charge": 0,
+      "geometry_sha256": "c16b263795a63dd2accecab1b09a50e3bac51159cc09c51615dce76540bcfc23",
+      "localization_sweeps": 5,
+      "localization_converged": true,
+      "density_error": 1.9984014443252818e-15,
+      "localized_n_candidates": 8
+    },
+    {
+      "system": "formylfluoride",
+      "charge": 0,
+      "geometry_sha256": "4cfa945d483ab08db0a7a94a9345ae1bbebed8d437ac96948d61c180a0451103",
+      "localization_sweeps": 5,
+      "localization_converged": true,
+      "density_error": 8.881784197001252e-16,
+      "localized_n_candidates": 5
+    },
+    {
+      "system": "thioformaldehyde_1",
+      "charge": 0,
+      "geometry_sha256": "f5d5e3e34870a07d3cd2eb57d15b985c5089560db963a7d4d60eadc25544e24a",
+      "localization_sweeps": 4,
+      "localization_converged": true,
+      "density_error": 4.440892098500626e-16,
+      "localized_n_candidates": 2
+    },
+    {
+      "system": "thioacetone",
+      "charge": 0,
+      "geometry_sha256": "579fea46c96d0fa44d479a0902c423409dd35e3a777347e01b566528f09f8030",
+      "localization_sweeps": 6,
+      "localization_converged": true,
+      "density_error": 1.7763568394002505e-15,
+      "localized_n_candidates": 2
+    },
+    {
+      "system": "thioacrolein",
+      "charge": 0,
+      "geometry_sha256": "aff09556f88b1bba02313703a816b4f1fb5c4117a5fe2d832098eb15a65622cf",
+      "localization_sweeps": 5,
+      "localization_converged": true,
+      "density_error": 4.440892098500626e-16,
+      "localized_n_candidates": 2
+    },
+    {
+      "system": "cyclopropene",
+      "charge": 0,
+      "geometry_sha256": "e95cd62dc3121a5105d437130e46d0344560d9c9a394951e1cb7baa4af642b3c",
+      "localization_sweeps": 6,
+      "localization_converged": true,
+      "density_error": 1.1102230246251565e-15,
+      "localized_n_candidates": 0,
+      "invariance": {
+        "phase_max_weight_difference": 0.0,
+        "rigid_frame_max_weight_difference": 0.0
+      }
+    },
+    {
+      "system": "borole",
+      "charge": 0,
+      "geometry_sha256": "5e8695301641442e48c3037621baa46e8dba2530453e92102bce13f0a357139a",
+      "localization_sweeps": 6,
+      "localization_converged": true,
+      "density_error": 7.771561172376096e-16,
+      "localized_n_candidates": 0
+    },
+    {
+      "system": "diazirine",
+      "charge": 0,
+      "geometry_sha256": "8485fa764e0aa958683e79240d3567f0ad84c37d55c3d1eb9b658940e097f80f",
+      "localization_sweeps": 5,
+      "localization_converged": true,
+      "density_error": 8.881784197001252e-16,
+      "localized_n_candidates": 2
+    },
+    {
+      "system": "pyridinium",
+      "charge": 1,
+      "geometry_sha256": "782b583fb65ce06d743966d5bd9f444f2aa24998c14368119412be98a09b47af",
+      "localization_sweeps": 9,
+      "localization_converged": true,
+      "density_error": 9.992007221626409e-16,
+      "localized_n_candidates": 0
+    },
+    {
+      "system": "HSiF",
+      "charge": 0,
+      "geometry_sha256": "0436465748645583420336afe95d80a48c5deeb0ff9a54a3cf9bae31766d0426",
+      "localization_sweeps": 4,
+      "localization_converged": true,
+      "density_error": 1.5543122344752192e-15,
+      "localized_n_candidates": 4
+    },
+    {
+      "system": "CClF",
+      "charge": 0,
+      "geometry_sha256": "7594886f86276520704f1e96da7328fe05d05a045b54678756df4e2a26571b08",
+      "localization_sweeps": 5,
+      "localization_converged": true,
+      "density_error": 1.5543122344752192e-15,
+      "localized_n_candidates": 7
+    },
+    {
+      "system": "SiCl2",
+      "charge": 0,
+      "geometry_sha256": "ea6b785620b50919f9e44d2ccb3c7898c5e31d4bbb0ddf45f79073a2f9ad5fb1",
+      "localization_sweeps": 27,
+      "localization_converged": true,
+      "density_error": 1.1102230246251565e-15,
+      "localized_n_candidates": 7
+    },
+    {
+      "system": "HCCl",
+      "charge": 0,
+      "geometry_sha256": "49648a84850d0a76883349356e097eb45728a93a38cdf5bc73afef390d0f1daf",
+      "localization_sweeps": 4,
+      "localization_converged": true,
+      "density_error": 1.1102230246251565e-15,
+      "localized_n_candidates": 4
+    },
+    {
+      "system": "CF2",
+      "charge": 0,
+      "geometry_sha256": "f009009b7eb54af9c07cc921c4c38000e7675244cbadf9f11c9775e867456442",
+      "localization_sweeps": 5,
+      "localization_converged": true,
+      "density_error": 1.5543122344752192e-15,
+      "localized_n_candidates": 7,
+      "invariance": {
+        "phase_max_weight_difference": 0.0,
+        "rigid_frame_max_weight_difference": 3.7826735218571272e-06
+      }
+    },
+    {
+      "system": "CCl2",
+      "charge": 0,
+      "geometry_sha256": "a6eb4789ef8d68c17a4d303b41177ada049e5643dcad8a7202f88c2d65d18ffa",
+      "localization_sweeps": 5,
+      "localization_converged": true,
+      "density_error": 4.996003610813204e-16,
+      "localized_n_candidates": 7
+    },
+    {
+      "system": "HCF",
+      "charge": 0,
+      "geometry_sha256": "96d185fbf4d1de389f61223facda7adcf9561b0c99777180cbcc26fd8e2d6714",
+      "localization_sweeps": 4,
+      "localization_converged": true,
+      "density_error": 8.881784197001252e-16,
+      "localized_n_candidates": 4
+    }
+  ],
+  "rows": [
+    {
+      "system": "formamide",
+      "family": "npi",
+      "quest_state": "^1A''",
+      "reference_ev": 5.644,
+      "quest_record_index": 0,
+      "required_parities": {},
+      "assigned": true,
+      "root": 1,
+      "raw_ev": -1.209208236861168,
+      "corrected_ev": 5.336455753788857,
+      "error_ev": -0.30754424621114307,
+      "pi_pi_weight": 8.024172508268021e-30,
+      "automatic_eligible": true,
+      "acceptor_weight": 1.0,
+      "transition_parities": {
+        "sy": -1.0000000000000004
+      },
+      "automatic_corrected_ev": 5.336455753788857,
+      "two_channel_corrected_ev": 5.336455753788857,
+      "channel_weights_n_sigma_pi": [
+        1.0,
+        0.0,
+        8.024172508268021e-30
+      ],
+      "sigma_training_molecule": false,
+      "gap_ev": 5.021353568949936,
+      "hole_orbital_energy_ev": -11.096109196695439,
+      "particle_orbital_energy_ev": -6.0747556277455015,
+      "source_atomic_ipr": 0.5632564223403694,
+      "configuration_participation": 1.0142042564250338,
+      "required_shift_ev": 6.853208236861168,
+      "sigma_weight": 0.0,
+      "sigma_gap_moment_ev": 0.0,
+      "source_n_estimates": {
+        "0.75": 0.7686312566295534,
+        "0.8": 0.7686312566295534,
+        "0.85": 0.7686312566295534
+      },
+      "localization_converged": true
+    },
+    {
+      "system": "glyoxal",
+      "family": "npi",
+      "quest_state": "^1A_u",
+      "reference_ev": 2.877,
+      "quest_record_index": 0,
+      "required_parities": {
+        "inv": -1
+      },
+      "assigned": true,
+      "root": 1,
+      "raw_ev": -3.7718948732964677,
+      "corrected_ev": 2.773769117353558,
+      "error_ev": -0.10323088264644165,
+      "pi_pi_weight": 8.057312988031769e-26,
+      "automatic_eligible": true,
+      "acceptor_weight": 0.9999999999999999,
+      "transition_parities": {
+        "sz": -0.9999999999999987,
+        "inv": -0.9999999999999987
+      },
+      "automatic_corrected_ev": 2.773769117353558,
+      "two_channel_corrected_ev": 2.773769117353558,
+      "channel_weights_n_sigma_pi": [
+        1.0,
+        0.0,
+        8.057312988031769e-26
+      ],
+      "sigma_training_molecule": false,
+      "gap_ev": 1.9449661686705706,
+      "hole_orbital_energy_ev": -11.712390603030718,
+      "particle_orbital_energy_ev": -9.767424434360148,
+      "source_atomic_ipr": 0.2242503903833315,
+      "configuration_participation": 1.0638259583132468,
+      "required_shift_ev": 6.6488948732964674,
+      "sigma_weight": 0.0,
+      "sigma_gap_moment_ev": 0.0,
+      "source_n_estimates": {
+        "0.75": 0.6250347907591923,
+        "0.8": 0.6250347907591923,
+        "0.85": 0.6250347907591923
+      },
+      "localization_converged": true
+    },
+    {
+      "system": "methanimine",
+      "family": "npi",
+      "quest_state": "^1A''",
+      "reference_ev": 5.193,
+      "quest_record_index": 0,
+      "required_parities": {},
+      "assigned": true,
+      "root": 1,
+      "raw_ev": -2.326874473084597,
+      "corrected_ev": 4.218789517565427,
+      "error_ev": -0.9742104824345725,
+      "pi_pi_weight": 2.237493868633105e-30,
+      "automatic_eligible": true,
+      "acceptor_weight": 0.9999999999999999,
+      "transition_parities": {
+        "sy": -0.9999999999999996
+      },
+      "automatic_corrected_ev": 4.218789517565427,
+      "two_channel_corrected_ev": 4.218789517565429,
+      "channel_weights_n_sigma_pi": [
+        0.9999999999999999,
+        0.0,
+        2.237493868633105e-30
+      ],
+      "sigma_training_molecule": false,
+      "gap_ev": 3.527867069819217,
+      "hole_orbital_energy_ev": -10.642349175763725,
+      "particle_orbital_energy_ev": -7.114482105944505,
+      "source_atomic_ipr": 0.6006732963134296,
+      "configuration_participation": 1.0067934535865137,
+      "required_shift_ev": 7.519874473084597,
+      "sigma_weight": 0.0,
+      "sigma_gap_moment_ev": 0.0,
+      "source_n_estimates": {
+        "0.75": 0.7222350295549625,
+        "0.8": 0.7222350295549625,
+        "0.85": 0.7222350295549625
+      },
+      "localization_converged": true
+    },
+    {
+      "system": "nitrosomethane_1",
+      "family": "npi",
+      "quest_state": "^1A''",
+      "reference_ev": 1.952,
+      "quest_record_index": 0,
+      "required_parities": {},
+      "assigned": true,
+      "root": 1,
+      "raw_ev": -5.230706113978289,
+      "corrected_ev": 1.3149578766717374,
+      "error_ev": -0.6370421233282626,
+      "pi_pi_weight": 3.0159580412114813e-30,
+      "automatic_eligible": true,
+      "acceptor_weight": 0.9998526860738332,
+      "transition_parities": {
+        "sy": -1.0000000000000029
+      },
+      "automatic_corrected_ev": 1.3149578766717374,
+      "two_channel_corrected_ev": 1.3149578766717374,
+      "channel_weights_n_sigma_pi": [
+        1.0,
+        0.0,
+        3.0159580412114813e-30
+      ],
+      "sigma_training_molecule": false,
+      "gap_ev": 1.2845378735912958,
+      "hole_orbital_energy_ev": -10.45402570716915,
+      "particle_orbital_energy_ev": -9.169487833577854,
+      "source_atomic_ipr": 0.3962532153560067,
+      "configuration_participation": 1.0109727714878738,
+      "required_shift_ev": 7.182706113978289,
+      "sigma_weight": 0.0,
+      "sigma_gap_moment_ev": 0.0,
+      "source_n_estimates": {
+        "0.75": 0.8319179561876104,
+        "0.8": 0.8319179561876104,
+        "0.85": 0.8319179561876104
+      },
+      "localization_converged": true
+    },
+    {
+      "system": "pyridine",
+      "family": "npi",
+      "quest_state": "^1B_1",
+      "reference_ev": 4.959000000000001,
+      "quest_record_index": 0,
+      "required_parities": {
+        "sy": 1
+      },
+      "assigned": true,
+      "root": 1,
+      "raw_ev": -2.008276986951124,
+      "corrected_ev": 4.537387003698902,
+      "error_ev": -0.42161299630109905,
+      "pi_pi_weight": 2.698087146005428e-29,
+      "automatic_eligible": true,
+      "acceptor_weight": 1.0,
+      "transition_parities": {
+        "sx": -1.0000000000000036,
+        "sy": 1.0000000000000036
+      },
+      "automatic_corrected_ev": 4.537387003698902,
+      "two_channel_corrected_ev": 4.537387003698902,
+      "channel_weights_n_sigma_pi": [
+        1.0,
+        0.0,
+        2.698087146005428e-29
+      ],
+      "sigma_training_molecule": false,
+      "gap_ev": 3.2824907890230963,
+      "hole_orbital_energy_ev": -10.101725727122979,
+      "particle_orbital_energy_ev": -6.819234938099884,
+      "source_atomic_ipr": 0.5194682032190551,
+      "configuration_participation": 1.0550917138009712,
+      "required_shift_ev": 6.967276986951125,
+      "sigma_weight": 0.0,
+      "sigma_gap_moment_ev": 0.0,
+      "source_n_estimates": {
+        "0.75": 0.6911626614687653,
+        "0.8": 0.6911626614687653,
+        "0.85": 0.6911626614687653
+      },
+      "localization_converged": true
+    },
+    {
+      "system": "pyridine",
+      "family": "ppi",
+      "quest_state": "^1B_2",
+      "reference_ev": 5.133000000000001,
+      "quest_record_index": 1,
+      "required_parities": {
+        "sy": -1
+      },
+      "assigned": true,
+      "root": 3,
+      "raw_ev": -0.4904018066229715,
+      "corrected_ev": 4.897515204450385,
+      "error_ev": -0.235484795549616,
+      "pi_pi_weight": 0.9992106575006556,
+      "automatic_eligible": true,
+      "acceptor_weight": 0.9987054408755885,
+      "transition_parities": {
+        "sx": 1.0000000000000004,
+        "sy": -1.0000000000000004
+      },
+      "automatic_corrected_ev": 4.897515204450385,
+      "two_channel_corrected_ev": 4.896695552605347,
+      "channel_weights_n_sigma_pi": [
+        0.0,
+        0.0007893424993442813,
+        0.9992106575006556
+      ],
+      "sigma_training_molecule": false,
+      "gap_ev": 4.841614935150886,
+      "hole_orbital_energy_ev": -11.585143355282632,
+      "particle_orbital_energy_ev": -6.743528420131748,
+      "source_atomic_ipr": 0.2547333870027638,
+      "configuration_participation": 1.867542883763165,
+      "required_shift_ev": 5.623401806622972,
+      "sigma_weight": 0.0007893424993442813,
+      "sigma_gap_moment_ev": 0.012247968993944371,
+      "source_n_estimates": {
+        "0.75": 0.10752701029695673,
+        "0.8": 0.10752701029695673,
+        "0.85": 0.10752701029695673
+      },
+      "localization_converged": true
+    },
+    {
+      "system": "pyrazine",
+      "family": "npi",
+      "quest_state": "^1B_{3u}",
+      "reference_ev": 4.144,
+      "quest_record_index": 0,
+      "required_parities": {
+        "sy": 1,
+        "sz": 1
+      },
+      "assigned": true,
+      "root": 1,
+      "raw_ev": -3.007979878880328,
+      "corrected_ev": 3.5376841117696975,
+      "error_ev": -0.6063158882303026,
+      "pi_pi_weight": 3.389652144110244e-30,
+      "automatic_eligible": true,
+      "acceptor_weight": 1.0,
+      "transition_parities": {
+        "sx": -1.0000000000000027,
+        "sy": 1.0000000000000024,
+        "sz": 1.0000000000000027,
+        "inv": -1.0000000000000029
+      },
+      "automatic_corrected_ev": 3.5376841117696975,
+      "two_channel_corrected_ev": 3.5376841117696975,
+      "channel_weights_n_sigma_pi": [
+        1.0,
+        0.0,
+        3.389652144110244e-30
+      ],
+      "sigma_training_molecule": false,
+      "gap_ev": 2.2592211617670666,
+      "hole_orbital_energy_ev": -10.040901763272846,
+      "particle_orbital_energy_ev": -7.781680601505778,
+      "source_atomic_ipr": 0.2698485070101145,
+      "configuration_participation": 1.0241834327749662,
+      "required_shift_ev": 7.1519798788803275,
+      "sigma_weight": 0.0,
+      "sigma_gap_moment_ev": 0.0,
+      "source_n_estimates": {
+        "0.75": 0.6872825928695367,
+        "0.8": 0.6872825928695367,
+        "0.85": 0.6872825928695367
+      },
+      "localization_converged": false
+    },
+    {
+      "system": "pyrazine",
+      "family": "ppi",
+      "quest_state": "^1B_{2u}",
+      "reference_ev": 4.988,
+      "quest_record_index": 2,
+      "required_parities": {
+        "sy": -1,
+        "sz": 1
+      },
+      "assigned": true,
+      "root": 4,
+      "raw_ev": -0.7090242980612462,
+      "corrected_ev": 4.684002486046407,
+      "error_ev": -0.3039975139535933,
+      "pi_pi_weight": 0.9968857931529118,
+      "automatic_eligible": true,
+      "acceptor_weight": 0.9957686810300252,
+      "transition_parities": {
+        "sx": 1.0000000000000033,
+        "sy": -1.0000000000000033,
+        "sz": 1.0000000000000038,
+        "inv": -1.0000000000000038
+      },
+      "automatic_corrected_ev": 4.684002486046407,
+      "two_channel_corrected_ev": 4.680768699204615,
+      "channel_weights_n_sigma_pi": [
+        0.0,
+        0.003114206847088097,
+        0.9968857931529118
+      ],
+      "sigma_training_molecule": false,
+      "gap_ev": 4.585550542863312,
+      "hole_orbital_energy_ev": -12.163990208230425,
+      "particle_orbital_energy_ev": -7.578439665367111,
+      "source_atomic_ipr": 0.2553369328640716,
+      "configuration_participation": 1.5649285139645022,
+      "required_shift_ev": 5.697024298061247,
+      "sigma_weight": 0.003114206847088097,
+      "sigma_gap_moment_ev": 0.04741289228070798,
+      "source_n_estimates": {
+        "0.75": 0.19328187209994455,
+        "0.8": 0.19328187209994455,
+        "0.85": 0.19328187209994455
+      },
+      "localization_converged": false
+    },
+    {
+      "system": "pyrimidine",
+      "family": "npi",
+      "quest_state": "^1B_1",
+      "reference_ev": 4.451,
+      "quest_record_index": 0,
+      "required_parities": {
+        "sy": 1
+      },
+      "assigned": true,
+      "root": 1,
+      "raw_ev": -2.5167773494775205,
+      "corrected_ev": 4.028886641172504,
+      "error_ev": -0.42211335882749523,
+      "pi_pi_weight": 6.007743098606599e-29,
+      "automatic_eligible": true,
+      "acceptor_weight": 0.9999999999999999,
+      "transition_parities": {
+        "sx": -0.9999999999999981,
+        "sy": 0.9999999999999982
+      },
+      "automatic_corrected_ev": 4.028886641172504,
+      "two_channel_corrected_ev": 4.028886641172504,
+      "channel_weights_n_sigma_pi": [
+        1.0,
+        0.0,
+        6.007743098606599e-29
+      ],
+      "sigma_training_molecule": false,
+      "gap_ev": 2.730044399772325,
+      "hole_orbital_energy_ev": -10.271587640256215,
+      "particle_orbital_energy_ev": -7.54154324048389,
+      "source_atomic_ipr": 0.33546939120128233,
+      "configuration_participation": 1.0251699054268903,
+      "required_shift_ev": 6.967777349477521,
+      "sigma_weight": 0.0,
+      "sigma_gap_moment_ev": 0.0,
+      "source_n_estimates": {
+        "0.75": 0.7280742311736026,
+        "0.8": 0.7280742311736026,
+        "0.85": 0.7280742311736026
+      },
+      "localization_converged": true
+    },
+    {
+      "system": "pyrimidine",
+      "family": "ppi",
+      "quest_state": "^1B_2",
+      "reference_ev": 5.365,
+      "quest_record_index": 2,
+      "required_parities": {
+        "sy": -1
+      },
+      "assigned": true,
+      "root": 5,
+      "raw_ev": -0.4976848914754494,
+      "corrected_ev": 4.889887141824739,
+      "error_ev": -0.47511285817526083,
+      "pi_pi_weight": 0.9993676168255063,
+      "automatic_eligible": true,
+      "acceptor_weight": 0.9988492742356969,
+      "transition_parities": {
+        "sx": 1.000000000000001,
+        "sy": -1.000000000000001
+      },
+      "automatic_corrected_ev": 4.889887141824739,
+      "two_channel_corrected_ev": 4.889230476262989,
+      "channel_weights_n_sigma_pi": [
+        0.0,
+        0.0006323831744938593,
+        0.9993676168255063
+      ],
+      "sigma_training_molecule": false,
+      "gap_ev": 4.978532156623478,
+      "hole_orbital_energy_ev": -12.40916484307159,
+      "particle_orbital_energy_ev": -7.430632686448111,
+      "source_atomic_ipr": 0.25477905474208873,
+      "configuration_participation": 1.9067205768506266,
+      "required_shift_ev": 5.86268489147545,
+      "sigma_weight": 0.0006323831744938593,
+      "sigma_gap_moment_ev": 0.010571059262241337,
+      "source_n_estimates": {
+        "0.75": 0.2851279915830625,
+        "0.8": 0.2851279915830625,
+        "0.85": 0.2851279915830625
+      },
+      "localization_converged": true
+    },
+    {
+      "system": "furan",
+      "family": "ppi",
+      "quest_state": "^1B_2",
+      "reference_ev": 6.346,
+      "quest_record_index": 1,
+      "required_parities": {
+        "sy": -1
+      },
+      "assigned": true,
+      "root": 2,
+      "raw_ev": 0.9450496223334212,
+      "corrected_ev": 6.363041984666137,
+      "error_ev": 0.017041984666136933,
+      "pi_pi_weight": 0.985526857570711,
+      "automatic_eligible": true,
+      "acceptor_weight": 0.9755584255610462,
+      "transition_parities": {
+        "sx": 0.9999999999999971,
+        "sy": -0.9999999999999972
+      },
+      "automatic_corrected_ev": 6.363041984666137,
+      "two_channel_corrected_ev": 6.348013099352695,
+      "channel_weights_n_sigma_pi": [
+        0.0,
+        0.014473142429288785,
+        0.985526857570711
+      ],
+      "sigma_training_molecule": false,
+      "gap_ev": 5.377590113791495,
+      "hole_orbital_energy_ev": -10.912536434702888,
+      "particle_orbital_energy_ev": -5.534946320911395,
+      "source_atomic_ipr": 0.3050972697334783,
+      "configuration_participation": 1.0873469717372897,
+      "required_shift_ev": 5.400950377666579,
+      "sigma_weight": 0.014473142429288785,
+      "sigma_gap_moment_ev": 0.22661350913117786,
+      "source_n_estimates": {
+        "0.75": 0.11219650853743769,
+        "0.8": 0.11219650853743769,
+        "0.85": 0.11219650853743769
+      },
+      "localization_converged": true
+    },
+    {
+      "system": "thiophene",
+      "family": "ppi",
+      "quest_state": "^1A_1",
+      "reference_ev": 5.622,
+      "quest_record_index": 0,
+      "required_parities": {
+        "sy": 1
+      },
+      "assigned": true,
+      "root": 1,
+      "raw_ev": -0.2806127672523457,
+      "corrected_ev": 5.116770681861716,
+      "error_ev": -0.5052293181382836,
+      "pi_pi_weight": 0.9949035808157938,
+      "automatic_eligible": true,
+      "acceptor_weight": 0.9427961476944519,
+      "transition_parities": {
+        "sx": 0.9999999999999998,
+        "sy": 0.9999999999999998
+      },
+      "automatic_corrected_ev": 5.116770681861716,
+      "two_channel_corrected_ev": 5.111478569260538,
+      "channel_weights_n_sigma_pi": [
+        0.0,
+        0.005096419184206203,
+        0.9949035808157938
+      ],
+      "sigma_training_molecule": false,
+      "gap_ev": 4.637116267220481,
+      "hole_orbital_energy_ev": -10.870750416538186,
+      "particle_orbital_energy_ev": -6.233634149317706,
+      "source_atomic_ipr": 0.40303802240710473,
+      "configuration_participation": 1.4689022475379596,
+      "required_shift_ev": 5.902612767252346,
+      "sigma_weight": 0.005096419184206203,
+      "sigma_gap_moment_ev": 0.03405635221643671,
+      "source_n_estimates": {
+        "0.75": 0.10177112371416806,
+        "0.8": 0.10177112371416806,
+        "0.85": 0.10177112371416809
+      },
+      "localization_converged": true
+    },
+    {
+      "system": "cyclopentadiene",
+      "family": "ppi",
+      "quest_state": "^1B_2",
+      "reference_ev": 5.54,
+      "quest_record_index": 0,
+      "required_parities": {
+        "sy": -1
+      },
+      "assigned": true,
+      "root": 1,
+      "raw_ev": -0.08008133503674106,
+      "corrected_ev": 5.338484119532924,
+      "error_ev": -0.2015158804670758,
+      "pi_pi_weight": 0.9852661098426401,
+      "automatic_eligible": true,
+      "acceptor_weight": 0.9752878668447241,
+      "transition_parities": {
+        "sx": 1.0000000000000013,
+        "sy": -1.000000000000001
+      },
+      "automatic_corrected_ev": 5.338484119532924,
+      "two_channel_corrected_ev": 5.323184474243197,
+      "channel_weights_n_sigma_pi": [
+        0.0,
+        0.014733890157359805,
+        0.9852661098426401
+      ],
+      "sigma_training_molecule": false,
+      "gap_ev": 4.204427711181926,
+      "hole_orbital_energy_ev": -10.22198921324593,
+      "particle_orbital_energy_ev": -6.0175615020640025,
+      "source_atomic_ipr": 0.28209912262741893,
+      "configuration_participation": 1.0802133008258918,
+      "required_shift_ev": 5.620081335036741,
+      "sigma_weight": 0.014733890157359805,
+      "sigma_gap_moment_ev": 0.19649940765148316,
+      "source_n_estimates": {
+        "0.75": 0.0,
+        "0.8": 0.0,
+        "0.85": 0.0
+      },
+      "localization_converged": true
+    },
+    {
+      "system": "carbonyl_fluoride",
+      "family": "npi",
+      "quest_state": "^1A_2",
+      "reference_ev": 7.29,
+      "quest_record_index": 0,
+      "required_parities": {
+        "sy": -1
+      },
+      "assigned": true,
+      "root": 1,
+      "raw_ev": -0.36468252555325387,
+      "corrected_ev": 6.180981465096772,
+      "error_ev": -1.1090185349032282,
+      "pi_pi_weight": 3.537448720259164e-29,
+      "automatic_eligible": true,
+      "acceptor_weight": 1.0,
+      "transition_parities": {
+        "sx": -1.0000000000000004,
+        "sy": -1.0000000000000004
+      },
+      "automatic_corrected_ev": 6.180981465096772,
+      "two_channel_corrected_ev": 6.180981465096772,
+      "channel_weights_n_sigma_pi": [
+        1.0,
+        0.0,
+        3.537448720259164e-29
+      ],
+      "sigma_training_molecule": false,
+      "gap_ev": 6.122364169826686,
+      "hole_orbital_energy_ev": -14.671627359586179,
+      "particle_orbital_energy_ev": -8.549263189759492,
+      "source_atomic_ipr": 0.6393856494312044,
+      "configuration_participation": 1.0004981331347154,
+      "required_shift_ev": 7.654682525553254,
+      "sigma_weight": 0.0,
+      "sigma_gap_moment_ev": 0.0,
+      "source_n_estimates": {
+        "0.75": 0.8942556124330597,
+        "0.8": 0.8942556124330597,
+        "0.85": 0.8942556124330597
+      },
+      "localization_converged": true
+    },
+    {
+      "system": "formylfluoride",
+      "family": "npi",
+      "quest_state": "^1A''",
+      "reference_ev": 5.972,
+      "quest_record_index": 0,
+      "required_parities": {},
+      "assigned": true,
+      "root": 1,
+      "raw_ev": -1.5034635719965532,
+      "corrected_ev": 5.042200418653471,
+      "error_ev": -0.9297995813465292,
+      "pi_pi_weight": 2.4791070997014757e-29,
+      "automatic_eligible": true,
+      "acceptor_weight": 1.0,
+      "transition_parities": {
+        "sy": -1.0000000000000004
+      },
+      "automatic_corrected_ev": 5.042200418653471,
+      "two_channel_corrected_ev": 5.042200418653472,
+      "channel_weights_n_sigma_pi": [
+        0.9999999999999999,
+        0.0,
+        2.4791070997014757e-29
+      ],
+      "sigma_training_molecule": false,
+      "gap_ev": 4.897234171240944,
+      "hole_orbital_energy_ev": -13.2343394628195,
+      "particle_orbital_energy_ev": -8.337105291578556,
+      "source_atomic_ipr": 0.4398085262173127,
+      "configuration_participation": 1.0340578680824168,
+      "required_shift_ev": 7.475463571996554,
+      "sigma_weight": 0.0,
+      "sigma_gap_moment_ev": 0.0,
+      "source_n_estimates": {
+        "0.75": 0.7046735303126447,
+        "0.8": 0.7046735303126447,
+        "0.85": 0.7046735303126447
+      },
+      "localization_converged": true
+    },
+    {
+      "system": "thioformaldehyde_1",
+      "family": "npi",
+      "quest_state": "^1A_2",
+      "reference_ev": 2.207,
+      "quest_record_index": 0,
+      "required_parities": {
+        "sy": -1
+      },
+      "assigned": true,
+      "root": 1,
+      "raw_ev": -3.6321445594838986,
+      "corrected_ev": 2.913519431166127,
+      "error_ev": 0.7065194311661274,
+      "pi_pi_weight": 2.5632420409981157e-29,
+      "automatic_eligible": true,
+      "acceptor_weight": 1.0,
+      "transition_parities": {
+        "sx": -1.0000000000000029,
+        "sy": -1.0000000000000029
+      },
+      "automatic_corrected_ev": 2.913519431166127,
+      "two_channel_corrected_ev": 2.913519431166127,
+      "channel_weights_n_sigma_pi": [
+        1.0,
+        0.0,
+        2.5632420409981157e-29
+      ],
+      "sigma_training_molecule": false,
+      "gap_ev": 1.200597561574301,
+      "hole_orbital_energy_ev": -10.111347654707872,
+      "particle_orbital_energy_ev": -8.91075009313357,
+      "source_atomic_ipr": 0.8417482404052972,
+      "configuration_participation": 1.0003701531314921,
+      "required_shift_ev": 5.839144559483898,
+      "sigma_weight": 0.0,
+      "sigma_gap_moment_ev": 0.0,
+      "source_n_estimates": {
+        "0.75": 0.929135528045048,
+        "0.8": 0.929135528045048,
+        "0.85": 0.929135528045048
+      },
+      "localization_converged": true
+    },
+    {
+      "system": "thioformaldehyde_1",
+      "family": "ppi",
+      "quest_state": "^1A_1",
+      "reference_ev": 6.355,
+      "quest_record_index": 2,
+      "required_parities": {
+        "sy": 1
+      },
+      "assigned": true,
+      "root": 4,
+      "raw_ev": 0.5097456259467865,
+      "corrected_ev": 5.895927756866,
+      "error_ev": -0.45907224313400086,
+      "pi_pi_weight": 1.0,
+      "automatic_eligible": true,
+      "acceptor_weight": 0.8826481885773396,
+      "transition_parities": {
+        "sx": 0.9999999999999997,
+        "sy": 0.9999999999999997
+      },
+      "automatic_corrected_ev": 5.895927756866,
+      "two_channel_corrected_ev": 5.895927756866,
+      "channel_weights_n_sigma_pi": [
+        0.0,
+        2.2507013339672685e-27,
+        1.0
+      ],
+      "sigma_training_molecule": false,
+      "gap_ev": 4.530938919086361,
+      "hole_orbital_energy_ev": -12.611565091310041,
+      "particle_orbital_energy_ev": -8.080626172223678,
+      "source_atomic_ipr": 0.501207536794897,
+      "configuration_participation": 1.2937109416908055,
+      "required_shift_ev": 5.845254374053214,
+      "sigma_weight": 2.2507013339672685e-27,
+      "sigma_gap_moment_ev": 9.279469225022916e-28,
+      "source_n_estimates": {
+        "0.75": null,
+        "0.8": null,
+        "0.85": null
+      },
+      "localization_converged": true
+    },
+    {
+      "system": "thioacetone",
+      "family": "npi",
+      "quest_state": "^1A_2",
+      "reference_ev": 2.53,
+      "quest_record_index": 0,
+      "required_parities": {
+        "sy": -1
+      },
+      "assigned": true,
+      "root": 1,
+      "raw_ev": -3.0688057189919475,
+      "corrected_ev": 3.4768582716580783,
+      "error_ev": 0.9468582716580785,
+      "pi_pi_weight": 2.1152365496333133e-30,
+      "automatic_eligible": true,
+      "acceptor_weight": 0.9997899947785138,
+      "transition_parities": {
+        "sx": -0.9999999999999999,
+        "sy": -0.9999999999999998
+      },
+      "automatic_corrected_ev": 3.4768582716580783,
+      "two_channel_corrected_ev": 3.4768582716580783,
+      "channel_weights_n_sigma_pi": [
+        1.0,
+        0.0,
+        2.1152365496333133e-30
+      ],
+      "sigma_training_molecule": false,
+      "gap_ev": 1.6275161326908152,
+      "hole_orbital_energy_ev": -9.63578550055832,
+      "particle_orbital_energy_ev": -8.008269367867502,
+      "source_atomic_ipr": 0.8646534656034557,
+      "configuration_participation": 1.0005522378230338,
+      "required_shift_ev": 5.598805718991947,
+      "sigma_weight": 0.0,
+      "sigma_gap_moment_ev": 0.0,
+      "source_n_estimates": {
+        "0.75": 0.945826506277208,
+        "0.8": 0.945826506277208,
+        "0.85": 0.945826506277208
+      },
+      "localization_converged": true
+    },
+    {
+      "system": "thioacetone",
+      "family": "ppi",
+      "quest_state": "^1A_1",
+      "reference_ev": 5.8759999999999994,
+      "quest_record_index": 2,
+      "required_parities": {
+        "sy": 1
+      },
+      "assigned": true,
+      "root": 3,
+      "raw_ev": 0.04553339263971483,
+      "corrected_ev": 5.448483053420745,
+      "error_ev": -0.42751694657925476,
+      "pi_pi_weight": 0.9923710442491666,
+      "automatic_eligible": true,
+      "acceptor_weight": 0.9098609494155798,
+      "transition_parities": {
+        "sx": 1.000000000000001,
+        "sy": 1.0000000000000009
+      },
+      "automatic_corrected_ev": 5.448483053420745,
+      "two_channel_corrected_ev": 5.440561159360708,
+      "channel_weights_n_sigma_pi": [
+        0.0,
+        0.007628955750833651,
+        0.9923710442491666
+      ],
+      "sigma_training_molecule": false,
+      "gap_ev": 4.105056147039077,
+      "hole_orbital_energy_ev": -11.544464154863261,
+      "particle_orbital_energy_ev": -7.439408007824183,
+      "source_atomic_ipr": 0.4082054518143371,
+      "configuration_participation": 1.2840596676909046,
+      "required_shift_ev": 5.830466607360284,
+      "sigma_weight": 0.007628955750833651,
+      "sigma_gap_moment_ev": 0.04601768088217484,
+      "source_n_estimates": {
+        "0.75": 0.6834865919395952,
+        "0.8": 0.6834865919395952,
+        "0.85": 0.6834865919395952
+      },
+      "localization_converged": true
+    },
+    {
+      "system": "thioacrolein",
+      "family": "npi",
+      "quest_state": "^1A''",
+      "reference_ev": 2.104,
+      "quest_record_index": 0,
+      "required_parities": {},
+      "assigned": true,
+      "root": 1,
+      "raw_ev": -3.467299932935012,
+      "corrected_ev": 3.0783640577150138,
+      "error_ev": 0.9743640577150137,
+      "pi_pi_weight": 1.126759746623153e-29,
+      "automatic_eligible": true,
+      "acceptor_weight": 0.999999124946079,
+      "transition_parities": {
+        "sy": -0.999999999999999
+      },
+      "automatic_corrected_ev": 3.0783640577150138,
+      "two_channel_corrected_ev": 3.0783640577150138,
+      "channel_weights_n_sigma_pi": [
+        1.0,
+        0.0,
+        1.126759746623153e-29
+      ],
+      "sigma_training_molecule": false,
+      "gap_ev": 1.0299687509808506,
+      "hole_orbital_energy_ev": -9.849741640947903,
+      "particle_orbital_energy_ev": -8.81977288996705,
+      "source_atomic_ipr": 0.855310539217593,
+      "configuration_participation": 1.0447518898371368,
+      "required_shift_ev": 5.571299932935013,
+      "sigma_weight": 0.0,
+      "sigma_gap_moment_ev": 0.0,
+      "source_n_estimates": {
+        "0.75": 0.9375752773021389,
+        "0.8": 0.9375752773021389,
+        "0.85": 0.9375752773021389
+      },
+      "localization_converged": true
+    },
+    {
+      "system": "cyclopropene",
+      "family": "spi",
+      "quest_state": "^1B_1",
+      "reference_ev": 6.670999999999999,
+      "quest_record_index": 0,
+      "required_parities": {
+        "sy": 1
+      },
+      "assigned": true,
+      "root": 1,
+      "raw_ev": 0.42870428696408214,
+      "corrected_ev": 8.012766496029323,
+      "error_ev": 1.341766496029324,
+      "pi_pi_weight": 3.19246231899507e-28,
+      "automatic_eligible": true,
+      "acceptor_weight": 0.9999994096136394,
+      "transition_parities": {
+        "sx": -1.0000000000000009,
+        "sy": 1.0000000000000007
+      },
+      "automatic_corrected_ev": 8.012766496029323,
+      "two_channel_corrected_ev": 6.974368277614108,
+      "channel_weights_n_sigma_pi": [
+        0.0,
+        1.0,
+        3.19246231899507e-28
+      ],
+      "sigma_training_molecule": true,
+      "gap_ev": 5.544434849166963,
+      "hole_orbital_energy_ev": -11.215081258960613,
+      "particle_orbital_energy_ev": -5.670646409793651,
+      "source_atomic_ipr": 0.3671574933823831,
+      "configuration_participation": 1.0000083914268898,
+      "required_shift_ev": 6.242295713035917,
+      "sigma_weight": 1.0,
+      "sigma_gap_moment_ev": 0.5444348491669628,
+      "source_n_estimates": {
+        "0.75": 0.0,
+        "0.8": 0.0,
+        "0.85": 0.0
+      },
+      "localization_converged": true,
+      "chemical_family": "cyclic"
+    },
+    {
+      "system": "cyclopropene",
+      "family": "ppi",
+      "quest_state": "^1B_2",
+      "reference_ev": 6.728999999999999,
+      "quest_record_index": 1,
+      "required_parities": {
+        "sy": -1
+      },
+      "assigned": true,
+      "root": 2,
+      "raw_ev": 0.6529553656393781,
+      "corrected_ev": 6.071647638979173,
+      "error_ev": -0.6573523610208261,
+      "pi_pi_weight": 0.985208409346881,
+      "automatic_eligible": true,
+      "acceptor_weight": 0.9666772642131608,
+      "transition_parities": {
+        "sx": 1.0000000000000009,
+        "sy": -1.0000000000000009
+      },
+      "automatic_corrected_ev": 6.071647638979173,
+      "two_channel_corrected_ev": 6.056288077597447,
+      "channel_weights_n_sigma_pi": [
+        0.0,
+        0.014791590653119118,
+        0.985208409346881
+      ],
+      "sigma_training_molecule": true,
+      "gap_ev": 5.584929545146888,
+      "hole_orbital_energy_ev": -11.053211543512191,
+      "particle_orbital_energy_ev": -5.4682819983653035,
+      "source_atomic_ipr": 0.2689738965519497,
+      "configuration_participation": 1.4103435032315854,
+      "required_shift_ev": 6.076044634360621,
+      "sigma_weight": 0.014791590653119118,
+      "sigma_gap_moment_ev": 0.12244243170715989,
+      "source_n_estimates": {
+        "0.75": 0.0,
+        "0.8": 0.0,
+        "0.85": 0.0
+      },
+      "localization_converged": true
+    },
+    {
+      "system": "borole",
+      "family": "ppi",
+      "quest_state": "^1B_2",
+      "reference_ev": 2.773,
+      "quest_record_index": 0,
+      "required_parities": {
+        "sy": -1
+      },
+      "assigned": true,
+      "root": 1,
+      "raw_ev": -2.9866403720626953,
+      "corrected_ev": 2.4035736403273846,
+      "error_ev": -0.3694263596726155,
+      "pi_pi_weight": 0.998165558935196,
+      "automatic_eligible": false,
+      "acceptor_weight": 0.012787826030472113,
+      "transition_parities": {
+        "sx": 1.0000000000000004,
+        "sy": -1.0000000000000002
+      },
+      "automatic_corrected_ev": null,
+      "two_channel_corrected_ev": 2.4016687599939037,
+      "channel_weights_n_sigma_pi": [
+        0.0,
+        0.0018344410648041048,
+        0.998165558935196
+      ],
+      "sigma_training_molecule": true,
+      "gap_ev": 1.820573616672457,
+      "hole_orbital_energy_ev": -10.206248272906075,
+      "particle_orbital_energy_ev": -8.385674656233617,
+      "source_atomic_ipr": 0.26781455318853237,
+      "configuration_participation": 1.0332487681555387,
+      "required_shift_ev": 5.759640372062695,
+      "sigma_weight": 0.0018344410648041048,
+      "sigma_gap_moment_ev": 0.027740567400653577,
+      "source_n_estimates": {
+        "0.75": 0.0,
+        "0.8": 0.0,
+        "0.85": 0.0
+      },
+      "localization_converged": true
+    },
+    {
+      "system": "borole",
+      "family": "spi",
+      "quest_state": "^1A_2",
+      "reference_ev": 4.545,
+      "quest_record_index": 1,
+      "required_parities": {
+        "sy": -1
+      },
+      "assigned": true,
+      "root": 2,
+      "raw_ev": -1.8322761372367071,
+      "corrected_ev": 5.751786071828534,
+      "error_ev": 1.2067860718285344,
+      "pi_pi_weight": 7.81570912550039e-29,
+      "automatic_eligible": false,
+      "acceptor_weight": 0.0036983216909143033,
+      "transition_parities": {
+        "sx": -1.0000000000000018,
+        "sy": -1.0000000000000016
+      },
+      "automatic_corrected_ev": null,
+      "two_channel_corrected_ev": 4.713387853413319,
+      "channel_weights_n_sigma_pi": [
+        0.0,
+        0.9999999999999999,
+        7.81570912550039e-29
+      ],
+      "sigma_training_molecule": true,
+      "gap_ev": 2.6718636769799353,
+      "hole_orbital_energy_ev": -11.154769568079809,
+      "particle_orbital_energy_ev": -8.482905891099874,
+      "source_atomic_ipr": 0.22450867988512407,
+      "configuration_participation": 1.0077862559360877,
+      "required_shift_ev": 6.3772761372367075,
+      "sigma_weight": 0.9999999999999999,
+      "sigma_gap_moment_ev": -2.3281363230200647,
+      "source_n_estimates": {
+        "0.75": 0.0,
+        "0.8": 0.0,
+        "0.85": 0.0
+      },
+      "localization_converged": true,
+      "chemical_family": "cyclic"
+    },
+    {
+      "system": "borole",
+      "family": "spi",
+      "quest_state": "^1B_1",
+      "reference_ev": 4.863,
+      "quest_record_index": 2,
+      "required_parities": {
+        "sy": 1
+      },
+      "assigned": true,
+      "root": 3,
+      "raw_ev": -1.7706295882103351,
+      "corrected_ev": 5.813432620854908,
+      "error_ev": 0.9504326208549072,
+      "pi_pi_weight": 9.350326548646294e-30,
+      "automatic_eligible": false,
+      "acceptor_weight": 0.0037122282675290754,
+      "transition_parities": {
+        "sx": -0.9999999999999972,
+        "sy": 0.999999999999997
+      },
+      "automatic_corrected_ev": null,
+      "two_channel_corrected_ev": 4.775034402439691,
+      "channel_weights_n_sigma_pi": [
+        0.0,
+        1.0,
+        9.350326548646294e-30
+      ],
+      "sigma_training_molecule": true,
+      "gap_ev": 2.699871096079438,
+      "hole_orbital_energy_ev": -11.182659250387273,
+      "particle_orbital_energy_ev": -8.482788154307832,
+      "source_atomic_ipr": 0.16186507909464035,
+      "configuration_participation": 1.0125196879303966,
+      "required_shift_ev": 6.6336295882103355,
+      "sigma_weight": 1.0,
+      "sigma_gap_moment_ev": -2.3001289039205624,
+      "source_n_estimates": {
+        "0.75": 0.0,
+        "0.8": 0.0,
+        "0.85": 0.0
+      },
+      "localization_converged": true,
+      "chemical_family": "cyclic"
+    },
+    {
+      "system": "borole",
+      "family": "spi",
+      "root": 4,
+      "quest_state": "^1B_1",
+      "reference_ev": 6.123,
+      "metadata_type": "spi",
+      "source_type": "sigma -> pi* (primary-paper audit)",
+      "raw_ev": -1.1186087889365024,
+      "gap_ev": 3.4685469398463975,
+      "hole_orbital_energy_ev": -11.94552905025509,
+      "particle_orbital_energy_ev": -8.476982110408693,
+      "source_atomic_ipr": 0.14200515937552036,
+      "configuration_participation": 1.0255677864113073,
+      "required_shift_ev": 7.241608788936503,
+      "pi_pi_weight": 4.487626934210557e-29,
+      "sigma_weight": 1.0,
+      "sigma_gap_moment_ev": -1.5314530601536025,
+      "source_n_estimates": {
+        "0.75": 0.0,
+        "0.8": 0.0,
+        "0.85": 0.0
+      },
+      "localization_converged": true,
+      "chemical_family": "cyclic"
+    },
+    {
+      "system": "diazirine",
+      "family": "npi",
+      "quest_state": "^1B_1",
+      "reference_ev": 4.092999999999999,
+      "quest_record_index": 0,
+      "required_parities": {
+        "sx": 1
+      },
+      "assigned": true,
+      "root": 1,
+      "raw_ev": -3.2038122301356884,
+      "corrected_ev": 3.3418517605143374,
+      "error_ev": -0.7511482394856617,
+      "pi_pi_weight": 7.541223246763066e-20,
+      "automatic_eligible": true,
+      "acceptor_weight": 0.9999999199818973,
+      "transition_parities": {
+        "sx": 0.9999999999999981,
+        "sy": -0.9999999999999981
+      },
+      "automatic_corrected_ev": 3.3418517605143374,
+      "two_channel_corrected_ev": 3.3418517605143374,
+      "channel_weights_n_sigma_pi": [
+        1.0,
+        0.0,
+        7.541223246763066e-20
+      ],
+      "sigma_training_molecule": true,
+      "gap_ev": 2.8049206586366435,
+      "hole_orbital_energy_ev": -11.925225215780772,
+      "particle_orbital_energy_ev": -9.120304557144129,
+      "source_atomic_ipr": 0.3387308051264461,
+      "configuration_participation": 1.0056587876786305,
+      "required_shift_ev": 7.2968122301356875,
+      "sigma_weight": 0.0,
+      "sigma_gap_moment_ev": 0.0,
+      "source_n_estimates": {
+        "0.75": 0.35605500554504976,
+        "0.8": 0.35605500554504976,
+        "0.85": 0.35605500554504976
+      },
+      "localization_converged": true
+    },
+    {
+      "system": "diazirine",
+      "family": "spi",
+      "quest_state": "^1A_2",
+      "reference_ev": 7.271,
+      "quest_record_index": 1,
+      "required_parities": {
+        "sx": -1
+      },
+      "assigned": true,
+      "root": 2,
+      "raw_ev": -2.981153222298486,
+      "corrected_ev": 4.6029089867667565,
+      "error_ev": -2.6680910132332434,
+      "pi_pi_weight": 1.7434677323011125e-18,
+      "automatic_eligible": true,
+      "acceptor_weight": 1.0,
+      "transition_parities": {
+        "sx": -0.9999999999999989,
+        "sy": -0.9999999999999989
+      },
+      "automatic_corrected_ev": 4.6029089867667565,
+      "two_channel_corrected_ev": 3.56451076835154,
+      "channel_weights_n_sigma_pi": [
+        0.0,
+        1.0,
+        1.7434677323011125e-18
+      ],
+      "sigma_training_molecule": true,
+      "gap_ev": 3.285385240007931,
+      "hole_orbital_energy_ev": -12.405691098385194,
+      "particle_orbital_energy_ev": -9.120305858377263,
+      "source_atomic_ipr": 0.4975265228118332,
+      "configuration_participation": 1.0000480046860059,
+      "required_shift_ev": 10.252153222298485,
+      "sigma_weight": 1.0,
+      "sigma_gap_moment_ev": -1.7146147599920685,
+      "source_n_estimates": {
+        "0.75": 0.8381852463999444,
+        "0.8": 0.8381852463999444,
+        "0.85": 0.8381852463999444
+      },
+      "localization_converged": true,
+      "chemical_family": "cyclic"
+    },
+    {
+      "system": "pyridinium",
+      "family": "ppi",
+      "quest_state": "^1B_2",
+      "reference_ev": 5.17,
+      "quest_record_index": 0,
+      "required_parities": {
+        "sx": -1
+      },
+      "assigned": true,
+      "root": 3,
+      "raw_ev": -0.331876621004701,
+      "corrected_ev": 5.0632263944319575,
+      "error_ev": -0.10677360556804238,
+      "pi_pi_weight": 0.995941141372477,
+      "automatic_eligible": true,
+      "acceptor_weight": 0.9939550494349817,
+      "transition_parities": {
+        "sx": -0.9999999999999983,
+        "sy": 0.9999999999999983
+      },
+      "automatic_corrected_ev": 5.0632263944319575,
+      "two_channel_corrected_ev": 5.0590116828643374,
+      "channel_weights_n_sigma_pi": [
+        0.0,
+        0.004058858627523112,
+        0.995941141372477
+      ],
+      "sigma_training_molecule": true,
+      "gap_ev": 4.698221182105324,
+      "hole_orbital_energy_ev": -17.59024362317955,
+      "particle_orbital_energy_ev": -12.89202244107423,
+      "source_atomic_ipr": 0.26502103897615176,
+      "configuration_participation": 1.6938005795883762,
+      "required_shift_ev": 5.501876621004701,
+      "sigma_weight": 0.004058858627523112,
+      "sigma_gap_moment_ev": 0.06750796541645532,
+      "source_n_estimates": {
+        "0.75": 0.0,
+        "0.8": 0.0,
+        "0.85": 0.0
+      },
+      "localization_converged": true
+    },
+    {
+      "system": "pyridinium",
+      "family": "spi",
+      "quest_state": "^1B_1",
+      "reference_ev": 7.530000000000001,
+      "quest_record_index": 2,
+      "required_parities": {
+        "sx": 1
+      },
+      "assigned": true,
+      "root": 1,
+      "raw_ev": -0.4372448966875218,
+      "corrected_ev": 7.146817312377719,
+      "error_ev": -0.38318268762228236,
+      "pi_pi_weight": 6.581844676939092e-28,
+      "automatic_eligible": true,
+      "acceptor_weight": 1.0,
+      "transition_parities": {
+        "sx": 0.9999999999999947,
+        "sy": -0.9999999999999948
+      },
+      "automatic_corrected_ev": 7.146817312377719,
+      "two_channel_corrected_ev": 6.108419093962504,
+      "channel_weights_n_sigma_pi": [
+        0.0,
+        0.9999999999999999,
+        6.581844676939092e-28
+      ],
+      "sigma_training_molecule": true,
+      "gap_ev": 4.255580416999695,
+      "hole_orbital_energy_ev": -17.475590909897964,
+      "particle_orbital_energy_ev": -13.220010492898266,
+      "source_atomic_ipr": 0.13604782548714178,
+      "configuration_participation": 1.0204648113937418,
+      "required_shift_ev": 7.967244896687523,
+      "sigma_weight": 0.9999999999999999,
+      "sigma_gap_moment_ev": -0.7444195830003046,
+      "source_n_estimates": {
+        "0.75": 0.0,
+        "0.8": 0.0,
+        "0.85": 0.0
+      },
+      "localization_converged": true,
+      "chemical_family": "aromatic_cation"
+    },
+    {
+      "system": "pyridinium",
+      "family": "spi",
+      "quest_state": "^1A_2",
+      "reference_ev": 7.686,
+      "quest_record_index": 5,
+      "required_parities": {
+        "sx": -1
+      },
+      "assigned": true,
+      "root": 2,
+      "raw_ev": -0.3457736969224859,
+      "corrected_ev": 7.238288512142756,
+      "error_ev": -0.44771148785724435,
+      "pi_pi_weight": 4.942514562338363e-25,
+      "automatic_eligible": true,
+      "acceptor_weight": 1.0,
+      "transition_parities": {
+        "sx": -0.9999999999999958,
+        "sy": -0.9999999999999957
+      },
+      "automatic_corrected_ev": 7.238288512142756,
+      "two_channel_corrected_ev": 6.199890293727539,
+      "channel_weights_n_sigma_pi": [
+        0.0,
+        1.0,
+        4.942514562338363e-25
+      ],
+      "sigma_training_molecule": true,
+      "gap_ev": 4.325472503778644,
+      "hole_orbital_energy_ev": -17.5552636075608,
+      "particle_orbital_energy_ev": -13.229791103782153,
+      "source_atomic_ipr": 0.13588677117111464,
+      "configuration_participation": 1.0127977955043284,
+      "required_shift_ev": 8.031773696922485,
+      "sigma_weight": 1.0,
+      "sigma_gap_moment_ev": -0.6745274962213558,
+      "source_n_estimates": {
+        "0.75": 0.0,
+        "0.8": 0.0,
+        "0.85": 0.0
+      },
+      "localization_converged": true,
+      "chemical_family": "aromatic_cation"
+    },
+    {
+      "system": "HSiF",
+      "family": "spi",
+      "root": 1,
+      "quest_state": "^1A''",
+      "reference_ev": 3.059,
+      "raw_ev": -1.5064946592999753,
+      "corrected_ev": 6.077567549765266,
+      "error_ev": 3.018567549765266,
+      "pi_pi_weight": 2.2904095665103304e-29,
+      "channel_weights_n_sigma_pi": [
+        0.0,
+        1.0,
+        2.2904095665103304e-29
+      ],
+      "automatic_eligible": true,
+      "automatic_corrected_ev": 6.077567549765266,
+      "sigma_training_molecule": false,
+      "acceptor_weight": 0.9999973541887184,
+      "two_channel_corrected_ev": 5.03916933135005,
+      "gap_ev": 2.639383482973744,
+      "hole_orbital_energy_ev": -9.31878948241097,
+      "particle_orbital_energy_ev": -6.679405999437227,
+      "source_atomic_ipr": 0.6014201736399065,
+      "configuration_participation": 1.0334980990888445,
+      "required_shift_ev": 4.565494659299976,
+      "sigma_weight": 1.0,
+      "sigma_gap_moment_ev": -2.3606165170262563,
+      "source_n_estimates": {
+        "0.75": 0.5917127332246032,
+        "0.8": 0.5917127332246032,
+        "0.85": 0.5917127332246032
+      },
+      "localization_converged": true,
+      "chemical_family": "carbene_silylene"
+    },
+    {
+      "system": "CClF",
+      "family": "spi",
+      "root": 1,
+      "quest_state": "^1A''",
+      "reference_ev": 3.553,
+      "metadata_type": "nspi",
+      "source_type": "sigma -> pi* (primary-paper audit)",
+      "raw_ev": -3.2884250195266373,
+      "gap_ev": 2.2777189078055877,
+      "hole_orbital_energy_ev": -12.055898018916377,
+      "particle_orbital_energy_ev": -9.778179111110788,
+      "source_atomic_ipr": 0.4217474125240192,
+      "configuration_participation": 1.1203711662469993,
+      "required_shift_ev": 6.841425019526637,
+      "pi_pi_weight": 3.5193642808338624e-30,
+      "sigma_weight": 1.0,
+      "sigma_gap_moment_ev": -2.722281092194411,
+      "source_n_estimates": {
+        "0.75": 0.8405575591290063,
+        "0.8": 0.8405575591290063,
+        "0.85": 0.8405575591290061
+      },
+      "localization_converged": true,
+      "chemical_family": "carbene_silylene"
+    },
+    {
+      "system": "SiCl2",
+      "family": "spi",
+      "root": 1,
+      "quest_state": "^1B_1",
+      "reference_ev": 3.883,
+      "metadata_type": "nspi",
+      "source_type": "sigma -> pi* (primary-paper audit)",
+      "raw_ev": -1.226036771458223,
+      "gap_ev": 2.7314152138740124,
+      "hole_orbital_energy_ev": -10.472690519533582,
+      "particle_orbital_energy_ev": -7.741275305659569,
+      "source_atomic_ipr": 0.4132444669701315,
+      "configuration_participation": 1.0092276881132738,
+      "required_shift_ev": 5.109036771458223,
+      "pi_pi_weight": 3.224315300353323e-29,
+      "sigma_weight": 1.0,
+      "sigma_gap_moment_ev": -2.268584786125987,
+      "source_n_estimates": {
+        "0.75": 0.5617964249134851,
+        "0.8": 0.5617964249134851,
+        "0.85": 0.5617964249134851
+      },
+      "localization_converged": true,
+      "chemical_family": "carbene_silylene"
+    },
+    {
+      "system": "HCCl",
+      "family": "spi",
+      "root": 1,
+      "quest_state": "^1A''",
+      "reference_ev": 1.975,
+      "metadata_type": "nspi",
+      "source_type": "sigma -> pi* (primary-paper audit)",
+      "raw_ev": -3.855291418449556,
+      "gap_ev": 1.3284159513174276,
+      "hole_orbital_energy_ev": -10.834900307275845,
+      "particle_orbital_energy_ev": -9.506484355958417,
+      "source_atomic_ipr": 0.4490355868965006,
+      "configuration_participation": 1.0010153312144348,
+      "required_shift_ev": 5.830291418449557,
+      "pi_pi_weight": 7.213543955035553e-30,
+      "sigma_weight": 0.9999999999999999,
+      "sigma_gap_moment_ev": -3.6715840486825724,
+      "source_n_estimates": {
+        "0.75": 0.7897278747253114,
+        "0.8": 0.7897278747253114,
+        "0.85": 0.7897278747253113
+      },
+      "localization_converged": true,
+      "chemical_family": "carbene_silylene"
+    },
+    {
+      "system": "CF2",
+      "family": "spi",
+      "root": 1,
+      "quest_state": "^1B_1",
+      "reference_ev": 5.066,
+      "metadata_type": "nspi",
+      "source_type": "sigma -> pi* (primary-paper audit)",
+      "raw_ev": -3.4307175661970377,
+      "gap_ev": 2.690293794001475,
+      "hole_orbital_energy_ev": -12.655607066448011,
+      "particle_orbital_energy_ev": -9.965313272446537,
+      "source_atomic_ipr": 0.5126120894472582,
+      "configuration_participation": 1.0388946085664634,
+      "required_shift_ev": 8.496717566197038,
+      "pi_pi_weight": 1.0459740583967298e-30,
+      "sigma_weight": 0.9999999999999999,
+      "sigma_gap_moment_ev": -2.3097062059985247,
+      "source_n_estimates": {
+        "0.75": 0.9061459740881739,
+        "0.8": 0.9061459740881739,
+        "0.85": 0.9061459740881739
+      },
+      "localization_converged": true,
+      "chemical_family": "carbene_silylene"
+    },
+    {
+      "system": "CCl2",
+      "family": "spi",
+      "root": 1,
+      "quest_state": "^1B_1",
+      "reference_ev": 2.605,
+      "metadata_type": "nspi",
+      "source_type": "sigma -> pi* (primary-paper audit)",
+      "raw_ev": -3.1533936433651677,
+      "gap_ev": 1.886148830656993,
+      "hole_orbital_energy_ev": -11.457990414859987,
+      "particle_orbital_energy_ev": -9.571841584202993,
+      "source_atomic_ipr": 0.35521806791108884,
+      "configuration_participation": 1.0035397147028295,
+      "required_shift_ev": 5.758393643365167,
+      "pi_pi_weight": 1.0608778401436992e-29,
+      "sigma_weight": 1.0,
+      "sigma_gap_moment_ev": -3.113851169343007,
+      "source_n_estimates": {
+        "0.75": 0.7973366116898497,
+        "0.8": 0.7973366116898497,
+        "0.85": 0.7973366116898497
+      },
+      "localization_converged": true,
+      "chemical_family": "carbene_silylene"
+    },
+    {
+      "system": "HCF",
+      "family": "spi",
+      "root": 1,
+      "quest_state": "^1A''",
+      "reference_ev": 2.498,
+      "metadata_type": "nspi",
+      "source_type": "sigma -> pi* (primary-paper audit)",
+      "raw_ev": -4.302196736468641,
+      "gap_ev": 1.5886288985151689,
+      "hole_orbital_energy_ev": -11.55976233640896,
+      "particle_orbital_energy_ev": -9.971133437893794,
+      "source_atomic_ipr": 0.5500933736438296,
+      "configuration_participation": 1.0514288715623545,
+      "required_shift_ev": 6.800196736468641,
+      "pi_pi_weight": 2.7075944613262947e-29,
+      "sigma_weight": 1.0,
+      "sigma_gap_moment_ev": -3.411371101484831,
+      "source_n_estimates": {
+        "0.75": 0.7704954984843553,
+        "0.8": 0.7704954984843553,
+        "0.85": 0.7704954984843552
+      },
+      "localization_converged": true,
+      "chemical_family": "carbene_silylene"
+    }
+  ],
+  "sigma_correlations": {
+    "gap_ev": 0.2996849251953481,
+    "hole_orbital_energy_ev": -0.5843429044121249,
+    "particle_orbital_energy_ev": -0.5036574710925472,
+    "source_atomic_ipr": -0.16312136126410554,
+    "configuration_participation": -0.0020127549617539155
+  },
+  "sigma_fits": {
+    "constant": [
+      6.786032019851436,
+      0.0
+    ],
+    "affine": [
+      7.468603043332743,
+      0.31559483283311784
+    ]
+  },
+  "candidate_consistency": {
+    "gap_reference_change_max_energy_difference_ev": 1.7763568394002505e-15,
+    "constant_recovered_at_zero_slope": true
+  },
+  "leave_one_molecule_out": {
+    "constant": {
+      "count": 14,
+      "mae_ev": 1.180572719434608,
+      "rmse_ev": 1.5619603665652686,
+      "maximum_absolute_error_ev": 3.8127333226917526
+    },
+    "affine": {
+      "count": 14,
+      "mae_ev": 1.296143749236958,
+      "rmse_ev": 1.7171472477261374,
+      "maximum_absolute_error_ev": 3.712130906958671
+    },
+    "rows": [
+      {
+        "system": "CCl2",
+        "root": 1,
+        "held_out_group": "CCl2",
+        "constant_error_ev": 1.1304022141348988,
+        "affine_error_ev": 0.8574347460368088,
+        "constant_parameters": [
+          6.8887958575000665,
+          0.0
+        ],
+        "affine_parameters": [
+          7.42831426224099,
+          0.26092636694978594
+        ],
+        "training_molecules": [
+          "CClF",
+          "CF2",
+          "HCCl",
+          "HCF",
+          "HSiF",
+          "SiCl2",
+          "borole",
+          "cyclopropene",
+          "diazirine",
+          "pyridinium"
+        ]
+      },
+      {
+        "system": "CClF",
+        "root": 1,
+        "held_out_group": "CClF",
+        "constant_error_ev": -0.060932299642718846,
+        "affine_error_ev": -0.26118465279424496,
+        "constant_parameters": [
+          6.780492719883918,
+          0.0
+        ],
+        "affine_parameters": [
+          7.466046517636583,
+          0.3253911410706485
+        ],
+        "training_molecules": [
+          "CCl2",
+          "CF2",
+          "HCCl",
+          "HCF",
+          "HSiF",
+          "SiCl2",
+          "borole",
+          "cyclopropene",
+          "diazirine",
+          "pyridinium"
+        ]
+      },
+      {
+        "system": "CF2",
+        "root": 1,
+        "held_out_group": "CF2",
+        "constant_error_ev": -1.8817541009801606,
+        "affine_error_ev": -1.9358310072513039,
+        "constant_parameters": [
+          6.614963465216878,
+          0.0
+        ],
+        "affine_parameters": [
+          7.333850702457288,
+          0.33465907547206336
+        ],
+        "training_molecules": [
+          "CCl2",
+          "CClF",
+          "HCCl",
+          "HCF",
+          "HSiF",
+          "SiCl2",
+          "borole",
+          "cyclopropene",
+          "diazirine",
+          "pyridinium"
+        ]
+      },
+      {
+        "system": "HCCl",
+        "root": 1,
+        "held_out_group": "HCCl",
+        "constant_error_ev": 1.05131466154207,
+        "affine_error_ev": 0.6339606775794571,
+        "constant_parameters": [
+          6.881606079991627,
+          0.0
+        ],
+        "affine_parameters": [
+          7.387547271776492,
+          0.2514705270273662
+        ],
+        "training_molecules": [
+          "CCl2",
+          "CClF",
+          "CF2",
+          "HCF",
+          "HSiF",
+          "SiCl2",
+          "borole",
+          "cyclopropene",
+          "diazirine",
+          "pyridinium"
+        ]
+      },
+      {
+        "system": "HCF",
+        "root": 1,
+        "held_out_group": "HCF",
+        "constant_error_ev": -0.015581188278923186,
+        "affine_error_ev": -0.5073506288155087,
+        "constant_parameters": [
+          6.784615548189718,
+          0.0
+        ],
+        "affine_parameters": [
+          7.5143287949078506,
+          0.3580620961240647
+        ],
+        "training_molecules": [
+          "CCl2",
+          "CClF",
+          "CF2",
+          "HCCl",
+          "HSiF",
+          "SiCl2",
+          "borole",
+          "cyclopropene",
+          "diazirine",
+          "pyridinium"
+        ]
+      },
+      {
+        "system": "HSiF",
+        "root": 1,
+        "held_out_group": "HSiF",
+        "constant_error_ev": 2.4425910966066082,
+        "affine_error_ev": 2.3807907377055013,
+        "constant_parameters": [
+          7.008085755906584,
+          0.0
+        ],
+        "affine_parameters": [
+          7.616754434369873,
+          0.284022852728747
+        ],
+        "training_molecules": [
+          "CCl2",
+          "CClF",
+          "CF2",
+          "HCCl",
+          "HCF",
+          "SiCl2",
+          "borole",
+          "cyclopropene",
+          "diazirine",
+          "pyridinium"
+        ]
+      },
+      {
+        "system": "SiCl2",
+        "root": 1,
+        "held_out_group": "SiCl2",
+        "constant_error_ev": 1.8446947732325363,
+        "affine_error_ev": 1.8094668989914604,
+        "constant_parameters": [
+          6.9537315446907595,
+          0.0
+        ],
+        "affine_parameters": [
+          7.605348012999884,
+          0.30276335570561147
+        ],
+        "training_molecules": [
+          "CCl2",
+          "CClF",
+          "CF2",
+          "HCCl",
+          "HCF",
+          "HSiF",
+          "borole",
+          "cyclopropene",
+          "diazirine",
+          "pyridinium"
+        ]
+      },
+      {
+        "system": "borole",
+        "root": 2,
+        "held_out_group": "borole",
+        "constant_error_ev": 0.4122752674537562,
+        "affine_error_ev": 0.36436996977919467,
+        "constant_parameters": [
+          6.789551404690465,
+          0.0
+        ],
+        "affine_parameters": [
+          7.464124503447539,
+          0.31032478179561024
+        ],
+        "training_molecules": [
+          "CCl2",
+          "CClF",
+          "CF2",
+          "HCCl",
+          "HCF",
+          "HSiF",
+          "SiCl2",
+          "cyclopropene",
+          "diazirine",
+          "pyridinium"
+        ]
+      },
+      {
+        "system": "borole",
+        "root": 3,
+        "held_out_group": "borole",
+        "constant_error_ev": 0.15592181648012904,
+        "affine_error_ev": 0.11670791502627864,
+        "constant_parameters": [
+          6.789551404690465,
+          0.0
+        ],
+        "affine_parameters": [
+          7.464124503447539,
+          0.31032478179561024
+        ],
+        "training_molecules": [
+          "CCl2",
+          "CClF",
+          "CF2",
+          "HCCl",
+          "HCF",
+          "HSiF",
+          "SiCl2",
+          "cyclopropene",
+          "diazirine",
+          "pyridinium"
+        ]
+      },
+      {
+        "system": "borole",
+        "root": 4,
+        "held_out_group": "borole",
+        "constant_error_ev": -0.4520573842460385,
+        "affine_error_ev": -0.25273212221135033,
+        "constant_parameters": [
+          6.789551404690465,
+          0.0
+        ],
+        "affine_parameters": [
+          7.464124503447539,
+          0.31032478179561024
+        ],
+        "training_molecules": [
+          "CCl2",
+          "CClF",
+          "CF2",
+          "HCCl",
+          "HCF",
+          "HSiF",
+          "SiCl2",
+          "cyclopropene",
+          "diazirine",
+          "pyridinium"
+        ]
+      },
+      {
+        "system": "cyclopropene",
+        "root": 1,
+        "held_out_group": "cyclopropene",
+        "constant_error_ev": 0.5981099374970755,
+        "affine_error_ev": 3.3468699513058286,
+        "constant_parameters": [
+          6.840405650532992,
+          0.0
+        ],
+        "affine_parameters": [
+          9.086634680564107,
+          0.9230323601557837
+        ],
+        "training_molecules": [
+          "CCl2",
+          "CClF",
+          "CF2",
+          "HCCl",
+          "HCF",
+          "HSiF",
+          "SiCl2",
+          "borole",
+          "diazirine",
+          "pyridinium"
+        ]
+      },
+      {
+        "system": "diazirine",
+        "root": 2,
+        "held_out_group": "diazirine",
+        "constant_error_ev": -3.8127333226917526,
+        "affine_error_ev": -3.712130906958671,
+        "constant_parameters": [
+          6.439419899606733,
+          0.0
+        ],
+        "affine_parameters": [
+          6.88990060746791,
+          0.20405650312360168
+        ],
+        "training_molecules": [
+          "CCl2",
+          "CClF",
+          "CF2",
+          "HCCl",
+          "HCF",
+          "HSiF",
+          "SiCl2",
+          "borole",
+          "cyclopropene",
+          "pyridinium"
+        ]
+      },
+      {
+        "system": "pyridinium",
+        "root": 1,
+        "held_out_group": "pyridinium",
+        "constant_error_ev": -1.3025606045314424,
+        "affine_error_ev": -0.9590045258444899,
+        "constant_parameters": [
+          6.664684292156082,
+          0.0
+        ],
+        "affine_parameters": [
+          7.171792395115526,
+          0.21970408625376678
+        ],
+        "training_molecules": [
+          "CCl2",
+          "CClF",
+          "CF2",
+          "HCCl",
+          "HCF",
+          "HSiF",
+          "SiCl2",
+          "borole",
+          "cyclopropene",
+          "diazirine"
+        ]
+      },
+      {
+        "system": "pyridinium",
+        "root": 2,
+        "held_out_group": "pyridinium",
+        "constant_error_ev": -1.3670894047664044,
+        "affine_error_ev": -1.0081777490173147,
+        "constant_parameters": [
+          6.664684292156082,
+          0.0
+        ],
+        "affine_parameters": [
+          7.171792395115526,
+          0.21970408625376678
+        ],
+        "training_molecules": [
+          "CCl2",
+          "CClF",
+          "CF2",
+          "HCCl",
+          "HCF",
+          "HSiF",
+          "SiCl2",
+          "borole",
+          "cyclopropene",
+          "diazirine"
+        ]
+      }
+    ]
+  },
+  "leave_one_family_out": {
+    "constant": {
+      "count": 14,
+      "mae_ev": 1.4571579601181313,
+      "rmse_ev": 1.8393382068132162,
+      "maximum_absolute_error_ev": 3.827020083352205
+    },
+    "affine": {
+      "count": 14,
+      "mae_ev": 1.9853750998133763,
+      "rmse_ev": 2.4731744783896943,
+      "maximum_absolute_error_ev": 4.179667539876574
+    },
+    "rows": [
+      {
+        "system": "pyridinium",
+        "root": 1,
+        "held_out_group": "aromatic_cation",
+        "constant_error_ev": -1.3025606045314424,
+        "affine_error_ev": -0.9590045258444899,
+        "constant_parameters": [
+          6.664684292156082,
+          0.0
+        ],
+        "affine_parameters": [
+          7.171792395115526,
+          0.21970408625376678
+        ],
+        "training_molecules": [
+          "CCl2",
+          "CClF",
+          "CF2",
+          "HCCl",
+          "HCF",
+          "HSiF",
+          "SiCl2",
+          "borole",
+          "cyclopropene",
+          "diazirine"
+        ]
+      },
+      {
+        "system": "pyridinium",
+        "root": 2,
+        "held_out_group": "aromatic_cation",
+        "constant_error_ev": -1.3670894047664044,
+        "affine_error_ev": -1.0081777490173147,
+        "constant_parameters": [
+          6.664684292156082,
+          0.0
+        ],
+        "affine_parameters": [
+          7.171792395115526,
+          0.21970408625376678
+        ],
+        "training_molecules": [
+          "CCl2",
+          "CClF",
+          "CF2",
+          "HCCl",
+          "HCF",
+          "HSiF",
+          "SiCl2",
+          "borole",
+          "cyclopropene",
+          "diazirine"
+        ]
+      },
+      {
+        "system": "HSiF",
+        "root": 1,
+        "held_out_group": "carbene_silylene",
+        "constant_error_ev": 3.2457044416001715,
+        "affine_error_ev": 4.179667539876574,
+        "constant_parameters": [
+          7.811199100900147,
+          0.0
+        ],
+        "affine_parameters": [
+          7.14450919713924,
+          -0.678065662293045
+        ],
+        "training_molecules": [
+          "borole",
+          "cyclopropene",
+          "diazirine",
+          "pyridinium"
+        ]
+      },
+      {
+        "system": "CClF",
+        "root": 1,
+        "held_out_group": "carbene_silylene",
+        "constant_error_ev": 0.9697740813735098,
+        "affine_error_ev": 2.1489695093392402,
+        "constant_parameters": [
+          7.811199100900147,
+          0.0
+        ],
+        "affine_parameters": [
+          7.14450919713924,
+          -0.678065662293045
+        ],
+        "training_molecules": [
+          "borole",
+          "cyclopropene",
+          "diazirine",
+          "pyridinium"
+        ]
+      },
+      {
+        "system": "SiCl2",
+        "root": 1,
+        "held_out_group": "carbene_silylene",
+        "constant_error_ev": 2.702162329441924,
+        "affine_error_ev": 3.5737218711534604,
+        "constant_parameters": [
+          7.811199100900147,
+          0.0
+        ],
+        "affine_parameters": [
+          7.14450919713924,
+          -0.678065662293045
+        ],
+        "training_molecules": [
+          "borole",
+          "cyclopropene",
+          "diazirine",
+          "pyridinium"
+        ]
+      },
+      {
+        "system": "HCCl",
+        "root": 1,
+        "held_out_group": "carbene_silylene",
+        "constant_error_ev": 1.98090768245059,
+        "affine_error_ev": 3.803792848324211,
+        "constant_parameters": [
+          7.811199100900147,
+          0.0
+        ],
+        "affine_parameters": [
+          7.14450919713924,
+          -0.678065662293045
+        ],
+        "training_molecules": [
+          "borole",
+          "cyclopropene",
+          "diazirine",
+          "pyridinium"
+        ]
+      },
+      {
+        "system": "CF2",
+        "root": 1,
+        "held_out_group": "carbene_silylene",
+        "constant_error_ev": -0.6855184652968918,
+        "affine_error_ev": 0.21392409921494782,
+        "constant_parameters": [
+          7.811199100900147,
+          0.0
+        ],
+        "affine_parameters": [
+          7.14450919713924,
+          -0.678065662293045
+        ],
+        "training_molecules": [
+          "borole",
+          "cyclopropene",
+          "diazirine",
+          "pyridinium"
+        ]
+      },
+      {
+        "system": "CCl2",
+        "root": 1,
+        "held_out_group": "carbene_silylene",
+        "constant_error_ev": 2.0528054575349794,
+        "affine_error_ev": 3.4975111091966107,
+        "constant_parameters": [
+          7.811199100900147,
+          0.0
+        ],
+        "affine_parameters": [
+          7.14450919713924,
+          -0.678065662293045
+        ],
+        "training_molecules": [
+          "borole",
+          "cyclopropene",
+          "diazirine",
+          "pyridinium"
+        ]
+      },
+      {
+        "system": "HCF",
+        "root": 1,
+        "held_out_group": "carbene_silylene",
+        "constant_error_ev": 1.0110023644315058,
+        "affine_error_ev": 2.6574460659262655,
+        "constant_parameters": [
+          7.811199100900147,
+          0.0
+        ],
+        "affine_parameters": [
+          7.14450919713924,
+          -0.678065662293045
+        ],
+        "training_molecules": [
+          "borole",
+          "cyclopropene",
+          "diazirine",
+          "pyridinium"
+        ]
+      },
+      {
+        "system": "cyclopropene",
+        "root": 1,
+        "held_out_group": "cyclic",
+        "constant_error_ev": 0.182837425910364,
+        "affine_error_ev": 1.9354831939769692,
+        "constant_parameters": [
+          6.425133138946281,
+          0.0
+        ],
+        "affine_parameters": [
+          7.871490433289977,
+          0.5625805809300425
+        ],
+        "training_molecules": [
+          "CCl2",
+          "CClF",
+          "CF2",
+          "HCCl",
+          "HCF",
+          "HSiF",
+          "SiCl2",
+          "pyridinium"
+        ]
+      },
+      {
+        "system": "borole",
+        "root": 2,
+        "held_out_group": "cyclic",
+        "constant_error_ev": 0.04785700170957341,
+        "affine_error_ev": 0.1844500109643077,
+        "constant_parameters": [
+          6.425133138946281,
+          0.0
+        ],
+        "affine_parameters": [
+          7.871490433289977,
+          0.5625805809300425
+        ],
+        "training_molecules": [
+          "CCl2",
+          "CClF",
+          "CF2",
+          "HCCl",
+          "HCF",
+          "HSiF",
+          "SiCl2",
+          "pyridinium"
+        ]
+      },
+      {
+        "system": "borole",
+        "root": 3,
+        "held_out_group": "cyclic",
+        "constant_error_ev": -0.20849644926405464,
+        "affine_error_ev": -0.05614700990197097,
+        "constant_parameters": [
+          6.425133138946281,
+          0.0
+        ],
+        "affine_parameters": [
+          7.871490433289977,
+          0.5625805809300425
+        ],
+        "training_molecules": [
+          "CCl2",
+          "CClF",
+          "CF2",
+          "HCCl",
+          "HCF",
+          "HSiF",
+          "SiCl2",
+          "pyridinium"
+        ]
+      },
+      {
+        "system": "borole",
+        "root": 4,
+        "held_out_group": "cyclic",
+        "constant_error_ev": -0.8164756499902213,
+        "affine_error_ev": -0.2316841078948313,
+        "constant_parameters": [
+          6.425133138946281,
+          0.0
+        ],
+        "affine_parameters": [
+          7.871490433289977,
+          0.5625805809300425
+        ],
+        "training_molecules": [
+          "CCl2",
+          "CClF",
+          "CF2",
+          "HCCl",
+          "HCF",
+          "HSiF",
+          "SiCl2",
+          "pyridinium"
+        ]
+      },
+      {
+        "system": "diazirine",
+        "root": 2,
+        "held_out_group": "cyclic",
+        "constant_error_ev": -3.827020083352205,
+        "affine_error_ev": -3.3452717567560715,
+        "constant_parameters": [
+          6.425133138946281,
+          0.0
+        ],
+        "affine_parameters": [
+          7.871490433289977,
+          0.5625805809300425
+        ],
+        "training_molecules": [
+          "CCl2",
+          "CClF",
+          "CF2",
+          "HCCl",
+          "HCF",
+          "HSiF",
+          "SiCl2",
+          "pyridinium"
+        ]
+      }
+    ]
+  },
+  "gap_candidate_passes": false,
+  "source_assignment": {
+    "0.75": {
+      "count": 26,
+      "correct": 17,
+      "accuracy": 0.6538461538461539,
+      "misclassified": [
+        {
+          "system": "diazirine",
+          "root": 1,
+          "family": "npi",
+          "n_weight": 0.35605500554504976
+        },
+        {
+          "system": "diazirine",
+          "root": 2,
+          "family": "spi",
+          "n_weight": 0.8381852463999444
+        },
+        {
+          "system": "HSiF",
+          "root": 1,
+          "family": "spi",
+          "n_weight": 0.5917127332246032
+        },
+        {
+          "system": "CClF",
+          "root": 1,
+          "family": "spi",
+          "n_weight": 0.8405575591290063
+        },
+        {
+          "system": "SiCl2",
+          "root": 1,
+          "family": "spi",
+          "n_weight": 0.5617964249134851
+        },
+        {
+          "system": "HCCl",
+          "root": 1,
+          "family": "spi",
+          "n_weight": 0.7897278747253114
+        },
+        {
+          "system": "CF2",
+          "root": 1,
+          "family": "spi",
+          "n_weight": 0.9061459740881739
+        },
+        {
+          "system": "CCl2",
+          "root": 1,
+          "family": "spi",
+          "n_weight": 0.7973366116898497
+        },
+        {
+          "system": "HCF",
+          "root": 1,
+          "family": "spi",
+          "n_weight": 0.7704954984843553
+        }
+      ],
+      "declared_source_fixed_profile": {
+        "count": 26,
+        "mae_ev": 1.0436952448666525,
+        "rmse_ev": 1.274125324207781,
+        "maximum_absolute_error_ev": 3.018567549765266
+      },
+      "localized_source_fixed_profile": {
+        "count": 26,
+        "mae_ev": 0.8733702330594348,
+        "rmse_ev": 1.1882812726883927,
+        "maximum_absolute_error_ev": 3.5384610797968654
+      }
+    },
+    "0.8": {
+      "count": 26,
+      "correct": 17,
+      "accuracy": 0.6538461538461539,
+      "misclassified": [
+        {
+          "system": "diazirine",
+          "root": 1,
+          "family": "npi",
+          "n_weight": 0.35605500554504976
+        },
+        {
+          "system": "diazirine",
+          "root": 2,
+          "family": "spi",
+          "n_weight": 0.8381852463999444
+        },
+        {
+          "system": "HSiF",
+          "root": 1,
+          "family": "spi",
+          "n_weight": 0.5917127332246032
+        },
+        {
+          "system": "CClF",
+          "root": 1,
+          "family": "spi",
+          "n_weight": 0.8405575591290063
+        },
+        {
+          "system": "SiCl2",
+          "root": 1,
+          "family": "spi",
+          "n_weight": 0.5617964249134851
+        },
+        {
+          "system": "HCCl",
+          "root": 1,
+          "family": "spi",
+          "n_weight": 0.7897278747253114
+        },
+        {
+          "system": "CF2",
+          "root": 1,
+          "family": "spi",
+          "n_weight": 0.9061459740881739
+        },
+        {
+          "system": "CCl2",
+          "root": 1,
+          "family": "spi",
+          "n_weight": 0.7973366116898497
+        },
+        {
+          "system": "HCF",
+          "root": 1,
+          "family": "spi",
+          "n_weight": 0.7704954984843553
+        }
+      ],
+      "declared_source_fixed_profile": {
+        "count": 26,
+        "mae_ev": 1.0436952448666525,
+        "rmse_ev": 1.274125324207781,
+        "maximum_absolute_error_ev": 3.018567549765266
+      },
+      "localized_source_fixed_profile": {
+        "count": 26,
+        "mae_ev": 0.8733702330594348,
+        "rmse_ev": 1.1882812726883927,
+        "maximum_absolute_error_ev": 3.5384610797968654
+      }
+    },
+    "0.85": {
+      "count": 26,
+      "correct": 17,
+      "accuracy": 0.6538461538461539,
+      "misclassified": [
+        {
+          "system": "diazirine",
+          "root": 1,
+          "family": "npi",
+          "n_weight": 0.35605500554504976
+        },
+        {
+          "system": "diazirine",
+          "root": 2,
+          "family": "spi",
+          "n_weight": 0.8381852463999444
+        },
+        {
+          "system": "HSiF",
+          "root": 1,
+          "family": "spi",
+          "n_weight": 0.5917127332246032
+        },
+        {
+          "system": "CClF",
+          "root": 1,
+          "family": "spi",
+          "n_weight": 0.8405575591290061
+        },
+        {
+          "system": "SiCl2",
+          "root": 1,
+          "family": "spi",
+          "n_weight": 0.5617964249134851
+        },
+        {
+          "system": "HCCl",
+          "root": 1,
+          "family": "spi",
+          "n_weight": 0.7897278747253113
+        },
+        {
+          "system": "CF2",
+          "root": 1,
+          "family": "spi",
+          "n_weight": 0.9061459740881739
+        },
+        {
+          "system": "CCl2",
+          "root": 1,
+          "family": "spi",
+          "n_weight": 0.7973366116898497
+        },
+        {
+          "system": "HCF",
+          "root": 1,
+          "family": "spi",
+          "n_weight": 0.7704954984843552
+        }
+      ],
+      "declared_source_fixed_profile": {
+        "count": 26,
+        "mae_ev": 1.0436952448666525,
+        "rmse_ev": 1.274125324207781,
+        "maximum_absolute_error_ev": 3.018567549765266
+      },
+      "localized_source_fixed_profile": {
+        "count": 26,
+        "mae_ev": 0.8733702330594345,
+        "rmse_ev": 1.1882812726883927,
+        "maximum_absolute_error_ev": 3.5384610797968654
+      }
+    }
+  }
+}

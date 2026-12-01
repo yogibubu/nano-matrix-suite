@@ -1,0 +1,53 @@
+{
+  "schema": "matrix.keymaker.protocol_manifest.v1",
+  "manifest_version": "1.0.0",
+  "status": "approved",
+  "owner_operation": "trinity",
+  "entrypoint": "KEYMAKER",
+  "calculation_protocol": "spectroscopy.variational.v1",
+  "routes": [],
+  "change_policy": "new_version_and_explicit_approval",
+  "protocol_id": "trinity-nonpolynomial-kinetic.v1",
+  "title": "Common exact nonpolynomial rovibrational kinetic producer",
+  "summary": "Freeze one acquired molecular model and qualify its exact finite-SOP kinetic metric, measure, body frame and common PDVCI/tensor interfaces before any molecular intensity claim.",
+  "aliases": [
+    "trinity_exact_nonpolynomial_kinetic"
+  ],
+  "dependencies": [
+    "dvr-sparse-analytic-fit.v1",
+    "dvr-eckart-coordinate-jet.v1",
+    "trinity-reference-consistent-composite-field.v1"
+  ],
+  "inputs": [
+    {
+      "name": "frozen_request",
+      "schema": "matrix.trinity.nonpolynomial_kinetic_plan_request.v1",
+      "required": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "frozen_plan",
+      "schema": "matrix.trinity.nonpolynomial_kinetic_plan.v1",
+      "required": true
+    }
+  ],
+  "gates": [
+    "Freeze geometry, atom order, isotopologue masses, coordinate normalization and units, body frame, complete PES/DMS and acquisition contents by SHA256 before numerical production.",
+    "Use matrix_trinity.polyspherical_kinetic as the common nonpolynomial kinetic owner. PDVCI and tensor variational solution are distinct backends and must be identified explicitly. Never describe the tensor backend as a completed PDVCI cycle.",
+    "The finite-SOP metric, physical volume and weak derivatives retain all nonpolynomial dependence. Check all vibration, Coriolis and rotation blocks against an independent Cartesian covariant-metric inversion, inverse Jacobian and volume tests; no replacement by G-double-prime.",
+    "Keep the actual source force and complete F0 through F4 pullback, including F1 times the fourth map derivative; jointly transport potential, scalar measure, dipole and rotational wavefunctions. A frame change is not a new H31 interaction.",
+    "Never add a second density scalar or an effective H31 correction to the full kinetic operator. Local Watson/HW/H31 perturbative definitions stay in their declared frame and contact stage.",
+    "Use only the already acquired analytic PES/DMS. An inadequate field does not authorize additional QM or electronic quadrature nodes.",
+    "Frozen finite control ladders, maximum stage budget and verified checkpoint resumption are mandatory; never restart completed electronic or numerical work, and never use unbounded parameter or stochastic whole-matrix searches.",
+    "Only verified Oracle or MAC-STUDIO execute numerical production. Local orchestration and read-only provenance inspection are permitted.",
+    "Kinetic algebra qualification, an MPO basis generator or a small finite-space operator test never imply molecular spectral convergence; candidate operators with unmet compression bounds remain candidate basis generators.",
+    "Changing physical assumptions, numerical acceptance gates or this manifest requires a new approved version, catalog update and explicit user approval."
+  ],
+  "implementation": {
+    "owner_api": "matrix_trinity.rovibrational_protocol",
+    "action": "freeze_native_kinetic_plan"
+  },
+  "coordinate_policy": "One content-identified molecular model. Use a regular spanning-tree bond-fixed chart or its independent logarithmic reparametrizations; transport to the declared normal/Eckart frame consistently. Local differentiated Eckart jets use the registered origin-only analytic owner.",
+  "backend_policy": "No implicit jobs. Plan creation is lightweight. Numerical work is remote, finite-budget and checkpointed; declared project runtime dependencies may be provisioned in an isolated task environment without changing pinned project versions."
+}

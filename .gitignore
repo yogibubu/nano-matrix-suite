@@ -1,0 +1,122 @@
+# Python
+__pycache__/
+*.py[cod]
+packages/matrix-geomlearn/src/matrix_geomlearn/models/
+packages/matrix-zaff/src/matrix_zaff/data/gfnff_reference_v671.npz
+*.pyo
+*.pyd
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+
+# OS/editor
+.DS_Store
+.vscode/
+.idea/
+
+# Build artifacts
+build/
+!/tools/build/
+!/tools/build/**
+dist/
+.external/
+/benchmarks/**
+!/benchmarks/**/
+!/benchmarks/**/*.py
+!/benchmarks/**/*.sh
+!/benchmarks/**/README.md
+!/benchmarks/trinity_esalci_glycine_d3bj/quartic_reference_branch_c1.json
+!/benchmarks/trinity_esalci_glycine_d3bj/quartic_reference_branch_c1_points.npz
+!/benchmarks/trinity_esalci_glycine_d3bj/comparison_c1_corrected.json
+!/benchmarks/trinity_esalci_glycine_d3bj/torsion_bath_anharmonic.json
+!/benchmarks/trinity_esalci_glycine_d3bj/literature_harmonic_transfer.json
+!/benchmarks/trinity_esalci_glycine_d3bj/mode10_c1_audit.json
+!/benchmarks/trinity_esalci_acetic_uracil_d3bj/acetic_acid/punch_checkpoint_validation.json
+!/benchmarks/performance/*_baselines.json
+# Compact, machine-readable qualification corpus used by the frozen Hessian
+# regression tests.  Keeping it in Git makes source bundles and clean release
+# checkouts self-contained; large raw quantum-chemistry outputs remain ignored.
+!/benchmarks/xtb_hessian_b3lyp_comparison/**/*.json
+/output/
+/bibliography/**
+!/bibliography/README.md
+!/bibliography/*.bib
+/working/
+
+# Large scientific corpora belong in a GitHub release asset, never in Git.
+*.fchk
+!tests/fixtures/gf/h2o.fchk
+*.chk
+*.gbw
+*.hess
+
+# LaTeX build products
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+
+# Runtime outputs
+/.runs/
+tmp/
+work/
+working/
+projects/
+/runs/
+/one-link-jobs/
+/keymaker-jobs/
+fort.[0-9]*
+archives/freezes/
+data/lcb25/
+
+# Dated remote Gaussian work directories are reproducible runtime artifacts.
+/benchmarks/zaff/glycine_anharmonic/qm/gaussian_anharm/[0-9]*/
+
+# Local historical source drops retained only for private comparison
+/msr_legacy/
+/subrepos/
+
+# Scientific regression fixtures kept in git even when they include logs.
+!tests/fixtures/test_molecules/**/*.log
+!benchmarks/zaff/glycine_anharmonic/qm/reference/glycine_ii_opt_freq.log
+!tests/fixtures/test_molecules/**/*.out
+!tests/fixtures/qm_properties/**/*.log
+!tests/fixtures/qm_properties/**/*.out
+!tests/fixtures/gaussian_rovib/**/*.log
+!examples/gaussian_readallgic/**/*.log
+
+# Frozen publication outputs for the SMITH ring-coordinate study.
+!benchmarks/smith/ring_qm_gate/results/*.out
+!benchmarks/smith/ring_qm_gate/stationary_opt_results/*.log
+!benchmarks/smith/ring_qm_gate/stationary_results/*.log
+# Local runtime event/state artifacts.
+state/
+
+# Reproducible LOCK/ORACLE scan work directories. Keep the tracked manifests,
+# reference xyzin files and reduced qualification artifacts; raw point jobs
+# remain local or in the checksummed scientific-data archive.
+/examples/lock/dmtp_pi_qm/grid9/q_*/
+/examples/lock/dmtp_pi_qm/grid9_raw/q_*/
+/examples/lock/dmtp_pi_qm/grid9_tight/q_*/
+/examples/lock/dmtp_pi_qm/smith_pilot/q_*/
+/examples/lock/dmtp_pi_qm/scan9/
+
+# Python build and audit bytecode is never a source artifact.
+__pycache__/
+*.pyc
+
+# Canonical local Python runtime link.
+/.venv

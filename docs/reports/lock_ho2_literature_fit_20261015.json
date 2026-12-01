@@ -1,0 +1,332 @@
+{
+  "schema": "matrix.lock.spectral_fit_result.v1",
+  "status": "converged",
+  "success": true,
+  "optimizer": {
+    "method": "scipy.optimize.least_squares/trf",
+    "jacobian": "compiled Hellmann-Feynman",
+    "loss": "linear",
+    "message": "Both `ftol` and `xtol` termination conditions are satisfied.",
+    "function_evaluations": 5,
+    "jacobian_evaluations": 5,
+    "hamiltonian_evaluations": 5,
+    "state_tracking": "overlap"
+  },
+  "weighting": "(calculated-observed)/experimental_sigma times sqrt(line_weight)",
+  "fixed_parameter_policy": "parameters absent from variables retain the supplied model or theoretical value",
+  "prior_policy": "Gaussian priors are appended as pseudo-observations; data and augmented ranks are reported separately",
+  "variables": [
+    {
+      "name": "epsilon_iso",
+      "value": -16662.283805395917,
+      "standard_error": 0.0444365081887229,
+      "initial": -16500.0,
+      "scale": 100.0,
+      "lower": -20000.0,
+      "upper": -14000.0,
+      "active_bound": null,
+      "targets": [
+        {
+          "path": "electron.isotropic_spin_rotation_MHz",
+          "factor": 1.0,
+          "offset": 0.0
+        }
+      ]
+    },
+    {
+      "name": "a_F_H",
+      "value": -27.59078784896725,
+      "standard_error": 0.09102698923516483,
+      "initial": -25.0,
+      "scale": 10.0,
+      "lower": -100.0,
+      "upper": 100.0,
+      "active_bound": null,
+      "targets": [
+        {
+          "path": "nucleus:H.fermi_contact_MHz",
+          "factor": 1.0,
+          "offset": 0.0
+        }
+      ]
+    },
+    {
+      "name": "T_aa_H",
+      "value": -7.9598618926957885,
+      "standard_error": 0.25995163164064317,
+      "initial": -7.0,
+      "scale": 10.0,
+      "lower": -50.0,
+      "upper": 50.0,
+      "active_bound": null,
+      "targets": [
+        {
+          "path": "nucleus:H.electron_nuclear_dipolar_tensor_MHz.aa",
+          "factor": 1.0,
+          "offset": 0.0
+        }
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "label": "HO2-1",
+      "dataset": "default",
+      "kind": "transition",
+      "observed_MHz": 65070.85,
+      "uncertainty_MHz": 0.08,
+      "weight": 1.0,
+      "calculated_MHz": 65070.901375396716,
+      "calculated_standard_uncertainty_MHz": 0.04465065172762017,
+      "calculated_minus_observed_MHz": 0.051375396717048716,
+      "standardized_residual": 0.642192458963109,
+      "outlier": false,
+      "blend_components": 1
+    },
+    {
+      "label": "HO2-2",
+      "dataset": "default",
+      "kind": "transition",
+      "observed_MHz": 65081.82,
+      "uncertainty_MHz": 0.04,
+      "weight": 1.0,
+      "calculated_MHz": 65081.82283399852,
+      "calculated_standard_uncertainty_MHz": 0.02486842100617777,
+      "calculated_minus_observed_MHz": 0.0028339985219645314,
+      "standardized_residual": 0.07084996304911328,
+      "outlier": false,
+      "blend_components": 1
+    },
+    {
+      "label": "HO2-3",
+      "dataset": "default",
+      "kind": "transition",
+      "observed_MHz": 65098.44,
+      "uncertainty_MHz": 0.09,
+      "weight": 1.0,
+      "calculated_MHz": 65098.49216324569,
+      "calculated_standard_uncertainty_MHz": 0.06019501839115608,
+      "calculated_minus_observed_MHz": 0.05216324568755226,
+      "standardized_residual": 0.5795916187505807,
+      "outlier": false,
+      "blend_components": 1
+    },
+    {
+      "label": "HO2-4",
+      "dataset": "default",
+      "kind": "transition",
+      "observed_MHz": 65373.03,
+      "uncertainty_MHz": 0.1,
+      "weight": 1.0,
+      "calculated_MHz": 65373.05570158307,
+      "calculated_standard_uncertainty_MHz": 0.073290247143761,
+      "calculated_minus_observed_MHz": 0.025701583072077483,
+      "standardized_residual": 0.25701583072077483,
+      "outlier": false,
+      "blend_components": 1
+    },
+    {
+      "label": "HO2-5",
+      "dataset": "default",
+      "kind": "transition",
+      "observed_MHz": 65396.15,
+      "uncertainty_MHz": 0.1,
+      "weight": 1.0,
+      "calculated_MHz": 65396.18867300252,
+      "calculated_standard_uncertainty_MHz": 0.09213485607090972,
+      "calculated_minus_observed_MHz": 0.03867300252022687,
+      "standardized_residual": 0.38673002520226873,
+      "outlier": false,
+      "blend_components": 1
+    },
+    {
+      "label": "HO2-6",
+      "dataset": "default",
+      "kind": "transition",
+      "observed_MHz": 65400.63,
+      "uncertainty_MHz": 0.1,
+      "weight": 1.0,
+      "calculated_MHz": 65400.646489432045,
+      "calculated_standard_uncertainty_MHz": 0.0684540655840758,
+      "calculated_minus_observed_MHz": 0.01648943204781972,
+      "standardized_residual": 0.1648943204781972,
+      "outlier": false,
+      "blend_components": 1
+    }
+  ],
+  "metrics": {
+    "observation_count": 6,
+    "free_parameter_count": 3,
+    "prior_count": 0,
+    "chi_square": 0.9961647026990674,
+    "degrees_of_freedom": 3,
+    "reduced_chi_square": 0.33205490089968914,
+    "weighted_rms": 0.4074646615963703,
+    "rms_residual_MHz": 0.03604751725550738,
+    "maximum_absolute_residual_MHz": 0.05216324568755226,
+    "outlier_threshold": 4.0,
+    "outlier_count": 0
+  },
+  "identifiability": {
+    "identifiable_from_data": true,
+    "identifiable_with_priors": true,
+    "data": {
+      "rank": 3,
+      "column_count": 3,
+      "singular_values_scaled": [
+        2289.1579642488914,
+        110.01145041189042,
+        38.461912838729
+      ],
+      "rank_rcond": 1e-10,
+      "condition_number_scaled": 59.51752773834579
+    },
+    "augmented": {
+      "rank": 3,
+      "column_count": 3,
+      "singular_values_scaled": [
+        2289.1579642488914,
+        110.01145041189042,
+        38.461912838729
+      ],
+      "rank_rcond": 1e-10,
+      "condition_number_scaled": 59.51752773834579
+    },
+    "high_correlations": []
+  },
+  "covariance": [
+    [
+      0.001974603260006437,
+      0.0005507257308019442,
+      -0.0014911314880086011
+    ],
+    [
+      0.0005507257308019435,
+      0.008285912769218815,
+      -0.0011805977623296612
+    ],
+    [
+      -0.001491131488008601,
+      -0.001180597762329667,
+      0.06757485079263263
+    ]
+  ],
+  "correlation": [
+    [
+      1.0,
+      0.13615238853165948,
+      -0.12908728558957636
+    ],
+    [
+      0.13615238853165934,
+      1.0,
+      -0.04989295534377507
+    ],
+    [
+      -0.12908728558957633,
+      -0.049892955343775316,
+      1.0
+    ]
+  ],
+  "covariance_note": "local linearized covariance for absolute experimental sigmas; robust-loss covariance is approximate",
+  "fitted_rotor": {
+    "A_MHz": 610273.2506,
+    "B_MHz": 33517.7948,
+    "C_MHz": 31667.6764,
+    "quartic_MHz": [
+      -0.116908,
+      -3.44572,
+      -123.5906,
+      -0.0061391,
+      -2.0062
+    ],
+    "sextic_MHz": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "reduction": "A",
+    "representation": "Ir"
+  },
+  "fitted_spin_hyperfine": {
+    "schema": "matrix.lock.spin_hyperfine.v1",
+    "tensor_frame": "body-fixed a,b,c",
+    "coupling_tree": "N+S=J; sequential-nuclear-spins=I; J+I=F",
+    "electron": {
+      "two_S": 1,
+      "isotropic_spin_rotation_MHz": -16662.283805395917,
+      "anisotropic_spin_rotation_tensor_MHz": [
+        -32910.244,
+        16239.181,
+        16671.063,
+        -194.2,
+        0.0,
+        0.0
+      ],
+      "zero_field_splitting_tensor_MHz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "nuclei": [
+      {
+        "label": "H",
+        "two_I": 1,
+        "quadrupole_tensor_MHz": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fermi_contact_MHz": -27.59078784896725,
+        "isotropic_nuclear_spin_rotation_MHz": 0.0,
+        "electron_nuclear_dipolar_tensor_MHz": [
+          -7.9598618926957885,
+          19.88,
+          -11.548,
+          17.6,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "nuclear_spin_spin": []
+  },
+  "validation": {
+    "molecule": "HO2",
+    "electronic_state": "X 2A''",
+    "reference": {
+      "authors": [
+        "K. V. Chance",
+        "K. Park",
+        "K. M. Evenson",
+        "L. R. Zink",
+        "F. Stroh"
+      ],
+      "title": "Far-Infrared Spectrum of HO2",
+      "journal": "Journal of Molecular Spectroscopy",
+      "volume": 172,
+      "pages": "407-420",
+      "year": 1995,
+      "doi": "10.1006/jmsp.1995.1188",
+      "source_url": "https://tf.nist.gov/general/pdf/1105.pdf",
+      "tables": [
+        "I",
+        "II"
+      ]
+    },
+    "scope": "weighted fit of the six assigned 1_01 <- 0_00 components",
+    "limitation": "three identifiable combinations are varied; all other published constants are fixed",
+    "is_actual_fit": true
+  }
+}

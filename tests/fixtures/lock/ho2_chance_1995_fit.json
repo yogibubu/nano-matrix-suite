@@ -1,0 +1,18 @@
+{
+  "schema": "matrix.lock.spectral_fit.v1",
+  "n_values": [0, 1],
+  "variables": [
+    {"name": "epsilon_iso", "path": "electron.isotropic_spin_rotation_MHz", "initial": -16500.0, "scale": 100.0, "lower": -20000.0, "upper": -14000.0},
+    {"name": "a_F_H", "path": "nucleus:H.fermi_contact_MHz", "initial": -25.0, "scale": 10.0, "lower": -100.0, "upper": 100.0},
+    {"name": "T_aa_H", "path": "nucleus:H.electron_nuclear_dipolar_tensor_MHz.aa", "initial": -7.0, "scale": 10.0, "lower": -50.0, "upper": 50.0}
+  ],
+  "observations": [
+    {"label": "HO2-1", "frequency_MHz": 65070.85, "uncertainty_MHz": 0.08, "lower": {"N": 0, "two_J": 1, "two_F": 0, "Ka": 0, "Kc": 0}, "upper": {"N": 1, "two_J": 3, "two_F": 2, "Ka": 0, "Kc": 1}},
+    {"label": "HO2-2", "frequency_MHz": 65081.82, "uncertainty_MHz": 0.04, "lower": {"N": 0, "two_J": 1, "two_F": 2, "Ka": 0, "Kc": 0}, "upper": {"N": 1, "two_J": 3, "two_F": 4, "Ka": 0, "Kc": 1}},
+    {"label": "HO2-3", "frequency_MHz": 65098.44, "uncertainty_MHz": 0.09, "lower": {"N": 0, "two_J": 1, "two_F": 2, "Ka": 0, "Kc": 0}, "upper": {"N": 1, "two_J": 3, "two_F": 2, "Ka": 0, "Kc": 1}},
+    {"label": "HO2-4", "frequency_MHz": 65373.03, "uncertainty_MHz": 0.10, "lower": {"N": 0, "two_J": 1, "two_F": 0, "Ka": 0, "Kc": 0}, "upper": {"N": 1, "two_J": 1, "two_F": 2, "Ka": 0, "Kc": 1}},
+    {"label": "HO2-5", "frequency_MHz": 65396.15, "uncertainty_MHz": 0.10, "lower": {"N": 0, "two_J": 1, "two_F": 2, "Ka": 0, "Kc": 0}, "upper": {"N": 1, "two_J": 1, "two_F": 0, "Ka": 0, "Kc": 1}},
+    {"label": "HO2-6", "frequency_MHz": 65400.63, "uncertainty_MHz": 0.10, "lower": {"N": 0, "two_J": 1, "two_F": 2, "Ka": 0, "Kc": 0}, "upper": {"N": 1, "two_J": 1, "two_F": 2, "Ka": 0, "Kc": 1}}
+  ],
+  "options": {"loss": "linear", "rank_rcond": 1e-10, "max_nfev": 200, "assembly_backend": "compiled", "diagonalizer_backend": "numpy"}
+}

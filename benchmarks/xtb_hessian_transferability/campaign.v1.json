@@ -1,0 +1,440 @@
+{
+  "schema": "matrix.benchmark.xtb_hessian_transferability_campaign.v1",
+  "title": "Transferable LINK-XTB geometry and harmonic-Hessian correction",
+  "reference_level": "MP2/def2-TZVP",
+  "reference_target": "analytic harmonic Hessians at MP2/def2-TZVP minima",
+  "explicit_exclusion": "experimental fundamentals are not fitting targets",
+  "entrypoint": "KEYMAKER",
+  "population_policy": {
+    "lcb26_library_records": "retain standard PBE0 CM5 charges and PBE0 Mayer bond orders unchanged",
+    "xtb_fit_descriptors": "use only SCC charges and Mayer bond orders from the same converged LINK-XTB state",
+    "external_qm_population_descriptors": "forbidden"
+  },
+  "coordinate_policy": {
+    "atom_order": "LCB26 order is immutable",
+    "orientation": "store optimized coordinates and analytic Hessian rotated into the parent LCB26 Cartesian frame",
+    "mapping_evidence": "each MP2 optimization starts from the exact LCB26 ordered geometry",
+    "off_diagonal_hessian_scaling": "geometric mean of the two diagonal primitive factors"
+  },
+  "fit_model": {
+    "hierarchy": [
+      "R/A/L/SOOP/D primitive-family baseline",
+      "continuous Mayer-XTB bond-order response",
+      "continuous SCC-charge response selected only if required by the molecule-level Pareto audit",
+      "registered comparison of X-H, H-X-H and moving-H SOOP indicators after the v3 plateau; retain at most one"
+    ],
+    "transferability": "atom-type-free frozen functional form with one elemental X-H role; application to a new molecule requires no reference Hessian, chemical-type lookup, or refit",
+    "geometry": "multiplicative stretches, bounded additive valence angles, periodic zero-preserving SOOP scaling",
+    "validation_split": "whole molecules; no primitive-level leakage",
+    "selection": "first validation plateau from five factors with two successive relative RMS gains <= 6% and mean assigned-mode overlap >= 0.85"
+  },
+  "cases": [
+    {
+      "id": "water",
+      "split": "train",
+      "lcb26_identifier": "LCB26:PCS2:water",
+      "geometry": "data/lcb26/geometries/PCS2/water.xyz",
+      "atoms": 3,
+      "coverage": [
+        "O-H",
+        "H-O-H"
+      ],
+      "harmonic_record": "data/lcb26/harmonic/MP2_def2-TZVP/water.json",
+      "status": "COMPLETE"
+    },
+    {
+      "id": "ammonia",
+      "split": "train",
+      "lcb26_identifier": "LCB26:PCS2:ammonia",
+      "geometry": "data/lcb26/geometries/PCS2/ammonia.xyz",
+      "atoms": 4,
+      "coverage": [
+        "N-H",
+        "pyramidal N"
+      ],
+      "harmonic_record": "data/lcb26/harmonic/MP2_def2-TZVP/ammonia.json",
+      "status": "COMPLETE"
+    },
+    {
+      "id": "methane",
+      "split": "train",
+      "lcb26_identifier": "LCB26:PCS2:methane",
+      "geometry": "data/lcb26/geometries/PCS2/methane.xyz",
+      "atoms": 5,
+      "coverage": [
+        "sp3 C-H"
+      ],
+      "harmonic_record": "data/lcb26/harmonic/MP2_def2-TZVP/methane.json",
+      "status": "COMPLETE"
+    },
+    {
+      "id": "acetylene",
+      "split": "train",
+      "lcb26_identifier": "LCB26:PCS2:acetylene",
+      "geometry": "data/lcb26/geometries/PCS2/acetylene.xyz",
+      "atoms": 4,
+      "coverage": [
+        "C triple bond",
+        "linear"
+      ],
+      "harmonic_record": "data/lcb26/harmonic/MP2_def2-TZVP/acetylene.json",
+      "status": "COMPLETE"
+    },
+    {
+      "id": "ethene",
+      "split": "train",
+      "lcb26_identifier": "LCB26:PCS2:ethene",
+      "geometry": "data/lcb26/geometries/PCS2/ethene.xyz",
+      "atoms": 6,
+      "coverage": [
+        "C double bond",
+        "sp2 C-H"
+      ],
+      "harmonic_record": "data/lcb26/harmonic/MP2_def2-TZVP/ethene.json",
+      "status": "COMPLETE"
+    },
+    {
+      "id": "ethane",
+      "split": "train",
+      "lcb26_identifier": "LCB26:PCS2:ethane",
+      "geometry": "data/lcb26/geometries/PCS2/ethane.xyz",
+      "atoms": 8,
+      "coverage": [
+        "C single bond",
+        "torsion"
+      ],
+      "harmonic_record": "data/lcb26/harmonic/MP2_def2-TZVP/ethane.json",
+      "status": "COMPLETE"
+    },
+    {
+      "id": "formaldehyde",
+      "split": "train",
+      "lcb26_identifier": "LCB26:PCS2:formaldehyde",
+      "geometry": "data/lcb26/geometries/PCS2/formaldehyde.xyz",
+      "atoms": 4,
+      "coverage": [
+        "C=O"
+      ],
+      "harmonic_record": "data/lcb26/harmonic/MP2_def2-TZVP/formaldehyde.json",
+      "status": "COMPLETE"
+    },
+    {
+      "id": "formamide",
+      "split": "train",
+      "lcb26_identifier": "LCB26:PCS2:formamide",
+      "geometry": "data/lcb26/geometries/PCS2/formamide.xyz",
+      "atoms": 6,
+      "coverage": [
+        "amide",
+        "C-N conjugation"
+      ],
+      "harmonic_record": "data/lcb26/harmonic/MP2_def2-TZVP/formamide.json",
+      "status": "COMPLETE"
+    },
+    {
+      "id": "acetic_acid",
+      "split": "train",
+      "lcb26_identifier": "LCB26:PCS2:acetic_acid",
+      "geometry": "data/lcb26/geometries/PCS2/acetic_acid.xyz",
+      "atoms": 8,
+      "coverage": [
+        "carboxylic acid",
+        "O-H"
+      ],
+      "harmonic_record": "data/lcb26/harmonic/MP2_def2-TZVP/acetic_acid.json",
+      "status": "COMPLETE"
+    },
+    {
+      "id": "furan",
+      "split": "train",
+      "lcb26_identifier": "LCB26:PCS2:furan",
+      "geometry": "data/lcb26/geometries/PCS2/furan.xyz",
+      "atoms": 9,
+      "coverage": [
+        "aromatic C/O ring",
+        "ring SOOP"
+      ],
+      "harmonic_record": "data/lcb26/harmonic/MP2_def2-TZVP/furan.json",
+      "status": "COMPLETE"
+    },
+    {
+      "id": "thiophene",
+      "split": "train",
+      "lcb26_identifier": "LCB26:PCS2:thiophene",
+      "geometry": "data/lcb26/geometries/PCS2/thiophene.xyz",
+      "atoms": 9,
+      "coverage": [
+        "aromatic C/S ring",
+        "ring SOOP"
+      ],
+      "harmonic_record": "data/lcb26/harmonic/MP2_def2-TZVP/thiophene.json",
+      "status": "COMPLETE"
+    },
+    {
+      "id": "dimethyl_sulfoxide",
+      "split": "train",
+      "lcb26_identifier": "LCB26:PCS2:dimethyl_sulfoxide",
+      "geometry": "data/lcb26/geometries/PCS2/dimethyl_sulfoxide.xyz",
+      "atoms": 10,
+      "coverage": [
+        "S=O",
+        "C-S"
+      ],
+      "harmonic_record": "data/lcb26/harmonic/MP2_def2-TZVP/dimethyl_sulfoxide.json",
+      "status": "COMPLETE"
+    },
+    {
+      "id": "benzene",
+      "split": "train",
+      "lcb26_identifier": "LCB26:PCS2:benzene",
+      "geometry": "data/lcb26/geometries/PCS2/benzene.xyz",
+      "atoms": 12,
+      "coverage": [
+        "aromatic C/C",
+        "degenerate modes"
+      ],
+      "harmonic_record": "data/lcb26/harmonic/MP2_def2-TZVP/benzene.json",
+      "status": "COMPLETE"
+    },
+    {
+      "id": "trans-acrolein",
+      "split": "validation",
+      "lcb26_identifier": "LCB26:PCS2:trans-acrolein",
+      "geometry": "data/lcb26/geometries/PCS2/trans-acrolein.xyz",
+      "atoms": 8,
+      "coverage": [
+        "conjugated C=C/C=O"
+      ],
+      "harmonic_record": "data/lcb26/harmonic/MP2_def2-TZVP/trans-acrolein.json",
+      "status": "COMPLETE"
+    },
+    {
+      "id": "butadiene",
+      "split": "validation",
+      "lcb26_identifier": "LCB26:PCS2:butadiene",
+      "geometry": "data/lcb26/geometries/PCS2/butadiene.xyz",
+      "atoms": 10,
+      "coverage": [
+        "conjugated diene",
+        "soft torsion"
+      ],
+      "harmonic_record": "data/lcb26/harmonic/MP2_def2-TZVP/butadiene.json",
+      "status": "COMPLETE"
+    },
+    {
+      "id": "imidazole",
+      "split": "validation",
+      "lcb26_identifier": "LCB26:PCS2:imidazole",
+      "geometry": "data/lcb26/geometries/PCS2/imidazole.xyz",
+      "atoms": 9,
+      "coverage": [
+        "two aromatic N types",
+        "N-H"
+      ],
+      "harmonic_record": "data/lcb26/harmonic/MP2_def2-TZVP/imidazole.json",
+      "status": "COMPLETE"
+    },
+    {
+      "id": "pyridine",
+      "split": "validation",
+      "lcb26_identifier": "LCB26:PCS2:pyridine",
+      "geometry": "data/lcb26/geometries/PCS2/pyridine.xyz",
+      "atoms": 11,
+      "coverage": [
+        "aromatic pyridinic N"
+      ],
+      "harmonic_record": "data/lcb26/harmonic/MP2_def2-TZVP/pyridine.json",
+      "status": "COMPLETE"
+    },
+    {
+      "id": "uracil",
+      "split": "validation",
+      "lcb26_identifier": "LCB26:PCS2:uracil",
+      "geometry": "data/lcb26/geometries/PCS2/uracil.xyz",
+      "atoms": 12,
+      "coverage": [
+        "pyrimidinedione heterocycle",
+        "two carbonyl environments",
+        "amide-like N-H",
+        "ring SOOP"
+      ],
+      "harmonic_record": "data/lcb26/harmonic/MP2_def2-TZVP/uracil.json",
+      "status": "COMPLETE"
+    },
+    {
+      "id": "phenol",
+      "split": "validation",
+      "lcb26_identifier": "LCB26:PCS2:phenol",
+      "geometry": "data/lcb26/geometries/PCS2/phenol.xyz",
+      "atoms": 13,
+      "coverage": [
+        "aromatic-to-OH transfer"
+      ],
+      "harmonic_record": "data/lcb26/harmonic/MP2_def2-TZVP/phenol.json",
+      "status": "COMPLETE"
+    },
+    {
+      "id": "isobutane",
+      "split": "validation",
+      "lcb26_identifier": "LCB26:PCS2:isobutane",
+      "geometry": "data/lcb26/geometries/PCS2/isobutane.xyz",
+      "atoms": 14,
+      "coverage": [
+        "branched sp3 carbon"
+      ],
+      "harmonic_record": "data/lcb26/harmonic/MP2_def2-TZVP/isobutane.json",
+      "status": "COMPLETE"
+    },
+    {
+      "id": "saccharin",
+      "split": "external_validation",
+      "lcb26_identifier": "LCB26:PL2:saccharin",
+      "geometry": "data/lcb26/geometries/PL2/saccharin.xyz",
+      "atoms": 17,
+      "coverage": [
+        "sulfonimide",
+        "carbonyl",
+        "aromatic ring"
+      ],
+      "harmonic_record": "data/lcb26/harmonic/MP2_def2-TZVP/saccharin.json",
+      "status": "COMPLETE"
+    },
+    {
+      "id": "naphthalene",
+      "split": "external_validation",
+      "lcb26_identifier": "LCB26:PCS2:naphtalene",
+      "geometry": "data/lcb26/geometries/PCS2/naphtalene.xyz",
+      "atoms": 18,
+      "coverage": [
+        "fused polycyclic aromatic hydrocarbon",
+        "delocalized ring modes",
+        "ring SOOP"
+      ],
+      "harmonic_record": "data/lcb26/harmonic/MP2_def2-TZVP/naphtalene.json",
+      "status": "COMPLETE"
+    },
+    {
+      "id": "methyleneimine",
+      "split": "train",
+      "lcb26_identifier": "LCB26:PCS2:methyleneimine",
+      "geometry": "data/lcb26/geometries/PCS2/methyleneimine.xyz",
+      "atoms": 5,
+      "formula": "CH3N",
+      "coverage": [
+        "C=N",
+        "C-H",
+        "N-H",
+        "H-C-N"
+      ],
+      "harmonic_record": "data/lcb26/harmonic/MP2_def2-TZVP/methyleneimine.json",
+      "status": "COMPLETE"
+    },
+    {
+      "id": "trans-formic_acid",
+      "split": "train",
+      "lcb26_identifier": "LCB26:PCS2:trans-formic_acid",
+      "geometry": "data/lcb26/geometries/PCS2/trans-formic_acid.xyz",
+      "atoms": 5,
+      "formula": "CH2O2",
+      "coverage": [
+        "C=O",
+        "C-OH",
+        "C-H",
+        "O-H"
+      ],
+      "harmonic_record": "data/lcb26/harmonic/MP2_def2-TZVP/trans-formic_acid.json",
+      "status": "COMPLETE"
+    },
+    {
+      "id": "aziridine",
+      "split": "train",
+      "lcb26_identifier": "LCB26:PCS2:aziridine",
+      "geometry": "data/lcb26/geometries/PCS2/aziridine.xyz",
+      "atoms": 8,
+      "formula": "C2H5N",
+      "coverage": [
+        "C-N",
+        "C-C",
+        "three-membered ring angles"
+      ],
+      "harmonic_record": "data/lcb26/harmonic/MP2_def2-TZVP/aziridine.json",
+      "status": "COMPLETE"
+    },
+    {
+      "id": "butadiyne",
+      "split": "train",
+      "lcb26_identifier": "LCB26:PCS2:butadiyne",
+      "geometry": "data/lcb26/geometries/PCS2/butadiyne.xyz",
+      "atoms": 6,
+      "formula": "C4H2",
+      "coverage": [
+        "C≡C",
+        "C-C",
+        "linear conjugated chain"
+      ],
+      "harmonic_record": "data/lcb26/harmonic/MP2_def2-TZVP/butadiyne.json",
+      "status": "COMPLETE"
+    },
+    {
+      "id": "cyclopentanone",
+      "split": "train",
+      "lcb26_identifier": "LCB26:PCS2:cyclopentanone",
+      "geometry": "data/lcb26/geometries/PCS2/cyclopentanone.xyz",
+      "atoms": 14,
+      "formula": "C5H8O",
+      "coverage": [
+        "C=O",
+        "C-C",
+        "five-membered ring angles"
+      ],
+      "harmonic_record": "data/lcb26/harmonic/MP2_def2-TZVP/cyclopentanone.json",
+      "status": "COMPLETE"
+    },
+    {
+      "id": "benzonitrile",
+      "split": "train",
+      "lcb26_identifier": "LCB26:PCS2:benzonitrile",
+      "geometry": "data/lcb26/geometries/PCS2/benzonitrile.xyz",
+      "atoms": 13,
+      "formula": "C7H5N",
+      "coverage": [
+        "aromatic C-C",
+        "C-CN",
+        "C≡N",
+        "aromatic angles"
+      ],
+      "harmonic_record": "data/lcb26/harmonic/MP2_def2-TZVP/benzonitrile.json",
+      "status": "PENDING"
+    },
+    {
+      "id": "norcamphor",
+      "split": "train",
+      "lcb26_identifier": "LCB26:PCS2:norcamphor",
+      "geometry": "data/lcb26/geometries/PCS2/norcamphor.xyz",
+      "atoms": 18,
+      "formula": "C7H10O",
+      "coverage": [
+        "C=O",
+        "bridged C-C framework",
+        "bridgehead angles"
+      ],
+      "harmonic_record": "data/lcb26/harmonic/MP2_def2-TZVP/norcamphor.json",
+      "status": "PENDING"
+    },
+    {
+      "id": "piperidine",
+      "split": "train",
+      "lcb26_identifier": "LCB26:PCS2:piperidine",
+      "geometry": "data/lcb26/geometries/PCS2/piperidine.xyz",
+      "atoms": 17,
+      "formula": "C5H11N",
+      "coverage": [
+        "C-N",
+        "C-C",
+        "six-membered heterocycle angles"
+      ],
+      "harmonic_record": "data/lcb26/harmonic/MP2_def2-TZVP/piperidine.json",
+      "status": "COMPLETE"
+    }
+  ]
+}

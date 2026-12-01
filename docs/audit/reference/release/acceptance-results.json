@@ -1,0 +1,90 @@
+{
+  "schema": "matrix.reference.acceptance_results.v1",
+  "candidate_id": "nano-matrix-reference-2026.10.23-rc1",
+  "scope": {
+    "local_host": "Darwin arm64",
+    "release_packages": 41,
+    "research_packages": [
+      "matrix-geomlearn",
+      "matrix-pdvci",
+      "matrix-fragment-ndo"
+    ],
+    "external_backends": "adapter/contract qualification only unless an explicit executable and provenance-bearing numerical result are available"
+  },
+  "status": "PASS_FOR_DECLARED_LOCAL_SCOPE",
+  "gates": {
+    "all_source_features_reconciled": "passed",
+    "all_public_source_apis_resolve": "passed",
+    "all_keymaker_routes_bound_and_manifests_valid": "passed",
+    "exchange_contracts_validated_at_owner_boundaries": "passed",
+    "full_local_test_suite": "passed",
+    "real_scientific_pipeline_and_benchmark_invariants": "passed",
+    "release_wheelhouse_and_clean_install": "passed",
+    "frozen_source_and_dependency_inventory": "passed",
+    "private_git_publication_and_remote_verification": "passed",
+    "historical_worktrees_preserved_and_retired": "passed"
+  },
+  "local_tests": {
+    "schema": "matrix.reference.full_local_tests_reconciled.v1",
+    "status": "PASS",
+    "collected": 6951,
+    "counts": {
+      "passed": 6896,
+      "skipped": 55
+    },
+    "uncovered": [],
+    "remaining_failures": [],
+    "initial_failures_rechecked": 42,
+    "evidence": [
+      "docs/audit/reference/release/final-full-suite/shard-01.xml",
+      "docs/audit/reference/release/final-full-suite/shard-02.xml",
+      "docs/audit/reference/release/final-full-suite/shard-03.xml",
+      "docs/audit/reference/release/final-full-suite/shard-04.xml",
+      "docs/audit/reference/release/physical-runtime-regressions.xml",
+      "docs/audit/reference/release/limited-memory-runtime-regressions.xml",
+      "docs/audit/reference/release/link-integration-runtime-regressions.xml",
+      "docs/audit/reference/release/final-focused-tests.xml",
+      "docs/audit/reference/release/final-provenance-regressions.xml"
+    ],
+    "method": "Complete four-shard run plus file-level reruns after resolving the physical interpreter path of the canonical .venv symlink. Last outcome per collected test, without adding overlapping test counts.",
+    "skip_reasons": {
+      "set MATRIX_NNXTB_TEST_MODEL to validate the analytic NN Hessian": 5,
+      "set MATRIX_NNXTB_TEST_MODEL for CHONS analytic Hessian validation": 3,
+      "set MATRIX_NNXTB_TEST_MODEL and MATRIX_NNXTB_TEST_LARGE=1 for tiopronin": 1,
+      "vendored DiagLib has not been built": 2,
+      "set MATRIX_NNXTB_TEST_MODEL to run NN head-adjoint parity": 1,
+      "set MATRIX_NNXTB_TEST_MODEL to run NN repulsion Hessian": 1,
+      "set MATRIX_NNXTB_TEST_MODEL to run NN parameter CPSCF": 1,
+      "set MATRIX_NNXTB_TEST_MODEL to run NN H0 second response": 1,
+      "set MATRIX_NNXTB_TEST_MODEL to run NN H0 mixed response": 1,
+      "set MATRIX_NNXTB_TEST_MODEL to run NN exponent second response": 1,
+      "set MATRIX_NNXTB_TEST_MODEL to run NN exponent geometry response": 1,
+      "set MATRIX_NNXTB_TEST_MODEL to run NN SCC parameter CPSCF": 1,
+      "set MATRIX_NNXTB_TEST_MODEL to run NN AES/D4 parameter CPSCF": 1,
+      "set MATRIX_NNXTB_TEST_MODEL to run NN exponent CPSCF": 1,
+      "set MATRIX_NNXTB_TEST_MODEL to run cross-family NN CPSCF": 1,
+      "set MATRIX_NNXTB_TEST_MODEL to run SCC cross-family response": 1,
+      "set MATRIX_NNXTB_TEST_MODEL to run AES/D4 cross-family response": 1,
+      "set MATRIX_NNXTB_TEST_MODEL to run end-to-end energy parity": 2,
+      "set MATRIX_NNXTB_TEST_MODEL to run end-to-end derivative parity": 1,
+      "set MATRIX_NNXTB_TEST_MODEL to run end-to-end Hessian parity": 1,
+      "set MATRIX_NNXTB_TEST_MODEL to run public NN calculator parity": 1,
+      "set MATRIX_NNXTB_TEST_MODEL to run NN optimizer": 1,
+      "set MATRIX_NNXTB_TEST_MODEL to run mixed-response Hessian parity": 1,
+      "set MATRIX_NNXTB_TEST_MODEL to run frozen-NN Hessian parity": 1,
+      "set MATRIX_NNXTB_TEST_MODEL to run tiopronin NN parity": 1,
+      "set MATRIX_NNXTB_TEST_MODEL to run the reference parity gate": 1,
+      "set MATRIX_NNXTB_TEST_MODEL to run parameter parity": 1,
+      "set MATRIX_NNXTB_TEST_MODEL to run the derivative gate": 1,
+      "same-job G16.C02 numeric records are not installed": 1,
+      "set MATRIX_OFFICIAL_NNXTB_MODEL to the exported official manifest": 18
+    }
+  },
+  "external_and_scientific_limits": [
+    "Real GDV + FAST_TDA on Mac Studio, already deferred by the user.",
+    "Independent numerical qualification of the corrected CM5 ZAFF4 candidate fits on Oracle, owned by the other chat.",
+    "Standard-SCF formaldehyde Hessian remains rejected by the documented mixed-Fock guard; tolerances unchanged.",
+    "The historical MP2 harmonic campaign still records benzonitrile/norcamphor as pending; no completion or physical accuracy is fabricated.",
+    "Producer-only numerical records are structurally reviewed, not independently physically certified."
+  ]
+}

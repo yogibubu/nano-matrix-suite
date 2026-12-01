@@ -1,0 +1,442 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\Tr}{\operatorname{Tr}}
+\title{Direct HDC completion: inverse spectra, collective counterterms, and a resonant closure}
+\author{Working derivation}
+\date{21 October 2026}
+\begin{document}
+\maketitle
+
+\section{Why the isolated pair completions cannot simply be assembled}
+Consider reference energies $(0,d,d+f)$, with $d,f>0$, and two adjacent
+pair shifts $s,t>0$. Retaining the isolated pair diagonal entries gives
+couplings $g_{01}^2=s(d+s)$ and $g_{12}^2=t(f+t)$.
+Adding the scalar pair corrections instead prescribes
+\[
+ E_0=-s,\qquad E_1=d+s-t,\qquad E_2=d+f+t.
+\]
+The assembled pair Hamiltonian $K$ has
+\[
+ \boxed{\sum_j E_j^2-\Tr K^2=-2st.}
+\]
+This follows by expanding the squares; the cross term $-2st$ occurs at the
+shared middle state. It is nonzero although every individual pair is exactly
+consistent. The discrepancy is fourth order in nonresonant couplings.
+No ordering of unitary rotations can change this invariant. This restricted
+obstruction concerns this pair-summed prescription and unchanged pair
+completions, not all conceivable HDC operator models.
+It identifies collective renormalization of the operator entries as necessary.
+
+\section{Inverse formulation with arbitrarily many distinct gaps}
+Instead of retaining every isolated pair modulus, prescribe all poles
+$E_0,\ldots,E_m$ on one common support and write
+\[
+ H=\begin{pmatrix}\alpha&z^\dagger\\z&D\end{pmatrix},
+ \qquad D=\operatorname{diag}(d_1,\ldots,d_m).
+\]
+The partner diagonal entries are distinct; partner--partner matrix elements
+vanish. The center diagonal entry and coupling phases are retained.
+Let $p(x)=\prod_{j=0}^{m}(x-E_j)$ and
+$q(x)=\prod_{i=1}^{m}(x-d_i)$.
+The determinant identity gives
+\[
+ p(x)=q(x)\left[x-\alpha-\sum_i\frac{|z_i|^2}{x-d_i}\right].
+\]
+Taking the residue at $d_i$ yields the closed collective formula
+\begin{equation}
+ \boxed{w_i\equiv|z_i|^2
+   =-\frac{p(d_i)}{q'(d_i)}
+   =-\frac{\prod_j(d_i-E_j)}{\prod_{k\ne i}(d_i-d_k)}.}
+ \label{eq:weights}
+\end{equation}
+The coefficient of $x^m$ fixes
+$\alpha=\sum_jE_j-\sum_i d_i$. This must agree with the declared center
+diagonal; otherwise that unchanged-diagonal completion does not exist.
+For a specified physical phase $\phi_i$, set $z_i=e^{i\phi_i}\sqrt{w_i}$.
+The product includes every prescribed pole, so each modulus depends on the
+whole star rather than its own pair alone. This inverse-arrowhead formula
+is established matrix theory, not a new mathematical spectral identity.
+Using prescribed HDC energies as its poles is an additional operator ansatz.
+
+For sorted poles and partner diagonals, a Hermitian completion exists exactly
+when the trace condition and weak interlacing hold:
+\[
+ E_0\le d_1\le E_1\le\cdots\le d_m\le E_m.
+\]
+These inequalities make every $w_i\ge0$. They are feasibility conditions,
+not resonance thresholds. Clipping negative weights or moving the poles
+would change the model and is not allowed.
+
+\section{Functions and every property without a spectral solve}
+For simple poles not coincident with a partner diagonal, define
+\begin{equation}
+ |\psi_j\rangle=N_j
+ \begin{pmatrix}1\\z_1/(E_j-d_1)\\\vdots\\z_m/(E_j-d_m)\end{pmatrix},
+ \quad
+ N_j^{-2}=1+\sum_i\frac{w_i}{(E_j-d_i)^2}.
+ \label{eq:function}
+\end{equation}
+The partner rows of the eigen-equation hold directly and the center row
+is the determinant identity. If
+$F(x)=x-\alpha-\sum_iw_i/(x-d_i)$, then
+\[
+ 0=\frac{F(E_j)-F(E_k)}{E_j-E_k}
+  =1+\sum_i\frac{w_i}{(E_j-d_i)(E_k-d_i)},\quad j\ne k.
+\]
+Thus the columns are orthogonal without a subsequent orthogonalization.
+Normalization follows from $F'(E_j)>0$. If $E_j=d_i$ and $w_i=0$,
+the isolated bare partner supplies the corresponding dark function.
+For distinct full poles the phase-independent alternative is
+\[
+ P_j=\prod_{k\ne j}\frac{H-E_kI}{E_j-E_k}.
+\]
+It remains well defined at a zero-coupling partner pole; true repeated poles
+require complete multiplet projectors and a block extension.
+
+For any supplied property component $O$, with mechanical and electrical
+anharmonicity treated through the same functions,
+\begin{align*}
+ \langle\psi_k|O|\psi_j\rangle=N_kN_j\Bigg[
+ O_{00}&+\sum_i\frac{O_{0i}z_i}{E_j-d_i}
+ +\sum_i\frac{z_i^*O_{i0}}{E_k-d_i}\\
+ &+\sum_{i,l}\frac{z_i^*O_{il}z_l}{(E_k-d_i)(E_j-d_l)}\Bigg].
+\end{align*}
+Arbitrary electrical derivatives enter $O$ before transformation. Vector and
+tensor components remain separate; populations and photon-frequency factors
+belong to the observable being calculated. Different electronic surfaces
+use their own transformations on the two sides of the transition operator.
+
+\section{Occupation dependence and recovered limits}
+On a fixed common occupation support, insert
+$d_i(\mathbf n)=e(\mathbf n+\boldsymbol\delta_i)$ and
+$E_j(\mathbf n)=E_{\rm HDC}(\mathbf n+\boldsymbol\delta_j)$ into
+Eqs.~\eqref{eq:weights}--\eqref{eq:function}.
+The phases come from the normal-ordered ladder matrix elements already
+available. The result is a finite algebraic function of the same occupation
+numbers and coefficients, without a path integral, root finder, or
+state-specific variational step. Independently choosing a different star
+for every reference occupation would not establish one common global basis;
+the support and operator completion must be shared.
+
+For one partner, $E_-=e_a-s$, $E_+=e_b+s$ gives
+$w=s(d+s)$ and the previously derived exact pair functions.
+For the three-state chain above the collective moduli become
+\[
+ |z_{01}|^2=\frac{s(d+f+t)(d+s-t)}{d+f},\qquad
+ |z_{12}|^2=\frac{t(d+f+s)(f+t-s)}{d+f}.
+\]
+For fixed nonzero bare gaps and small physical coupling $\lambda V$,
+these differ from the isolated pair squared moduli by $O(\lambda^4)$,
+so the effective couplings differ by $O(\lambda^3)$.
+The first- and second-order function coefficients are therefore retained.
+With $d=2$, $f=3$, $V_{01}=0.4$, and $V_{12}=0.3$, the indirect
+component relative to the initial bare component approaches
+$0.012\lambda^2$, including the shared path missed by independent pair gates.
+This establishes that coefficient for the stated model; it is not an
+all-orders equivalence to the unmodified mechanical Hamiltonian.
+
+\section{The general operator equation, including cycles}
+Let $K$ denote a specified Hermitian parent and let $C=C^\dagger$ collect
+the additional effective operator entries. For prescribed energies $E_a$,
+an exact finite-support completion must satisfy
+\begin{equation}
+ \boxed{\Tr[(K+C)^r]=\sum_{a=1}^{N}E_a^r,
+          \qquad r=1,\ldots,N.}
+ \label{eq:moments}
+\end{equation}
+Newton identities make these conditions equivalent to equality of the
+characteristic polynomials, including multiplicities. Unlike separate pair
+conditions, they contain every cycle and every interference term. For example,
+$\Tr H^3$ includes $6\operatorname{Re}(H_{ab}H_{bc}H_{ca})$ for each
+triangle. The first two conditions on $C$ are
+\[
+ \Tr C=\sum_aE_a-\Tr K,\qquad
+ 2\Tr(KC)+\Tr C^2=\sum_aE_a^2-\Tr K^2.
+\]
+For the chain of Section 1, a correction only on the missing $02$ link has
+$\Tr(KC)=0$ and $\Tr C^2=2|C_{02}|^2\ge0$, whereas the required change
+is $-2st<0$. Adding only induced partner links therefore cannot repair even
+this second moment: existing moduli and/or diagonal entries must also change.
+
+Once a particular $C$ satisfying Eq.~\eqref{eq:moments} has been selected,
+the simple-level projectors follow directly as
+\[
+ P_a=\prod_{b\ne a}\frac{K+C-E_bI}{E_a-E_b}.
+\]
+They are Hermitian, orthogonal and complete. For a repeated full energy,
+use the product over the other distinct energy values; it returns the entire
+degenerate projector. All properties then use the same $P_a$ and densities.
+Equation~\eqref{eq:moments} is a necessary and sufficient spectral constraint
+on a proposed Hermitian completion. It is not yet a closed selection rule
+for $C$: there are many more matrix degrees of freedom than moment equations.
+
+\section{The first required connected counterterms outside resonance}
+Their leading coefficients can be derived explicitly. Restrict this paragraph
+to a nondegenerate $H_0=\operatorname{diag}(e_a)$, a Hermitian zero-diagonal
+$V$, and $K(\lambda)=H_0+\lambda V$. Write $\Delta_{ab}=e_a-e_b$.
+For definiteness the target here is the sum of isolated DC pair energies,
+whose expansion is
+\[
+ E_a^{\rm pair}=e_a+\lambda^2\sum_{b\ne a}
+ \frac{|V_{ab}|^2}{\Delta_{ab}}
+ -\lambda^4\sum_{b\ne a}\frac{|V_{ab}|^4}{\Delta_{ab}^3}
+ +O(\lambda^6).
+\]
+This is the stated pair-summed model, not an assertion that every conventional
+scalar HDC implementation has this expansion. A different prescribed energy
+expansion must supply its own target coefficients.
+
+Choose a definite perturbative convention: the new entries through this
+order are diagonal in the $H_0$ basis,
+$C=\lambda^3 C_3+\lambda^4 C_4+\cdots$.
+To derive the coefficients, use intermediate normalization
+$|\psi_a\rangle=|a\rangle+\sum_{r\ge1}\lambda^r|\chi_r\rangle$,
+$\langle a|\chi_r\rangle=0$. Matching powers of the eigen-equation gives,
+for $b\ne a$,
+\[
+ (\chi_1)_b=\frac{V_{ba}}{\Delta_{ab}},\qquad
+ (\chi_2)_b=\sum_{c\ne a}
+       \frac{V_{bc}V_{ca}}{\Delta_{ab}\Delta_{ac}},\qquad
+ (\chi_3)_b=\sum_{c,d\ne a}
+       \frac{V_{bc}V_{cd}V_{da}}{\Delta_{ab}\Delta_{ac}\Delta_{ad}}
+       -\frac{E_a^{(2)}V_{ba}}{\Delta_{ab}^2}.
+\]
+Here $E_a^{(r+1)}=\sum_{b\ne a}V_{ab}(\chi_r)_b$.
+Inserting these expressions and subtracting the resulting third- and
+fourth-order energies from the target coefficients gives
+\begin{align}
+ (C_3)_{aa}&=-\sum_{b,c\ne a}
+ \frac{V_{ab}V_{bc}V_{ca}}{\Delta_{ab}\Delta_{ac}},\\
+ (C_4)_{aa}&=-\sum_{b,c,d\ne a}
+ \frac{V_{ab}V_{bc}V_{cd}V_{da}}
+      {\Delta_{ab}\Delta_{ac}\Delta_{ad}}
+ +\sum_{\substack{b,c\ne a\\b\ne c}}
+ \frac{|V_{ab}|^2|V_{ac}|^2}{\Delta_{ab}^2\Delta_{ac}}.
+ \label{eq:counterterms}
+\end{align}
+The triangle terms in $C_3$ and connected four-step paths in $C_4$ are
+collective. Reverse paths ensure real diagonal entries. A diagonal $C_3$
+has no mixed off-diagonal contribution with $V$ at fourth order, so the
+stated subtraction is consistent. For a single isolated pair both sums
+vanish, as required. Other operator conventions can move these corrections
+between diagonal and off-diagonal entries; this convention is additional
+model information.
+
+For the three-state chain, putting $V_{01}=x$ and $V_{12}=y$ gives
+\begin{equation}
+ \boxed{C_4=\frac{x^2y^2}{d+f}\operatorname{diag}
+ \left(\frac1{d^2},\frac1{f^2}-\frac1{d^2},-\frac1{f^2}\right).}
+\end{equation}
+Its trace vanishes and
+\[
+ 2\Tr(H_0 C_4)=-\frac{2x^2y^2}{df},
+\]
+exactly canceling the leading $-2st$ moment discrepancy when
+$s=\lambda^2x^2/d+O(\lambda^4)$ and
+$t=\lambda^2y^2/f+O(\lambda^4)$.
+At $d=2,f=3,x=0.4,y=0.3$ its diagonal entries are
+$(0.00072,-0.00040,-0.00032)$ in the declared energy unit.
+These are analytic coefficients of the specified model, not fitted values.
+
+\paragraph{Why the diagonal convention cannot supply the global closure.}
+At exact three-state chain resonance let $H_0=0$, $V_{01}=x>0$,
+$V_{12}=y>0$, and prescribe the oriented pair-summed values
+$(-x,x-y,y)$. Their squared sum is $2(x^2+y^2-xy)$.
+For any real diagonal correction $D_c$, however,
+\[
+ \Tr(V+D_c)^2=2(x^2+y^2)+\Tr D_c^2
+              \ge 2(x^2+y^2).
+\]
+No diagonal correction can realize those target poles with the two original
+coupling moduli held fixed. Consequently Eq.~\eqref{eq:counterterms}
+has no global diagonal continuation with these constraints. Coupling
+renormalization is required as well. Replacing its divergent denominators
+by bounded pair denominators would be a new ansatz, not a consequence of
+this derivation, and is not introduced here.
+
+\section{A finite joint closure at collective three-state resonance}
+The preceding obstruction does not prevent a simultaneous change of the
+couplings and partner block. An exact algebraic completion can be derived
+for a rank-one center coupled to two partners at a common bare energy
+$\epsilon$. Subtract this origin, and write the parent as
+\[
+ K_0=\begin{pmatrix}0&b^\dagger\\ b&0_2\end{pmatrix},\qquad
+ g=\sqrt{b^\dagger b}>0,\qquad u=b/g.
+\]
+The physical bright direction is $u$. Define its partner-space projector
+$P_B=uu^\dagger$ and the rank-one dark projector $P_D=I_2-P_B$.
+Let the prescribed relative poles be $\lambda_-\le\lambda_0\le\lambda_+$,
+with $\lambda_-+\lambda_0+\lambda_+=0$ and
+$\lambda_-<0<\lambda_+$. No physical eigensolve is involved: these poles
+are the supplied scalar model energies minus $\epsilon$.
+
+\paragraph{Explicit completion assumptions.}
+Retain the physical bright direction, make its orthogonal dark line invariant,
+retain the center diagonal, and assign the middle pole to the dark line.
+These assumptions specify a model; they are not consequences of scalar HDC
+energies alone. In the center/bright/dark representation the operator is
+necessarily
+\[
+ H_R=\begin{pmatrix}
+ 0&\gamma&0\\\gamma&\beta&0\\0&0&\lambda_0
+ \end{pmatrix}.
+\]
+Trace preservation gives $\beta=-\lambda_0=\lambda_-+\lambda_+$.
+The determinant of the remaining two-state block then fixes
+$\gamma^2=-\lambda_-\lambda_+$. Transforming back gives the closed result
+\begin{equation}
+ \boxed{H_R=\begin{pmatrix}
+ 0&\gamma u^\dagger\\
+ \gamma u&\lambda_0(I_2-2uu^\dagger)
+ \end{pmatrix},\qquad \gamma=\sqrt{-\lambda_-\lambda_+}.}
+ \label{eq:resonant-closure}
+\end{equation}
+Add $\epsilon I_3$ to restore the energy origin. Its characteristic polynomial
+is exactly $(z-\lambda_-)(z-\lambda_0)(z-\lambda_+)$.
+The simultaneous counterterm is explicit:
+\[
+ C_R=\begin{pmatrix}
+ 0&(\gamma/g-1)b^\dagger\\
+ (\gamma/g-1)b&\lambda_0(I_2-2bb^\dagger/g^2)
+ \end{pmatrix}.
+\]
+Thus both original couplings are renormalized by the same collective factor,
+while the partner diagonal corrections and the induced partner coupling
+come from one rank-one projector. There is no gap denominator, fitted width,
+threshold, pole clipping, or postulated interpolation coefficient.
+
+\paragraph{Functions, phases, and transition probabilities.}
+Let $|B\rangle=(0,u)^T$ and let $|c\rangle$ be the center reference.
+Put
+\[
+ c^2=\frac{\lambda_+}{\lambda_+-\lambda_-},\qquad
+ t^2=\frac{-\lambda_-}{\lambda_+-\lambda_-}.
+\]
+The two bright functions are
+$|\psi_-\rangle=c|c\rangle-t|B\rangle$ and
+$|\psi_+\rangle=t|c\rangle+c|B\rangle$.
+The third function spans the dark line. No arbitrary phase on that line
+is needed to calculate its projector or strengths. In particular,
+\begin{align*}
+ P_-&=c^2P_c+t^2P_B-ct(|c\rangle\langle B|+|B\rangle\langle c|),\\
+ P_+&=t^2P_c+c^2P_B+ct(|c\rangle\langle B|+|B\rangle\langle c|),\\
+ P_0&=P_D.
+\end{align*}
+Partner projectors in these equations are embedded in the full space.
+The three are mutually orthogonal and sum to $I_3$.
+Every property component uses $\Tr(P_j O\rho_i O^\dagger)$ or the common
+function transformation. The construction is covariant under an arbitrary
+unitary change in the two-dimensional partner basis, provided the prescribed
+poles are held as intrinsic spectral data and all supplied operators are
+transformed together.
+
+If one physical coupling vanishes and the prescribed spectrum tends to that
+of its isolated exact pair plus its uncoupled partner, then
+$\lambda_0\to0$, $\gamma\to g$, and $H_R\to K_0$.
+If all couplings vanish and the relative prescribed poles are $O(g)$,
+$H_R\to0$ independently of the direction of $b$; individual projectors
+need not have unique limits at that genuinely fully degenerate endpoint.
+When prescribed poles coincide, only the corresponding full multiplet is
+spectrally unique. The matrix formula itself remains finite.
+
+\paragraph{Algebraic verification and scope.}
+For real $b=(x,y)^T$, symbolic substitution verifies the characteristic
+polynomial identity, $H_RP_D=\lambda_0P_D$, and $P_D^2=P_D$ exactly.
+The complex case follows by the explicit $u$-projector expressions above.
+For $x=0.4$, $y=0.3$, and prescribed poles $(-0.4,0.1,0.3)$, the completed
+matrix is
+\[
+ \begin{pmatrix}
+ 0&0.2771281292&0.2078460969\\
+ 0.2771281292&-0.028&-0.096\\
+ 0.2078460969&-0.096&0.028
+ \end{pmatrix}.
+\]
+These numbers evaluate the formula; none is fitted. This is an exact solution
+of the stated inverse model at a common three-state resonance, not a general
+physical accuracy statement. It is not introduced as a special-case branch
+in production code: a common regular prescription connecting it to detuned
+networks has not been derived.
+
+\paragraph{What changes for a larger dark manifold.}
+There is a precise limitation to extending the same minimal data. If the only
+operator inputs on a fully resonant center/partner space are $\epsilon I$
+and $b$, every unitary acting inside the $m-1$ dimensional dark space fixes
+these inputs. A covariant completion made from these inputs and an intrinsic
+list of poles must commute with all those dark-space unitaries. Consequently
+its dark block is $\delta I_{m-1}$. Arbitrarily different dark energies cannot
+be selected from that minimal information. Additional operator data, such as
+quartic interactions, kinetic terms, or a specified reference energy operator
+with its occupation projectors, can select dark-space structure and must be
+included explicitly. This conditional symmetry statement does not exclude
+a closure using those additional inputs. It explains why merely repeating
+Eq.~\eqref{eq:resonant-closure} independently on shared triples cannot establish
+the general solver.
+
+\section{Exact boundary: why this is not yet the general solver}
+The existence conditions can fail even arbitrarily close to a simple
+physical limiting spectrum. Take center $0$, partners $(-\epsilon,2)$,
+and physical couplings $(\epsilon,1)$, with $\epsilon>0$.
+Let $s=(\sqrt5-1)\epsilon/2$ and $b=\sqrt2-1$ be the two DC shifts.
+Pair summation prescribes
+\[
+ E_c=s-b,\qquad E_1=-\epsilon-s,\qquad E_2=2+b.
+\]
+For sufficiently small $\epsilon$, the middle sorted pole is $E_1$,
+which lies below the lowest partner diagonal $-\epsilon$.
+Interlacing fails. Nevertheless the limiting mechanical spectrum is
+$\{1-\sqrt2,0,1+\sqrt2\}$ and is simple.
+Thus no unchanged-diagonal Hermitian star can realize these prescribed poles.
+No numerical improvement to Eq.~\eqref{eq:weights} can remove this obstruction.
+
+The established result is a direct collective closure on its explicit domain.
+General networks with partner--partner couplings, cycle phases, repeated
+partner manifolds, and incompatible prescribed stars remain outside it.
+A general HDC construction must specify additional collective operator
+entries or diagonal counterterms. Those entries are not fixed by the scalar
+energies or by this inverse star alone. A universal direct solver is not
+derived here, and the research component is not exported as production API.
+
+\section{Numerical checks and numerical conditioning}
+The executable audit checks a nine-state complex star, the exact two-state
+limit including $g=10^{-9}$, phase covariance, a dark state, the shared
+perturbative path, and the previous nondegenerate decoupling rays.
+Maximum unitarity and normalized prescribed-energy residuals are
+$5.23\times10^{-16}$ and $5.06\times10^{-16}$.
+The nine-state projectors agree with an independent reference to
+$5.20\times10^{-14}$; the tensor strength sum agrees relatively to
+$1.68\times10^{-16}$. The shared-path coefficient at $\lambda=0.003$
+is $0.011999993862$.
+The previous between-ray projector discrepancy now falls as
+$2.98\times10^{-3},2.98\times10^{-6},2.98\times10^{-9}$.
+The incompatible spectra above are rejected for every checked step.
+The reference eigensolver occurs only in the audit, not in the inverse solver.
+
+Inverse residues are sensitive to tiny pole--diagonal differences. Inputs may
+therefore retain an energy as separate base and correction, forming
+$(E_j^{\rm base}-d_i)+\Delta E_j$ before products rather than subtracting
+two rounded total energies. Logarithmic products and scaled normalization
+avoid avoidable range loss. No orthogonalization or spectral repair masks a
+failed residual. The analytic construction of all coefficients/functions is
+quadratic in the number of states; dense property transformations and the
+current audit diagnostics carry cubic work. No production speed claim is made.
+
+\paragraph{Files.}
+\texttt{matrix\_trinity/hdc\_inverse\_arrowhead.py};
+\texttt{scripts/verify\_hdc\_inverse\_arrowhead.py};
+\texttt{docs/science/hdc\_inverse\_arrowhead\_evidence.json}.
+
+\begin{thebibliography}{9}
+\bibitem{gu}
+M. Gu and S. C. Eisenstat, ``A Divide-and-Conquer Algorithm for the Symmetric
+Tridiagonal Eigenproblem,'' SIAM J. Matrix Anal. Appl. \textbf{16}, 172--191
+(1995), \href{https://doi.org/10.1137/S0895479892241287}{doi:10.1137/S0895479892241287}.
+\bibitem{stor}
+N. Jakovcevic Stor, I. Slapnicar, and J. L. Barlow, ``Accurate eigenvalue
+decomposition of real symmetric arrowhead matrices and applications,''
+Linear Algebra Appl. \textbf{464}, 62--89 (2015),
+\href{https://doi.org/10.1016/j.laa.2013.10.007}{doi:10.1016/j.laa.2013.10.007}.
+\end{thebibliography}
+\end{document}

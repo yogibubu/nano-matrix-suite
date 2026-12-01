@@ -1,0 +1,32 @@
+{
+  "schema": "matrix.lock.qm_calculation_record.v1",
+  "execution_host": "oracle",
+  "selected_engine": "gdv",
+  "resolved_engine": "gdv32",
+  "job": "20261017-064333-gdv32-reference",
+  "remote_workdir": "/example/compute-workspace/matrix/jobs/20261017-064333-gdv32-reference",
+  "purpose": "optimized reference for the two-torsion Cartesian scan",
+  "status": "COMPLETED",
+  "normal_termination": true,
+  "optimization_completed": true,
+  "optimization_steps": 7,
+  "route": "#p B3LYP/6-311++G(d,p) Opt=(MaxCycles=80) Int=UltraFine SCF=XQC",
+  "nproc": 16,
+  "memory": "16GB",
+  "energy_hartree": -631.730437423,
+  "elapsed_seconds": 35.5,
+  "input": "reference.gjf",
+  "input_sha256": "a8583b7d54e1710bc6ff01d26f20b33479430f2ebf9290b1547ddc4d1512b194",
+  "log": "logs/reference_gdv32.log",
+  "log_sha256": "2f41e8835238bef620c17d51f299c7d3ec2744ed5ecf07db6d55e7ae4026f846",
+  "geometry": "reference_gdv32.xyz",
+  "previous_pilot": {
+    "engine": "g16",
+    "job": "20261017-064105-g16-reference",
+    "log": "logs/reference_g16_prior.log",
+    "used_for_scan": false
+  },
+  "scan_engine": "gdv",
+  "scan_status": "NOT_SUBMITTED",
+  "stationary_point_classification": "NOT_VERIFIED_NO_HESSIAN"
+}

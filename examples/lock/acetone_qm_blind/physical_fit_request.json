@@ -1,0 +1,106 @@
+{
+  "schema": "matrix.lock.lam_spectral_fit.v1",
+  "lam_states": 600,
+  "variables": [
+    {
+      "name": "A_scale",
+      "path": "R.0.0.scale",
+      "initial": 1.0,
+      "scale": 0.01,
+      "prior": {
+        "value": 1.0,
+        "sigma": 0.03
+      },
+      "lower": 0.85,
+      "upper": 1.15
+    },
+    {
+      "name": "B_scale",
+      "path": "R.1.1.scale",
+      "initial": 1.0,
+      "scale": 0.01,
+      "prior": {
+        "value": 1.0,
+        "sigma": 0.03
+      },
+      "lower": 0.85,
+      "upper": 1.15
+    },
+    {
+      "name": "C_scale",
+      "path": "R.2.2.scale",
+      "initial": 1.0,
+      "scale": 0.01,
+      "prior": {
+        "value": 1.0,
+        "sigma": 0.03
+      },
+      "lower": 0.85,
+      "upper": 1.15
+    },
+    {
+      "name": "V_surface_scale",
+      "path": "potential.scale",
+      "initial": 1.0,
+      "scale": 0.05,
+      "prior": {
+        "value": 1.0,
+        "sigma": 0.15
+      },
+      "lower": 0.6,
+      "upper": 1.4
+    },
+    {
+      "name": "F_scale",
+      "path": "F.scale",
+      "initial": 1.0,
+      "scale": 0.03,
+      "prior": {
+        "value": 1.0,
+        "sigma": 0.08
+      },
+      "lower": 0.75,
+      "upper": 1.25
+    },
+    {
+      "name": "rho_scale",
+      "path": "rho.scale",
+      "initial": 1.0,
+      "scale": 0.05,
+      "prior": {
+        "value": 1.0,
+        "sigma": 0.15
+      },
+      "lower": 0.5,
+      "upper": 1.5
+    },
+    {
+      "name": "V33_MHz",
+      "path": "potential.fourier.cos,cos.3,3",
+      "initial": 0.0,
+      "scale": 100000.0,
+      "prior": {
+        "value": 0.0,
+        "sigma": 300000.0
+      },
+      "lower": -900000.0,
+      "upper": 900000.0
+    }
+  ],
+  "options": {
+    "jacobian_scheme": "analytic",
+    "basis_response_states": 0,
+    "tracking": "overlap",
+    "tracking_subspace_gap_MHz": 1e-06,
+    "loss": "linear",
+    "workers": 1,
+    "diagonalizer_backend": "scipy",
+    "max_nfev": 60,
+    "fourier_cutoffs": [
+      24,
+      24
+    ],
+    "lam_contraction": "fixed"
+  },
+  "levels_per_j": 256
+}

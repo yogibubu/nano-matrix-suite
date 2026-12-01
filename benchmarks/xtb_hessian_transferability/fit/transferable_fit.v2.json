@@ -1,0 +1,438 @@
+{
+  "schema": "matrix.architect.xtb_hessian_corpus_fit.v3",
+  "status": "COMPLETED",
+  "protocol": {
+    "id": "xtb-primitive-hessian-scaling.v4",
+    "sha256": "617691989ef618885087e6baf63d8c89ee96e990af5a684261e7d87d36f46156"
+  },
+  "campaign": "/example/local-workspace/Documents/git/software/nano-MATRIX/benchmarks/xtb_hessian_transferability/campaign.v1.json",
+  "split_molecules": {
+    "train": [
+      "water",
+      "ammonia",
+      "methane",
+      "acetylene",
+      "ethene",
+      "ethane",
+      "formaldehyde",
+      "formamide",
+      "acetic_acid",
+      "furan",
+      "thiophene",
+      "dimethyl_sulfoxide",
+      "benzene"
+    ],
+    "validation": [
+      "trans-acrolein",
+      "butadiene",
+      "imidazole",
+      "pyridine",
+      "uracil",
+      "phenol",
+      "isobutane"
+    ],
+    "external_validation": [
+      "saccharin"
+    ]
+  },
+  "selection": {
+    "factor_count": 9,
+    "labels": [
+      "family:R",
+      "family:A",
+      "family:L",
+      "family:SOOP",
+      "family:D",
+      "bond_order:R",
+      "scc:SOOP",
+      "scc:A",
+      "hydrogen:XH"
+    ],
+    "log_factor_coefficients": [
+      0.14372725072033346,
+      0.0452379181261618,
+      -0.08440335667017268,
+      0.009348747575429459,
+      -0.03851018678914185,
+      -0.32700046479620354,
+      0.7356272860440691,
+      0.26533792142058205,
+      -0.0822682343446944
+    ],
+    "plateau_detected": true,
+    "rule": "v3 plateau followed by one registered XH/HXH/SOOP-H role audit",
+    "base_plateau_relative_validation_rms_gains": [
+      0.04112377021410499,
+      0.01403942511205411
+    ]
+  },
+  "metrics": {
+    "train": {
+      "molecule_count": 13,
+      "mode_count": 187,
+      "frequency_rms_error_cm-1": 45.57559382922174,
+      "mean_assigned_mode_overlap": 0.9216140836212108,
+      "minimum_assigned_mode_overlap": 0.4469497229903121
+    },
+    "validation": {
+      "molecule_count": 7,
+      "mode_count": 189,
+      "frequency_rms_error_cm-1": 32.22750868857848,
+      "mean_assigned_mode_overlap": 0.9302231303669034,
+      "minimum_assigned_mode_overlap": 0.6270261657205992
+    },
+    "external_validation": {
+      "molecule_count": 1,
+      "mode_count": 44,
+      "frequency_rms_error_cm-1": 33.52755218618003,
+      "mean_assigned_mode_overlap": 0.8924578712714774,
+      "minimum_assigned_mode_overlap": 0.49633472627979514
+    }
+  },
+  "raw_metrics": {
+    "train": {
+      "molecule_count": 13,
+      "mode_count": 187,
+      "frequency_rms_error_cm-1": 83.57054756810106,
+      "mean_assigned_mode_overlap": 0.9167280272212105,
+      "minimum_assigned_mode_overlap": 0.4799383780702107
+    },
+    "validation": {
+      "molecule_count": 7,
+      "mode_count": 189,
+      "frequency_rms_error_cm-1": 70.40135301113277,
+      "mean_assigned_mode_overlap": 0.9235728835405626,
+      "minimum_assigned_mode_overlap": 0.5982717470384091
+    },
+    "external_validation": {
+      "molecule_count": 1,
+      "mode_count": 44,
+      "frequency_rms_error_cm-1": 62.586541493976036,
+      "mean_assigned_mode_overlap": 0.8772948793167575,
+      "minimum_assigned_mode_overlap": 0.609261222378447
+    }
+  },
+  "path": [
+    {
+      "factor_count": 5,
+      "labels": [
+        "family:R",
+        "family:A",
+        "family:L",
+        "family:SOOP",
+        "family:D"
+      ],
+      "coefficients": [
+        0.05456769682551237,
+        0.0823005946834582,
+        -0.08440335667017268,
+        0.10315811622055142,
+        -0.038510186789141844
+      ],
+      "metrics": {
+        "train": {
+          "molecule_count": 13,
+          "mode_count": 187,
+          "frequency_rms_error_cm-1": 56.42357833582031,
+          "mean_assigned_mode_overlap": 0.918512640240441,
+          "minimum_assigned_mode_overlap": 0.44330598112252895
+        },
+        "validation": {
+          "molecule_count": 7,
+          "mode_count": 189,
+          "frequency_rms_error_cm-1": 40.45881193429035,
+          "mean_assigned_mode_overlap": 0.9251315483394946,
+          "minimum_assigned_mode_overlap": 0.5982717470383541
+        },
+        "external_validation": {
+          "molecule_count": 1,
+          "mode_count": 44,
+          "frequency_rms_error_cm-1": 32.96563905525553,
+          "mean_assigned_mode_overlap": 0.8771291373275251,
+          "minimum_assigned_mode_overlap": 0.5653937516520917
+        }
+      }
+    },
+    {
+      "factor_count": 6,
+      "labels": [
+        "family:R",
+        "family:A",
+        "family:L",
+        "family:SOOP",
+        "family:D",
+        "bond_order:R"
+      ],
+      "coefficients": [
+        0.07394562094178436,
+        0.0823005946834582,
+        -0.08440335667017268,
+        0.10315811622055142,
+        -0.038510186789141844,
+        -0.22611643860897676
+      ],
+      "metrics": {
+        "train": {
+          "molecule_count": 13,
+          "mode_count": 187,
+          "frequency_rms_error_cm-1": 47.28863969211021,
+          "mean_assigned_mode_overlap": 0.9230614822889291,
+          "minimum_assigned_mode_overlap": 0.44273872657409397
+        },
+        "validation": {
+          "molecule_count": 7,
+          "mode_count": 189,
+          "frequency_rms_error_cm-1": 35.95917988783146,
+          "mean_assigned_mode_overlap": 0.9232719583143163,
+          "minimum_assigned_mode_overlap": 0.5982717470383034
+        },
+        "external_validation": {
+          "molecule_count": 1,
+          "mode_count": 44,
+          "frequency_rms_error_cm-1": 40.473473205456614,
+          "mean_assigned_mode_overlap": 0.8729073436740333,
+          "minimum_assigned_mode_overlap": 0.4627070287216325
+        }
+      }
+    },
+    {
+      "factor_count": 7,
+      "labels": [
+        "family:R",
+        "family:A",
+        "family:L",
+        "family:SOOP",
+        "family:D",
+        "bond_order:R",
+        "scc:SOOP"
+      ],
+      "coefficients": [
+        0.07394562094178436,
+        0.0823005946834582,
+        -0.08440335667017268,
+        0.009348747575429563,
+        -0.038510186789141844,
+        -0.22611643860897676,
+        0.7356272860440681
+      ],
+      "metrics": {
+        "train": {
+          "molecule_count": 13,
+          "mode_count": 187,
+          "frequency_rms_error_cm-1": 46.88287938234623,
+          "mean_assigned_mode_overlap": 0.923102171060457,
+          "minimum_assigned_mode_overlap": 0.44273872657409397
+        },
+        "validation": {
+          "molecule_count": 7,
+          "mode_count": 189,
+          "frequency_rms_error_cm-1": 34.480402837036614,
+          "mean_assigned_mode_overlap": 0.926187763987232,
+          "minimum_assigned_mode_overlap": 0.6294723685496676
+        },
+        "external_validation": {
+          "molecule_count": 1,
+          "mode_count": 44,
+          "frequency_rms_error_cm-1": 38.87801249093494,
+          "mean_assigned_mode_overlap": 0.8876067620956302,
+          "minimum_assigned_mode_overlap": 0.46270702872163216
+        }
+      }
+    },
+    {
+      "factor_count": 8,
+      "labels": [
+        "family:R",
+        "family:A",
+        "family:L",
+        "family:SOOP",
+        "family:D",
+        "bond_order:R",
+        "scc:SOOP",
+        "scc:A"
+      ],
+      "coefficients": [
+        0.07394562094178452,
+        0.0452379181261618,
+        -0.08440335667017268,
+        0.009348747575429459,
+        -0.03851018678914185,
+        -0.226116438608977,
+        0.7356272860440691,
+        0.26533792142058205
+      ],
+      "metrics": {
+        "train": {
+          "molecule_count": 13,
+          "mode_count": 187,
+          "frequency_rms_error_cm-1": 46.076919462829025,
+          "mean_assigned_mode_overlap": 0.9219651447833959,
+          "minimum_assigned_mode_overlap": 0.44676910910455314
+        },
+        "validation": {
+          "molecule_count": 7,
+          "mode_count": 189,
+          "frequency_rms_error_cm-1": 33.99631780357258,
+          "mean_assigned_mode_overlap": 0.9255327817580833,
+          "minimum_assigned_mode_overlap": 0.5945590124398787
+        },
+        "external_validation": {
+          "molecule_count": 1,
+          "mode_count": 44,
+          "frequency_rms_error_cm-1": 39.99173295812114,
+          "mean_assigned_mode_overlap": 0.9011462021771302,
+          "minimum_assigned_mode_overlap": 0.6417998226990054
+        }
+      },
+      "plateau_relative_validation_rms_gains": [
+        0.04112377021410499,
+        0.01403942511205411
+      ]
+    },
+    {
+      "factor_count": 9,
+      "labels": [
+        "family:R",
+        "family:A",
+        "family:L",
+        "family:SOOP",
+        "family:D",
+        "bond_order:R",
+        "scc:SOOP",
+        "scc:A",
+        "hydrogen:XH"
+      ],
+      "coefficients": [
+        0.14372725072033346,
+        0.0452379181261618,
+        -0.08440335667017268,
+        0.009348747575429459,
+        -0.03851018678914185,
+        -0.32700046479620354,
+        0.7356272860440691,
+        0.26533792142058205,
+        -0.0822682343446944
+      ],
+      "metrics": {
+        "train": {
+          "molecule_count": 13,
+          "mode_count": 187,
+          "frequency_rms_error_cm-1": 45.57559382922174,
+          "mean_assigned_mode_overlap": 0.9216140836212108,
+          "minimum_assigned_mode_overlap": 0.4469497229903121
+        },
+        "validation": {
+          "molecule_count": 7,
+          "mode_count": 189,
+          "frequency_rms_error_cm-1": 32.22750868857848,
+          "mean_assigned_mode_overlap": 0.9302231303669034,
+          "minimum_assigned_mode_overlap": 0.6270261657205992
+        },
+        "external_validation": {
+          "molecule_count": 1,
+          "mode_count": 44,
+          "frequency_rms_error_cm-1": 33.52755218618003,
+          "mean_assigned_mode_overlap": 0.8924578712714774,
+          "minimum_assigned_mode_overlap": 0.49633472627979514
+        }
+      }
+    }
+  ],
+  "model": {
+    "scale": "exp(family baseline + Mayer-order slope * log(geometric-mean Mayer order) + SCC slope * mean absolute SCC charge + selected elemental-role response)",
+    "atom_type_policy": "forbidden; no categorical atom or environment lookup enters the transferable model",
+    "elemental_role_policy": "v4 permits only the registered X-H stretch indicator; H-X-H and moving-H SOOP were audited and rejected",
+    "a_priori_application": "apply the frozen coefficients to any new LINK-XTB Hessian using observables from that same converged state; no molecule-specific reference or refit",
+    "off_diagonal_policy": "geometric mean of diagonal primitive factors",
+    "descriptor_source": "same-state LINK-XTB SCC charges and Mayer bond orders only",
+    "reference_target": "MP2/def2-TZVP harmonic Hessian; never experimental fundamentals"
+  },
+  "hydrogen_role_audit": {
+    "candidates": [
+      {
+        "label": "hydrogen:XH",
+        "metrics": {
+          "train": {
+            "molecule_count": 13,
+            "mode_count": 187,
+            "frequency_rms_error_cm-1": 45.57559382922174,
+            "mean_assigned_mode_overlap": 0.9216140836212108,
+            "minimum_assigned_mode_overlap": 0.4469497229903121
+          },
+          "validation": {
+            "molecule_count": 7,
+            "mode_count": 189,
+            "frequency_rms_error_cm-1": 32.22750868857848,
+            "mean_assigned_mode_overlap": 0.9302231303669034,
+            "minimum_assigned_mode_overlap": 0.6270261657205992
+          },
+          "external_validation": {
+            "molecule_count": 1,
+            "mode_count": 44,
+            "frequency_rms_error_cm-1": 33.52755218618003,
+            "mean_assigned_mode_overlap": 0.8924578712714774,
+            "minimum_assigned_mode_overlap": 0.49633472627979514
+          }
+        }
+      },
+      {
+        "label": "hydrogen:HXH",
+        "metrics": {
+          "train": {
+            "molecule_count": 13,
+            "mode_count": 187,
+            "frequency_rms_error_cm-1": 44.93668286433212,
+            "mean_assigned_mode_overlap": 0.9227588186045965,
+            "minimum_assigned_mode_overlap": 0.4456858071384589
+          },
+          "validation": {
+            "molecule_count": 7,
+            "mode_count": 189,
+            "frequency_rms_error_cm-1": 33.01539963523635,
+            "mean_assigned_mode_overlap": 0.9261931709713539,
+            "minimum_assigned_mode_overlap": 0.6291926618712345
+          },
+          "external_validation": {
+            "molecule_count": 1,
+            "mode_count": 44,
+            "frequency_rms_error_cm-1": 38.47889699676998,
+            "mean_assigned_mode_overlap": 0.8963321927493099,
+            "minimum_assigned_mode_overlap": 0.6485805940152339
+          }
+        }
+      },
+      {
+        "label": "hydrogen:SOOP_H",
+        "metrics": {
+          "train": {
+            "molecule_count": 13,
+            "mode_count": 187,
+            "frequency_rms_error_cm-1": 45.44466524513622,
+            "mean_assigned_mode_overlap": 0.922243583711443,
+            "minimum_assigned_mode_overlap": 0.44676910910455314
+          },
+          "validation": {
+            "molecule_count": 7,
+            "mode_count": 189,
+            "frequency_rms_error_cm-1": 33.87368350698554,
+            "mean_assigned_mode_overlap": 0.9267191081517007,
+            "minimum_assigned_mode_overlap": 0.5945590124398777
+          },
+          "external_validation": {
+            "molecule_count": 1,
+            "mode_count": 44,
+            "frequency_rms_error_cm-1": 40.10517675584495,
+            "mean_assigned_mode_overlap": 0.8986053143676762,
+            "minimum_assigned_mode_overlap": 0.6417998226990009
+          }
+        }
+      }
+    ],
+    "selected": "hydrogen:XH",
+    "selection": "lowest whole-molecule validation frequency RMS; external saccharin remains confirmatory",
+    "rejected": [
+      "hydrogen:HXH",
+      "hydrogen:SOOP_H"
+    ]
+  }
+}

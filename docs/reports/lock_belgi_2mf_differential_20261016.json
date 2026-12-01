@@ -1,0 +1,377 @@
+{
+  "schema": "matrix.lock.ram_k_differential_audit.v1",
+  "fit_report": "docs/reports/lock_belgi_2mf_operator_parity_20261016.json.gz",
+  "line_list": "examples/lock/belgi_2mf_global/lines.csv.gz",
+  "raw": {
+    "count": 17894,
+    "rms_MHz": 0.0021924230721901816,
+    "mean_MHz": 0.00040480296709959415,
+    "maximum_absolute_MHz": 0.02020888007245958,
+    "p95_absolute_MHz": 0.004953590943478046
+  },
+  "by_J": [
+    {
+      "J": [
+        0,
+        9
+      ],
+      "count": 115,
+      "rms_MHz": 0.0016224393489820657,
+      "mean_MHz": 3.1193920063821636e-05,
+      "maximum_absolute_MHz": 0.010035189359768992,
+      "p95_absolute_MHz": 0.003001836629300669
+    },
+    {
+      "J": [
+        10,
+        19
+      ],
+      "count": 1039,
+      "rms_MHz": 0.0010219502135916882,
+      "mean_MHz": -0.00040261901367478803,
+      "maximum_absolute_MHz": 0.010608571887132712,
+      "p95_absolute_MHz": 0.0017717599141178649
+    },
+    {
+      "J": [
+        20,
+        29
+      ],
+      "count": 2121,
+      "rms_MHz": 0.0011197421921841867,
+      "mean_MHz": -0.00031727890397265535,
+      "maximum_absolute_MHz": 0.011046163883293048,
+      "p95_absolute_MHz": 0.002086426073219627
+    },
+    {
+      "J": [
+        30,
+        39
+      ],
+      "count": 3294,
+      "rms_MHz": 0.0011631460839083055,
+      "mean_MHz": -0.00029090227935689976,
+      "maximum_absolute_MHz": 0.008299037697724998,
+      "p95_absolute_MHz": 0.0026862716549658217
+    },
+    {
+      "J": [
+        40,
+        49
+      ],
+      "count": 3921,
+      "rms_MHz": 0.0013175219914194655,
+      "mean_MHz": -1.534786122149108e-06,
+      "maximum_absolute_MHz": 0.007093698804965243,
+      "p95_absolute_MHz": 0.0027089198119938374
+    },
+    {
+      "J": [
+        50,
+        59
+      ],
+      "count": 3824,
+      "rms_MHz": 0.0020349208372050604,
+      "mean_MHz": 0.0005058223801029747,
+      "maximum_absolute_MHz": 0.014059745706617832,
+      "p95_absolute_MHz": 0.004165121543337591
+    },
+    {
+      "J": [
+        60,
+        69
+      ],
+      "count": 3302,
+      "rms_MHz": 0.0037934160411894537,
+      "mean_MHz": 0.0019513542110744938,
+      "maximum_absolute_MHz": 0.02020888007245958,
+      "p95_absolute_MHz": 0.007634140322625169
+    },
+    {
+      "J": [
+        70,
+        70
+      ],
+      "count": 278,
+      "rms_MHz": 0.0051421614541320715,
+      "mean_MHz": 0.0033015838888910995,
+      "maximum_absolute_MHz": 0.019322279636980966,
+      "p95_absolute_MHz": 0.0090103646798525
+    }
+  ],
+  "by_quantum_regime": {
+    "vt": {
+      "0": {
+        "count": 14152,
+        "rms_MHz": 0.0022417963720994943,
+        "mean_MHz": 0.0006085408517489697,
+        "maximum_absolute_MHz": 0.02020888007245958,
+        "p95_absolute_MHz": 0.005428315413882955
+      },
+      "1": {
+        "count": 3742,
+        "rms_MHz": 0.0019946759644846107,
+        "mean_MHz": -0.00036572042775822607,
+        "maximum_absolute_MHz": 0.014059745706617832,
+        "p95_absolute_MHz": 0.0035080030793324113
+      }
+    },
+    "symmetry": {
+      "A": {
+        "count": 9606,
+        "rms_MHz": 0.002144450782537551,
+        "mean_MHz": 0.0005500377330562604,
+        "maximum_absolute_MHz": 0.013767739641480148,
+        "p95_absolute_MHz": 0.005097384273540229
+      },
+      "E": {
+        "count": 8288,
+        "rms_MHz": 0.0022467429382941424,
+        "mean_MHz": 0.00023647222846786927,
+        "maximum_absolute_MHz": 0.02020888007245958,
+        "p95_absolute_MHz": 0.004787050130835268
+      }
+    }
+  },
+  "sextic_response_diagnostic": {
+    "operator_order": [
+      "HJ",
+      "HJK",
+      "HKJ",
+      "HK",
+      "h1",
+      "h2",
+      "h3"
+    ],
+    "fit_rule": "source_line modulo 5; residue two is blind holdout",
+    "rank": 7,
+    "coefficients_MHz": [
+      2.621752123645729e-13,
+      -2.1478606610598124e-12,
+      7.201110854804746e-12,
+      -5.378036911208756e-12,
+      3.722885773964858e-12,
+      -1.1883241500421666e-11,
+      8.425592473123401e-12
+    ],
+    "training_before": {
+      "count": 14312,
+      "rms_MHz": 0.0022002295843112536,
+      "mean_MHz": 0.00041010879793935864,
+      "maximum_absolute_MHz": 0.02020888007245958,
+      "p95_absolute_MHz": 0.004933209402224735
+    },
+    "training_after": {
+      "count": 14312,
+      "rms_MHz": 0.0015755873981594577,
+      "mean_MHz": -0.00020512709416621719,
+      "maximum_absolute_MHz": 0.018534806056672983,
+      "p95_absolute_MHz": 0.0031367016095065737
+    },
+    "holdout_before": {
+      "count": 3582,
+      "rms_MHz": 0.0021609504654814043,
+      "mean_MHz": 0.0003836033437107865,
+      "maximum_absolute_MHz": 0.014829050516709685,
+      "p95_absolute_MHz": 0.005070743635587857
+    },
+    "holdout_after": {
+      "count": 3582,
+      "rms_MHz": 0.0015531564564832117,
+      "mean_MHz": -0.0002161281972456847,
+      "maximum_absolute_MHz": 0.010611753477916404,
+      "p95_absolute_MHz": 0.0031667790248492106
+    },
+    "interpretation": "diagnostic symmetric-top limits only; coefficients are not fitted LOCK constants"
+  },
+  "worst_lines": [
+    {
+      "source_line": 2949,
+      "LOCK_minus_BELGI_MHz": -0.02020888007245958,
+      "J_upper": 67,
+      "Ka_upper": 16,
+      "Kc_upper": 51,
+      "vt": 0,
+      "symmetry": "E"
+    },
+    {
+      "source_line": 2170,
+      "LOCK_minus_BELGI_MHz": -0.019322279636980966,
+      "J_upper": 70,
+      "Ka_upper": 18,
+      "Kc_upper": 52,
+      "vt": 0,
+      "symmetry": "E"
+    },
+    {
+      "source_line": 3494,
+      "LOCK_minus_BELGI_MHz": -0.01904753749840893,
+      "J_upper": 68,
+      "Ka_upper": 16,
+      "Kc_upper": 52,
+      "vt": 0,
+      "symmetry": "E"
+    },
+    {
+      "source_line": 4013,
+      "LOCK_minus_BELGI_MHz": -0.01869025779888034,
+      "J_upper": 69,
+      "Ka_upper": 16,
+      "Kc_upper": 53,
+      "vt": 0,
+      "symmetry": "E"
+    },
+    {
+      "source_line": 4471,
+      "LOCK_minus_BELGI_MHz": -0.018593484041048214,
+      "J_upper": 70,
+      "Ka_upper": 16,
+      "Kc_upper": 54,
+      "vt": 0,
+      "symmetry": "E"
+    },
+    {
+      "source_line": 17010,
+      "LOCK_minus_BELGI_MHz": 0.01710090774577111,
+      "J_upper": 64,
+      "Ka_upper": 18,
+      "Kc_upper": 47,
+      "vt": 0,
+      "symmetry": "E"
+    },
+    {
+      "source_line": 3004,
+      "LOCK_minus_BELGI_MHz": -0.015635207149898633,
+      "J_upper": 64,
+      "Ka_upper": 15,
+      "Kc_upper": 49,
+      "vt": 0,
+      "symmetry": "E"
+    },
+    {
+      "source_line": 10801,
+      "LOCK_minus_BELGI_MHz": 0.015496340289246291,
+      "J_upper": 65,
+      "Ka_upper": 3,
+      "Kc_upper": 63,
+      "vt": 0,
+      "symmetry": "E"
+    },
+    {
+      "source_line": 10800,
+      "LOCK_minus_BELGI_MHz": 0.015496291860472411,
+      "J_upper": 65,
+      "Ka_upper": 2,
+      "Kc_upper": 63,
+      "vt": 0,
+      "symmetry": "E"
+    },
+    {
+      "source_line": 10613,
+      "LOCK_minus_BELGI_MHz": 0.014829097082838416,
+      "J_upper": 64,
+      "Ka_upper": 3,
+      "Kc_upper": 62,
+      "vt": 0,
+      "symmetry": "E"
+    },
+    {
+      "source_line": 10612,
+      "LOCK_minus_BELGI_MHz": 0.014829050516709685,
+      "J_upper": 64,
+      "Ka_upper": 2,
+      "Kc_upper": 62,
+      "vt": 0,
+      "symmetry": "E"
+    },
+    {
+      "source_line": 16350,
+      "LOCK_minus_BELGI_MHz": 0.014680482214316726,
+      "J_upper": 61,
+      "Ka_upper": 16,
+      "Kc_upper": 46,
+      "vt": 0,
+      "symmetry": "E"
+    },
+    {
+      "source_line": 13505,
+      "LOCK_minus_BELGI_MHz": -0.014059745706617832,
+      "J_upper": 50,
+      "Ka_upper": 13,
+      "Kc_upper": 38,
+      "vt": 1,
+      "symmetry": "E"
+    },
+    {
+      "source_line": 11301,
+      "LOCK_minus_BELGI_MHz": 0.013948347012046725,
+      "J_upper": 70,
+      "Ka_upper": 4,
+      "Kc_upper": 66,
+      "vt": 0,
+      "symmetry": "E"
+    },
+    {
+      "source_line": 11302,
+      "LOCK_minus_BELGI_MHz": 0.01394823897862807,
+      "J_upper": 70,
+      "Ka_upper": 5,
+      "Kc_upper": 66,
+      "vt": 0,
+      "symmetry": "E"
+    },
+    {
+      "source_line": 15225,
+      "LOCK_minus_BELGI_MHz": -0.013835978345014155,
+      "J_upper": 69,
+      "Ka_upper": 17,
+      "Kc_upper": 52,
+      "vt": 0,
+      "symmetry": "E"
+    },
+    {
+      "source_line": 5156,
+      "LOCK_minus_BELGI_MHz": -0.013767739641480148,
+      "J_upper": 69,
+      "Ka_upper": 15,
+      "Kc_upper": 54,
+      "vt": 0,
+      "symmetry": "A"
+    },
+    {
+      "source_line": 17065,
+      "LOCK_minus_BELGI_MHz": 0.013713489170186222,
+      "J_upper": 63,
+      "Ka_upper": 18,
+      "Kc_upper": 46,
+      "vt": 0,
+      "symmetry": "E"
+    },
+    {
+      "source_line": 4329,
+      "LOCK_minus_BELGI_MHz": -0.013203632668592036,
+      "J_upper": 67,
+      "Ka_upper": 15,
+      "Kc_upper": 52,
+      "vt": 0,
+      "symmetry": "E"
+    },
+    {
+      "source_line": 10804,
+      "LOCK_minus_BELGI_MHz": 0.013187182950787246,
+      "J_upper": 65,
+      "Ka_upper": 3,
+      "Kc_upper": 63,
+      "vt": 0,
+      "symmetry": "A"
+    }
+  ],
+  "acceptance": {
+    "all_17894_lines": true,
+    "reaches_J70": true,
+    "raw_below_3_kHz_RMS": true,
+    "sextic_holdout_improves": true,
+    "BELGI_equivalence_below_0_1_kHz_RMS": false
+  },
+  "passed": true
+}

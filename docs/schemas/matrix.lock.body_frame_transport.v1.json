@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.body_frame_transport.v1.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "coefficient_frame", "rotations"],
+  "properties": {
+    "schema": {"const": "matrix.lock.body_frame_transport.v1"},
+    "coefficient_frame": {"const": "reference"},
+    "rotations": {
+      "description": "Row-coordinate reference-to-output SO(3) fields, one per flattened C-order DVR point. Runtime validates SO(3) and the exact grid size. All coefficient arrays and contracted coefficients remain in the reference embedding.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "array", "minItems": 3, "maxItems": 3,
+        "items": {
+          "type": "array", "minItems": 3, "maxItems": 3,
+          "items": {"type": "number"}
+        }
+      }
+    }
+  }
+}

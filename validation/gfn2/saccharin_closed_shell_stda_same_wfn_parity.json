@@ -1,0 +1,54 @@
+{
+  "schema": "matrix.closed_shell_stda.same_wfn_parity.v1",
+  "scope": "TDA kernel parity on an identical Grimme xtb4stda orbital reference",
+  "excludes": "parity of the distinct MATRIX-GFN2 and xtb4stda ground-state parametrizations",
+  "input": {
+    "path": "/example/local-workspace/saccharin_stda/isolated_local/wfn.xtb",
+    "sha256": "647ed73fb70c05d95b2a3fc1c4ea30180cb0f02944da9c5238765d2d058e1d49"
+  },
+  "external_oracle": {
+    "path": "/opt/homebrew/bin/std2",
+    "sha256": "63b760dd59b9b2f85cf690ba3c47e105de343ee689c0514bc1c513a4febe7aca"
+  },
+  "spectral_range_ev": 10.0,
+  "compared_roots": 10,
+  "resident_roots_ev": [
+    4.771679537584232,
+    4.90034086713757,
+    5.0018221213205285,
+    5.669694595991928,
+    5.9248054997393735,
+    6.015072553653704,
+    6.2638305493397235,
+    6.621771968207983,
+    6.744330885121398,
+    6.90764480016107
+  ],
+  "external_roots_ev": [
+    4.7717,
+    4.9003,
+    5.0018,
+    5.6697,
+    5.9248,
+    6.0151,
+    6.2638,
+    6.6218,
+    6.7443,
+    6.9076
+  ],
+  "residuals_ev": [
+    -2.0462415768029985e-05,
+    4.0867137570010925e-05,
+    2.212132052825666e-05,
+    -5.404008072140698e-06,
+    5.499739373249213e-06,
+    -2.7446346296144952e-05,
+    3.0549339723684454e-05,
+    -2.803179201738004e-05,
+    3.0885121398149806e-05,
+    4.480016106978013e-05
+  ],
+  "maximum_absolute_residual_ev": 4.480016106978013e-05,
+  "tolerance_ev": 6e-05,
+  "passed": true
+}

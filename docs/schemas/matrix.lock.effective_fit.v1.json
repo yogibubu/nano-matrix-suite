@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.effective_fit.v1",
+  "title": "LOCK contracted effective-Hamiltonian fit request",
+  "type": "object",
+  "required": ["schema", "variables", "observations"],
+  "properties": {
+    "schema": {"const": "matrix.lock.effective_fit.v1"},
+    "electric_field_V_cm": {"type": "number", "default": 0.0},
+    "magnetic_field_T": {"type": "number", "default": 0.0},
+    "loss": {"enum": ["linear", "soft_l1", "huber", "cauchy", "arctan"]},
+    "max_nfev": {"type": "integer", "minimum": 1},
+    "variables": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "required": ["path"],
+        "properties": {
+          "path": {"type": "string"}, "initial": {"type": "number"},
+          "lower": {"type": "number"}, "upper": {"type": "number"},
+          "scale": {"type": "number", "exclusiveMinimum": 0}
+        },
+        "additionalProperties": false
+      }
+    },
+    "observations": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["lower", "upper", "frequency_MHz"],
+        "properties": {
+          "id": {"type": ["string", "number"]},
+          "lower": {"$ref": "#/$defs/selector"},
+          "upper": {"$ref": "#/$defs/selector"},
+          "frequency_MHz": {"type": "number"},
+          "uncertainty_MHz": {"type": "number", "exclusiveMinimum": 0}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "$defs": {
+    "selector": {
+      "type": "object", "required": ["level"],
+      "properties": {
+        "two_J": {"type": "integer", "minimum": 0},
+        "parity": {"enum": [-1, 1]},
+        "two_M": {"type": "integer"},
+        "level": {"type": "integer", "minimum": 0}
+      },
+      "oneOf": [
+        {"required": ["two_J", "parity"]},
+        {"required": ["two_M"]}
+      ],
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

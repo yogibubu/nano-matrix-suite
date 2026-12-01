@@ -1,0 +1,22 @@
+{
+  "schema": "matrix.lock.hf_kernel_benchmark.v1",
+  "platform": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "python": "3.13.11"
+  },
+  "workload": {
+    "basis": 256,
+    "states": 128,
+    "parameters": 32,
+    "nonzero_diagonal_per_operator": 20
+  },
+  "median_wall_seconds": {
+    "python": 0.02160549978725612,
+    "compiled": 0.003323625074699521
+  },
+  "compiled_speedup": 6.500582737723331,
+  "maximum_absolute_error": 2.7755575615628914e-17,
+  "status": "pass",
+  "scope": "sparse effective-Hamiltonian derivative operators used by LOCK fits"
+}

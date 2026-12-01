@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.ram_k_global_fit.v1",
+  "type": "object",
+  "required": [
+    "schema",
+    "molecule",
+    "source",
+    "configuration",
+    "metrics",
+    "acceptance",
+    "fitted_parameters",
+    "fitted_ram_parameters_cm-1",
+    "history",
+    "state_assignments",
+    "comparisons"
+  ],
+  "properties": {
+    "schema": {"const": "matrix.lock.ram_k_global_fit.v1"},
+    "molecule": {"type": "string"},
+    "source": {"type": "object"},
+    "configuration": {"type": "object"},
+    "metrics": {"type": "object"},
+    "acceptance": {"type": "object"},
+    "fitted_parameters": {"type": "array"},
+    "fitted_ram_parameters_cm-1": {"type": "object"},
+    "history": {"type": "array"},
+    "state_assignments": {"type": "array"},
+    "comparisons": {"type": "array"}
+  }
+}

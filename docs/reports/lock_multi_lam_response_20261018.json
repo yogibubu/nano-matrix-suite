@@ -1,0 +1,59 @@
+{
+  "schema": "matrix.lock.multi_lam_response_qualification.v1",
+  "model": {
+    "coordinates": 2,
+    "grid_shape": [
+      5,
+      5
+    ],
+    "variables": [
+      "potential.fourier.cos,cos.1,1",
+      "F.fourier.cos,constant.1,0.0.0",
+      "rho.fourier.cos,constant.1,0.0.0",
+      "R.fourier.cos,constant.1,0.0.0"
+    ],
+    "spin_surface_path": "spin.electron:anisotropic_spin_rotation_tensor_MHz.scale"
+  },
+  "analytic": {
+    "seconds": 0.14455062500201166,
+    "values": [
+      1.0000000000010913,
+      1.000000000167217,
+      0.999999988105285,
+      1.0000000001327278
+    ],
+    "rms_residual_MHz": 2.601620881606175e-11,
+    "hamiltonian_evaluations": 8,
+    "jacobian": "analytic contracted-basis response plus Hellmann-Feynman"
+  },
+  "central": {
+    "seconds": 0.16960020805709064,
+    "values": [
+      1.0000000000061713,
+      1.0000000001302547,
+      0.9999999905787531,
+      0.9999999999729661
+    ],
+    "rms_residual_MHz": 5.402521257246056e-11,
+    "hamiltonian_evaluations": 64,
+    "jacobian": "central finite difference"
+  },
+  "maximum_parameter_error": 1.189471499074557e-08,
+  "maximum_analytic_central_difference": 2.4734680970084355e-09,
+  "spin_tensor_scale_recovered": 1.25,
+  "higher_order_fit_registry": {
+    "paths": [
+      "lam_p4.0.scale",
+      "p2R.1.0.2.scale",
+      "p2R.0.isotropic.scale",
+      "pJ3.1.2.scale",
+      "pi2.K.scale",
+      "pi2.minus.MHz"
+    ],
+    "application_and_response_passed": true,
+    "model_hierarchy_connected": true
+  },
+  "acceptance": {
+    "passed": true
+  }
+}

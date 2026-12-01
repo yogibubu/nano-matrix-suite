@@ -1,0 +1,31 @@
+{
+  "schema": "matrix.lock.lines.v1",
+  "container": "CSV with UTF-8 encoding and one header row",
+  "columns": [
+    {"name": "Frequency (MHz)", "type": "float", "units": "MHz"},
+    {"name": "Intensity", "type": "float", "minimum": 0},
+    {"name": "Line strength", "type": "float", "minimum": 0},
+    {"name": "Relative intensity", "type": "float", "units": "percent", "minimum": 0, "maximum": 100},
+    {"name": "Branch", "type": "string", "allowed": ["P", "Q", "R"]},
+    {"name": "Jl", "type": "integer"},
+    {"name": "Ka_l", "type": "integer"},
+    {"name": "Kc_l", "type": "integer"},
+    {"name": "lam_l", "type": "integer"},
+    {"name": "vt_l", "type": "integer"},
+    {"name": "alpha_l", "type": "integer"},
+    {"name": "tors_sym_l", "type": "string"},
+    {"name": "rovib_irrep_l", "type": "string", "optional": true},
+    {"name": "symmetry_sector_l", "type": "integer"},
+    {"name": "Ju", "type": "integer"},
+    {"name": "Ka_u", "type": "integer"},
+    {"name": "Kc_u", "type": "integer"},
+    {"name": "lam_u", "type": "integer"},
+    {"name": "vt_u", "type": "integer"},
+    {"name": "alpha_u", "type": "integer"},
+    {"name": "tors_sym_u", "type": "string"},
+    {"name": "rovib_irrep_u", "type": "string", "optional": true},
+    {"name": "symmetry_sector_u", "type": "integer"},
+    {"name": "spin_weight", "type": "float", "minimum": 0},
+    {"name": "parent_purity", "type": "float", "minimum": 0, "maximum": 1}
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.release_candidate.v1",
+  "title": "LOCK release-candidate manifest",
+  "type": "object",
+  "required": [
+    "schema",
+    "release_candidate",
+    "release_date",
+    "source_branch",
+    "artifact_tree_sha256",
+    "qualification",
+    "build_contract",
+    "artifacts"
+  ],
+  "properties": {
+    "schema": {"const": "matrix.lock.release_candidate.v1"},
+    "release_candidate": {"type": "string", "minLength": 1},
+    "release_date": {"type": "string", "format": "date"},
+    "source_branch": {"type": "string", "minLength": 1},
+    "artifact_tree_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "qualification": {
+      "type": "object",
+      "required": ["belgi_2mf", "ch3sh_ram36", "gates", "passed"],
+      "properties": {
+        "belgi_2mf": {"type": "object"},
+        "ch3sh_ram36": {"type": "object"},
+        "gates": {
+          "type": "object",
+          "additionalProperties": {"type": "boolean"}
+        },
+        "passed": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    },
+    "build_contract": {
+      "type": "object",
+      "required": [
+        "package",
+        "python",
+        "native_extension",
+        "compiler_language",
+        "wheel_must_contain_native_extension",
+        "ci_operating_systems"
+      ]
+    },
+    "artifacts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["path", "bytes", "sha256"],
+        "properties": {
+          "path": {"type": "string", "minLength": 1},
+          "bytes": {"type": "integer", "minimum": 1},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,825 @@
+{
+  "source": "Uribe et al., J. Chem. Phys. 161, 014307 (2024), SI Table S2; doi:10.60893/figshare.jcp.26047621.v1",
+  "reference_kind": "semiexperimental equilibrium rotational constants from experimental ground-state values plus B3 vibrational corrections",
+  "independence": "conformer holdout only: a different myrtenol conformer is present in model training",
+  "model": "data/lcb26/models/xtb_pcs2_bdpcs3_synthon_v1/model.pt",
+  "rows": [
+    {
+      "conformer": "acplus_a",
+      "optimization_steps": 17,
+      "reference_SE_MHz": {
+        "A": 1605.3,
+        "B": 978.5,
+        "C": 834.4
+      },
+      "xtb_MHz": {
+        "A": 1615.5223747371158,
+        "B": 986.7575299370451,
+        "C": 837.4840285304283
+      },
+      "corrected_MHz": {
+        "A": 1613.2336145924685,
+        "B": 980.4506194694441,
+        "C": 833.8784126203909
+      },
+      "xtb_MAE_MHz": 7.187977734863087,
+      "corrected_MAE_MHz": 3.468607147173884,
+      "xtb_MARE_percent": 0.6167653847030479,
+      "corrected_MARE_percent": 0.25202407608450417,
+      "realization": {
+        "solver_success": true,
+        "solver_message": "`ftol` termination condition is satisfied.",
+        "max_bond_target_deviation_A": 0.0008036187223610103,
+        "max_angle_target_deviation_deg": 0.4327734268052694,
+        "linear_angle_override_count": 0,
+        "max_atomic_displacement_A": 0.03608649001293078
+      }
+    },
+    {
+      "conformer": "acminus_a",
+      "optimization_steps": 18,
+      "reference_SE_MHz": {
+        "A": 1719.9,
+        "B": 877.3,
+        "C": 808.1
+      },
+      "xtb_MHz": {
+        "A": 1717.415399172757,
+        "B": 893.8153807632779,
+        "C": 818.2138187206441
+      },
+      "corrected_MHz": {
+        "A": 1715.5718731138406,
+        "B": 886.1932325052165,
+        "C": 812.7774909533169
+      },
+      "xtb_MAE_MHz": 9.704600103721722,
+      "corrected_MAE_MHz": 5.966283448230986,
+      "xtb_MARE_percent": 1.0928470055917314,
+      "corrected_MARE_percent": 0.6147268356180808,
+      "realization": {
+        "solver_success": true,
+        "solver_message": "`ftol` termination condition is satisfied.",
+        "max_bond_target_deviation_A": 0.000650417810954762,
+        "max_angle_target_deviation_deg": 0.413210398972808,
+        "linear_angle_override_count": 0,
+        "max_atomic_displacement_A": 0.03166340472476289
+      }
+    },
+    {
+      "conformer": "s_a",
+      "optimization_steps": 18,
+      "reference_SE_MHz": {
+        "A": 1906.2,
+        "B": 817.1,
+        "C": 767.2
+      },
+      "xtb_MHz": {
+        "A": 1914.3720802552314,
+        "B": 828.0486042500293,
+        "C": 776.6044100660024
+      },
+      "corrected_MHz": {
+        "A": 1911.2925956047175,
+        "B": 823.8422327889598,
+        "C": 773.9370164156096
+      },
+      "xtb_MAE_MHz": 9.508364857087637,
+      "corrected_MAE_MHz": 6.190614936428915,
+      "xtb_MARE_percent": 0.9981514717380883,
+      "corrected_MARE_percent": 0.6568105523164558,
+      "realization": {
+        "solver_success": true,
+        "solver_message": "`ftol` termination condition is satisfied.",
+        "max_bond_target_deviation_A": 0.001459868588541413,
+        "max_angle_target_deviation_deg": 0.4975385031580828,
+        "linear_angle_override_count": 0,
+        "max_atomic_displacement_A": 0.036618149295916114
+      }
+    }
+  ],
+  "mean_XTB_MAE_MHz": 8.800314231890816,
+  "mean_corrected_MAE_MHz": 5.208501843944595,
+  "internal_heldout": {
+    "all": {
+      "molecules": 37,
+      "molecule_rows": [
+        {
+          "name": "1H-benzimidazole",
+          "n_bonds": 16,
+          "n_angles": 25,
+          "bonds_source_mae_A": 0.0062333568930625916,
+          "bonds_corrected_mae_A": 0.0018146502552554011,
+          "angles_source_mae_deg": 0.3725607395172119,
+          "angles_corrected_mae_deg": 0.1338644027709961
+        },
+        {
+          "name": "1_2-cyclobutadiene_anti",
+          "n_bonds": 9,
+          "n_angles": 19,
+          "bonds_source_mae_A": 0.013884199783205986,
+          "bonds_corrected_mae_A": 0.012387770228087902,
+          "angles_source_mae_deg": 2.604543685913086,
+          "angles_corrected_mae_deg": 1.934914231300354
+        },
+        {
+          "name": "1_2-cyclobutadiene_syn",
+          "n_bonds": 9,
+          "n_angles": 19,
+          "bonds_source_mae_A": 0.003501812694594264,
+          "bonds_corrected_mae_A": 0.006499718874692917,
+          "angles_source_mae_deg": 0.955977201461792,
+          "angles_corrected_mae_deg": 0.7490872740745544
+        },
+        {
+          "name": "1_3-dioxolane",
+          "n_bonds": 11,
+          "n_angles": 20,
+          "bonds_source_mae_A": 0.006758689880371094,
+          "bonds_corrected_mae_A": 0.0026259783189743757,
+          "angles_source_mae_deg": 0.3112727999687195,
+          "angles_corrected_mae_deg": 0.22622589766979218
+        },
+        {
+          "name": "2-cyclohexen-1-one",
+          "n_bonds": 15,
+          "n_angles": 27,
+          "bonds_source_mae_A": 0.0026951313484460115,
+          "bonds_corrected_mae_A": 0.0016416549915447831,
+          "angles_source_mae_deg": 0.5332344770431519,
+          "angles_corrected_mae_deg": 0.2568502426147461
+        },
+        {
+          "name": "2-thiouracil",
+          "n_bonds": 12,
+          "n_angles": 18,
+          "bonds_source_mae_A": 0.004067281726747751,
+          "bonds_corrected_mae_A": 0.002061955165117979,
+          "angles_source_mae_deg": 0.7060220241546631,
+          "angles_corrected_mae_deg": 0.27311134338378906
+        },
+        {
+          "name": "2_3-dimethylbutane",
+          "n_bonds": 19,
+          "n_angles": 36,
+          "bonds_source_mae_A": 0.0025956693571060896,
+          "bonds_corrected_mae_A": 0.0010017624590545893,
+          "angles_source_mae_deg": 0.4072147011756897,
+          "angles_corrected_mae_deg": 0.18968506157398224
+        },
+        {
+          "name": "3-methyl-but-3-en-1-yne",
+          "n_bonds": 10,
+          "n_angles": 14,
+          "bonds_source_mae_A": 0.00586016196757555,
+          "bonds_corrected_mae_A": 0.0007615025388076901,
+          "angles_source_mae_deg": 0.4875025153160095,
+          "angles_corrected_mae_deg": 0.23158422112464905
+        },
+        {
+          "name": "3_3p-bicyclopropenyl",
+          "n_bonds": 14,
+          "n_angles": 30,
+          "bonds_source_mae_A": 0.006235701497644186,
+          "bonds_corrected_mae_A": 0.003226381493732333,
+          "angles_source_mae_deg": 0.6719712615013123,
+          "angles_corrected_mae_deg": 0.3014134168624878
+        },
+        {
+          "name": "a_Cl",
+          "n_bonds": 4,
+          "n_angles": 4,
+          "bonds_source_mae_A": 0.01775309443473816,
+          "bonds_corrected_mae_A": 0.007862964645028114,
+          "angles_source_mae_deg": 2.0496273040771484,
+          "angles_corrected_mae_deg": 0.9668197631835938
+        },
+        {
+          "name": "benzo_b__1_5_benzoxazepine",
+          "n_bonds": 26,
+          "n_angles": 41,
+          "bonds_source_mae_A": 0.004713264759629965,
+          "bonds_corrected_mae_A": 0.006806987803429365,
+          "angles_source_mae_deg": 1.145700216293335,
+          "angles_corrected_mae_deg": 1.1902964115142822
+        },
+        {
+          "name": "bicyclo_1.1.0_butane_syn",
+          "n_bonds": 11,
+          "n_angles": 24,
+          "bonds_source_mae_A": 0.0029411965515464544,
+          "bonds_corrected_mae_A": 0.004682991188019514,
+          "angles_source_mae_deg": 1.420284628868103,
+          "angles_corrected_mae_deg": 1.1989195346832275
+        },
+        {
+          "name": "carbon_dioxide",
+          "n_bonds": 2,
+          "n_angles": 1,
+          "bonds_source_mae_A": 0.016864299774169922,
+          "bonds_corrected_mae_A": 0.006778438575565815,
+          "angles_source_mae_deg": 0.0,
+          "angles_corrected_mae_deg": 3.6465930938720703
+        },
+        {
+          "name": "cis-formic_acid",
+          "n_bonds": 4,
+          "n_angles": 4,
+          "bonds_source_mae_A": 0.008664160966873169,
+          "bonds_corrected_mae_A": 0.0021653107833117247,
+          "angles_source_mae_deg": 1.7608642578125,
+          "angles_corrected_mae_deg": 1.4110488891601562
+        },
+        {
+          "name": "cyclopropane",
+          "n_bonds": 9,
+          "n_angles": 18,
+          "bonds_source_mae_A": 0.00263281655497849,
+          "bonds_corrected_mae_A": 0.00248043704777956,
+          "angles_source_mae_deg": 0.566676676273346,
+          "angles_corrected_mae_deg": 0.1852724552154541
+        },
+        {
+          "name": "cyclopropene",
+          "n_bonds": 7,
+          "n_angles": 12,
+          "bonds_source_mae_A": 0.005713718477636576,
+          "bonds_corrected_mae_A": 0.002011581091210246,
+          "angles_source_mae_deg": 0.63671875,
+          "angles_corrected_mae_deg": 0.26078706979751587
+        },
+        {
+          "name": "dimethylamine",
+          "n_bonds": 9,
+          "n_angles": 15,
+          "bonds_source_mae_A": 0.0025726291351020336,
+          "bonds_corrected_mae_A": 0.0007590979803353548,
+          "angles_source_mae_deg": 0.44164377450942993,
+          "angles_corrected_mae_deg": 0.1884244829416275
+        },
+        {
+          "name": "glycidol",
+          "n_bonds": 11,
+          "n_angles": 20,
+          "bonds_source_mae_A": 0.010355792008340359,
+          "bonds_corrected_mae_A": 0.003219424281269312,
+          "angles_source_mae_deg": 0.6984809637069702,
+          "angles_corrected_mae_deg": 0.4470749795436859
+        },
+        {
+          "name": "isopentane",
+          "n_bonds": 16,
+          "n_angles": 30,
+          "bonds_source_mae_A": 0.0025271400809288025,
+          "bonds_corrected_mae_A": 0.0009661538060754538,
+          "angles_source_mae_deg": 0.4595580995082855,
+          "angles_corrected_mae_deg": 0.1445479393005371
+        },
+        {
+          "name": "isothiocyanic_acid",
+          "n_bonds": 3,
+          "n_angles": 2,
+          "bonds_source_mae_A": 0.010632574558258057,
+          "bonds_corrected_mae_A": 0.005229249596595764,
+          "angles_source_mae_deg": 5.358238220214844,
+          "angles_corrected_mae_deg": 1.5645625591278076
+        },
+        {
+          "name": "morpholine",
+          "n_bonds": 15,
+          "n_angles": 28,
+          "bonds_source_mae_A": 0.005640856456011534,
+          "bonds_corrected_mae_A": 0.0015351647743955255,
+          "angles_source_mae_deg": 0.22035326063632965,
+          "angles_corrected_mae_deg": 0.20404528081417084
+        },
+        {
+          "name": "o-xilene",
+          "n_bonds": 18,
+          "n_angles": 30,
+          "bonds_source_mae_A": 0.0034707123413681984,
+          "bonds_corrected_mae_A": 0.0011724699288606644,
+          "angles_source_mae_deg": 0.2477574646472931,
+          "angles_corrected_mae_deg": 0.1572183519601822
+        },
+        {
+          "name": "peroxyformic_acid",
+          "n_bonds": 5,
+          "n_angles": 5,
+          "bonds_source_mae_A": 0.013791680335998535,
+          "bonds_corrected_mae_A": 0.005464078392833471,
+          "angles_source_mae_deg": 1.586602807044983,
+          "angles_corrected_mae_deg": 0.6840267181396484
+        },
+        {
+          "name": "phenol",
+          "n_bonds": 13,
+          "n_angles": 19,
+          "bonds_source_mae_A": 0.00374556053429842,
+          "bonds_corrected_mae_A": 0.0011539759580045938,
+          "angles_source_mae_deg": 0.2919054627418518,
+          "angles_corrected_mae_deg": 0.14090153574943542
+        },
+        {
+          "name": "prismane",
+          "n_bonds": 15,
+          "n_angles": 36,
+          "bonds_source_mae_A": 0.00979288388043642,
+          "bonds_corrected_mae_A": 0.0028329123742878437,
+          "angles_source_mae_deg": 0.5495029091835022,
+          "angles_corrected_mae_deg": 0.05170951411128044
+        },
+        {
+          "name": "propadienthione",
+          "n_bonds": 5,
+          "n_angles": 5,
+          "bonds_source_mae_A": 0.005691647529602051,
+          "bonds_corrected_mae_A": 0.0035451792646199465,
+          "angles_source_mae_deg": 0.21428222954273224,
+          "angles_corrected_mae_deg": 0.8373554348945618
+        },
+        {
+          "name": "s_Cl",
+          "n_bonds": 4,
+          "n_angles": 4,
+          "bonds_source_mae_A": 0.02174028754234314,
+          "bonds_corrected_mae_A": 0.009059975855052471,
+          "angles_source_mae_deg": 1.9864654541015625,
+          "angles_corrected_mae_deg": 1.420804738998413
+        },
+        {
+          "name": "spiro_cyclopropane-1_3p-tricyclo_2.2.0.0_hexane",
+          "n_bonds": 22,
+          "n_angles": 56,
+          "bonds_source_mae_A": 0.006897536106407642,
+          "bonds_corrected_mae_A": 0.0019472393905743957,
+          "angles_source_mae_deg": 0.5459907650947571,
+          "angles_corrected_mae_deg": 0.30579209327697754
+        },
+        {
+          "name": "tetracyclo_4.1.1.0.0_octane",
+          "n_bonds": 22,
+          "n_angles": 56,
+          "bonds_source_mae_A": 0.007208867464214563,
+          "bonds_corrected_mae_A": 0.0028216647915542126,
+          "angles_source_mae_deg": 0.3946790099143982,
+          "angles_corrected_mae_deg": 0.3652172088623047
+        },
+        {
+          "name": "trans-formic_acid",
+          "n_bonds": 4,
+          "n_angles": 4,
+          "bonds_source_mae_A": 0.009579941630363464,
+          "bonds_corrected_mae_A": 0.002993786009028554,
+          "angles_source_mae_deg": 1.3745555877685547,
+          "angles_corrected_mae_deg": 0.8548066020011902
+        },
+        {
+          "name": "BDPCS3:00040_aspirine_4281393c1a.bdpcs3",
+          "n_bonds": 21,
+          "n_angles": 32,
+          "bonds_source_mae_A": 0.0040250192396342754,
+          "bonds_corrected_mae_A": 0.0036835765931755304,
+          "angles_source_mae_deg": 0.6156034469604492,
+          "angles_corrected_mae_deg": 0.4369935989379883
+        },
+        {
+          "name": "BDPCS3:00114_triptamine1_ff7184ab7b.bdpcs3",
+          "n_bonds": 25,
+          "n_angles": 42,
+          "bonds_source_mae_A": 0.004442581906914711,
+          "bonds_corrected_mae_A": 0.0013675775844603777,
+          "angles_source_mae_deg": 0.35827237367630005,
+          "angles_corrected_mae_deg": 0.2059023678302765
+        },
+        {
+          "name": "BDPCS3:00121_triptaminea_e1ef4760a6.bdpcs3",
+          "n_bonds": 25,
+          "n_angles": 42,
+          "bonds_source_mae_A": 0.004246358759701252,
+          "bonds_corrected_mae_A": 0.001211326802149415,
+          "angles_source_mae_deg": 0.2881602346897125,
+          "angles_corrected_mae_deg": 0.1304999589920044
+        },
+        {
+          "name": "BDPCS3:00124_triptamineb_279cf6d7fe.bdpcs3",
+          "n_bonds": 25,
+          "n_angles": 42,
+          "bonds_source_mae_A": 0.004095273092389107,
+          "bonds_corrected_mae_A": 0.001071990467607975,
+          "angles_source_mae_deg": 0.3363395035266876,
+          "angles_corrected_mae_deg": 0.14922259747982025
+        },
+        {
+          "name": "BDPCS3:00281_ibuprofene1_3f12red_68907762ec.bdpcs3",
+          "n_bonds": 33,
+          "n_angles": 58,
+          "bonds_source_mae_A": 0.003087184624746442,
+          "bonds_corrected_mae_A": 0.0011966933961957693,
+          "angles_source_mae_deg": 0.40372782945632935,
+          "angles_corrected_mae_deg": 0.23920467495918274
+        },
+        {
+          "name": "BDPCS3:00282_ibuprofene3_3f12red_91d6e020ee.bdpcs3",
+          "n_bonds": 33,
+          "n_angles": 58,
+          "bonds_source_mae_A": 0.003116934560239315,
+          "bonds_corrected_mae_A": 0.0011138443369418383,
+          "angles_source_mae_deg": 0.39338696002960205,
+          "angles_corrected_mae_deg": 0.2257031351327896
+        },
+        {
+          "name": "BDPCS3:00321_triptamineb_3f12red_38685d1dcc.bdpcs3",
+          "n_bonds": 25,
+          "n_angles": 42,
+          "bonds_source_mae_A": 0.0040962412022054195,
+          "bonds_corrected_mae_A": 0.0010689400369301438,
+          "angles_source_mae_deg": 0.3366185128688812,
+          "angles_corrected_mae_deg": 0.14953899383544922
+        }
+      ],
+      "bond_source_count": 527,
+      "bond_source_mae": 0.0052549823185524406,
+      "bond_source_rmse": 0.008014624405527918,
+      "bond_corrected_count": 527,
+      "bond_corrected_mae": 0.002490433235139148,
+      "bond_corrected_rmse": 0.005167203200283646,
+      "angle_source_count": 938,
+      "angle_source_mae": 0.5827112177541769,
+      "angle_source_rmse": 0.9846265844322046,
+      "angle_corrected_count": 938,
+      "angle_corrected_mae": 0.3658242343343111,
+      "angle_corrected_rmse": 0.6917960768727766,
+      "selection_score": 1.1017152744391134
+    },
+    "intramolecular_hbond_candidates": {
+      "molecules": 2,
+      "molecule_rows": [
+        {
+          "name": "glycidol",
+          "n_bonds": 11,
+          "n_angles": 20,
+          "bonds_source_mae_A": 0.010355792008340359,
+          "bonds_corrected_mae_A": 0.003219424281269312,
+          "angles_source_mae_deg": 0.6984809637069702,
+          "angles_corrected_mae_deg": 0.4470749795436859
+        },
+        {
+          "name": "peroxyformic_acid",
+          "n_bonds": 5,
+          "n_angles": 5,
+          "bonds_source_mae_A": 0.013791680335998535,
+          "bonds_corrected_mae_A": 0.005464078392833471,
+          "angles_source_mae_deg": 1.586602807044983,
+          "angles_corrected_mae_deg": 0.6840267181396484
+        }
+      ],
+      "bond_source_count": 16,
+      "bond_source_mae": 0.011429507285356522,
+      "bond_source_rmse": 0.016070926921688468,
+      "bond_corrected_count": 16,
+      "bond_corrected_mae": 0.003920878792996518,
+      "bond_corrected_rmse": 0.005294729668962743,
+      "angle_source_count": 25,
+      "angle_source_mae": 0.8761053466796875,
+      "angle_source_rmse": 1.16042200921764,
+      "angle_corrected_count": 25,
+      "angle_corrected_mae": 0.4944653284549713,
+      "angle_corrected_rmse": 0.6489649600310452,
+      "selection_score": 0.9074390676175552
+    },
+    "no_intramolecular_hbond_candidates": {
+      "molecules": 35,
+      "molecule_rows": [
+        {
+          "name": "1H-benzimidazole",
+          "n_bonds": 16,
+          "n_angles": 25,
+          "bonds_source_mae_A": 0.0062333568930625916,
+          "bonds_corrected_mae_A": 0.0018146502552554011,
+          "angles_source_mae_deg": 0.3725607395172119,
+          "angles_corrected_mae_deg": 0.1338644027709961
+        },
+        {
+          "name": "1_2-cyclobutadiene_anti",
+          "n_bonds": 9,
+          "n_angles": 19,
+          "bonds_source_mae_A": 0.013884199783205986,
+          "bonds_corrected_mae_A": 0.012387770228087902,
+          "angles_source_mae_deg": 2.604543685913086,
+          "angles_corrected_mae_deg": 1.934914231300354
+        },
+        {
+          "name": "1_2-cyclobutadiene_syn",
+          "n_bonds": 9,
+          "n_angles": 19,
+          "bonds_source_mae_A": 0.003501812694594264,
+          "bonds_corrected_mae_A": 0.006499718874692917,
+          "angles_source_mae_deg": 0.955977201461792,
+          "angles_corrected_mae_deg": 0.7490872740745544
+        },
+        {
+          "name": "1_3-dioxolane",
+          "n_bonds": 11,
+          "n_angles": 20,
+          "bonds_source_mae_A": 0.006758689880371094,
+          "bonds_corrected_mae_A": 0.0026259783189743757,
+          "angles_source_mae_deg": 0.3112727999687195,
+          "angles_corrected_mae_deg": 0.22622589766979218
+        },
+        {
+          "name": "2-cyclohexen-1-one",
+          "n_bonds": 15,
+          "n_angles": 27,
+          "bonds_source_mae_A": 0.0026951313484460115,
+          "bonds_corrected_mae_A": 0.0016416549915447831,
+          "angles_source_mae_deg": 0.5332344770431519,
+          "angles_corrected_mae_deg": 0.2568502426147461
+        },
+        {
+          "name": "2-thiouracil",
+          "n_bonds": 12,
+          "n_angles": 18,
+          "bonds_source_mae_A": 0.004067281726747751,
+          "bonds_corrected_mae_A": 0.002061955165117979,
+          "angles_source_mae_deg": 0.7060220241546631,
+          "angles_corrected_mae_deg": 0.27311134338378906
+        },
+        {
+          "name": "2_3-dimethylbutane",
+          "n_bonds": 19,
+          "n_angles": 36,
+          "bonds_source_mae_A": 0.0025956693571060896,
+          "bonds_corrected_mae_A": 0.0010017624590545893,
+          "angles_source_mae_deg": 0.4072147011756897,
+          "angles_corrected_mae_deg": 0.18968506157398224
+        },
+        {
+          "name": "3-methyl-but-3-en-1-yne",
+          "n_bonds": 10,
+          "n_angles": 14,
+          "bonds_source_mae_A": 0.00586016196757555,
+          "bonds_corrected_mae_A": 0.0007615025388076901,
+          "angles_source_mae_deg": 0.4875025153160095,
+          "angles_corrected_mae_deg": 0.23158422112464905
+        },
+        {
+          "name": "3_3p-bicyclopropenyl",
+          "n_bonds": 14,
+          "n_angles": 30,
+          "bonds_source_mae_A": 0.006235701497644186,
+          "bonds_corrected_mae_A": 0.003226381493732333,
+          "angles_source_mae_deg": 0.6719712615013123,
+          "angles_corrected_mae_deg": 0.3014134168624878
+        },
+        {
+          "name": "a_Cl",
+          "n_bonds": 4,
+          "n_angles": 4,
+          "bonds_source_mae_A": 0.01775309443473816,
+          "bonds_corrected_mae_A": 0.007862964645028114,
+          "angles_source_mae_deg": 2.0496273040771484,
+          "angles_corrected_mae_deg": 0.9668197631835938
+        },
+        {
+          "name": "benzo_b__1_5_benzoxazepine",
+          "n_bonds": 26,
+          "n_angles": 41,
+          "bonds_source_mae_A": 0.004713264759629965,
+          "bonds_corrected_mae_A": 0.006806987803429365,
+          "angles_source_mae_deg": 1.145700216293335,
+          "angles_corrected_mae_deg": 1.1902964115142822
+        },
+        {
+          "name": "bicyclo_1.1.0_butane_syn",
+          "n_bonds": 11,
+          "n_angles": 24,
+          "bonds_source_mae_A": 0.0029411965515464544,
+          "bonds_corrected_mae_A": 0.004682991188019514,
+          "angles_source_mae_deg": 1.420284628868103,
+          "angles_corrected_mae_deg": 1.1989195346832275
+        },
+        {
+          "name": "carbon_dioxide",
+          "n_bonds": 2,
+          "n_angles": 1,
+          "bonds_source_mae_A": 0.016864299774169922,
+          "bonds_corrected_mae_A": 0.006778438575565815,
+          "angles_source_mae_deg": 0.0,
+          "angles_corrected_mae_deg": 3.6465930938720703
+        },
+        {
+          "name": "cis-formic_acid",
+          "n_bonds": 4,
+          "n_angles": 4,
+          "bonds_source_mae_A": 0.008664160966873169,
+          "bonds_corrected_mae_A": 0.0021653107833117247,
+          "angles_source_mae_deg": 1.7608642578125,
+          "angles_corrected_mae_deg": 1.4110488891601562
+        },
+        {
+          "name": "cyclopropane",
+          "n_bonds": 9,
+          "n_angles": 18,
+          "bonds_source_mae_A": 0.00263281655497849,
+          "bonds_corrected_mae_A": 0.00248043704777956,
+          "angles_source_mae_deg": 0.566676676273346,
+          "angles_corrected_mae_deg": 0.1852724552154541
+        },
+        {
+          "name": "cyclopropene",
+          "n_bonds": 7,
+          "n_angles": 12,
+          "bonds_source_mae_A": 0.005713718477636576,
+          "bonds_corrected_mae_A": 0.002011581091210246,
+          "angles_source_mae_deg": 0.63671875,
+          "angles_corrected_mae_deg": 0.26078706979751587
+        },
+        {
+          "name": "dimethylamine",
+          "n_bonds": 9,
+          "n_angles": 15,
+          "bonds_source_mae_A": 0.0025726291351020336,
+          "bonds_corrected_mae_A": 0.0007590979803353548,
+          "angles_source_mae_deg": 0.44164377450942993,
+          "angles_corrected_mae_deg": 0.1884244829416275
+        },
+        {
+          "name": "isopentane",
+          "n_bonds": 16,
+          "n_angles": 30,
+          "bonds_source_mae_A": 0.0025271400809288025,
+          "bonds_corrected_mae_A": 0.0009661538060754538,
+          "angles_source_mae_deg": 0.4595580995082855,
+          "angles_corrected_mae_deg": 0.1445479393005371
+        },
+        {
+          "name": "isothiocyanic_acid",
+          "n_bonds": 3,
+          "n_angles": 2,
+          "bonds_source_mae_A": 0.010632574558258057,
+          "bonds_corrected_mae_A": 0.005229249596595764,
+          "angles_source_mae_deg": 5.358238220214844,
+          "angles_corrected_mae_deg": 1.5645625591278076
+        },
+        {
+          "name": "morpholine",
+          "n_bonds": 15,
+          "n_angles": 28,
+          "bonds_source_mae_A": 0.005640856456011534,
+          "bonds_corrected_mae_A": 0.0015351647743955255,
+          "angles_source_mae_deg": 0.22035326063632965,
+          "angles_corrected_mae_deg": 0.20404528081417084
+        },
+        {
+          "name": "o-xilene",
+          "n_bonds": 18,
+          "n_angles": 30,
+          "bonds_source_mae_A": 0.0034707123413681984,
+          "bonds_corrected_mae_A": 0.0011724699288606644,
+          "angles_source_mae_deg": 0.2477574646472931,
+          "angles_corrected_mae_deg": 0.1572183519601822
+        },
+        {
+          "name": "phenol",
+          "n_bonds": 13,
+          "n_angles": 19,
+          "bonds_source_mae_A": 0.00374556053429842,
+          "bonds_corrected_mae_A": 0.0011539759580045938,
+          "angles_source_mae_deg": 0.2919054627418518,
+          "angles_corrected_mae_deg": 0.14090153574943542
+        },
+        {
+          "name": "prismane",
+          "n_bonds": 15,
+          "n_angles": 36,
+          "bonds_source_mae_A": 0.00979288388043642,
+          "bonds_corrected_mae_A": 0.0028329123742878437,
+          "angles_source_mae_deg": 0.5495029091835022,
+          "angles_corrected_mae_deg": 0.05170951411128044
+        },
+        {
+          "name": "propadienthione",
+          "n_bonds": 5,
+          "n_angles": 5,
+          "bonds_source_mae_A": 0.005691647529602051,
+          "bonds_corrected_mae_A": 0.0035451792646199465,
+          "angles_source_mae_deg": 0.21428222954273224,
+          "angles_corrected_mae_deg": 0.8373554348945618
+        },
+        {
+          "name": "s_Cl",
+          "n_bonds": 4,
+          "n_angles": 4,
+          "bonds_source_mae_A": 0.02174028754234314,
+          "bonds_corrected_mae_A": 0.009059975855052471,
+          "angles_source_mae_deg": 1.9864654541015625,
+          "angles_corrected_mae_deg": 1.420804738998413
+        },
+        {
+          "name": "spiro_cyclopropane-1_3p-tricyclo_2.2.0.0_hexane",
+          "n_bonds": 22,
+          "n_angles": 56,
+          "bonds_source_mae_A": 0.006897536106407642,
+          "bonds_corrected_mae_A": 0.0019472393905743957,
+          "angles_source_mae_deg": 0.5459907650947571,
+          "angles_corrected_mae_deg": 0.30579209327697754
+        },
+        {
+          "name": "tetracyclo_4.1.1.0.0_octane",
+          "n_bonds": 22,
+          "n_angles": 56,
+          "bonds_source_mae_A": 0.007208867464214563,
+          "bonds_corrected_mae_A": 0.0028216647915542126,
+          "angles_source_mae_deg": 0.3946790099143982,
+          "angles_corrected_mae_deg": 0.3652172088623047
+        },
+        {
+          "name": "trans-formic_acid",
+          "n_bonds": 4,
+          "n_angles": 4,
+          "bonds_source_mae_A": 0.009579941630363464,
+          "bonds_corrected_mae_A": 0.002993786009028554,
+          "angles_source_mae_deg": 1.3745555877685547,
+          "angles_corrected_mae_deg": 0.8548066020011902
+        },
+        {
+          "name": "BDPCS3:00040_aspirine_4281393c1a.bdpcs3",
+          "n_bonds": 21,
+          "n_angles": 32,
+          "bonds_source_mae_A": 0.0040250192396342754,
+          "bonds_corrected_mae_A": 0.0036835765931755304,
+          "angles_source_mae_deg": 0.6156034469604492,
+          "angles_corrected_mae_deg": 0.4369935989379883
+        },
+        {
+          "name": "BDPCS3:00114_triptamine1_ff7184ab7b.bdpcs3",
+          "n_bonds": 25,
+          "n_angles": 42,
+          "bonds_source_mae_A": 0.004442581906914711,
+          "bonds_corrected_mae_A": 0.0013675775844603777,
+          "angles_source_mae_deg": 0.35827237367630005,
+          "angles_corrected_mae_deg": 0.2059023678302765
+        },
+        {
+          "name": "BDPCS3:00121_triptaminea_e1ef4760a6.bdpcs3",
+          "n_bonds": 25,
+          "n_angles": 42,
+          "bonds_source_mae_A": 0.004246358759701252,
+          "bonds_corrected_mae_A": 0.001211326802149415,
+          "angles_source_mae_deg": 0.2881602346897125,
+          "angles_corrected_mae_deg": 0.1304999589920044
+        },
+        {
+          "name": "BDPCS3:00124_triptamineb_279cf6d7fe.bdpcs3",
+          "n_bonds": 25,
+          "n_angles": 42,
+          "bonds_source_mae_A": 0.004095273092389107,
+          "bonds_corrected_mae_A": 0.001071990467607975,
+          "angles_source_mae_deg": 0.3363395035266876,
+          "angles_corrected_mae_deg": 0.14922259747982025
+        },
+        {
+          "name": "BDPCS3:00281_ibuprofene1_3f12red_68907762ec.bdpcs3",
+          "n_bonds": 33,
+          "n_angles": 58,
+          "bonds_source_mae_A": 0.003087184624746442,
+          "bonds_corrected_mae_A": 0.0011966933961957693,
+          "angles_source_mae_deg": 0.40372782945632935,
+          "angles_corrected_mae_deg": 0.23920467495918274
+        },
+        {
+          "name": "BDPCS3:00282_ibuprofene3_3f12red_91d6e020ee.bdpcs3",
+          "n_bonds": 33,
+          "n_angles": 58,
+          "bonds_source_mae_A": 0.003116934560239315,
+          "bonds_corrected_mae_A": 0.0011138443369418383,
+          "angles_source_mae_deg": 0.39338696002960205,
+          "angles_corrected_mae_deg": 0.2257031351327896
+        },
+        {
+          "name": "BDPCS3:00321_triptamineb_3f12red_38685d1dcc.bdpcs3",
+          "n_bonds": 25,
+          "n_angles": 42,
+          "bonds_source_mae_A": 0.0040962412022054195,
+          "bonds_corrected_mae_A": 0.0010689400369301438,
+          "angles_source_mae_deg": 0.3366185128688812,
+          "angles_corrected_mae_deg": 0.14953899383544922
+        }
+      ],
+      "bond_source_count": 511,
+      "bond_source_mae": 0.005061650812742528,
+      "bond_source_rmse": 0.007626176804335252,
+      "bond_corrected_count": 511,
+      "bond_corrected_mae": 0.0024456443331318718,
+      "bond_corrected_rmse": 0.005163159343353753,
+      "angle_source_count": 913,
+      "angle_source_mae": 0.5746774245196339,
+      "angle_source_rmse": 0.9793691557180505,
+      "angle_corrected_count": 913,
+      "angle_corrected_mae": 0.3623017509246545,
+      "angle_corrected_rmse": 0.6929316513477766,
+      "selection_score": 1.1136149671694686
+    }
+  }
+}

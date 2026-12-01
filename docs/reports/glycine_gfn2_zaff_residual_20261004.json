@@ -1,0 +1,103 @@
+{
+  "schema": "matrix.reports.glycine_gfn2_zaff_residual.v1",
+  "scope": "same-reference harmonic comparison; no independent geometry or energy holdout",
+  "reference": {
+    "G": {
+      "path": "/tmp/keymaker-glycine-cached-plan-20261004/keymaker-pipeline/canonical-foundation/d95b96d5b91653a5/smith.xyzin",
+      "sha256": "6023863985ecea95762bca255b78e2710d8cf6f75939dda1749b90a60fd8e96f"
+    },
+    "F": {
+      "path": "/tmp/gly_II_reference_20261004.fchk",
+      "sha256": "2457873af12cbf5dc8583952bce548b72f88efd4889909640648122e248afe29"
+    },
+    "G_F_aligned_rmsd_angstrom": 4.191337626070249e-07,
+    "F_remote_path": "oracle:/example/compute-workspace/glycine/gly_II.fchk"
+  },
+  "fit": {
+    "status": "ACCEPTED",
+    "protocol": {
+      "id": "zaff-gfn2-residual-fit.v1",
+      "sha256": "02cdfa33f69b3d3c41580ffb11968af87baf4b2e2eaf2e01003a889e88363ede"
+    },
+    "primitive_rank": 24,
+    "gradient_max_error_hartree_per_bohr": 6.864640387052069e-09,
+    "hessian_relative_frobenius_error": 0.0017067482363851527,
+    "zaff_energy_at_G_hartree": 0.0,
+    "gfn2_energy_at_G_hartree": -17.870946527639177,
+    "zaff_charges_e": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "zaff_vdw_terms": [],
+    "native_gfn2_scc_charges_electron": [
+      0.3462840406671181,
+      -0.3665930295217868,
+      -0.3772548708211708,
+      0.34145874691990363,
+      -0.028819821614974452,
+      -0.3429836844863853,
+      0.067951521997126,
+      0.05576745949332518,
+      0.15259063315599042,
+      0.15159900421083328
+    ],
+    "equilibrium_parameterization_l2_error": 1.6459223910685353e-16
+  },
+  "harmonic_comparison": {
+    "GFN2_only": {
+      "frequency_rms_cm-1": 113.23298004999076,
+      "mean_assigned_mode_overlap": 0.8851350656351927,
+      "minimum_assigned_mode_overlap": 0.7007577051445856,
+      "modes_below_overlap_0.80": 5,
+      "mode_6_to_9_overlaps": [
+        0.7007577051445856,
+        0.732923,
+        0.76688,
+        0.834201
+      ]
+    },
+    "ZAFF_alone_prior_rejected_candidate": {
+      "frequency_rms_cm-1": 36.65040544257115,
+      "mean_assigned_mode_overlap": 0.8441184946242037,
+      "minimum_assigned_mode_overlap": 0.5502396711505952,
+      "modes_below_overlap_0.80": 8,
+      "mode_6_to_9_overlaps": [
+        0.572298,
+        0.710509,
+        0.55024,
+        0.640516
+      ],
+      "status": "REJECTED"
+    },
+    "GFN2_plus_ZAFF_residual": {
+      "frequency_rms_cm-1": 1.46825132290957,
+      "mean_assigned_mode_overlap": 0.9999889776506948,
+      "minimum_assigned_mode_overlap": 0.9999055970281631,
+      "modes_below_overlap_0.80": 0,
+      "maximum_absolute_frequency_error_cm-1": 7.1544637437531975,
+      "mode_6_to_9_overlaps": [
+        0.999925,
+        0.999906,
+        0.999975,
+        0.999994
+      ]
+    }
+  },
+  "provenance": {
+    "local_fit_path": "/tmp/zaff-glycine-gfn2-residual-20261004/fit.json",
+    "local_fit_sha256": "97f46b89bb63a05034d1615e22fedd2b82bee3c2b86956c2591c70d9c4a3de5b",
+    "baseline_path": "/tmp/zaff-glycine-gfn2-residual-20261004/fit.gfn2-baseline.json",
+    "baseline_sha256": "fa462fc0425544b69f9be7e7b81acf79198df8d8a63ce5254b20c8f442d3cb35",
+    "field_path": "/tmp/zaff-glycine-gfn2-residual-20261004/fit.zaff-field.json",
+    "field_sha256": "1cfe79432f14d9b0897959d9d5786da5c4a1f90886ab2f09805f878476f44f8c"
+  },
+  "interpretation": "Improvement of the combined model is evaluated on the same F used for its fit. Baseline GFN2 improves modes 6-9 over the earlier ZAFF-alone candidate, but polarization and charge transfer mechanisms and transferability require independent tests."
+}

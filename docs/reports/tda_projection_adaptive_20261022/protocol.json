@@ -1,0 +1,46 @@
+{
+  "created_utc": "2026-10-22T15:57:22.241607+00:00",
+  "host": "oracle",
+  "systems": [
+    "uracil",
+    "pyridine",
+    "pyrrole"
+  ],
+  "ground_reference": "archived PBE0/aug-cc-pVTZ Cartesian, fixed geometries",
+  "exact_exchange": 0.225,
+  "beta": 0.5,
+  "filter_definition": "full parent canonical virtual space before Galerkin projection of complete filtered K; retained-space legacy control",
+  "comparison_windows_ev": [
+    40,
+    80
+  ],
+  "adaptive_windows_ev": [
+    40,
+    80,
+    160,
+    320,
+    "full fallback"
+  ],
+  "adaptive_roots": 12,
+  "adaptive_energy_tolerance_ev": 0.01,
+  "adaptive_intensity_absolute_tolerance": 0.0001,
+  "adaptive_intensity_relative_tolerance": 0.01,
+  "minimum_overlap": 0.9,
+  "minimum_margin": 0.1,
+  "near_degeneracy_ev": 0.05,
+  "minimum_subspace_overlap": 0.9,
+  "minimum_subspace_margin": 0.1,
+  "stable_enlargements": 2,
+  "confirmation_factor": 2.0,
+  "projection_error_limit_hartree": 1e-09,
+  "residual_limit_hartree": 1e-09,
+  "controlled_rotation": "45 degree rotation of the closest pair, gap-dependent clustering threshold: checks span/individual distinction only; no physical Hamiltonian change",
+  "diffuse_control": "uracil archived AVDZ->extra diffuse: explicit cross-AO metric, minimum overlap .7; original target must map root8 to root9",
+  "scope": "vertical response only; no energy parameter fitting; native GFN2 calculator/derivatives unchanged",
+  "additional_adaptive_root_counts": [
+    5
+  ],
+  "final_run": "/example/compute-workspace/MATRIX-runs/tda-projection-adaptive-20261022-v4",
+  "cluster_rule": "A cluster has a bounded total energy width, not an unbounded chain of small adjacent gaps; cross-spectrum merged blocks must remain within the near-degeneracy width in at least one spectrum.",
+  "individual_and_subspace_contract": "Unique amplitude/margin matches can certify individual roots even if their larger neighboring cluster is not closed; subspace-only convergence requires a resolved closed block and selection of all its members."
+}

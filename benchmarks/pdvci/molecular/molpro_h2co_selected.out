@@ -1,0 +1,880 @@
+
+ Working directory              : /example/compute-workspace/pdvci_validation_20261013/molpro_format/scratch/molpro.6d5IqGwzTf/
+ Global scratch directory       : /example/compute-workspace/pdvci_validation_20261013/molpro_format/scratch/molpro.6d5IqGwzTf/
+ Wavefunction directory         : /example/compute-workspace/wfu/
+ Main file repository           : /example/compute-workspace/pdvci_validation_20261013/molpro_format/scratch/molpro.6d5IqGwzTf/
+
+ id        : vbarone
+
+ Nodes        nprocs
+ oracle.example.invalid    1
+ GA implementation: MPI file
+ GA implementation (serial work in mppx): MPI file
+
+ Using customized tuning parameters: mindgm=1; mindgv=20; mindgc=4; mindgr=1; noblas=0; minvec=7
+ default implementation of scratch files=df  
+
+
+ Variables initialized (1064), CPU time= 0.00 sec
+ ***,Common archived H2CO polynomial; no electronic surface acquisition
+ memory,128,m
+ orient,mass
+ geometry={
+ 4
+ H2CO
+ O 0.000000000000000 -0.000000000000000 0.603394174210628
+ C -0.000000000000000 0.000000000000000 -0.603083823468269
+ H 0.000000000000000 0.937794999447844 -1.197743824383767
+ H -0.000000000000001 -0.937794999447844 -1.197743824383767
+ }
+ mass,iso
+ basis=sto-3g
+ hf
+ frequencies,sym=auto
+ label1
+ {xsurf,ndim=3,orient=old,skip=0
+  vtaylor,type=qff
+  disk,where=home,extern='h2co_shared.pot'}
+ poly,vam=0,show=1
+ vscf,pot=poly,basis=ho,maxiter=0,vam=0,nbas=16
+ vci,pot=poly,version=1,multivci=0,reference=0,cimax=8,citype=6,levex=8,vam=0,thrup=1d-14,thrcf=1d-14,info=1
+ Commands initialized (839), CPU time= 0.01 sec, 730 directives.
+ Default parameters read. Elapsed time= 0.06 sec
+
+ Checking input...
+ Passed
+1
+
+
+                                         ***  PROGRAM SYSTEM MOLPRO  ***
+                                       Copyright, TTI GmbH Stuttgart, 2015
+                                  Version 2025.3 linked Tue Aug  5 11:45:09 2025
+
+
+ **********************************************************************************************************************************
+ LABEL *   Common archived H2CO polynomial; no electronic surface acquisition                                                                                            
+                                                                                         DATE: 13-Oct-26          TIME: 08:13:38  
+ **********************************************************************************************************************************
+
+ SHA1:             8b4e6ca4f3f93c17213d6e40ebba8bc80473818c
+ **********************************************************************************************************************************
+
+ Memory per process:       128 MW
+ Total memory per node:    128 MW
+
+ GA preallocation disabled
+ GA check disabled
+
+ Variable memory set to 128.0 MW
+
+ ZCENTRE=MASS
+
+
+ Geometry recognized as XYZ
+
+
+
+ Using masses of most abundant isotopes
+
+ **********************************************************************************************************************************
+ SETTING BASIS          =    STO-3G
+
+
+ Recomputing integrals since basis changed
+
+
+ Using spherical harmonics
+
+ Library entry O      S STO-3G               selected for orbital group  1
+ Library entry O      P STO-3G               selected for orbital group  1
+ Library entry C      S STO-3G               selected for orbital group  2
+ Library entry C      P STO-3G               selected for orbital group  2
+ Library entry H      S STO-3G               selected for orbital group  3
+
+
+ PROGRAM * SEWARD (Integral evaluation for generally contracted gaussian basis sets)     Author: Roland Lindh, 1990
+
+ Geometry written to block  1 of record 700
+
+ Orientation using atomic masses  
+ Molecule type: Asymmetric top,     Order of principal axis = 2
+ Symmetry elements: X,Y
+ Rotational constants:      34.0269058     38.6385650    285.0927945 GHz
+
+ Point group  C2v 
+
+
+
+ ATOMIC COORDINATES
+
+ NR  ATOM    CHARGE       X              Y              Z
+
+   1  O       8.00    0.000000000    0.000000000    1.140249905
+   2  C       6.00    0.000000000    0.000000000   -1.139663086
+   3  H       1.00    0.000000000    1.772175710   -2.263407625
+   4  H       1.00    0.000000000   -1.772175710   -2.263407625
+
+ Bond lengths in Bohr (Angstrom)
+
+ 1-2  2.279912991  2-3  2.098430017  2-4  2.098430017
+     ( 1.206477998)     ( 1.110441344)     ( 1.110441344)
+
+ Bond angles
+
+  1-2-3  122.37896667   1-2-4  122.37896667   3-2-4  115.24206666
+
+ NUCLEAR CHARGE:                   16
+ NUMBER OF PRIMITIVE AOS:          36
+ NUMBER OF SYMMETRY AOS:           36
+ NUMBER OF CONTRACTIONS:           12   (    7A1  +    2B1  +    3B2  +    0A2  )
+ NUMBER OF INNER CORE ORBITALS:     0   (    0A1  +    0B1  +    0B2  +    0A2  )
+ NUMBER OF OUTER CORE ORBITALS:     2   (    2A1  +    0B1  +    0B2  +    0A2  )
+ NUMBER OF VALENCE ORBITALS:       10   (    5A1  +    2B1  +    3B2  +    0A2  )
+
+
+ NUCLEAR REPULSION ENERGY 31.22364569
+
+ Eigenvalues of metric
+
+         1 0.237E+00 0.317E+00 0.842E+00 0.953E+00 0.113E+01 0.164E+01 0.203E+01
+         2 0.787E+00 0.121E+01
+         3 0.356E+00 0.947E+00 0.155E+01
+
+
+ Contracted 2-electron integrals neglected if value below      1.0D-11
+ AO integral compression algorithm  1   Integral accuracy      1.0D-11
+
+     0.262 MB (compressed) written to integral file (100.0%)
+
+
+ NUMBER OF SORTED TWO-ELECTRON INTEGRALS:       1243.     BUFFER LENGTH:  32768
+ NUMBER OF SEGMENTS:   1  SEGMENT LENGTH:       1243      RECORD LENGTH: 524288
+
+ Memory used in sort:       0.56 MW
+
+ SORT1 READ        1455. AND WROTE        1202. INTEGRALS IN      1 RECORDS. CPU TIME:     0.00 SEC, REAL TIME:     0.00 SEC
+ SORT2 READ        1202. AND WROTE        1243. INTEGRALS IN      1 RECORDS. CPU TIME:     0.00 SEC, REAL TIME:     0.00 SEC
+
+ FILE SIZES:   FILE 1:    30.7 MBYTE,  FILE 4:     4.3 MBYTE,   TOTAL:     35.0 MBYTE
+
+ OPERATOR DM      FOR CENTER  0  COORDINATES:    0.000000    0.000000    0.000000
+
+
+ **********************************************************************************************************************************
+ DATASETS  * FILE   NREC   LENGTH (MB)   RECORD NAMES
+              1      19       29.07       500      610      700      900      950      970     1000      129      960     1100   
+                                          VAR    BASINP    GEOM    SYMINP    ZMAT    AOBASIS   BASIS     P2S    ABASIS      S 
+                                         1400     1410     1200     1210     1080     1600     1650     1300     1700   
+                                           T        V       H0       H01     AOSYM     SMH    MOLCAS    ERIS     OPER   
+
+ PROGRAMS   *        TOTAL       INT
+ CPU TIMES  *         0.24      0.13
+ REAL TIME  *         0.25 SEC
+ DISK USED  *        33.74 MB
+ **********************************************************************************************************************************
+
+
+ Program * Restricted Hartree-Fock
+
+ Generating basis MINAO
+  Atom=O        basis=MINAO
+  Atom=C        basis=MINAO
+  Atom=H        basis=MINAO
+ Number of basis functions:      12
+
+ Orbital guess generated from atomic densities.
+
+ Initial occupancy:   5   1   2
+
+ NELEC=   16   SYM=1   MS2= 0   THRE=1.0D-08   THRD=1.0D-06   THRG=1.0D-06  HFMA2=F  DIIS_START=2   DIIS_MAX=10   DIIS_INCORE=F
+
+ Level shifts:    0.00 (CLOSED)    0.00 (OPEN)    0.30 (GAP_MIN)
+
+ ITER           ETOT              DE          GRAD        DDIFF     DIIS  NEXP   TIME(IT)  TIME(TOT)  DIAG
+   1     -112.23515308    -112.23515308     0.00D+00     0.81D+00     0     0       0.00      0.01    start
+   2     -112.30949072      -0.07433764     0.78D-01     0.17D+00     1     0       0.00      0.01    diag
+   3     -112.35274025      -0.04324953     0.58D-01     0.62D-01     2     0       0.00      0.01    diag
+   4     -112.35380951      -0.00106927     0.55D-02     0.12D-01     3     0       0.00      0.01    diag
+   5     -112.35397496      -0.00016545     0.21D-02     0.64D-02     4     0       0.00      0.01    diag
+   6     -112.35398136      -0.00000640     0.48D-03     0.14D-02     5     0       0.00      0.01    diag
+   7     -112.35398143      -0.00000006     0.43D-04     0.13D-03     6     0       0.00      0.01    diag
+   8     -112.35398143      -0.00000000     0.53D-05     0.14D-04     7     0       0.00      0.01    fixocc
+   9     -112.35398143      -0.00000000     0.47D-06     0.12D-05     8     0       0.00      0.01    diag
+  10     -112.35398143       0.00000000     0.40D-07     0.11D-06     9     0       0.00      0.01    diag/orth
+  11     -112.35398143      -0.00000000     0.33D-08     0.55D-08     0     0       0.00      0.01    diag
+
+ Final occupancy:   5   1   2
+
+ !RHF STATE 1.1 Energy               -112.353981426322
+  RHF One-electron energy            -216.012637132983
+  RHF Two-electron energy              72.435010019330
+  RHF Kinetic energy                  111.366441215741
+  RHF Nuclear energy                   31.223645687331
+  RHF Virial quotient                  -1.008867484673
+
+ !RHF STATE 1.1 Dipole moment           0.00000000     0.00000000    -0.59944420
+ Dipole moment /Debye                   0.00000000     0.00000000    -1.52363517
+
+ Orbital energies:
+
+           1.1          2.1          3.1          4.1          5.1          6.1          7.1
+    -20.313988   -11.127340    -1.344387    -0.803002    -0.546915     0.617571     0.927330
+
+           1.2          2.2
+     -0.448645     0.286304
+
+           1.3          2.3          3.3
+     -0.634354    -0.352678     0.729893
+
+
+ HOMO      2.3    -0.352678 =      -9.5969eV
+ LUMO      2.2     0.286304 =       7.7907eV
+ LUMO-HOMO         0.638982 =      17.3876eV
+
+ Orbitals saved in record  2100.2
+
+
+ **********************************************************************************************************************************
+ DATASETS  * FILE   NREC   LENGTH (MB)   RECORD NAMES
+              1      19       29.07       500      610      700      900      950      970     1000      129      960     1100   
+                                          VAR    BASINP    GEOM    SYMINP    ZMAT    AOBASIS   BASIS     P2S    ABASIS      S 
+                                         1400     1410     1200     1210     1080     1600     1650     1300     1700   
+                                           T        V       H0       H01     AOSYM     SMH    MOLCAS    ERIS     OPER   
+
+              2       4        0.43       700     1000      520     2100   
+                                         GEOM     BASIS   MCVARS     RHF  
+
+ PROGRAMS   *        TOTAL    HF-SCF       INT
+ CPU TIMES  *         0.26      0.01      0.13
+ REAL TIME  *         0.28 SEC
+ DISK USED  *        33.74 MB
+ **********************************************************************************************************************************
+
+
+ PROGRAM * HESSIAN
+
+ *** Long output written to logfile /example/compute-workspace/pdvci_validation_20261013/molpro_format/molpro_h2co_selected.log ***
+
+
+ Computing numerical hessian using default procedure for command HF-SCF
+
+ Symmetry elements for unique displacements: X  Y  
+
+ Using AUTO symmetry option
+
+ Running default procedure: HF-SCF000
+
+
+ Numerically approximating hessian using central gradient differences
+
+ Task list generated. Total number of displacements:     13
+
+    5 tasks completed, CPU=0s Elapsed=0s
+   10 tasks completed, CPU=0s Elapsed=0s
+
+ Numerical HF-SCF000 hessian completed. CPU-time:     0.96 sec, Elapsed:     0.96 sec
+
+ HF-SCF hessian saved to record  5300.2
+
+ PROGRAM * FREQUENCIES (Calculation of harmonic vibrational spectra for HF-SCF)
+
+
+ Permanent Dipole Moment [debye]
+     1-   3    0.000000    0.000000   -1.523635
+
+ Dipole Moment Norm    1.5236352 [debye]
+
+ Dipole Moment Derivatives [debye/ang]
+              1             2             3             4             5             6             7             8
+    1   -0.91151399    0.00000000    0.00000000    0.19861951    0.00000000    0.00000000    0.35641232    0.00000000
+    2    0.00000000   -1.93011865    0.00000000    0.00000000    2.91506366    0.00000000    0.00000000   -0.49250665
+    3    0.00000000    0.00000000   -1.53584540    0.00000000    0.00000000    1.19278744    0.00000000   -0.10106980
+              9            10            11            12
+    1    0.00000000    0.35641232    0.00000000    0.00000000
+    2   -0.11690850    0.00000000   -0.49250665    0.11690850
+    3    0.17156706    0.00000000    0.10106980    0.17156706
+
+ Projecting out rotations and translations
+
+   Low Vibration      Wavenumber
+        Nr             [1/cm] 
+        1                0.00
+        2                0.00
+        3                0.00
+        4                0.00
+        5                0.00
+        6                0.00
+
+     Vibration        Wavenumber
+        Nr             [1/cm] 
+        1             1308.40
+        2             1428.97
+        3             1781.47
+        4             2154.62
+        5             3421.07
+        6             3566.86
+
+ FREQUENCIES * CALCULATION OF NORMAL MODES FOR HF-SCF
+
+
+ Atomic Coordinates
+
+  Nr  Atom  Charge       X              Y              Z
+
+   1   O     8.00    0.000000000    0.000000000    1.140249905
+   2   C     6.00    0.000000000    0.000000000   -1.139663086
+   3   H     1.00    0.000000000    1.772175710   -2.263407625
+   4   H     1.00    0.000000000   -1.772175710   -2.263407625
+
+ Normal Modes
+
+                              1 B1        2 B2        3 A1        4 A1        5 A1 
+ Wavenumbers [cm-1]         1308.40     1428.97     1781.47     2154.62     3421.07
+ Intensities [km/mol]          5.49       31.54        3.18       10.45        0.93
+ Intensities [relative]       17.40      100.00       10.08       33.15        2.96
+           OX1              0.03691     0.00000     0.00000     0.00000     0.00000
+           OY1             -0.00000     0.06844     0.00000     0.00000     0.00000
+           OZ1              0.00000    -0.00000    -0.08408    -0.14862    -0.00645
+           CX2             -0.14901     0.00000     0.00000    -0.00000     0.00000
+           CY2              0.00000    -0.12953     0.00000    -0.00000    -0.00000
+           CZ2              0.00000    -0.00000     0.01697     0.21155     0.07050
+           HX3              0.59423     0.00000     0.00000     0.00000     0.00000
+           HY3              0.00000     0.22805     0.34309    -0.21907     0.57482
+           HZ3              0.00000     0.55412     0.56621    -0.08013    -0.36849
+           HX4              0.59423     0.00000     0.00000    -0.00000     0.00000
+           HY4              0.00000     0.22805    -0.34309     0.21907    -0.57482
+           HZ4              0.00000    -0.55412     0.56621    -0.08013    -0.36849
+
+                              6 B2 
+ Wavenumbers [cm-1]         3566.86
+ Intensities [km/mol]         23.11
+ Intensities [relative]       73.28
+           OX1             -0.00000
+           OY1             -0.00048
+           OZ1              0.00000
+           CX2              0.00000
+           CY2             -0.09351
+           CZ2             -0.00000
+           HX3              0.00000
+           HY3              0.56054
+           HZ3             -0.36036
+           HX4              0.00000
+           HY4              0.56054
+           HZ4              0.36036
+
+
+ Normal Modes of low/zero frequencies
+
+                                  1           2           3           4           5
+ Wavenumbers [cm-1]            0.00        0.00        0.00        0.00        0.00
+ Intensities [km/mol]          0.00        0.00        0.00        0.00        0.00
+ Intensities [relative]        0.00        0.00        0.00        0.00        0.00
+           OX1              0.00260    -0.00344    -0.00092    -0.00090     0.00666
+           OY1              0.19197    -0.10378     0.09207     0.00084     0.04144
+           OZ1              0.10828     0.12488    -0.07011    -0.00076    -0.03294
+           CX2             -0.02533     0.14328     0.19033     0.00937     0.05552
+           CY2              0.02717     0.00164    -0.05440    -0.09291     0.21315
+           CZ2              0.10828     0.12488    -0.07011    -0.00076    -0.03294
+           HX3             -0.03926     0.20741     0.39599    -0.63310    -0.17400
+           HY3             -0.05406     0.05360    -0.12659    -0.13912     0.29779
+           HZ3             -0.01982     0.20682    -0.18396    -0.07363     0.10053
+           HX4             -0.03891     0.22377     0.17319     0.66197     0.33320
+           HY4             -0.05406     0.05360    -0.12659    -0.13912     0.29779
+           HZ4              0.23638     0.04294     0.04374     0.07212    -0.16641
+
+                                  6
+ Wavenumbers [cm-1]            0.00
+ Intensities [km/mol]          0.00
+ Intensities [relative]        0.00
+           OX1              0.24717
+           OY1             -0.00423
+           OZ1              0.00123
+           CX2              0.02376
+           CY2             -0.00655
+           CZ2              0.00123
+           HX3             -0.08158
+           HY3             -0.00769
+           HZ3             -0.00057
+           HX4             -0.09115
+           HY4             -0.00769
+           HZ4              0.00303
+
+
+ Frequencies dumped to record   5400.2
+ Frequency information read from record  5400.2
+
+ Zero point energy:  0.03112294 [H]     6830.69 [1/CM]       81.71 [KJ/MOL]
+
+ Recomputing wavefunction at initial geometry
+
+
+ **********************************************************************************************************************************
+ DATASETS  * FILE   NREC   LENGTH (MB)   RECORD NAMES
+              1      19       29.07       500      610      700      900      950      970     1000      129      960     1100   
+                                          VAR    BASINP    GEOM    SYMINP    ZMAT    AOBASIS   BASIS     P2S    ABASIS      S 
+                                         1400     1410     1200     1210     1080     1600     1650     1300     1700   
+                                           T        V       H0       H01     AOSYM     SMH    MOLCAS    ERIS     OPER   
+
+              2       7        0.43       700     1000      520     2100     5300     5450     5400   
+                                         GEOM     BASIS   MCVARS     RHF     HESS     NMOD     FREQ   
+
+ PROGRAMS   *        TOTAL      FREQ    HF-SCF       INT
+ CPU TIMES  *         1.20      0.94      0.01      0.13
+ REAL TIME  *         1.32 SEC
+ DISK USED  *        35.04 MB
+ **********************************************************************************************************************************
+
+
+ PROGRAM * XSURF (Surface generation: the next generation)   Authors: B. Ziegler 2016, M. Schneider 2024
+
+ ##### PROGRAM PARAMETERS ##### 
+
+ # XSURF
+    Orientation of molecule:                                        ORIENT          = OLD 
+    Minimum number of nD coarse grid points:                        MIN[1-3]D       =   4, 4, 4
+    Maximum number of nD coarse grid points:                        MAX[1-3]D       =   4, 4, 4
+    Use symmetry of potential surfaces:                             MPG             =   0 (ON)
+    Order of the potential energy expansion:                        NDIM            =   3
+    Number of fine grid points:                                     NGRID           =  16
+    Rotate degenerated modes:                                       RDM             =   0 (OFF)
+    Use (pre)screening within PES expansion:                        SKIP            =   0 (OFF)
+    Prescreening method:                                            SKIPCRIT        =   1
+    Prescreening threshold for nD subsurfaces:                      SKIP_THR1[3]D   = 0.0E+00
+    Symmetry of electronic structure calculations:                  SYM             = FULL
+    Thresholds for symmetry recognition of nD subsurfaces:          THRSYM[1-3]     = 5.0E-05, 1.0E-05, 5.0E-06
+    Convergence threshold for interpolation:                        THRFIT[1-3]     = 2.0E-03, 5.0E-03, 5.0E-03
+    Thresholds for identifying degeneracies of nD subsurfaces:      THRDEG[1-3]     = 5.0E-05, 1.0E-05, 5.0E-06
+    Threshold for identifying flat surfaces:                        THRLOW[2-3]     = 5.0E-07, 1.0E-06
+    Threshold for identifying symmetry elements of the molecule:    THRSED          = 1.0E-06
+    Switching symmetry for non-converging subsurfaces off:          CORRECT         =   0 (OFF)
+    Determination of lower dimensional energy values:               LOWERDIM        =   2
+    Print status of the PES generation:                             NSA             =   1 (File)
+ # DISK
+    Disk for external file:                                         WHERE           = HOME
+    External input file:                                            EXTERN          = h2co_shared.pot
+ # VTAYLOR
+    Number of basis functions within Taylor expansion:              ORDER           =   5
+    Number of ab initio points for numerical derivations:           POINTS          =   5
+    Step length:                                                    SCALE           = 1.0E-01
+    Type of Taylor expansion:                                       TYPE            = QFF
+
+ Information about detected symmetry elements:
+ C2-axis in direction (   0.0   0.0   1.0)^T
+ Reflexion plane with normal vector (   0.0   1.0   0.0)^T
+ Reflexion plane with normal vector (   1.0   0.0   0.0)^T
+
+ Detected point group: C2v
+
+                Projection theorem
+ Mode: Irrep.   max. deviation:   mean deviation:  
+    1  B1       0.14517E-07       0.36372E-08
+    2  B2       0.22479E-07       0.56341E-08
+    3  A1       0.30207E-07       0.75590E-08
+    4  A1       0.52750E-07       0.13198E-07
+    5  A1       0.15363E-07       0.39041E-08
+    6  B2       0.14202E-07       0.36135E-08
+
+ *** Long output written to logfile /example/compute-workspace/pdvci_validation_20261013/molpro_format/molpro_h2co_selected.log ***
+
+
+ Calculating 1D potential
+
+ Surf.   Modes   Points  Crit.     Convergence
+            i1
+       1     1        2      0     0.00087511   0.00021782
+       2     2        2      0     0.00098101   0.00024471
+       3     3        4      0     0.00133708   0.00037405
+       4     4        4      0     0.00171685   0.00047320
+       5     5        4      0     0.00317936   0.00081964
+       6     6        2      0     0.00333410   0.00082962
+
+ Calculating 2D potential
+
+ Surf.   Modes         Points  Crit.     Convergence
+            i1    i2
+       1     1     2        4      2     0.00000000
+       2     1     3        8      2     0.00000014
+       3     1     4        8      2     0.00000010
+       4     1     5        8      0     0.00010567   0.00001317
+       5     1     6        4      2     0.00000011
+       6     2     3        8      0     0.00003019   0.00000378
+       7     2     4        8      2     0.00000000
+       8     2     5        8      0     0.00006978   0.00000868
+       9     2     6        8      2     0.00000005
+      10     3     4       16      0     0.00004262   0.00000532
+      11     3     5       16      2     0.00000037
+      12     3     6        8      2     0.00000010
+      13     4     5       16      2     0.00000044
+      14     4     6        8      2     0.00000001
+      15     5     6        8      0     0.00043339   0.00005376
+
+ Calculating 3D potential
+
+ Surf.   Modes               Points  Crit.     Convergence
+            i1    i2    i3
+       1     1     2     3       16      2     0.00000000
+       2     1     2     4       16      2     0.00000000
+       3     1     2     5       16      2     0.00000000
+       4     1     2     6       16      2     0.00000000
+       5     1     3     4       32      2     0.00000000
+       6     1     3     5       32      2     0.00000000
+       7     1     3     6       16      2     0.00000000
+       8     1     4     5       32      2     0.00000000
+       9     1     4     6       16      2     0.00000000
+      10     1     5     6       16      2     0.00000000
+      11     2     3     4       32      2     0.00000000
+      12     2     3     5       32      2     0.00000000
+      13     2     3     6       32      0     0.00008847   0.00001107
+      14     2     4     5       32      2     0.00000000
+      15     2     4     6       32      2     0.00000081
+      16     2     5     6       32      2     0.00000001
+      17     3     4     5       64      2     0.00000021
+      18     3     4     6       32      2     0.00000002
+      19     3     5     6       32      2     0.00000000
+      20     4     5     6       32      2     0.00000000
+
+ Grid calculation completed
+
+ Formal number of grid points        2905
+ Actual number of grid points         714 Time (sec):          0.1
+ Number of 1D grid points:             18 Time (sec):          0.0
+ Number of 2D grid points:            136 Time (sec):          0.0
+ Number of 3D grid points:            560 Time (sec):          0.0
+
+ CPU-Time for XSURF calculation:          0.1 sec.
+
+
+ **********************************************************************************************************************************
+ DATASETS  * FILE   NREC   LENGTH (MB)   RECORD NAMES
+              1      20       29.30       500      610      700      701      900      950      970     1001      129      960   
+                                          VAR    BASINP    GEOM     GEOM    SYMINP    ZMAT    AOBASIS   BASIS     P2S    ABASIS    
+                                         1100     1400     1410     1200     1210     1080     1600     1650     1300     1700   
+                                           S        T        V       H0       H01     AOSYM     SMH    MOLCAS    ERIS     OPER   
+
+              2      14      967.73       700     1000      520     2100     5300     5450     5400     5809      701     1001   
+                                         GEOM     BASIS   MCVARS     RHF     HESS     NMOD     FREQ              GEOM     BASIS   
+                                         5625     5550     5600     5650   
+                                         XSURF   VIBINFO   SURF    DIPOLE    
+
+ PROGRAMS   *        TOTAL     XSURF      FREQ    HF-SCF       INT
+ CPU TIMES  *         1.32      0.12      0.94      0.01      0.13
+ REAL TIME  *         1.44 SEC
+ DISK USED  *       997.17 MB
+ **********************************************************************************************************************************
+
+
+ PROGRAM * POLY (Transformation of PES grid representation to an analytic representation)   Authors: G. Rauhut 2008, M. Neff 2010, B. Ziegler 2019
+
+ Reading potential information from:      5625.2
+ Reading dipole information from:         5625.2
+
+ Time to calculate mu-tensor up to dimension 3:     0.3 sec.
+
+ Watson correction term has NOT been added to the potential.
+
+ Type of basis function: Poly
+
+ Number of basis function: 5
+
+        Dim.  Chi Av.             Chi Max               Time   Surface
+              Coarse    Fine      Coarse    Fine        Sec.   Coarse
+
+ Energy 1D    7.41E-34  3.41E-35  2.67E-33  9.52E-35     0.0    5
+        2D    5.40E-36  1.26E-36  6.56E-35  1.76E-35     0.0    5  6
+        3D    6.87E-38  1.22E-38  4.81E-37  1.28E-37     0.0    2  3  6
+
+ Dipole 1D    4.16E-33  1.65E-33  6.17E-32  2.05E-32     0.0    6
+        2D    8.36E-35  2.05E-35  1.83E-33  4.16E-34     0.0    5  6
+        3D    6.03E-52  6.48E-53  8.59E-51  5.89E-52     0.0    2  4  5
+
+ Harmonic frequencies obtained from polynomial fit
+
+   Mode         Ref.         Fit
+
+   6 B2       2967.78     2967.78
+   5 A1       2916.74     2916.74
+   4 A1       1849.87     1849.87
+   3 A1       1563.09     1563.09
+   2 B2       1279.59     1279.59
+   1 B1       1198.49     1198.49
+
+ ### Definition of basis functions:
+
+ Poly: b_i(x) = x^(i-1)
+
+ ### 1D coefficients:
+
+ # Modes:  1
+ i1       Coefficients
+  1     0.00000000E+00
+  2     9.48676901E-20
+  3     1.49098028E-05
+  4    -1.05879118E-21
+  5     7.80798601E-10
+
+ # Modes:  2
+ i1       Coefficients
+  1     0.00000000E+00
+  2     6.77626358E-21
+  3     1.69957949E-05
+  4    -2.11758237E-22
+  5     5.95347830E-10
+
+ # Modes:  3
+ i1       Coefficients
+  1     0.00000000E+00
+  2    -4.87071185E-14
+  3     2.53611643E-05
+  4    -1.46962715E-08
+  5     1.18221355E-10
+
+ # Modes:  4
+ i1       Coefficients
+  1     0.00000000E+00
+  2    -8.64911983E-14
+  3     3.55208982E-05
+  4     3.29241175E-07
+  5     2.17855943E-09
+
+ # Modes:  5
+ i1       Coefficients
+  1     0.00000000E+00
+  2     2.14873150E-14
+  3     8.83076021E-05
+  4    -1.58224017E-06
+  5     1.77399457E-08
+
+ # Modes:  6
+ i1       Coefficients
+  1     0.00000000E+00
+  2     6.77626358E-19
+  3     9.14250600E-05
+  4    -6.77626358E-21
+  5     2.15799532E-08
+
+ CPU-Time for POLY calculation:          0.3 sec.
+
+
+ **********************************************************************************************************************************
+ DATASETS  * FILE   NREC   LENGTH (MB)   RECORD NAMES
+              1      20       29.30       500      610      700      701      900      950      970     1001      129      960   
+                                          VAR    BASINP    GEOM     GEOM    SYMINP    ZMAT    AOBASIS   BASIS     P2S    ABASIS    
+                                         1100     1400     1410     1200     1210     1080     1600     1650     1300     1700   
+                                           S        T        V       H0       H01     AOSYM     SMH    MOLCAS    ERIS     OPER   
+
+              2      17      974.10       700     1000      520     2100     5300     5450     5400     5809      701     1001   
+                                         GEOM     BASIS   MCVARS     RHF     HESS     NMOD     FREQ              GEOM     BASIS   
+                                         5625     5550     5600     5650     5775     5750     5770   
+                                         XSURF   VIBINFO   SURF    DIPOLE    XPOLY    POLY      MU  
+
+ PROGRAMS   *        TOTAL      POLY     XSURF      FREQ    HF-SCF       INT
+ CPU TIMES  *         1.60      0.28      0.12      0.94      0.01      0.13
+ REAL TIME  *         1.72 SEC
+ DISK USED  *      1003.48 MB
+ **********************************************************************************************************************************
+
+
+ PROGRAM * VSCF (Vibrational self-consistent field)   Authors: G. Rauhut 2004, M. Neff 2009, D. Oschetzki 2013
+
+ Reading potential information from:      5625.2    5775.2
+ Reading dipole information from:         5775.2
+ Starting VSCF Iterations
+
+ Mode  Iter     Status    E(SCF)       E(MP1)    E(TOTAL)
+   0     1       1.00     5887.78        0.00     5887.78
+  6^1    1       1.00     8855.56        0.00     8855.56
+  5^1    1       1.00     8804.53        0.00     8804.53
+  4^1    1       1.00     7737.65        0.00     7737.65
+  3^1    1       1.00     7450.87        0.00     7450.87
+  2^1    1       1.00     7167.37        0.00     7167.37
+  1^1    1       1.00     7086.28        0.00     7086.28
+
+ Results of VSCF calculation: (Frequencies in cm-1)
+
+ Fundamentals
+
+ Mode        Harmonic    Diagonal       VSCF      E(abs)     IR Intens
+  6^1 B2      2967.78     2967.78     2967.78     8855.56      167.26
+  5^1 A1      2916.74     2916.74     2916.74     8804.53       55.60
+  4^1 A1      1849.87     1849.87     1849.87     7737.65      100.09
+  3^1 A1      1563.09     1563.09     1563.09     7450.87        6.65
+  2^1 B2      1279.59     1279.59     1279.59     7167.37       12.65
+  1^1 B1      1198.49     1198.49     1198.49     7086.28        1.55
+
+ Zero point vibrational energy (cm-1)
+
+             ZPVE     Sum 0->1
+ Harm.     5887.78     5887.78
+ Diag.     5887.78     5887.78
+ VSCF      5887.78     5887.78
+
+
+ VSCF/ZPVE vibrationally averaged geometry (Bohr)
+
+    1  O     8.00     0.000000000    0.000000000    1.140249905
+    2  C     6.00     0.000000000    0.000000000   -1.139663086
+    3  H     1.00     0.000000000    1.772175710   -2.263407625
+    4  H     1.00     0.000000000   -1.772175710   -2.263407625
+
+
+ VSCF/ZPVE vibrationally averaged geometric parameters
+
+    Ra parameters
+
+                  Bohr          Angstrom      Delta (Ang.)
+     1- 2     2.279912991     1.206477998     0.000000000
+     2- 3     2.098430017     1.110441344     0.000000000
+     2- 4     2.098430017     1.110441344     0.000000000
+
+    Rg parameters
+
+                  Bohr          Angstrom      Delta (Ang.)
+     1- 2     2.280732455     1.206911639     0.000433642
+     2- 3     2.114778051     1.119092351     0.008651007
+     2- 4     2.114778051     1.119092351     0.008651007
+
+
+ Rotational Constants
+
+         Vibrationally averaged           Reference geometry
+
+           cm-1         Ghz               cm-1         Ghz
+   A      9.63383    288.81511           9.50967    285.09280
+   B      1.29452     38.80865           1.28884     38.63857
+   C      1.13676     34.07922           1.13502     34.02691
+
+ CPU-Time for VSCF calculation:          0.0 sec.
+
+
+ **********************************************************************************************************************************
+ DATASETS  * FILE   NREC   LENGTH (MB)   RECORD NAMES
+              1      20       29.30       500      610      700      701      900      950      970     1001      129      960   
+                                          VAR    BASINP    GEOM     GEOM    SYMINP    ZMAT    AOBASIS   BASIS     P2S    ABASIS    
+                                         1100     1400     1410     1200     1210     1080     1600     1650     1300     1700   
+                                           S        T        V       H0       H01     AOSYM     SMH    MOLCAS    ERIS     OPER   
+
+              2      18      975.01       700     1000      520     2100     5300     5450     5400     5809      701     1001   
+                                         GEOM     BASIS   MCVARS     RHF     HESS     NMOD     FREQ              GEOM     BASIS   
+                                         5625     5550     5600     5650     5775     5750     5770     5700   
+                                         XSURF   VIBINFO   SURF    DIPOLE    XPOLY    POLY      MU      VSCF   
+
+ PROGRAMS   *        TOTAL      VSCF     XSURF      FREQ    HF-SCF       INT
+ CPU TIMES  *         1.64      0.04      0.12      0.94      0.01      0.13
+ REAL TIME  *         1.76 SEC
+ DISK USED  *      1004.39 MB
+ **********************************************************************************************************************************
+
+
+ PROGRAM * VCI (Vibrational configuration interaction)   Authors: G. Rauhut 2004, M. Neff 2009, D. Oschetzki 2013, T. Petrenko 2016, T.Mathea 2020
+
+ ##### PROGRAM PARAMETERS ##### 
+
+ # VCI
+    Hamiltonian employed:                                          Watson
+    Order of the potential energy expansion (<=4):  NDIM         =  3
+    Order of the dipole surface expansion:          NDIMDIP      =  3
+    Order of the polarizability surface expansion:  NDIMPOL      =  0
+    Type of VCI expansion (1=S, 2=SD, 3=SDT):       CITYPE       =  6
+    Maximum single excitation level in VCI:         LEVEX        =  8
+    Total maximum excitation level in VCI:          CIMAX        =  8
+    Restriction of correlation space:               RESTRICT     =  1
+    VCI version to be used:                         VERSION      =  1
+    Type of potential:                              POT          = POLY
+    Exploit point group symmetry:                   MPG          =  5  (ON)
+    Threshold for VMP2 based selection:             THRSEL       = 2.00E-02
+    Threshold for individual conf. selection:       THRCF        = 1.00E-14
+    Threshold for excluding configurations:         THRUP        = 1.00E-14
+    Diagonalization routine in PVCI:                DIAG         = TRS
+    Conf. selection for one eigenvalue:             NSTSEL       =  0
+    Conf. selection scheme:                         SELSCHEME    =  1  (VMP2)
+    Do not include the VAM operator:                VAM          =  0  (OFF)
+    Compute thermodynamical properties:             THERMO       =  0  (NO)
+    Contraction of integrals:                       CONT         =  2
+    Use of MVCI:                                    MULTIVCI     =  0  (NO)
+    Use prediagonalization of subspaces:            SUBSPACE     =  1  (YES)
+    Use VMP2-like vector for conf. selection:       SKIPDIAG     =  2  (YES)
+    Threshold for starting VMP2-vec usage:          THRDIAG      = 2.00E+00
+    Threshold for convergence (VMP2-crit.):         THRECORR     = 1.00E+00
+    Reference used in configuration generator:      REFERENCE    =  GS based
+    Employ ground-state modals:                     GSMODALS     =  1 (ON)
+    Print additional information:                   PRINT        =  0
+
+ Reading potential information from:      5600.2    5750.2
+ Reading dipole information from:         5650.2    5750.2
+ Reading VSCF wave function from:         5700.2
+
+
+ Results of VCI calculation:
+
+
+ Fundamentals
+
+ Mode         E(abs)      VCI(6)       IR Intens     Leading term        Type    Dim.      Confs      CPU tot.       CPU #
+   0         5808.32         0.00                       0.9880             T      595        1001           0.1         0.1
+  6^1 B2     8513.13      2704.81        105.32         0.6648             T      848         896           0.2         0.1
+  5^1 A1     8576.38      2768.07         65.28         0.9144             T      863        1001           0.3         0.1
+  4^1 A1     7631.29      1822.97        104.52         0.9744             T      757        1001           0.4         0.1
+  3^1 A1     7331.54      1523.22          8.15         0.9842             T      752        1001           0.4         0.1
+  2^1 B2     7058.53      1250.21         12.45         0.9883             T      685         896           0.5         0.1
+  1^1 B1     6968.78      1160.47          1.32         0.9910             T      545         588           0.6         0.1
+
+
+ VCI/ZPVE vibrationally averaged geometry (Bohr)
+
+    1  O     8.00    -0.000000000   -0.000000000    1.138292249
+    2  C     6.00     0.000000000   -0.000000000   -1.137735966
+    3  H     1.00     0.000000000    1.742287621   -2.259345859
+    4  H     1.00     0.000000000   -1.742287621   -2.259345859
+
+
+ VCI/ZPVE vibrationally averaged geometric parameters
+
+    Ra parameters
+
+                  Bohr          Angstrom      Delta (Ang.)
+     1- 2     2.276028215     1.204422263    -0.002055735
+     2- 3     2.072094329     1.096505098    -0.013936246
+     2- 4     2.072094329     1.096505098    -0.013936246
+
+    Rg parameters
+
+                  Bohr          Angstrom      Delta (Ang.)
+     1- 2     2.276871817     1.204868678    -0.001609320
+     2- 3     2.089008572     1.105455730    -0.004985614
+     2- 4     2.089008572     1.105455730    -0.004985614
+
+
+ Rotational Constants
+
+         Vibrationally averaged           Reference geometry
+
+           cm-1         Ghz               cm-1         Ghz
+   A      9.97719    299.10854           9.50967    285.09280
+   B      1.29922     38.94949           1.28884     38.63857
+   C      1.14489     34.32308           1.13502     34.02691
+
+ CPU-Time for VCI calculation:          0.6 sec.
+
+
+ **********************************************************************************************************************************
+ DATASETS  * FILE   NREC   LENGTH (MB)   RECORD NAMES
+              1      20       29.30       500      610      700      701      900      950      970     1001      129      960   
+                                          VAR    BASINP    GEOM     GEOM    SYMINP    ZMAT    AOBASIS   BASIS     P2S    ABASIS    
+                                         1100     1400     1410     1200     1210     1080     1600     1650     1300     1700   
+                                           S        T        V       H0       H01     AOSYM     SMH    MOLCAS    ERIS     OPER   
+
+              2      20      975.10       700     1000      520     2100     5300     5450     5400     5809      701     1001   
+                                         GEOM     BASIS   MCVARS     RHF     HESS     NMOD     FREQ              GEOM     BASIS   
+                                         5625     5550     5600     5650     5775     5750     5770     5700     5800     5817   
+                                         XSURF   VIBINFO   SURF    DIPOLE    XPOLY    POLY      MU      VSCF     PVCI   
+
+ PROGRAMS   *        TOTAL       VCI      POLY     XSURF      FREQ    HF-SCF       INT
+ CPU TIMES  *         2.21      0.57      0.28      0.12      0.94      0.01      0.13
+ REAL TIME  *         2.34 SEC
+ DISK USED  *      1004.48 MB
+ **********************************************************************************************************************************
+
+          HF-SCF
+   -112.35398143
+ **********************************************************************************************************************************
+ Molpro calculation terminated

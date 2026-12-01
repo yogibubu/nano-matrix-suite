@@ -1,0 +1,9 @@
+%nprocshared=8
+%mem=8GB
+%oldchk=pyrazine_s1_final.chk
+%chk=pyrazine_s1_refined.chk
+#p B3LYP/6-31G(d) TDA=(NStates=6,Root=1,Conver=9)
+   Opt=(VeryTight,CalcFC,MaxCycles=100,MaxStep=5)
+   Freq=(Analytic,HPModes) Int=UltraFine SCF=(Conver=11,XQC)
+   NoSymm Geom=AllCheck Guess=Read
+

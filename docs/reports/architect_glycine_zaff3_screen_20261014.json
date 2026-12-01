@@ -1,0 +1,43 @@
+{
+  "schema": "matrix.architect.glycine_zaff3_screen.v1",
+  "molecule": "glycine conformer I",
+  "qm_method": "B3LYP-D3BJ/6-31G(d)",
+  "training_source": "107 previously acquired Oracle single-mode energy/gradient/Hessian points",
+  "harmonic_baseline": {
+    "potential": "physical PIC field with frozen PCS2 charges and discrete-graph ExpPE",
+    "available_cross_couplings": 861,
+    "selected_cross_couplings": 250,
+    "cartesian_hessian_relative_error": 1.636836026403958e-05,
+    "maximum_harmonic_frequency_error_cm1": 0.4227198413187523
+  },
+  "anharmonic_screen": {
+    "candidate_form": "diagonal third- and fourth-degree inverse-distance, cosine, sine native functions",
+    "selection": "orthogonal matching pursuit, 80/20 held-out points, energy and gradient rows",
+    "selected_terms": [
+      {
+        "primitive_index_zero_based": 3,
+        "primitive": "O-H bond",
+        "degree": 3,
+        "coefficient": 0.33684738570147166
+      },
+      {
+        "primitive_index_zero_based": 7,
+        "primitive": "N-H bond",
+        "degree": 3,
+        "coefficient": 0.37195708100762537
+      },
+      {
+        "primitive_index_zero_based": 8,
+        "primitive": "N-H bond",
+        "degree": 3,
+        "coefficient": 0.3712167346783269
+      }
+    ],
+    "baseline_max_energy_error_cm1": 0.3793960876858333,
+    "fitted_training_max_energy_error_cm1": 0.2891605735023425,
+    "fitted_holdout_max_energy_error_cm1": 0.12373820864559792,
+    "fitted_holdout_max_gradient_error_hartree_per_angstrom": 0.00012016614965050381
+  },
+  "status": "screening only; no ZAFF3 certification on mixed-mode derivatives or torsion Fourier branch yet",
+  "torsion_screen": "docs/reports/architect_glycine_oracle_torsion_20261014.json"
+}

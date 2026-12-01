@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.external_field_result.v1",
+  "title": "LOCK Stark and Zeeman levels",
+  "type": "object",
+  "required": ["schema", "model_schema", "electric_field_V_cm", "magnetic_field_T", "blocks"],
+  "properties": {
+    "schema": {"const": "matrix.lock.external_field_result.v1"},
+    "model_schema": {"const": "matrix.lock.external_field_model.v1"},
+    "electric_field_V_cm": {"type": "number"}, "magnetic_field_T": {"type": "number"},
+    "blocks": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["two_M", "dimension", "hermiticity_error_MHz", "levels"],
+        "properties": {
+          "two_M": {"type": "integer"}, "dimension": {"type": "integer", "minimum": 1},
+          "hermiticity_error_MHz": {"type": "number", "minimum": 0},
+          "levels": {"type": "array", "items": {"type": "object"}}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "schema": "matrix.trinity.harmonic_vibronic_td.v1",
+  "kind": "absorption",
+  "operator": "FCHT",
+  "correlation_includes_origin": true,
+  "origin_cm": 27196.80127181703,
+  "diagnostics": {
+    "zero_time_sum_rule": {
+      "FC": 0.08280649532713286,
+      "HT": 0.0011469140986728615,
+      "interference": 0.0,
+      "total": 0.08395340942580572
+    },
+    "zero_time_error": 3.2612801348363977e-15,
+    "minimum_contraction_distance": 0.5985311501515128,
+    "chunk_size": 8,
+    "estimated_chunk_workspace_bytes": 3612672,
+    "estimated_parallel_workspace_bytes": 28901376,
+    "workers": 8,
+    "linear_solve_rhs": 4,
+    "active_gaussian_dimension": 48,
+    "blas_threads": 1,
+    "finite_state_sum_used": false,
+    "time_window_tail_ratio": 6.660195768872139e-53,
+    "tail_tolerance": 1e-06,
+    "time_window_converged": true,
+    "frequency_step_cm": 16.287309335835744,
+    "relative_nyquist_cm": 66712.81903963041,
+    "integrated_strength_au2": 0.08395340942574957,
+    "negative_density_area_au2": 7.731353478315458e-17,
+    "clipped_negative_density": false,
+    "fft_carrier_demodulated": true,
+    "fft_backend": "scipy pocketfft batched hfft",
+    "fft_workers": 3,
+    "fft_batch_size": 3,
+    "scope": "time-step/aliasing convergence requires a separate finer-grid comparison"
+  },
+  "provenance": {
+    "initial_normal_basis_sha256": "d37879df6c32e69ed3c7a6213a6ff10091d204979c20f2eeec2548d4f2c8269e",
+    "final_normal_basis_sha256": "749b12b3bc9eeef8a4ca66e7ec81a037cdd9e5e738d00e84c32ef952419cac41",
+    "pes_model": "VH",
+    "reference_state": "initial",
+    "coordinate_owner": "SMITH/ESALC",
+    "harmonic_owner": "Wilson GF",
+    "coordinate_identity": "fixed",
+    "initial_label": "",
+    "final_label": "",
+    "metrics": "state-specific local Wilson metrics",
+    "coordinate_map_orthogonality_error": 9.160686490473634e-15,
+    "scope": "local harmonic potentials and constant local metrics in a common frozen ESALC chart"
+  },
+  "scope": "analytic harmonic two-state thermal FC/HT dipole-strength density; not absolute cross sections or nonadiabatic dynamics"
+}

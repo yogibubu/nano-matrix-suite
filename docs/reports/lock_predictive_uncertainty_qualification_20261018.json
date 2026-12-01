@@ -1,0 +1,39 @@
+{
+  "schema": "matrix.lock.predictive_uncertainty_qualification.v1",
+  "cases": {
+    "DME_published_ERHAM": {
+      "weighted_rms": 5.8349233765134105,
+      "coverage": {
+        "within_1_sigma": 0.41595900439238653,
+        "within_2_sigma": 0.5922401171303074,
+        "within_3_sigma": 0.6837481698389458
+      },
+      "calibration_status": "undercovered",
+      "reason": "published all-data residuals exceed the tabulated line uncertainties"
+    },
+    "2_methylfuran_LOCK": {
+      "validation_rms_MHz": 5.528880140561487,
+      "reproduces_experimental_uncertainty": false,
+      "calibration_status": "rejected"
+    },
+    "DMTP_LOCK": {
+      "validation_rms_MHz": 0.0035425344041819656,
+      "predicate_widths_calibrated": false,
+      "calibration_status": "diagnostic_only",
+      "reason": "equal line scale and model-discrepancy predicates are not calibrated probabilities"
+    },
+    "malonaldehyde_LOCK": {
+      "weighted_rms": 26.7789344695801,
+      "calibration_status": "undercovered",
+      "reason": "experimental line uncertainty alone omits model discrepancy"
+    }
+  },
+  "decision": "LOCK reports parameter covariance and predictive intervals only as calibrated when held-out standardized residuals support coverage. QM predicate widths remain explicit model assumptions until calibrated across molecules.",
+  "checks": {
+    "DME_undercoverage_detected": true,
+    "2MF_false_coverage_claim_prevented": true,
+    "DMTP_predicates_declared_uncalibrated": true,
+    "malonaldehyde_model_discrepancy_detected": true
+  },
+  "passed": true
+}

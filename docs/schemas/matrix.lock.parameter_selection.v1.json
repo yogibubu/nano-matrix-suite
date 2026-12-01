@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "$id": "matrix.lock.parameter_selection.v1",
+  "required": [
+    "schema",
+    "parameter_names",
+    "parameter_scales",
+    "experimental",
+    "augmented",
+    "rank_gain_from_predicates"
+  ],
+  "properties": {
+    "schema": {
+      "const": "matrix.lock.parameter_selection.v1"
+    },
+    "parameter_names": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "parameter_scales": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "exclusiveMinimum": 0
+      }
+    },
+    "experimental": {
+      "type": "object"
+    },
+    "augmented": {
+      "type": "object"
+    },
+    "rank_gain_from_predicates": {
+      "type": "integer"
+    }
+  }
+}

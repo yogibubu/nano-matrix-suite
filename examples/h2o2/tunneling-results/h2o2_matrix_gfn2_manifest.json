@@ -1,0 +1,77 @@
+{
+  "architecture": "arm64",
+  "backend": {
+    "args": [
+      "/example/local-workspace/Documents/git/software/nano-MATRIX/engines/puckering_dvr/scripts/mw_path_dvr.py",
+      "--xyz",
+      "examples/h2o2/h2o2_matrix_gfn2_torsion.xyz",
+      "--log-selection",
+      "last-per-link",
+      "--boundary",
+      "periodic",
+      "--solver",
+      "fourier",
+      "--outdir",
+      "examples/h2o2/tunneling-results",
+      "--figdir",
+      "examples/h2o2/tunneling-results/figures",
+      "--prefix",
+      "h2o2_matrix_gfn2",
+      "--workers",
+      "2",
+      "--levels",
+      "8",
+      "--compute-rotconst",
+      "--label-cremer-pople"
+    ],
+    "python_executable": "/opt/miniconda3/bin/python"
+  },
+  "command": [
+    "/opt/miniconda3/bin/matrix",
+    "rovib",
+    "tunneling",
+    "run",
+    "examples/h2o2/h2o2_matrix_gfn2_torsion.xyz",
+    "--outdir",
+    "examples/h2o2/tunneling-results",
+    "--figdir",
+    "examples/h2o2/tunneling-results/figures",
+    "--prefix",
+    "h2o2_matrix_gfn2",
+    "--levels",
+    "8",
+    "--workers",
+    "2"
+  ],
+  "created_at_utc": "2026-09-24T15:36:30.551065+00:00",
+  "environment_prefix": "/opt/miniconda3",
+  "external_backends": {
+    "python_executable": "/opt/miniconda3/bin/python"
+  },
+  "framework": "MATRIX",
+  "input_sha256": {},
+  "inputs": {
+    "gaussian_log": "examples/h2o2/h2o2_matrix_gfn2_torsion.xyz"
+  },
+  "matrix_version": "0.1.0rc8",
+  "messages": [],
+  "operating_system": "Darwin",
+  "output_sha256": {},
+  "outputs": {},
+  "parameters": {
+    "boundary": "periodic",
+    "check_only": false,
+    "compute_rotconst": true,
+    "label_cremer_pople": true,
+    "prefix": "h2o2_matrix_gfn2",
+    "solver": "fourier"
+  },
+  "python_abi": "cpython-313",
+  "python_executable": "/opt/miniconda3/bin/python",
+  "python_version": "3.13.11",
+  "run_dir": "examples/h2o2/tunneling-results",
+  "schema_version": "oracle.run.v1",
+  "status": "failed",
+  "workflow": "dvr",
+  "xyzin_sections": {}
+}

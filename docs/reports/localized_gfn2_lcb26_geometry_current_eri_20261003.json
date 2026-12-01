@@ -1,0 +1,138 @@
+{
+  "schema": "matrix.localized_gfn2_geometry_current_eri.v1",
+  "expression": "E=-K(R)^2/[2 Delta(R)] with K=(ia|ia) and local occupied-virtual gap Delta, both recomputed from GFN2 at each geometry",
+  "status": "unfitted derivative diagnostic; no equilibrium or speed claim",
+  "diagnostic_scf_tolerances": {
+    "scf_energy_tolerance_hartree": 1e-10,
+    "scf_wavefunction_tolerance_electron": 1e-09,
+    "scf_mixer_tolerance": 1e-09
+  },
+  "finite_difference_step_bohr": 0.0001,
+  "cases": [
+    {
+      "id": "synthetic:H2:0.74angstrom",
+      "bond_atoms_zero_based": [
+        0,
+        1
+      ],
+      "energy_hartree": -0.024486910604477892,
+      "analytic_gradient_hartree_per_bohr": [
+        [
+          0.0,
+          0.0,
+          0.04584176550456288
+        ],
+        [
+          0.0,
+          0.0,
+          -0.04584176550456289
+        ]
+      ],
+      "numerical_gradient_hartree_per_bohr": [
+        [
+          0.0,
+          0.0,
+          0.04584176560035874
+        ],
+        [
+          0.0,
+          0.0,
+          -0.04584176559966485
+        ]
+      ],
+      "max_gradient_absolute_error_hartree_per_bohr": 9.579586429664388e-11,
+      "net_force_norm_hartree_per_bohr": 1.3877787807814457e-17,
+      "torque_norm_hartree": 0.0
+    },
+    {
+      "id": "LCB26:harmonic:water",
+      "bond_atoms_zero_based": [
+        0,
+        1
+      ],
+      "energy_hartree": -0.019020739049842427,
+      "analytic_gradient_hartree_per_bohr": [
+        [
+          -0.030388570098989473,
+          0.023549609389128624,
+          2.3351535531534593e-19
+        ],
+        [
+          0.030104810417914487,
+          -0.023830266442493548,
+          -2.5589237915941755e-19
+        ],
+        [
+          0.00028375968107498874,
+          0.00028065705336493565,
+          2.237702384407163e-20
+        ]
+      ],
+      "numerical_gradient_hartree_per_bohr": [
+        [
+          -0.030388570473952048,
+          0.023549611361476513,
+          0.0
+        ],
+        [
+          0.030104811307146012,
+          -0.023830269668574655,
+          0.0
+        ],
+        [
+          0.00028375915018738485,
+          0.0002806582965857174,
+          0.0
+        ]
+      ],
+      "max_gradient_absolute_error_hartree_per_bohr": 3.2260811071160855e-09,
+      "net_force_norm_hartree_per_bohr": 1.2218458220672017e-17,
+      "torque_norm_hartree": 3.843937597695566e-11
+    },
+    {
+      "id": "LCB26:harmonic:water:bond_displaced_0.05angstrom",
+      "bond_atoms_zero_based": [
+        0,
+        1
+      ],
+      "energy_hartree": -0.02285447777614815,
+      "analytic_gradient_hartree_per_bohr": [
+        [
+          -0.03381948430994615,
+          0.02625339020024829,
+          1.512531721328976e-21
+        ],
+        [
+          0.03348672544471928,
+          -0.026664448554128844,
+          -1.1790275017996763e-21
+        ],
+        [
+          0.00033275886522690185,
+          0.00041105835388052065,
+          -3.3350421952929856e-22
+        ]
+      ],
+      "numerical_gradient_hartree_per_bohr": [
+        [
+          -0.03381948490413164,
+          0.026253391529600795,
+          0.0
+        ],
+        [
+          0.03348672921399398,
+          -0.026664448106571842,
+          0.0
+        ],
+        [
+          0.0003327556796599296,
+          0.0004110565637698016,
+          0.0
+        ]
+      ],
+      "max_gradient_absolute_error_hartree_per_bohr": 3.769274704856773e-09,
+      "net_force_norm_hartree_per_bohr": 4.359615223560342e-17,
+      "torque_norm_hartree": 2.7595009502272283e-11
+    }
+  ]
+}

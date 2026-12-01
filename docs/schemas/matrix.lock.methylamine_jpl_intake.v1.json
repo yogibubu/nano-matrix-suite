@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.methylamine_jpl_intake.v1",
+  "title": "LOCK methylamine JPL intake qualification",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "system",
+    "species_tag",
+    "source_manifest_sha256",
+    "verified_sources",
+    "model",
+    "assigned_data",
+    "claims"
+  ],
+  "properties": {
+    "schema": {"const": "matrix.lock.methylamine_jpl_intake.v1"},
+    "system": {"type": "string", "minLength": 1},
+    "species_tag": {"type": "integer", "minimum": 1},
+    "source_manifest_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "verified_sources": {"type": "object", "minProperties": 1},
+    "model": {"type": "object"},
+    "assigned_data": {"type": "object"},
+    "claims": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "assigned_lines_are_experimental",
+        "predicted_catalog_used_as_fit_input",
+        "native_spectral_equivalence_established"
+      ],
+      "properties": {
+        "assigned_lines_are_experimental": {"type": "boolean"},
+        "predicted_catalog_used_as_fit_input": {"type": "boolean"},
+        "native_spectral_equivalence_established": {"type": "boolean"}
+      }
+    }
+  }
+}

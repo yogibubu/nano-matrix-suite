@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.spin_hyperfine_result.v1",
+  "title": "LOCK field-free spin and hyperfine levels",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "model_schema", "model_path", "rotational_path", "lam_surface_path", "representation", "n_values", "maximum_hermiticity_error_MHz", "maximum_scaled_residual", "blocks", "transitions"],
+  "properties": {
+    "schema": {"const": "matrix.lock.spin_hyperfine_result.v1"},
+    "model_schema": {"const": "matrix.lock.spin_hyperfine.v1"},
+    "model_path": {"type": ["string", "null"]},
+    "rotational_path": {"type": ["string", "null"]},
+    "lam_surface_path": {"type": ["string", "null"]},
+    "representation": {"type": "string"},
+    "n_values": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "integer", "minimum": 0}},
+    "maximum_hermiticity_error_MHz": {"type": "number", "minimum": 0},
+    "maximum_scaled_residual": {"type": "number", "minimum": 0},
+    "blocks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["two_F", "dimension", "assembly_backend", "diagonalizer_backend", "hermiticity_error_MHz", "maximum_scaled_residual", "orthogonality_error", "levels"],
+        "properties": {
+          "two_F": {"type": "integer", "minimum": 0},
+          "dimension": {"type": "integer", "minimum": 1},
+          "assembly_backend": {"type": "string"},
+          "diagonalizer_backend": {"type": "string"},
+          "hermiticity_error_MHz": {"type": "number", "minimum": 0},
+          "maximum_scaled_residual": {"type": "number", "minimum": 0},
+          "orthogonality_error": {"type": "number", "minimum": 0},
+          "levels": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["energy_MHz", "two_F", "N", "two_J", "nuclear_path", "Ka", "Kc", "parent_purity", "lam_parent", "torsional_state", "lam_symmetry", "spin_weight"],
+              "properties": {
+                "energy_MHz": {"type": "number"},
+                "two_F": {"type": "integer", "minimum": 0},
+                "N": {"type": "integer", "minimum": 0},
+                "two_J": {"type": "integer", "minimum": 0},
+                "nuclear_path": {"type": "array", "items": {"type": "integer", "minimum": 0}},
+                "Ka": {"type": "integer", "minimum": 0},
+                "Kc": {"type": "integer", "minimum": 0},
+                "parent_purity": {"type": "number", "minimum": 0, "maximum": 1},
+                "lam_parent": {"type": ["integer", "null"], "minimum": 0},
+                "torsional_state": {"type": ["integer", "null"], "minimum": 0},
+                "lam_symmetry": {"type": ["string", "null"]},
+                "spin_weight": {"type": "number", "minimum": 0}
+              }
+            }
+          }
+        }
+      }
+    },
+    "transitions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["frequency_MHz", "line_strength_D2", "intensity", "relative_intensity", "lower_two_F", "upper_two_F", "lower_level", "upper_level", "lower_energy_MHz", "upper_energy_MHz", "lower_N", "upper_N", "lower_two_J", "upper_two_J", "lower_nuclear_path", "upper_nuclear_path", "lower_Ka", "upper_Ka", "lower_Kc", "upper_Kc", "lower_lam_parent", "upper_lam_parent"],
+        "properties": {
+          "frequency_MHz": {"type": "number", "exclusiveMinimum": 0},
+          "line_strength_D2": {"type": "number", "minimum": 0},
+          "intensity": {"type": "number", "minimum": 0},
+          "relative_intensity": {"type": "number", "minimum": 0, "maximum": 100},
+          "lower_two_F": {"type": "integer", "minimum": 0},
+          "upper_two_F": {"type": "integer", "minimum": 0},
+          "lower_level": {"type": "integer", "minimum": 0},
+          "upper_level": {"type": "integer", "minimum": 0},
+          "lower_energy_MHz": {"type": "number"},
+          "upper_energy_MHz": {"type": "number"},
+          "lower_N": {"type": "integer", "minimum": 0},
+          "upper_N": {"type": "integer", "minimum": 0},
+          "lower_two_J": {"type": "integer", "minimum": 0},
+          "upper_two_J": {"type": "integer", "minimum": 0},
+          "lower_nuclear_path": {"type": "array", "items": {"type": "integer", "minimum": 0}},
+          "upper_nuclear_path": {"type": "array", "items": {"type": "integer", "minimum": 0}},
+          "lower_Ka": {"type": "integer", "minimum": 0},
+          "upper_Ka": {"type": "integer", "minimum": 0},
+          "lower_Kc": {"type": "integer", "minimum": 0},
+          "upper_Kc": {"type": "integer", "minimum": 0},
+          "lower_lam_parent": {"type": ["integer", "null"], "minimum": 0},
+          "upper_lam_parent": {"type": ["integer", "null"], "minimum": 0}
+        }
+      }
+    }
+  }
+}

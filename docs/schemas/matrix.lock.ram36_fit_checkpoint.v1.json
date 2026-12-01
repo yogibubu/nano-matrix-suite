@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.ram36_fit_checkpoint.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "parameter_names", "scaled_coordinates", "completed_iterations", "history"],
+  "properties": {
+    "schema": {"const": "matrix.lock.ram36_fit_checkpoint.v1"},
+    "fit_fingerprint": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "parameter_names": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "initial_values": {"type": "array", "items": {"type": "number"}},
+    "parameter_scales": {"type": "array", "items": {"type": "number", "exclusiveMinimum": 0}},
+    "scaled_coordinates": {"type": "array", "items": {"type": "number"}},
+    "completed_iterations": {"type": "integer", "minimum": 0},
+    "trust_radius": {"type": "number", "exclusiveMinimum": 0},
+    "accepted_since_refresh": {"type": "integer", "minimum": 0},
+    "predictions_MHz": {"type": "array", "items": {"type": "number"}},
+    "jacobian_scaled": {
+      "type": "array",
+      "items": {"type": "array", "items": {"type": "number"}}
+    },
+    "prior_parameter_names": {"type": "array", "items": {"type": "string"}},
+    "history": {"type": "array"}
+  }
+}

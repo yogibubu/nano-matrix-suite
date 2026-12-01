@@ -1,0 +1,108 @@
+{
+  "schema": "matrix.lock.erham-core-qualification.v1",
+  "scope": "general ERHAM symmetry, analytic motion derivatives, exact subblocks and J<=80 performance",
+  "derivatives": {
+    "variables": [
+      "rho",
+      "beta_rad",
+      "alpha_rad"
+    ],
+    "maximum_absolute_difference_MHz": 5.340890671945431e-07,
+    "rms_difference_MHz": 1.9441527501889257e-07,
+    "finite_difference_step": 0.0001,
+    "tolerance_MHz": 2e-05,
+    "general_fourier_operator_maximum_difference_MHz": 5.875826886381219e-06
+  },
+  "symmetry": {
+    "codes": [
+      -5,
+      -4,
+      -3,
+      -2,
+      -1,
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "projection_signs": [
+      -1,
+      1
+    ],
+    "checks": 320,
+    "passed": 320
+  },
+  "benchmark": [
+    {
+      "J": 20,
+      "dimension": 41,
+      "symmetry_blocks": [
+        11,
+        10,
+        10,
+        10
+      ],
+      "assembly_s": 0.001614999957382679,
+      "reduced_diagonalization_s": 0.00020537502132356167,
+      "dense_diagonalization_s": 0.00017199991270899773,
+      "diagonalization_speedup": 0.8374918799790041,
+      "maximum_dense_difference_MHz": 1.1175870895385742e-08,
+      "reference_assembly_s": 0.004219250055029988,
+      "assembly_speedup_vs_pre_vectorized": 2.6125388027055068
+    },
+    {
+      "J": 40,
+      "dimension": 81,
+      "symmetry_blocks": [
+        21,
+        20,
+        20,
+        20
+      ],
+      "assembly_s": 0.004800542024895549,
+      "reduced_diagonalization_s": 0.00039116689004004,
+      "dense_diagonalization_s": 0.0005032909102737904,
+      "diagonalization_speedup": 1.2866398539566406,
+      "maximum_dense_difference_MHz": 6.705522537231445e-08,
+      "reference_assembly_s": 0.01359408418647945,
+      "assembly_speedup_vs_pre_vectorized": 2.8317811022131885
+    },
+    {
+      "J": 60,
+      "dimension": 121,
+      "symmetry_blocks": [
+        31,
+        30,
+        30,
+        30
+      ],
+      "assembly_s": 0.010357625083997846,
+      "reduced_diagonalization_s": 0.0007714580278843641,
+      "dense_diagonalization_s": 0.0010356670245528221,
+      "diagonalization_speedup": 1.3424800664697483,
+      "maximum_dense_difference_MHz": 3.5762786865234375e-07,
+      "reference_assembly_s": 0.029220084194093943,
+      "assembly_speedup_vs_pre_vectorized": 2.82111815760139
+    },
+    {
+      "J": 80,
+      "dimension": 161,
+      "symmetry_blocks": [
+        41,
+        40,
+        40,
+        40
+      ],
+      "assembly_s": 0.01848075003363192,
+      "reduced_diagonalization_s": 0.001917417161166668,
+      "dense_diagonalization_s": 0.0018606248777359724,
+      "diagonalization_speedup": 0.9703808411748335,
+      "maximum_dense_difference_MHz": 7.152557373046875e-07,
+      "reference_assembly_s": 0.05131624988280237,
+      "assembly_speedup_vs_pre_vectorized": 2.7767406511865182
+    }
+  ],
+  "performance_change": "Vectorized two-axis energy projection and B_kprq assembly; cached immutable rotational registries.",
+  "status": "qualified"
+}

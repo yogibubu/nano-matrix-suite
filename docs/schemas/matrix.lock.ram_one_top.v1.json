@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.ram_one_top.v1",
+  "type": "object",
+  "required": ["schema", "units", "parameters"],
+  "properties": {
+    "schema": {"const": "matrix.lock.ram_one_top.v1"},
+    "units": {"enum": ["MHz", "cm-1"]},
+    "parameters": {
+      "type": "object",
+      "required": ["A", "B", "C", "F", "rho", "V3"],
+      "properties": {
+        "A": {"type": "number"},
+        "B": {"type": "number"},
+        "C": {"type": "number"},
+        "F": {"type": "number", "exclusiveMinimum": 0},
+        "rho": {"type": "number"},
+        "V3": {"type": "number"},
+        "V6": {"type": "number"},
+        "D_ab": {"type": "number"},
+        "Delta_J": {"type": "number"},
+        "Delta_JK": {"type": "number"},
+        "Delta_K": {"type": "number"},
+        "delta_J": {"type": "number"},
+        "delta_K": {"type": "number"},
+        "k5": {"type": "number"},
+        "Fv": {"type": "number"},
+        "c2": {"type": "number"},
+        "Delta_ab": {"type": "number"},
+        "Lv": {"type": "number"},
+        "Gv": {"type": "number"},
+        "k4": {"type": "number"},
+        "Nv": {"type": "number"},
+        "HK": {"type": "number"},
+        "torsional_symmetry_order": {"type": "integer", "minimum": 1}
+      },
+      "additionalProperties": false
+    }
+  }
+}

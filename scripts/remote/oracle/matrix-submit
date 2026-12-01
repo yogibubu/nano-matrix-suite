@@ -1,0 +1,260 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+usage() {
+  echo "Usage: matrix-submit [gdv32|g16|orca|molpro|mrcc|cfour|xtb|pyscf|et] input-file [extra arguments...]" >&2
+  echo "       With no engine argument, GDV32 is used." >&2
+}
+
+if [ "$#" -lt 1 ]; then
+  usage
+  exit 2
+fi
+
+case "$1" in
+  gdv32|g16|orca|molpro|mrcc|cfour|xtb|pyscf|et)
+    if [ "$#" -lt 2 ]; then
+      usage
+      exit 2
+    fi
+    engine="$1"
+    input="$2"
+    shift 2
+    ;;
+  gdv)
+    if [ "$#" -lt 2 ]; then
+      usage
+      exit 2
+    fi
+    engine="gdv32"
+    input="$2"
+    shift 2
+    ;;
+  *)
+    engine="gdv32"
+    input="$1"
+    shift
+    ;;
+esac
+
+if [ -f "$HOME/.matrix_env.sh" ]; then
+  source "$HOME/.matrix_env.sh"
+elif [ -f "$HOME/.config/matrix/environment.sh" ]; then
+  source "$HOME/.config/matrix/environment.sh"
+else
+  echo "MATRIX environment profile not found" >&2
+  exit 1
+fi
+MATRIX_REMOTE_ROOT="${MATRIX_REMOTE_ROOT/#\~/$HOME}"
+
+# The remote client passes the authorized per-job resource envelope through
+# these variables.  Defaults preserve direct/manual launcher compatibility;
+# they are never allowed to replace explicit values supplied by the client.
+MATRIX_QM_NPROC="${MATRIX_QM_NPROC:-8}"
+MATRIX_QM_MEM="${MATRIX_QM_MEM:-128GB}"
+if ! [[ "$MATRIX_QM_NPROC" =~ ^[1-9][0-9]*$ ]]; then
+  echo "Invalid MATRIX_QM_NPROC: $MATRIX_QM_NPROC" >&2
+  exit 2
+fi
+if ! [[ "$MATRIX_QM_MEM" =~ ^([1-9][0-9]*|0\.[0-9]*[1-9][0-9]*)(KB|MB|GB|TB)$ ]]; then
+  echo "Invalid MATRIX_QM_MEM: $MATRIX_QM_MEM" >&2
+  exit 2
+fi
+
+if [ ! -f "$input" ]; then
+  echo "Input file not found: $input" >&2
+  exit 1
+fi
+
+case "$engine" in
+  gdv32|g16|orca|molpro|mrcc|cfour|xtb|pyscf|et) ;;
+  gdv21|gdv26|gdv28)
+    echo "Only GDV32 is enabled." >&2
+    exit 2
+    ;;
+  *)
+    usage
+    exit 2
+    ;;
+esac
+
+if [ "$engine" = gdv32 ] || [ "$engine" = g16 ]; then
+  repository_root="$(CDPATH= cd -- "$(dirname -- "$0")/../../.." && pwd)"
+  gaussian_validator="$repository_root/scripts/validate-gaussian-input"
+  if [ ! -x "$gaussian_validator" ]; then
+    echo "Required MATRIX Gaussian input validator is unavailable: $gaussian_validator" >&2
+    exit 2
+  fi
+  validator_python="${MATRIX_VALIDATOR_PYTHON:-}"
+  if [ -z "$validator_python" ]; then
+    if [ -x "$HOME/.venvs/matrix/bin/python" ]; then
+      validator_python="$HOME/.venvs/matrix/bin/python"
+    else
+      validator_python=python3
+    fi
+  fi
+  "$validator_python" "$gaussian_validator" "$input"
+fi
+
+mkdir -p "$MATRIX_REMOTE_ROOT"/{jobs,logs,outputs,scratch}
+
+input_name="$(basename "$input")"
+stem="${input_name%.*}"
+stamp="$(date +%Y%m%d-%H%M%S)"
+job="$stamp-$engine-$stem"
+workdir="$MATRIX_REMOTE_ROOT/jobs/$job"
+mkdir -p "$workdir"
+cp -p "$input" "$workdir/"
+cd "$workdir"
+
+state="$workdir/job-state.json"
+infile="$(basename "$input")"
+write_state() {
+  local state_name="$1"
+  local state_tmp="$state.tmp"
+  printf '{"schema":"matrix.remote_job_state.v1","job":"%s","engine":"%s","status":"%s","pid":%s,"workdir":"%s","input":"%s","updated_epoch":%s}\n' \
+    "$job" "$engine" "$state_name" "${pid:-null}" "$workdir" "$workdir/$infile" "$(date +%s)" > "$state_tmp"
+  mv -f "$state_tmp" "$state"
+}
+
+pid=null
+write_state SUBMITTED
+
+global_log="$MATRIX_REMOTE_ROOT/logs/$job.log"
+launcher_stdout="$MATRIX_REMOTE_ROOT/logs/$job.stdout"
+
+case "$engine" in
+  gdv32)
+    if [ -n "${MATRIX_GDV_EXE:-}" ]; then
+      cmd=("$MATRIX_GDV_EXE" "$infile" "$@")
+    elif declare -F setgdv32 >/dev/null 2>&1; then
+      setgdv32
+      cmd=(gdv "$infile" "$@")
+    else
+      cmd=(gdv "$infile" "$@")
+    fi
+    native_output="$workdir/$stem.log"
+    ;;
+  g16)
+    if [ -n "${MATRIX_G16_EXE:-}" ]; then
+      cmd=("$MATRIX_G16_EXE" "$infile" "$@")
+    elif declare -F setg16 >/dev/null 2>&1; then
+      setg16
+      cmd=(g16 "$infile" "$@")
+    else
+      cmd=(g16 "$infile" "$@")
+    fi
+    native_output="$workdir/$stem.log"
+    ;;
+  orca)
+    cmd=(orca "$infile" "$@")
+    native_output="$workdir/$stem.out"
+    launcher_stdout="$native_output"
+    ;;
+  molpro)
+    cmd=(molpro "$infile" "$@")
+    native_output="$workdir/$stem.out"
+    ;;
+  mrcc)
+    mrcc_home="${MATRIX_MRCC_HOME:-/opt/MRCC/2023-08-28.binary}"
+    if [ "$infile" != "MINP" ]; then
+      cp -p "$infile" MINP
+    fi
+    export PATH="$mrcc_home:$PATH"
+    cmd=("$mrcc_home/dmrcc" "$@")
+    native_output="$workdir/$stem.out"
+    launcher_stdout="$native_output"
+    ;;
+  cfour)
+    cfour_home="${MATRIX_CFOUR_HOME:-$HOME/cfour_versions/cfour_2_precompiled}"
+    if [ "$infile" != "ZMAT" ]; then
+      cp -p "$infile" ZMAT
+    fi
+    if [ ! -f GENBAS ] && [ -f "$cfour_home/basis/GENBAS" ]; then
+      cp -p "$cfour_home/basis/GENBAS" GENBAS
+    fi
+    export PATH="$PATH:$cfour_home/bin"
+    export CFOUR_PATH="${CFOUR_PATH:-4}"
+    cmd=("$cfour_home/bin/xcfour" "$@")
+    native_output="$workdir/$stem.out"
+    launcher_stdout="$native_output"
+    ;;
+  xtb)
+    xtb_exe="${MATRIX_XTB_EXE:-$HOME/.local/bin/xtb}"
+    cmd=("$xtb_exe" "$infile" "$@")
+    native_output="$workdir/$stem.out"
+    launcher_stdout="$native_output"
+    ;;
+  pyscf)
+    pyscf_exe="${MATRIX_PYSCF_EXE:-$HOME/.local/bin/pyscf-python}"
+    cmd=("$pyscf_exe" "$infile" "$@")
+    native_output="$workdir/$stem.out"
+    launcher_stdout="$native_output"
+    ;;
+  et)
+    et_exe="${MATRIX_ET_EXE:-$HOME/.local/bin/eT_launch.py}"
+    cmd=("$et_exe" "$infile" "$@")
+    native_output="$workdir/$stem.out"
+    launcher_stdout="$native_output"
+    ;;
+esac
+
+if [ "$engine" = gdv32 ] || [ "$engine" = g16 ]; then
+  resource_input="$workdir/$infile.resources"
+  {
+    printf '%%NProcShared=%s\n' "$MATRIX_QM_NPROC"
+    printf '%%Mem=%s\n' "$MATRIX_QM_MEM"
+    # The authorization envelope is authoritative.  Remove only prior copies
+    # of these two Link 0 directives so a transferred input cannot override it.
+    awk '
+      tolower($0) !~ /^[[:space:]]*%(nprocshared|mem)[[:space:]]*=/ { print }
+    ' "$workdir/$infile"
+  } > "$resource_input"
+  mv -f "$resource_input" "$workdir/$infile"
+fi
+
+ln -sfn "$native_output" "$global_log"
+
+printf '%q ' "${cmd[@]}" > command.sh
+printf '\n' >> command.sh
+chmod +x command.sh
+
+nohup "${cmd[@]}" > "$launcher_stdout" 2>&1 &
+pid="$!"
+write_state RUNNING
+echo "$pid" > pid
+{
+  echo "job=$job"
+  echo "engine=$engine"
+  echo "pid=$pid"
+  echo "workdir=$workdir"
+  echo "log=$global_log"
+  echo "native_output=$native_output"
+  echo "stdout=$launcher_stdout"
+  echo "input=$workdir/$infile"
+} > metadata.txt
+
+# Keep the state file authoritative after the submitting shell exits.  The
+# monitor is supplied through stdin to avoid nested shell/JSON quoting bugs.
+nohup bash -s "$state" "$pid" "$native_output" "$job" "$engine" "$workdir" "$workdir/$infile" \
+  > "$workdir/state-monitor.log" 2>&1 <<'MONITOR' &
+state="$1"; pid="$2"; native_log="$3"; job="$4"; engine="$5"; workdir="$6"; input="$7"
+while kill -0 "$pid" 2>/dev/null; do sleep 2; done
+status="UNKNOWN"
+if grep -Eqi "normal termination|successfully completed|completed successfully" "$native_log" 2>/dev/null; then
+  status="COMPLETED"
+elif grep -Eqi "error termination|fatal error|segmentation fault|failed" "$native_log" 2>/dev/null; then
+  status="FAILED"
+fi
+tmp="$state.tmp"
+printf '{"schema":"matrix.remote_job_state.v1","job":"%s","engine":"%s","status":"%s","pid":%s,"workdir":"%s","input":"%s","updated_epoch":%s}\n' \
+  "$job" "$engine" "$status" "$pid" "$workdir" "$input" "$(date +%s)" > "$tmp"
+mv -f "$tmp" "$state"
+MONITOR
+echo "$!" > state-monitor.pid
+
+echo "Submitted $job"
+echo "PID: $pid"
+echo "Workdir: $workdir"
+echo "Log: $global_log"
+echo "Native output: $native_output"

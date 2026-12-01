@@ -1,0 +1,120 @@
+{
+  "schema": "matrix.trinity.harmonic_vibronic_td.v1",
+  "kind": "absorption",
+  "operator": "FCHT",
+  "correlation_includes_origin": true,
+  "origin_cm": 24725.299369671717,
+  "diagnostics": {
+    "zero_time_sum_rule": {
+      "FC": 0.7677216366791131,
+      "HT": 0.0,
+      "interference": 0.0,
+      "total": 0.7677216366791131
+    },
+    "zero_time_error": 5.928590951498336e-14,
+    "minimum_contraction_distance": 0.9822398212716675,
+    "chunk_size": 8,
+    "estimated_chunk_workspace_bytes": 6792192,
+    "estimated_parallel_workspace_bytes": 13584384,
+    "workers": 2,
+    "linear_solve_rhs": 4,
+    "active_gaussian_dimension": 66,
+    "blas_threads": 1,
+    "finite_state_sum_used": false,
+    "time_window_tail_ratio": 2.250426059513693e-21,
+    "tail_tolerance": 1e-06,
+    "time_window_converged": true,
+    "frequency_step_cm": 32.57461867167149,
+    "relative_nyquist_cm": 133425.63807926083,
+    "integrated_strength_au2": 0.7677216366785107,
+    "negative_density_area_au2": 1.3608298230786832e-15,
+    "clipped_negative_density": false,
+    "fft_carrier_demodulated": true,
+    "fft_backend": "scipy pocketfft batched hfft",
+    "fft_workers": 3,
+    "fft_batch_size": 3,
+    "scope": "time-step/aliasing convergence requires a separate finer-grid comparison",
+    "compared_time_steps_fs": [
+      0.25,
+      0.125
+    ],
+    "fixed_window_fs": 512.0,
+    "time_step_L1_over_strength": 5.370982669081216e-14,
+    "time_step_relative_peak_error": 3.4813315173204945e-15
+  },
+  "provenance": {
+    "initial_normal_basis_sha256": "dd84c4f6602f5eb5347ffa14f996b8444ebe94057aef4408b9e80efcab771122",
+    "pes_model": "local",
+    "reference_state": "initial",
+    "coordinate_owner": "SMITH/ESALC",
+    "harmonic_owner": "Wilson GF",
+    "coordinate_identity": "caacd51a789ee9504d27341f2ac701a40224d4959043d19f3ad4e7c89e288b08",
+    "initial_label": "anthracene_pbe0_S0-f",
+    "final_label": "anthracene_pbe0_S1-f",
+    "metrics": "state-specific local Wilson metrics",
+    "coordinate_map_orthogonality_error": 0.20781266767413295,
+    "scope": "local harmonic potentials and constant local metrics in a common frozen ESALC chart",
+    "gaussian_source_sha256": [
+      "705635ee1d0db0d96e251e7ca6713f60ac7ccc6687f5320a1439807984163afd",
+      "eaff29cf98c1a3673d20223fd2c77ca164ce70cc444a4598774cfc992405d5b0",
+      "19f9d43e394b58403fc2afa1b5327769f7bd6a93a95ccb37b2d7201d55062883"
+    ],
+    "chart_backend": "matrix-smith-gicforge.v1",
+    "local_force_field_audit": [
+      {
+        "curvature_step_bohr": 0.0001,
+        "curvature_cartesian_asymmetry": 1.6675075999639157e-14,
+        "frozen_cartesian_primitives": false,
+        "rigid_rotation_relative_leakage": 2.806164691767121e-17,
+        "reference_displacement_angstrom": 2.0695299254696107e-12,
+        "gradient_projection_residual": 1.177923222766538e-13,
+        "right_inverse_error": 4.584144870434447e-15,
+        "wilson_metric_condition": 365.7139863378933,
+        "gradient_norm_hartree_per_bohr": 0.00019477657750292343
+      },
+      {
+        "curvature_step_bohr": 0.0001,
+        "curvature_cartesian_asymmetry": 4.125179879762783e-14,
+        "frozen_cartesian_primitives": false,
+        "rigid_rotation_relative_leakage": 3.9074752314965e-17,
+        "reference_displacement_angstrom": 0.12042040270295677,
+        "gradient_projection_residual": 1.2274916693782525e-13,
+        "right_inverse_error": 5.773159728050814e-15,
+        "wilson_metric_condition": 367.73588722324945,
+        "gradient_norm_hartree_per_bohr": 0.00021988179660960345
+      }
+    ],
+    "alignment": {
+      "rotation": [
+        [
+          2.220446049250313e-16,
+          4.311910321977793e-18,
+          0.9999999999999994
+        ],
+        [
+          1.0,
+          4.311910321977792e-18,
+          -1.1102230246251559e-16
+        ],
+        [
+          -4.3119103219777946e-18,
+          0.9999999999999997,
+          2.2483879081447536e-16
+        ]
+      ],
+      "mass_weighted_rmsd_bohr": 0.05018501249695953
+    },
+    "potential_model": "local quadratic fields at supplied geometries, including gradient relaxation",
+    "property_source_sha256": "19f9d43e394b58403fc2afa1b5327769f7bd6a93a95ccb37b2d7201d55062883",
+    "herzberg_teller": false,
+    "frozen_cartesian_chart_explicitly_allowed": false,
+    "torsion_retention": {
+      "protected_bonds": [],
+      "bridge_rotor_count": 0,
+      "retained_motion_rank": 0,
+      "explicit_torsional_motion_rank": 0,
+      "torsional_response_singular_values": []
+    }
+  },
+  "scope": "analytic harmonic two-state thermal FC/HT dipole-strength density; not absolute cross sections or nonadiabatic dynamics"
+}

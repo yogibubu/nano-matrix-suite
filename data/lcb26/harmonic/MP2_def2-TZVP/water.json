@@ -1,0 +1,235 @@
+{
+  "schema": "matrix.lcb26.harmonic_record.v1",
+  "identifier": "LCB26:PCS2:water:MP2-def2-TZVP-harmonic",
+  "parent_identifier": "LCB26:PCS2:water",
+  "purpose": "transferable LINK-XTB geometry and harmonic-Hessian correction",
+  "target_quantity": "MP2/def2-TZVP harmonic force field; not experimental fundamentals",
+  "electronic_structure": {
+    "method": "MP2",
+    "basis": "def2-TZVP",
+    "environment": "gas phase",
+    "optimization": "analytic gradient",
+    "hessian": "analytic Cartesian",
+    "charge": 0,
+    "multiplicity": 1
+  },
+  "atoms": [
+    "H",
+    "O",
+    "H"
+  ],
+  "atom_map": {
+    "lcb26_to_mp2_one_based": [
+      1,
+      2,
+      3
+    ],
+    "status": "CERTIFIED_IDENTITY",
+    "evidence": "authorized KEYMAKER optimization started from the exact ordered LCB26 geometry",
+    "starting_geometry_aligned_max_abs_error_angstrom": 1.1102230246251565e-16,
+    "starting_geometry_rotation_to_lcb26": [
+      [
+        1.0,
+        9.805551938555945e-18,
+        0.0
+      ],
+      [
+        9.805551938555945e-18,
+        -1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    ]
+  },
+  "frame": {
+    "stored_frame": "LCB26 parent Cartesian axes",
+    "source_frame": "gdv final Cartesian axes",
+    "row_vector_rotation_source_to_stored": [
+      [
+        1.0,
+        9.002452384722601e-18,
+        0.0
+      ],
+      [
+        9.0024523847226e-18,
+        -1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    ],
+    "source_centroid_angstrom": [
+      0.0,
+      0.3264599633228457,
+      0.0
+    ],
+    "stored_reference_centroid_angstrom": [
+      0.0,
+      -0.32542333333333334,
+      0.0
+    ],
+    "proper_rotation_determinant": 1.0,
+    "mp2_to_parent_rmsd_angstrom": 0.003627888087260056
+  },
+  "mp2_optimized_coordinates_angstrom_in_lcb26_frame": [
+    [
+      0.7613322899755419,
+      -0.5215758699936985,
+      0.0
+    ],
+    [
+      -3.531707742854983e-18,
+      0.06688173998739705,
+      0.0
+    ],
+    [
+      -0.7613322899755419,
+      -0.5215758699936985,
+      0.0
+    ]
+  ],
+  "masses_amu": [
+    1.00783,
+    15.99491,
+    1.00783
+  ],
+  "cartesian_hessian": {
+    "units": "hartree/bohr^2",
+    "dimension": 9,
+    "values": [
+      [
+        0.3735,
+        -0.234911,
+        0.0,
+        -0.344587,
+        0.20348,
+        0.0,
+        -0.0289135,
+        0.0314308,
+        0.0
+      ],
+      [
+        -0.234911,
+        0.215317,
+        0.0,
+        0.266342,
+        -0.22477,
+        0.0,
+        -0.0314308,
+        0.00945249,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        -0.344587,
+        0.266342,
+        0.0,
+        0.689174,
+        2.1572936747606167e-18,
+        0.0,
+        -0.344587,
+        -0.266342,
+        0.0
+      ],
+      [
+        0.20348,
+        -0.22477,
+        0.0,
+        2.1572936747606167e-18,
+        0.44954,
+        0.0,
+        -0.20348,
+        -0.22477,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.15467e-06,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        -0.0289135,
+        -0.0314308,
+        0.0,
+        -0.344587,
+        -0.20348,
+        0.0,
+        0.3735,
+        0.234911,
+        0.0
+      ],
+      [
+        0.0314308,
+        0.00945249,
+        0.0,
+        -0.266342,
+        -0.22477,
+        0.0,
+        0.234911,
+        0.215317,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  "harmonic_frequencies_cm-1": [
+    1613.4858,
+    3818.8656,
+    3946.0192
+  ],
+  "harmonic_validation": {
+    "recomputed_max_abs_error_cm-1": 0.009376506394801254,
+    "recomputed_tolerance_cm-1": 0.02,
+    "hessian_serialization": "Gaussian-family printed Cartesian force constants",
+    "external_rank": 6,
+    "negative_modes_below_minus_10_cm-1": 0,
+    "lowest_mode_cm-1": 1613.4858,
+    "low_mode_policy": "retain in record; exclude explicitly from ordinary-mode XTB fitting"
+  },
+  "rotational_spectroscopy": {
+    "status": "PENDING_CURATED_DELTAVIB_AND_EXPERIMENTAL_CONSTANTS",
+    "policy": "attach only source-cited DeltaVib and experimental equilibrium/ground-state constants"
+  },
+  "provenance": {
+    "entrypoint": "KEYMAKER",
+    "launch_plan_sha256": "ffc54d4fd5c7c770c57bf09a5f4e22cecd429ef04332d6937fe102bd66e5784d",
+    "optimization_input_sha256": "f36a6d3fcb52daa82b65e56b880d55bf87c67c86be9dc3115eeb0c9de2766b09",
+    "hessian_input_sha256": "a0724264897dc0b0592735583bf908494b85988bba9c65d57d048d1cf54c89a5",
+    "hessian_source_sha256": "2e74b812dee0e70efd2efc179f03490b191400f992dba33461f0bf4a869ee968",
+    "lcb26_geometry_sha256": "c24a0e8663f9d6190f0658d903b1ad32e0e3b6a1685059c709c92779cea29005",
+    "authorization_bundle_sha256": "6de0bceafb9483658af98b7c18c45424699a4fca3ef6aa294661296ed607b4f7"
+  }
+}

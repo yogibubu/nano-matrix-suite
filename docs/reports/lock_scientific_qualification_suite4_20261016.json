@@ -1,0 +1,192 @@
+{
+  "schema": "matrix.lock.scientific_qualification_suite.v4",
+  "cases": {
+    "rigid_LOCK_WMS_Rot_SPFIT": {
+      "kind": "cross-program operator limit",
+      "passed": true,
+      "metric": 3.637978807091713e-11,
+      "units": "MHz maximum difference"
+    },
+    "one_and_two_internal_rotors_LOCK_XIAM_ERHAM": {
+      "kind": "external-program reproduction plus LOCK variational limit",
+      "passed": true,
+      "metric": 0.0,
+      "units": "MHz serial-parallel difference"
+    },
+    "two_LAM_QM_seeded_acetone": {
+      "kind": "experimental blind refinement",
+      "passed": true,
+      "metric": 1169.9652760679708,
+      "units": "MHz holdout RMS"
+    },
+    "electron_spin_HO2": {
+      "kind": "experimental radical blind refinement",
+      "passed": true,
+      "metric": 0.21056706767874606,
+      "units": "MHz holdout RMS"
+    },
+    "three_nuclear_spins_and_intensities": {
+      "kind": "analytic angular-momentum and intensity sum rule",
+      "passed": true,
+      "metric": 1.8189894035458565e-11,
+      "units": "MHz maximum error"
+    },
+    "two_LAM_spin_hyperfine_intensities": {
+      "kind": "coupled numerical qualification",
+      "passed": true,
+      "metric": 1.6246003105541375e-13,
+      "units": "scaled residual"
+    },
+    "BELGI_full_differential": {
+      "kind": "17,894-line experimental-model differential",
+      "passed": true,
+      "metric": 0.0021924230721901816,
+      "units": "MHz LOCK-BELGI RMS"
+    },
+    "BELGI_exact_operator_tomography": {
+      "kind": "blind exact Hellmann-Feynman operator response",
+      "passed": true,
+      "metric": 0.0014201836535060728,
+      "units": "MHz nonlinear holdout RMS"
+    },
+    "BELGI_published_resolution_equivalence": {
+      "kind": "17,894-line unregularized RAM equivalence fit",
+      "passed": true,
+      "metric": 0.00046756085113383946,
+      "units": "MHz LOCK-BELGI RMS"
+    },
+    "RAM36_table_driven_operator_registry": {
+      "kind": "general Hermitian k,n,p,q,r,s,t operator construction",
+      "passed": true,
+      "metric": 0.0,
+      "units": "MHz maximum Hermiticity error"
+    },
+    "RAM36_general_nonlinear_fit": {
+      "kind": "rank-aware robust fit, blend collapse and checkpoint restart",
+      "passed": true,
+      "metric": 4.440892098500626e-16,
+      "units": "MHz restart prediction difference"
+    },
+    "CH3SH_complete_public_source": {
+      "kind": "official 2019 RAM36 data import",
+      "passed": true,
+      "metric": 27279,
+      "units": "transition components"
+    },
+    "CH3SH_124_parameter_translation": {
+      "kind": "primary-source operator extraction and Cs(ab) validation",
+      "passed": true,
+      "metric": 124,
+      "units": "RAM36 parameters"
+    },
+    "CH3SH_RAM36_performance": {
+      "kind": "cached operator assembly and parallel diagonalization",
+      "passed": true,
+      "metric": 2.6671366118315083,
+      "units": "parallel speedup"
+    },
+    "CH3SH_RAM36_published_precision_equivalence": {
+      "kind": "complete 124-parameter RAM36 calculated-frequency differential",
+      "passed": true,
+      "metric": 0.12900068905525114,
+      "units": "MHz maximum unblended RMS"
+    }
+  },
+  "experimental_cases": [
+    "two_LAM_QM_seeded_acetone",
+    "electron_spin_HO2",
+    "BELGI_full_differential",
+    "BELGI_exact_operator_tomography",
+    "BELGI_published_resolution_equivalence"
+  ],
+  "operator_or_cross_program_cases": [
+    "rigid_LOCK_WMS_Rot_SPFIT",
+    "one_and_two_internal_rotors_LOCK_XIAM_ERHAM",
+    "three_nuclear_spins_and_intensities",
+    "two_LAM_spin_hyperfine_intensities",
+    "RAM36_table_driven_operator_registry",
+    "RAM36_general_nonlinear_fit",
+    "CH3SH_complete_public_source",
+    "CH3SH_124_parameter_translation",
+    "CH3SH_RAM36_performance",
+    "CH3SH_RAM36_published_precision_equivalence"
+  ],
+  "limitations": [
+    "the acetone compact data subset does not determine a measurement-level two-LAM Hamiltonian",
+    "the three-nucleus case is an exact operator/intensity test rather than a molecular fit",
+    "native CH3O transition-frequency parity remains incomplete until CALPGM block and line-assignment integration",
+    "the published BELGI frequencies reconstructed from Table S3 are quantized at 1 kHz, so sub-0.1 kHz parity requires unrounded calculations",
+    "the rounded CH3SH table constants alone give MW/FIR RMS values of 1.373/12.265 MHz; the refined artifact reconstructs the effective precision of the distributed calculation",
+    "the public CH3SH files omit the intensity weights used by RAM36 for unresolved blends"
+  ],
+  "diagnostics": {
+    "CH3SH_printed_parameter_full_J61": {
+      "passed": false,
+      "metrics": {
+        "component_count": 27279,
+        "state_count": 7816,
+        "parameter_count": 124,
+        "maximum_assignment_energy_error_MHz": 431.8528004491925,
+        "MW_component_lock_minus_RAM36_rms_MHz": 1.6401876548294234,
+        "FIR_component_lock_minus_RAM36_rms_MHz": 14.271388409134454,
+        "MW_unblended_lock_minus_RAM36_rms_MHz": 1.3729126412020118,
+        "FIR_unblended_lock_minus_RAM36_rms_MHz": 12.265369224946118,
+        "equal_weight_blend_lock_minus_RAM36_rms_MHz": 11.287059798584163,
+        "hermiticity_error_MHz": 0.0,
+        "elapsed_seconds": 191.64720583288
+      }
+    },
+    "CH3SH_refined_parameter_full_J61": {
+      "passed": true,
+      "metrics": {
+        "component_count": 27279,
+        "state_count": 7816,
+        "parameter_count": 124,
+        "maximum_assignment_energy_error_MHz": 6.363311288714409,
+        "MW_component_lock_minus_RAM36_rms_MHz": 0.12431769912030435,
+        "FIR_component_lock_minus_RAM36_rms_MHz": 0.1509377499080825,
+        "MW_unblended_lock_minus_RAM36_rms_MHz": 0.12900068905525114,
+        "FIR_unblended_lock_minus_RAM36_rms_MHz": 0.12553100286469823,
+        "equal_weight_blend_lock_minus_RAM36_rms_MHz": 0.12015745134783268,
+        "hermiticity_error_MHz": 0.0,
+        "elapsed_seconds": 59.245855167042464
+      }
+    },
+    "CH3SH_full_published_frequency_refit": {
+      "passed": true,
+      "metrics": {
+        "component_count": 27279,
+        "frequency_count": 23310,
+        "active_parameter_count": 124,
+        "numerical_rank": 124,
+        "evaluator_calls": 2,
+        "initial_training_rms_MHz": 0.5950931348773455,
+        "initial_validation_rms_MHz": 0.5754486408546949,
+        "fitted_training_rms_MHz": 0.11787020574774756,
+        "fitted_validation_rms_MHz": 0.11663501644456266,
+        "maximum_absolute_fitted_residual_MHz": 2.3605449069291353,
+        "elapsed_seconds": 128.82436570804566
+      }
+    }
+  },
+  "source_artifacts": [
+    "lock_cross_rigid_20261015.json",
+    "lock_cross_internal_rotor_20261015.json",
+    "lock_acetone_qm_blind_extended_20261016.json",
+    "lock_radical_blind_benchmark_20261015.json",
+    "lock_qualification_suite2_20261015.json",
+    "lock_multi_lam_spin_20261015.json",
+    "lock_belgi_2mf_differential_20261016.json",
+    "lock_belgi_2mf_operator_tomography_20261016.json",
+    "lock_belgi_2mf_unregularized_convergence_20261016.json.gz",
+    "lock_ram36_operator_registry_20261016.json",
+    "lock_ram36_fit_engine_20261016.json",
+    "lock_ch3sh_ram36_performance_20261016.json",
+    "../../examples/lock/ch3sh_ram36_2019/import_report.json",
+    "../../examples/lock/ch3sh_ram36_2019/parameters_2019.json",
+    "../../examples/lock/ch3sh_ram36_2019/fixed_parameter_report.json",
+    "../../examples/lock/ch3sh_ram36_2019/fixed_parameter_refined_report.json",
+    "../../examples/lock/ch3sh_ram36_2019/published_refit_report.json"
+  ],
+  "passed": true
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "$id": "matrix.lock.subspace_transport.v1",
+  "required": [
+    "schema",
+    "mapping",
+    "subspaces",
+    "gap_tolerance",
+    "minimum_principal_overlap"
+  ],
+  "properties": {
+    "schema": {
+      "const": "matrix.lock.subspace_transport.v1"
+    },
+    "mapping": {
+      "type": "object"
+    },
+    "subspaces": {
+      "type": "array"
+    },
+    "gap_tolerance": {
+      "type": "number",
+      "minimum": 0
+    },
+    "minimum_principal_overlap": {
+      "type": "number",
+      "minimum": 0
+    }
+  }
+}

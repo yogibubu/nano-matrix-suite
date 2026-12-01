@@ -1,0 +1,83 @@
+{
+  "schema": "matrix.lock.local_channel_hierarchy.v1",
+  "selection_uses_training_rms": false,
+  "minimum_prospective_improvement": 0.02,
+  "maximum_holdout_degradation": 0.25,
+  "candidates": [
+    {
+      "label": "sextic+RAS8",
+      "parameter_count": 40,
+      "data_rank": 40,
+      "augmented_rank": 40,
+      "data_rank_deficiency": 0,
+      "predicate_regularized_direction_count": 0,
+      "unresolved_direction_count": 0,
+      "eligible": true,
+      "training_rms_MHz": 0.16031192660198706,
+      "holdout_rms_MHz": 0.14811690896472518,
+      "prospective_rms_MHz": 1.6997034738622379,
+      "validation_status": "accepted_then_superseded"
+    },
+    {
+      "label": "octic+RAS6",
+      "parameter_count": 56,
+      "data_rank": 55,
+      "augmented_rank": 56,
+      "data_rank_deficiency": 1,
+      "predicate_regularized_direction_count": 1,
+      "unresolved_direction_count": 0,
+      "eligible": true,
+      "training_rms_MHz": 0.05866873718387316,
+      "holdout_rms_MHz": 0.053782690906961216,
+      "prospective_rms_MHz": 1.1510611917314764,
+      "validation_status": "accepted_then_superseded"
+    },
+    {
+      "label": "octic+RAS8",
+      "parameter_count": 58,
+      "data_rank": 56,
+      "augmented_rank": 58,
+      "data_rank_deficiency": 2,
+      "predicate_regularized_direction_count": 2,
+      "unresolved_direction_count": 0,
+      "eligible": true,
+      "training_rms_MHz": 0.048010271376496494,
+      "holdout_rms_MHz": 0.06069536767061982,
+      "prospective_rms_MHz": 0.43178912628461547,
+      "validation_status": "selected"
+    }
+  ],
+  "decisions": [
+    {
+      "from": "sextic+RAS8",
+      "to": "octic+RAS6",
+      "prospective_relative_improvement": 0.32278705701770505,
+      "holdout_relative_change": -0.6368902694305494,
+      "accepted": true,
+      "classification": "predictively_necessary_promotion"
+    },
+    {
+      "from": "octic+RAS6",
+      "to": "octic+RAS8",
+      "prospective_relative_improvement": 0.6248773484969123,
+      "holdout_relative_change": 0.1285297676090036,
+      "accepted": true,
+      "classification": "predictively_necessary_promotion"
+    }
+  ],
+  "selected": "octic+RAS8",
+  "identifiability_summary": {
+    "selected_model": "octic+RAS8",
+    "parameter_count": 58,
+    "experimental_direction_count": 56,
+    "predicate_regularized_direction_count": 2,
+    "unresolved_direction_count": 0,
+    "interpretation": "model selected by holdout and prospective validation; individual parameters require the fit-level singular-projector report"
+  },
+  "line_list_sha256": "b6d708cfab064297be9429d20d4d638c1a2cd96c18c88069e50282b55bf3e994",
+  "fit_J_max": 50,
+  "prospective_J_range": [
+    51,
+    60
+  ]
+}

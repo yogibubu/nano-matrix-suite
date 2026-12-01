@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.ram_k_high_j_diagnostic.v1",
+  "type": "object",
+  "required": ["schema", "fit_report", "source_lines", "conclusion", "configurations"],
+  "properties": {
+    "schema": {"const": "matrix.lock.ram_k_high_j_diagnostic.v1"},
+    "fit_report": {"type": "string"},
+    "source_lines": {"type": "array", "items": {"type": "integer"}},
+    "conclusion": {"type": "string"},
+    "configurations": {"type": "array", "minItems": 1}
+  }
+}

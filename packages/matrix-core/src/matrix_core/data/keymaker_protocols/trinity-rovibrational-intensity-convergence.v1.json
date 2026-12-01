@@ -1,0 +1,56 @@
+{
+  "schema": "matrix.keymaker.protocol_manifest.v1",
+  "manifest_version": "1.0.0",
+  "status": "approved",
+  "owner_operation": "trinity",
+  "entrypoint": "KEYMAKER",
+  "calculation_protocol": "spectroscopy.variational.v1",
+  "routes": [],
+  "change_policy": "new_version_and_explicit_approval",
+  "protocol_id": "trinity-rovibrational-intensity-convergence.v1",
+  "title": "Source-checked convergence of resolved rovibrational intensities",
+  "summary": "Accept resolved molecular line strengths only after independent wavefunction, quadrature, domain, property and operator controls on the same frozen PES/DMS, with complete weak partners and source-operator residuals.",
+  "aliases": [
+    "trinity_definitive_rovibrational_intensity"
+  ],
+  "dependencies": [
+    "trinity-nonpolynomial-kinetic.v1"
+  ],
+  "inputs": [
+    {
+      "name": "frozen_plan",
+      "schema": "matrix.trinity.nonpolynomial_kinetic_plan.v1",
+      "required": true
+    },
+    {
+      "name": "convergence_evidence",
+      "schema": "matrix.trinity.rovibrational_intensity_evidence.v1",
+      "required": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "numerical_qualification",
+      "schema": "matrix.trinity.rovibrational_intensity_qualification.v1",
+      "required": true
+    }
+  ],
+  "gates": [
+    "Require a passing independent kinetic qualification bound to exactly the same frozen plan and molecular identities. Reject any field, mass, frame or normalization substitution during numerical convergence.",
+    "Every target resolved line, including the weak overtone and its bright partners, carries signed/complex phase-transported amplitude channels and a strength equal to their squared norm.",
+    "Require independent variational-space, one-dimensional modal-quadrature, domain, dipole-representation and operator-representation controls from the frozen ladder. A source-bound certified response estimate may replace a more costly full-space recalculation.",
+    "The v1 numerical gates are frequency 1e-4 cm-1; strength 1e-12 D2 plus 1e-3 relative; amplitude 1e-9 D plus 5e-4 relative; original-source eigen residual 1e-5 cm-1; root/polyad minimum overlap 0.99; source-operator projection 1e-7 cm-1; dipole projection 1e-9 D.",
+    "Check residuals and final low-energy matrices against the original unexpanded SOP, not only the compressed MPO used to generate trial states. An unqualified MPO does not qualify a molecular observable.",
+    "Monitor the moment itself as well as the strength to expose cancellation. Frequency convergence, a stable bare H31 coefficient or one same-grid finite-space check is insufficient.",
+    "Preserve content hashes for actual state checkpoints and independent control certificates, together with verified execution-host identity and explicit PDVCI versus tensor solver provenance.",
+    "Choose refinements from the predeclared finite budget and address the failing error contribution. Do not force repeated dense references or require a primitive many-dimensional tensor grid in production.",
+    "Accept only if every required observable and control passes. Numerical acceptance is conditional on the declared electronic field and is not a certificate of experimental accuracy.",
+    "Publication promotion, revised numerical criteria or changed physics require explicit acceptance under this frozen protocol; new rules require a new version and explicit approval."
+  ],
+  "implementation": {
+    "owner_api": "matrix_trinity.rovibrational_protocol",
+    "action": "qualify_intensity_convergence"
+  },
+  "coordinate_policy": "Common physical PES/DMS, masses and source force, with matched measure and vector/rotational-frame transport. Track resolved states or guarded resonant polyads before comparing amplitudes.",
+  "backend_policy": "Read-only acceptance of content-bound numerical evidence. No implicit QM, solver launches, reruns or promotion on missing/incomplete evidence. Oracle/MAC-STUDIO only for numerical controls."
+}

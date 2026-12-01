@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.fit_validation_suite.v1",
+  "title": "LOCK fit validation suite",
+  "type": "object",
+  "required": ["schema", "status", "compiled_extension_available", "cases"],
+  "properties": {
+    "schema": {"const": "matrix.lock.fit_validation_suite.v1"},
+    "status": {"enum": ["pass", "fail"]},
+    "compiled_extension_available": {"type": "boolean"},
+    "cases": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": ["status"],
+        "properties": {"status": {"enum": ["pass", "fail"]}}
+      }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "source": "nano-MATRIX/benchmarks/xtb_hessian_transferability/fit/transferable_fit.v2.json",
+  "source_sha256": "e8647502eba5d1a4f2e126a33ffb61fba8adb581fafa0e2d4d0f9136509f9658",
+  "protocol": {
+    "id": "xtb-primitive-hessian-scaling.v4",
+    "sha256": "617691989ef618885087e6baf63d8c89ee96e990af5a684261e7d87d36f46156"
+  },
+  "selection": {
+    "factor_count": 9,
+    "labels": [
+      "family:R",
+      "family:A",
+      "family:L",
+      "family:SOOP",
+      "family:D",
+      "bond_order:R",
+      "scc:SOOP",
+      "scc:A",
+      "hydrogen:XH"
+    ],
+    "log_factor_coefficients": [
+      0.14372725072033346,
+      0.0452379181261618,
+      -0.08440335667017268,
+      0.009348747575429459,
+      -0.03851018678914185,
+      -0.32700046479620354,
+      0.7356272860440691,
+      0.26533792142058205,
+      -0.0822682343446944
+    ],
+    "plateau_detected": true,
+    "rule": "v3 plateau followed by one registered XH/HXH/SOOP-H role audit",
+    "base_plateau_relative_validation_rms_gains": [
+      0.04112377021410499,
+      0.01403942511205411
+    ]
+  },
+  "model": {
+    "scale": "exp(family baseline + Mayer-order slope * log(geometric-mean Mayer order) + SCC slope * mean absolute SCC charge + selected elemental-role response)",
+    "atom_type_policy": "forbidden; no categorical atom or environment lookup enters the transferable model",
+    "elemental_role_policy": "v4 permits only the registered X-H stretch indicator; H-X-H and moving-H SOOP were audited and rejected",
+    "a_priori_application": "apply the frozen coefficients to any new LINK-XTB Hessian using observables from that same converged state; no molecule-specific reference or refit",
+    "off_diagonal_policy": "geometric mean of diagonal primitive factors",
+    "descriptor_source": "same-state LINK-XTB SCC charges and Mayer bond orders only",
+    "reference_target": "MP2/def2-TZVP harmonic Hessian; never experimental fundamentals"
+  },
+  "application_status": "Recovered frozen coefficients; current reported pyrazine VH spectra remain unscaled. Excited-state transfer has not been evaluated."
+}

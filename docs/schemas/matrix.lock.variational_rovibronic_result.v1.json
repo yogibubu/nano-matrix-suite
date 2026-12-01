@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.variational_rovibronic_result.v1",
+  "title": "LOCK variational contracted rovibronic result",
+  "type": "object",
+  "required": ["schema", "model", "basis", "blocks"],
+  "properties": {
+    "schema": {"const": "matrix.lock.variational_rovibronic_result.v1"},
+    "model": {"type": ["string", "null"]},
+    "basis": {
+      "type": "object",
+      "required": ["lam_dimension", "electronic_dimension", "two_S"],
+      "properties": {
+        "lam_dimension": {"type": "integer", "minimum": 1},
+        "electronic_dimension": {"type": "integer", "minimum": 1},
+        "two_S": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": false
+    },
+    "blocks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["two_J", "energies_MHz", "hermiticity_error_MHz", "residual_norms_MHz", "diagonalizer_backend"],
+        "properties": {
+          "two_J": {"type": "integer", "minimum": 0},
+          "energies_MHz": {"type": "array", "items": {"type": "number"}},
+          "hermiticity_error_MHz": {"type": "number", "minimum": 0},
+          "residual_norms_MHz": {"type": "array", "items": {"type": "number", "minimum": 0}},
+          "diagonalizer_backend": {"type": "string", "minLength": 1}
+          ,"irrep": {"type": ["string", "null"]}
+          ,"nuclear_spin_weight": {"type": "integer", "minimum": 0}
+          ,"assembly_backend": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

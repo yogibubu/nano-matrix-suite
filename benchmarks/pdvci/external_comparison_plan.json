@@ -1,0 +1,52 @@
+{
+  "case": "H2CO",
+  "purpose": "Molpro cs-VCI versus PDVCI on a common molecular Hamiltonian",
+  "status": "Molpro conventional comparison completed; see molecular/molpro_comparison.json",
+  "programs": {
+    "oracle": {
+      "molpro": "/opt/molpro/2025.3/bin/molpro"
+    },
+    "mac-studio": {
+      "molpro": "/usr/local/molpro/molpro_2025.4/bin/molpro"
+    },
+    "GENIUSH": "not located",
+    "MULTIMODE": "not located"
+  },
+  "source_candidate": "benchmarks/trinity_esalci_h2co_gdv/field_diagnostic.npz",
+  "source_sha256": "288fddb028e2bf463d7f66acb5144f9f5c73e6114494faac8fed619196ea178f",
+  "source_audit": {
+    "available": [
+      "ESALC-C and ESALC-I harmonic/cubic/quartic energy arrays",
+      "G, Gprime, Gsecond",
+      "ESALC-I dipole derivatives",
+      "ESALC-C dipole recovered from 13 cached analytic Jacobians",
+      "validated XSURF export, common projected HO space"
+    ],
+    "missing_for_identical_rectilinear_intensities": [],
+    "quartic_policy": "Preserve the actual available tensor and its missing-term convention identically; no claim of complete quartic acquisition."
+  },
+  "interface": {
+    "method": "XSURF external ASCII potential via DUMP/EXTERN, with property surfaces; POLY then VSCF/VCI",
+    "reference": "https://www.molpro.net/manual/doku.php?id=pes_generators",
+    "next_gate": "completed; numerical comparison uses VAM=0 and explicit reference=0"
+  },
+  "comparison": {
+    "targets": [
+      "ground state",
+      "all fundamentals",
+      "Fermi partners in CH region",
+      "hot transitions between retained roots"
+    ],
+    "energy_tolerance_cm": 0.1,
+    "absolute_strength_tolerance_model_units": 1e-05,
+    "match": [
+      "same surface",
+      "same kinetic operator including Watson/Coriolis choice",
+      "same masses and coordinate scaling",
+      "independently converged modals or imported identical integrals"
+    ],
+    "root_matching": "overlaps; degenerate/mixed clusters also compared by summed strengths",
+    "completed_scope": "Six fundamentals; same cap8 HO basis, imported quartic PES and cubic dipole; full precision XML",
+    "relative_ir_tolerance": 0.001
+  }
+}

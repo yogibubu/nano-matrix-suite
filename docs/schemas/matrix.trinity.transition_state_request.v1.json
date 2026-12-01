@@ -1,0 +1,234 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TRINITY index-one transition-state normal form request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "field",
+    "bath_states"
+  ],
+  "properties": {
+    "schema": {
+      "const": "matrix.trinity.transition_state_request.v1"
+    },
+    "field": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "signed_frequencies_cm": {
+          "$ref": "#/$defs/tensorOrNumber"
+        },
+        "cubic_cm": {
+          "$ref": "#/$defs/tensorOrNumber"
+        },
+        "quartic_cm": {
+          "$ref": "#/$defs/tensorOrNumber"
+        },
+        "metric_first_cm": {
+          "$ref": "#/$defs/tensorOrNumber"
+        },
+        "metric_second_cm": {
+          "$ref": "#/$defs/tensorOrNumber"
+        },
+        "force_constants_hartree": {
+          "$ref": "#/$defs/tensorOrNumber"
+        },
+        "cubic_hartree": {
+          "$ref": "#/$defs/tensorOrNumber"
+        },
+        "quartic_hartree": {
+          "$ref": "#/$defs/tensorOrNumber"
+        },
+        "metric_inverse_amu": {
+          "$ref": "#/$defs/tensorOrNumber"
+        },
+        "metric_first_inverse_amu": {
+          "$ref": "#/$defs/tensorOrNumber"
+        },
+        "metric_second_inverse_amu": {
+          "$ref": "#/$defs/tensorOrNumber"
+        },
+        "representation": {
+          "enum": [
+            "modal",
+            "esalc"
+          ]
+        },
+        "metric_model": {
+          "enum": [
+            "constant",
+            "curvilinear"
+          ]
+        },
+        "quartic_coverage": {
+          "enum": [
+            "complete",
+            "semidiagonal_model"
+          ]
+        },
+        "barrier_energy_cm": {
+          "type": "number"
+        },
+        "constant_shift_cm": {
+          "type": "number"
+        },
+        "basis_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "metric_model"
+      ],
+      "oneOf": [
+        {
+          "required": [
+            "signed_frequencies_cm",
+            "cubic_cm",
+            "quartic_cm"
+          ],
+          "properties": {
+            "representation": {
+              "const": "modal"
+            }
+          }
+        },
+        {
+          "required": [
+            "representation",
+            "force_constants_hartree",
+            "cubic_hartree",
+            "quartic_hartree",
+            "metric_inverse_amu"
+          ],
+          "properties": {
+            "representation": {
+              "const": "esalc"
+            }
+          }
+        }
+      ]
+    },
+    "normal_form": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "resonance_window_cm": {
+          "type": "number",
+          "minimum": 0
+        },
+        "maximum_terms": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maximum_bracket_pairs": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "bath_states": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "reactive_action": {
+      "type": "number"
+    },
+    "maximum_states": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "maximum_dense_bytes": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "transmission": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "energies_cm"
+      ],
+      "properties": {
+        "energies_cm": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "number"
+          }
+        },
+        "channels": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "action_interval": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "hdc": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "alpha": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "beta_cm2": {
+          "type": "number",
+          "minimum": 0
+        },
+        "mixing_weight": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "workers": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  },
+  "$defs": {
+    "tensorOrNumber": {
+      "oneOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/tensorOrNumber"
+          }
+        }
+      ]
+    }
+  },
+  "not": {
+    "required": [
+      "hdc",
+      "transmission"
+    ]
+  }
+}

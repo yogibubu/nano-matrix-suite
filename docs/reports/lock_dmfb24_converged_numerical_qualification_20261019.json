@@ -1,0 +1,109 @@
+{
+  "schema": "matrix.lock.lam_checkpoint_qualification.v1",
+  "checks": {
+    "checkpoint_reproduction_max_Hz": 0.0,
+    "remove_k_contraction": {
+      "maximum_change_Hz": 13.059470802545547,
+      "rms_change_Hz": 2.2238418571065295,
+      "overlaps": {
+        "minimum_principal_overlap": 0.9930778591690389,
+        "minimum_state_overlap": 0.9862036343717615
+      }
+    },
+    "expand_lam_basis": {
+      "states": 481,
+      "maximum_change_Hz": 0.3832392394542694,
+      "rms_change_Hz": 0.06814677775281536,
+      "overlaps": {
+        "minimum_principal_overlap": 0.9977266445851318,
+        "minimum_state_overlap": 0.995458457315106
+      }
+    },
+    "refine_quadrature": {
+      "grid_sizes": [
+        45,
+        45
+      ],
+      "maximum_change_Hz": 0.07264316082000732,
+      "overlaps": {
+        "minimum_principal_overlap": 0.9990590371635728,
+        "minimum_state_overlap": 0.9981189597382052
+      },
+      "scope": "quadrature of the unchanged Fourier-interpolated fields"
+    },
+    "uncontracted_metrics": {
+      "training_rms_MHz": 0.004774184153416643,
+      "validation_rms_MHz": 0.003582366358631942,
+      "all_line_rms_MHz": 0.004562038016734204
+    }
+  },
+  "derivative_checks": [
+    {
+      "direction": 0,
+      "step": 2.9535019332657162e-06,
+      "maximum_error_sigma": 1.1830913710787587e-06,
+      "relative_norm_error": 9.861816230471883e-06,
+      "minimum_principal_overlap": 0.9600553572032631
+    },
+    {
+      "direction": 0,
+      "step": 1.4767509666328581e-06,
+      "maximum_error_sigma": 1.2317969207242645e-06,
+      "relative_norm_error": 2.130603011915388e-05,
+      "minimum_principal_overlap": 0.9941535955177616
+    },
+    {
+      "direction": 1,
+      "step": 8.146790302747438e-07,
+      "maximum_error_sigma": 1.2810753903420846e-06,
+      "relative_norm_error": 1.825354235410599e-05,
+      "minimum_principal_overlap": 0.9827483461261615
+    },
+    {
+      "direction": 2,
+      "step": 1.912902211108042e-06,
+      "maximum_error_sigma": 1.1240338653462079e-06,
+      "relative_norm_error": 1.0719769228051856e-05,
+      "minimum_principal_overlap": 0.9977441591081755
+    }
+  ],
+  "gates": {
+    "restart": true,
+    "derivatives": true,
+    "remove_k_contraction": true,
+    "expand_lam_basis": true,
+    "refine_quadrature": true,
+    "state_tracking": true
+  },
+  "passed": true,
+  "minimum_training_uncertainty_MHz": 0.01,
+  "source": {
+    "surface": {
+      "path": "docs/reports/lock_dmfb24_general_manifest_fit_resumed_20261019.surface.npz",
+      "sha256": "b6dc477c2851eef88d80fe4f5d76a61a3f7dee2de99a911c687f4a73259a8b8f"
+    },
+    "request": {
+      "path": "docs/reports/lock_dmfb24_shared_lm_continuation_20261019.request.json",
+      "sha256": "03aa31861ba837a15c146030cc1260408c38c2714b0289db154b6b167c62ff5d"
+    },
+    "checkpoint": {
+      "path": "docs/reports/lock_dmfb24_shared_lm_continuation_20261019.checkpoint.json",
+      "sha256": "2f14d4db70110bb599e2fcdc9848909f759ed6e937a2063a44718f27168028fc"
+    },
+    "result": {
+      "path": "docs/reports/lock_dmfb24_shared_lm_continuation_20261019.json",
+      "sha256": "4382872a5f18ad74cac9c2d91af327266152466c16267816eee632de80acf362"
+    }
+  },
+  "wall_seconds": 143.88031537504867,
+  "gate_tolerances": {
+    "restart_Hz": 0.1,
+    "derivative_sigma": 0.001,
+    "frequency_sigma_fraction": 0.01,
+    "minimum_principal_overlap": 0.7
+  },
+  "derivative_evidence": {
+    "path": "docs/reports/lock_dmfb24_converged_numerical_qualification_20261019.derivatives.json",
+    "sha256": "ceb14dd51aa6d1e90d5e4c7dba76d151d535eec2c47f406302f1bc82da5069c4"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "schema": "matrix.validation.fpa_sherrill_challenge_set.v1",
+  "status": "planned",
+  "source": {
+    "citation": "Warden et al., J. Chem. Phys. 152, 124109 (2020)",
+    "doi": "10.1063/5.0004863",
+    "dataset": "W4-11-94 closed-shell subset",
+    "note": "Benzene is the paper's separate single-gradient timing case."
+  },
+  "initialization": {
+    "geometry": "B3LYP/6-31G*",
+    "hessian": "B3LYP/6-31G*",
+    "symmetry": "ORACLE perception and symmetrization followed by SONIC coordinates"
+  },
+  "stationary_points": "minima_only",
+  "molecules": [
+    {
+      "name": "hydrogen_peroxide",
+      "formula": "H2O2",
+      "smiles": "OO",
+      "expected_point_group": "C2",
+      "role": "nonplanar torsion and symmetry preservation",
+      "paper_set": "W4-11-94"
+    },
+    {
+      "name": "nitrous_oxide",
+      "formula": "N2O",
+      "smiles": "[N-]=[N+]=O",
+      "expected_point_group": "Cinfv",
+      "role": "heteronuclear linear molecule",
+      "paper_set": "W4-11-94"
+    },
+    {
+      "name": "sulfur_dioxide",
+      "formula": "SO2",
+      "smiles": "O=S=O",
+      "expected_point_group": "C2v",
+      "role": "second-row bent molecule and angular accuracy",
+      "paper_set": "W4-11-94"
+    },
+    {
+      "name": "benzene",
+      "formula": "C6H6",
+      "smiles": "c1ccccc1",
+      "expected_point_group": "D6h",
+      "role": "single-gradient wall-time and scaling comparison",
+      "paper_set": "timing_case"
+    }
+  ],
+  "composite_protocols": [
+    "junchs-molpro",
+    "pcs2-orca",
+    "pcs2-molpro",
+    "fpa-q5-t-cv-molpro",
+    "fpa-haq5-hat-cv-molpro"
+  ],
+  "core_valence": {
+    "formula": "ae-MP2/cc-pwCVTZ - fc-MP2/cc-pwCVTZ",
+    "scope": "mandatory for every composite protocol"
+  }
+}

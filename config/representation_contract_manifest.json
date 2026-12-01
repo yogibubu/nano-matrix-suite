@@ -1,0 +1,39 @@
+{
+  "schema": "matrix.representation.contract.manifest.v1",
+  "owner": "matrix-smith",
+  "modes": {
+    "SCALAR": {"purposes": ["LOCAL_OPTIMIZATION"]},
+    "PERIODIC_EMBEDDING": {"purposes": ["GLOBAL_PES"]},
+    "QUATERNION_POSE": {"purposes": ["RIGID_EXPLORATION"]},
+    "CARTESIAN": {"purposes": ["QM_REALIZATION"]}
+  },
+  "consumers": {
+    "LINK": ["SCALAR", "PERIODIC_EMBEDDING", "CARTESIAN"],
+    "MIFUNE": ["PERIODIC_EMBEDDING", "QUATERNION_POSE"],
+    "ZAFF": ["SCALAR", "PERIODIC_EMBEDDING"],
+    "EVB": ["PERIODIC_EMBEDDING"],
+    "DELTAML": ["PERIODIC_EMBEDDING"]
+  },
+  "sonic_realization_policy": {
+    "rank_deficient_reference": "deterministic_independent_local_row_basis",
+    "dependent_rows": "diagnostic_only_and_not_constrained_during_backtransform",
+    "trust_region_metric": "local_cartesian_jacobian_linear_estimate",
+    "nonlinear_realization": "shared_LINK_SONIC_backtransform",
+    "molecule_specific_exceptions": false
+  },
+  "interfragment_contact_policy": {
+    "hydrogen_bond": "PSEUDO_BONDS",
+    "non_hydrogen_bond": "SPECIAL_COORDINATES_EXPONENTIAL_MAPPING",
+    "intramolecular_hydrogen_bond": "CHARGES_ONLY_NOT_SONIC",
+    "central_proton_bridge": "TWO_PSEUDO_BONDS_AND_CYCLE_ALLOWED",
+    "other_directional_contacts": "CHARGES_ONLY_NOT_SONIC",
+    "ordinary_covalent_topology_unchanged": true,
+    "automatic_selection": true,
+    "explicit_mode_override": true,
+    "optimization_default": "PSEUDO_BONDS_FOR_HYDROGEN_BONDS",
+    "exploration_default": "SPECIAL_COORDINATES_EXPONENTIAL_MAPPING",
+    "explicit_context_override": true,
+    "benchmark_requirement": "run_both_modes_for_hydrogen_bonded_systems_and_report_pseudobond_advantage"
+  },
+  "fallback_policy": "EXPLICIT_ONLY"
+}

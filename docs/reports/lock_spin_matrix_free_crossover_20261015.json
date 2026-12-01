@@ -1,0 +1,92 @@
+{
+  "schema": "matrix.lock.spin_matrix_free_crossover.v1",
+  "platform": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "python": "3.13.11",
+    "numpy": "2.3.5",
+    "scipy": "1.17.1"
+  },
+  "workers": 2,
+  "repeats": 2,
+  "cases": [
+    {
+      "lam_states": 8,
+      "maximum_f_block_dimension": 192,
+      "retained_levels_per_f": 8,
+      "dense_seconds": 0.20057589595671743,
+      "matrix_free_seconds": 0.40683029138017446,
+      "dense_samples_seconds": [
+        0.23566666711121798,
+        0.1654851248022169
+      ],
+      "matrix_free_samples_seconds": [
+        0.40770087484270334,
+        0.4059597079176456
+      ],
+      "dense_over_matrix_free": 0.4930210463834007,
+      "maximum_eigenvalue_error_MHz": 6.402842700481415e-10,
+      "maximum_dense_block_memory_MiB": 0.5625,
+      "matrix_free_maximum_scaled_residual": 1.940037966314431e-13
+    },
+    {
+      "lam_states": 12,
+      "maximum_f_block_dimension": 288,
+      "retained_levels_per_f": 8,
+      "dense_seconds": 0.212291291449219,
+      "matrix_free_seconds": 0.5005021875258535,
+      "dense_samples_seconds": [
+        0.21354224998503923,
+        0.21104033291339874
+      ],
+      "matrix_free_samples_seconds": [
+        0.5050816249568015,
+        0.4959227500949055
+      ],
+      "dense_over_matrix_free": 0.42415657062088874,
+      "maximum_eigenvalue_error_MHz": 5.238689482212067e-10,
+      "maximum_dense_block_memory_MiB": 1.265625,
+      "matrix_free_maximum_scaled_residual": 3.4001859279877516e-13
+    },
+    {
+      "lam_states": 16,
+      "maximum_f_block_dimension": 384,
+      "retained_levels_per_f": 8,
+      "dense_seconds": 0.3334961459040642,
+      "matrix_free_seconds": 0.6187034375034273,
+      "dense_samples_seconds": [
+        0.34491666685789824,
+        0.3220756249502301
+      ],
+      "matrix_free_samples_seconds": [
+        0.6333068748936057,
+        0.6041000001132488
+      ],
+      "dense_over_matrix_free": 0.5390242330797084,
+      "maximum_eigenvalue_error_MHz": 4.0745362639427185e-10,
+      "maximum_dense_block_memory_MiB": 2.25,
+      "matrix_free_maximum_scaled_residual": 4.4298290888921755e-13
+    },
+    {
+      "lam_states": 24,
+      "maximum_f_block_dimension": 576,
+      "retained_levels_per_f": 8,
+      "dense_seconds": 1.0948174794903025,
+      "matrix_free_seconds": 0.8490289374021813,
+      "dense_samples_seconds": [
+        1.056236166972667,
+        1.133398792007938
+      ],
+      "matrix_free_samples_seconds": [
+        0.881207040976733,
+        0.8168508338276297
+      ],
+      "dense_over_matrix_free": 1.2894937160094606,
+      "maximum_eigenvalue_error_MHz": 4.656612873077393e-10,
+      "maximum_dense_block_memory_MiB": 5.0625,
+      "matrix_free_maximum_scaled_residual": 3.05984889229879e-13
+    }
+  ],
+  "observed_crossover_dimension": 576,
+  "automatic_policy_minimum_dimension": 512
+}

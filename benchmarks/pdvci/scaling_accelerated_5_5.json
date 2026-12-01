@@ -1,0 +1,134 @@
+{
+  "python": "3.13.11",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "quimb": "1.15.0",
+  "results": [
+    {
+      "modes": 5,
+      "mixed_DVR": false,
+      "dimension": 1024,
+      "nnz": 26368,
+      "sparse_matrix_bytes": 531460,
+      "dense_matrix_bytes": 16777216,
+      "common_setup_seconds": 0.0707502500154078,
+      "full": {
+        "seconds": 0.6717434579040855,
+        "tracked_peak_bytes": 85166728,
+        "timing_repeats": 3,
+        "timing_allocation_tracking": false
+      },
+      "solvers": [
+        {
+          "method": "PDVCI",
+          "threshold": 0.01,
+          "selected": 36,
+          "converged": true,
+          "seconds": 0.15643820888362825,
+          "tracked_peak_bytes": 7840305,
+          "timing_repeats": 3,
+          "timing_allocation_tracking": false,
+          "energy_error_cm": 0.005039333677814284,
+          "strength_error": 2.1360626391186965e-05
+        },
+        {
+          "method": "PDVCI",
+          "threshold": 0.0001,
+          "selected": 87,
+          "converged": true,
+          "seconds": 0.2964211250655353,
+          "tracked_peak_bytes": 15074778,
+          "timing_repeats": 3,
+          "timing_allocation_tracking": false,
+          "energy_error_cm": 0.0002958158784167608,
+          "strength_error": 2.4917106168365066e-06
+        },
+        {
+          "method": "MPS-DMRG",
+          "bond": 4,
+          "seconds": 0.9677534161601216,
+          "tracked_peak_bytes": 89126675,
+          "timing_repeats": 3,
+          "timing_allocation_tracking": false,
+          "energy_error_cm": 1.0727035260060802e-07,
+          "strength_error": 5.554151067399538e-07,
+          "residual_cm": 0.01671761116089133
+        },
+        {
+          "method": "MPS-DMRG",
+          "bond": 8,
+          "seconds": 1.0278208330273628,
+          "tracked_peak_bytes": 89307288,
+          "timing_repeats": 3,
+          "timing_allocation_tracking": false,
+          "energy_error_cm": 3.565037332009524e-08,
+          "strength_error": 5.548929516430157e-07,
+          "residual_cm": 0.006241108394673008
+        }
+      ]
+    },
+    {
+      "modes": 5,
+      "mixed_DVR": true,
+      "dimension": 1024,
+      "nnz": 35584,
+      "sparse_matrix_bytes": 715780,
+      "dense_matrix_bytes": 16777216,
+      "common_setup_seconds": 0.09656933299265802,
+      "full": {
+        "seconds": 0.6987989998888224,
+        "tracked_peak_bytes": 85943748,
+        "timing_repeats": 3,
+        "timing_allocation_tracking": false
+      },
+      "solvers": [
+        {
+          "method": "PDVCI",
+          "threshold": 0.01,
+          "selected": 40,
+          "converged": true,
+          "seconds": 0.1925777920987457,
+          "tracked_peak_bytes": 9094186,
+          "timing_repeats": 3,
+          "timing_allocation_tracking": false,
+          "energy_error_cm": 0.007106509047844156,
+          "strength_error": 4.1859438256047765e-06
+        },
+        {
+          "method": "PDVCI",
+          "threshold": 0.0001,
+          "selected": 85,
+          "converged": true,
+          "seconds": 0.3419293749611825,
+          "tracked_peak_bytes": 14985822,
+          "timing_repeats": 3,
+          "timing_allocation_tracking": false,
+          "energy_error_cm": 0.00035296627265779534,
+          "strength_error": 2.135795990690359e-07
+        },
+        {
+          "method": "MPS-DMRG",
+          "bond": 4,
+          "seconds": 1.001942291855812,
+          "tracked_peak_bytes": 100660530,
+          "timing_repeats": 3,
+          "timing_allocation_tracking": false,
+          "energy_error_cm": 1.0116127668879926e-07,
+          "strength_error": 1.47828066787703e-07,
+          "residual_cm": 0.02042168294356105
+        },
+        {
+          "method": "MPS-DMRG",
+          "bond": 8,
+          "seconds": 1.0958325841929764,
+          "tracked_peak_bytes": 100809185,
+          "timing_repeats": 3,
+          "timing_allocation_tracking": false,
+          "energy_error_cm": 5.5078999139368534e-08,
+          "strength_error": 1.4778396428827278e-07,
+          "residual_cm": 0.00834730779195101
+        }
+      ]
+    }
+  ]
+}

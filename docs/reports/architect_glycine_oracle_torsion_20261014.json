@@ -1,0 +1,51 @@
+{
+  "schema": "matrix.architect.glycine_oracle_torsion_screen.v1",
+  "molecule": "glycine conformer I",
+  "qm_method": "B3LYP-D3BJ/6-31G(d)",
+  "qm_backend": "Gaussian DV C.02 on Oracle",
+  "scan_type": "constrained dihedral optimization, Opt=(ModRedundant,Tight), Int=UltraFine, SCF=(Tight,XQC)",
+  "reference_energy_hartree": -284.444523461667,
+  "energy_definition": "last SCF energy plus last D3(BJ) dispersion energy; relative to the same-method reference",
+  "axes": [
+    {
+      "axis_atoms_zero_based": [
+        0,
+        2
+      ],
+      "description": "carboxyl C-O / OH torsion",
+      "oracle_mayer_bond_order": 1.2105634370131917,
+      "rigidity_from_existing_rama_rule": "stiff",
+      "qm_relative_energies_cm1": {
+        "60": 3285.2,
+        "120": 4160.2,
+        "180": 1922.3
+      },
+      "architect_role": "SMALL_AMPLITUDE_NONPERIODIC"
+    },
+    {
+      "axis_atoms_zero_based": [
+        4,
+        7
+      ],
+      "description": "C-N / NH2 torsion",
+      "oracle_mayer_bond_order": 1.0929727993107574,
+      "rigidity_from_existing_rama_rule": "soft",
+      "qm_relative_energies_cm1": {
+        "60": 754.9,
+        "120": 909.3,
+        "180": 2149.9
+      },
+      "architect_role": "PERIODIC_SCAN"
+    }
+  ],
+  "oracle_jobs": [
+    "20261014-174602-gdv32-nh2_060",
+    "20261014-174602-gdv32-nh2_120",
+    "20261014-174603-gdv32-nh2_180",
+    "20261014-174603-gdv32-oh_060",
+    "20261014-174603-gdv32-oh_120",
+    "20261014-174603-gdv32-oh_180"
+  ],
+  "normal_termination_all_jobs": true,
+  "interpretation": "ORACLE Mayer evidence and the established stiffness rule classify OH as stiff; the QM points corroborate a high barrier. The OH points are not used as a LAM Fourier fit. The NH2 points still require periodic branch validation before a Fourier fit is certified."
+}

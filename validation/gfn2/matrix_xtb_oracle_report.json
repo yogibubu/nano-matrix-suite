@@ -1,0 +1,252 @@
+{
+  "schema": "matrix.gfn2.autonomous-parity-report.v1",
+  "generated_at_utc": "2026-09-23T14:23:37.396351+00:00",
+  "corpus_schema": "matrix.gfn2.xtb-oracle-corpus.v2",
+  "calculator": "MATRIX-GFN2 autonomous dense ISCF",
+  "calculator_scf_settings": {
+    "temperature_kelvin": 300.0,
+    "scf_energy_tolerance_hartree": 1e-08,
+    "scf_wavefunction_tolerance_electron": 1e-06,
+    "maximum_scf_iterations": 250
+  },
+  "gradient": "analytic stationary-Lagrangian gradient of the complete converged energy",
+  "reference_policy": {
+    "gradient": "central finite difference of the converged xTB total energy",
+    "finite_difference_step_bohr": 0.0002,
+    "xtb_analytic_gradient": "diagnostic only",
+    "bond_orders": "compare only atom pairs explicitly emitted by xTB wbo"
+  },
+  "acceptance": {
+    "energy_absolute_hartree": 1e-07,
+    "gradient_max_absolute_hartree_per_bohr": 2e-06,
+    "charge_max_absolute_electron": 2e-05,
+    "bond_order_max_absolute": 0.0002
+  },
+  "maxima": {
+    "energy_absolute_hartree": 5.7287454779952895e-09,
+    "gradient_max_absolute_hartree_per_bohr": 4.454469276771178e-08,
+    "charge_max_absolute_electron": 2.3378653528360882e-07,
+    "bond_order_max_absolute": 2.303524375690813e-07
+  },
+  "passed_cases": 18,
+  "total_cases": 18,
+  "production_parity": true,
+  "cases": [
+    {
+      "case_id": "h2_equilibrium",
+      "converged": true,
+      "iterations": 1,
+      "errors": {
+        "energy_absolute_hartree": 5.659916979539048e-11,
+        "gradient_max_absolute_hartree_per_bohr": 1.1935821248032497e-08,
+        "charge_max_absolute_electron": 8.881784197001252e-16,
+        "bond_order_max_absolute": 2.220446049250313e-16
+      },
+      "passed": true
+    },
+    {
+      "case_id": "h2_stretched",
+      "converged": true,
+      "iterations": 4,
+      "errors": {
+        "energy_absolute_hartree": 1.159663476357764e-10,
+        "gradient_max_absolute_hartree_per_bohr": 1.4636547113200393e-09,
+        "charge_max_absolute_electron": 4.440892098500626e-16,
+        "bond_order_max_absolute": 1.6969758931395518e-12
+      },
+      "passed": true
+    },
+    {
+      "case_id": "water_equilibrium",
+      "converged": true,
+      "iterations": 16,
+      "errors": {
+        "energy_absolute_hartree": 3.283868288406211e-09,
+        "gradient_max_absolute_hartree_per_bohr": 1.0591124782743933e-08,
+        "charge_max_absolute_electron": 9.922811239349016e-09,
+        "bond_order_max_absolute": 4.934685993163157e-09
+      },
+      "passed": true
+    },
+    {
+      "case_id": "water_distorted",
+      "converged": true,
+      "iterations": 16,
+      "errors": {
+        "energy_absolute_hartree": 2.9370843535048152e-09,
+        "gradient_max_absolute_hartree_per_bohr": 1.0712573328408581e-08,
+        "charge_max_absolute_electron": 1.4587416274913778e-08,
+        "bond_order_max_absolute": 4.52584081322982e-09
+      },
+      "passed": true
+    },
+    {
+      "case_id": "ammonia",
+      "converged": true,
+      "iterations": 16,
+      "errors": {
+        "energy_absolute_hartree": 3.4744482846349456e-09,
+        "gradient_max_absolute_hartree_per_bohr": 8.23070306344475e-09,
+        "charge_max_absolute_electron": 1.3112688324046218e-08,
+        "bond_order_max_absolute": 1.5897577698709142e-09
+      },
+      "passed": true
+    },
+    {
+      "case_id": "methane",
+      "converged": true,
+      "iterations": 14,
+      "errors": {
+        "energy_absolute_hartree": 1.7676748953476817e-09,
+        "gradient_max_absolute_hartree_per_bohr": 1.117284730012269e-09,
+        "charge_max_absolute_electron": 2.8286886999406846e-09,
+        "bond_order_max_absolute": 8.915135296660992e-11
+      },
+      "passed": true
+    },
+    {
+      "case_id": "carbon_monoxide",
+      "converged": true,
+      "iterations": 17,
+      "errors": {
+        "energy_absolute_hartree": 3.6429170791052456e-09,
+        "gradient_max_absolute_hartree_per_bohr": 3.860218755757927e-08,
+        "charge_max_absolute_electron": 2.3378653528360882e-07,
+        "bond_order_max_absolute": 1.7200231638980767e-07
+      },
+      "passed": true
+    },
+    {
+      "case_id": "nitrogen",
+      "converged": true,
+      "iterations": 14,
+      "errors": {
+        "energy_absolute_hartree": 4.131485376035471e-09,
+        "gradient_max_absolute_hartree_per_bohr": 4.454469276771178e-08,
+        "charge_max_absolute_electron": 2.886579864025407e-15,
+        "bond_order_max_absolute": 4.884981308350689e-15
+      },
+      "passed": true
+    },
+    {
+      "case_id": "hydrogen_fluoride",
+      "converged": true,
+      "iterations": 15,
+      "errors": {
+        "energy_absolute_hartree": 3.808039217290116e-09,
+        "gradient_max_absolute_hartree_per_bohr": 1.6730525825847664e-08,
+        "charge_max_absolute_electron": 6.954807840742205e-09,
+        "bond_order_max_absolute": 3.115235847062081e-09
+      },
+      "passed": true
+    },
+    {
+      "case_id": "lithium_hydride",
+      "converged": true,
+      "iterations": 18,
+      "errors": {
+        "energy_absolute_hartree": 6.890308323903582e-10,
+        "gradient_max_absolute_hartree_per_bohr": 1.6210361768187465e-09,
+        "charge_max_absolute_electron": 1.3206477966765107e-08,
+        "bond_order_max_absolute": 3.5614204918488213e-09
+      },
+      "passed": true
+    },
+    {
+      "case_id": "sodium_chloride",
+      "converged": true,
+      "iterations": 21,
+      "errors": {
+        "energy_absolute_hartree": 2.6970337074772033e-10,
+        "gradient_max_absolute_hartree_per_bohr": 4.50545469682373e-09,
+        "charge_max_absolute_electron": 1.1881617567599534e-07,
+        "bond_order_max_absolute": 1.990679350249991e-07
+      },
+      "passed": true
+    },
+    {
+      "case_id": "formaldehyde",
+      "converged": true,
+      "iterations": 17,
+      "errors": {
+        "energy_absolute_hartree": 3.7010146058946702e-09,
+        "gradient_max_absolute_hartree_per_bohr": 3.80650583831077e-08,
+        "charge_max_absolute_electron": 2.3451087544090754e-08,
+        "bond_order_max_absolute": 1.2142169492079802e-08
+      },
+      "passed": true
+    },
+    {
+      "case_id": "water_dimer",
+      "converged": true,
+      "iterations": 17,
+      "errors": {
+        "energy_absolute_hartree": 5.582050377483938e-09,
+        "gradient_max_absolute_hartree_per_bohr": 1.7369646929110694e-08,
+        "charge_max_absolute_electron": 2.4686379385130408e-08,
+        "bond_order_max_absolute": 3.8351925857327274e-08
+      },
+      "passed": true
+    },
+    {
+      "case_id": "ammonium",
+      "converged": true,
+      "iterations": 13,
+      "errors": {
+        "energy_absolute_hartree": 5.7287454779952895e-09,
+        "gradient_max_absolute_hartree_per_bohr": 9.324177957514834e-10,
+        "charge_max_absolute_electron": 3.847320398375764e-08,
+        "bond_order_max_absolute": 4.770243089424753e-09
+      },
+      "passed": true
+    },
+    {
+      "case_id": "hydroxyl_radical",
+      "converged": true,
+      "iterations": 15,
+      "errors": {
+        "energy_absolute_hartree": 1.344721667351223e-09,
+        "gradient_max_absolute_hartree_per_bohr": 1.6065521801778004e-08,
+        "charge_max_absolute_electron": 6.577335620594482e-09,
+        "bond_order_max_absolute": 9.039882176153924e-10
+      },
+      "passed": true
+    },
+    {
+      "case_id": "silane",
+      "converged": true,
+      "iterations": 16,
+      "errors": {
+        "energy_absolute_hartree": 4.293454480830405e-12,
+        "gradient_max_absolute_hartree_per_bohr": 2.138261706585709e-09,
+        "charge_max_absolute_electron": 9.440714787700699e-08,
+        "bond_order_max_absolute": 9.45732903101515e-09
+      },
+      "passed": true
+    },
+    {
+      "case_id": "iodine",
+      "converged": true,
+      "iterations": 14,
+      "errors": {
+        "energy_absolute_hartree": 2.240456709046157e-09,
+        "gradient_max_absolute_hartree_per_bohr": 2.6471880937295467e-10,
+        "charge_max_absolute_electron": 2.1972007546722239e-13,
+        "bond_order_max_absolute": 2.171330448774711e-09
+      },
+      "passed": true
+    },
+    {
+      "case_id": "iron_oxide",
+      "converged": true,
+      "iterations": 25,
+      "errors": {
+        "energy_absolute_hartree": 5.14111686555907e-09,
+        "gradient_max_absolute_hartree_per_bohr": 2.924416639404903e-09,
+        "charge_max_absolute_electron": 9.317114590956521e-08,
+        "bond_order_max_absolute": 2.303524375690813e-07
+      },
+      "passed": true
+    }
+  ]
+}

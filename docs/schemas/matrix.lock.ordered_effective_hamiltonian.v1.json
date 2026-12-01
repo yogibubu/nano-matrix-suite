@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "$id": "matrix.lock.ordered_effective_hamiltonian.v1",
+  "required": [
+    "schema",
+    "active_states",
+    "external_states",
+    "maximum_rotation_order",
+    "coefficients",
+    "wave_operator",
+    "invariance_residual_by_order"
+  ],
+  "properties": {
+    "schema": {
+      "const": "matrix.lock.ordered_effective_hamiltonian.v1"
+    },
+    "active_states": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "external_states": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "maximum_rotation_order": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "coefficients": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "rotation_word",
+          "sources",
+          "real",
+          "imag"
+        ],
+        "properties": {
+          "rotation_word": {
+            "type": "array",
+            "items": {
+              "enum": [
+                0,
+                1,
+                2
+              ]
+            }
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "real": {
+            "type": "array"
+          },
+          "imag": {
+            "type": "array"
+          }
+        }
+      }
+    },
+    "wave_operator": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "rotation_word",
+          "sources",
+          "real",
+          "imag"
+        ],
+        "properties": {
+          "rotation_word": {
+            "type": "array",
+            "items": {
+              "enum": [
+                0,
+                1,
+                2
+              ]
+            }
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "real": {
+            "type": "array"
+          },
+          "imag": {
+            "type": "array"
+          }
+        }
+      }
+    },
+    "invariance_residual_by_order": {
+      "type": "object"
+    }
+  }
+}

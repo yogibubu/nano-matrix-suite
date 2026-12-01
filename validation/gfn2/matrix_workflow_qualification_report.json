@@ -1,0 +1,135 @@
+{
+  "schema": "matrix.gfn2.workflow-qualification-report.v1",
+  "generated_at_utc": "2026-09-23T14:23:49.373144+00:00",
+  "reference_schema": "matrix.gfn2.xtb-workflow-reference.v1",
+  "acceptance": {
+    "optimized_energy_absolute_hartree": 2e-06,
+    "optimized_aligned_rmsd_angstrom": 0.002,
+    "optimized_gradient_max_hartree_per_bohr": 0.0005,
+    "hessian_max_absolute_hartree_per_bohr2": 0.0001,
+    "frequency_max_absolute_cm1": 1.0
+  },
+  "maxima": {
+    "optimized_energy_absolute_hartree": 2.1636102154332093e-07,
+    "optimized_aligned_rmsd_angstrom": 0.0004970788934926002,
+    "optimized_gradient_max_hartree_per_bohr": 0.00025766591511112964,
+    "hessian_max_absolute_hartree_per_bohr2": 4.850555748947549e-05,
+    "frequency_max_absolute_cm1": 0.12466292951239666
+  },
+  "optimizer_trajectory_parity": true,
+  "vibrational_parity": true,
+  "cases": [
+    {
+      "case_id": "h2_stretched",
+      "optimization": {
+        "converged": true,
+        "iterations": 14,
+        "monotonic_energy": true,
+        "errors": {
+          "optimized_energy_absolute_hartree": 1.090744472520555e-08,
+          "optimized_aligned_rmsd_angstrom": 9.056792494110955e-05,
+          "optimized_gradient_max_hartree_per_bohr": 1.3312781015878405e-05
+        },
+        "passed": true
+      },
+      "vibrations": {
+        "rigid_mode_count": 5,
+        "frequencies_cm1": [
+          3755.5253370704877
+        ],
+        "errors": {
+          "hessian_max_absolute_hartree_per_bohr2": 1.8248854856517394e-05,
+          "frequency_max_absolute_cm1": 0.12466292951239666
+        },
+        "passed": true
+      }
+    },
+    {
+      "case_id": "water_distorted",
+      "optimization": {
+        "converged": true,
+        "iterations": 5,
+        "monotonic_energy": true,
+        "errors": {
+          "optimized_energy_absolute_hartree": 6.8501986305591345e-09,
+          "optimized_aligned_rmsd_angstrom": 2.9322795863300204e-05,
+          "optimized_gradient_max_hartree_per_bohr": 3.931868596010398e-05
+        },
+        "passed": true
+      },
+      "vibrations": {
+        "rigid_mode_count": 6,
+        "frequencies_cm1": [
+          1539.570054936585,
+          3642.7834734884627,
+          3651.098231687714
+        ],
+        "errors": {
+          "hessian_max_absolute_hartree_per_bohr2": 3.187183302111318e-05,
+          "frequency_max_absolute_cm1": 0.0717683122861672
+        },
+        "passed": true
+      }
+    },
+    {
+      "case_id": "ammonia",
+      "optimization": {
+        "converged": true,
+        "iterations": 4,
+        "monotonic_energy": true,
+        "errors": {
+          "optimized_energy_absolute_hartree": 4.582708523770407e-08,
+          "optimized_aligned_rmsd_angstrom": 0.00013706445822259951,
+          "optimized_gradient_max_hartree_per_bohr": 0.00025766591511112964
+        },
+        "passed": true
+      },
+      "vibrations": {
+        "rigid_mode_count": 6,
+        "frequencies_cm1": [
+          1159.8216414085614,
+          1593.1350432471083,
+          1593.1376571964183,
+          3425.8213741192053,
+          3477.9280217541077,
+          3477.937098908249
+        ],
+        "errors": {
+          "hessian_max_absolute_hartree_per_bohr2": 3.035245052018798e-05,
+          "frequency_max_absolute_cm1": 0.06504324710840592
+        },
+        "passed": true
+      }
+    },
+    {
+      "case_id": "formaldehyde",
+      "optimization": {
+        "converged": true,
+        "iterations": 4,
+        "monotonic_energy": true,
+        "errors": {
+          "optimized_energy_absolute_hartree": 2.1636102154332093e-07,
+          "optimized_aligned_rmsd_angstrom": 0.0004970788934926002,
+          "optimized_gradient_max_hartree_per_bohr": 0.00016666291474145675
+        },
+        "passed": true
+      },
+      "vibrations": {
+        "rigid_mode_count": 6,
+        "frequencies_cm1": [
+          1085.4580214252212,
+          1202.920674050351,
+          1489.1321057930254,
+          1805.539402262853,
+          2791.813443533242,
+          2838.059576154227
+        ],
+        "errors": {
+          "hessian_max_absolute_hartree_per_bohr2": 4.850555748947549e-05,
+          "frequency_max_absolute_cm1": 0.1093259496490191
+        },
+        "passed": true
+      }
+    }
+  ]
+}

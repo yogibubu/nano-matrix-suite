@@ -1,0 +1,324 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tikz}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\title{MORPHEUS semiexperimental equilibrium structure}
+\author{MATRIX/MORPHEUS}
+\date{\today}
+\begin{document}
+\maketitle
+\section*{Result and reliability}
+The semiexperimental structure was obtained in symmetry-adapted SONIC coordinates using the coordinate-aware LINK hybrid back-transformation and robust least squares.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Quantity & Value \\
+\midrule
+Rotational RMS / MHz & 0.249115 \\
+Rank / parameters & 19/19 \\
+Condition number & 14122.3 \\
+Stationary point & minimum \\
+Convergence criterion & step\_tolerance \\
+Robust loss & none \\
+Maximum atom displacement / m\AA & 65.8503 \\
+Geometry review & parameter-specific criteria required \\
+Reliability gate & pending review \\
+Downweighted isotopologues & none \\
+\bottomrule
+\end{tabular}
+\end{center}
+\section*{Free versus constrained refinement}
+No soft-coordinate priors were applied; the two fits are identical.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Quantity & Free fit & Constrained fit \\
+\midrule
+Rotational RMS / MHz & 0.249115 & 0.249115 \\
+Maximum displacement / m\AA & 65.8503 & 65.8503 \\
+Rank / parameters & 19/19 & 19/19 \\
+Condition number & 14122.3 & 14122.3 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Geometry delivery requires parameter-specific review. Explicitly excluded constants: none. The regularization scale is 0, corresponding to 0 soft-coordinate priors.
+\clearpage
+\section*{Molecular structure}
+\begin{figure}[htbp]
+\centering
+\definecolor{carbon}{RGB}{75,75,78}
+\definecolor{oxygen}{RGB}{210,45,40}
+\definecolor{nitrogen}{RGB}{45,80,190}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[line width=1.1pt,gray!70] (1.2468,2.2237) -- (-2.8920,3.1117);
+\draw[line width=1.1pt,gray!70] (1.2468,2.2237) -- (4.2408,4.0717);
+\draw[line width=1.1pt,gray!70] (1.2468,2.2237) -- (1.8869,-0.8519);
+\draw[line width=1.1pt,gray!70] (-2.8920,3.1117) -- (-4.5977,1.3591);
+\draw[line width=1.1pt,gray!70] (1.8869,-0.8519) -- (-2.1955,-1.8497);
+\draw[line width=1.1pt,gray!70] (1.8869,-0.8519) -- (3.2532,-3.8276);
+\draw[line width=1.1pt,gray!70] (1.8869,-0.8519) -- (4.3259,0.5438);
+\draw[line width=1.1pt,gray!70] (-2.1955,-1.8497) -- (-2.6965,-4.9283);
+\draw[line width=1.1pt,gray!70] (-2.1955,-1.8497) -- (-2.5719,0.1475);
+\filldraw[fill=white,draw=black,line width=0.35pt] (-2.5719,0.1475) circle (2.2pt);
+\node[font=\scriptsize,anchor=center,inner sep=0.5pt] at (-2.7276,0.2266) {10};
+\filldraw[fill=white,draw=black,line width=0.35pt] (-2.6965,-4.9283) circle (2.2pt);
+\node[font=\scriptsize,anchor=center,inner sep=0.5pt] at (-2.8347,-5.0351) {9};
+\filldraw[fill=nitrogen,draw=black,line width=0.35pt] (-2.1955,-1.8497) circle (4.2pt);
+\node[font=\scriptsize,anchor=center,inner sep=0.5pt] at (-2.3630,-1.8992) {6};
+\filldraw[fill=white,draw=black,line width=0.35pt] (4.3259,0.5438) circle (2.2pt);
+\node[font=\scriptsize,anchor=center,inner sep=0.5pt] at (4.4933,0.4943) {8};
+\filldraw[fill=carbon,draw=black,line width=0.35pt] (1.8869,-0.8519) circle (4.2pt);
+\node[font=\scriptsize,anchor=center,inner sep=0.5pt] at (2.0039,-0.9815) {5};
+\filldraw[fill=white,draw=black,line width=0.35pt] (3.2532,-3.8276) circle (2.2pt);
+\node[font=\scriptsize,anchor=center,inner sep=0.5pt] at (3.4102,-3.9042) {7};
+\filldraw[fill=white,draw=black,line width=0.35pt] (-4.5977,1.3591) circle (2.2pt);
+\node[font=\scriptsize,anchor=center,inner sep=0.5pt] at (-4.7710,1.3373) {4};
+\filldraw[fill=carbon,draw=black,line width=0.35pt] (1.2468,2.2237) circle (4.2pt);
+\node[font=\scriptsize,anchor=center,inner sep=0.5pt] at (1.2640,2.3975) {1};
+\filldraw[fill=oxygen,draw=black,line width=0.35pt] (-2.8920,3.1117) circle (4.2pt);
+\node[font=\scriptsize,anchor=center,inner sep=0.5pt] at (-3.0522,3.1812) {2};
+\filldraw[fill=oxygen,draw=black,line width=0.35pt] (4.2408,4.0717) circle (4.2pt);
+\node[font=\scriptsize,anchor=center,inner sep=0.5pt] at (4.3077,4.2330) {3};
+\end{tikzpicture}
+\caption{Final semiexperimental structure. Atom numbers correspond to the Cartesian and SONIC definitions below; carbon is gray, oxygen red and hydrogen white.}
+\end{figure}
+\section*{Structural path: input, $r_0$, $r_s$, and $r_e^{\rm SE}$}
+Primitive internal coordinates (PICs) provide a common, chemically readable comparison. Posterior one-standard-deviation uncertainties are reported for the diagnostic $r_0$ and final $r_e^{\rm SE}$ fits.
+\begingroup\small
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}llrrrrrl@{}}
+\toprule
+PIC & Atoms & Input & $r_0$ & $\sigma(r_0)$ & $r_e^{\rm SE}$ & $\sigma(r_e^{\rm SE})$ & Unit \\
+\midrule
+\endfirsthead
+\toprule
+PIC & Atoms & Input & $r_0$ & $\sigma(r_0)$ & $r_e^{\rm SE}$ & $\sigma(r_e^{\rm SE})$ & Unit \\
+\midrule
+\endhead
+R(1,2) & 1-2 & 1.339349 & -- & -- & 1.3332703 & 0.00039062795 & A \\
+R(1,3) & 1-3 & 1.2024241 & -- & -- & 1.2047125 & 0.00042594025 & A \\
+R(1,5) & 1-5 & 1.5293236 & -- & -- & 1.522759 & 0.00031947798 & A \\
+R(2,4) & 2-4 & 0.97849648 & -- & -- & 0.99028773 & 0.00035304054 & A \\
+R(5,6) & 5-6 & 1.4646908 & -- & -- & 1.4579761 & 0.00050701875 & A \\
+R(5,7) & 5-7 & 1.0915698 & -- & -- & 1.0873233 & 0.0001990222 & A \\
+R(5,8) & 5-8 & 1.0916615 & -- & -- & 1.087415 & 0.0001990222 & A \\
+R(6,9) & 6-9 & 1.01022 & -- & -- & 1.0128234 & 0.0007730901 & A \\
+R(6,10) & 6-10 & 1.011645 & -- & -- & 1.0142484 & 0.0007730901 & A \\
+A(2,1,3) & 2-1-3 & 123.20884 & -- & -- & 123.12592 & 0.055443027 & degree \\
+A(2,1,5) & 2-1-5 & 114.09346 & -- & -- & 114.22782 & 0.018669298 & degree \\
+A(3,1,5) & 3-1-5 & 122.68773 & -- & -- & 122.08493 & 0.035083208 & degree \\
+A(1,2,4) & 1-2-4 & 105.18585 & -- & -- & 105.23592 & 0.022133251 & degree \\
+A(1,5,6) & 1-5-6 & 111.44751 & -- & -- & 111.93976 & 0.027659885 & degree \\
+A(1,5,7) & 1-5-7 & 106.26317 & -- & -- & 106.75942 & 0.018011257 & degree \\
+A(1,5,8) & 1-5-8 & 107.5532 & -- & -- & 108.04946 & 0.018011257 & degree \\
+A(6,5,7) & 6-5-7 & 109.69287 & -- & -- & 109.08849 & 0.018468937 & degree \\
+A(6,5,8) & 6-5-8 & 114.35517 & -- & -- & 113.75079 & 0.018468937 & degree \\
+A(7,5,8) & 7-5-8 & 107.12895 & -- & -- & 106.90641 & 0.028139264 & degree \\
+A(5,6,9) & 5-6-9 & 111.87252 & -- & -- & 118.26344 & 0.2339244 & degree \\
+A(5,6,10) & 5-6-10 & 111.53378 & -- & -- & 109.36298 & 0.34520556 & degree \\
+A(9,6,10) & 9-6-10 & 107.57484 & -- & -- & 107.69885 & 0.11578924 & degree \\
+D(3,1,2,4) & 3-1-2-4 & -0.92940371 & -- & -- & -6.1338198 & 0.22405717 & degree \\
+D(5,1,2,4) & 5-1-2-4 & 177.94872 & -- & -- & -177.69169 & 0.32339398 & degree \\
+D(2,1,5,6) & 2-1-5-6 & -168.26182 & -- & -- & -174.25542 & 0.33056003 & degree \\
+D(2,1,5,7) & 2-1-5-7 & 72.282903 & -- & -- & 66.436617 & 0.32497972 & degree \\
+D(2,1,5,8) & 2-1-5-8 & -42.177261 & -- & -- & -48.24429 & 0.3362026 & degree \\
+D(3,1,5,6) & 3-1-5-6 & 10.6229 & -- & -- & 14.088461 & 0.10603173 & degree \\
+D(3,1,5,7) & 3-1-5-7 & -108.83238 & -- & -- & -105.2195 & 0.11224167 & degree \\
+D(3,1,5,8) & 3-1-5-8 & 136.70746 & -- & -- & 140.09959 & 0.10185767 & degree \\
+D(1,5,6,9) & 1-5-6-9 & 38.045408 & -- & -- & 39.621925 & 0.26064003 & degree \\
+D(1,5,6,10) & 1-5-6-10 & -82.498132 & -- & -- & -84.074649 & 0.26064003 & degree \\
+D(7,5,6,9) & 7-5-6-9 & 155.4443 & -- & -- & 157.54904 & 0.2675351 & degree \\
+D(7,5,6,10) & 7-5-6-10 & 34.900765 & -- & -- & 33.852465 & 0.25455867 & degree \\
+D(8,5,6,9) & 8-5-6-9 & -84.198058 & -- & -- & -83.210348 & 0.25314265 & degree \\
+D(8,5,6,10) & 8-5-6-10 & 155.2584 & -- & -- & 153.09308 & 0.26904032 & degree \\
+\bottomrule
+\end{longtable}
+\endgroup
+\emph{The diagnostic $r_0$ result was not attached to this standalone export.}
+\subsection*{$r_s$ substitution coordinates}
+The $r_s$ entries are absolute principal-axis substitution coordinates from the Kraitchman equations; they are not presented as a global PIC fit.
+\begin{center}
+\begin{tabular}{lllrrr}
+\toprule
+Isotopologue & Atom & Axis & Kraitchman & Fit & Difference \\
+\midrule
+N15 & 6 N & a & 1.85968 & 1.8593 & 0.000382 \\
+N15 & 6 N & b & 0.0647443 & 0.0632758 & 0.00147 \\
+N15 & 6 N & c & 0.0556526 & 0.0643406 & -0.00869 \\
+C13\_methylene & 5 C & a & 0.708618 & 0.706658 & 0.00196 \\
+C13\_methylene & 5 C & b & 0.815067 & 0.816498 & -0.00143 \\
+C13\_methylene & 5 C & c & 0.074384 & 0.0876933 & -0.0133 \\
+C13\_carboxyl & 1 C & a & 0.61205 & 0.605677 & 0.00637 \\
+C13\_carboxyl & 1 C & b & 0 & 0.0445675 & -0.0446 \\
+C13\_carboxyl & 1 C & c & 0.0325841 & 0.0613274 & -0.0287 \\
+O18\_carbonyl & 3 O & a & 1.67708 & 1.66864 & 0.00844 \\
+O18\_carbonyl & 3 O & b & 0.573251 & 0.5941 & -0.0208 \\
+O18\_carbonyl & 3 O & c & 0.052748 & 0.0781976 & -0.0254 \\
+O18\_hydroxyl & 2 O & a & 0.472856 & 0.460529 & 0.0123 \\
+O18\_hydroxyl & 2 O & b & 1.27621 & 1.28037 & -0.00415 \\
+O18\_hydroxyl & 2 O & c & 0.0139028 & 0.0282291 & -0.0143 \\
+OD\_NH2 & 4 H & a & 0.525579 & 0.516627 & 0.00895 \\
+OD\_NH2 & 4 H & b & 1.43307 & 1.43618 & -0.00311 \\
+OD\_NH2 & 4 H & c & 0.0525427 & 0.0677009 & -0.0152 \\
+\bottomrule
+\end{tabular}
+
+\end{center}
+\section*{Final Cartesian geometry}
+Coordinates are given in \AA.
+\begin{center}
+\begin{tabular}{rlrrr}
+\toprule
+Index & Atom & $x$ & $y$ & $z$ \\
+\midrule
+1 & C & -0.60795089 & 0.06277520 & 0.05990166 \\
+2 & O & -0.47392919 & -1.26261821 & 0.00531002 \\
+3 & O & -1.66459335 & 0.62399962 & -0.08104571 \\
+4 & H & 0.50137412 & -1.42771564 & 0.05217232 \\
+5 & C & 0.71066335 & 0.82251683 & 0.11323210 \\
+6 & N & 1.85718141 & -0.06464412 & -0.04212574 \\
+7 & H & 0.75904430 & 1.29842369 & 1.08967660 \\
+8 & H & 0.67038458 & 1.61956986 & -0.62538524 \\
+9 & H & 2.67768345 & 0.10805883 & 0.52599516 \\
+10 & H & 2.14986413 & -0.06898300 & -1.01321683 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\section*{Final SONIC geometry and uncertainties}
+The fitted geometry is reported in the symmetry-adapted SONIC coordinates used by MORPHEUS. Angular coordinates and their uncertainties are expressed in degrees; stretches are in \AA. Posterior standard deviations include the declared experimental weights and any active structural priors.
+\begingroup\small
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}llrrll@{}}
+\toprule
+ID & SONIC & Value & $\sigma$ & Unit & Uncertainty \\
+\midrule
+\endfirsthead
+\toprule
+ID & SONIC & Value & $\sigma$ & Unit & Uncertainty \\
+\midrule
+\endhead
+GIC001 & AStrS001 & 1.79462489 & 0.000374321 & angstrom & posterior s.d. \\
+GIC002 & AStrD001 & 0.0909040811 & 0.000440339 & angstrom & posterior s.d. \\
+GIC003 & AStre0003 & 1.522759 & 0.000319478 & angstrom & posterior s.d. \\
+GIC004 & AStre0004 & 0.99028773 & 0.000353041 & angstrom & posterior s.d. \\
+GIC005 & AStre0005 & 1.4579761 & 0.000507019 & angstrom & posterior s.d. \\
+GIC006 & AStrS002 & 1.53777222 & 0.00028146 & angstrom & posterior s.d. \\
+GIC007 & AStrD002 & -6.48765494e-05 & 4.23981e-14 & angstrom & posterior s.d. \\
+GIC008 & AStrS003 & 1.43335625 & 0.00109331 & angstrom & posterior s.d. \\
+GIC009 & AStrD003 & -0.00100764281 & 2.01911e-13 & angstrom & posterior s.d. \\
+GIC010 & GIC010 & -0.11938552 & 0.000637916 & native & posterior s.d. \\
+GIC011 & GIC011 & 0.0128471377 & 0.00081438 & native & posterior s.d. \\
+GIC012 & ABend0003 & 105.235916 & 0.0221333 & deg & posterior s.d. \\
+GIC013 & GIC013 & -0.00143951869 & 0.000288022 & native & posterior s.d. \\
+GIC014 & GIC014 & 0.052902654 & 0.000438025 & native & posterior s.d. \\
+GIC015 & GIC015 & 0.093097144 & 0.000373275 & native & posterior s.d. \\
+GIC016 & GIC016 & 0.00966442652 & 0.000645978 & native & posterior s.d. \\
+GIC017 & GIC017 & 0.0277972996 & 0.000219128 & native & posterior s.d. \\
+GIC018 & GIC018 & -0.0515608551 & 0.00470139 & native & posterior s.d. \\
+GIC019 & GIC019 & 0.130381143 & 0.00224259 & native & posterior s.d. \\
+GIC020 & ATors0001 & -6.13381975 & 0.224057 & deg & posterior s.d. \\
+GIC021 & ATors0002 & 14.0884611 & 0.106032 & deg & posterior s.d. \\
+GIC022 & ATors0003 & 39.6219247 & 0.26064 & deg & posterior s.d. \\
+GIC023 & GIC023 & -0.624922196 & 0.00361522 & native & posterior s.d. \\
+GIC024 & GIC024 & 0.00151374509 & 0.00629943 & native & posterior s.d. \\
+\bottomrule
+\end{longtable}
+\endgroup
+\subsection*{Exact SONIC definitions}
+The following expressions define the symmetry-adapted coordinates as linear combinations of primitive internal coordinates.
+\begingroup\small\sloppy
+\noindent\textbf{GIC001 (AStrS001)}\par
+AStrS001 components= + 0.707107*R(1,2) + 0.707107*R(1,3)\par\smallskip
+\noindent\textbf{GIC002 (AStrD001)}\par
+AStrD001 components= + 0.707107*R(1,2) - 0.707107*R(1,3)\par\smallskip
+\noindent\textbf{GIC003 (AStre0003)}\par
+AStre0003 components= + 1*R(1,5)\par\smallskip
+\noindent\textbf{GIC004 (AStre0004)}\par
+AStre0004 components= + 1*R(2,4)\par\smallskip
+\noindent\textbf{GIC005 (AStre0005)}\par
+AStre0005 components= + 1*R(5,6)\par\smallskip
+\noindent\textbf{GIC006 (AStrS002)}\par
+AStrS002 components= + 0.707107*R(5,7) + 0.707107*R(5,8)\par\smallskip
+\noindent\textbf{GIC007 (AStrD002)}\par
+AStrD002 components= + 0.707107*R(5,7) - 0.707107*R(5,8)\par\smallskip
+\noindent\textbf{GIC008 (AStrS003)}\par
+AStrS003 components= + 0.707107*R(6,9) + 0.707107*R(6,10)\par\smallskip
+\noindent\textbf{GIC009 (AStrD003)}\par
+AStrD003 components= + 0.707107*R(6,9) - 0.707107*R(6,10)\par\smallskip
+\noindent\textbf{GIC010 (GIC010)}\par
+ASymD0001 components= + 0.816497*A(2,1,5) - 0.408248*A(2,1,3) - 0.408248*A(3,1,5)\par\smallskip
+\noindent\textbf{GIC011 (GIC011)}\par
+ARock0002 components= + 0.707107*A(2,1,3) - 0.707107*A(3,1,5)\par\smallskip
+\noindent\textbf{GIC012 (ABend0003)}\par
+ABend0003 components= + 1*A(1,2,4)\par\smallskip
+\noindent\textbf{GIC013 (GIC013)}\par
+AHCAn0004 components= - 0.0337425*A(1,5,6) - 0.116037*A(1,5,7) + 0.696704*A(1,5,8) - 0.696704*A(6,5,7) + 0.116037*A(6,5,8) + 0.0337425*A(7,5,8)\par\smallskip
+\noindent\textbf{GIC014 (GIC014)}\par
+AHCAn0005 components= - 0.297738*A(1,5,6) - 0.630161*A(1,5,7) - 0.119374*A(1,5,8) + 0.119374*A(6,5,7) + 0.630161*A(6,5,8) + 0.297738*A(7,5,8)\par\smallskip
+\noindent\textbf{GIC015 (GIC015)}\par
+AHCAn0006 components= + 0.640479*A(1,5,6) - 0.299054*A(1,5,7) - 0.0187883*A(1,5,8) + 0.0187883*A(6,5,7) + 0.299054*A(6,5,8) - 0.640479*A(7,5,8)\par\smallskip
+\noindent\textbf{GIC016 (GIC016)}\par
+AHCAn0007 components= + 0.54675*A(1,5,6) - 0.112755*A(1,5,7) - 0.433995*A(1,5,8) - 0.433995*A(6,5,7) - 0.112755*A(6,5,8) + 0.54675*A(7,5,8)\par\smallskip
+\noindent\textbf{GIC017 (GIC017)}\par
+AHCAn0008 components= - 0.185468*A(1,5,6) + 0.566233*A(1,5,7) - 0.380765*A(1,5,8) - 0.380765*A(6,5,7) + 0.566233*A(6,5,8) - 0.185468*A(7,5,8)\par\smallskip
+\noindent\textbf{GIC018 (GIC018)}\par
+ASymD0009 components= + 0.816497*A(5,6,10) - 0.408248*A(5,6,9) - 0.408248*A(9,6,10)\par\smallskip
+\noindent\textbf{GIC019 (GIC019)}\par
+ARock0010 components= + 0.707107*A(5,6,9) - 0.707107*A(9,6,10)\par\smallskip
+\noindent\textbf{GIC020 (ATors0001)}\par
+ATors0001 components= + 1*D(3,1,2,4)\par\smallskip
+\noindent\textbf{GIC021 (ATors0002)}\par
+ATors0002 components= + 1*D(3,1,5,6)\par\smallskip
+\noindent\textbf{GIC022 (ATors0003)}\par
+ATors0003 components= + 1*D(1,5,6,9)\par\smallskip
+\noindent\textbf{GIC023 (GIC023)}\par
+AOuPl0001 components= + 1*SOOP(1,2,3,4,5,6,7,8,9,10)\par\smallskip
+\noindent\textbf{GIC024 (GIC024)}\par
+AOuPl0002 components= + 1*SOOP(1,2,3,4,5,6,7,8,9,10)\par\smallskip
+\endgroup
+\section*{Rotational constants}
+All constants and differences are in MHz.
+\begin{center}
+\begin{tabular}{llrrr}
+\toprule
+Isotopologue & Component & Corrected exp. & Calculated & Difference \\
+\midrule
+parent & A & 10195.59 & 10196.261 & -0.671 \\
+parent & B & 4105.367 & 4105.3251 & 0.0419 \\
+parent & C & 3039.845 & 3039.8159 & 0.0291 \\
+N15 & A & 10194.115 & 10194.672 & -0.557 \\
+N15 & B & 3994.838 & 3994.8046 & 0.0334 \\
+N15 & C & 2978.7993 & 2978.7971 & 0.00221 \\
+C13\_methylene & A & 10060.97 & 10061.63 & -0.66 \\
+C13\_methylene & B & 4088.672 & 4088.5073 & 0.165 \\
+C13\_methylene & C & 3018.873 & 3018.8495 & 0.0235 \\
+C13\_carboxyl & A & 10195.698 & 10195.095 & 0.603 \\
+C13\_carboxyl & B & 4093 & 4093.1241 & -0.124 \\
+C13\_carboxyl & C & 3033.107 & 3033.1532 & -0.0462 \\
+O18\_carbonyl & A & 10064.24 & 10063.758 & 0.482 \\
+O18\_carbonyl & B & 3929.916 & 3929.9078 & 0.00824 \\
+O18\_carbonyl & C & 2931.713 & 2931.8037 & -0.0907 \\
+O18\_hydroxyl & A & 9580.972 & 9580.9886 & -0.0166 \\
+O18\_hydroxyl & B & 4090.8498 & 4090.8965 & -0.0467 \\
+O18\_hydroxyl & C & 2975.137 & 2975.1377 & -0.00067 \\
+OD\_NH2 & A & 9792.2 & 9792.2302 & -0.0302 \\
+OD\_NH2 & B & 4096.149 & 4096.1104 & 0.0386 \\
+OD\_NH2 & C & 2998.1238 & 2998.0987 & 0.0251 \\
+CD2 & A & 9145.303 & 9145.3053 & -0.00228 \\
+CD2 & B & 4020.3863 & 4020.3836 & 0.0027 \\
+CD2 & C & 2947.9923 & 2947.9913 & 0.000996 \\
+OH\_ND2 & A & 9927.699 & 9927.6852 & 0.0138 \\
+OH\_ND2 & B & 3716.3758 & 3716.3613 & 0.0145 \\
+OH\_ND2 & C & 2841.7341 & 2841.7204 & 0.0137 \\
+OD\_ND2 & A & 9542.66 & 9542.6582 & 0.00185 \\
+OD\_ND2 & B & 3710.505 & 3710.5504 & -0.0454 \\
+OD\_ND2 & C & 2806.091 & 2806.1569 & -0.0659 \\
+\bottomrule
+\end{tabular}
+
+\end{center}
+\end{document}

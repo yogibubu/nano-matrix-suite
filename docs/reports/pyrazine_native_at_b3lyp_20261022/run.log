@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/example/local-workspace/MATRIX-runs/pyrazine-b3lyp-631gs-ah-20261022/native-at-dft/run.py", line 22, in <module>
+    v=inp['dft_nu10a_cartesian'].ravel();rayleigh=float(v@h.matvec(v));direct=float(np.sign(rayleigh)*np.sqrt(abs(rayleigh))*factor);print('DIRECT',direct,'gradient',np.max(abs(grad)),'root',root+1,'overlap',scores[root],flush=True)
+                                                          ^^^^^^^^^^^
+  File "/example/local-workspace/Documents/git/software/nano-MATRIX/packages/matrix-gfn2/src/matrix_gfn2/stda_hessian.py", line 293, in matvec
+    return self.operator.matvec(np.asarray(direction).reshape(-1))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/example/local-workspace/Documents/git/software/nano-MATRIX/packages/matrix-gfn2/src/matrix_gfn2/sf_tda_hessian.py", line 592, in matvec
+    return self.directional_result(direction).total_hessian_vector_hartree_per_bohr2
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/example/local-workspace/Documents/git/software/nano-MATRIX/packages/matrix-gfn2/src/matrix_gfn2/sf_tda_hessian.py", line 556, in directional_result
+    second = np.asarray(self.matrix_second_derivative_action(value), dtype=float)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/example/local-workspace/Documents/git/software/nano-MATRIX/packages/matrix-gfn2/src/matrix_gfn2/stda_hessian.py", line 250, in matrix_second_derivative_action
+    orbital = self.molecular_response.direction(v)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/example/local-workspace/Documents/git/software/nano-MATRIX/packages/matrix-gfn2/src/matrix_gfn2/molecular_second_response.py", line 381, in direction
+    raise RuntimeError(
+RuntimeError: mixed Fock disagrees with the resident reference: primal=3.34419e-07, first=4.05925e-16

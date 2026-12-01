@@ -1,0 +1,38 @@
+{
+  "schema": "matrix.trinity.native_pes_variational_request.v1",
+  "required_host": "oracle",
+  "memory_gib": 128,
+  "workers": 4,
+  "scope": "LOCAL_INITIAL_STATE",
+  "field_identifier": "ZAFF_native_Morse_analytic_control",
+  "electronic_state": "analytic_diatomic_control",
+  "native_field_certificate": "field-evidence.json",
+  "cases": [
+    {
+      "grid": "grid-L5.8-n47.npz",
+      "maximum_total_quanta": 24
+    },
+    {
+      "grid": "grid-L6-n47.npz",
+      "maximum_total_quanta": 24
+    },
+    {
+      "grid": "grid-L6-n55.npz",
+      "maximum_total_quanta": 24
+    },
+    {
+      "grid": "grid-L6-n55.npz",
+      "maximum_total_quanta": 28
+    }
+  ],
+  "output_directory": "local-state",
+  "maximum_grid_points": 100000,
+  "maximum_ho_states": 1000,
+  "tolerances": {
+    "energy_cm": 0.001,
+    "wavefunction_loss": 1e-08,
+    "outer_box_probability": 1e-07,
+    "projection_loss": 1e-06,
+    "grid_residual_cm": 1e-05
+  }
+}

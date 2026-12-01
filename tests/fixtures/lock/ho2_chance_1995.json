@@ -1,0 +1,61 @@
+{
+  "schema": "matrix.lock.literature_validation.v1",
+  "molecule": "HO2",
+  "electronic_state": "X 2A''",
+  "reference": {
+    "authors": ["K. V. Chance", "K. Park", "K. M. Evenson", "L. R. Zink", "F. Stroh"],
+    "title": "Far-Infrared Spectrum of HO2",
+    "journal": "Journal of Molecular Spectroscopy",
+    "volume": 172,
+    "pages": "407-420",
+    "year": 1995,
+    "doi": "10.1006/jmsp.1995.1188",
+    "source_url": "https://tf.nist.gov/general/pdf/1105.pdf",
+    "tables": ["I", "II"]
+  },
+  "rotor": {
+    "A_MHz": 610273.2506,
+    "B_MHz": 33517.7948,
+    "C_MHz": 31667.6764,
+    "quartic_MHz": [-0.116908, -3.44572, -123.5906, -0.0061391, -2.0062],
+    "reduction": "A",
+    "representation": "Ir"
+  },
+  "spin_hyperfine": {
+    "electron": {
+      "two_S": 1,
+      "isotropic_spin_rotation_MHz": -16662.282,
+      "anisotropic_spin_rotation_tensor_MHz": [-32910.244, 16239.181, 16671.063, -194.2, 0.0, 0.0]
+    },
+    "nuclei": [
+      {
+        "label": "H",
+        "two_I": 1,
+        "fermi_contact_MHz": -27.528,
+        "electron_nuclear_dipolar_tensor_MHz": [-8.332, 19.88, -11.548, 17.6, 0.0, 0.0]
+      }
+    ]
+  },
+  "convention_notes": {
+    "rotational_constants": "A = [A-(B+C)/2] + (B+C)/2; B and C are recovered from (B+C)/2 and (B-C)/4 in Table II.",
+    "distortion": "The positive Watson A-reduction constants printed in Table II multiply subtractive Hamiltonian operators; LOCK stores their signed operator coefficients.",
+    "spin_rotation": "Table II defines a0=-(eaa+ebb+ecc)/3, as=-(2eaa-ebb-ecc)/6, bs=-(ebb-ecc)/2 and ds=-(eab+eba)/2. The LOCK tensor is split into isotropic trace and traceless Cartesian components (aa,bb,cc,ab,ac,bc).",
+    "hyperfine": "The proton tensor uses aF for the isotropic contact term and the traceless Cartesian tensor quoted in the text. The positive Tab branch is used because the experiment determines only its magnitude."
+  },
+  "transition": {
+    "dipole_debye": [1.0, 0.0, 0.0],
+    "label": "1_01 <- 0_00",
+    "observed_lines": [
+      {"frequency_MHz": 65070.85, "uncertainty_MHz": 0.08, "lower": {"N": 0, "two_J": 1, "two_F": 0, "Ka": 0, "Kc": 0}, "upper": {"N": 1, "two_J": 3, "two_F": 2, "Ka": 0, "Kc": 1}},
+      {"frequency_MHz": 65081.82, "uncertainty_MHz": 0.04, "lower": {"N": 0, "two_J": 1, "two_F": 2, "Ka": 0, "Kc": 0}, "upper": {"N": 1, "two_J": 3, "two_F": 4, "Ka": 0, "Kc": 1}},
+      {"frequency_MHz": 65098.44, "uncertainty_MHz": 0.09, "lower": {"N": 0, "two_J": 1, "two_F": 2, "Ka": 0, "Kc": 0}, "upper": {"N": 1, "two_J": 3, "two_F": 2, "Ka": 0, "Kc": 1}},
+      {"frequency_MHz": 65373.03, "uncertainty_MHz": 0.10, "lower": {"N": 0, "two_J": 1, "two_F": 0, "Ka": 0, "Kc": 0}, "upper": {"N": 1, "two_J": 1, "two_F": 2, "Ka": 0, "Kc": 1}},
+      {"frequency_MHz": 65396.15, "uncertainty_MHz": 0.10, "lower": {"N": 0, "two_J": 1, "two_F": 2, "Ka": 0, "Kc": 0}, "upper": {"N": 1, "two_J": 1, "two_F": 0, "Ka": 0, "Kc": 1}},
+      {"frequency_MHz": 65400.63, "uncertainty_MHz": 0.10, "lower": {"N": 0, "two_J": 1, "two_F": 2, "Ka": 0, "Kc": 0}, "upper": {"N": 1, "two_J": 1, "two_F": 2, "Ka": 0, "Kc": 1}}
+    ]
+  },
+  "acceptance": {
+    "rms_residual_MHz_max": 0.10,
+    "maximum_absolute_residual_MHz_max": 0.20
+  }
+}

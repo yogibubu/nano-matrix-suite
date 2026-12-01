@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.calpgm_operator_inventory.v1",
+  "type": "object",
+  "required": ["schema", "spin_twice", "parameter_count", "all_identifiers_decoded", "native_matrix_coverage", "operators"],
+  "properties": {
+    "schema": {"const": "matrix.lock.calpgm_operator_inventory.v1"},
+    "source_schema": {"type": ["string", "null"]},
+    "spin_twice": {
+      "type": "array",
+      "items": {"type": "integer", "minimum": 0}
+    },
+    "parameter_count": {"type": "integer", "minimum": 0},
+    "all_identifiers_decoded": {"const": true},
+    "native_matrix_coverage": {
+      "type": "object",
+      "required": ["complete", "partial", "fraction"],
+      "properties": {
+        "complete": {"type": "integer", "minimum": 0},
+        "partial": {"type": "integer", "minimum": 0},
+        "fraction": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "operator_families": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}},
+    "operators": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["schema", "identifier", "projection_type", "operator_family", "value"],
+        "properties": {
+          "schema": {"const": "matrix.lock.calpgm_operator.v1"},
+          "identifier": {"type": "integer", "minimum": 1},
+          "projection_type": {"type": "integer", "minimum": 0},
+          "operator_family": {"type": "string"},
+          "value": {"type": "number"}
+        }
+      }
+    }
+  }
+}

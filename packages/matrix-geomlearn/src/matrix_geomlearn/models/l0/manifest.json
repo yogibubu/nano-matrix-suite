@@ -1,0 +1,85 @@
+{
+  "source": "HPCS2",
+  "target": "PCS2-CV",
+  "checkpoints": [
+    {
+      "seed": 7,
+      "file": "seed7.pt",
+      "sha256": "1c1f9b500fb6d238fc260544f796e817ec3540097a7d01416986c0d62f441e61"
+    },
+    {
+      "seed": 19,
+      "file": "seed19.pt",
+      "sha256": "d66f4cfb3dedc005ee6380c132a470ca4e15110adab764f96f43c7dbb29e8ef3"
+    },
+    {
+      "seed": 31,
+      "file": "seed31.pt",
+      "sha256": "d633967e86d0e6b0367223e90cfb0d32673ba2dd4d82f32b08d8c6627d27cdff"
+    }
+  ],
+  "ensemble": "Arithmetic mean of corrections",
+  "model_config": {
+    "hidden": 96,
+    "layers_per_step": 3,
+    "refinement_steps": 1,
+    "n_rbf": 16,
+    "cutoff": 5.0,
+    "dropout": 0.05,
+    "one_three_edges": true,
+    "triplet_messages": true,
+    "one_four_edges": true,
+    "quartet_messages": true,
+    "plane_feature_mode": "stable_compatible",
+    "plane_sine_tolerance": 0.001
+  },
+  "split_sha256": "802c758159069eb60f6b9228df3a7e003f0cb57fd76d4164176a601744966c0b",
+  "caveat": "Coverage-constrained, within-domain evaluation, not novel-chemistry extrapolation. LCB25 labels and historical holdouts were consulted in earlier project experiments; reshuffling does not create an independent blind external test. Metrics across different splits are not a controlled model-improvement comparison.",
+  "rmsd_loss": false,
+  "torsion_targets": false,
+  "stability_audit_passed": false,
+  "prediction_postprocessing": {
+    "angle_clip_degrees": [
+      0.0,
+      180.0
+    ]
+  },
+  "model_id": "hpcs2-pcs2-minus-cv-alpha-v1",
+  "cv_specification": {
+    "version": "cv-eq14-atomic-fitted119-w1-20261019",
+    "reference": "A Continuous Transferable Core-Valence Geometry Correction, Eq.14 atomic sum; Table 4 operational 119-scan fit, H fixed to zero",
+    "doi": "10.1021/acs.jctc.6c01401",
+    "model": "Eq.14 fitted alpha_A + alpha_B, w=1",
+    "alpha_milliangstrom": {
+      "H": 0.0,
+      "B": -2.14579821916234,
+      "C": -1.568858963687482,
+      "N": -1.159519468450236,
+      "O": -0.6738774591445151,
+      "F": -0.20071799163733228,
+      "Al": -6.871317608814878,
+      "Si": -4.15027961880849,
+      "P": -3.4250957278614926,
+      "S": -2.946513637153669,
+      "Cl": -1.409888530357897
+    },
+    "supporting_data_doi": "10.1021/acs.jctc.6c01401.s001",
+    "supporting_zip_md5": "05f36191385379ea08c7ad2b7cd1cc4c",
+    "calibration_n": 119,
+    "calibration_mae_milliangstrom": 0.520404693650454,
+    "calibration_rmse_milliangstrom": 0.750023515224231,
+    "fit_uses_pcs2": false,
+    "weight": 1.0,
+    "distance_dependent": false,
+    "conjugation": false,
+    "hydrogen_bond": false,
+    "acid": false,
+    "target": "r_PCS2 - CV_AB",
+    "prediction": "r_HPCS2 + delta_ML + CV_AB",
+    "angle_cv": 0.0
+  },
+  "smoke_only": false,
+  "parent_manifest_sha256": "8c917a9914081ca6796ace61977244aa86b21408a714d79298cbbffb1e60d8d8",
+  "release_version": "version_1",
+  "validation_audit_file": "../validation.json"
+}

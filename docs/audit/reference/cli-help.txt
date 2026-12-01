@@ -1,0 +1,73 @@
+usage: matrix [-h]
+              {init,provenance,oracle,apoc,gui,validate,topology,contracts,help,manuals,properties,qm,link,sentinel,babel,gaussian,molpro,orca,nwchem,mrcc,cfour,xtb,pyscf,et,lcb25,fragments,lock,rovib,thermo,kinetics,gf,vpt2-vci,hybrid-vibrations,dvr,semiexp,semiexp-ensemble,semiexp-ensemble-paper,semiexp-ensemble-prior-scan,semiexp-ensemble-synthon-scan,semiexp-benchmark,sati,trinity,multistructure-reference-search,multistructure-build-reference-geometry,gicforge,smith,SMITH,dynamics,rama} ...
+
+MATRIX workflow CLI
+
+positional arguments:
+  {init,provenance,oracle,apoc,gui,validate,topology,contracts,help,manuals,properties,qm,link,sentinel,babel,gaussian,molpro,orca,nwchem,mrcc,cfour,xtb,pyscf,et,lcb25,fragments,lock,rovib,thermo,kinetics,gf,vpt2-vci,hybrid-vibrations,dvr,semiexp,semiexp-ensemble,semiexp-ensemble-paper,semiexp-ensemble-prior-scan,semiexp-ensemble-synthon-scan,semiexp-benchmark,sati,trinity,multistructure-reference-search,multistructure-build-reference-geometry,gicforge,smith,SMITH,dynamics,rama}
+    init                Create a MATRIX project workspace
+    provenance          Verify a Keymaker project provenance hash chain
+    oracle              Run ORACLE topology, symmetry and continuous
+                        perception
+    apoc                Run APOC electronic population analysis
+    gui                 Launch the MATRIX desktop or one tool window
+    validate            Validate an enriched XYZ after preprocessing
+    topology            Inspect frozen MATRIX topology sections
+    contracts           List standalone xyzin tool contracts
+    help (manuals)      Show online help and manual links for MATRIX tools
+    properties          Inspect normalized QM properties
+    qm                  Remote QM job orchestration
+    link                LINK coordinate realization and external-driver
+                        workflows
+    sentinel            SENTINEL sequential, genetic, and Monte Carlo PES
+                        sampling
+    babel               Compatibility alias for ORACLE preprocessing
+    gaussian            Gaussian adapter and job utilities
+    molpro              Molpro output adapter utilities
+    orca                ORCA job utilities
+    nwchem              NWChem job utilities
+    mrcc                MRCC output adapter utilities
+    cfour               CFOUR job utilities
+    xtb                 xTB job and output adapter utilities
+    pyscf               PySCF job and structured-output utilities
+    et                  eT job utilities
+    lcb25               Manage the local MATRIX LCB25 geometry cache
+    fragments           Manage topology-backed fragment workflows
+    lock (rovib)        LOCK rovibrational and large-amplitude-motion
+                        utilities
+    thermo              Run thermochemistry from a MATRIX xyzin
+    kinetics            Canonical TST and microcanonical RRKM kinetics
+    gf                  Run TRINITY harmonic analysis from a Cartesian Hessian
+    vpt2-vci            Run VPT2/VCI from normalized MATRIX QFF data
+    hybrid-vibrations   Route large-amplitude path modes to DVR/VCI and
+                        ordinary modes to VPT2/GVPT2
+    dvr                 Prepare scan/path DVR workflows
+    semiexp             Fit semiexperimental equilibrium geometry with
+                        MORPHEUS
+    semiexp-ensemble    Fit shared class corrections across multiple
+                        semiexperimental molecule jobs
+    semiexp-ensemble-paper
+                        Run ensemble paper comparisons and write JPCL-ready
+                        artifacts
+    semiexp-ensemble-prior-scan
+                        Scan ensemble soft-prior sigma values
+    semiexp-ensemble-synthon-scan
+                        Scan Zeff synthon thresholds for an ensemble job
+    semiexp-benchmark   Generate MORPHEUS benchmark and paper tables from a
+                        regression snapshot
+    sati                SATI electronic vibronic spectroscopy in native
+                        ESALC/GF coordinates
+    trinity             TRINITY vibrational and anharmonic spectroscopy
+    multistructure-reference-search
+                        Search the local semiexperimental geometry reference
+                        library
+    multistructure-build-reference-geometry
+                        Build a reference-assisted geometry from local
+                        semiexperimental fragments
+    gicforge (smith, SMITH)
+                        Plan or build SMITH ESALC coordinate sections
+    dynamics            MIFUNE MD, umbrella sampling, and metadynamics
+    rama                RAMA reaction-path ensemble contracts and handoffs
+
+options:
+  -h, --help            show this help message and exit

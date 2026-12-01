@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.workflow.v1",
+  "title": "LOCK workflow manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "integration",
+    "surface_provenance",
+    "artifact_schemas",
+    "surface",
+    "levels",
+    "lines",
+    "transition_count",
+    "J",
+    "lam_states",
+    "levels_per_j",
+    "representation",
+    "temperature_K",
+    "maximum_lam_state",
+    "assembly_backends",
+    "diagonalizer_backends",
+    "workers",
+    "selected_workers",
+    "resource_plan",
+    "hermiticity_error_MHz"
+  ],
+  "properties": {
+    "primitive_basis": {"enum": ["dvr", "fourier", "fourier-dvr", "fourier-sine"]},
+    "fourier_cutoffs": {"type": ["array", "null"], "items": {"type": ["integer", "null"], "minimum": 0}},
+    "k_contraction_states": {"type": ["integer", "null"], "minimum": 1},
+    "schema": {
+      "const": "matrix.lock.workflow.v1"
+    },
+    "integration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "surface_and_basis_owner",
+        "spectroscopic_solver",
+        "interactive_frontend",
+        "boundary"
+      ],
+      "properties": {
+        "surface_and_basis_owner": {"const": "TRINITY/ESALC"},
+        "spectroscopic_solver": {"const": "LOCK"},
+        "interactive_frontend": {"const": "Keymaker"},
+        "boundary": {"type": "string"}
+      }
+    },
+    "surface_provenance": {
+      "type": "object"
+    },
+    "artifact_schemas": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "surface",
+        "levels",
+        "lines"
+      ],
+      "properties": {
+        "surface": {
+          "const": "matrix.lock.lam_rotation_surface.v5"
+        },
+        "levels": {
+          "const": "matrix.lock.lam_rotation_result.v1"
+        },
+        "lines": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "matrix.lock.lines.v1",
+            null
+          ]
+        }
+      }
+    },
+    "surface": {
+      "type": "string"
+    },
+    "levels": {
+      "type": "string"
+    },
+    "lines": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "transition_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "J": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "integer",
+          "minimum": 0
+        }
+      ],
+      "items": false
+    },
+    "lam_states": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "levels_per_j": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "representation": {
+      "type": "string"
+    },
+    "temperature_K": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "exclusiveMinimum": 0
+    },
+    "maximum_lam_state": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "assembly_backends": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "diagonalizer_backends": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "workers": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "selected_workers": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "resource_plan": {
+      "type": "string"
+    },
+    "hermiticity_error_MHz": {
+      "type": "number",
+      "minimum": 0
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.ram_k_differential_audit.v1",
+  "title": "LOCK RAM K differential audit",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "fit_report", "line_list", "raw", "by_J", "by_quantum_regime", "sextic_response_diagnostic", "worst_lines", "acceptance", "passed"],
+  "properties": {
+    "schema": {"const": "matrix.lock.ram_k_differential_audit.v1"},
+    "fit_report": {"type": "string"},
+    "line_list": {"type": "string"},
+    "raw": {"type": "object"},
+    "by_J": {"type": "array", "items": {"type": "object"}},
+    "by_quantum_regime": {"type": "object"},
+    "sextic_response_diagnostic": {"type": "object"},
+    "worst_lines": {"type": "array", "items": {"type": "object"}},
+    "acceptance": {"type": "object", "additionalProperties": {"type": "boolean"}},
+    "passed": {"type": "boolean"}
+  }
+}

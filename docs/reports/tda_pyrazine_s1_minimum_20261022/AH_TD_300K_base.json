@@ -1,0 +1,46 @@
+{
+  "schema": "matrix.trinity.harmonic_vibronic_td.v1",
+  "kind": "absorption",
+  "operator": "FCHT",
+  "correlation_includes_origin": true,
+  "origin_cm": 27293.625907254594,
+  "diagnostics": {
+    "zero_time_sum_rule": {
+      "FC": 0.08354470886250268,
+      "HT": 0.0011706410867667544,
+      "interference": 0.0,
+      "total": 0.08471534994926944
+    },
+    "zero_time_error": 1.1657341758564144e-15,
+    "minimum_contraction_distance": 0.552178181791257,
+    "chunk_size": 8,
+    "estimated_chunk_workspace_bytes": 3612672,
+    "estimated_parallel_workspace_bytes": 28901376,
+    "workers": 8,
+    "linear_solve_rhs": 4,
+    "active_gaussian_dimension": 48,
+    "blas_threads": 1,
+    "finite_state_sum_used": false,
+    "time_window_tail_ratio": 8.616139037729079e-53,
+    "tail_tolerance": 1e-06,
+    "time_window_converged": true,
+    "frequency_step_cm": 16.287309335835744,
+    "relative_nyquist_cm": 66712.81903963041,
+    "integrated_strength_au2": 0.08471534994921066,
+    "negative_density_area_au2": 1.045439823930052e-16,
+    "clipped_negative_density": false,
+    "fft_carrier_demodulated": true,
+    "fft_backend": "scipy pocketfft batched hfft",
+    "fft_workers": 3,
+    "fft_batch_size": 3,
+    "scope": "time-step/aliasing convergence requires a separate finer-grid comparison"
+  },
+  "provenance": {
+    "pes_model": "AH",
+    "scope": "Two stationary native fields, full Cartesian mass-weighted Duschinsky projection; common molecular orientation preserved by D2h symmetry, no fitted curvature or geometry",
+    "posterior_spectrum_offset_ev": 6.545663990650025,
+    "ground_gradient_max": 1.0969944429228828e-07,
+    "final_gradient_max": 2.6417933186081294e-09
+  },
+  "scope": "analytic harmonic two-state thermal FC/HT dipole-strength density; not absolute cross sections or nonadiabatic dynamics"
+}

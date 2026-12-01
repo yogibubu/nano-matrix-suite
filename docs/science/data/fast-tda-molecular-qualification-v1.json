@@ -1,0 +1,656 @@
+{
+  "closed_shell": [
+    {
+      "atoms": 3,
+      "damping_hartree_hwhm": 0.005,
+      "maximum_response_residual": 1.2000371887088512e-15,
+      "rotation": {
+        "energy_residual_hartree": 2.6645352591003757e-15,
+        "gauge_policy": "minimum over the physically arbitrary target-root sign",
+        "strength_residual_au": 1.3149203947904198e-15,
+        "tensor_covariance_residual_au": 1.3773270930045074e-14
+      },
+      "system": "water",
+      "target_energy_hartree": 0.2768971793215921,
+      "translation": {
+        "energy_residual_hartree": 8.881784197001252e-16,
+        "strength_residual_au": 8.482797797526587e-16
+      },
+      "two_photon_strength_au": 0.00783626974006697
+    },
+    {
+      "atoms": 6,
+      "damping_hartree_hwhm": 0.005,
+      "maximum_response_residual": 6.47426125133792e-15,
+      "rotation": {
+        "energy_residual_hartree": 1.3322676295501878e-15,
+        "gauge_policy": "minimum over the physically arbitrary target-root sign",
+        "strength_residual_au": 7.914557897947816e-12,
+        "tensor_covariance_residual_au": 2.869335729140375e-12
+      },
+      "system": "ethylene",
+      "target_energy_hartree": 0.028893940850772903,
+      "translation": {
+        "energy_residual_hartree": 1.5543122344752192e-15,
+        "strength_residual_au": 6.128431095930864e-14
+      },
+      "two_photon_strength_au": 5.164199538571064
+    }
+  ],
+  "coverage": {
+    "closed_shell": "molecular energies and damped two-photon response",
+    "open_shell": "molecular SF-TDA energies, analytic gradients, directional Hessian references, interstate derivatives, and MECI optimization"
+  },
+  "dense_oracles": {
+    "damped_two_photon": {
+      "damping_hartree_hwhm": 0.01,
+      "dimension": 12,
+      "linewidth_hartree_fwhm": 0.02,
+      "photon_energy_hartree": 1.0,
+      "response_max_residual": 1.479726242848267e-15,
+      "tensor_max_residual_au": 8.917491093561516e-16
+    },
+    "undamped_two_photon": {
+      "dimension": 12,
+      "response_max_residual": 2.4400884145929592e-11,
+      "tensor_max_residual_au": 5.34533528551151e-12
+    }
+  },
+  "limitations": {
+    "external_analytic_nonadiabatic_coupling": "unavailable in the external Grimme sTDA program",
+    "molecular_hessian_reference": "directional second derivatives from analytic-gradient differences are cross-checked against energy differences; the fully analytic Hessian action has its independent kernel-level finite-difference oracle"
+  },
+  "open_shell": {
+    "derivative_corpus": [
+      {
+        "atoms": 4,
+        "charge": 0,
+        "derivative_coupling": {
+          "absolute_residual_per_angstrom": null,
+          "analytic_per_angstrom": -1.2483080660129508e-15,
+          "finite_difference_per_angstrom": null
+        },
+        "directional_hessian": {
+          "finite_difference_step_angstrom": 0.004,
+          "from_analytic_gradient_hartree_per_bohr2": [
+            0.3831963333781865,
+            0.23497739372017692
+          ],
+          "from_energy_hartree_per_bohr2": [
+            0.3835566410305627,
+            0.23506799768398
+          ],
+          "maximum_absolute_residual_hartree_per_bohr2": 0.00036030765237621276
+        },
+        "finite_difference_step_angstrom": 0.0005,
+        "gap_hartree": 0.15285951357904148,
+        "gradient_directional_max_residual_hartree_per_angstrom": 1.853048990502204e-06,
+        "interstate_numerator": {
+          "absolute_residual_hartree_per_angstrom": null,
+          "analytic_hartree_per_angstrom": -1.9081576377038704e-16,
+          "finite_difference_hartree_per_angstrom": null,
+          "reference": "operator-level finite difference reported separately"
+        },
+        "multiplicity": 3,
+        "rigid_motion": {
+          "root_gradient_torque_max_norm_hartree": 3.719256857200644e-16,
+          "root_gradient_translation_max_norm_hartree_per_bohr": 1.7860071305544555e-17,
+          "torque_norm_hartree": 8.372530552011081e-11,
+          "translation_norm_hartree_per_bohr": 8.69071337163975e-18
+        },
+        "roots": 6,
+        "selected_configurations": 22,
+        "system": "formaldehyde",
+        "timing": {
+          "coupling_increment_median_seconds": 0.014727978967130184,
+          "coupling_to_energy_gradient_ratio": 0.41837505920874773,
+          "energy_gradient_median_seconds": 0.035202812985517085,
+          "repeats": 2
+        }
+      },
+      {
+        "atoms": 6,
+        "charge": 0,
+        "derivative_coupling": {
+          "absolute_residual_per_angstrom": null,
+          "analytic_per_angstrom": 0.002171749247760541,
+          "finite_difference_per_angstrom": null
+        },
+        "directional_hessian": {
+          "finite_difference_step_angstrom": 0.004,
+          "from_analytic_gradient_hartree_per_bohr2": [
+            0.2809400603426317,
+            0.25100345888016373
+          ],
+          "from_energy_hartree_per_bohr2": [
+            0.2809546259944005,
+            0.25243206127974
+          ],
+          "maximum_absolute_residual_hartree_per_bohr2": 0.001428602399576262
+        },
+        "finite_difference_step_angstrom": 0.0001,
+        "gap_hartree": 0.017712855818143775,
+        "gradient_directional_max_residual_hartree_per_angstrom": 5.323965517334273e-07,
+        "interstate_numerator": {
+          "absolute_residual_hartree_per_angstrom": null,
+          "analytic_hartree_per_angstrom": 3.8467881298744854e-05,
+          "finite_difference_hartree_per_angstrom": null,
+          "reference": "operator-level finite difference reported separately"
+        },
+        "multiplicity": 3,
+        "rigid_motion": {
+          "root_gradient_torque_max_norm_hartree": 1.689270020933724e-09,
+          "root_gradient_translation_max_norm_hartree_per_bohr": 1.3985787785349405e-17,
+          "torque_norm_hartree": 2.247473862359688e-12,
+          "translation_norm_hartree_per_bohr": 7.436077881698148e-18
+        },
+        "roots": 6,
+        "selected_configurations": 20,
+        "system": "ethylene",
+        "timing": {
+          "coupling_increment_median_seconds": 0.024209333583712578,
+          "coupling_to_energy_gradient_ratio": 0.43168127858534155,
+          "energy_gradient_median_seconds": 0.05608149990439415,
+          "repeats": 2
+        }
+      },
+      {
+        "atoms": 8,
+        "charge": 0,
+        "derivative_coupling": {
+          "absolute_residual_per_angstrom": null,
+          "analytic_per_angstrom": 0.2912796444675755,
+          "finite_difference_per_angstrom": null
+        },
+        "directional_hessian": {
+          "finite_difference_step_angstrom": 0.004,
+          "from_analytic_gradient_hartree_per_bohr2": [
+            0.14497051864921126,
+            0.22134332376998556
+          ],
+          "from_energy_hartree_per_bohr2": [
+            0.14497752674130235,
+            0.22131732646180613
+          ],
+          "maximum_absolute_residual_hartree_per_bohr2": 2.599730817942625e-05
+        },
+        "finite_difference_step_angstrom": 0.002,
+        "gap_hartree": 0.024905922167071326,
+        "gradient_directional_max_residual_hartree_per_angstrom": 5.3586217479001386e-06,
+        "interstate_numerator": {
+          "absolute_residual_hartree_per_angstrom": null,
+          "analytic_hartree_per_angstrom": 0.007254588153961643,
+          "finite_difference_hartree_per_angstrom": null,
+          "reference": "operator-level finite difference reported separately"
+        },
+        "multiplicity": 2,
+        "rigid_motion": {
+          "root_gradient_torque_max_norm_hartree": 9.450156167973042e-14,
+          "root_gradient_translation_max_norm_hartree_per_bohr": 5.325629323999198e-17,
+          "torque_norm_hartree": 2.4232441557127872e-11,
+          "translation_norm_hartree_per_bohr": 2.0764244881627557e-18
+        },
+        "roots": 6,
+        "selected_configurations": 30,
+        "system": "allyl",
+        "timing": {
+          "coupling_increment_median_seconds": 0.04103362490423024,
+          "coupling_to_energy_gradient_ratio": 0.446528602615714,
+          "energy_gradient_median_seconds": 0.09189472894649953,
+          "repeats": 2
+        }
+      },
+      {
+        "atoms": 10,
+        "charge": 0,
+        "derivative_coupling": {
+          "absolute_residual_per_angstrom": null,
+          "analytic_per_angstrom": 0.038919143035351336,
+          "finite_difference_per_angstrom": null
+        },
+        "directional_hessian": {
+          "finite_difference_step_angstrom": 0.004,
+          "from_analytic_gradient_hartree_per_bohr2": [
+            0.4602466491849908,
+            0.42430063180447475
+          ],
+          "from_energy_hartree_per_bohr2": [
+            0.46024839371437537,
+            0.42430702221493666
+          ],
+          "maximum_absolute_residual_hartree_per_bohr2": 6.390410461909468e-06
+        },
+        "finite_difference_step_angstrom": 0.0001,
+        "gap_hartree": 0.07334772164524048,
+        "gradient_directional_max_residual_hartree_per_angstrom": 5.111906768301422e-07,
+        "interstate_numerator": {
+          "absolute_residual_hartree_per_angstrom": null,
+          "analytic_hartree_per_angstrom": 0.002854630470028249,
+          "finite_difference_hartree_per_angstrom": null,
+          "reference": "operator-level finite difference reported separately"
+        },
+        "multiplicity": 3,
+        "rigid_motion": {
+          "root_gradient_torque_max_norm_hartree": 6.9387547235733104e-09,
+          "root_gradient_translation_max_norm_hartree_per_bohr": 4.1777673608052095e-17,
+          "torque_norm_hartree": 5.682963629736212e-14,
+          "translation_norm_hartree_per_bohr": 3.624295517945933e-18
+        },
+        "roots": 6,
+        "selected_configurations": 61,
+        "system": "butadiene",
+        "timing": {
+          "coupling_increment_median_seconds": 0.1429907709825784,
+          "coupling_to_energy_gradient_ratio": 0.4650321876969403,
+          "energy_gradient_median_seconds": 0.3074857499450445,
+          "repeats": 2
+        }
+      }
+    ],
+    "external_energy_cases": 6,
+    "external_energy_parity_passed": true,
+    "external_energy_roots": 67,
+    "meci_corpus": [
+      {
+        "branching_rank": 2,
+        "converged": true,
+        "coordinate_system": "SYCART",
+        "elapsed_seconds": 0.9424128329847008,
+        "final_gap_hartree": 9.420650229685634e-06,
+        "final_seam_gradient_inf_norm_hartree_per_bohr": 0.00046113238380563794,
+        "gap_tolerance_hartree": 2e-05,
+        "initial_gap_hartree": 0.008704849814395565,
+        "iterations": 10,
+        "literature_doi": "10.1021/jp908032x",
+        "reference_motif": "twisted-pyramidalized ethylene",
+        "seam_tolerance_hartree_per_bohr": 0.0005,
+        "system": "ethylene_twisted_pyramidalized",
+        "trace": [
+          {
+            "gap_hartree": 0.008704849814395565,
+            "iteration": 0,
+            "seam_gradient_inf_norm": 0.13029588014909738,
+            "step_norm": 0.08
+          },
+          {
+            "gap_hartree": 6.465526591981074e-05,
+            "iteration": 1,
+            "seam_gradient_inf_norm": 0.026106771640830827,
+            "step_norm": 0.08
+          },
+          {
+            "gap_hartree": 0.001295487548058638,
+            "iteration": 2,
+            "seam_gradient_inf_norm": 0.030050485698058328,
+            "step_norm": 0.04247247268828698
+          },
+          {
+            "gap_hartree": 0.00014577054549569368,
+            "iteration": 3,
+            "seam_gradient_inf_norm": 0.022630317756322647,
+            "step_norm": 0.02259336743427772
+          },
+          {
+            "gap_hartree": 6.685148264118368e-05,
+            "iteration": 4,
+            "seam_gradient_inf_norm": 0.007027295854310732,
+            "step_norm": 0.019058202156702966
+          },
+          {
+            "gap_hartree": 3.9535163351089864e-05,
+            "iteration": 5,
+            "seam_gradient_inf_norm": 0.004613707027330093,
+            "step_norm": 0.014171269858721441
+          },
+          {
+            "gap_hartree": 1.365997805180541e-05,
+            "iteration": 6,
+            "seam_gradient_inf_norm": 0.003969664362059165,
+            "step_norm": 0.0172754928971033
+          },
+          {
+            "gap_hartree": 1.2621665494094714e-05,
+            "iteration": 7,
+            "seam_gradient_inf_norm": 0.0021360949761971312,
+            "step_norm": 0.0037471123639627327
+          },
+          {
+            "gap_hartree": 9.420650229685634e-06,
+            "iteration": 8,
+            "seam_gradient_inf_norm": 0.0006243018533053223,
+            "step_norm": 0.0012543733949082255
+          },
+          {
+            "gap_hartree": 9.420650229685634e-06,
+            "iteration": 9,
+            "seam_gradient_inf_norm": 0.00046113238380563794,
+            "step_norm": 0.0
+          }
+        ]
+      },
+      {
+        "branching_rank": 2,
+        "converged": true,
+        "coordinate_system": "SYCART",
+        "elapsed_seconds": 3.251234499970451,
+        "final_gap_hartree": 3.935117420361678e-06,
+        "final_seam_gradient_inf_norm_hartree_per_bohr": 7.917101271705945e-05,
+        "gap_tolerance_hartree": 2e-05,
+        "initial_gap_hartree": 0.02330957807430334,
+        "iterations": 24,
+        "literature_doi": "10.1021/jp908032x",
+        "reference_motif": "ethylidene-like hydrogen-migration ethylene",
+        "seam_tolerance_hartree_per_bohr": 0.0005,
+        "system": "ethylene_ethylidene",
+        "trace": [
+          {
+            "gap_hartree": 0.02330957807430334,
+            "iteration": 0,
+            "seam_gradient_inf_norm": 0.21610438137971194,
+            "step_norm": 0.08
+          },
+          {
+            "gap_hartree": 0.016445501967900178,
+            "iteration": 1,
+            "seam_gradient_inf_norm": 0.1402714084290917,
+            "step_norm": 0.08
+          },
+          {
+            "gap_hartree": 0.011213772898381436,
+            "iteration": 2,
+            "seam_gradient_inf_norm": 0.1013490589726227,
+            "step_norm": 0.08
+          },
+          {
+            "gap_hartree": 0.006728276341503303,
+            "iteration": 3,
+            "seam_gradient_inf_norm": 0.09232105453250429,
+            "step_norm": 0.08
+          },
+          {
+            "gap_hartree": 0.0019635914564348766,
+            "iteration": 4,
+            "seam_gradient_inf_norm": 0.04490366741240509,
+            "step_norm": 0.08
+          },
+          {
+            "gap_hartree": 0.0012594849852529677,
+            "iteration": 5,
+            "seam_gradient_inf_norm": 0.032984016730354185,
+            "step_norm": 0.02
+          },
+          {
+            "gap_hartree": 0.001497647010554104,
+            "iteration": 6,
+            "seam_gradient_inf_norm": 0.02900790826224311,
+            "step_norm": 0.08
+          },
+          {
+            "gap_hartree": 0.0009346570615731409,
+            "iteration": 7,
+            "seam_gradient_inf_norm": 0.017336866191269597,
+            "step_norm": 0.027816419295626234
+          },
+          {
+            "gap_hartree": 0.0007809758110202125,
+            "iteration": 8,
+            "seam_gradient_inf_norm": 0.011386015313478496,
+            "step_norm": 0.012571657018607452
+          },
+          {
+            "gap_hartree": 0.0007286390089937811,
+            "iteration": 9,
+            "seam_gradient_inf_norm": 0.012797159230320973,
+            "step_norm": 0.004917623239585249
+          },
+          {
+            "gap_hartree": 0.0003613526541768053,
+            "iteration": 10,
+            "seam_gradient_inf_norm": 0.012982506749033423,
+            "step_norm": 0.04
+          },
+          {
+            "gap_hartree": 0.00047262628152555664,
+            "iteration": 11,
+            "seam_gradient_inf_norm": 0.012532738345896636,
+            "step_norm": 0.07658916441665488
+          },
+          {
+            "gap_hartree": 0.0005205315130325516,
+            "iteration": 12,
+            "seam_gradient_inf_norm": 0.013285122768409319,
+            "step_norm": 0.009586708528603648
+          },
+          {
+            "gap_hartree": 0.0006924700688175633,
+            "iteration": 13,
+            "seam_gradient_inf_norm": 0.010236749517713115,
+            "step_norm": 0.054466010370466944
+          },
+          {
+            "gap_hartree": 0.0003348746837001926,
+            "iteration": 14,
+            "seam_gradient_inf_norm": 0.007871808552301622,
+            "step_norm": 0.009096136858491038
+          },
+          {
+            "gap_hartree": 0.0001771119221576356,
+            "iteration": 15,
+            "seam_gradient_inf_norm": 0.0057538398143722295,
+            "step_norm": 0.019129623032474796
+          },
+          {
+            "gap_hartree": 0.0001925324118019489,
+            "iteration": 16,
+            "seam_gradient_inf_norm": 0.0034302554733375117,
+            "step_norm": 0.004458688346374479
+          },
+          {
+            "gap_hartree": 0.00022380411279687706,
+            "iteration": 17,
+            "seam_gradient_inf_norm": 0.0032848243591416595,
+            "step_norm": 0.016861981753675426
+          },
+          {
+            "gap_hartree": 0.00019135203794018452,
+            "iteration": 18,
+            "seam_gradient_inf_norm": 0.002797605986247717,
+            "step_norm": 0.016159999319546682
+          },
+          {
+            "gap_hartree": 8.698809878904257e-05,
+            "iteration": 19,
+            "seam_gradient_inf_norm": 0.0011885565222703575,
+            "step_norm": 0.004333962244078471
+          },
+          {
+            "gap_hartree": 6.443610424344826e-05,
+            "iteration": 20,
+            "seam_gradient_inf_norm": 0.0007553241334535363,
+            "step_norm": 0.006415063016554884
+          },
+          {
+            "gap_hartree": 2.7905278529694044e-05,
+            "iteration": 21,
+            "seam_gradient_inf_norm": 0.0006152724208605791,
+            "step_norm": 0.002564872323766058
+          },
+          {
+            "gap_hartree": 3.935117420361678e-06,
+            "iteration": 22,
+            "seam_gradient_inf_norm": 0.0002531708349665998,
+            "step_norm": 0.0009491021850271758
+          },
+          {
+            "gap_hartree": 3.935117420361678e-06,
+            "iteration": 23,
+            "seam_gradient_inf_norm": 7.917101271705945e-05,
+            "step_norm": 0.0
+          }
+        ]
+      },
+      {
+        "branching_rank": 2,
+        "converged": true,
+        "coordinate_system": "SYCART",
+        "elapsed_seconds": 5.435784915927798,
+        "final_gap_hartree": 4.98268954753911e-05,
+        "final_seam_gradient_inf_norm_hartree_per_bohr": 0.0016112864376378235,
+        "gap_tolerance_hartree": 0.0001,
+        "initial_gap_hartree": 0.02188534733027936,
+        "iterations": 23,
+        "literature_doi": "10.1021/ct400598b",
+        "reference_motif": "methyl-substituted ethylenic twist-pyramidalization",
+        "seam_tolerance_hartree_per_bohr": 0.002,
+        "system": "propene_twisted_pyramidalized",
+        "trace": [
+          {
+            "gap_hartree": 0.02188534733027936,
+            "iteration": 0,
+            "seam_gradient_inf_norm": 0.22268724066118745,
+            "step_norm": 0.06
+          },
+          {
+            "gap_hartree": 0.013074638784340564,
+            "iteration": 1,
+            "seam_gradient_inf_norm": 0.1555135369315491,
+            "step_norm": 0.06
+          },
+          {
+            "gap_hartree": 0.00824742837361292,
+            "iteration": 2,
+            "seam_gradient_inf_norm": 0.12425938124838265,
+            "step_norm": 0.06
+          },
+          {
+            "gap_hartree": 0.005320836295906517,
+            "iteration": 3,
+            "seam_gradient_inf_norm": 0.09226306137141907,
+            "step_norm": 0.06
+          },
+          {
+            "gap_hartree": 0.0029855303182433346,
+            "iteration": 4,
+            "seam_gradient_inf_norm": 0.07455455030117245,
+            "step_norm": 0.06
+          },
+          {
+            "gap_hartree": 0.0007942192767007583,
+            "iteration": 5,
+            "seam_gradient_inf_norm": 0.04182207426784191,
+            "step_norm": 0.06
+          },
+          {
+            "gap_hartree": 0.001838062932105089,
+            "iteration": 6,
+            "seam_gradient_inf_norm": 0.018168915284804535,
+            "step_norm": 0.06
+          },
+          {
+            "gap_hartree": 0.0009472649499198127,
+            "iteration": 7,
+            "seam_gradient_inf_norm": 0.01456962743779003,
+            "step_norm": 0.051423839942210524
+          },
+          {
+            "gap_hartree": 0.0010143883745303839,
+            "iteration": 8,
+            "seam_gradient_inf_norm": 0.012667698741972834,
+            "step_norm": 0.06
+          },
+          {
+            "gap_hartree": 0.00103522186697802,
+            "iteration": 9,
+            "seam_gradient_inf_norm": 0.01160881724038192,
+            "step_norm": 0.03
+          },
+          {
+            "gap_hartree": 0.0008747071811114893,
+            "iteration": 10,
+            "seam_gradient_inf_norm": 0.011799109783459178,
+            "step_norm": 0.06
+          },
+          {
+            "gap_hartree": 0.0006576894188707882,
+            "iteration": 11,
+            "seam_gradient_inf_norm": 0.009292404390173455,
+            "step_norm": 0.06
+          },
+          {
+            "gap_hartree": 0.0003903217681653359,
+            "iteration": 12,
+            "seam_gradient_inf_norm": 0.011505464994586505,
+            "step_norm": 0.06
+          },
+          {
+            "gap_hartree": 0.00023011131155925568,
+            "iteration": 13,
+            "seam_gradient_inf_norm": 0.010267585263429909,
+            "step_norm": 0.06
+          },
+          {
+            "gap_hartree": 0.00038477838003281306,
+            "iteration": 14,
+            "seam_gradient_inf_norm": 0.011164004175212102,
+            "step_norm": 0.06
+          },
+          {
+            "gap_hartree": 0.0005119489874569894,
+            "iteration": 15,
+            "seam_gradient_inf_norm": 0.009081717339516836,
+            "step_norm": 0.06
+          },
+          {
+            "gap_hartree": 0.0004627140268897989,
+            "iteration": 16,
+            "seam_gradient_inf_norm": 0.010079744795661994,
+            "step_norm": 0.06
+          },
+          {
+            "gap_hartree": 0.0003006820146485012,
+            "iteration": 17,
+            "seam_gradient_inf_norm": 0.007612812841092508,
+            "step_norm": 0.04675507590549212
+          },
+          {
+            "gap_hartree": 9.442864936382023e-05,
+            "iteration": 18,
+            "seam_gradient_inf_norm": 0.003686933912282736,
+            "step_norm": 0.01806587017420757
+          },
+          {
+            "gap_hartree": 0.0002463246563468857,
+            "iteration": 19,
+            "seam_gradient_inf_norm": 0.0033359700007512226,
+            "step_norm": 0.021995585351406725
+          },
+          {
+            "gap_hartree": 0.00018643426392728202,
+            "iteration": 20,
+            "seam_gradient_inf_norm": 0.002990427361495216,
+            "step_norm": 0.010879112168916846
+          },
+          {
+            "gap_hartree": 4.98268954753911e-05,
+            "iteration": 21,
+            "seam_gradient_inf_norm": 0.0018275930218050263,
+            "step_norm": 0.008460534892830161
+          },
+          {
+            "gap_hartree": 4.98268954753911e-05,
+            "iteration": 22,
+            "seam_gradient_inf_norm": 0.0016112864376378235,
+            "step_norm": 0.0
+          }
+        ]
+      }
+    ],
+    "operator_coupling_finite_difference": {
+      "absolute_residual": 3.025646400089954e-11,
+      "analytic": -0.8181760966706527,
+      "finite_difference": -0.8181760967009092,
+      "step": 1e-06
+    }
+  },
+  "schema": "matrix.fast_tda.molecular_qualification.v1"
+}

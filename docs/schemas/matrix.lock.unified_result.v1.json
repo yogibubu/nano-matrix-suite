@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.unified_result.v1",
+  "title": "Unified LOCK LAM, rotation, spin, hyperfine and field result",
+  "type": "object",
+  "required": ["schema", "contraction", "diagnostics", "fields", "blocks"],
+  "properties": {
+    "schema": {"const": "matrix.lock.unified_result.v1"},
+    "contraction": {"type": "object"},
+    "diagnostics": {"type": "object"},
+    "fields": {
+      "type": "object",
+      "required": ["electric_field_V_cm", "magnetic_field_T"]
+    },
+    "blocks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["two_M", "levels"],
+        "properties": {
+          "two_M": {"type": "integer"},
+          "levels": {"type": "array", "items": {"type": "object"}}
+        }
+      }
+    }
+  }
+}

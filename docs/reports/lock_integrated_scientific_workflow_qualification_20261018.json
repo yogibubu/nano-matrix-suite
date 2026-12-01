@@ -1,0 +1,102 @@
+{
+  "schema": "matrix.lock.integrated_scientific_workflow_qualification.v1",
+  "checks": {
+    "adaptive_polynomial_qualified": true,
+    "adaptive_polynomial_error_below_1e-10": true,
+    "nonpolynomial_falls_back_to_tabulated": true,
+    "tabulated_nodes_reproduced": true,
+    "tabulated_oscillator_projection_hermitian": true,
+    "stage_promoted_to_validation": true,
+    "parameter_registry_extended_without_relabeling": true,
+    "qm_graph_complete": true,
+    "qm_predicates_raise_rank": true,
+    "large_qm_shift_flagged": true,
+    "registered_hierarchy_selects_quartic": true,
+    "resource_plan_ready": true,
+    "resource_plan_selects_dense_and_matrix_free": true,
+    "resource_plan_deterministic": true,
+    "studio_uses_same_promotion_gates": true,
+    "existing_production_engine_qualified": true,
+    "existing_qm_seeded_real_case_qualified": true,
+    "fad_vscf_projection_within_declared_tolerance": true,
+    "fad_eigensolver_residual_below_1e-6_cm-1": true
+  },
+  "passed": true,
+  "adaptive_surface": {
+    "polynomial_degree": 4,
+    "polynomial_maximum_error": 1.7763568394002505e-15,
+    "fallback_representation": "tabulated-linear",
+    "tabulated_node_error": 0.0,
+    "oscillator_hermiticity_error": 0.0
+  },
+  "staged_workflow": {
+    "final_stage": "validate",
+    "promotion_count": 2,
+    "parameter_count_after_refinement": 2
+  },
+  "qm_parameter_graph": {
+    "experimental_rank": 2,
+    "augmented_rank": 3,
+    "rank_gain": 1,
+    "large_shift_count": 1
+  },
+  "model_selection": {
+    "selected": "rigid+quartic",
+    "reason": "minimum held-out and prospective RMS among identifiable physical candidates"
+  },
+  "resource_plan": {
+    "schema": "matrix.lock.resource_plan.v1",
+    "input_contract_sha256": "017629d0fa51546b64c5bc846a6e580b9f5af7339ef254c93d465b98c0a7e6bc",
+    "memory_budget_bytes": 536870912,
+    "requested_workers": 8,
+    "selected_workers": 2,
+    "deterministic_schedule": [
+      "J=70",
+      "J=2"
+    ],
+    "blocks": [
+      {
+        "key": "J=2",
+        "dimension": 50,
+        "roots": 10,
+        "backend": "dense",
+        "reason": "small block or large requested root fraction",
+        "dense_storage_bytes": 40000,
+        "estimated_working_bytes": 40000,
+        "relative_cost": 125000,
+        "reuse_subspace": false,
+        "checkpoint_key": "78f882e576df1b3fea445cf270072c82be592084d6f316078c268cd2f0b8f8a8"
+      },
+      {
+        "key": "J=70",
+        "dimension": 6000,
+        "roots": 40,
+        "backend": "matrix-free",
+        "reason": "partial spectrum with lower Krylov storage cost",
+        "dense_storage_bytes": 576000000,
+        "estimated_working_bytes": 22272000,
+        "relative_cost": 44160000,
+        "reuse_subspace": true,
+        "checkpoint_key": "210fe030a84a4baf1daef7ece4a35836d5860dcce58c847a0d91db908e1d3cfd"
+      }
+    ],
+    "blocked_blocks": [],
+    "ready": true,
+    "resume_policy": "reuse a subspace only when its checkpoint key and block dimensions match"
+  },
+  "studio": {
+    "stage": "refine",
+    "ready_for_next_stage": true,
+    "attention_count": 1
+  },
+  "existing_real_cases": {
+    "compiled_kernel_speedup": 4.0094339622641515,
+    "production_cross_program_cases": 15,
+    "production_real_cases": 4,
+    "qm_seeded_2mf_passed": true,
+    "fad_vscf_effective_fit_error_cm-1": 2.358548416411324,
+    "fad_vscf_effective_fit_tolerance_cm-1": 10.0,
+    "fad_eigen_residual_cm-1": 5.221071067201854e-07,
+    "fad_matrix_dimension": 30447
+  }
+}

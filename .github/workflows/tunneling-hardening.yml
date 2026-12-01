@@ -1,0 +1,40 @@
+name: Tunneling hardening
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "packages/matrix-dvr/**"
+      - "config/**"
+      - "tools/qualification/**"
+
+jobs:
+  hardening:
+    runs-on: ubuntu-latest
+    env:
+      MATRIX_VENV: ${{ github.workspace }}/.venv-tunneling-hardening
+      MATRIX_SOURCE_SKIP_PACKAGES: matrix-gui
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install MATRIX source
+        shell: bash
+        run: |
+          source scripts/matrix_env.sh
+          matrix-set
+          matrix-install-runtime-deps
+      - name: Lint tunneling implementation
+        shell: bash
+        run: |
+          source scripts/matrix_env.sh
+          matrix-set
+          python -m ruff check packages/matrix-dvr/src/matrix_dvr
+      - name: Run focused tests
+        shell: bash
+        run: |
+          source scripts/matrix_env.sh
+          matrix-set
+          python -m pytest -q tests/test_matrix_dvr.py tests/test_matrix_cli.py

@@ -1,0 +1,1998 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.15cm]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+% Resolve figures both when LaTeX is launched beside this source and when the
+% manuscript is compiled from the repository root.
+\graphicspath{{figures/}{docs/papers/lock_jcp/figures/}}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+\hypersetup{colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black}
+
+\newcommand{\LOCK}{\textsc{lock}}
+\newcommand{\MATRIX}{\textsc{matrix}}
+\newcommand{\TRINITY}{\textsc{trinity}}
+\newcommand{\KEYMAKER}{\textsc{keymaker}}
+\newcommand{\MHz}{\,\mathrm{MHz}}
+\newcommand{\cm}{\,\mathrm{cm}^{-1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\title{LOCK: An integrated quantum-chemical and contracted-Hamiltonian approach to high-resolution rovibrational spectroscopy}
+\author{Vincenzo Barone\\\small MATRIX/LOCK working draft for the \textit{Journal of Chemical Physics}}
+\date{October 18, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+High-resolution molecular spectroscopy is commonly divided between accurate,
+high-$J$ treatments of small molecules and quantum-chemistry-led, low-$J$
+models of medium-sized systems.  We introduce \LOCK{} (Large-amplitude and
+Overall-rotation Coupled Kinetics), which connects these regimes within the
+\MATRIX{} suite.  Equilibrium structures, vibrational corrections, potential
+and dipole surfaces, kinetic metrics, and spin tensors enter a common
+Hamiltonian as quantum-chemical predicates with explicit uncertainties.
+Periodic and confined large-amplitude coordinates are represented by a DVR;
+multidimensional vibrational effects are included through an $n$-mode
+expansion and vibrational self-consistent-field contraction.  The resulting
+low-energy functions contract rotation, centrifugal distortion, spin,
+hyperfine, field, and transition-moment operators once and are then reused
+throughout prediction and nonlinear refinement.  Permutation--inversion
+symmetry, overlap-based state tracking, analytic Hellmann--Feynman derivatives,
+and dense or matrix-free block diagonalization make the treatment applicable
+to congested high-$J$ spectra.  The same model supports two distinct stages:
+rapid exploration of assignments, active coordinates, and operator sensitivity,
+followed by a converged global refinement with higher-level QM predicates and
+independent validation data.
+
+The approach is examined across complementary regimes.  For 17,894
+2-methylfuran transitions through $J=70$, LOCK reproduces published BELGI
+frequencies with a 0.468~kHz RMS difference, below their tabulation resolution.
+A 124-parameter CH$_3$SH calculation treats 27,279 components through $J=61$
+and remains full rank.  A two-rotor refinement of
+2,5-dimethylthiophene reaches a 1.353~kHz excluded-set RMS; these lines were
+subsequently inspected and are not presented as a pristine external test.  For
+non-torsional proton transfer in malonaldehyde, the selected octic
+Watson/eighth-order reduced-axis model gives 0.06070~MHz in-range holdout and
+0.43179~MHz prospective RMS at $J=51$--60.  Open-shell tests include a direct
+HO$_2$ hyperfine prediction with 0.072878~MHz RMS and native reproduction of
+3148 CH$_3$O catalog frequencies and intensities.  Geometry-dependent WMS-Rot
+cases further show when relaxed kinetic metrics and multidimensional torsional
+couplings are required.  A concise input and the KEYMAKER/LOCK-Studio front end
+make the integrated QC-to-spectrum workflow usable without manual construction
+of the coupled Hamiltonian, while complete numerical evidence is retained for
+expert audit.
+\end{abstract}
+
+\section{Introduction}
+
+The effective Hamiltonian is the central computational object of rotational
+spectroscopy.  For a semi-rigid closed-shell molecule, a Watson Hamiltonian and
+a modest centrifugal expansion often provide a compact and highly accurate
+description.  The situation changes when a low-frequency coordinate tunnels
+between equivalent structures, when an unpaired electron couples to rotation
+and nuclear spins, or when nearby electronic and vibronic states interact.
+Each added interaction enlarges the basis and, more seriously, introduces a
+new convention for angular momentum, parity, tensor normalization, and state
+assignment.  A collection of independent specialist programs can fit such
+spectra, but the transfer of levels, assignments, or contracted wavefunctions
+between programs becomes a major source of ambiguity.
+
+This specialization has also produced a practical size--excitation divide.
+For small molecules, accurate potential-energy surfaces and variational or
+high-order effective Hamiltonians support extensive spectra at high $J$.
+For medium-sized molecules, quantum chemistry can now provide accurate
+equilibrium structures, vibrational corrections, dipoles, and useful
+large-amplitude surfaces, while spectroscopic applications often remain
+restricted to low $J$ and separate semirigid models.  The resulting gap is
+methodological as well as computational: increasing molecular size and
+increasing rotational excitation are rarely handled by one traceable model.
+
+The hydroxyl and hydroperoxyl radicals illustrate the field-free difficulty.
+The $X\,{}^2\Pi$ spectrum of OH combines rotation, spin--orbit,
+$\Lambda$-doubling, and hyperfine structure, and has been analyzed globally
+across isotopologues and vibrational states.\cite{Drouin2013}  HO$_2$ is an
+asymmetric-top doublet in which anisotropic spin--rotation and proton
+hyperfine terms are already required for a microwave-level description.
+Chance \textit{et al.} reported far-infrared measurements and fitted constants
+that provide a stringent low-$N$ check.\cite{Chance1995}  Large-amplitude
+motion adds another layer: a torsional or inversion wavefunction changes both
+the effective rotational metric and every coordinate-dependent spin or dipole
+tensor.
+
+Recent measurements of the acetyl radical make the need for a unified treatment
+particularly explicit.  Coudert \textit{et al.} identified an electron
+spin--torsion term in CH$_3$CO and reduced millimeter-wave residuals from
+$2.27\MHz$ to $0.35\MHz$ when it was included.\cite{Coudert2025}  This
+interaction contains the momentum of the large-amplitude coordinate itself,
+so it cannot be represented faithfully by attaching a constant spin tensor to
+an otherwise independent torsional calculation.  Renner--Teller systems pose
+an analogous challenge for bending and electronic angular momenta.  The CCN
+radical, for example, was analyzed with an effective Hamiltonian in which the
+Renner--Teller interaction was treated explicitly rather than only through a
+low-order perturbative correction.\cite{Allen2000}
+
+This paper describes \LOCK{}, a single contracted-Hamiltonian framework for
+these problems.  The design follows the same principle used in the MORPHEUS
+structural-refinement workflow: numerical choices, physical assumptions, and
+diagnostic evidence are separate and are all made auditable.  A calculation
+therefore records the primitive representation, retained contracted space,
+operator conventions, eigensolver, fit variables, covariance, and validation
+criteria.  The user interface remains concise; the complete model is preserved
+in machine-readable artifacts.
+
+The broader objective is to join quantum chemistry and spectroscopic
+refinement in one traceable model.  ORACLE supplies molecular and
+permutation--inversion symmetry, SMITH constructs coordinates and kinetic
+metrics, LINK evaluates or imports electronic-structure surfaces, MORPHEUS
+supplies structural information across isotopologues, and LOCK contracts these
+quantities into the operators used in prediction and fitting.  A refined
+coefficient therefore retains a declared connection to a geometry, potential,
+metric, tensor, or structural constraint.  Its displacement from the
+quantum-chemical predicate can be interpreted dynamically when the associated
+Jacobian direction is identifiable.  Rank-deficient combinations remain
+explicitly labeled as predicate-regularized and are not assigned an individual
+structural interpretation.
+The target regime includes both ends of the size--excitation divide.  The
+quantum-chemical side of \MATRIX{} supplies geometries and vibrational
+corrections of useful spectroscopic accuracy for medium-sized molecules;
+LOCK supplies contracted rovibrational, spin, and hyperfine operators whose
+block structure and compiled kernels remain usable at high $J$.  Common
+artifacts carry the molecular information between these stages, and
+\KEYMAKER{} can open LOCK-Studio with the corresponding model already
+assembled.  Specialist choices remain inspectable, while a routine user can
+run prediction, assignment, refinement, and validation through the guided
+interface.
+
+The intended workflow also separates exploration from quantitative
+refinement.  Early analysis must be inexpensive enough to compare conformers,
+coordinates, assignments, and Hamiltonian families, and its output is a model
+hypothesis with an uncertainty estimate.  A final fit instead requires
+converged bases, a justified operator hierarchy, high-$J$ coverage, and
+validation on lines excluded from optimization.  LOCK uses the same state,
+symmetry, surface, and predicate representation in both stages, so that an
+exploratory calculation can be promoted to a production refinement without
+rewriting the molecular model or changing program conventions.
+
+\subsection{Relation to established spectroscopy methods}
+
+Several mature programs define important limits of the present work.
+SPFIT/SPCAT provides effective-Hamiltonian fitting and catalog prediction with
+spin interactions; XIAM, ERHAM, BELGI, and RAM36 provide efficient and highly
+developed internal-rotation models; PGOPHER covers broad effective spectral
+simulation; and TROVE addresses general variational nuclear motion in isolated
+electronic states.\cite{Pickett1991,Groner2012,Western2017,Yurchenko2007}
+LOCK uses these programs as numerical and physical references.  Comparisons
+are made only after the basis, operator convention, and fitted observable have
+been matched; parser interoperability is never taken as Hamiltonian
+equivalence.
+
+The distinction is the connection between molecular information and the
+spectroscopic Hamiltonian.  WMS-Rot supplies a transparent browser treatment
+of rigid and one- or two-coordinate torsion--rotation problems.  LOCK retains
+that geometry-dependent kinetic description and extends it to confined
+coordinates, general permutation--inversion symmetry, VSCF/$n$-mode
+contraction, spin and hyperfine interactions, intensities, and global high-$J$
+refinement.  TROVE has the broader full-dimensional nuclear-motion scope;
+LOCK instead targets a contracted description in which a few large-amplitude
+coordinates and dense rotational structure must remain directly connected to
+quantum-chemical predictions.  A detailed program-scope comparison and the
+precise numerical cross checks are given in the Supporting Information.
+
+\section{Theory and integrated molecular model}
+
+\subsection{Large-amplitude basis and contraction}
+
+For one to four large-amplitude coordinates $\bm q$, \LOCK{} starts from
+\begin{equation}
+ \hat H_{\rm LAM}=
+ \sum_{\mu\nu}\hat p_\mu F_{\mu\nu}(\bm q)\hat p_\nu
+ +V(\bm q)+V_{\rm geom}(\bm q),
+ \label{eq:hlam}
+\end{equation}
+where $F$ is the reduced inverse-mass tensor and $V_{\rm geom}$ is an optional
+geometric-potential term associated with the chosen flat DVR measure.  Periodic
+coordinates use a Fourier DVR; confined coordinates use a uniform-grid
+derivative representation.  The Fourier construction follows the standard
+spectral-DVR principle, in which the momentum operator is diagonal in the
+plane-wave basis.\cite{ColbertMiller1992}  The primitive problem is solved once
+and a matrix $U$ of low-energy eigenvectors is retained.  Any scalar, vector,
+or Cartesian tensor surface $A(\bm q)$ then enters subsequent Hamiltonians as
+\begin{equation}
+ A^{\rm c}=U^\dagger A(\bm q)U.
+ \label{eq:contract}
+\end{equation}
+This common contraction is essential: rotational metrics, dipoles, centrifugal
+constants, and spin tensors are averaged with the same phase-consistent LAM
+wavefunctions.
+
+For each periodic coordinate with molecular symmetry order $n_\mu$,
+translations by $2\pi/n_\mu$ are diagonalized jointly inside degenerate
+subspaces.  The resulting direct-product sector label and any declared
+nuclear-spin statistical weight remain attached to each contracted state.
+Complete degenerate manifolds are retained at the contraction boundary.  The
+retained dimension, energy cutoff, and parent weights are output data rather
+than hidden convergence settings.
+
+\subsection{Overall rotation and centrifugal distortion}
+
+The contracted rotation--LAM block for total rotational angular momentum $N$
+is written
+\begin{equation}
+ \hat H_N=\hat H_{\rm LAM}
+ +\sum_a L_a^{\rm c}\hat N_a
+ +\frac{1}{2}\sum_{ab}Q_{ab}^{\rm c}
+     (\hat N_a\hat N_b+\hat N_b\hat N_a)
+ +\sum_k D_k^{\rm c}\hat O_k^{(4)}
+ +\sum_l H_l^{\rm c}\hat O_l^{(6)}
+ +\sum_m L_m^{\rm c}\hat O_m^{(8)}.
+ \label{eq:lamrot}
+\end{equation}
+The linear and quadratic matrices contain the usual $\rho$ coupling and the
+coordinate-dependent rotational metric.  The last three sums are Watson
+quartic, sextic, and octic operators in either the A or S reduction.  The same native rotor
+implementation is used for rigid and LAM-contracted calculations, avoiding a
+change of sign or representation convention at the contraction boundary.
+
+\subsection{Electron and nuclear spin}
+
+The spin Hamiltonian currently used after rotational contraction is
+\begin{align}
+ \hat H_{\rm spin}={}&
+ \hat{\bm N}\cdot\bm\epsilon\cdot\hat{\bm S}
+ +\hat{\bm S}\cdot\bm D\cdot\hat{\bm S}
+ +\sum_i a_{F,i}\hat{\bm I}_i\cdot\hat{\bm S}
+ +\sum_i\hat{\bm I}_i\cdot\bm T_i\cdot\hat{\bm S}
+ \nonumber\\
+ &+\sum_{i:I_i\ge 1}\hat{\bm I}_i\cdot\bm\chi_i\cdot\hat{\bm I}_i
+ +\sum_{i<j}\left[c_{ij}\hat{\bm I}_i\cdot\hat{\bm I}_j
+ +\hat{\bm I}_i\cdot\bm d_{ij}\cdot\hat{\bm I}_j\right].
+ \label{eq:spin}
+\end{align}
+Here $\bm\epsilon$ is the full electron spin--rotation tensor, $\bm D$ is the
+traceless zero-field-splitting tensor, $a_F$ and $\bm T$ are electron--nuclear
+contact and dipolar terms, $\bm\chi$ is the nuclear electric-quadrupole tensor,
+and $c_{ij}$ and $\bm d_{ij}$ are isotropic and anisotropic nuclear spin--spin
+couplings.  All rank-two Cartesian tensors are converted to spherical
+components with one internal convention and evaluated by Wigner algebra.  The
+nuclear basis follows the declared coupling chain
+$(((J+I_1)+I_2)+\cdots)\to F$ and retains multiplicities when the same final
+$I$ occurs by different intermediate paths.  Therefore an arbitrary number of
+quadrupolar nuclei does not require molecule-specific recoupling code.
+
+Each tensor in Eq.~(\ref{eq:spin}) may be constant or supplied as a LAM surface.
+In the latter case Eq.~(\ref{eq:contract}) produces state-diagonal and
+state-off-diagonal spin couplings.  This is the mechanism used for general
+LAM-dependent hyperfine interactions.  Momentum-dependent spin--torsion terms
+are represented directly as
+\begin{equation}
+ \hat H_{S\mathrm{-LAM}}=\frac12\sum_{\mu\alpha}
+ \{e_{\mu\alpha}(\bm q),\hat p_\mu\}\hat S_\alpha,
+ \label{eq:spinlam}
+\end{equation}
+where every coefficient may be a constant or a DVR surface.  The contracted
+operator is recoupled as a rank-one body tensor in the same $F$ blocks as
+Eq.~(\ref{eq:spin}); it therefore supports one to four LAM coordinates without a
+molecule-specific matrix representation.
+
+The molecular-symmetry layer accepts a finite permutation--inversion group
+through its multiplication table, conjugacy classes, complex character table,
+irrep dimensions, and the permutation cycles of each equivalent-nucleus set.
+Character projectors generate symmetry-adapted bases for multidimensional as
+well as one-dimensional irreducible representations.  Direct products provide
+operator selection rules, while the permutation characters
+$\prod_c(2I+1)$ yield nuclear-spin statistical weights automatically.  The
+earlier torsional-sector contract remains the optimized Abelian path for scalar
+LAM blocks, while the general projector is active in the common variational
+rovibronic solver.
+For several nuclear groups, the operation matrices of the individual
+product-spin spaces are combined by Kronecker products. Diagonalizing each
+character projector gives explicit orthonormal spin functions, including
+repeated irreps; a one-member group represents an inequivalent nucleus without
+a separate code path.
+
+\subsection{ORACLE-derived permutation--inversion actions}
+\label{sec:oracle-pi}
+
+For rigid cyclic internal rotors on acyclic single bonds, ORACLE constructs
+the permutation--inversion (PI) extension of the equilibrium point group
+directly from the nuclear identities, labelled molecular graph, and Cartesian
+geometry. Each candidate top is separated by removing a graph bridge. A
+rotation through exactly $2\pi/n$ is admitted when it induces a unique
+nucleus-preserving permutation of the complete top and preserves every
+labelled graph edge. The default geometric certification tolerance is
+$10^{-5}$~\AA. Closure of these cycles together with the retained point-group
+operations determines the finite group, including top-exchange conjugation
+relations, without prescribing a molecular-group name or a direct-product
+structure. Isotopic substitution restricts the admissible permutations.
+
+For a top that is not rigidly cyclic at equilibrium, a complete labelled scan
+provides a second certification route. Anchored graph automorphisms propose
+nucleus-preserving permutations; a candidate is retained only if proper
+alignment gives a unique match at every grid point and the induced grid action
+is a constant cyclic translation of one coordinate. The search is bounded
+explicitly and reports exhaustion rather than a partial group. The resulting
+contract distinguishes rigid-geometry certification from scan-translation
+certification and records the scan fingerprint. Neither route changes atomic
+positions or infers the energetic accessibility of a permutation.
+
+ORACLE publishes the generators, inversion bits, atom permutations, directed
+rotor axes, geometric residuals, and operation products through a versioned
+contract in the shared chemical layer of \MATRIX{}. The same contract is
+available to all tools as a Python object or a serialized JSON payload.
+SMITH supplies the internal coordinates; their values place the scan
+geometries on the DVR grid. The surface artifact retains the PI action in the
+same grid ordering and Cartesian embedding used to construct its kinetic
+metric, so the spectral calculation is independent of the original scan
+files.
+
+Let $X_q$ contain the mass-centred Cartesian coordinates at grid point $q$,
+stored as row vectors. For $g=(p,s)$, with inversion bit $s$, define
+$gX_q=(-1)^sX_q[p^{-1}]$. The induced grid permutation $T_g$ and proper
+compensating rotation $C_g(q)$ satisfy
+\begin{equation}
+ gX_q C_g(q)=X_{T_g(q)},\qquad
+ C_{gh}(q)=C_h(q)C_g\bigl(T_h(q)\bigr).
+ \label{eq:oracle-pi-cocycle}
+\end{equation}
+Labelled-distance searches followed by mass-weighted proper alignment
+determine these actions for the generators. Generator products construct the
+remaining operations, which are checked against both the group relations
+and the sampled geometries. This construction preserves the distinction
+between a PI operation and its action on internal and overall rotational
+coordinates.\cite{Mellor2019}
+
+The resulting action on the retained LAM--rotation basis is
+\begin{equation}
+ [U_g^{(J)}]_{mK,nK'}=
+ \sum_q v_m^*\bigl(T_g(q)\bigr)
+ W^{(J)}_{KK'}\bigl(C_g(q)\bigr)v_n(q),
+ \label{eq:oracle-pi-contraction}
+\end{equation}
+where $W^{(J)}$ is the rotational anti-representation appropriate to the
+body-fixed basis. Equation~(\ref{eq:oracle-pi-contraction}) accommodates a
+coordinate-dependent compensating rotation without assuming a separate
+LAM and rotational tensor-product action. Irreducible characters follow
+from simultaneous diagonalization of the finite class algebra, with checks
+on character orthogonality and integer dimensions. \LOCK{} checks closure of
+the retained space and Hamiltonian invariance before applying the character
+projectors. The automatic scan route retains a common Cartesian embedding
+for differentiation; the PI operators are evaluated in that same embedding.
+
+A coordinate-dependent change of body frame is represented at the discrete
+operator level, consistently with the gauge description of molecular
+rotation--internal-motion coupling.\cite{Littlejohn1997}
+For $X'_q=X_q S_q$, let $\mathcal W_J=\bigoplus_q W^{(J)}(S_q)$.
+The transformed Hamiltonian, symmetry action, and retained basis satisfy
+\begin{equation}
+ H'_J=\mathcal W_J H_J\mathcal W_J^\dagger,\quad
+ U'_g=\mathcal W_J U_g\mathcal W_J^\dagger,\quad
+ B'_J=\mathcal W_J B_J.
+ \label{eq:discrete-frame-transport}
+\end{equation}
+Hence $B_J'{}^\dagger H'_J B'_J=B_J^\dagger H_J B_J$ at finite grid size and
+finite contraction. Coefficient tensors remain in a reference embedding, and
+the stored rotation field transports wavefunctions and the PI cocycle. This
+construction does not assume a discrete product rule, nor project the
+transported functions back onto an unchanged scalar LAM subspace. Kabsch
+alignment is implemented through this transport after differentiation in the
+reference embedding.
+
+\subsection{Automatic nonperiodic \texorpdfstring{$Q_{im}$}{Qim} workflow}
+
+For a certified index-one transition state, SMITH diagonalizes the
+mass-weighted Cartesian Hessian and selects its unique negative-curvature
+eigenvector $\bm e_{im}$.  With $\bm d=M^{-1/2}\bm e_{im}$ and
+$\bm d^T M\bm d=1$, the rectilinear coordinate is
+\begin{equation}
+ Q_{im}=\bm e_{im}^T M^{1/2}(\bm x-\bm x_{\rm TS}),\qquad
+ \bm x(Q_{im})=\bm x_{\rm TS}+Q_{im}\bm d+\sum_a c_a\bm t_a .
+ \label{eq:qim-coordinate}
+\end{equation}
+The coordinate unit is \AA$\sqrt{\mathrm{amu}}$ and the Cartesian direction
+has unit $\mathrm{amu}^{-1/2}$.  The transverse vectors $\bm t_a$ are
+orthonormal in the mass metric and exclude the $Q_{im}$ direction together
+with all linearly independent translations and rotations.  ORACLE's
+Cartesian operations determine the one-dimensional symmetry character of
+the isolated unstable mode.  Periodic coordinates and saddles with more than
+one significant negative curvature fail at this interface.
+
+LINK minimizes the energy over the coefficients $c_a$ at fixed $Q_{im}$.
+The grid point nearest the saddle is optimized first; positive and negative
+branches then continue independently outwards.  A bounded L-BFGS-B step uses
+the analytic projected Cartesian gradient with its explicit
+bohr-to-\AA{} conversion.  Each converged point is written atomically to a
+checkpoint, so an interrupted branch resumes without recalculating completed
+electronic-structure points.  The same resident evaluation can supply the
+molecular dipole and its covariance.
+
+Because Eq.~(\ref{eq:qim-coordinate}) is mass normalized, LOCK derives the
+constant kinetic coefficient rather than accepting it as input,
+\begin{equation}
+ -\frac{\hbar^2}{2\,\mathrm{amu}\,\text{\AA}^{2}}
+ \frac{\partial^2}{\partial Q_{im}^2},\qquad
+ \frac{\hbar^2}{2\,\mathrm{amu}\,\text{\AA}^{2}h}
+ =505379.009010\ \mathrm{MHz}.
+ \label{eq:qim-kinetic}
+\end{equation}
+The relaxed geometries determine the pointwise rotational tensors, while the
+rotation--$Q_{im}$ momentum and induced geometric-scalar terms remain zero in
+this declared rectilinear model.  Isotopic substitution rebuilds
+$M^{-1/2}\bm e_{im}$, repeats the constrained relaxation, and constructs a
+separate rotational metric and LOCK solution under the same numerical policy.
+KEYMAKER performs this LINK--SMITH--LOCK handoff directly from the certified
+transition-state artifact and writes both the path record and the
+ready-to-solve surface. Regression tests exercise the complete in-memory
+handoff, including rigid-mode removal, two-branch convergence, checkpoint
+creation, dipole transfer, automatic kinetic assembly, and correlated
+surface-uncertainty construction.
+
+\subsection{QC-to-fit $n$-mode representation and VSCF contraction}
+
+The nonperiodic workflow uses one electronic model consistently for every
+transverse relaxation, Hessian, and anharmonic increment.  When an accurate
+electronic correction is available only along the reaction path, LOCK uses the
+declared composite surface
+\begin{equation}
+ V(s,\bm q)=V_{\rm HL}(s,\bm 0)
+ +\left[V_{\rm LL}(s,\bm q)-V_{\rm LL}(s,\bm 0)\right],
+ \label{eq:composite-path-pes}
+\end{equation}
+so that the high-level barrier does not introduce transverse forces or
+curvatures from a different model.  A calculation is rejected when displaced
+energies and local harmonic curvatures do not refer to the same lower-level
+surface.  At the saddle, transverse modes are ordered once.  Maximum-overlap
+transport proceeds from the saddle towards one well; ORACLE's well-exchange
+operation generates and phase-matches the opposite branch.  This avoids
+isolated label exchanges at near-degenerate crossings.
+
+For dimensionless local coordinates $q_i$, the sampled correction is expanded
+as
+\begin{equation}
+ \Delta V(s,\bm q)=\sum_i V_i^{(1)}(s,q_i)
+ +\sum_{i<j}V_{ij}^{(2)}(s,q_i,q_j)+\cdots,
+ \label{eq:nmode-expansion}
+\end{equation}
+with the pure pair increment
+\begin{equation}
+ V_{ij}^{(2)}=V(s,q_i,q_j)-V(s,q_i,0)-V(s,0,q_j)+V(s,0,0).
+ \label{eq:nmode-pair}
+\end{equation}
+Every retained pair polynomial contains positive powers of both coordinates
+and therefore vanishes on either one-mode axis.  Symmetry-related samples are
+averaged using the ORACLE coordinate action before fitting.  Polynomial degree
+is limited by numerical rank, and the artifact stores the RMS and maximum
+point error at every path image.
+
+Modes retained explicitly with the tunneling coordinate form the active set
+$\bm q_A$.  The remaining selected modes are contracted together by
+VSCF,\cite{Bowman1986}
+\begin{equation}
+ \Phi_{\rm VSCF}(\bm q_C; s,\bm q_A)
+ =\prod_{c\in C}\phi_c(q_c; s,\bm q_A),\qquad
+ \hat f_c[\{\phi_d\}_{d\ne c}]\phi_c=\epsilon_c\phi_c,
+ \label{eq:vscf-product}
+\end{equation}
+where each modal Fock operator contains its one-mode Hamiltonian, all sampled
+active--contracted interactions, and mean fields from contracted--contracted
+pairs.  Iteration continues until the modal projectors converge.  At each
+diagonalization the state with maximum overlap with the preceding physical
+modal is followed; the lowest eigenvalue of a finite polynomial basis is not
+used as the sole assignment criterion because an unphysical edge state can
+otherwise be selected.  The
+effective active correction is
+\begin{equation}
+ \Delta V_{\rm eff}(s,\bm q_A)=
+ E_{\rm VSCF}(s,\bm q_A)-E_{\rm VSCF}(s,\bm 0),
+ \label{eq:vscf-effective}
+\end{equation}
+while $E_{\rm VSCF}(s,\bm 0)$ supplies the path-dependent zero-point
+correction.  A rank-complete polynomial projection transfers
+$\Delta V_{\rm eff}$ to the active LOCK basis.  LOCK rejects the contraction
+when its declared maximum projection error is exceeded.  First and second
+modal moments define displaced and scaled Gaussian link functions; the full
+Duschinsky rotation retains mixing between neighboring path images.
+
+The resulting QC values enter the spectral fit as fixed quantities, Gaussian
+priors, or predicates with an explicit model-discrepancy covariance.  The
+experimental and predicate rows are whitened together, but their chi-square
+contributions are reported separately.  Singular vectors of the experimental
+Jacobian determine which refined combinations support a structural or
+dynamical interpretation.  This QC-to-fit chain is shared by torsional and
+non-torsional problems, including the malonaldehyde application below.
+
+The QC calculation and the spectroscopic refinement have deliberately
+different accuracy targets.  For a multidimensional tunneling problem, the
+ab initio result is accepted when the splitting has the correct physical
+scale, its sign and state ordering are stable, and its uncertainty interval is
+converged with respect to the path grid, modal basis, and retained $n$-mode
+increments.  Agreement within a few megahertz is not imposed on a tractable
+reduced surface when the omitted-mode uncertainty is larger.  Experimental
+lines may then refine only identifiable Hamiltonian combinations within the
+declared QC model-discrepancy covariance.  Additional modes or operators are
+retained only when they improve an independent validation block by more than
+the numerical uncertainty and preserve a well-conditioned identifiable
+subspace.  Thus a small line residual cannot retrospectively validate an
+unconverged QC surface, and the experimental splitting is never used as a
+target while choosing the VSCF contraction.
+
+Table~\ref{tab:qc-accuracy-envelope} states the accuracy envelope used to set
+initial predicate widths.  These are method- and regime-dependent validation
+targets, rather than universal error bars.  Composite equilibrium structures
+with vibrational corrections can support 0.1--0.2\% rotational constants,
+whereas routine triple-$\zeta$ DFT calculations are more commonly in the
+0.5--1\% range.\cite{Barone2023Rotational,Tasinato2022HFO}
+High-level quartic centrifugal constants often agree within a few percent for
+semirigid molecules; the 0.3--2.6\% range obtained for the composite HFO-1123
+calculation illustrates the favorable regime.\cite{Tasinato2022HFO}  A 1\%
+relative width is therefore not adopted generally: small constants, flexible
+molecules, and incomplete LAM Hamiltonians require componentwise absolute
+floors and substantially wider predicates.  The large $\delta_K$ displacement
+in the DMTP example below is an explicit diagnostic of this limitation.
+For dipoles, broad benchmarks give regularized RMS relative errors of about
+4--6\% for good hybrid and double-hybrid functionals, so a generic 1\% claim
+would be unsupported.\cite{Hait2018Dipoles}  Because line strength is
+quadratic in the transition dipole, the corresponding intensity uncertainty
+is at least twice the fractional dipole uncertainty before population and
+wavefunction errors are included.
+
+\begin{table}[t]
+\centering\small
+\caption{Starting QC accuracy envelope for predicate construction.  Every
+entry is replaced by a system-specific convergence or benchmark estimate when
+available.  Relative criteria are not used for a component close to zero.}
+\label{tab:qc-accuracy-envelope}
+\begin{tabular}{lll}
+\toprule
+Quantity & Qualified high-level target & Routine/flexible default\\
+\midrule
+Ground-state rotational constants & 0.1--0.2\% & 0.5--1\%\\
+Quartic centrifugal constants & 1--5\% & 10--30\% plus absolute floor\\
+Dipole components & 4--6\% or 0.05--0.15 D & same absolute floor\\
+Rotational line strengths & 8--12\% minimum & propagated covariance\\
+Converged tunneling splitting & 20--25\% & hierarchy-derived width\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Electric and magnetic fields}
+
+Field-free hyperfine levels $|\alpha F M_F\rangle$ are promoted to explicit
+$M_F$ blocks.  For collinear laboratory fields,
+\begin{equation}
+ \hat H_{\rm field}=
+ -E_z\hat\mu^{(1)}_0+B_z\hat m^{(1)}_0
+ +g_{\rm eff}\mu_B B_z M_F.
+ \label{eq:field}
+\end{equation}
+Reduced electric and magnetic matrix elements are converted to laboratory-frame
+matrix elements with a $3j$ coefficient.  Diagonalization, rather than a
+perturbative shift, treats level repulsion and state mixing.  The calculation
+can therefore generate $q=-1,0,+1$ polarized transition strengths between the
+field-dressed eigenvectors.
+
+\subsection{Contracted multi-electronic models}
+
+Electronic and vibronic basis functions are represented in a parity-adapted
+Hund-case-(a) basis labeled by $\Lambda$, $\Sigma$, $\Omega$, $J$, and parity.
+For a basis function $i$, the diagonal model is
+\begin{equation}
+ E_i(J)=T_i+A_i\Lambda_i\Sigma_i
+ +B_i[J(J+1)-\Omega_i^2]
+ -D_i[J(J+1)-\Omega_i^2]^2.
+ \label{eq:casea}
+\end{equation}
+Off-diagonal terms are typed as spin--orbit, $\Lambda$-doubling,
+Renner--Teller, Coriolis, or user-defined effective interactions.  Their
+$J$ dependence may be constant, proportional to $J(J+1)$, or use a case-(a)
+ladder factor.  This compact form does not attempt to replace a full
+variational electronic-structure treatment.  It provides an auditable
+contracted layer for interacting manifolds and for fitting experimentally
+determined effective constants.
+
+For explicit LAM--electronic angular coupling, \LOCK{} instead uses the common
+basis $|v_{\rm LAM}\rangle|e\rangle|SM_S\rangle|JK\rangle$ and constructs
+\begin{equation}
+ \hat H=\hat H_{\rm vibronic}+
+ \sum_{ab}G_{ab}\hat R_a\hat R_b+
+ \hat{\bm L}\cdot\bm A\cdot\hat{\bm S}+
+ \hat{\bm l}\cdot\bm E\cdot\hat{\bm S},\qquad
+ \hat{\bm R}=\hat{\bm J}-\hat{\bm L}-\hat{\bm l}-\hat{\bm S}.
+ \label{eq:variational}
+\end{equation}
+The matrix-valued Jahn--Teller or Renner--Teller surface and derivative
+couplings are contracted before Eq.~(\ref{eq:variational}) is assembled.
+Spin--orbit, Coriolis, spin uncoupling, and spin--LAM terms are therefore
+diagonalized in one space.  A unitary case-(a)/case-(b) transformation is
+available for interpretation rather than imposed during the solve.
+Contracted internal hyperfine matrices and three Cartesian dipole operators
+are lifted into the same product space.  Finite-group character projectors
+reduce each $J$ block by irrep before diagonalization; nuclear-spin weights and
+dipole direct-product rules are then attached to the resulting eigenvectors.
+
+\section{Transition moments and intensities}
+
+The field-free electric-dipole line strength is evaluated from the actual
+mixed eigenvectors.  A body-fixed dipole surface is first contracted in the
+LAM basis; rotational and spin recoupling then produce a reduced matrix
+$\langle \alpha F\Vert\mu^{(1)}\Vert\alpha'F'\rangle$.  No parent-state
+intensity is assigned after diagonalization.  Consequently intensity borrowing
+from hyperfine, LAM, polyad, or electronic mixing is retained.
+
+For multi-electronic models, explicit body-frame transition moments connect
+contracted basis functions.  Case-(a) H\"onl--London amplitudes are generated
+with
+\begin{equation}
+ (-1)^{J-\Omega}\sqrt{(2J+1)(2J'+1)}
+ \begin{pmatrix}J&1&J'\\-\Omega&p&\Omega'\end{pmatrix}
+ \mu_p,
+ \label{eq:honllondon}
+\end{equation}
+and transformed by the eigenvectors in both blocks.  In external fields, the
+same reduced moments are resolved into spherical laboratory polarizations.
+
+At temperature $T$, the reported absorption weight is proportional to
+\begin{equation}
+ I_{lu}(T)\propto S_{lu}\,\nu_{lu}
+ \left[1-\exp\left(-\frac{h\nu_{lu}}{k_BT}\right)\right]
+ \frac{g_l\exp[-(E_l-E_0)/k_BT]}{Q(T)}.
+ \label{eq:intensity}
+\end{equation}
+Degeneracies are included once at the level appropriate to the block
+representation.  The output contains the unnormalized line strength, thermal
+weight, relative intensity, polarization when applicable, and lower and upper
+assignments.
+
+\section{Fitting, assignment, and uncertainty}
+
+\subsection{Weighted nonlinear least squares}
+
+For assigned frequencies $\nu_i^{\rm obs}$ and standard uncertainties
+$\sigma_i$, \LOCK{} minimizes
+\begin{equation}
+ \chi^2(\bm p)=\sum_i
+ \left[\frac{\nu_i^{\rm calc}(\bm p)-\nu_i^{\rm obs}}{\sigma_i}\right]^2,
+ \label{eq:lsq}
+\end{equation}
+with optional soft-$L_1$, Huber, Cauchy, or arctangent losses.  Bounds and
+parameter scales are part of the request.  The implementation uses the trust
+region reflective algorithm supplied by SciPy.\cite{Virtanen2020}
+
+The assigned state is defined relative to the starting model.  At every trial
+point, eigenvectors within each conserved block are matched to the reference
+vectors by maximizing the total squared overlap.  A linear assignment step
+therefore follows the state through an avoided crossing instead of silently
+replacing it by the state occupying the same energy-order index.
+
+\subsection{Hamiltonian derivatives}
+
+For a linear Hamiltonian parameter $p_k$, the derivative of an eigenvalue is
+\begin{equation}
+ \frac{\partial E_n}{\partial p_k}=
+ \langle\psi_n|\frac{\partial H}{\partial p_k}|\psi_n\rangle.
+ \label{eq:hf}
+\end{equation}
+LOCK constructs $\partial H/\partial p_k$ at the Hamiltonian level and evaluates
+Eq.~(\ref{eq:hf}) in batches.  When a parameter also changes the contracted
+LAM basis, \LOCK{} adds the analytic response of the retained vectors.  If
+$C$ and $D$ contain retained and discarded primitive eigenvectors, respectively,
+the first-order response is
+\begin{equation}
+ \frac{\partial C}{\partial p_k}=
+ D\,\frac{D^\dagger(\partial H_{\rm LAM}/\partial p_k)C}
+ {\varepsilon_C-\varepsilon_D},
+ \label{eq:contracted-response}
+\end{equation}
+with the energy denominator applied elementwise.  The derivative of every
+projected operator includes both $C^\dagger(\partial H/\partial p_k)C$ and the
+two response terms containing $\partial C/\partial p_k$.  A transition
+derivative is the difference of
+the upper- and lower-state derivatives.  This avoids residual-level finite
+differences, their step-size dependence, and repeated diagonalizations.  The
+same route is used for rigid-rotor, hyperfine, contracted rovibronic, and
+field-dressed models.
+
+The covariance estimate is
+\begin{equation}
+ C=s^2(J^T J)^+,
+ \qquad s^2=\chi^2/(N_{\rm obs}-N_{\rm par}),
+ \label{eq:covariance}
+\end{equation}
+when the number of degrees of freedom is positive.  \LOCK{} reports the
+pseudoinverse explicitly, numerical rank, singular values, parameter standard
+errors, correlations, and predictive line uncertainties.  A small RMS without
+full data rank is therefore not presented as a determined spectroscopic model.
+
+The global fitter combines electronic or vibrational states and isotopologues
+in one residual vector.  Parameters may be shared directly or related by
+Dunham reduced-mass scaling; theoretical values can be fixed, used as Gaussian
+priors, or entered as pseudo-observations.  Experimental covariance blocks are
+whitened before optimization.  Rows declared as validation data never enter
+the fit and receive separately propagated prediction intervals and empirical
+coverage statistics.
+
+For a QM-derived LAM surface, uncertainty propagation acts on the joint
+parameter vector containing potential, dipole-surface, and fitted Hamiltonian
+coefficients.  Correlated samples are generated from the supplied positive
+semidefinite covariance with a recorded random seed, and every sample is sent
+through the same production LOCK callback used for the central calculation.
+The resulting artifact reports observable means, standard deviations,
+percentiles, and the complete observable covariance.  For $Q_{im}$ paths,
+subtracting the minimum-energy reference is performed at the covariance level,
+which introduces the shared reference-energy correlations rather than treating
+the grid uncertainties as independent.  Pointwise $3\times3$ dipole
+covariances are carried into the same surface-parameter distribution.
+
+\section{Numerical strategy}
+
+\subsection{Exploration and quantitative refinement}
+
+LOCK exposes two levels of calculation with different scientific purposes.
+The exploratory level starts from the smallest defensible set of QM data:
+equilibrium geometry and vibrational corrections, a sparse LAM surface when
+needed, predicted dipoles or spin tensors, and a preliminary line assignment.
+Automatic symmetry and coordinate construction, low-dimensional DVR solves,
+state-overlap diagnostics, and Jacobian sensitivity identify the active
+coordinates, resolvable parameter combinations, and missing interactions.
+Its stopping criterion is model discrimination and assignment stability,
+rather than the minimum attainable residual.
+
+The accurate-fit level is entered only after this model has passed those
+diagnostics.  It replaces provisional quantities with the best available QM
+geometry, vibrational corrections, and multidimensional surfaces; converges
+the DVR contraction and rotational range; activates complete symmetry-allowed
+operator families; and performs a global weighted fit with explicit QM
+predicates.  Deterministic holdout and prospective high-$J$ sets measure
+interpolation and extrapolation separately.  Checkpoints retain the accepted
+state mapping and parameter scaling, allowing the calculation to resume from
+the last accepted solution as the data or Hamiltonian are enlarged.  The two
+levels therefore share a physical model and differ in resolution, evidence,
+and acceptance criteria.
+
+This separation is implemented as a content-addressed project rather than as
+an informal change of input.  Promotion from exploration requires a selected
+coordinate model, complete symmetry action, stable state registry, qualified
+surface, and complete parameter mapping.  Promotion from refinement to
+validation additionally requires numerical convergence, full augmented rank,
+an untouched holdout set, and physical-parameter guards.  State identities
+cannot change between stages; parameter and assignment registries may only be
+extended while preserving all existing entries.  Thus a more complete model
+continues the accepted calculation instead of reconstructing its assignments
+from the beginning.
+
+\subsection{Solvers, derivatives, and uncertainty}
+
+The computational design follows directly from the contraction in
+Eq.~(\ref{eq:contract}).  Coordinate-dependent scalar, vector, and tensor
+surfaces are transformed to the same retained LAM basis, preserving their
+relative phases and intensity interference.  Subsequent angular-momentum
+expansions therefore act on a compact internal space.  Independent symmetry
+and angular-momentum blocks are solved concurrently; dense diagonalization is
+used for small blocks and an iterative matrix-free action for larger blocks.
+A compiled C++17 kernel evaluates repeated Wigner contractions, Hamiltonian
+assembly, and sparse Hellmann--Feynman derivatives.  On the recorded sparse
+derivative workload it is 6.50 times faster than the reference Python path,
+with a maximum discrepancy of $2.78\times10^{-17}$.
+
+Nonlinear refinement minimizes the weighted experimental residuals together
+with any declared quantum-chemical predicates.  Analytic Hamiltonian
+derivatives are combined with maximum-overlap tracking inside each symmetry
+sector.  Accepted steps update the reference subspaces; rejected trial steps
+do not alter state identity.  The reported covariance uses the rank-revealing
+singular-value decomposition of the scaled Jacobian.  Consequently a fitted
+coefficient is interpreted structurally only when its experimental direction
+is identifiable; unresolved combinations remain explicitly
+predicate-regularized.
+
+Each theoretical predicate is also retained as an edge in a parameter graph
+from the originating QM quantity, through its transformation and Hamiltonian
+operator, to the fitted value.  The report gives the displacement in units of
+the correlated theoretical uncertainty and evaluates the ranks of the
+experimental and predicate-augmented Jacobians separately.  A parameter can
+therefore be labeled experiment-informed, prior-dominated, or unresolved
+without inferring its information source from the final standard error alone.
+
+All molecular inputs and results carry units, conventions, source identities,
+and uncertainty information.  This record supports exact restarts and
+separates physical-model changes from numerical changes.  The public interface
+reduces these choices to a concise \texttt{matrix lock} input, while
+KEYMAKER/LOCK-Studio prepares and inspects the same model graphically.  Command
+syntax, artifact schemas, backend crossover measurements, and exhaustive
+operator-level checks are reported in the Supporting Information because they
+support reproducibility rather than the scientific argument of the main text.
+
+\section{Results}
+
+\subsection{Numerical validation}
+
+The test hierarchy begins below the molecular examples.  Exact angular-momentum
+limits test isotropic spin--rotation energies; Cartesian tensor rotations test
+spectral covariance; three-nucleus calculations test coupling-order invariance
+of both energies and total intensity; and three equivalent spin-one-half nuclei
+recover two $I=1/2$ multiplets and one $I=3/2$ multiplet, spanning all eight
+product functions.  Python and compiled assembly paths must give the same
+eigenvalues.  Every dense block is checked for Hermiticity before
+diagonalization.
+
+The sparse Hellmann--Feynman benchmark used 32 derivative operators, 20
+nonzero diagonal elements per operator, a basis of 256, and 128 eigenstates.
+On the recorded Apple arm64 host, the Python and C++ results differed by only
+$2.78\times10^{-17}$; median times were 0.02161 and 0.003324 s, respectively,
+for a speedup of 6.50.  This number characterizes the stated sparse workload
+and is not used as a correctness gate on other machines.
+
+The integrated workflow was subjected to a separate 19-check qualification.
+For an exactly representable test surface, adaptive selection recovered the
+degree-four polynomial with a maximum error of
+$1.78\times10^{-15}\cm$.  A nonpolynomial two-dimensional surface failed the
+declared polynomial tolerance, was therefore retained on its tensor grid,
+reproduced every sampled value exactly, and yielded oscillator-basis matrices
+Hermitian to machine precision.  The staged project completed both promotions
+without changing its state registry; extending the parameter registry from
+the rigid to the quartic model preserved the original parameter identity.  In
+a deliberately rank-deficient three-parameter example, two experimental
+directions had rank 2 and the QM predicate raised the augmented rank to 3,
+while correctly flagging a four-standard-deviation theoretical displacement.
+
+Under a 512 MiB memory limit, the same resource planner selected dense
+diagonalization for a 50-dimensional block and a matrix-free action for a
+6000-dimensional, 184-term block, limited concurrency to two workers, and
+reproduced the complete plan and checkpoint keys byte for byte.  The compiled
+factorized kernel in the independent production qualification was 4.01 times
+faster than its Python counterpart, with 15 cross-program cases and four real
+molecular cases passing.  As a larger numerical stress test, the existing
+formic-acid-dimer VSCF calculation used a matrix dimension of 30447; its
+effective-surface projection error was $2.359cm$ against a declared
+$10\cm$ tolerance and its maximum eigenpair residual was
+$5.22\times10^{-7}\cm$.  This last calculation qualifies the numerical
+contraction only; it is not used here as a validated prediction of the dimer
+spectrum.
+
+The subsequent reference-scope qualification retains all 19 gates and adds
+two distinct numerical boundaries.  First, the exact $G_{36}$ action is now
+transformed into the primitive two-rotor grid, contracted with the production
+DVR eigenvectors, and combined with the $|J,K\rangle$ action before block
+diagonalization.  The $J=0,1$ qualification resolves all nine irreducible
+species with a maximum Hermiticity defect of
+$1.94\times10^{-13}\MHz$.  The body-fixed dipole components transform as
+$A_2A_1$, $A_1A_2$, and $A_2A_2$ for $a$, $b$, and $c$, respectively, so
+transition selection follows directly from the same character table.  The
+public Endres \textit{et al.} assigned-line table has now been normalized as
+6830 observed components through $J=70$, with individual uncertainties, all
+four torsional species, blend identities, and a frozen train/validation/test
+partition.  The native ERHAM expansion now fits all components with an RMS of
+$0.70616\MHz$, compared with $0.71364\MHz$ for the published expanded ERHAM
+catalog.  Thus the data-provenance and measurement-level equivalence tests are
+both closed for this model and dataset.
+
+Second, SMITH now represents a two- to four-dimensional nonperiodic manifold
+by its Cartesian geometries, energy tensor, and full coordinate-dependent
+kinetic metric.  LOCK interpolates the entire metric, including off-diagonal
+elements, into the product DVR.  A curvature-weighted soft-mode criterion
+selects transverse coordinates and records both eigenvalues and scores.  On a
+two-dimensional numerical fixture the metric remains positive definite and
+the maximum eigenpair residual is $5.40\times10^{-8}\MHz$.  A molecular test
+then used all 117 points of the available DCOOH--HCOOH formic-acid-dimer grid,
+with the double-proton-transfer coordinate and soft transverse mode 2.  Its
+full metric is positive definite, but the successive product-DVR splittings
+do not converge and the boundary probability remains excessive.  The
+automatic gate therefore rejects the splitting.  This establishes both the
+multidimensional numerical contract and a reproducible domain-sufficiency
+test without promoting an unconverged molecular value.
+
+\subsection{High-$J$ internal rotation and QM-seeded refinement}
+
+Three executable examples separate interoperability from Hamiltonian identity.
+In the rigid limit, twelve common LOCK and WMS-Rot transitions agree within
+$3.64\times10^{-11}\MHz$; an actual SPFIT run recovers the synthetic $A$, $B$,
+and $C$ constants with zero printed residual. For internal rotation, the
+distributed acetone examples of XIAM 2.5E and ERHAM V16g-R3 are compiled and
+reproduced, while LOCK maps the low-order XIAM constants onto a two-dimensional
+DVR. XIAM, ERHAM, and LOCK higher-order parameters are not identified with one
+another. This example checks the common rigid limit, external-program
+reproducibility, Hermiticity, and serial/parallel equality.
+
+The third example uses measured 2-methylfuran transitions and the
+B3LYP/aug-cc-pVTZ constants and torsional scan reported by Bruckhuisen
+\textit{et al.}\cite{Bruckhuisen2022} A 16-parameter model refines the
+rotational tensor, $F$, $\rho$, $V_3$, $V_6$, and all nine higher-order
+torsion--rotation terms listed in the Supporting Information against 39 lines; every fourth
+source-order line is reserved, giving a 14-line holdout. The training RMS falls
+from $213.626$ to $0.818\MHz$ and the holdout RMS from $414.078$ to
+$2.000\MHz$. Both data and augmented Jacobians have rank 16. Boundary contacts
+and the residual above measurement accuracy diagnose the remaining convention
+and truncation differences from the 21-parameter BELGI-C$_s$ analysis. On the
+recorded Apple arm64 run, four workers accelerate a $J=0\ldots35$ prediction
+by 1.30-fold,
+with zero serial/parallel energy difference at printed precision.
+
+A complete rho-axis qualification then uses all 17,894 assigned
+2-methylfuran transitions through $J=70$ and 21 active parameters.  The
+contracted $K$ solver obtains an observed-line RMS of $0.108845\MHz$, has
+numerical rank 21, and leaves no residual above $1\MHz$.  Recomputing every
+transition from the frozen parameter artifact changes a frequency by at most
+$1.42\times10^{-7}\MHz$. A paired-ladder avoided-crossing audit removes four
+exchanged high-$J$ E-doublet assignments. An unregularized full-rank
+continuation with one refreshed analytic Jacobian and two reused-Jacobian steps
+gives a LOCK--BELGI calculated-frequency RMS of $0.000468\MHz$. The LOCK and
+published BELGI frequencies give respectively $0.108824$ and $0.108823\MHz$
+against experiment. Because both columns used to reconstruct the published
+BELGI frequencies are printed to 1 kHz, this establishes equivalence at the
+resolution of the available data.
+As an independent state-identity check, direct overlap tracking between two
+fitted parameter points was applied to the $J=68$--70 blocks.  The mean squared
+overlap in the selected clusters is 0.9810 and the subset differential decreases from $0.5453$ to
+$0.4781\MHz$.  The remaining difference shows why local overlaps complement,
+rather than replace, the global transition-network ladder optimization needed
+at avoided crossings.
+
+The higher-order rho-axis implementation is table driven. Each term is
+identified by the RAM36 indices $(k,n,p,q,r,s,t)$ and assembled as the
+Hermitian half-sum of an ordered monomial and its adjoint. This representation
+supports arbitrary momentum order and cosine or sine torsional harmonics while
+rejecting time-reversal-odd terms before Hamiltonian assembly. Representative
+$J^2$, $p_\alpha^2$, $p_\alpha J_a$, $J^2\cos(3\alpha)$,
+$p_\alpha^3J_a$, and $p_\alpha J_b\sin(3\alpha)$ terms pass Hermiticity and
+reverse-order tests; an injected $J^2$ term also gives the analytic
+$cJ(J+1)$ shift in the contracted solver.
+
+The registry was then exercised on the complete public 2019 CH$_3$SH RAM36
+model. All 124 printed coefficients were parsed into 184 monomials, checked
+against $C_s(ab)$ symmetry, and evaluated for 27,279 transition components
+through $J=61$. Cached operator powers reduce assembly time by a factor of
+1.99, while four concurrent $J$ workers reduce the representative solve time
+by a factor of 2.67 with zero energy difference. Per-$J$ state retention gives
+a further factor of 1.34 and agrees with constant retention within
+$1.5\times10^{-7}\MHz$. Primitive-basis compiled derivative kernels give an
+additional factor of 12.12 over the reference
+derivative path. The rounded printed constants give fixed-parameter RMS
+differences of $1.373\MHz$ for unblended MW transitions and $12.265\MHz$ for
+unblended FIR transitions. A full-rank 124-parameter refinement against the
+distributed calculated frequencies reduces the independent MW/FIR RMS values
+to $0.129/0.126\MHz$ and the 20\% held-out RMS to $0.117\MHz$, below the
+$0.35\MHz$ qualification criterion.
+The complete fixed-parameter replay takes 59.25 s on the recorded Apple arm64
+host, compared with 70.11 s before adaptive retention.  A one-sided basis
+audit finds the Fourier cutoff converged to $8.2\times10^{-7}\MHz$ through
+$J=61$.  The 15-state torsional contraction is instead part of the finite
+RAM36 effective-model definition: changing it exposes material shifts or
+spurious high-order roots.  In the difficult $J=37$--39 subset, parameter-point
+overlap tracking has mean squared overlap 0.9763 in the selected clusters and changes the RMS only from
+$0.314402$ to $0.314356\MHz$, excluding state identity as the source of the
+remaining global differential.
+
+An independent two-LAM acetone workflow starts from CCSD(T)-F12 rotational
+constants and a two-dimensional torsional surface, then refines 35 ERHAM lines
+while withholding nine. A rank screen retains the off-diagonal $D_{ab}$
+response and rejects $D_{ac}$, $D_{bc}$, and a second sine--sine torsional
+coefficient for this ground-torsional-state subset. The holdout RMS changes
+from $1268.665$ to $1169.965\MHz$. This result qualifies the QM-to-fit route
+and exposes the information missing from the small subset; it is not presented
+as a competitive acetone fit.
+
+\subsubsection{Two-LAM refinement of 2,5-dimethylthiophene}
+
+We next applied the native two-LAM solver to 2,5-dimethylthiophene (DMTP),
+which has two equivalent methyl internal rotors. The starting potential and
+geometric and kinetic tensors were derived from the converged points of a
+B3LYP/6-311++G(d,p) torsional scan, with the permutation--inversion action
+constrained by the molecular geometry. The $9\times9$ scan contains only four
+symmetry-inequivalent orbits; in particular, it aliases third- and sixth-order
+torsional harmonics. We therefore fitted only the three independent
+group-invariant Fourier fields resolved by this grid and do not interpret the
+fit as a measurement of an independent sixth harmonic.
+
+The comparison uses the 157 included transitions in Supplementary Table S5 of
+Van, Stahl, and Nguyen.\cite{Van2015DMTP} All torsional components of a given
+rotational transition were assigned together either to a training set (130
+lines) or to a held-out set (27 lines). No observed frequency was used to
+assign a torsional sector or track a state. The five Watson A-reduction
+quartic parameters were initialized from the calculated MP2/6-311++G(d,p)
+values in Table S6(a) of the same supporting information. A common 2 kHz
+weighting scale was used because individual line uncertainties are not
+reported. The QM predicate widths are declared model-discrepancy assumptions,
+not calibrated uncertainties in the electronic-structure calculation.
+The resulting changes for the initial 16-parameter model, before inclusion
+of higher-order torsion--rotation terms, are summarized in
+Table~\ref{tab:dmtp-qm-fit}.
+
+\begin{table}[t]
+\centering\small
+\caption{QM-initial and initial 16-parameter DMTP fit values, preceding the
+higher-order torsion--rotation calculation. $A_R$, $B_R$, and $C_R$ are
+the principal rotational metric at the QM potential minimum. $F$ is reported
+as its grid-averaged diagonal and off-diagonal element. The $\rho$ rows give
+grid and component RMS amplitudes in the common principal frame. The
+$c_{\phi_i}$ are coefficients of the normalized invariant Fourier fields
+defined in the text. The last row is a derived one-top barrier component, not
+an additional fit parameter. Changes are relative to the QM initial value.}
+\label{tab:dmtp-qm-fit}
+\begin{tabular}{lrrrr}
+\toprule
+Parameter & Unit & QM initial & Initial fit & Change (\%)\\
+\midrule
+$A_R(q_{\min})$ & MHz & 4940.1272 & 4963.6656 & $+0.48$\\
+$B_R(q_{\min})$ & MHz & 1729.9576 & 1747.0822 & $+0.99$\\
+$C_R(q_{\min})$ & MHz & 1302.0103 & 1313.2657 & $+0.86$\\
+$\langle F_{11},F_{22}\rangle$ & MHz & 163119.33 & 159448.73 & $-2.25$\\
+$\langle F_{12}\rangle$ & MHz & $-4667.7466$ & $-4895.8803$ & $+4.89$\\
+RMS $\rho_a$ & 1 & 0.0297634 & 0.0301418 & $+1.27$\\
+RMS $\rho_b$ & 1 & 0.00300816 & 0.00316181 & $+5.11$\\
+RMS $\rho_c$ & 1 & 0.000547367 & 0.000546176 & $-0.22$\\
+$c_{\phi_1}$ & cm$^{-1}$ & $-1.12919$ & $-1.24494$ & $+10.25$\\
+$c_{\phi_2}$ & cm$^{-1}$ & $-1.17162$ & $-1.10447$ & $-5.73$\\
+$c_{\phi_3}$ & cm$^{-1}$ & $-132.71607$ & $-115.84621$ & $-12.71$\\
+$\Delta_J$ & kHz & 0.0630 & 0.065761 & $+4.38$\\
+$\Delta_{JK}$ & kHz & 0.1710 & 0.137947 & $-19.33$\\
+$\Delta_K$ & kHz & 0.8030 & 0.892312 & $+11.12$\\
+$\delta_J$ & kHz & 0.01710 & 0.017685 & $+3.42$\\
+\textbf{$\delta_K$} & \textbf{kHz} & \textbf{0.0390} & \textbf{0.221029} & \textbf{$+466.74$}\\
+Derived $V_3=-2c_{\phi_3}$ & cm$^{-1}$ & 265.432 & 231.692 & $-12.71$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For this initial model, the training and held-out RMS values are $2.814$ and
+$3.543$ kHz, respectively. Calibration to all 157 transitions gives $2.914$
+kHz, with a maximum absolute residual of $11.056$ kHz. For context, the
+unweighted RMS computed from the 157 rounded $\nu_{\rm obs}-\nu_{\rm calc}$
+entries printed for XIAM in Table S5 is $1.748$ kHz. This is distinct from
+the degrees-of-freedom-adjusted fit standard deviation in the publication.
+
+The published XIAM model also includes three higher-order internal-rotation
+distortion terms. We added the molecule-independent operator family
+\begin{equation}
+ H_{\pi^2\mathrm{rot}}=\sum_{B\in\{J^2,J_a^2,J_b^2-J_c^2\}}
+ D_B\left\{\sum_{\mu}(p_\mu-\boldsymbol{\rho}_\mu\!\cdot\!\mathbf J)^2,B\right\},
+ \label{eq:dmtp-pi2}
+\end{equation}
+which is available to the general one- to four-coordinate \LOCK{} solver.
+The XIAM and \LOCK{} coefficient conventions have not been established as
+numerically identical. With these operators, the 157-line \LOCK{} calibration
+has $1.730$ kHz RMS, compared with $1.748$ kHz for the rounded XIAM table;
+this all-line \LOCK{} optimization stopped at its evaluation limit, and the
+$0.017$ kHz difference is smaller than the precision implied by the rounded
+reference residuals. It is therefore not a claim of superior accuracy.
+
+Separately, an SVD-whitened fit whose predicate widths were selected by
+five-fold internal cross-validation on the 130 training lines reached its
+stopping criterion. Its RMS is $1.809$ kHz on those lines and $1.353$ kHz
+on the 27 excluded components. The published XIAM residuals have $1.298$ kHz
+RMS on those 27 components, but its parameters were fitted to all 157 lines.
+The excluded components belong to only eight rotational transitions. A
+descriptive bootstrap that resamples whole transitions gives a 95\% interval
+of $[-0.099,0.257]$ kHz for the \LOCK{} minus XIAM RMS difference; this
+interval includes zero and is not an independent model-selection test. The
+27 components have also been inspected during model development, so they
+cannot be reused as a pristine validation set for a new operator. The source
+study reports unresolved small splittings of approximately 10 kHz in some
+(00) and (01) lines. We therefore stop this molecular qualification without
+introducing a line-specific or otherwise unsupported correction.
+
+In the initial 16-parameter model, the largest parameter displacement is the
+$\delta_K$ quartic constant:
+$0.0390\rightarrow0.2210$ kHz, a $466.7\%$ increase. With the declared
+100\% relative QM predicate width, the fitted displacement is 4.67 predicate
+widths. This is a substantial correction and must not be described as a small
+refinement of the MP2 value. It shows that this parameter is absorbing
+significant spectral discrepancy in the present model. Correlations with
+omitted higher-order torsion--rotation operators or limitations of the
+torsional surface are possible explanations, but this fit alone does not
+separate them or establish a precise experimental $\delta_K$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\linewidth]{dmtp_qm_to_fit_shifts.pdf}
+\caption{Relative displacement from the QM initial values in the initial
+16-parameter DMTP refinement.  Panel (a) resolves the ordinary parameter
+changes; blue and orange denote positive and negative changes.  Panel (b)
+uses a separate scale for $\delta_K$, whose $466.7\%$ displacement would
+otherwise obscure the remaining parameters.  The split scale is explicit and
+does not imply comparable parameter uncertainties.}
+\label{fig:dmtp-qm-shifts}
+\end{figure}
+
+For the initial 16-parameter model, numerical convergence is tighter than the
+spectroscopic residual: increasing
+the contraction from 49 to 81 LAM functions per sector changes included
+frequencies by at most $125.4$ Hz; increasing each DVR grid from 45 to 51
+points changes them by at most $0.14$ Hz. Recontracting the LAM basis at the
+fitted potential and kinetic parameters changes the 81-function frequencies
+by at most $0.30$ Hz. The directional relative error of the analytic Jacobian
+is below $2.3\times10^{-8}$. The remaining mismatch is therefore not explained
+by the tested grid or contraction errors.
+
+The analytic multi-LAM response constructs independent parameter columns in
+parallel and evaluates their Hellmann--Feynman diagonals as one compiled batch
+per $J$. On the recorded Apple arm64 host, four workers reduce a representative
+two-coordinate, ten-parameter Jacobian from 0.299 to 0.211 s (1.42-fold), with
+zero serial--parallel difference. In the current complete $J\le70$ RAM
+benchmark with all 21 derivative columns, four workers reduce the solve from
+50.966 to 30.951 s (1.65-fold), with zero serial--parallel energy and
+derivative differences.  The compiled/fallback relative derivative error at
+$J=20$ is $9.32\times10^{-13}$ and the Hermiticity defect is zero at printed
+precision.
+
+The product-symmetry test uses two coupled threefold rotors.  Kinetic,
+potential, and rotational cross terms produce all nine $C_3\otimes C_3$
+sectors.  Contracting anisotropic electron spin--rotation, zero-field
+splitting, one quadrupolar and one spin-one-half nucleus, electron--nuclear and
+nuclear--nuclear tensors gives 48 retained hyperfine levels and 688 nonzero
+lines.  The maximum Hermiticity defect is $2.73\times10^{-11}\MHz$.
+
+The ORACLE--SMITH--\LOCK{} PI path was qualified independently with synthetic
+rigid-top geometries. A methyl rotor with a planar OH frame yields a
+six-element PI group from an equilibrium $C_s$ structure. A staggered
+two-top geometry yields a 36-element group with irreducible dimensions
+$1,1,1,1,2,2,2,2,4$; the construction receives neither this order nor a
+group label. Additional checks cover isotopic symmetry breaking, complex
+$C_3$ characters, all six native rotational conventions, and the covariance
+of the coupled action under coordinate-dependent changes of body frame.
+The largest matrix-element covariance residual is
+$4.01\times10^{-15}$. For the one-top model on a 15-point DVR grid, the
+complete $J=0,1,2$ spectra obtained with and without PI block decomposition
+differ by at most $1.05\times10^{-7}\MHz$, or
+$2.03\times10^{-15}$ relative to the corresponding spectral scale.
+The automatic-coordinate check also permutes the input scan rows before
+constructing the surface. These are algebraic and numerical consistency
+checks, distinct from comparisons with experimental spectra; their
+machine-readable record is distributed with the validation artifacts.
+
+A further test uses two methyl tops attached to a noncollinear frame. The
+geometry-derived order-36 action includes top exchange. On a $9\times9$ DVR
+grid, the kinetic model includes $F_{12}$ and both rotation--torsion couplings.
+An independent primitive-grid construction of
+$\sum_{\mu\nu}Q_\mu^\dagger F_{\mu\nu}Q_\nu+\sum_{ab}J_a R_{ab}J_b+V$,
+where $Q_\mu=p_\mu-\sum_a\rho_{a\mu}J_a$, agrees with the complete production
+spectra for $J=0,1,2$ to $3.54\times10^{-8}\MHz$ (maximum relative error
+$3.79\times10^{-15}$). A coordinate-dependent frame field gives the same
+projected spectra for contractions retaining 9 and 81 LAM functions. For the
+lowest nine $J=1$ levels, increasing the grid from $15\times15$ to
+$21\times21$ at 25 retained functions changes energies by at most
+$9.26\times10^{-9}\MHz$; increasing the contraction from 25 to 81 functions
+on the $9\times9$ grid changes them by $4.63\times10^{-4}\MHz$.
+A smooth, nonrigid top scan separately tests recovery of the cyclic
+permutation when the equilibrium rigid-cycle test fails.
+
+On this workload, batched Cartesian metric contractions are approximately
+30 times faster than the equivalent pointwise Python loop, with maximum
+tensor discrepancy $1.43\times10^{-14}$. Replacing a dense diagonal
+multiplication by row scaling reduces the contraction cost by about 1.7.
+Two workers accelerate the tested three-$J$ workload by about 1.3 with identical
+energies. These measurements retain the compiled C++ Hamiltonian assembler
+and report kernel timings separately from total solver timings.
+
+\subsection{\texorpdfstring{HO$_2$}{HO2} spectra and fits}
+
+Six measured components of the $1_{01}\leftarrow0_{00}$ transition reported by
+Chance \textit{et al.}\cite{Chance1995} were calculated directly from their
+fitted rotational, distortion, spin--rotation, and proton hyperfine constants.
+No parameter was adjusted by \LOCK{} in this prediction.  The RMS deviation is
+$0.072878\MHz$ and the maximum absolute deviation is below $0.20\MHz$.
+
+A second test fits the complete 34-line Saito subset distributed in the JPL
+HO$_2$ spectral-analysis archive.\cite{Saito1977}  The fit exercises the same
+general parameter-path mechanism used for other radicals and yields an RMS
+residual of $0.141066\MHz$ when $B$, $C$, five quartic constants, and eight
+spin/hyperfine constants are varied.  This independent comparison with the JPL
+SPFIT/SPCAT archive has no $4\sigma$ outliers; propagated intervals cover
+94.1\% of the observations at $2\sigma$ and all observations at $3\sigma$.
+
+\subsection{Rotational tunneling archive}
+
+The public rotational-tunneling archive associated with DOI
+\href{https://doi.org/10.5281/zenodo.23365308}{10.5281/zenodo.23365308} supplies
+the scan and molecular data used for a full data-path test.  A compact frozen
+fixture is built from that archive with file identities and provenance.  In a
+synthetic recovery experiment based on the archived surface, 89 assigned
+transitions determine independent scales for $V$, $F$, $\rho$, and $R$.  All
+four scales are recovered within $3\times10^{-8}$ of unity and the final RMS is
+approximately $2.2\times10^{-7}\MHz$.  The very small residual is expected for
+a self-consistency recovery; its role is to detect data-layout, contraction,
+assignment, or derivative regressions rather than to measure experimental
+accuracy.
+
+The same archive also defines four chemically distinct validation regimes for
+the geometry-dependent principal-axis-method (PAM) Hamiltonian implemented in
+WMS-Rot.\cite{LazzariBaroneRotTun2026}  Their role in the present work is
+summarized in Table~\ref{tab:wms-lock-cases}.  Trans-methoxyacetaldehyde tests
+a single threefold methyl rotor: with the unmodified quantum-chemical surface,
+the frozen-axis and complete rigid-top models give 16.3 and 29.1~kHz RMS,
+whereas relaxation along the scan gives 182.3~kHz.  Refitting the barrier from
+870.01 to 815.89~cm$^{-1}$ lowers the latter value to 8.66~kHz, but this is an
+in-sample, model-dependent effective barrier.  Vinylsulfur pentafluoride tests
+a fourfold heavy internal rotor; for its eight measured component differences,
+successive frozen, rigid-metric, and relaxed-path descriptions give 1.579,
+0.598, and 0.225~MHz RMS.  Phenyl acetate requires two coupled coordinates.
+An additive surface can reproduce its 36.40881~GHz A gap but misses the
+33.533~GHz E gap by 1.35--1.38~GHz; a coupled three-amplitude surface recovers
+both gaps, although the sparse data leave one amplitude nonunique.
+Finally, the two OH torsions of 1,3-propanediol produce conformer-dependent
+chiral tunneling gaps of 5.42284 and 39.22430~MHz.  A correlated surface
+recovers both, while the additive candidate gives 6.58386 and 60.398955~MHz
+and fails the declared harmonic-overlap assignment criterion.
+
+\begin{table}[t]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\caption{Geometry-dependent tunneling cases transferred from the WMS-Rot
+rotational-tunneling study to the LOCK validation hierarchy.  The reported
+numbers are the archived WMS-Rot results; they are retained as external
+reference data rather than relabeled as native LOCK fits.}
+\label{tab:wms-lock-cases}
+\begin{tabular}{L{3.0cm}L{2.7cm}L{4.1cm}L{5.2cm}}
+\toprule
+System & Coordinates & Diagnostic & Consequence for LOCK\\
+\midrule
+trans-Methoxy\-acetaldehyde & one $C_3$ methyl torsion & 16.3/29.1/182.3~kHz for frozen/rigid/relaxed models; 8.66~kHz after barrier refinement & Keep metric and potential provenance separate and label effective fitted barriers\\
+Vinylsulfur pentafluoride & one fourfold SF$_5$ torsion & 1.579/0.598/0.225~MHz across the same hierarchy & Support arbitrary periodicity and coordinate-dependent inertia, rather than a methyl-only model\\
+Phenyl acetate & coupled phenyl and methyl torsions & additive surface misses the E gap by 1.35--1.38~GHz & Retain multidimensional potential couplings and report underdetermined surface directions\\
+1,3-Propanediol & two coupled OH torsions & additive gaps 6.58386/60.398955~MHz versus 5.42284/39.22430~MHz observed & Use overlap-tracked assignments and correlated surfaces for conformer tunneling\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+WMS-Rot and LOCK therefore share the same geometry-derived physical fields:
+the potential $V$, internal kinetic tensor $F$, rotation--LAM coupling $\rho$,
+and rotational tensor $R$.  WMS-Rot is the reduced browser implementation for
+one or two periodic internal rotations and compact selected-gap refinements.
+LOCK consumes the same fields through a versioned interface, then adds general
+periodic and confined DVR coordinates, automatic ORACLE permutation--inversion
+sectors, SMITH coordinate construction, multidimensional contraction,
+VSCF/$n$-mode corrections, spin and hyperfine structure, intensities, and
+global predicate-regularized fits.  Thus the archived WMS-Rot models are
+transparent limiting cases of the LOCK workflow.  Their principal cautions
+remain active in the larger program: a relaxed path defines an induced metric,
+and a small set of splittings cannot uniquely determine a multidimensional
+effective surface.
+
+Figure~\ref{fig:molecular-gallery} collects the molecular systems used across
+the rigid, internal-rotation, non-torsional-tunneling, and open-shell
+qualification layers.  The common rendering emphasizes the chemical breadth
+of the operator and data-path tests; quantitative calculations use the
+geometry stored in each versioned artifact rather than these illustrative
+views.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{lock_molecular_gallery.pdf}
+\caption{Molecular systems studied in the LOCK qualification and the
+geometry-dependent WMS-Rot comparison.  Ball-and-stick views were rendered
+with Jmol 14.32.10\cite{Hanson2010Jmol} from reproducibly embedded
+three-dimensional structures;
+they illustrate connectivity and composition and are not the numerical
+geometries used by the individual Hamiltonians.}
+\label{fig:molecular-gallery}
+\end{figure*}
+
+
+\subsection{Non-torsional tunneling in malonaldehyde}
+
+Malonaldehyde (3-hydroxypropenal) provides a non-torsional proton-transfer
+test.  The starting full-dimensional surface is the CCSD(T)-F12* surface of
+Mizukami, Habershon, and Tew.\cite{Mizukami2014}  Its archived local-channel
+Hamiltonian contains 9360 basis functions and follows the Bowman $Q_{im}$
+construction: a fixed rectilinear mass-scaled imaginary transition-state
+normal coordinate is scanned while the orthogonal normal coordinates are
+relaxed.\cite{WangBowman2008,WangBowman2013}  The multichannel extension
+retains one rectilinear transverse coordinate and contracts the remaining bath.
+The production kinetic operator retains the constant rectilinear masses and
+omits the variable effective mass and VAM of the curved relaxed manifold.  Its order-four DVR splitting is
+$19.052816\cm$, close to the spectroscopically refined $21.583140\cm$ value.
+SMITH now constructs this coordinate automatically from a certified index-one
+saddle and the requested isotopic masses, while ORACLE supplies the molecular
+symmetry actions.  The resulting $C_{2v}$ characters and the unit overlap with
+the archived $Q_{im}$ direction are stored in the coordinate artifact; LOCK
+rejects periodic and index-two inputs at this interface.
+Second-order calculations with 1, 4, 8, and 16 local channels converge from
+$19.224868$ to $19.136496\cm$ and reproduce the archived levels within
+$6\times10^{-11}\cm$.
+
+As a negative control, we also construct the kinetic metric induced on the
+two-dimensional relaxed manifold.  It is strongly coupled, with maximum
+normalized off-diagonal element 0.933, and gives $4.177208\cm$ with 16
+channels and $3.09517(251)\cm$ after geodesic-grid extrapolation.  This is the
+known failure of an MEP arc-length kinetic coordinate for malonaldehyde,
+rather than the production result.\cite{WangBowman2008}  Local phase changes
+alter this diagnostic by less than $4\times10^{-10}\cm$.
+
+The complete geometry-to-spectrum handoff was rerun after introducing the
+general LAM contract.  ORACLE identifies the $C_{2v}$ point group and the
+order-four permutation--inversion action directly from the geometries, while
+SMITH supplies the nonperiodic proton-transfer and transverse-relaxation
+coordinates.  Transferring the potential, coordinate definitions,
+rotational metric, and dipole surface through the general interface changes
+every grid value by exactly zero.  The four source DVR levels are reproduced
+within $9.5\times10^{-11}\cm$, and the constant-mass reassembly within
+$6\times10^{-11}\cm$.  The contracted NPZ model produced
+by this rerun is byte-identical to the previously qualified model.  The
+automatic hierarchy procedure, rerun from the three real fitted candidates,
+again selects the octic Watson plus eighth-order reduced-axis model.  All
+twenty-three numerical, physical-model, and provenance checks are recorded in
+the frozen end-to-end artifact.
+
+The assigned data are the official 2024 CDMS SPFIT line list for the global
+rotation--tunneling analysis of M\"uller \textit{et al.}\cite{Muller2024}
+The production fit contains 3464 training frequencies through $J=50$, 865
+deterministic holdout frequencies within the same range, and 1152 untouched
+prospective frequencies at $J=51$--60.  The hierarchy in
+Fig.~\ref{fig:malon-hierarchy} is selected without using training RMS.  Adding
+the complete octic Watson family to the sextic model lowers both holdout and
+prospective errors.  Adding the eighth-order reduced-axis tunneling terms then
+lowers the prospective RMS from $1.15106$ to $0.43179\MHz$, while the holdout
+RMS changes from $0.05378$ to $0.06070\MHz$.  The resulting 58-parameter
+augmented Jacobian has rank 58; the experimental Jacobian has rank 56, so the
+artifact is explicitly marked predicate-regularized.
+The tunneling origin moves from the $Q_{im}$ value of $571189.043\MHz$
+($19.052816\cm$) to $647046.267\MHz$ ($21.583140\cm$), a 13.28\% change;
+the six state-specific rotational constants move by at most 2.10\%.
+The machine-readable identifiability report distinguishes this statement from
+operator necessity.  Sextic+RAS8 has experimental rank 40/40; octic+RAS6 and
+octic+RAS8 have ranks 55/56 and 56/58, respectively.  Thus both promotions
+pass predictive validation, but one and two linear combinations are stabilized
+by predicates.  The report uses the right-singular projector of the scaled
+experimental Jacobian to classify individual coordinates and records the
+dominant coefficients of each null direction; it does not infer
+identifiability from formal standard errors alone.
+Both null directions are dominated by state-specific octic combinations
+involving $L_{JK}$, $L_{KKJ}$, $L_K$, and $l_3$; the first also has appreciable
+$F_{JKK}$ and $F_{KK}$ reduced-axis character.  They are therefore retained
+and labeled as coupled predicate-regularized directions, rather than being
+misidentified as two individually dispensable constants.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\linewidth]{malonaldehyde_model_hierarchy.pdf}
+\caption{Hierarchical operator selection for the malonaldehyde
+rotation--tunneling fit.  The blue bars are deterministic in-range holdout
+errors, and the orange bars are prospective errors for frequencies at
+$J=51$--60 that were excluded from fitting and reserved for hierarchical
+model selection.  The complete
+octic Watson plus eighth-order reduced-axis model is selected by the declared
+prospective-improvement and holdout guards.}
+\label{fig:malon-hierarchy}
+\end{figure}
+
+Figure~\ref{fig:malon-residuals} shows the remaining extrapolation structure.
+The RMS rises from $0.1349\MHz$ at $J=51$ to $0.7910\MHz$ at $J=60$ and is
+largest for tunneling-changing transitions.  State-0 and state-1 rotational
+families also retain comparable residuals, so the discrepancy is not confined
+to a single tunneling operator.  Extending the same eighth-order polynomial
+fit to $J=55$ worsens the next prospective block, and extension to $J=60$
+produces high-order crossings.  We therefore stop the present model at the
+complete octic/RAS8 level instead of introducing decic terms or a
+molecule-specific correction.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\linewidth]{malonaldehyde_prospective_residuals.pdf}
+\caption{Residual structure for 1152 malonaldehyde frequencies excluded from
+the $J\leq50$ fit.  (a) RMS by upper-state $J$.  (b) RMS after aggregation by
+parent-state family.  The common frequency scale shows the simultaneous
+growth of diagonal rotational and tunneling-changing discrepancies.}
+\label{fig:malon-residuals}
+\end{figure}
+
+\subsection{Three open-shell literature regimes}
+
+The four ground-state OH lines near 18 cm are frozen from the official JPL
+catalog associated with the global analysis of Drouin.\cite{Drouin2013}  They
+form a closed four-edge network among four term values.  With one term value
+fixed as the energy origin, the \LOCK{} fit has rank three and zero residual at
+the $10^{-4}\MHz$ catalog precision.  The complete 3153-line $X\,{}^2\Pi$,
+$v=0,1,2$ catalog is also treated as a 648-state term-value network.  A
+deterministic 502-line holdout gives an RMS residual of
+$7.04\times10^{-5}\MHz$ and 100\% coverage inside the catalog $3\sigma$
+intervals.
+
+For CCN, the measured $\nu_2$ band origin
+$179.598176(67)\cm$ is recovered by the contracted rovibronic fit.  A separate
+two-state calculation uses the reported $\epsilon\omega_2=133.639\cm$ scale and
+agrees exactly with the analytic eigenvalues of the corresponding $2\times2$
+Renner--Teller block.  The two published experimental spin--orbit intervals,
+40.37990 and $35.9977\cm$, are retained as additional level-scale checks; they
+show why the explicit variational treatment is needed.\cite{Allen2000}
+
+The published $^{35}$ClCN constants provide a distinct multi-quadrupole test:
+$B=5970.820(10)\MHz$, $eQq(^{35}\mathrm{Cl})=-83.26(4)\MHz$, and
+$eQq(^{14}\mathrm{N})=-3.60(8)\MHz$.\cite{Cogley1979}  The general sequential
+recoupling code produces five tested $F$ blocks and 603 allowed transitions;
+reversing the order of the two inequivalent nuclei changes the eigenvalues by
+at most $2.8\times10^{-9}\MHz$.  This is an operator and invariance test using
+published constants, rather than a refit of the original line list.
+
+Dimethyl ether tests a different requirement: two separate sets of three
+equivalent protons.  The CDMS prediction contains 45,654 transitions through
+$J=80$, while the public CDS table of the underlying analysis contains 6830
+observed assigned components through $J=70$, with individual uncertainties
+and the AA, EE, EA, and AE torsional species.\cite{Endres2009} Both files were
+audited record by record.  The observed archive is normalized without changing
+frequencies or uncertainties, and rotationally identical torsional components
+share a deterministic prospective data role.  The published ERHAM residuals
+have RMS $0.71364\MHz$ and weighted RMS 5.835; their 1, 2, and $3\sigma$
+coverages are 0.416, 0.592, and 0.684.  These all-data residuals are an external
+reference rather than a blind result, and the undercoverage precludes treating
+the line errors alone as a calibrated predictive distribution.  In the native
+LOCK refinement, the general $B_{kprq}$ expansion and full two-axis Wigner
+projection give a component RMS of $0.70616\MHz$.  The frozen training,
+validation, and test component RMS values are 0.69574, 0.75684, and
+$0.70183\MHz$, respectively.  Intensity-weighted collapse gives 2941 measured
+features with an RMS of $0.16601\MHz$; the weights are frozen at the initial
+model and calculated from its eigenvectors, the 1.302 D $b$-axis dipole, and
+300 K populations rather than
+adjusted to the residuals.  Linearized propagation of the complete fitted
+covariance, including $\rho$ and the rho-axis angle, gives median and 90th
+percentile component uncertainties of 0.00544 and $0.02048\MHz$.
+
+The nonlinear rho-axis Jacobian is analytic.  Independent central differences
+for $\rho$, $\beta$, and $\alpha$ agree within
+$5.4\times10^{-7}\MHz$.  The discrete ERHAM phase rules were checked for all
+ten symmetry codes and both projection signs.  Direct Wang/GETMASK reduction
+splits the AA matrix into four sectors; through $J=80$ its eigenvalues agree
+with dense diagonalization within $7.2\times10^{-7}\MHz$.  At these modest
+matrix dimensions operator assembly dominates and the reduced and dense
+diagonalization timings are comparable.  Vectorizing the two-axis Fourier and
+$B_{kprq}$ assembly and caching immutable rotational registries reduces the
+same-host assembly time by factors 2.61--2.83 for $J=20$--80, while leaving
+the derivative and eigenvalue parity bounds unchanged.
+
+We also tested the non-equivalent-top path with the published
+2,4-dimethylfluorobenzene rho axes, rotational constants, and five torsional
+species.\cite{Khemissi2024}  This is a stringent structural test because the
+two barriers differ by more than an order of magnitude and one top approaches
+the free-rotor limit.  We imported all 885 assigned transitions and their
+published XIAM and BELGI-C$_s$-2Tops residuals directly from Table S5, with a
+checksum-protected parser and a frozen species-stratified split of 709 training
+and 176 validation lines.  The RMS values reconstructed from the rounded
+table entries are 544.135 and 4.557~kHz for XIAM and BELGI, respectively, in
+agreement with the reported 549.1 and 4.5~kHz values.  A sparse native
+combination-difference fit of the training network predicts 145 validation
+lines whose two states belong to the same connected training component, with
+a 4.124~kHz RMS.  The remaining 31 lines join components whose relative
+origins are intentionally undetermined by the training subset and are not
+used in that statistic.  The complete five-species calculation takes
+0.027~s on the reference workstation.
+
+The corresponding physical two-top model is assembled without a
+molecule-specific operator branch.  It includes $V_{31}$, $V_{32}$,
+$F_{12}p_1p_2$, $V_{12}(1-\cos3\alpha_1)(1-\cos3\alpha_2)$, coordinate-dependent
+rotational tensors, $p_\mu^2J_aJ_b$, $p_\mu J_aJ^2$, and the independent
+$p_\mu\{J_a^2,J_b\}/2$ family required by the published $q_K$ and $r_K$
+terms.  The latter also contains $p_\mu J_a^3$ when $a=b$.  A product-DVR
+assembly using the published constants has a Hermiticity defect of
+$1.8\times10^{-12}\MHz$.  The blind network result qualifies the assignments
+and combination differences; it is kept distinct from a claim of parameter
+identity between the LOCK and BELGI Hamiltonians.
+
+For a direct nonlinear test, we retained 81 contracted two-top functions and
+assembled the lowest 200 rovibrational roots independently in the nine exact
+product-symmetry sectors.  At $J=12$, the resulting 201-state window (the last
+degeneracy is kept complete) agrees with full dense diagonalization within
+$1.9\times10^{-8}\MHz$.  A rank-eight fit of all 885 lines, using exact
+responses for the three rotational offsets and parallel finite differences
+for the five nonlinear torsional quantities, reduced the frequency RMS from
+94.896 to 63.712~MHz in 24 Hamiltonian evaluations; the largest residual was
+458.584~MHz.  The minimum tracked-state overlap was 0.9886.  The optimizer had
+not satisfied its convergence criterion at that point, and the result is
+therefore retained as a negative qualification rather than a BELGI-equivalent
+fit.  In particular, this low-order eight-parameter surface cannot replace the
+higher-order operator content of the published analysis.
+
+\begin{table}[t]
+\centering
+\caption{Quantum-chemical starting values and published BELGI fit values for
+2,4-dimethylfluorobenzene.  Rotational constants are in MHz and potential
+coefficients in cm$^{-1}$.  The principal-axis BELGI values are used so that
+the rotational comparison is frame consistent.}
+\label{tab:dmfb24-qm-fit}
+\begin{tabular}{lrrr}
+\toprule
+Parameter & QM start & BELGI fit & Change (\%)\\
+\midrule
+$A$ & 3001.7 & 2927.5 & $-2.47$\\
+$B$ & 1282.4 & 1277.53 & $-0.38$\\
+$C$ & 908.6 & 909.3679 & $+0.085$\\
+$V_{31}$ & 203.4 & 233.92 & $+15.0$\\
+$V_{32}$ & 12.1 & 16.860 & $+39.3$\\
+$V_{12}$ & $-6.03$ & $-6.529$ & $+8.27$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\linewidth]{dmfb24_cross_program_residuals.pdf}
+\caption{Published observed-minus-calculated residuals for all 885
+2,4-dimethylfluorobenzene transitions.  The separate vertical scales expose
+the reduction from the XIAM description to the coupled BELGI treatment.}
+\label{fig:dmfb24-residuals}
+\end{figure}
+
+An independent intensity test uses the public H$^{13}$COOCH$_3$ archive of
+Carvajal \textit{et al.}\cite{Carvajal2010}  For 213 unblended, explicitly
+assigned $v_t=0$ A-species transitions with $J\leq12$, calculated principal-axis
+line strengths have a log-strength correlation of 0.999987 with the published
+BELGI/RAM values.  The median LOCK/reference normalization ratio is 1.00057;
+after reporting this convention diagnostic without fitting it, the median and
+95th-percentile absolute relative differences are 0.138\% and 0.994\%.
+
+In the production LOCK basis, the full $G_{36}$ action is
+Fourier transformed onto the contracted two-top DVR.  A 27-dimensional
+two-top--rotation test resolves all nine irreps with a Hermiticity defect of
+$1.94\times10^{-13}\MHz$; the $a$, $b$, and $c$ dipoles transform as
+$A_2A_1$, $A_1A_2$, and $A_2A_2$, respectively.  The explicit 64-function
+product-spin representation independently decomposes into all nine complex
+irreps with maximum orthogonality error $1.1\times10^{-15}$.
+
+For CH$_3$CO, the reduced torsional Hamiltonian of Coudert \textit{et al.} is
+implemented as
+\begin{equation}
+ H_T=F(p_\gamma-\rho N_z)^2+e_zS_zp_\gamma
+ +\frac{1}{2}e_zS_zN_z+\frac{V_3}{2}(1-\cos3\gamma).
+ \label{eq:ch3co}
+\end{equation}
+Using the reported $V_3$, $F$, $\rho$, and $e_z$, the first eight DVR levels
+for each tested block agree with a separately assembled plane-wave matrix to
+$1.74\times10^{-7}\MHz$.  The lowest $k=0$ spin splitting vanishes to
+$6.64\times10^{-8}\MHz$, while nonzero $k$ values show the expected
+symmetry-dependent effect.  The paper reports that including the spin--torsion
+interaction improves the millimeter-wave RMS by a factor of 6.49.  The present
+test validates the published reduced operator and its numerical representation;
+it is not labeled as a refit because the public article source does not include
+the assigned line table.
+
+As a fully public large-amplitude radical stress test, the CH$_3$O Supporting
+Information supplies 970 assigned transition records and the distributed
+SPFIT input, parameter, and residual files.\cite{MartinDrumel2025}  A frozen
+split fits the 559 nonzero records at or below 371 GHz and predicts the 411
+higher-frequency records.  The training and blind residual RMS values are
+$0.047703\MHz$ and $2.385872\MHz$, respectively,
+compared with $0.097572\MHz$ for the distributed all-data fit.  This is an
+external SPFIT baseline, executed and recorded by the LOCK aggregate
+\texttt{N,K,v,nn,F} importer, not a claimed native LOCK refit.  An independent
+numerical LOCK holdout fits 15 general rotational,
+distortion, spin--rotation, and hyperfine parameters to 28 HO$_2$ lines; the
+six excluded frequency-stratified lines have RMS $0.210567\MHz$ and all fall
+inside the propagated $3\sigma$ intervals.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Representative molecular results used to evaluate the integrated
+QC-to-spectrum strategy.  The complete qualification matrix is given in the
+Supporting Information.}
+\label{tab:qualification}
+\begin{tabular}{L{2.8cm}L{4.2cm}L{3.0cm}L{4.8cm}}
+\toprule
+System & Scientific regime & Data range & Result\\
+\midrule
+HO$_2$ & open-shell hyperfine prediction & 6 measured components & RMS $0.072878\MHz$\\
+CH$_3$O & coupled radical catalog & 3148 lines & frequency RMS $2.872\times10^{-5}\MHz$\\
+2-methylfuran & one-rotor high-$J$ RAM & 17,894 lines, $J\le70$ & LOCK--BELGI RMS 0.468 kHz\\
+CH$_3$SH & high-order RAM36 & 27,279 components, $J\le61$ & rank 124/124; held-out RMS $0.117\MHz$\\
+2,5-Dimethylthiophene & two coupled methyl rotors & 130 fit + 27 holdout lines & holdout RMS 1.353 kHz\\
+Malonaldehyde & non-torsional proton transfer & 3464 fit + 865 holdout + 1152 prospective lines & 0.06070/0.43179 MHz holdout/prospective RMS\\
+DME/$G_{36}$ & two equivalent rotors & 6830 observed components, $J\le70$ & native RMS 0.70616 MHz; published ERHAM RMS 0.71364 MHz\\
+2,4-Dimethylfluorobenzene & two non-equivalent rotors & five species, $J\le20$ operator audit & Hermiticity exact; derivative parity $1.1\times10^{-6}$ MHz\\
+H$^{13}$COOCH$_3$ & independent intensity archive & 213 unblended lines, $J\le12$ & log-strength $r=0.999987$; median ratio 1.00057\\
+FAD curvilinear manifold & proton-transfer path plus mode 2 & 117 molecular grid points & positive full metric; domain-sufficiency gate rejects unconverged splitting\\
+OH & global open-shell network & 3153 catalog lines & 502-line holdout RMS $7.04\times10^{-5}\MHz$\\
+WMS-Rot set & one- and two-coordinate tunneling & four molecular systems & metric and multidimensional-coupling hierarchy resolved\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion}
+
+\subsection{Why contraction is the organizing principle}
+
+The same low-energy LAM functions appear in rotational, spin, hyperfine, and
+transition-moment matrices.  Contracting these quantities separately with
+different phase choices would destroy off-diagonal signs and intensity
+interference.  Equations~(\ref{eq:hlam}) and (\ref{eq:contract}) therefore
+define the central reusable object in \LOCK{}.  They also control computational
+cost: after the primitive DVR solve, angular-momentum expansions operate in a
+small LAM space rather than on every grid point.
+
+This separation clarifies tool ownership.  \TRINITY{} constructs the molecular
+coordinate path and its metric surfaces.  \LOCK{} owns angular momentum,
+spectroscopic diagonalization, intensities, and fitting.  The boundary is a
+versioned surface rather than an implicit in-memory object, allowing either
+side to be reproduced and tested independently.
+
+\subsection{Assignment and model adequacy}
+
+Maximum-overlap tracking solves one numerical ambiguity but cannot prove that
+an effective Hamiltonian is physically complete.  The HO$_2$ reduced
+$\chi^2$, for example, remains informative even when the absolute residuals are
+small.  Likewise, the OH term-value networks test catalog consistency,
+optimizer behavior, and assignments but do not replace an independent global
+$^2\Pi$ molecular-constant fit.
+For this reason the output distinguishes direct prediction, fitted data, and
+operator-limit tests.
+The crossed CH$_3$SH and 2-methylfuran tests further distinguish three levels
+of evidence.  Sector-wise eigenvector overlap establishes local continuity
+between nearby parameter points.  A connected transition network resolves
+coordinated ladder exchanges across $J$.  Agreement with published calculated
+frequencies then tests the complete effective Hamiltonian and its numerical
+conventions.  No one of these checks substitutes for the other two.
+
+The same rule applies to theoretical predicates.  A parameter may be fixed to
+an ab initio value, supplied with a Gaussian prior, or selected by a soft QM
+predicate over a family of model paths.  Fixed parameters reduce the active
+space and have no fitted variance; priors and predicates add separately
+auditable weighted rows and contribute to the posterior covariance. Glob
+predicates are expanded to exact paths before fitting, and their standardized
+residuals and chi-square contribution are written to the fit artifact. All
+three choices are recorded.
+
+The initially truncated 2-methylfuran optimization left a $2.192$ kHz RMS
+differential. An exact six-column Hellmann--Feynman tomography of additional
+Watson sextic operators has rank six and condition number 10.62 and lowered
+that intermediate differential to $1.401$ kHz. Continuing the original
+21-parameter model without the step prior instead reaches $0.468$ kHz. Thus no
+additional operator is required to reproduce the published BELGI calculation
+within the precision of its tabulated frequencies.
+This conclusion is tied to the published 2-methylfuran data and operator set;
+it does not imply numerical identity with every BELGI variant or input
+convention.
+
+\subsection{Bridging molecular size and rotational excitation}
+
+The scientific scope of LOCK is defined by two capabilities that have usually
+been developed separately.  High-accuracy studies of small molecules can
+follow dense rotational manifolds to large $J$ with specialized Hamiltonians.
+Studies of medium-sized molecules increasingly benefit from accurate
+quantum-chemical equilibrium structures, vibrational corrections, dipoles,
+and reduced potential surfaces, but typically exercise a smaller rotational
+range.  MATRIX connects these regimes through a single provenance chain.
+Its quantum-chemical modules generate the geometry-dependent quantities and
+their uncertainties; SMITH and ORACLE construct coordinates, kinetic metrics,
+and symmetry actions; LOCK contracts them once and reuses the resulting
+operators throughout the high-$J$ calculation and fit.
+
+This integration changes the role of quantum chemistry in the fit.  Initial
+constants, potential coefficients, metric tensors, spin couplings, and dipole
+surfaces enter as physical predicates with declared uncertainties.  Their
+refined values can therefore be interpreted against structural and dynamical
+quantities, subject to the measured Jacobian rank, instead of becoming an
+unconnected list of phenomenological coefficients.  Compiled block assembly,
+matrix-free diagonalization, checkpointed nonlinear least squares, and
+symmetry parallelism provide the numerical path to high $J$.  The concise
+\texttt{matrix lock} input and the \KEYMAKER{}/LOCK-Studio interface provide
+the corresponding path for non-specialist use, while the complete basis,
+operator, and diagnostic record remains available for expert audit.
+
+The two-stage workflow is essential to this connection.  At the exploratory
+level, fast reduced calculations determine which coordinates and couplings are
+supported and whether the available assignments can distinguish them.  At the
+accurate-fit level, the same model is enlarged systematically and judged by
+basis convergence, experimental rank, uncertainty calibration, and blind
+prediction.  LOCK thus addresses both the practical need for rapid spectral
+interpretation and the scientific need for a reproducible high-accuracy
+refinement, without introducing a separate Hamiltonian between the two stages.
+
+\subsection{Scope and remaining limitations}
+
+The results establish numerical equivalence in several demanding effective
+Hamiltonian limits and show that the same contracted representation can treat
+periodic torsion, nonperiodic tunneling, open-shell fine and hyperfine
+structure, and high rotational excitation.  They do not imply uniform
+spectroscopic accuracy for every molecule.  Predictive accuracy remains set by
+the electronic-structure surface, the selected active coordinates, the
+truncation of the effective Hamiltonian, and the information content of the
+experimental data.  The acetone subset and the sparse phenyl-acetate inverse
+surface illustrate this boundary: a stable numerical fit can still leave
+physical directions underdetermined.
+
+The automatic nonperiodic workflow now represents multidimensional unstable
+subspaces and selects curvature-coupled transverse modes.  Its first molecular
+two-dimensional application also shows that the available FAD grid must be
+extended before a splitting can be quoted.  Converged applications require
+electronic energies, dipoles, and kinetic metrics over a domain large enough
+to suppress boundary amplitude.  For periodic motion, the production solver now exposes
+general LAM-quartic, $p^2J^2$, $pJ^3$, $\pi^2$--rotation, and multi-LAM
+coupling families and applies the exact $G_{36}$ blocks.  The public
+dimethyl-ether observations are frozen and the native operator expansion has
+been fitted to all 6830 components.  The independent non-equivalent-top audit
+now covers all 885 assigned lines, both rho axes, five torsional species, and
+the complete published cubic torsion--rotation operator family.  Its blind
+term-value validation tests the assignment network independently of the
+Hamiltonian parameterization.  Larger such tests are also needed for
+several quadrupolar nuclei, mixed electronic manifolds, and field-dependent
+spectra.  These limits concern the physical model and the available data;
+operator conventions, solver parity, and reproducibility tests for the
+implemented scope are documented separately in the Supporting Information.
+
+\section{Conclusions}
+
+\LOCK{} provides one numerical and data model for rotational, large-amplitude,
+spin, hyperfine, field, and contracted rovibronic spectroscopy.  Its defining
+features are a common DVR contraction, explicit angular-momentum tensor
+conventions, eigenvector-based state tracking, analytic Hamiltonian
+derivatives, mixed-state intensities, and versioned artifacts.  The present
+qualification spans analytic limits, backend parity, public tunneling data,
+measured radical spectra, Renner--Teller coupling, and the recently observed
+electron spin--torsion interaction.
+
+The central objective is to remove the practical separation between accurate
+high-$J$ spectroscopy of small molecules and quantum-chemistry-led low-$J$
+studies of medium-sized molecules.  MATRIX contributes spectroscopic-quality
+geometries, vibrational corrections, tensors, and potential surfaces for the
+latter systems; LOCK contributes a contracted and symmetry-blocked
+rovibrational treatment that scales into the rotational excitation range
+normally associated with the former.  The common artifact and predicate model
+keeps the fitted Hamiltonian connected to structure and dynamics throughout
+this process.
+
+The framework supports both routine use and method development.  A concise
+\texttt{matrix lock} input or \KEYMAKER{}/LOCK-Studio form generates the
+calculation, while the
+saved artifacts retain the detailed basis and model decisions needed for
+review.  This makes the integrated QC-to-spectrum workflow usable without
+requiring the operator-level expertise embodied in its implementation.  The
+interface and command line now consume the same staged-project artifact and
+display the same promotion gates, QM-to-fit displacements, model-selection
+decision, and resource plan; this establishes operational equivalence of the
+two interfaces, while a formal user study remains outside the present scope.
+The adaptive effective-surface representation and direct tensor-grid
+projection remove the fixed-polynomial failure mode exposed by multidimensional
+VSCF contraction.  The
+automatic nonperiodic workflow now carries a certified LINK saddle
+through ORACLE symmetry, SMITH coordinate construction, constrained path and
+dipole sampling, isotope-specific metric construction, and correlated
+uncertainty propagation into LOCK. At the resolution of the public
+2-methylfuran frequencies, the
+one-top RAM implementation has reached the stated BELGI equivalence target.
+The multidimensional manifold, systematic higher-order multi-LAM surfaces,
+and production $G_{36}$ projection close the corresponding implementation
+gaps identified at the outset.  The next scientific priority is experimental
+qualification of this expanded scope: the native dimethyl-ether fit, converged
+multidimensional tunneling surfaces, and larger measurement-level tests of
+multi-nucleus hyperfine and QM-predicate refinement.
+
+\section*{Supporting Information}
+Tensor and angular-momentum conventions; spin--LAM momentum contraction;
+permutation--inversion contract; matrix-free algorithm and crossover figure;
+complete qualification table; OH, HO$_2$, CCN, CH$_3$CO, and CH$_3$O
+protocols; reproducible commands; artifact fields and scope limits.
+
+\section*{Data and software availability}
+
+The implementation, schemas, examples, and frozen qualification reports are
+contained in the \MATRIX{} source repository.  The staged-workflow,
+adaptive-surface, parameter-graph, operator-selection, resource-planning, and
+Studio claims are frozen in the dated integrated-workflow qualification report
+under \path{docs/reports/}.  The expanded $G_{36}$, multidimensional-tunneling,
+three-system QM-to-fit, predictive-uncertainty, cross-program, and performance boundaries are frozen in
+\path{lock_reference_scope_qualification_20261018.json} in the same directory.
+Rotational-tunneling source data
+used by the archived benchmark are available at Zenodo DOI
+\href{https://doi.org/10.5281/zenodo.23365308}{10.5281/zenodo.23365308}.
+The OH frequencies are from the official JPL molecular spectroscopy catalog.
+The CH$_3$O assigned transitions are from the article Supporting Information,
+DOI \href{https://doi.org/10.1021/acs.jpca.4c07638.s001}{10.1021/acs.jpca.4c07638.s001}.
+The 2-methylfuran constants and line list are from the open Supporting
+Information for DOI
+\href{https://doi.org/10.3390/molecules27113591}{10.3390/molecules27113591};
+the frozen example records SHA-256 identities and its deterministic subset.
+The LOCK 0.1.0rc8 candidate manifest records SHA-256 identities for the code,
+schemas, data, accepted numerical reports, restart state, and manuscript used
+here.  A permanent software release DOI and repository commit will replace the
+candidate identifier before submission.
+
+\section*{Author contributions}
+
+Vincenzo Barone conceived the methodology, directed the scientific design,
+and reviewed the implementation and manuscript.  The final contribution
+statement will be synchronized with the release record before submission.
+
+\section*{Conflict of interest}
+
+The author declares no competing financial interest.
+
+\begin{thebibliography}{99}
+
+\bibitem{Watson1977}
+J. K. G. Watson, ``Aspects of quartic and sextic centrifugal effects on
+rotational energy levels,'' in \textit{Vibrational Spectra and Structure},
+Vol. 6 (Elsevier, Amsterdam, 1977), pp. 1--89.
+
+\bibitem{ColbertMiller1992}
+D. T. Colbert and W. H. Miller, ``A novel discrete variable representation for
+quantum mechanical reactive scattering via the $S$-matrix Kohn method,''
+J. Chem. Phys. \textbf{96}, 1982--1991 (1992),
+\href{https://doi.org/10.1063/1.462100}{doi:10.1063/1.462100}.
+
+\bibitem{BrownCarrington2003}
+J. M. Brown and A. Carrington, \textit{Rotational Spectroscopy of Diatomic
+Molecules} (Cambridge University Press, Cambridge, 2003).
+
+\bibitem{Drouin2013}
+B. J. Drouin, ``Isotopic spectra of the hydroxyl radical,''
+J. Phys. Chem. A \textbf{117}, 10076--10091 (2013),
+\href{https://doi.org/10.1021/jp400923z}{doi:10.1021/jp400923z}.
+
+\bibitem{Chance1995}
+K. V. Chance, K. Park, K. M. Evenson, L. R. Zink, and F. Stroh,
+``Far-infrared spectrum of HO$_2$,'' J. Mol. Spectrosc. \textbf{172},
+407--420 (1995),
+\href{https://doi.org/10.1006/jmsp.1995.1188}{doi:10.1006/jmsp.1995.1188}.
+
+\bibitem{Saito1977}
+S. Saito, ``Microwave spectrum of the hydroperoxyl radical,''
+J. Mol. Spectrosc. \textbf{65}, 229--238 (1977).
+
+\bibitem{Allen2000}
+M. D. Allen, K. M. Evenson, D. A. Gillett, and J. M. Brown,
+``Far-infrared laser magnetic resonance spectroscopic study of the $\nu_2$
+bending fundamental of the CCN radical in its $\widetilde X\,{}^2\Pi$ state,''
+J. Mol. Spectrosc. \textbf{201}, 18--29 (2000),
+\href{https://doi.org/10.1006/jmsp.2000.8075}{doi:10.1006/jmsp.2000.8075}.
+
+\bibitem{Coudert2025}
+L. H. Coudert, O. Pirali, M.-A. Martin-Drumel, R. Chahbazian, L. Zou,
+R. A. Motiyenko, and L. Margul\`es, ``Evidence for electron spin-torsion
+coupling in the rotational spectrum of the CH$_3$CO radical,''
+Phys. Rev. Lett. \textbf{134}, 173001 (2025),
+\href{https://doi.org/10.1103/PhysRevLett.134.173001}{doi:10.1103/PhysRevLett.134.173001}.
+
+\bibitem{MartinDrumel2025}
+M.-A. Martin-Drumel \textit{et al.}, ``Submillimeter-Wave Spectroscopy of the
+CH$_3$O Radical,'' J. Phys. Chem. A \textbf{129}, 754--761 (2025),
+\href{https://doi.org/10.1021/acs.jpca.4c07638}{doi:10.1021/acs.jpca.4c07638}.
+
+\bibitem{Cogley1979}
+C. D. Cogley, H. A. Fry, and S. G. Kukolich,
+``Measurement of Cl and N quadrupole coupling in ClCN,''
+J. Mol. Spectrosc. \textbf{75}, 447--453 (1979),
+\href{https://doi.org/10.1016/0022-2852(79)90088-2}{doi:10.1016/0022-2852(79)90088-2}.
+
+\bibitem{Endres2009}
+C. P. Endres, B. J. Drouin, J. C. Pearson, H. S. P. M\"uller,
+F. Lewen, S. Schlemmer, and T. F. Giesen,
+``Dimethyl ether: laboratory spectra up to 2.1 THz,''
+Astron. Astrophys. \textbf{504}, 635--640 (2009),
+\href{https://doi.org/10.1051/0004-6361/200912409}{doi:10.1051/0004-6361/200912409}.
+
+\bibitem{Khemissi2024}
+S. Khemissi, M. Schwell, I. Kleiner, and H. V. L. Nguyen,
+``Approaching the free rotor limit: extremely low methyl torsional barrier
+observed in the microwave spectrum of 2,4-dimethylfluorobenzene,''
+Phys. Chem. Chem. Phys. \textbf{26}, 402--411 (2024),
+\href{https://doi.org/10.1039/D3CP04748B}{doi:10.1039/D3CP04748B}.
+
+\bibitem{Carvajal2010}
+M. Carvajal, I. Kleiner, and J. Demaison, ``Global assignment and extension of
+the millimeter- and submillimeter-wave spectral database of
+H$^{13}$COOCH$_3$ in the ground and first excited states,'' Astrophys. J.
+Suppl. Ser. \textbf{190}, 315--321 (2010),
+\href{https://doi.org/10.1088/0067-0049/190/2/315}{doi:10.1088/0067-0049/190/2/315}.
+
+\bibitem{Pickett1991}
+H. M. Pickett, ``The fitting and prediction of vibration--rotation spectra with
+spin interactions,'' J. Mol. Spectrosc. \textbf{148}, 371--377 (1991),
+\href{https://doi.org/10.1016/0022-2852(91)90393-O}{doi:10.1016/0022-2852(91)90393-O}.
+
+\bibitem{Groner2012}
+P. Groner, ``Effective rotational Hamiltonian for molecules with internal
+rotors: Principles, theory, applications and experiences,'' J. Mol. Spectrosc.
+\textbf{278}, 52--67 (2012),
+\href{https://doi.org/10.1016/j.jms.2012.06.006}{doi:10.1016/j.jms.2012.06.006}.
+
+\bibitem{Western2017}
+C. M. Western, ``PGOPHER: A program for simulating rotational, vibrational and
+electronic spectra,'' J. Quant. Spectrosc. Radiat. Transfer \textbf{186},
+221--242 (2017),
+\href{https://doi.org/10.1016/j.jqsrt.2016.04.010}{doi:10.1016/j.jqsrt.2016.04.010}.
+
+\bibitem{Yurchenko2007}
+S. N. Yurchenko, W. Thiel, and P. Jensen, ``Theoretical ROVibrational Energies
+(TROVE): A robust numerical approach to the calculation of rovibrational
+energies for polyatomic molecules,'' J. Mol. Spectrosc. \textbf{245}, 126--140
+(2007),
+\href{https://doi.org/10.1016/j.jms.2007.07.009}{doi:10.1016/j.jms.2007.07.009}.
+
+\bibitem{Littlejohn1997}
+R. G. Littlejohn and M. Reinsch, ``Gauge fields in the separation of rotations
+and internal motions in the $n$-body problem,'' Rev. Mod. Phys. \textbf{69},
+213 (1997),
+\href{https://doi.org/10.1103/RevModPhys.69.213}{doi:10.1103/RevModPhys.69.213}.
+
+\bibitem{Mellor2019}
+T. M. Mellor, S. N. Yurchenko, B. P. Mant, and P. Jensen,
+``Transformation Properties under the Operations of the Molecular Symmetry
+Groups $G_{36}$ and $G_{36}$(EM) of Ethane H$_3$CCH$_3$,''
+Symmetry \textbf{11}, 862 (2019),
+\href{https://doi.org/10.3390/sym11070862}{doi:10.3390/sym11070862}.
+
+\bibitem{Bruckhuisen2022}
+J. Bruckhuisen, S. Chawananon, I. Kleiner, A. Roucou, G. Dhont,
+C. Bracquart, P. Asselin, and A. Cuisset, ``Millimeter-Wave Spectroscopy of
+Methylfuran Isomers: Local vs. Global Treatments of the Internal Rotation,''
+Molecules \textbf{27}, 3591 (2022),
+\href{https://doi.org/10.3390/molecules27113591}{doi:10.3390/molecules27113591}.
+
+\bibitem{Van2015DMTP}
+V. Van, W. Stahl, and H. V. L. Nguyen, ``Two equivalent methyl internal
+rotations in 2,5-dimethylthiophene investigated by microwave spectroscopy,''
+Phys. Chem. Chem. Phys. \textbf{17}, 32111--32114 (2015),
+\href{https://doi.org/10.1039/C5CP03513A}{doi:10.1039/C5CP03513A}.
+
+\bibitem{Bowman1986}
+J. M. Bowman, ``The self-consistent-field approach to polyatomic vibrations,''
+Acc. Chem. Res. \textbf{19}, 202--208 (1986),
+\href{https://doi.org/10.1021/ar00127a002}{doi:10.1021/ar00127a002}.
+
+\bibitem{Barone2023Rotational}
+V. Barone, S. Di Grande, and C. Puzzarini,
+``Toward accurate yet effective computations of rotational spectroscopy
+parameters for biomolecule building blocks,'' Molecules \textbf{28}, 913
+(2023),
+\href{https://doi.org/10.3390/molecules28020913}{doi:10.3390/molecules28020913}.
+
+\bibitem{Tasinato2022HFO}
+N. Tasinato, A. Pietropolli Charmet, G. Ceselin, Z. Salta, and P. Stoppa,
+``In vitro and in silico vibrational--rotational spectroscopic
+characterization of the next-generation refrigerant HFO-1123,'' J. Phys.
+Chem. A \textbf{126}, 5328--5342 (2022),
+\href{https://doi.org/10.1021/acs.jpca.2c04680}{doi:10.1021/acs.jpca.2c04680}.
+
+\bibitem{Hait2018Dipoles}
+D. Hait and M. Head-Gordon, ``How accurate is density functional theory at
+predicting dipole moments? An assessment using a new database of 200 benchmark
+values,'' J. Chem. Theory Comput. \textbf{14}, 1969--1981 (2018),
+\href{https://doi.org/10.1021/acs.jctc.7b01252}{doi:10.1021/acs.jctc.7b01252}.
+
+\bibitem{LazzariBaroneRotTun2026}
+F. Lazzari and V. Barone, ``Extending the WMS-Rot web tool beyond semirigid
+molecules with geometry-dependent torsion--rotation coupling,'' manuscript and
+reproducibility archive (2026),
+\href{https://doi.org/10.5281/zenodo.23365308}{doi:10.5281/zenodo.23365308}.
+
+\bibitem{Hanson2010Jmol}
+R. M. Hanson, ``Jmol---a paradigm shift in crystallographic visualization,''
+J. Appl. Crystallogr. \textbf{43}, 1250--1260 (2010),
+\href{https://doi.org/10.1107/S0021889810030256}{doi:10.1107/S0021889810030256}.
+
+
+\bibitem{WangBowman2008}
+Y. Wang and J. M. Bowman,
+``One-dimensional tunneling calculations in the imaginary-frequency,
+rectilinear saddle-point normal mode,''
+J. Chem. Phys. \textbf{129}, 121103 (2008),
+\href{https://doi.org/10.1063/1.2978230}{doi:10.1063/1.2978230}.
+
+\bibitem{WangBowman2013}
+Y. Wang and J. M. Bowman,
+``Mode-specific tunneling using the $Q_{im}$ path: Theory and an application
+to full-dimensional malonaldehyde,''
+J. Chem. Phys. \textbf{139}, 154303 (2013),
+\href{https://doi.org/10.1063/1.4824713}{doi:10.1063/1.4824713}.
+
+\bibitem{Mizukami2014}
+W. Mizukami, S. Habershon, and D. P. Tew,
+``A compact and accurate semi-global potential energy surface for
+malonaldehyde from constrained least squares regression,''
+J. Chem. Phys. \textbf{141}, 144310 (2014),
+\href{https://doi.org/10.1063/1.4897486}{doi:10.1063/1.4897486}.
+
+\bibitem{Muller2024}
+H. S. P. M\"uller, A. Coutens, J. K. J\o rgensen, L. Margul\`es,
+R. A. Motiyenko, and J.-C. Guillemin,
+``The rotation-tunneling spectrum of 3-hydroxypropenal and confirmation of its
+detection toward IRAS 16293$-$2422 B,''
+Astron. Astrophys. \textbf{687}, A8 (2024),
+\href{https://doi.org/10.1051/0004-6361/202450029}{doi:10.1051/0004-6361/202450029}.
+
+\bibitem{Virtanen2020}
+P. Virtanen \textit{et al.}, ``SciPy 1.0: Fundamental algorithms for scientific
+computing in Python,'' Nat. Methods \textbf{17}, 261--272 (2020),
+\href{https://doi.org/10.1038/s41592-019-0686-2}{doi:10.1038/s41592-019-0686-2}.
+
+\end{thebibliography}
+
+\end{document}

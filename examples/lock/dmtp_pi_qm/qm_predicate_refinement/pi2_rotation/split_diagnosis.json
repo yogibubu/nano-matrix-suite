@@ -1,0 +1,93 @@
+{
+  "schema": "matrix.lock.pi2_split_diagnosis.v1",
+  "case": "2,5-dimethylthiophene, Table S5 of DOI 10.1039/C5CP03513A",
+  "frozen_reference_commit": "6cdbdbc20",
+  "input_sha256": {
+    "tests/fixtures/lock/dmtp_g36_table_s5.csv": "3d17821cd75afa0d2737367dabb4b92423e19a7a55a3dea051a644e50216c9b3",
+    "examples/lock/dmtp_pi_qm/qm_predicate_refinement/assigned_fit_residuals.csv": "7f3c1ae26eccee4e7087617f85c1bb9f08727117db6511d817abe37399de03b3",
+    "examples/lock/dmtp_pi_qm/qm_predicate_refinement/pi2_rotation/split_converged_fit.json": "ad3d25431d4d775e3bdc620a0183a53d9c403d7074ade718b0afe2d0703a9018",
+    "examples/lock/dmtp_pi_qm/qm_predicate_refinement/pi2_rotation/fit.json": "6afb3db1c840ca232618fcd59fde7a16bcb6128690dae29756f99dd86ae9893a"
+  },
+  "split": {
+    "training_lines": 130,
+    "held_out_lines": 27,
+    "held_out_rotational_groups": 8
+  },
+  "converged_training_fit": {
+    "optimizer_success": true,
+    "training_RMS_kHz": 1.8088614499239217,
+    "held_out_RMS_kHz": 1.3529938294936295,
+    "XIAM_held_out_RMS_kHz": 1.298004165946633,
+    "LOCK_minus_XIAM_held_out_RMS_kHz": 0.054989663546996415,
+    "blocked_bootstrap_95_percent_descriptive_interval_kHz": [
+      -0.09911080404294323,
+      0.2566815435560126
+    ]
+  },
+  "all_157_line_calibration": {
+    "LOCK_RMS_kHz": 1.7304543527393363,
+    "XIAM_RMS_kHz": 1.7477556126440168,
+    "LOCK_XIAM_signed_residual_correlation": 0.9743207818675309,
+    "LOCK_XIAM_prediction_difference_RMS_kHz": 0.39457631048088065,
+    "optimizer_success": false
+  },
+  "held_out_groups": [
+    {
+      "rotational_transition": "3 2 1 3 1 2",
+      "components": 4,
+      "LOCK_RMS_kHz": 2.135785631311289,
+      "XIAM_RMS_kHz": 2.1201415047114187,
+      "LOCK_minus_XIAM_mean_square_kHz2": 0.06658026291576137
+    },
+    {
+      "rotational_transition": "4 0 4 3 1 3",
+      "components": 4,
+      "LOCK_RMS_kHz": 0.3537977407365522,
+      "XIAM_RMS_kHz": 0.19364916731037085,
+      "LOCK_minus_XIAM_mean_square_kHz2": 0.0876728413502886
+    },
+    {
+      "rotational_transition": "5 1 5 4 0 4",
+      "components": 4,
+      "LOCK_RMS_kHz": 0.4270927161963267,
+      "XIAM_RMS_kHz": 0.2598076211353316,
+      "LOCK_minus_XIAM_mean_square_kHz2": 0.11490818822795612
+    },
+    {
+      "rotational_transition": "5 4 1 4 3 1",
+      "components": 2,
+      "LOCK_RMS_kHz": 1.1873233965166774,
+      "XIAM_RMS_kHz": 1.5572411502397436,
+      "LOCK_minus_XIAM_mean_square_kHz2": -1.0152631520841005
+    },
+    {
+      "rotational_transition": "7 1 7 6 0 6",
+      "components": 4,
+      "LOCK_RMS_kHz": 0.9402624156837314,
+      "XIAM_RMS_kHz": 0.6422616289332564,
+      "LOCK_minus_XIAM_mean_square_kHz2": 0.471593410347406
+    },
+    {
+      "rotational_transition": "7 3 5 6 2 4",
+      "components": 2,
+      "LOCK_RMS_kHz": 1.8240824880456803,
+      "XIAM_RMS_kHz": 1.4035668847618201,
+      "LOCK_minus_XIAM_mean_square_kHz2": 1.3572769231949193
+    },
+    {
+      "rotational_transition": "7 3 5 7 2 6",
+      "components": 3,
+      "LOCK_RMS_kHz": 1.524328439215785,
+      "XIAM_RMS_kHz": 1.116542281629615,
+      "LOCK_minus_XIAM_mean_square_kHz2": 1.076910523935365
+    },
+    {
+      "rotational_transition": "7 5 2 7 4 3",
+      "components": 4,
+      "LOCK_RMS_kHz": 1.5786239455692268,
+      "XIAM_RMS_kHz": 1.7965244223221681,
+      "LOCK_minus_XIAM_mean_square_kHz2": -0.7354464384754462
+    }
+  ],
+  "interpretation": "The published XIAM residuals come from a fit of all 157 lines, whereas LOCK's 27-line evaluation follows a 130-line fit. The eight held-out rotational groups have been examined repeatedly, so this split is no longer a pristine model-selection benchmark. The descriptive blocked bootstrap interval includes zero. These data do not identify a missing general operator; no operator or fit was selected using the 27 lines."
+}

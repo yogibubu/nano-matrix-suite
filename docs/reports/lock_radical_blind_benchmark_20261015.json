@@ -1,0 +1,379 @@
+{
+  "schema": "matrix.lock.radical_blind_benchmark.v1",
+  "generated": "2026-10-15",
+  "ch3o": {
+    "source": {
+      "molecule": "CH3O",
+      "electronic_state": "X 2E",
+      "article_doi": "10.1021/acs.jpca.4c07638",
+      "supporting_information_doi": "10.1021/acs.jpca.4c07638.s001",
+      "figshare_article_id": 28184579,
+      "figshare_file_id": 51600011,
+      "download_url": "https://ndownloader.figshare.com/files/51600011",
+      "license": "CC BY-NC 4.0",
+      "retrieved": "2026-10-15",
+      "files": {
+        "ch3o_2025_spfit.lin": "2327fc504163d3a3dab95e6fa37b83b29876d405f15f5bbe9bac748923ea4bb9",
+        "ch3o_2025_spfit.par": "a85ec6b7f32ce430999dbaa0ce3984402e642723a893dddcef2224fd86772d54",
+        "ch3o_2025_spfit.fit": "12a8f931d735b8e80e71275246a14cd34bf6046ee561b06b6a1886825915f88b"
+      },
+      "published_scope": {
+        "assigned_transitions": 970,
+        "individual_frequencies": 626,
+        "unique_experimental_lines": 544,
+        "frequency_range_MHz": [
+          82341.515,
+          853919.233
+        ],
+        "maximum_N": 15
+      }
+    },
+    "distributed_all_data_spfit": {
+      "rms_residual_MHz": 0.097572,
+      "normalized_rms_before_update": 0.96044,
+      "normalized_rms_after_update": 0.96044
+    },
+    "blind_spfit": {
+      "training_line_records": 559,
+      "validation_line_records": 411,
+      "split": "frequency <= 371 GHz training; frequency > 371 GHz blind validation",
+      "training": {
+        "rms_residual_MHz": 0.047703,
+        "normalized_rms_before_update": 0.9073,
+        "normalized_rms_after_update": 0.9073
+      },
+      "validation": {
+        "rms_residual_MHz": 2.385872,
+        "normalized_rms_before_update": 11.80288,
+        "normalized_rms_after_update": 0.8318
+      }
+    },
+    "lock_operator_coverage": {
+      "covered_families": [
+        "rotation and quartic/sextic distortion",
+        "spin-orbit",
+        "lambda/Jahn-Teller coupling",
+        "anisotropic electron spin-rotation",
+        "three-proton hyperfine",
+        "non-Abelian C3v(M) symmetry"
+      ],
+      "native_operator_matrices": "38/38",
+      "remaining_adapter": "connect native CALPGM matrices to aggregate quantum-number blocks and line assignments",
+      "numerical_lock_fit_claimed": false
+    }
+  },
+  "ho2_lock_blind": {
+    "training_lines": 28,
+    "validation_lines": 6,
+    "split": "six deterministic frequency-stratified assigned lines held out",
+    "status": "converged",
+    "metrics": {
+      "system_count": 1,
+      "dataset_count": 2,
+      "observation_count": 34,
+      "training_observation_count": 28,
+      "validation_observation_count": 6,
+      "free_parameter_count": 15,
+      "rank": 15,
+      "training_rms_residual_MHz": 0.13204208697208558,
+      "training_chi_square": 45.33040274011317,
+      "validation_rms_residual_MHz": 0.21056706767874606,
+      "validation_chi_square": 37.80316911086773,
+      "validation_predictive_coverage": {
+        "within_1_sigma_fraction": 0.16666666666666666,
+        "within_2_sigma_fraction": 0.6666666666666666,
+        "within_3_sigma_fraction": 1.0
+      },
+      "rms_residual_MHz": 0.14893880468949225,
+      "chi_square": 45.33040274011317
+    },
+    "variables": [
+      {
+        "name": "B",
+        "value": 33586.55035435381,
+        "standard_error": 0.015564039566192059,
+        "targets": [
+          [
+            "HO2",
+            "rotor.B_MHz",
+            1.0,
+            0.0
+          ]
+        ],
+        "prior": null
+      },
+      {
+        "name": "C",
+        "value": 31599.01654415717,
+        "standard_error": 0.01811967151842874,
+        "targets": [
+          [
+            "HO2",
+            "rotor.C_MHz",
+            1.0,
+            0.0
+          ]
+        ],
+        "prior": null
+      },
+      {
+        "name": "Delta_J",
+        "value": -0.14191118063471042,
+        "standard_error": 0.0007448548963505392,
+        "targets": [
+          [
+            "HO2",
+            "rotor.quartic_MHz.0",
+            1.0,
+            0.0
+          ]
+        ],
+        "prior": null
+      },
+      {
+        "name": "Delta_JK",
+        "value": -3.2857253322070057,
+        "standard_error": 0.011891028181780268,
+        "targets": [
+          [
+            "HO2",
+            "rotor.quartic_MHz.1",
+            1.0,
+            0.0
+          ]
+        ],
+        "prior": null
+      },
+      {
+        "name": "Delta_K",
+        "value": -123.1469442763458,
+        "standard_error": 0.09140939036853603,
+        "targets": [
+          [
+            "HO2",
+            "rotor.quartic_MHz.2",
+            1.0,
+            0.0
+          ]
+        ],
+        "prior": null
+      },
+      {
+        "name": "delta_1",
+        "value": -0.01070965965798157,
+        "standard_error": 0.00024619533564026655,
+        "targets": [
+          [
+            "HO2",
+            "rotor.quartic_MHz.3",
+            1.0,
+            0.0
+          ]
+        ],
+        "prior": null
+      },
+      {
+        "name": "delta_2",
+        "value": -36.330748748831375,
+        "standard_error": 0.005387744172869203,
+        "targets": [
+          [
+            "HO2",
+            "rotor.quartic_MHz.4",
+            1.0,
+            0.0
+          ]
+        ],
+        "prior": null
+      },
+      {
+        "name": "epsilon_iso",
+        "value": -16654.53255544469,
+        "standard_error": 0.037658551354459016,
+        "targets": [
+          [
+            "HO2",
+            "electron.isotropic_spin_rotation_MHz",
+            1.0,
+            0.0
+          ]
+        ],
+        "prior": null
+      },
+      {
+        "name": "epsilon_aa",
+        "value": -32887.10181166678,
+        "standard_error": 0.03136682280214186,
+        "targets": [
+          [
+            "HO2",
+            "electron.anisotropic_spin_rotation_tensor_MHz.aa",
+            1.0,
+            0.0
+          ]
+        ],
+        "prior": null
+      },
+      {
+        "name": "epsilon_bb",
+        "value": 16239.568546427148,
+        "standard_error": 0.025771243872523962,
+        "targets": [
+          [
+            "HO2",
+            "electron.anisotropic_spin_rotation_tensor_MHz.bb",
+            1.0,
+            0.0
+          ]
+        ],
+        "prior": null
+      },
+      {
+        "name": "epsilon_ab",
+        "value": -192.29120877742187,
+        "standard_error": 0.22037159251059124,
+        "targets": [
+          [
+            "HO2",
+            "electron.anisotropic_spin_rotation_tensor_MHz.ab",
+            1.0,
+            0.0
+          ]
+        ],
+        "prior": null
+      },
+      {
+        "name": "a_F",
+        "value": -27.505831093201103,
+        "standard_error": 0.07942231673893363,
+        "targets": [
+          [
+            "HO2",
+            "nucleus:H.fermi_contact_MHz",
+            1.0,
+            0.0
+          ]
+        ],
+        "prior": null
+      },
+      {
+        "name": "T_aa",
+        "value": -8.666155941111915,
+        "standard_error": 0.19291918869912403,
+        "targets": [
+          [
+            "HO2",
+            "nucleus:H.electron_nuclear_dipolar_tensor_MHz.aa",
+            1.0,
+            0.0
+          ]
+        ],
+        "prior": null
+      },
+      {
+        "name": "T_bb",
+        "value": 19.830046781084846,
+        "standard_error": 0.21109020082745716,
+        "targets": [
+          [
+            "HO2",
+            "nucleus:H.electron_nuclear_dipolar_tensor_MHz.bb",
+            1.0,
+            0.0
+          ]
+        ],
+        "prior": null
+      },
+      {
+        "name": "T_ab",
+        "value": 39.934775895772106,
+        "standard_error": 0.004800790206009234,
+        "targets": [
+          [
+            "HO2",
+            "nucleus:H.electron_nuclear_dipolar_tensor_MHz.ab",
+            1.0,
+            0.0
+          ]
+        ],
+        "prior": null
+      }
+    ],
+    "validation_comparisons": [
+      {
+        "system": "HO2",
+        "dataset": "Saito-blind",
+        "role": "validation",
+        "label": "Saito-HO2-03",
+        "observed_MHz": 35530.88,
+        "calculated_MHz": 35530.93533605896,
+        "calculated_standard_uncertainty_MHz": 0.03739323867636833,
+        "calculated_minus_observed_MHz": 0.055336058961984236,
+        "standardized_residual": 1.8445352987328079,
+        "predictive_standardized_residual": 1.1542747218008993
+      },
+      {
+        "system": "HO2",
+        "dataset": "Saito-blind",
+        "role": "validation",
+        "label": "Saito-HO2-08",
+        "observed_MHz": 65081.82,
+        "calculated_MHz": 65081.86962740367,
+        "calculated_standard_uncertainty_MHz": 0.039734297934232096,
+        "calculated_minus_observed_MHz": 0.04962740367045626,
+        "standardized_residual": 1.2406850917614065,
+        "predictive_standardized_residual": 0.8802154089209541
+      },
+      {
+        "system": "HO2",
+        "dataset": "Saito-blind",
+        "role": "validation",
+        "label": "Saito-HO2-13",
+        "observed_MHz": 98117.82,
+        "calculated_MHz": 98117.70723740642,
+        "calculated_standard_uncertainty_MHz": 0.038500196810226546,
+        "calculated_minus_observed_MHz": -0.11276259359146934,
+        "standardized_residual": -2.255251871829387,
+        "predictive_standardized_residual": -1.7868988505537224
+      },
+      {
+        "system": "HO2",
+        "dataset": "Saito-blind",
+        "role": "validation",
+        "label": "Saito-HO2-18",
+        "observed_MHz": 110476.9,
+        "calculated_MHz": 110477.12248311563,
+        "calculated_standard_uncertainty_MHz": 0.049999152554264424,
+        "calculated_minus_observed_MHz": 0.22248311563453171,
+        "standardized_residual": 3.1783302233504527,
+        "predictive_standardized_residual": 2.5863284944825273
+      },
+      {
+        "system": "HO2",
+        "dataset": "Saito-blind",
+        "role": "validation",
+        "label": "Saito-HO2-23",
+        "observed_MHz": 119159.19,
+        "calculated_MHz": 119159.45647421152,
+        "calculated_standard_uncertainty_MHz": 0.06934391488438992,
+        "calculated_minus_observed_MHz": 0.26647421151574235,
+        "standardized_residual": 3.8067744502248906,
+        "predictive_standardized_residual": 2.70444006928715
+      },
+      {
+        "system": "HO2",
+        "dataset": "Saito-blind",
+        "role": "validation",
+        "label": "Saito-HO2-28",
+        "observed_MHz": 130260.07,
+        "calculated_MHz": 130259.71323209692,
+        "calculated_standard_uncertainty_MHz": 0.053445704587909905,
+        "calculated_minus_observed_MHz": -0.35676790308207273,
+        "standardized_residual": -1.7838395154103637,
+        "predictive_standardized_residual": -1.7233667627032463
+      }
+    ]
+  },
+  "interpretation": "CH3O is the public LAM radical stress test through the external SPFIT compatibility backend; its native 38-operator matrices await block and line-assignment integration, while HO2 supplies the independent blind native LOCK fit.",
+  "author_contact": "not requested and not performed"
+}

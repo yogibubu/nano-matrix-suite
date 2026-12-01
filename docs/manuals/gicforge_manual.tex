@@ -1,0 +1,1352 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{cmap}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{amsmath}
+\usepackage{siunitx}
+
+\hypersetup{
+  hidelinks,
+  pdftitle={SONIC / GICForge Manual},
+  pdfauthor={ORACLE Development Team}
+}
+
+\definecolor{ORACLEBlue}{HTML}{245C73}
+\definecolor{ORACLESlate}{HTML}{4A5561}
+\definecolor{ORACLEGold}{HTML}{C88A2D}
+\definecolor{ORACLEBg}{HTML}{F7F8F6}
+\emergencystretch=2em
+
+\lstdefinestyle{oracle}{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  frame=single,
+  rulecolor=\color{ORACLESlate!45},
+  backgroundcolor=\color{ORACLEBg},
+  xleftmargin=0.5em,
+  xrightmargin=0.5em
+}
+
+\newcommand{\program}{\texttt{GICForge}}
+\newcommand{\oracle}{\texttt{ORACLE}}
+\newcommand{\xyzin}{\texttt{xyzin}}
+\newcommand{\provin}{\texttt{provin}}
+\newcommand{\provout}{\texttt{provout}}
+\newcommand{\gauin}{\texttt{gauin}}
+\newcommand{\gicsym}{\texttt{gicsym}}
+\newcommand{\angstrom}{\text{\AA}}
+
+\title{\textbf{SONIC / GICForge Manual}\\
+\large Non-redundant generalized internal coordinates and symmetry-adapted coordinate bases in MATRIX}
+\author{ORACLE Development Notes}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+SONIC (Symmetry-Oriented Non-redundant Internal Coordinates), currently exposed through
+the compatible \program{} command name, is the MATRIX coordinate backend that
+converts Cartesian molecular
+structures into non-redundant generalized internal coordinates (GICs), optional
+symmetry-adapted GICs, and symmetry-adapted Cartesian coordinates.  It is used
+as a library service by MORPHEUS and TRINITY workflows, and can
+also be run as a standalone diagnostic tool.  This manual describes the input
+contract, coordinate-generation policy, semantic coordinate requests, pruning
+and symmetrization rules, output files, Python/Fortran identity checks and
+recommended regression tests.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Purpose}
+
+SMITH has one responsibility: starting from a Cartesian molecular
+structure, it constructs a chemically interpretable, rank-complete SONIC coordinate
+contract.  The contract can be serialized as a Gaussian ReadAllGIC block, frozen as a
+machine-readable \oracle{} schema, evaluated analytically on later Cartesian
+geometries, or converted into symmetry-adapted Cartesian displacements.
+
+\program{} deliberately does not own project management, SMILES handling,
+electronic-structure parsing, TRINITY DVR/VPT2 logic, semiexperimental
+least-squares logic or GUI
+workflow orchestration.  Those tasks belong to the Python layer.  The geometry
+backend owns topology perception from Cartesian coordinates, primitive internal
+coordinates, ring handling, type-local redundancy removal, symmetry labels and
+the final auditable coordinate definition.
+
+\section{Semantic Coordinate Requests}
+
+SONIC does not introduce a second Gaussian-style coordinate language.  Gaussian
+GIC syntax is an external expression and solver interface; the MATRIX object is
+the frozen coordinate contract.  The optional semantic layer lets a user or a
+higher-level MATRIX module request chemically named objects before rank and
+symmetry resolution:
+
+\begin{lstlisting}[style=oracle]
+#SONIC_SEMANTIC
+SCHEMA sonic.semantic.v1
+PROTECT {
+  oh = DISTANCE(1,2)
+  ring = RING_PUCKERING(1,2,3,4,5,6)
+}
+OBSERVABLE {
+  inv_oh = INVERSE_DISTANCE(oh)
+  transfer = PROTON_TRANSFER(nh, oh)
+}
+\end{lstlisting}
+
+\noindent
+\texttt{PROTECT} coordinates participate in the frozen coordinate contract.  A
+user-protected stretch, angle, torsion or out-of-plane row is tested before
+automatically generated protected and ordinary rows.  If it is row-equivalent
+to an automatic primitive, it substitutes that primitive and the substitution
+is recorded in \texttt{[SEMANTIC\_DIAGNOSTICS]}.  Duplicate user-protected rows
+are rejected.  Partial user-specified symmetry orbits are diagnosed before the
+local SALC fallback is used.
+
+\texttt{OBSERVABLE} coordinates are not rank coordinates.  They are
+post-contract functions \(y=f(q)\) of named protected or derived coordinates
+and use sparse chain-rule B-row propagation.  The current layer supports
+inverse and exponential distances, trigonometric functions, sums, differences,
+linear combinations, polar and elliptic radii, Cremer--Pople-style descriptors
+and proton-transfer differences.  Observable arguments must be semantic ids,
+not raw atom numbers, so downstream aliases survive automatic substitution.
+
+\section{Theoretical Background}
+
+Let \(x\) be the \(3N\)-dimensional Cartesian coordinate vector and let
+\(q_p(x)\) be a primitive internal coordinate.  \program{} first builds a
+redundant primitive set
+\[
+  \mathbf{q}(x)=\{q_1(x),q_2(x),\ldots,q_M(x)\},
+\]
+where \(M\) is usually larger than the vibrational rank.  A generalized
+internal coordinate is a linear combination of primitives,
+\[
+  Q_k(x)=\sum_p U_{pk} q_p(x),
+\]
+with \(U\) stored in the frozen GIC definition.  The Wilson row associated with
+the coordinate is
+\[
+  \mathbf{B}_k = \frac{\partial Q_k}{\partial x}
+              = \sum_p U_{pk}\frac{\partial q_p}{\partial x}.
+\]
+The final coordinate set is valid only if the B matrix has rank \(3N-6\) for a
+nonlinear molecule or \(3N-5\) for a linear molecule.
+
+The central algorithmic choice is that redundancy removal is performed by
+coordinate family, not by a global decomposition over all candidates.  In a
+global SVD or global rank-revealing decomposition, the numerical ordering of
+rows can make chemically unrelated coordinates compete with one another.  A
+stretch row could remove a torsional row, or an out-of-plane row could remove a
+ring bend, even though the two coordinates describe different physical
+motions.  \program{} therefore uses the already accepted rows as a rank basis
+and admits additional rows only within a fixed family order.  Inside each
+family, a modified Gram--Schmidt rank test keeps the rows that add linearly
+independent B-matrix information.  This preserves interpretability while still
+enforcing the exact vibrational rank.
+
+Symmetry adaptation is a second projection problem.  Once the final
+post-pruning basis is known, equivalent coordinate rows are projected with the
+molecular symmetry operations and labelled by irreducible representation.  The
+projection is constrained to homogeneous coordinate blocks, so the symmetry
+operation cannot manufacture a coordinate by mixing unrelated physical
+families.  The theoretical target counts are those of the vibrational
+representation,
+\[
+  \Gamma_\mathrm{vib} = \Gamma_{3N}-\Gamma_\mathrm{trans}-\Gamma_\mathrm{rot}.
+\]
+If the projected coordinate counts cannot reproduce this representation, the
+coordinate generator fails rather than writing an ambiguous basis.
+
+\section{Input Contract}
+
+The molecular geometry input is the XYZ-format file \xyzin{} in the working
+directory.  Atomic symbols and atomic numbers must be equivalent and must cover
+the full periodic table through the shared \oracle{} periodic-table utilities.
+The \provin{} file contains only keywords, title, charge and multiplicity; it
+must not contain Cartesian coordinates, Z-matrices or FCHK-derived geometry.
+
+\begin{lstlisting}[style=oracle]
+# GNIC BMAT GICSYM
+
+Pyrene GICForge example
+
+0 1
+\end{lstlisting}
+
+Unsupported legacy geometry paths are intentionally disabled: Z-matrix input,
+Cartesian coordinates embedded in \provin{}, FCHK geometry input, SMILES input,
+and old FITPOT/VCI/DVR/MSR/isotope/rate driver keywords.  Cartesian input is the
+only production path.
+
+\section{Build and Execution}
+
+The active Fortran backend is built with:
+
+\begin{lstlisting}[style=oracle]
+cd engines/fortran/gicforge
+./compile_reference
+\end{lstlisting}
+
+\noindent
+The build writes \texttt{engines/fortran/gicforge/build/gicforge\_legacy}.
+
+The recommended command-line entry point is the SMITH CLI.  A normalized
+\xyzin{} state can be built either from a previously preprocessed MATRIX file or
+from one standalone extended-XYZ input whose first block is a standard XYZ file
+and whose optional directives follow under \texttt{\#SMITH}.
+
+\begin{lstlisting}[style=oracle]
+smith standalone molecule.smith.xyz molecule.xyzin
+smith build molecule.xyzin --symmetrize --sycart
+smith bmatrix molecule.xyzin molecule.bmat
+smith report molecule.xyzin molecule.sonic.txt
+\end{lstlisting}
+
+\noindent
+\texttt{standalone} reads Cartesian coordinates plus SMITH directives,
+\texttt{build} writes the frozen \texttt{\#GIC} contract, \texttt{bmatrix}
+evaluates the analytic Wilson rows without rebuilding the coordinate model, and
+\texttt{report} writes a human-readable audit.  For commercial Gaussian 16
+exports use the writer switch:
+
+\begin{lstlisting}[style=oracle]
+smith standalone molecule.smith.xyz molecule.xyzin
+smith gaussian-input molecule.xyzin molecule_g16.gjf --g16 \
+  --route "#p hf/sto-3g opt=(readallgic,calchffc,maxcycle=80)"
+\end{lstlisting}
+
+\noindent
+ORACLE and SMITH always store native \texttt{U(center,n1,n2,n3)} out-of-plane
+primitives and SONICs.  Only the \texttt{--g16} writer translates them to the
+equivalent Gaussian improper \texttt{D(n1,center,n3,n2)} and replaces active
+multi-dihedral SONIC rows by their simple periodic \texttt{D(...)} components.
+The native non-redundant SONIC contract remains unchanged in \xyzin{} and is
+used for post-processing the optimized Cartesian geometry.
+
+\section{Coordinate Construction Algorithm}
+
+The coordinate generator is a deterministic pipeline.  Each step consumes only
+information created by earlier steps, and the final schema records enough
+metadata to verify that the same model is reused later.
+
+\subsection{Topology perception}
+
+\program{} consumes the topology written by MATRIX preprocessing; it does not
+own a private graph parser.  The shared \texttt{\#TOPOLOGY} section, schema
+\texttt{matrix.xyz.topology.v3}, supplies one-based bonds, the unique bond
+orders, their ORACLE $\sigma$, $\pi$ and $\pi\pi$ indices, elementary rings
+and aromaticity annotations.  Gaussian Mayer bond
+orders are used when a complete set is present; otherwise MATRIX writes
+Pauling estimates for the whole structure.  The graph is checked before coordinate
+construction: symbols and atomic numbers must be consistent, atom indexes must
+be unique, and obvious nonbonded H--H contacts or other impossible short
+contacts are treated as input/topology errors.  The graph is then frozen for
+the run.  Later refinement or optimization modules must not allow a geometry
+step to change this graph silently.
+
+This ownership boundary is part of the GIC contract.  \program{} may report how
+topology was used, for example which ring bond orders and $\pi/\pi\pi$ indices
+changed the ring-puckering flexibility factors, but it must not reconstruct another graph
+inside GIC construction.  TRINITY and MORPHEUS consume the
+frozen \texttt{\#GIC} and B matrix produced from that same topology.
+
+Ring perception is performed on the covalent graph.  The ring basis is
+canonicalized before any ring coordinate is built, so the same molecule gives
+the same ring order in Fortran and Python.  Fused systems are represented by
+their individual rings plus shared bonds; the shared bonds are the places where
+butterfly coordinates can be introduced.  Spiro systems, rings sharing one
+bond, and larger fused systems therefore differ only in the graph relation
+between the elementary rings: each ring contributes its own protected
+endocyclic bending and puckering source space, while shared bonds add protected
+butterfly coordinates.  Ring-puckering components are not blind Fourier sums.
+For each ring, \program{} compares the bond orders of all endocyclic central bonds
+that define the puckering dihedrals.  If they are equivalent within the default
+50 percent relative contrast tolerance, even when all are aromatic or partially multiple, the Fourier
+coefficients are kept.  If some bonds are more rigid than the others, the
+dihedrals centered on those bonds receive smaller flexibility factors
+\(\sqrt{BO_\mathrm{min}/BO_i}\) before the component is normalized.  The frozen
+coordinate therefore carries relative ring rigidity, not a hard simple/double
+bond classification.
+
+Weak complexes use an explicit topology policy.  In
+\texttt{SPECIAL\_COORDINATES} mode fragments remain separate rigid bodies and
+\program{} adds protected inter-fragment distances, center--atom distances,
+translations and orientation coordinates.  In \texttt{PSEUDO\_BONDS} mode
+selected contacts, especially hydrogen bonds, are inserted into the construction
+graph before ordinary primitive generation; they produce standard stretches,
+bends and torsions, but they must not create artificial rings.
+
+\subsection{Primitive coordinate generation}
+
+The first coordinate layer is primitive and usually redundant.  The generator
+adds primitives in chemically ordered families:
+
+\begin{enumerate}
+  \item stretches for every covalent edge;
+  \item ordinary valence angles around each bonded center;
+  \item linear-bend candidates only for nearly linear centers, with a maximum
+        number per center;
+  \item exocyclic torsions from the default one-dihedral rule;
+  \item endocyclic valence-angle primitives for each ring;
+  \item butterfly primitives around bonds shared by two rings;
+  \item endocyclic puckering components \texttt{RPck} for each ring;
+  \item out-of-plane primitives, except when all four involved atoms are cyclic;
+  \item native out-of-plane primitives at tricoordinate centers; improper
+  dihedrals exist only in the Gaussian-compatibility output layer.
+\end{enumerate}
+
+This order is not only cosmetic.  It defines the chemical priority used by the
+rank reduction.  Stretches define the bonded frame first; bends define local
+coordination; torsions and ring coordinates define conformational and
+puckering directions; out-of-plane coordinates close the remaining local
+non-planarity directions.
+
+\subsection{Optional local X--H stretch policy}
+
+By default, X--H stretches are ordinary stretches and therefore enter the same
+symmetry-adaptation path as all other bonded stretches.  This is the conservative
+Fortran-reference-compatible mode and is recorded as
+\texttt{XH\_STRETCH\_POLICY SYMMETRIZE} in the frozen \texttt{\#GIC} section.
+
+For local-mode anharmonic workflows, selected X--H stretches may instead be kept
+unsymmetrized.  \program{} then tags them as a separate
+\texttt{LOCAL\_XH\_STRETCH} family.  The coordinates remain analytic
+\texttt{R(i,j)} stretches and participate in rank checking as stretch rows, but
+the symmetry projector does not combine them into SALCs.  This keeps the local
+oscillators available to GF, VSCF or DVR while leaving the rest of the GIC basis
+unchanged.
+
+The selection can be made globally with \texttt{--xh-stretch-policy local-all},
+by one-based bond selectors such as \texttt{--local-xh-bond 4-17}, or by local
+geminal class with \texttt{--local-xh-class XH}, \texttt{XH2} or
+\texttt{XH3}.  The class is assigned from the number of hydrogens bound to the
+same heavy atom.  \texttt{XH2} and \texttt{XH3} groups are useful when geminal
+couplings are expected to be stronger than couplings to the rest of the
+molecule.  If a bond or class selector is given without an explicit policy, the
+CLI uses \texttt{local-selected}.  The same fields are written to
+\texttt{\#GIC} as \texttt{LOCAL\_XH\_BONDS} and
+\texttt{LOCAL\_XH\_CLASSES}, so a later build can reproduce the choice without
+guessing from labels.
+
+\subsection{Local combinations before pruning}
+
+Several local coordination patterns are better represented by combinations than
+by a single primitive.  For example, equivalent valence angles around a highly
+symmetric center may be converted to local sums and differences, and ring
+torsions are converted to deformation coordinates.  These combinations are
+still type-local: angles are combined with angles, torsions with torsions, and
+out-of-plane coordinates with out-of-plane coordinates.  This rule is essential
+because it prevents the construction stage from creating mathematically valid
+but chemically opaque coordinates.
+
+For ring systems, endocyclic torsions are not meant to appear as an arbitrary
+list of raw dihedrals in the final model.  They are the primitive source from
+which \program{} builds protected ring-puckering components.  ORACLE stores the
+linear \texttt{RPck} components in the frozen GIC definition because their B
+rows are analytic linear combinations of dihedral B rows.  The Gaussian block
+exports the selected \texttt{RPck} components directly.  The polar
+\(q,\phi\)-like descriptors are derived in post-processing from those
+components, because \(\Phi\) is a phase in the puckering subspace rather than a
+linear symmetry coordinate and is singular at \(Q=0\).  This rule is used for
+isolated and fused rings alike.
+
+\subsection{Rank reduction and final basis}
+
+After primitive generation and local combinations, \program{} evaluates Wilson
+B rows for the candidate coordinates at the current Cartesian geometry.  It then
+keeps rows in the fixed family order and rejects rows that do not increase the
+rank.  The rank test is numerical, but the candidate competition is chemical:
+an angle can remove another redundant angle, but not a stretch; a ring bend can
+be removed by ring-bend redundancy, but not by an unrelated exocyclic torsion.
+
+If the ordinary candidate set is too small before pruning, the backend expands
+within Fortran to the full primitive candidate set and repeats the same
+type-local pruning.  The number of pre-pruning attempts is capped by the number
+of available primitive coordinates.  If the final count is still not \(3N-6\)
+or \(3N-5\), the run stops.  A downstream solver must never repair the basis by
+inventing an independent coordinate model.
+
+\subsection{Closure report}
+
+Every build can produce a human-readable report with a \texttt{Closure Summary}
+section.  This section is the operational checklist for a production GIC
+definition: rank completeness, symmetry method and status, total-symmetric
+irrep and count, protected special-coordinate families, ring diagnostics, SALC
+coefficient-vector count, maximum SALC normalization residual, and numbers of
+singular or dependent rows skipped during reduction.  A production coordinate
+set is considered closed only when the rank equals the target vibrational rank,
+no singular row is selected, symmetry is either applied or explicitly not
+requested, and all nontrivial SALC coefficient vectors are normalized.
+
+The report also prints \texttt{Ring Puckering Diagnostics}.  Each line records
+the ring atom list, the endocyclic central bonds used by the \texttt{RPck}
+dihedral source space, their normalized bond orders and the final flexibility
+factors.  This is the place to inspect whether a fused, spiro or bridged ring
+has been treated as intended before the same frozen GIC definition is used by
+Gaussian, GF or MORPHEUS.
+
+For regression work, \program{} also provides a compact SALC snapshot command:
+\texttt{matrix gicforge salc-snapshot molecule.xyzin salc\_snapshot.json}.  The
+snapshot stores a stable hash of the full nontrivial SALC coefficient list and
+a small readable subset of representative vectors.  It is the golden test for
+the explicit symmetry-coordinate form.  The Fortran audit remains the golden
+test for rank, Wilson-B row space and Python/Fortran equivalence, while
+Gaussian ReadAllGIC examples test external optimizer compatibility.
+
+For path-dependent work such as TRINITY DVR scans, GF/PED traces or refinement
+iterations, the Python API also exposes SALC path diagnostics.  Consecutive
+definitions are compared by family/irrep subspace overlap, largest-coefficient
+pivot changes are reported as gauge events, and a Procrustes alignment utility
+can rotate the current SALC row basis onto a chosen reference without changing
+the represented coordinate subspace.
+
+LINK scans, SENTINEL populations and fitted-PES acquisition instead freeze one
+transient exploration definition.  Its \texttt{retained\_group} is the minimum
+group common to the complete path and defaults to \(C_1\), independently of the
+point group of the reference geometry.  ORACLE reassigns and projects the
+Cartesian symmetry separately at every point before E/G/H evaluation, without
+changing this SONIC basis.  Exocyclic torsions are always emitted as individual
+one-dihedral variables in exploration mode and are excluded from local and
+retained-group SALC combination.
+
+\section{Coordinate Definition Format}
+
+Coordinate definitions are printed in a Gaussian ReadGIC-compatible form.  Each
+line has a name on the left-hand side, an equal sign, and either one primitive
+or a normalized linear combination of primitives on the right-hand side:
+
+\begin{lstlisting}[style=oracle]
+Str0001 = R(1,2)
+Bend0007 = A(2,1,6)
+Tors0014 = D(3,4,5,6)
+OuPl0003 = U(7,2,1,3)
+GIC0021 =  0.70710678 A(2,1,6) -0.70710678 A(3,4,5)
+\end{lstlisting}
+
+\noindent
+Atom indexes are one-based and always refer to the input atom order after any
+explicit canonical ring ordering has been recorded in the report.  The
+primitive symbols are:
+
+\begin{longtable}{@{}p{0.17\linewidth}p{0.73\linewidth}@{}}
+\toprule
+Primitive & Meaning \\
+\midrule
+\endhead
+\texttt{R(i,j)} & Bond stretch between atoms \(i\) and \(j\). \\
+\texttt{A(i,j,k)} & Valence angle \(i-j-k\), with \(j\) as the central atom. \\
+\texttt{L(i,j,k)} & Linear-bend component for a nearly linear \(i-j-k\)
+arrangement. \\
+\texttt{D(i,j,k,l)} & Dihedral angle around the central bond \(j-k\). \\
+\texttt{U(i,j,k,l)} & Out-of-plane coordinate with a single central atom.  The
+Fortran and Python parsers enforce the same central-atom convention. \\
+\texttt{ImpD(i,j,k,l)} & Improper-dihedral compatibility form generated only
+inside a requested Gaussian 16 \texttt{.gjf} export. \\
+\bottomrule
+\end{longtable}
+
+\noindent
+The name prefix indicates the coordinate family and is part of the stable
+ordering contract:
+
+\begin{longtable}{@{}p{0.18\linewidth}p{0.72\linewidth}@{}}
+\toprule
+Prefix & Family \\
+\midrule
+\endhead
+\texttt{Str} & primitive stretch; \\
+\texttt{Bend} & exocyclic or final valence-angle coordinate; \\
+\texttt{LinB} & linear-bend coordinate; \\
+\texttt{Tors} & exocyclic torsion; \\
+\texttt{BtFl} & butterfly torsion around a bond shared by two rings; \\
+\texttt{CyGNA} & endocyclic valence-angle combination; \\
+\texttt{QPck} & post-processing ring-puckering amplitude-like descriptor built
+from \texttt{RPck} components; \\
+\texttt{PhiP} & post-processing ring-puckering phase-like descriptor built from
+\texttt{RPck} components; \\
+\texttt{RPck} & frozen ORACLE linear ring-puckering component with analytic B
+row and Gaussian ReadGIC export; \\
+\texttt{OuPl} & out-of-plane coordinate; \\
+\texttt{ImpD} & Gaussian-export-only improper-dihedral representation. \\
+\bottomrule
+\end{longtable}
+
+\subsection{Ring Coordinate Format}
+
+For a ring with ordered atoms \(a_1,a_2,\ldots,a_n\), \program{} generates two
+ring families.  Endocyclic valence-angle coordinates are combinations of
+primitive angles
+\[
+  A(a_{i-1},a_i,a_{i+1}),
+\]
+where indexes are cyclic.  Endocyclic torsional coordinates are combinations
+of primitive dihedrals
+\[
+  D(a_{i-1},a_i,a_{i+1},a_{i+2}).
+\]
+The primitive torsions are first transformed to \texttt{RPck} components.  The
+frozen ORACLE B matrix and Gaussian ReadGIC export use these linear components
+directly.  Consecutive selected \texttt{RPck} pairs can be converted after the
+run to puckering descriptors:
+\[
+  Q = \sqrt{RPck_i^2 + RPck_j^2}, \qquad
+  \Phi = \operatorname{atan2}(RPck_j,RPck_i).
+\]
+
+For a five-membered ring, the report therefore separates the coordinate
+construction from the active coordinates:
+
+\begin{lstlisting}[style=oracle]
+Endocyclic Dihedral Angles
+  5-Membered Ring (  13  12  16   1   2):  2 Dihedral angles
+
+Final ring torsion coordinates
+  RPck0001 = ...
+  RPck0002 = ...
+
+Post-processing descriptors
+  QPck0001 = ...
+  PhiP0001 = ...
+\end{lstlisting}
+
+\noindent
+For six-membered and larger isolated rings, the same rule is used: the
+primitive basis is endocyclic torsional, the optimized Gaussian coordinates are
+the selected \texttt{RPck} components, and the \(q,\phi\)-like descriptors are
+computed later.  Fused rings are treated consistently: each elementary
+fused-ring cycle contributes its own protected ring-puckering source space, the
+fused set is reduced only within the protected ring family, and the surviving
+\texttt{RPck} components are exported directly.
+Fused rings also add \texttt{BtFl} butterfly coordinates around shared bonds.
+Butterfly coordinates remain in the torsional family for pruning because their
+B rows describe ring-puckering motion.
+
+For direct Gaussian \texttt{ReadAllGIC} optimizations, the exported block must
+remain a complete non-redundant internal-coordinate basis.  Although
+\program{} records the total-symmetric irrep and the list of total-symmetric
+GICs in the frozen \xyzin{} contract, Gaussian's Berny optimizer still requires
+the full internal basis to build its metric.  The Gaussian input writer
+therefore exports all final GICs, but marks every non-totally-symmetric final
+coordinate as \texttt{Frozen}.  Only the totally symmetric block remains
+variable in a symmetry-preserving Gaussian optimization.  MATRIX-controlled
+optimizers and least-squares workflows use the saved total-symmetric list to
+select symmetry blocks internally without relying on Gaussian syntax.
+
+For fragment-orientation coordinates, the writer expresses the relative
+rotation through a unit quaternion. If (K_w) is its scalar component,
+(K_w=\cos(\theta/2)) for the principal rotation selected by the positive
+square root, so the exported angle is
+\[
+\theta = 2\,\operatorname{ARCCOS}(K_w),
+\qquad
+\boldsymbol{E}=\theta\,\boldsymbol{K}/|\boldsymbol{K}|.
+\]
+The expression uses GDV's documented \texttt{ARCCOS} GIC operation; an
+\texttt{ATAN} expression is not emitted.
+
+\noindent
+The cyclohexane puckering example from the recent Gaussian GIC work is used as
+a regression of this distinction.  The published input defines molecule-specific
+\texttt{Gcyc}, \texttt{Ccyc} and \texttt{Scn0} variables explicitly.  Starting
+instead from the MATRIX cyclohexane fixture with no \texttt{\#GIC} and no
+\texttt{\#SONIC\_SEMANTIC} section, \program{} constructs the \(D_{3d}\) contract,
+closes rank \(48/48\), and exports the three generated ring-puckering GICs
+\texttt{A1gRPck001}, \texttt{EuRPck001} and \texttt{EuRPck002} in the native
+SONIC contract.  For the commercial Gaussian 16 compatibility profile, requested
+with \texttt{--g16}, those multi-dihedral \texttt{RPck} rows are not written to
+the Gaussian input because Gaussian's public GIC implementation does not apply
+periodic wrapping inside active composite coordinates containing several
+dihedrals.  Instead, each component \texttt{D(...)} torsion is exported as an
+active redundant periodic coordinate.  The optimized Cartesian structure is then
+read back and evaluated on the saved non-redundant SONIC contract.  This is the
+intended role of SMITH relative to Gaussian GIC syntax: SMITH builds and stores
+the model; Gaussian can consume the compatible export.
+
+\section{Coordinate Families}
+
+\program{} builds primitive coordinates from the saved covalent graph unless a
+fragment mode requests otherwise.  Weak complexes have two supported models.
+In \texttt{SPECIAL\_COORDINATES} mode, fragments remain separate bodies and
+their relative motion is described by protected fragment-center,
+fragment-translation and fragment-orientation coordinates.  In
+\texttt{PSEUDO\_BONDS} mode, \program{} first tries the BDPCS3
+X--H\(\cdots\)Y hydrogen-bond detector; if no chemically valid hydrogen bond
+connects the relevant fragments, it falls back to the closest inter-fragment
+atom pair.  The selected H\(\cdots\)Y or closest contact is added only to the
+GIC construction graph.  It is serialized in \xyzin{} under
+\texttt{[PSEUDO\_BONDS]} and does not alter the saved covalent topology.
+Pseudo-bonds do not generate artificial rings: ring coordinates are built only
+from the original covalent ring section.
+
+\begin{longtable}{@{}p{0.23\linewidth}p{0.67\linewidth}@{}}
+\toprule
+Family & Policy \\
+\midrule
+\endhead
+Stretch & All bonded pairs are kept as primitive \texttt{R(i,j)} coordinates.
+Stretches are not reduced by the final pruning step. \\
+Local X--H stretch & Optional unsymmetrized \texttt{R(X,H)} rows selected by
+\texttt{--xh-stretch-policy}, \texttt{--local-xh-bond} or
+\texttt{--local-xh-class}.  They remain stretch coordinates but form their own
+symmetry block and are kept local for VSCF/DVR workflows. \\
+Exocyclic bend & Valence angles outside rings are generated around each center
+and reduced locally by rank. \\
+Linear bend & Linear-angle candidates are generated only when required by local
+geometry and are capped per center to avoid unphysical proliferation. \\
+Exocyclic torsion & The default torsion generator is the one-dihedral
+\texttt{ONEDIH} path.  The keyword \texttt{NOONEDIH} forces the older
+alternative for diagnostics. \\
+Ring bend & Endocyclic valence-angle combinations are generated ring by ring,
+with canonical ring numbering. \\
+Ring torsion & Endocyclic torsions are converted to \texttt{RPck} components
+before pruning.  The frozen ORACLE basis keeps selected \texttt{RPck} rows for
+linear analytic B-matrix evaluation and Gaussian export.  \texttt{QPck} and
+\texttt{PhiP} are derived post-processing descriptors, not active Gaussian
+optimization coordinates. \\
+Butterfly & Fused-ring butterfly coordinates are generated around shared bonds
+and kept as torsional ring-family coordinates. \\
+Out-of-plane & Default non-planarity primitives are \texttt{U(...)} out-of-plane
+angles.  They are not generated when all four involved atoms are cyclic.  Cyclic
+centers with exocyclic substituents remain eligible. \\
+Improper dihedral & Generated only by the \texttt{--g16} \texttt{.gjf} writer
+as the terminal translation of a native out-of-plane coordinate. \\
+\bottomrule
+\end{longtable}
+
+\section{Rings and Polycyclic Systems}
+
+Ring atom ordering is canonicalized with the same Prelog-first convention used
+by the Python implementation.  The \provout{} report lists atoms in one cycle,
+atoms linking multiple cycles, rings found versus expected rings, endocyclic
+valence-angle coordinates, endocyclic torsional coordinates, butterfly
+coordinates and out-of-plane candidates.
+
+For planar polycyclic aromatic hydrocarbons, out-of-plane candidates whose four
+atoms are all cyclic are suppressed.  Exocyclic out-of-plane coordinates remain
+available and are either kept or removed by the final rank test.  Regression
+targets should include naphthalene, anthracene, pyrene and coronene, with
+explicit checks that fused-ring butterfly coordinates are present when
+topologically required.
+
+\section{Redundancy Removal}
+
+The final pruning step is type-local.  \program{} builds B rows for candidate
+GICs and applies a modified Gram--Schmidt rank test separately to homogeneous
+coordinate families:
+
+\begin{itemize}
+  \item exocyclic bends;
+  \item linear bends;
+  \item exocyclic torsions;
+  \item butterfly and ring torsional coordinates;
+  \item ring valence-angle coordinates;
+  \item out-of-plane coordinates.
+\end{itemize}
+
+\noindent
+Stretch rows are always retained as primitive coordinates.  This policy avoids
+the chemically undesirable behavior of a global SVD in which, for example, a
+stretch can eliminate a torsion simply because it appears earlier in the global
+rank basis.  The rank test is still numerical and B-matrix based, but the
+admissible competition is restricted to coordinates with the same physical
+role.
+
+User semantic \texttt{PROTECT} coordinates, fragment coordinates and
+virtual-center coordinates are treated as protected classes.  These coordinates
+include user-requested stretches, angles, torsions and puckering objects,
+fragment-center distances, fragment-center to
+atom distances, fragment translations, fragment orientations and atom to
+virtual-center distances for ring centers, bond centers and contact centers.
+They are not ordinary valence-graph primitives, and they can carry chemical
+information that no single stretch, bend or torsion should be allowed to erase.
+For this reason \program{} first tests user protected rows, then automatically
+generated special protected rows, by the same analytic B-matrix modified
+Gram--Schmidt rank test used by the Fortran77 routine \texttt{ORCGSEL}.  Only
+after that protected pass does it use ordinary primitives to complete the
+vibrational rank.  A protected coordinate may be skipped only when its own row
+is singular or linearly dependent on previously accepted protected rows.  If
+the independent protected set alone is larger than the vibrational rank,
+\program{} stops with a contract error instead of silently deleting a protected
+coordinate.
+
+For a non-covalent complex this policy gives two deliberately different
+coordinate bases for the same geometry.  The fragment model keeps
+inter-fragment rigid-body coordinates protected.  The pseudo-bond model removes
+fragment coordinates from the selected basis and lets the standard
+stretch/bend/torsion/OOP generator operate on the graph augmented by the
+selected weak contacts.  Additional short contacts may close the relative
+fragment span, but a cycle introduced by such contacts is a construction-graph
+cycle rather than a chemical ring and therefore never generates ring-puckering
+coordinates.  Long-range closures are rejected.  Primitive candidates are
+still reduced by analytic B-matrix rank; each pseudo-bond is an
+internal-coordinate edge, not a request to keep every primitive generated around
+it.
+
+The frozen \xyzin{} schema records this distinction explicitly.  Ordinary
+coordinates are written with \texttt{CLASS=ORDINARY}.  Fragment and
+virtual-center coordinates are written with the protected class token
+\texttt{SPECIAL\_PROTECTED}; user semantic primitives additionally carry
+\texttt{PROVENANCE=USER}, \texttt{SEMANTIC\_ID} and
+\texttt{SEMANTIC\_TYPE}.  The header also records the rank method
+\texttt{analytic\_b\_matrix\_mgs\_greedy}.  The reduction policy is the
+protected-first policy described above, serialized in \xyzin{} as
+two adjacent tokens:
+\texttt{SPECIAL\_PROTECTED\_FIRST\_THEN\_ORDINARY\_} and
+\texttt{ANALYTIC\_RANK}.
+This makes restarts reproducible and tells downstream programs that the
+protected coordinates are part of the molecular model, not disposable
+redundant candidates.
+
+The target rank is \(3N-6\) for nonlinear molecules and \(3N-5\) for linear
+molecules.  If the final non-redundant count does not match the target,
+\program{} stops with an error.  If the pre-pruning count differs from the
+target, coordinate definitions are not printed as final coordinates until after
+pruning has produced the usable basis.
+
+\section{Symmetry}
+
+\program{} uses symmetry in three different places, and these roles should not
+be confused.
+
+\subsection{Point-group perception}
+
+The first role is molecular point-group perception.  \program{} links the
+shared Fortran symmetry engine \texttt{symm.f}.  Cartesian coordinates are
+centered at the center of mass, oriented on principal inertia axes and assigned
+a point group.  The authoritative report is the point group computed by
+\texttt{symm.f}; an optional point-group token on the second \xyzin{} line is
+legacy metadata only.
+
+The symmetry report records the detected point group, the quality of the
+assignment and the maximum atom-matching deviation.  A high-symmetry assignment
+is used only when atom permutations and Cartesian operations are consistent
+within the configured tolerances.  If the geometry is only approximately
+symmetric, the report must make that explicit, because the symmetry-adapted
+coordinate basis is only as meaningful as the atom mapping used to build it.
+The frozen GIC symmetry diagnostics therefore store the point-operation
+tolerance, maximum operation residual, minimum residual margin, and the list of
+near-threshold operations.  These quantities make the sensitivity of a
+symmetry assignment visible to downstream refinement and spectroscopy modules
+instead of leaving it implicit in the initial perception step.
+
+\subsection{Symmetry labels for final GICs}
+
+The second role is assigning irreducible representations to the final
+post-pruning GIC basis.  This is done after the non-redundant coordinate set has
+been selected.  The order matters: symmetry is not allowed to rescue a
+redundant coordinate set, and pruning is not allowed to destroy the final
+irreducible-representation counts.  The target representation is
+\[
+  \Gamma_\mathrm{vib} = \Gamma_{3N}-\Gamma_\mathrm{trans}-\Gamma_\mathrm{rot}.
+\]
+For a nonlinear molecule, the sum of the target irrep counts is therefore
+\(3N-6\).
+
+With \texttt{GICSYM}, the deterministic Python post-check projects the final
+GIC rows onto symmetry-adapted combinations, assigns irreducible
+representations, writes the symmetry-adapted GIC block and records the result
+in:
+
+\begin{itemize}
+  \item \texttt{gauin.symm};
+  \item \texttt{gicsym};
+  \item \texttt{gic\_symmetry\_diagnostics.json}.
+\end{itemize}
+
+\noindent
+The promoted \gauin{} file contains the symmetrized Gaussian block.  Totally
+symmetric coordinates are written first, followed by a blank separator and then
+the other irreducible representations.  Downstream programs must not
+re-symmetrize; they must consume the frozen schema and its labels.
+
+\subsection{Allowed symmetry blocks}
+
+The post-check is deliberately constrained.  A symmetry-adapted coordinate must
+be expressible from a physically homogeneous source block.  The allowed blocks
+are primitive stretches, ordinary bends, linear bends, torsions, out-of-plane
+coordinates, ring bends, ring torsions, local out-of-plane/improper blocks
+around the same center and protected special-coordinate blocks.  Protected
+special-coordinate blocks are fragment-center distances, fragment-center to atom
+distances, fragment translations, fragment orientations and atom to
+virtual-center distances.  There is no global fallback that mixes every
+primitive in the molecule.  This preserves the meaning of the final coordinates
+and makes the result comparable between Fortran and Python.
+
+Pseudo-bond H-bond coordinates are not placed in protected special blocks.  Once
+the pseudo-bond is selected, the resulting stretches, bends and torsions belong
+to the ordinary homogeneous valence blocks.  This mirrors the Fortran
+\texttt{HBOND}/\texttt{MkHBnd} idea: connect the graph through a weak
+H\(\cdots\)Y contact, then use ordinary internal coordinates.
+
+Within a homogeneous block, equivalent primitives are collected by the symmetry
+operations.  The totally symmetric combination is the normalized sum over the
+orbit.  Non-totally-symmetric combinations are orthonormal differences or the
+corresponding projection-operator rows.  The sign is canonicalized so repeated
+runs produce the same labels and coefficients.  The post-check then verifies
+both irrep counts and coordinate-family counts.  For example, a missing
+torsional \(B_{2g}\) coordinate cannot be replaced by an extra stretch of the
+same irrep.
+
+Signed coordinates carry the parity of the Cartesian operation.  Torsions,
+improper dihedrals, out-of-plane coordinates, butterfly coordinates and
+\texttt{RPck} ring-puckering components are pseudoscalar rows: after the atom
+permutation and canonical coordinate orientation have been applied, their
+primitive transformation is multiplied by \(\det R\).  This prevents planar
+out-of-plane or puckering coordinates from being labelled as totally symmetric
+under a molecular-plane reflection.  Stretches, valence angles and ring bends
+remain scalar coordinates and do not receive this determinant factor.
+
+\noindent
+Ring-puckering components require one additional invariant because
+\texttt{RPck} coordinates are already linear combinations of redundant
+endocyclic dihedrals.  For \texttt{RPck} source spaces of any dimension,
+MATRIX can verify the projector in the physical B-row source space used by the
+analytic Wilson B matrix.  This is a coordinate-family rule, not a
+molecule-specific patch: the symmetry operation must map the selected
+puckering-source rows into the same row space that downstream GF, fitting and
+optimization modules will differentiate.  When the Fortran-reference-compatible
+primitive-space projector already closes the block, the B-row projector is
+accepted only if it preserves the same irrep sequence.  If the primitive
+projector does not close but a finite independent B-row source representation
+does, the B-row representation can be used to avoid an artificial local-SALC
+fallback.  If neither representation closes, MATRIX stops or records the
+explicit fallback instead of inventing a new coordinate family.
+
+\subsection{Fortran local SALCs versus production symmetry}
+
+The Python option \texttt{--local-salc} and the Fortran keyword
+\texttt{LOCSALC} activate the same deterministic local-pseudosymmetry
+construction.  Around each center, ligands are classified from frozen ORACLE
+effective atomic numbers and radial shells.  The defaults are
+$5\times10^{-4}$ and $10^{-3}$~\AA, but both thresholds are explicit CLI and
+GUI inputs and are recorded in the frozen contract.  Ring edges form separate domains; the
+color-preserving subgroup of the ring dihedral group is obtained from the
+synthon/effective-number sequence and edge lengths.  Exocyclic stretches and
+valence angles are partitioned by these local classes.  Each equivalent block
+uses a canonical Helmert basis: the normalized sum (local $A_1$) is written
+first, followed by deterministic orthonormal contrasts.  Ring bends and ring
+torsions retain their closure-compatible cyclic/Fourier basis.  Exocyclic
+torsions use the complete locally equivalent orbit around the central bond and
+fall back to \texttt{ONEDIH} if the signed orbit has a vanishing or unstable
+Wilson-B row.  The diagnostic freezes the orbit-stability value, the rank-test
+result and the local analytic-continuity decision, so this choice cannot change
+silently during a LINK trajectory.
+
+For coordination numbers 5--9, named polyhedral templates are scored using the
+sorted ligand-pair cosines, which are invariant to Cartesian orientation and
+ligand ordering.  Acceptance requires both an absolute RMS threshold and a
+minimum margin from the second-best template.  An ambiguous or out-of-range
+case, and every coordination number outside the named-template set, uses the
+general ligand-equivalence construction.  Consequently the algorithm applies
+to every coordination number above four; the distributed Fortran executable is
+compiled for coordination up to 32.  The template decision, best score, margin,
+status and thresholds are frozen with the SONIC diagnostics, so LINK never
+changes coordinate identity during an optimization.
+The signed headroom from the RMS and margin boundaries is also recorded.  A
+decision within ten percent of either configured threshold is marked
+\texttt{NEAR\_RMS}, \texttt{NEAR\_MARGIN} or \texttt{NEAR\_BOTH}; this is a
+sensitivity warning, not a request to rebuild the coordinates.
+
+The reported local group is a \emph{pseudogroup}, not the molecular point
+group.  Every coordinate records its domain (\texttt{CENTER:n},
+\texttt{RING:n}, or \texttt{BOND:i-j}), local group, confidence, local label,
+class membership, tolerances and whether rank pruning kept it.  A local
+$A_1$ candidate can legitimately be pruned when it is internally dependent;
+the sum of the six tetrahedral valence-angle differentials is the standard
+example.  Exact molecular symmetry remains the final authority and is applied
+after local construction.  The \texttt{GICSYM} projector therefore assigns
+the production irreducible representations and verifies the complete
+vibrational representation.  \texttt{LOCSVD} is retained only as the historical
+local-Gram diagnostic, while \texttt{SYMMALL} remains a legacy alias.
+
+\subsection{Symmetry-adapted Cartesians}
+
+With \texttt{SYCART}, \program{} writes symmetry-adapted Cartesian coordinates
+after removal of rotations and translations.  This provides a common service
+for MORPHEUS and TRINITY workflows without embedding symmetry logic in
+those modules.  The Cartesian basis follows the same point-group assignment as
+the GIC basis.  It is useful when a downstream module wants a translationally
+and rotationally clean totally symmetric displacement space without using GICs.
+
+\subsection{Failure policy for symmetry}
+
+Symmetry adaptation fails if the projected basis cannot reproduce the target
+vibrational irrep counts, if coordinate-family counts change, if atom
+permutations are inconsistent, or if two equivalent source blocks would produce
+ambiguous labels.  These failures are intentional.  A wrong or ambiguous
+symmetry label would contaminate downstream refinement, Gaussian optimization
+or force-field projection more seriously than a clean stop.
+
+\noindent
+A second, independent validation is performed by TRINITY GF/PED when
+\texttt{--symmetry-blocks} is requested.  In a correctly symmetrized GIC basis,
+the internal \(F\) and \(G\) matrices cannot contain couplings between
+different irreducible representations, except for numerical roundoff.  MATRIX
+therefore treats such off-block couplings as a contract error to be fixed in
+the coordinate/symmetry layer; it does not silently solve the full problem and
+label the result as symmetry-blocked.
+
+\section{Frozen Schema and Public API}
+
+The production public API is the \texttt{GICForge} service in
+\texttt{oracle\_gic}.  A fresh definition run writes a
+\texttt{oracle.gic.definition.v1} schema containing:
+
+\begin{itemize}
+  \item primitive coordinate expressions;
+  \item GIC coefficient matrix;
+  \item coordinate labels and names;
+  \item coordinate families;
+  \item irreducible representations;
+  \item point group and symmetrization flag;
+  \item Gaussian-readable GIC block;
+  \item optional semantic ids, provenance and observable definitions;
+  \item provenance hashes for input, backend and generated files.
+\end{itemize}
+
+\noindent
+The schema is frozen during an ordinary refinement or optimization.  Later
+iterations evaluate values and B rows from the schema without changing
+topology, ring detection, redundancy removal or symmetry assignment.  A restart
+is the explicit boundary at which the schema may be regenerated.
+
+\section{Output Files}
+
+\begin{longtable}{@{}p{0.33\linewidth}p{0.57\linewidth}@{}}
+\toprule
+File & Meaning \\
+\midrule
+\endhead
+\provout{} & Human-readable report: point group, topology summary, candidate
+families, pruning diagnostics, final counts and final coordinate definitions. \\
+\texttt{gicforge\_report.txt} & MATRIX-native report generated from frozen
+\xyzin{} state with rank method, reduction diagnostics, family counts,
+protected-coordinate counts, symmetry source blocks and final GIC labels. \\
+\gauin{} & Gaussian ReadGIC input block for the final post-pruning coordinate
+basis.  With \texttt{GICSYM}, this is the promoted symmetrized block. \\
+\texttt{gauin.raw} & Preserved unsymmetrized Gaussian block when \texttt{GICSYM}
+promotes \texttt{gauin.symm}. \\
+\texttt{gauin.symm} & Symmetry-adapted Gaussian block before promotion. \\
+\gicsym{} & Names, irreps and source-block information for the symmetrized
+coordinates. \\
+\texttt{bmat.out} & Machine-readable final B matrix when \texttt{BMAT} is
+active. \\
+\texttt{bondout} & Detected covalent topology. \\
+\texttt{ringin} & Canonical ring data used by the ring-coordinate generator. \\
+\texttt{sycart.xyz} & Symmetry-adapted Cartesian coordinates when
+\texttt{SYCART} is active. \\
+\texttt{oracle.gic.definition.}\newline\texttt{v1.json} & Frozen reusable GIC schema written by
+\texttt{gic-define}. \\
+\bottomrule
+\end{longtable}
+
+\section{Keyword Summary}
+
+\begin{longtable}{@{}p{0.18\linewidth}p{0.72\linewidth}@{}}
+\toprule
+Keyword & Effect \\
+\midrule
+\endhead
+\texttt{GNIC} & Build generalized natural/internal coordinates. \\
+\texttt{BMAT} & Write the machine-readable final B matrix. \\
+\texttt{GICSYM} & Produce symmetry-adapted GICs and promote them to the Gaussian
+input block. \\
+\texttt{SYCART} & Produce symmetry-adapted Cartesian coordinates without
+rotations and translations. \\
+\texttt{U}, \texttt{NativeOOP} & Use native out-of-plane \texttt{U(...)}
+coordinates; this is the default behavior. \\
+\texttt{G16}, \texttt{ImpDih} & Legacy construction keywords; they no longer
+alter the native model.  Request \texttt{--g16} only from the Gaussian input
+writer to translate \texttt{U(...)} and expand unsupported multi-dihedral
+composites in the generated \texttt{.gjf}. \\
+\texttt{ONEDIH} & One-dihedral torsion generation.  This is the default. \\
+\texttt{NOONEDIH} & Force the legacy alternative torsion path for diagnostics. \\
+\texttt{LOCSALC} & Build deterministic center-, bond- and ring-local
+pseudosymmetry coordinates, with the local $A_1$ row first.  Python exposes
+the same path as \texttt{smith build --local-salc}. \\
+\texttt{LOCSVD} & Historical local Gram-matrix/SVD construction retained for
+comparison; degenerate vectors are not used as local symmetry labels. \\
+\texttt{SYMMALL} & Apply the limited type-local Fortran SALC generator before
+final pruning.  Production symmetry adaptation is still owned by
+\texttt{GICSYM}. \\
+\texttt{HBOND} & Legacy reference keyword for detecting X--H\(\cdots\)Y contacts.
+In MATRIX/SMITH the corresponding mode is
+\texttt{--fragment-mode pseudo-bonds}; detected H-bonds are preferred over the
+closest-pair fallback and are written as \texttt{KIND=HBOND}. \\
+\texttt{JOINFR} & Legacy reference fragment-joining concept.  MATRIX keeps the
+saved covalent topology unchanged and records any weak graph-joining contact in
+\texttt{\#GIC/[PSEUDO\_BONDS]}. \\
+\bottomrule
+\end{longtable}
+
+\noindent
+The Python CLI exposes the fragment choice explicitly:
+
+\begin{lstlisting}[style=oracle]
+smith plan molecule.xyzin --fragment-mode special-coordinates
+smith build molecule.xyzin --fragment-mode special-coordinates
+
+smith plan molecule.xyzin --fragment-mode pseudo-bonds
+smith build molecule.xyzin --fragment-mode pseudo-bonds
+
+smith build molecule.xyzin --local-salc
+smith build molecule.xyzin --local-salc \
+  --local-zeff-tolerance 0.01 --local-distance-tolerance 0.02 \
+  --local-template-rms-threshold 0.12 --local-template-margin 0.02
+\end{lstlisting}
+
+\noindent
+For the formic-acid--water probe used in the regression suite, the first mode
+produces protected fragment distance/translation/orientation coordinates with
+full B rank, while the second mode detects the O--H\(\cdots\)O contact, writes
+\texttt{1 5 6 KIND=HBOND}, and produces only ordinary stretch, bend and torsion
+coordinates.
+
+\section{Python/Fortran Identity Contract}
+
+The Python layer is allowed to orchestrate, serialize, post-check symmetry and
+evaluate the frozen B matrix.  It is not allowed to replace a valid Fortran GIC
+basis silently.  The contract checks:
+
+\begin{itemize}
+  \item final coordinate count and family counts;
+  \item ordered primitive signatures;
+  \item point group and irreducible-representation labels;
+  \item number of totally symmetric coordinates;
+  \item absence of cross-irrep \(F/G\) couplings in symmetry-block TRINITY GF/PED
+  diagnostics;
+  \item Python analytic B matrix against Fortran \texttt{bmat.out};
+  \item symmetry-operation residual margins and SALC path-gauge diagnostics;
+  \item byte-stable symmetry diagnostics for repeated runs.
+\end{itemize}
+
+\noindent
+Run the contract with:
+
+\begin{lstlisting}[style=oracle]
+matrix gic-contract --geometry examples/pyrene.xyz \
+  --workdir work/gic_contract_pyrene
+\end{lstlisting}
+
+\noindent
+The strict Fortran77 reference backend is compiled with:
+
+\begin{lstlisting}[style=oracle]
+engines/fortran/gicforge/reference_backend
+engines/fortran/gicforge/compile_reference
+\end{lstlisting}
+
+\noindent
+ORACLE-specific Fortran fragment/TRIC kernels remain in:
+
+\begin{lstlisting}[style=oracle]
+engines/fortran/gicforge/frag_tric_bmat.f
+\end{lstlisting}
+
+\noindent
+Both layers must mirror \texttt{oracle\_gicforge.policy}: primitive families,
+reduction classes, rank method, protected-first pruning and symmetry source
+blocks are shared contract data, not backend-local choices.
+
+\noindent
+The readable ORACLE report is generated directly from the frozen \xyzin{}:
+
+\begin{lstlisting}[style=oracle]
+matrix gicforge report molecule.xyzin gicforge_report.txt
+\end{lstlisting}
+
+\noindent
+The Python port in \texttt{oracle\_gic.gicforge\_python} is a faithful porting
+target, not an independent production generator.  It must match Fortran on
+ordering, primitive orientation, coordinate families, type-local pruning,
+symmetry labels and B rows before it can replace a backend path.
+
+\section{Recommended Regression Set}
+
+The minimum regression set should cover:
+
+\begin{itemize}
+  \item acyclic molecules with ordinary stretches, bends and torsions;
+  \item linear-angle cases with capped linear bends;
+  \item square-planar or high-coordination centers;
+  \item SF\(_6\), which should not produce spurious linear bends;
+  \item cyclohexane, which must generate the CHARM ring-puckering
+        source block without hand-written Gaussian GIC variables;
+  \item saccharine and other heteroatom rings;
+  \item naphthalene, anthracene, pyrene and coronene for fused PAHs;
+  \item norbornene and norbornadiene for bridged non-planar rings;
+  \item spiro systems with two rings sharing one atom, which must keep the
+        reference \texttt{Spir} inter-ring angle block;
+  \item \texttt{GICSYM} variants for nontrivial point groups;
+  \item \texttt{SYCART} variants for symmetry-adapted Cartesian output.
+\end{itemize}
+
+\noindent
+Every test should verify the target rank, coordinate-family counts, presence of
+required butterfly or ring-puckering coordinates, absence of all-cyclic
+out-of-plane primitives, semantic provenance when present, and equality of
+Python/Fortran B matrices where both paths are active.
+
+\section{Human-Readable Definitions and Cartesian Motions}
+
+Every user-facing \texttt{matrix smith build} writes a sibling
+\texttt{<name>\_sonic} directory in addition to freezing the machine contract
+in \texttt{\#GIC}.  The file \texttt{sonic\_coordinates.txt} states, for every
+SONIC coordinate, its family, irrep, reference value and linear combination of
+primitive coordinates.  Ring-puckering coordinates are expanded one level
+further: the ordered ring is printed explicitly, followed by every endocyclic
+torsion and its coefficient.  Thus an \texttt{RPck} row can be understood
+without decoding primitive identifiers from the container.
+
+SMITH realizes an independent positive and negative mathematical displacement
+of every SONIC with the Wilson matrix frozen at the reference geometry.  If
+\(\mathbf{e}_k\) selects coordinate (k), the Euclidean minimum-norm construction is
+\[
+ \Delta\mathbf{x}_k=\mathbf{B}_0^+\mathbf{e}_k\Delta_k,\qquad
+ \mathbf{x}_{k,\pm}=\mathbf{x}_0\pm\Delta\mathbf{x}_k .
+\]
+For a full-row-rank basis,
+\(\mathbf{B}_0(\mathbf{x}_{k,\pm}-\mathbf{x}_0)
+=\pm\mathbf{e}_k\Delta_k\); hence every other SONIC is frozen to first order.
+No nonlinear back-transformation is required for this display-only purpose.
+This frozen-\(\mathbf B_0\) construction must not be confused with the
+production realization of a finite SONIC target used by LINK, scans or an
+external driver.  There MATRIX uses a hybrid predictor--corrector: finite
+subgraph rotations realize large acyclic torsions, finite group composition
+realizes intermolecular translations and orientations, and a damped correction
+in the null space of the protected soft-coordinate rows restores bonds, angles
+and other hard coordinates.  Ring puckering, inversions and strongly coupled
+or nearly collinear cases are continued in bounded substeps, with closure and
+hard constraints projected after every step.  Thus the pseudoinverse is a
+local constrained corrector for production geometries, whereas it remains an
+appropriate constant-\(\mathbf B_0\) device for the small diagnostic motions
+written in this section.
+An optional mass-weighted metric instead uses
+\[
+ \Delta\mathbf{x}_k=
+ \mathbf{M}^{-1/2}(\mathbf{B}_0\mathbf{M}^{-1/2})^+
+ \mathbf{e}_k\Delta_k ,
+\]
+which preserves the same frozen-\(\mathbf{B}_0\) first-order contract while
+minimizing the mass-weighted Cartesian norm.  This choice is exposed as
+\texttt{--metric euclidean|mass-weighted} and in the SMITH GUI.
+For a mass-weighted direction, \texttt{--mass-source} makes the mass contract
+explicit: the choices are average atomic masses, default spectroscopic
+isotopes, the masses stored with \texttt{\#CARTESIAN\_HESSIAN}, or a named
+record in \texttt{\#ISOTOPOLOGUES}.  The default \texttt{auto} choice prefers
+Hessian masses when that section is present and otherwise uses average masses.
+SMITH writes the three-frame trajectory
+\(\mathbf{x}_{k,-},\mathbf{x}_0,\mathbf{x}_{k,+}\) and the full Cartesian
+motion vector
+\[
+ \mathbf{x}_{k,+}-\mathbf{x}_{k,-}=2\Delta\mathbf{x}_k.
+\]
+The default steps are \SI{0.05}{\angstrom} for distances, five degrees for
+ordinary angular coordinates and \SI{0.10}{\radian} for ring puckering.  The
+step is reduced adaptively when the pseudoinverse direction would move an atom
+by more than \SI{0.10}{\angstrom}, alter perceived connectivity or change a
+reference bond by 15 percent or more.  Proper-orientation and topology checks
+remain active.  In particular, full ORACLE topology perception is evaluated
+for both accepted frames; no distance-only surrogate replaces that chemical
+check.
+
+Perceptions associated with different SONICs are independent and may therefore
+be dispatched to a process pool.  The SMITH GUI displays the processor count
+detected on the host and asks how many processes to use.  The equivalent command
+line option is \texttt{--topology-workers auto|N}.  Automatic selection is the
+default: small coordinate sets remain serial, while larger sets grow
+conservatively to no more than eight processes.  Zero explicitly selects all
+available processors.  The pool changes only scheduling:
+results, reports and trajectory files are always emitted in coordinate order,
+and the complete serial and parallel contracts are tested for equality.  A
+single ORACLE perception is not split across processes because its topology,
+ring and aromaticity stages are ordered dependencies.
+
+After each completed SONIC, its accepted step and full-topology validation are
+written atomically to \texttt{oracle\_perception\_cache.json}.  The fingerprint
+covers the reference geometry, Wilson matrix and right inverse, atomic numbers,
+reference topology and safety settings.  A repeated or interrupted calculation
+therefore reuses only scientifically identical perceptions; any relevant change
+invalidates the cache.  The GUI reports completed/total perceptions and elapsed
+time, and its Cancel button terminates the complete subprocess group while
+retaining completed cache entries.  The option \texttt{--no-topology-cache}
+forces a fresh calculation.  Unexpected failures name the SONIC index, signed
+frame and adaptive-step attempt.
+
+The version-2 manifest records the model
+\texttt{CONSTANT\_REFERENCE\_B\_PSEUDOINVERSE}, the numerical pseudoinverse
+cutoff and status \texttt{CONSTANT\_B} or
+\texttt{CONSTANT\_B\_REDUCED\_STEP}, mass provenance and the exact number of
+topology evaluations.  Version-1 manifests remain readable by the GUI and
+restart loader.  Cache hits and misses, checks executed in the present run and
+checks reused from cache are recorded separately.
+
+The mathematical step above is deliberately separate from the animation
+amplitude.  MATRIX Motions normalizes each displayed half-vector so that its
+largest atomic displacement equals the GUI value in \AA.  Consequently a user
+can compare the shape of coordinates with different physical units without
+altering the generated trajectory or its first-order audit.
+
+Each coordinate has a \texttt{motions/*.xyz} trajectory suitable for animation
+in Avogadro and a \texttt{motions/*.vector.tsv} table containing negative,
+reference and positive Cartesians together with
+\(\Delta\mathbf{x}_k\).  The aggregate \texttt{sonic\_motions.xyz} and the
+machine-readable \texttt{sonic\_diagnostics.json} are written alongside them.
+For every SONIC the manifest also reports a row-normalized conditioning
+indicator, pseudoinverse amplification, participation ratio, significant-atom
+count and largest-moving atom.  Locally adapted rows also retain their center
+or ring domain, pseudogroup, local irrep and local total-symmetry flag; the
+global molecular-irrep flag is stored independently.  Moderate and ill-conditioned rows are visibly
+flagged in the GUI.  For ring coordinates the canonical ring order and the
+primitive expansion with coefficients are retained; the viewer highlights the
+ordered ring and its displacement arrows.
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+The diagnostics can be regenerated with custom mathematical steps and metric,
+for example:
+
+\begin{lstlisting}[style=oracle]
+matrix smith motions molecule.xyzin \
+  --distance-step 0.04 \
+  --angle-step-degrees 4 \
+  --ring-step-degrees 6 \
+  --metric mass-weighted \
+  --mass-source hessian \
+  --topology-workers 4 \
+  --max-atom-displacement 0.12
+\end{lstlisting}
+\end{minipage}
+
+\subsection{Analytic-Derivative and Release Gates}
+
+The public \texttt{audit\_gic\_b\_matrix\_derivatives} routine compares the
+analytic row of every final SONIC with a central Cartesian finite difference.
+The comparison is applied after all SALC and ring-composite coefficients, so it
+tests the same chain rule consumed by LINK.  The publication fixtures include
+pagodane (\(\mathrm{C}_{20}\mathrm{H}_{20}\), rank 114) and indane
+(\(\mathrm{C}_{9}\mathrm{H}_{10}\), rank 51).  Together
+they exercise cage and fused-ring topology, cyclic bends, butterfly coordinates
+and ring-puckering components.  The release gate generates and consumes all 114
+and all 51 motion records, checking exact \(\mathbf{x}_+-\mathbf{x}_0=
+\mathbf{x}_0-\mathbf{x}_-\) symmetry, the frozen-B target, topology, displacement
+and bond-distortion limits, and the XYZ/vector/GUI data contracts.
+
+The standalone release is built and verified only in user-selected paths:
+
+\begin{lstlisting}[style=oracle]
+python tools/build/build_smith_release.py /chosen/path/smith-release
+python tools/audit/verify_smith_install.py /chosen/path/smith-release
+python -m pip install --find-links /chosen/path/smith-release/wheels matrix-smith
+\end{lstlisting}
+
+The clean-environment gate runs distorted \(\mathrm{SF}_{6}\),
+square-antiprismatic \(\mathrm{ZrF}_{8}\), formic-acid--water in pseudo-bond
+mode and an $\eta^3$-allyl
+palladium model.  Each case must close at full rank, pass the derivative audit,
+produce Gaussian 16 \texttt{ReadAllGIC} input and be consumed by LINK and
+MORPHEUS.
+
+\subsection{Interactive MATRIX Motions Viewer}
+
+The SMITH window is organized into separate \emph{Build SONIC}, \emph{Motions}
+and \emph{Gaussian 16} tabs.  The Motions tab opens the same reusable viewer as
+
+\begin{lstlisting}[style=oracle]
+matrix smith view molecule.xyzin
+\end{lstlisting}
+
+\noindent
+Its selector lists every SONIC by stable index and human-readable name.  Text,
+coordinate-family, local-domain, local-pseudogroup and global/local
+total-symmetry filters make large cage and fused-ring coordinate sets practical
+to inspect.  The
+viewer interpolates continuously between the negative, reference and positive
+geometries, and can superimpose the Cartesian vector
+parallel to \(\mathbf{x}_{+}-\mathbf{x}_{0}\), normalized with the geometry to
+the selected maximum atom displacement.  Display amplitude in \AA, speed,
+orientation and zoom are interactive; the currently displayed geometry can be
+exported as XYZ.  Defining atoms are highlighted, with the canonical cycle
+drawn in gold for ring coordinates.
+
+The same viewer displays harmonic normal modes.  For a Cartesian Hessian
+\(\mathbf{H}_x\), SMITH constructs
+\[
+ \widetilde{\mathbf{H}}_x
+ = \mathbf{M}^{-1/2}\mathbf{H}_x\mathbf{M}^{-1/2},
+\]
+projects the mass-weighted translational and rotational subspace, and
+diagonalizes the remaining vibrational block.  The displayed Cartesian mode is
+obtained by dividing each mass-weighted eigenvector by \(\sqrt{m_i}\).  Thus the
+viewer uses one Cartesian representation independent of the complete internal
+coordinate basis used to supply the Hessian.
+
+At a stationary point a frozen-SONIC Hessian \(\mathbf{F}_q\) is transformed
+with the frozen B matrix,
+\[
+ \mathbf{H}_x = \mathbf{B}^{\mathrm T}\mathbf{F}_q\mathbf{B}.
+\]
+Away from a stationary point the exact transformation also contains
+\[
+ \sum_k g_k\frac{\partial^2 q_k}{\partial\mathbf{x}^2}.
+\]
+Consequently, a nonzero SONIC gradient is accepted only when its Cartesian
+gradient-curvature correction is supplied explicitly.  This prevents the GUI
+from presenting coordinate-dependent vectors as normal modes.  A SONIC
+Hessian can be selected from a JSON, NPY or plain square text matrix with
+
+\begin{lstlisting}[style=oracle]
+matrix smith view molecule.xyzin \
+  --source normal-sonic \
+  --sonic-hessian molecule.sonic-hessian.json
+\end{lstlisting}
+
+\section{Failure Policy}
+
+\program{} must fail early when the generated basis is not scientifically
+usable.  Fatal conditions include:
+
+\begin{itemize}
+  \item inconsistent symbol/atomic-number input;
+  \item topology changes during a frozen-schema workflow;
+  \item final GIC count different from \(3N-6\) or \(3N-5\);
+  \item symmetry post-check unable to reach theoretical irrep counts;
+  \item coordinate-family counts changed by post-check symmetrization;
+  \item Python/Fortran B-matrix mismatch beyond numerical roundoff.
+\end{itemize}
+
+\noindent
+These failures are intentional.  A downstream fit or optimizer must not proceed
+with an ambiguous coordinate definition.
+
+\section{Relation to MORPHEUS and TRINITY}
+
+MORPHEUS calls \program{} as a coordinate-service library.  A fresh fit
+generates one frozen coordinate definition at the starting geometry.  Ordinary
+least-squares iterations then reuse that definition and only update coordinate
+values, B rows and projected parameter directions.  This prevents the fitted
+model from changing during optimization and makes the final refinement
+auditable.
+
+For a GIC active model, the fit uses the totally symmetric block assigned by
+\program{}.  For a symmetry-adapted Cartesian active model, the fit uses
+\texttt{SYCART}.  In both cases, topology and symmetry belong to
+\program{}, while weights, constraints, predicates, parameter classes and
+least-squares diagnostics belong to the refinement layer.  TRINITY consumes the
+same frozen SONIC contract for GF/PED, curvature improvement, DVR planning,
+VPT2/VCI handoff, and future LINK PES fitting or geometry optimization.
+
+\end{document}

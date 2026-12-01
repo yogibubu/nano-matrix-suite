@@ -1,0 +1,18 @@
+{
+  "created_unix": 1792672866.1007688,
+  "scale": 0.9,
+  "omegas_bohr_inverse": [
+    0.0,
+    0.005,
+    0.01,
+    0.02,
+    0.05,
+    0.1,
+    0.2
+  ],
+  "formula": "gammaK=gammaOhno*(aSR+(1-aSR)*erf(omega/gammaOhno)); aSR=0.9*aGS; aLR=1",
+  "derivation": "gammaOhno=(2/sqrt(pi))*integral_0^infinity exp(-u^2*(R^2+eta^-2))du; LR integrates 0..omega",
+  "onsite": "Finite LR onsite retained: a_eff(0)=aSR+(1-aSR)*erf(omega/eta_A)",
+  "note": "Exploratory reuse of existing QUEST sets; no refitting to external energies; no production change",
+  "source_sha256": "85a1615df81290711d25e7a4bb0fa2a0f50c99ca0fffc8c5d1973550baa18956"
+}

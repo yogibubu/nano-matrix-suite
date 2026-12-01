@@ -1,0 +1,20 @@
+{
+  "$id": "matrix.lock.production_engine_qualification.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "matrix.lock.production_engine_qualification.v1",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "schema": {"const": "matrix.lock.production_engine_qualification.v1"},
+    "checks": {"type": "object"},
+    "operator_profile": {"type": "object"},
+    "checkpoint_block_count": {"type": "integer", "minimum": 1},
+    "cross_program_case_count": {"type": "integer", "minimum": 1},
+    "real_case_count": {"type": "integer", "minimum": 1},
+    "passed": {"type": "boolean"}
+  },
+  "required": [
+    "schema", "checks", "operator_profile", "checkpoint_block_count",
+    "cross_program_case_count", "real_case_count", "passed"
+  ]
+}

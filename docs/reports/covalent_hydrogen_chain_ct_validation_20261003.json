@@ -1,0 +1,142 @@
+{
+  "method": "Pipek-Mezey localized centroid screening of fragment CT",
+  "comparison_reference": "same assembled fragment-NDO model with no CT channel screening",
+  "not_compared_to": "full-molecule GFN2-xTB; this isolates CT truncation error only",
+  "geometry": {
+    "system": "linear covalent hydrogen chain partitioned into intact H2 units",
+    "units": 8,
+    "atoms": 16,
+    "fragments": 8,
+    "bond_length_angstrom": 0.74,
+    "interfragment_bond_is_covalent": true
+  },
+  "setup_seconds": 0.326610041083768,
+  "repeats": 3,
+  "localized_center_arrays_present": true,
+  "localized_transform_orthogonality_max_error": 1.1102230246251565e-15,
+  "finite_difference": {
+    "4.0": {
+      "cartesian_components_checked": 48,
+      "step_angstrom": 1e-05,
+      "maximum_absolute_error_hartree_per_bohr": 7.353147951638661e-11,
+      "rms_absolute_error_hartree_per_bohr": 1.7872761365424946e-11,
+      "background_maximum_fd_error_hartree_per_bohr": 1.562718981995559e-10,
+      "channel_count_stable_for_every_displacement": true
+    },
+    "1000.0": {
+      "cartesian_components_checked": 48,
+      "step_angstrom": 1e-05,
+      "maximum_absolute_error_hartree_per_bohr": 8.041006055448108e-11,
+      "rms_absolute_error_hartree_per_bohr": 1.970826958065044e-11,
+      "background_maximum_fd_error_hartree_per_bohr": 1.562718981995559e-10,
+      "channel_count_stable_for_every_displacement": true
+    }
+  },
+  "cutoff_sweep": [
+    {
+      "cutoff_bohr": 2.0,
+      "retained_ct_transitions": 0,
+      "all_ct_transitions": 56,
+      "transition_sparsity": 1.0,
+      "ct_energy_hartree": 0.0,
+      "total_model_energy_hartree": -7.568908980511878,
+      "delta_energy_vs_untruncated_hartree": 0.01747781360233538,
+      "maximum_gradient_difference_hartree_per_bohr": 0.02005826159326309,
+      "rms_gradient_difference_hartree_per_bohr": 0.010433633265718292,
+      "median_ct_seconds": 0.00012762518599629402,
+      "median_end_to_end_seconds": 0.05703866691328585,
+      "speedup_vs_untruncated_ct": null,
+      "end_to_end_speedup_vs_untruncated": null
+    },
+    {
+      "cutoff_bohr": 3.0,
+      "retained_ct_transitions": 14,
+      "all_ct_transitions": 56,
+      "transition_sparsity": 0.75,
+      "ct_energy_hartree": -0.017346052225091536,
+      "total_model_energy_hartree": -7.58625503273697,
+      "delta_energy_vs_untruncated_hartree": 0.00013176137724384487,
+      "maximum_gradient_difference_hartree_per_bohr": 0.00018893926681932266,
+      "rms_gradient_difference_hartree_per_bohr": 8.668742463547646e-05,
+      "median_ct_seconds": 0.002809833036735654,
+      "median_end_to_end_seconds": 0.06009316700510681,
+      "speedup_vs_untruncated_ct": 3.9125545516911013,
+      "end_to_end_speedup_vs_untruncated": 1.1215494435069395
+    },
+    {
+      "cutoff_bohr": 4.0,
+      "retained_ct_transitions": 14,
+      "all_ct_transitions": 56,
+      "transition_sparsity": 0.75,
+      "ct_energy_hartree": -0.017346052225091536,
+      "total_model_energy_hartree": -7.58625503273697,
+      "delta_energy_vs_untruncated_hartree": 0.00013176137724384487,
+      "maximum_gradient_difference_hartree_per_bohr": 0.00018893926681932266,
+      "rms_gradient_difference_hartree_per_bohr": 8.668742463547646e-05,
+      "median_ct_seconds": 0.0027894580271095037,
+      "median_end_to_end_seconds": 0.05925458390265703,
+      "speedup_vs_untruncated_ct": 3.9411329837301556,
+      "end_to_end_speedup_vs_untruncated": 1.1374218427365406
+    },
+    {
+      "cutoff_bohr": 5.0,
+      "retained_ct_transitions": 14,
+      "all_ct_transitions": 56,
+      "transition_sparsity": 0.75,
+      "ct_energy_hartree": -0.017346052225091536,
+      "total_model_energy_hartree": -7.58625503273697,
+      "delta_energy_vs_untruncated_hartree": 0.00013176137724384487,
+      "maximum_gradient_difference_hartree_per_bohr": 0.00018893926681932266,
+      "rms_gradient_difference_hartree_per_bohr": 8.668742463547646e-05,
+      "median_ct_seconds": 0.0028286250308156013,
+      "median_end_to_end_seconds": 0.060745208989828825,
+      "speedup_vs_untruncated_ct": 3.8865614627620784,
+      "end_to_end_speedup_vs_untruncated": 1.109510678026182
+    },
+    {
+      "cutoff_bohr": 6.0,
+      "retained_ct_transitions": 26,
+      "all_ct_transitions": 56,
+      "transition_sparsity": 0.5357142857142857,
+      "ct_energy_hartree": -0.01747766476870457,
+      "total_model_energy_hartree": -7.586386645280583,
+      "delta_energy_vs_untruncated_hartree": 1.4883363081211187e-07,
+      "maximum_gradient_difference_hartree_per_bohr": 2.737498159509355e-07,
+      "rms_gradient_difference_hartree_per_bohr": 1.0644115355679419e-07,
+      "median_ct_seconds": 0.005191582953557372,
+      "median_end_to_end_seconds": 0.062253792071715,
+      "speedup_vs_untruncated_ct": 2.1175863191859565,
+      "end_to_end_speedup_vs_untruncated": 1.0826241385505757
+    },
+    {
+      "cutoff_bohr": 8.0,
+      "retained_ct_transitions": 26,
+      "all_ct_transitions": 56,
+      "transition_sparsity": 0.5357142857142857,
+      "ct_energy_hartree": -0.01747766476870457,
+      "total_model_energy_hartree": -7.586386645280583,
+      "delta_energy_vs_untruncated_hartree": 1.4883363081211187e-07,
+      "maximum_gradient_difference_hartree_per_bohr": 2.737498159509355e-07,
+      "rms_gradient_difference_hartree_per_bohr": 1.0644115355679419e-07,
+      "median_ct_seconds": 0.005200874991714954,
+      "median_end_to_end_seconds": 0.0625334579963237,
+      "speedup_vs_untruncated_ct": 2.113802976400138,
+      "end_to_end_speedup_vs_untruncated": 1.0777823611978945
+    },
+    {
+      "cutoff_bohr": 1000.0,
+      "retained_ct_transitions": 56,
+      "all_ct_transitions": 56,
+      "transition_sparsity": 0.0,
+      "ct_energy_hartree": -0.01747781360233538,
+      "total_model_energy_hartree": -7.586386794114214,
+      "delta_energy_vs_untruncated_hartree": 0.0,
+      "maximum_gradient_difference_hartree_per_bohr": 0.0,
+      "rms_gradient_difference_hartree_per_bohr": 0.0,
+      "median_ct_seconds": 0.010993625037372112,
+      "median_end_to_end_seconds": 0.06739745801314712,
+      "speedup_vs_untruncated_ct": 1.0,
+      "end_to_end_speedup_vs_untruncated": 1.0
+    }
+  ]
+}

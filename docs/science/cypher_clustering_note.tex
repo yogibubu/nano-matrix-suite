@@ -1,0 +1,113 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\title{CYPHER: Reproducible, Architecture-Neutral Clustering\
+       for Molecular Simulation Ensembles}
+\author{MATRIX project}
+\date{3 August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+CYPHER is the sampler-neutral clustering and ensemble-reduction layer of
+MATRIX.  It reduces molecular simulation frames using native geometric and
+discrete descriptors, while preserving representative structures,
+provenance, and compatibility across Monte Carlo, molecular dynamics, and
+future sampling engines.  This note summarizes its design and the recent
+extensions for uncertainty, dynamics, streaming analysis, and auditability.
+\end{abstract}
+
+\section{Design principles}
+CYPHER separates descriptor construction from partitioning.  A trajectory is
+represented by finite numerical descriptors and optional discrete signatures.
+The default reducer uses deterministic subset discovery, centroid expansion,
+optional graph merging, and explicit quality diagnostics.  It does not build a
+full $N\times N$ distance matrix.  Cluster representatives are medoids selected
+from real frames, so downstream QM or spectroscopy tools receive an actual
+configuration rather than a synthetic average.
+
+The implementation is deliberately sampler-neutral.  A frame may originate
+from MC, MD, or another ensemble source; the clustering contract contains no
+thermostat, barostat, or integrator assumptions.  This is important for the
+MATRIX workflow, where the same analysis must run on local macOS ARM64,
+ORACLE Linux x86\_64, and MAC-STUDIO ARM64.
+
+\section{Recent extensions}
+The current public API adds the following optional analyses:
+\begin{itemize}
+  \item bootstrap intervals for populations and medoid distances;
+  \item reversible and non-reversible lagged transition diagnostics, including
+        stationary distributions and implied times;
+  \item replica/block convergence through population vectors and
+        Jensen--Shannon divergence;
+  \item bounded solvent permutation-aware RMSD using Kabsch alignment and
+        Hungarian assignment, with optional periodic minimum-image screening;
+  \item boundary and low-density scores for candidate transition frames;
+  \item an out-of-core \texttt{StreamingClusterAccumulator};
+  \item weighted populations for WHAM or other reweighting procedures;
+  \item unified provenance and frame-level temporal-smoothing audits;
+  \item bootstrap stability for descriptor feature importance.
+\end{itemize}
+
+All of these functions are additive.  Existing clustering calls, labels,
+archive fields, and command-line interactions retain their previous behavior.
+
+\section{Why no graph neural network is in the core}
+Recent molecular-dynamics work demonstrates the value of temporal subspace
+clustering and learned representations, including MOSCITO and GNN-based
+state-learning approaches.  These methods are scientifically interesting,
+but they are not a good default for CYPHER for four reasons:
+\begin{enumerate}
+  \item CYPHER must run on three heterogeneous machines with different Python
+        ABIs and optional scientific software; a GNN would add a large,
+        architecture-sensitive dependency surface.
+  \item The present use case requires deterministic, auditable reductions for
+        solvent environments and spectroscopy.  Native descriptors provide a
+        direct physical interpretation of every clustering dimension.
+  \item Training and validating a representation model introduces a second
+        scientific model whose transferability would need to be qualified for
+        every molecule, solvent, and sampling ensemble.
+  \item GNN embeddings are not automatically cheaper: inference, model
+        storage, device selection, and reproducibility can dominate the current
+        k-d-tree and chunked NumPy/SciPy path.
+\end{enumerate}
+Learned embeddings remain suitable as an explicitly optional adapter or
+separate research package.  They must not silently replace the reproducible
+native path.
+
+\section{Hardware and compilation}
+The CYPHER package contains no native source.  NumPy and SciPy already provide
+architecture-local BLAS/LAPACK wheels on the local ARM64 workstation, ORACLE
+Linux x86\_64, and MAC-STUDIO ARM64.  Consequently no CYPHER-specific
+compilation is justified at present.  If profiling identifies the solvent
+Kabsch cost matrix as a bottleneck, a native kernel can be introduced only as
+an optional, separately built backend, with parity tests on each architecture.
+
+\section{Conclusion}
+CYPHER now combines scalable geometric reduction with uncertainty estimates,
+dynamic diagnostics, streaming ingestion, weighted populations, and explicit
+post-processing audits.  The architecture keeps the scientifically
+interpretable and reproducible path small, while leaving learned methods and
+native acceleration available as controlled future adapters.
+
+\begin{thebibliography}{9}
+\bibitem{paulus2026}
+E. Paulus, M. Malcharek, and C. Peter,
+``An automated clustering workflow for molecular simulation data,''
+\emph{J. Chem. Phys.} 165, 044109 (2026),
+doi:10.1063/5.0325219.
+
+\bibitem{clusttraj2025}
+R. B. Ribeiro and H. M. Cezar,
+``A solvent-informed clustering tool for molecular modeling,''
+\emph{J. Chem. Theory Comput.} 21, 6759--6768 (2025),
+doi:10.1021/acs.jctc.5c00634.
+
+\bibitem{moscito2024}
+A. Beer, M. Heinrigs, C. Plant, and I. Assent,
+``Temporal subspace clustering for molecular dynamics data,'' arXiv:2408.00056 (2024).
+\end{thebibliography}
+\end{document}

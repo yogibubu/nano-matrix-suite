@@ -1,0 +1,594 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.0cm]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{booktabs,array,longtable}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\hypersetup{colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black}
+\newcommand{\LOCK}{\textsc{lock}}
+\newcommand{\MATRIX}{\textsc{matrix}}
+\newcommand{\MHz}{\,\mathrm{MHz}}
+\newcommand{\cm}{\,\mathrm{cm}^{-1}}
+\title{Supporting Information for\\
+LOCK: An integrated quantum-chemical and contracted-Hamiltonian approach to
+high-resolution rovibrational spectroscopy}
+\author{Vincenzo Barone}
+\date{October 16, 2026}
+\begin{document}
+\maketitle
+\tableofcontents
+
+\section{Purpose and reproducibility contract}
+This Supporting Information records conventions, numerical qualification, and
+commands associated with the main text.  All frequencies and Hamiltonian
+matrix elements are in MHz unless stated otherwise.  Every reported number is
+recoverable from a versioned artifact in the source tree.  Source files from
+external archives are stored with a SHA-256 identity; generated reports retain
+the source path, model scope, backend, residuals, and convergence diagnostics.
+
+\section{Program-scope comparison}
+\begin{longtable}{p{2.4cm}p{5.0cm}p{7.3cm}}
+\toprule
+Program & Primary model & LOCK comparison contract\\\midrule
+SPFIT/SPCAT & Encoded effective Hamiltonians, least-squares fit and catalog
+prediction & Import assigned quantum numbers and compare identical operator
+sets before claiming native parity\\
+XIAM & IAM treatment of up to three threefold internal rotors & Compare
+torsion--rotation levels and fitted constants for methyl-rotor limits\\
+ERHAM & Effective rotational Hamiltonian for one or two periodic LAMs & Compare
+effective splittings; LOCK also solves and contracts the coordinate Hamiltonian\\
+BELGI/RAM36 & High-order rho-axis internal-rotation Hamiltonians & Compare
+well-defined one-rotor limits term by term\\
+PGOPHER & Broad effective simulation and fitting with spin and fields & Compare
+effective levels, line strengths and field limits\\
+TROVE & General variational polyatomic nuclear motion & Compare reduced
+isolated-electronic-state rovibrational limits; TROVE has the broader
+full-dimensional nuclear-motion scope\\
+WMS-Rot & Browser rigid/semi-rigid rotational workflow & Reduced web edition;
+LOCK is the complete installed MATRIX spectroscopy engine\\
+\bottomrule
+\end{longtable}
+
+The comparison policy separates file interoperability, operator parity and
+fit parity. Agreement of a parser or an externally driven fit is not reported
+as agreement of the native LOCK Hamiltonian.
+
+\section{Angular momentum and tensor conventions}
+The body-fixed axes are ordered $(a,b,c)$.  Symmetric Cartesian rank-two tensors
+are supplied in $(aa,bb,cc,ab,ac,bc)$ order.  Their trace is removed before
+conversion to spherical components.  Quantum numbers that can be half integral
+are represented internally by doubled integers.  The field-free coupling tree
+is
+\begin{equation}
+ \bm N+\bm S=\bm J,\qquad
+ (((\bm I_1+\bm I_2)+\bm I_3)+\cdots)=\bm I,\qquad
+ \bm J+\bm I=\bm F.
+\end{equation}
+Distinct intermediate nuclear-spin paths are retained even when they produce
+the same final $I$.
+
+For a rank-$k$ scalar product, \LOCK{} evaluates the sum over space-fixed
+components explicitly,
+\begin{equation}
+ T^{(k)}\!\cdot U^{(k)}=\sum_{p=-k}^{k}(-1)^p
+ T^{(k)}_p U^{(k)}_{-p},
+\end{equation}
+and caches the resulting recoupling factor.  This direct construction is used
+as the reference against the compiled block assembler.
+
+\section{DVR contraction and spin--LAM momentum operator}
+For retained primitive LAM eigenvectors $U$, a coordinate surface $a(\bm q)$ is
+contracted as $U^\dagger aU$.  Momentum-dependent surfaces use the explicitly
+Hermitian primitive operator
+\begin{equation}
+ P_{\mu\alpha}=\frac12\left[
+ e_{\mu\alpha}(\bm q)p_\mu+p_\mu e_{\mu\alpha}(\bm q)\right].
+\end{equation}
+The production spin--LAM Hamiltonian is
+\begin{equation}
+ H_{S\text{-LAM}}=\sum_{\mu\alpha}P_{\mu\alpha}S_\alpha .
+\end{equation}
+The implementation accepts one coefficient vector $(e_a,e_b,e_c)$ for each of
+one to four LAM coordinates, or a grid surface with shape
+\texttt{grid+(dimension,3)}.  If an iterative primitive DVR solve did not retain
+the dense momentum matrices, the Fourier or confined-coordinate action is
+reconstructed from the surface contract.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[
+ node distance=7mm,
+ box/.style={draw,rounded corners,align=center,minimum width=5.0cm,minimum height=8mm},
+ arr/.style={-{Latex[length=2.2mm]},thick}]
+\node[box] (grid) {DVR grid\\$V,F,\rho,R,e_{\mu\alpha}$};
+\node[box,below=of grid] (basis) {LAM solve and symmetry adaptation\\retained vectors $U$};
+\node[box,below=of basis] (contract) {Contracted scalar, rank-1 and rank-2 operators};
+\node[box,below=of contract] (blocks) {$F$ blocks\\dense or matrix-free};
+\node[box,below=of blocks] (qual) {Residual, orthogonality and Hermiticity gates};
+\draw[arr] (grid)--(basis);\draw[arr] (basis)--(contract);
+\draw[arr] (contract)--(blocks);\draw[arr] (blocks)--(qual);
+\end{tikzpicture}
+\caption{Production route used by \texttt{matrix lock coupled}, including the
+spin--LAM momentum term.}
+\end{figure}
+
+\section{Permutation--inversion symmetry}
+The general molecular-symmetry contract covers finite groups with real or
+complex characters and multidimensional irreducible representations. It contains:
+\begin{enumerate}
+ \item ordered operations and a closed, associative multiplication table;
+ \item irrep labels, dimensions, and one character per operation;
+ \item representation matrices for character projectors;
+ \item permutation cycles for each set of equivalent nuclei;
+ \item direct-product multiplicities and operator selection rules.
+\end{enumerate}
+For a nucleus with spin $I$, the permutation character is the product of
+$(2I+1)$ over its disjoint permutation cycles. Character reduction gives the
+nuclear-spin multiplicity of every irrep. Direct products then give the
+statistical weight compatible with the required total symmetry.
+
+The non-Abelian validation fixture uses $C_{3v}(M)$ and three equivalent
+spin-one-half nuclei. It recovers
+$E\otimes E=A_1\oplus A_2\oplus E$, nuclear-spin decomposition
+$4A_1\oplus2E$, and a rank-two $E$ isotypic projector. The general projector is
+used by the common variational solver; the optimized torsional filter continues
+to apply one-dimensional species directly inside scalar LAM blocks.
+
+\section{Common variational rovibronic space}
+The production basis is
+$|v_{LAM}\rangle|e\rangle|SM_S\rangle|JK\rangle$.  The exact rotational
+kinetic angular momentum is $R=J-L-l-S$. Matrix-valued diabatic surfaces and
+the Hermitian derivative operator $\{D_\mu(q),p_\mu\}/2$ are contracted with
+the same LAM vectors before rotational assembly. Tests combine Jahn--Teller or
+Renner--Teller mixing, anisotropic spin--orbit, Coriolis and spin--LAM terms;
+each reported eigenpair carries an explicit residual norm. The TRINITY NPZ
+handoff and LOCK JSON result use the schemas
+\texttt{matrix.lock.variational\_rovibronic.v1} and
+\texttt{matrix.lock.variational\_rovibronic\_result.v1}.
+The handoff may also contain a fully contracted internal hyperfine matrix,
+three Cartesian dipole matrices, a finite molecular-symmetry group and its
+representation matrices. Production $J$ blocks are projected by irrep before
+diagonalization. The output carries the irrep, nuclear-spin weight, assembly
+backend, residual norm, and mixed-eigenvector transition strengths.
+
+\section{Matrix-free eigensolver}
+The matrix-free action accumulates diagonal group blocks and off-diagonal
+coupling blocks directly into a vector or a block of vectors.  It does not
+materialize the full $F$ Hamiltonian.  ARPACK returns the lowest requested
+eigenpairs.  A QR step followed by a small Rayleigh--Ritz diagonalization
+repairs nonorthogonality inside unresolved multiplets.  Three deterministic
+bilinear probes test Hermiticity, and every returned pair is checked through a
+scaled residual.
+
+Independent $F$ blocks may be submitted to a thread pool.  Results are collected
+in ascending $F$ order, so parallel execution does not change the artifact.
+The automatic policy selects matrix-free diagonalization when the block
+dimension is at least 512 and fewer than $n-1$ eigenvalues are requested.
+
+\begin{table}[h]
+\centering
+\caption{Dense/matrix-free crossover on Apple arm64, two workers and eight
+retained levels per $F$ block. Times are medians of two runs.}
+\begin{tabular}{rrrrr}
+\toprule
+Dimension & Dense (s) & Matrix-free (s) & Dense/MF & dense MiB\\
+\midrule
+192 & 0.201 & 0.407 & 0.493 & 0.56\\
+288 & 0.212 & 0.501 & 0.424 & 1.27\\
+384 & 0.333 & 0.619 & 0.539 & 2.25\\
+576 & 1.095 & 0.849 & 1.289 & 5.06\\
+\bottomrule
+\end{tabular}
+\label{tab:crossover}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[x=0.012cm,y=2.1cm]
+ \draw[->] (150,0)--(620,0) node[right]{block dimension};
+ \draw[->] (150,0)--(150,1.25) node[above]{median time (s)};
+ \foreach \x in {192,288,384,576}{\draw (\x,0.015)--(\x,-0.015) node[below]{\x};}
+ \foreach \y in {0.25,0.50,0.75,1.00}{\draw (154,\y)--(146,\y) node[left]{\y};}
+ \draw[blue!70!black,very thick] plot coordinates {(192,0.201)(288,0.212)(384,0.333)(576,1.095)};
+ \draw[red!70!black,very thick,dashed] plot coordinates {(192,0.407)(288,0.501)(384,0.619)(576,0.849)};
+ \fill[blue!70!black] foreach \p in {(192,0.201),(288,0.212),(384,0.333),(576,1.095)} {\p circle (2.2pt)};
+ \fill[red!70!black] foreach \p in {(192,0.407),(288,0.501),(384,0.619),(576,0.849)} {\p circle (2.2pt)};
+ \node[blue!70!black,anchor=west] at (430,1.15) {dense};
+ \node[red!70!black,anchor=west] at (430,0.78) {matrix-free};
+\end{tikzpicture}
+\caption{Observed crossover used to choose the automatic threshold.  The
+largest eigenvalue disagreement is $6.41\times10^{-10}\MHz$ over all cases.}
+\end{figure}
+
+The common rovibronic solver uses a distinct eleven-term Kronecker
+factorization between the contracted internal and rotational spaces. At
+dimension 512 the recorded construction is 273 times faster than dense
+assembly and stores 18.6 times less matrix data. The compiled and dense actions
+agree within $9.4\times10^{-10}\MHz$. Dense BLAS remains about eight times
+faster for an isolated product at this size; the factorized backend is intended
+for truncated iterative solves whose dense assembly or storage dominates.
+
+\clearpage
+\section{Experimental and literature qualification}
+\begin{longtable}{p{2.2cm}p{5.0cm}p{2.3cm}p{4.5cm}}
+\caption{Qualification cases frozen on October 16, 2026.}\\
+\toprule
+System & Data or limit & Size & Result\\\midrule
+\endfirsthead
+\toprule System & Data or limit & Size & Result\\\midrule\endhead
+HO$_2$ & Direct prediction from Chance et al. constants & 6 components & RMS $0.072878\MHz$\\
+HO$_2$ & Saito subset from JPL SPFIT/SPCAT archive & 34 lines, 15 variables & RMS $0.141066\MHz$; no $4\sigma$ outliers\\
+HO$_2$ & Deterministic blind LOCK holdout & 28 training + 6 validation lines & validation RMS $0.210567\MHz$\\
+OH & Drouin/JPL $X\,{}^2\Pi$, $v=0,1,2$ term-value network & 3153 lines, 648 states & 502-line holdout RMS $7.04\times10^{-5}\MHz$\\
+CCN & Band origin, Renner limit, spin--orbit intervals & 3 level data & exact $2\times2$ operator limit\\
+CH$_3$CO & Published reduced spin--torsion Hamiltonian & $k=0,1,2$, two spins & DVR/Fourier maximum $1.73\times10^{-7}\MHz$\\
+CH$_3$O & Public SI external SPFIT split & 559 training + 411 validation records & validation RMS $2.385872\MHz$\\
+Rotational tunneling & Frozen Zenodo-derived surface recovery & 89 lines & RMS about $2.2\times10^{-7}\MHz$\\
+Rigid cross & LOCK/WMS-Rot/SPFIT common limit & 12 lines plus SPFIT fit & max. $3.64\times10^{-11}\MHz$\\
+Internal rotor cross & LOCK/XIAM/ERHAM acetone protocols & two methyl rotors & external runs reproduced; parallel parity exact\\
+2-methylfuran & B3LYP-seeded DVR refinement & 39 fit + 14 holdout lines & holdout RMS $2.000\MHz$\\
+2-methylfuran & complete RAM $K$ contraction & 17,894 lines through $J=70$ & observed RMS $0.108824\MHz$; LOCK--BELGI RMS $0.000468\MHz$; rank 21/21; high-$J$ cluster overlap 0.9810\\
+RAM36 operator registry & Hermitian $(k,n,p,q,r,s,t)$ terms & symmetry, grouped coefficients, derivatives and solver injection & 6/6 acceptance gates passed\\
+CH$_3$SH RAM36 & complete public 2019 model and line list & 124 parameters, 27,279 components, $J\le61$ & refined MW/FIR parity RMS $0.129/0.126\MHz$; rank 124/124; 59.25 s\\
+Two coupled $C_3$ LAMs & product symmetry, spin and hyperfine & 9 sectors, 688 lines & Hermiticity $2.73\times10^{-11}\MHz$\\
+\bottomrule
+\end{longtable}
+
+\subsection{OH global holdout}
+The official catalog contains 3153 transitions linking 648 quantum-number
+states in three connected components.  A spanning forest is always retained;
+one fifth of redundant edges forms a deterministic 502-line holdout.  Term
+values fitted to the remaining 2651 edges predict the holdout with RMS
+$7.0423\times10^{-5}\MHz$ and maximum absolute error
+$8.0530\times10^{-4}\MHz$.  Catalog uncertainties smaller than half the last
+printed frequency digit are assigned that digitization floor for coverage.
+
+\subsection{HO$_2$ comparison with SPFIT/SPCAT data}
+The complete 34-line Saito subset distributed in the JPL archive is fitted
+independently.  The active model contains $B$, $C$, five quartic constants and
+eight spin/hyperfine constants; $A$ and sextic terms retain the JPL starting
+values.  The RMS is $0.141066\MHz$, reduced $\chi^2=3.225$, and the maximum
+absolute residual is $0.383847\MHz$.  Covariance propagation places 58.8\%,
+94.1\%, and 100\% of observations inside combined one-, two-, and three-sigma
+intervals, respectively.
+
+\subsection{CCN}
+The measured $\nu_2$ band origin is $179.598176(67)\cm$.  The reported
+$\epsilon\omega_2=133.639\cm$ gives the exact eigenvalues of the independent
+two-state Renner block.  Experimental effective spin--orbit intervals are
+$40.37990\cm$ for $v_2=0,K=1$ and $35.9977\cm$ for $v_2=1,K=2$.  Their
+second-order estimates differ by 0.3021 and $0.5907\cm$, respectively, which
+supports explicit variational mixing.
+
+\subsection{CH$_3$CO}
+The reduced Eq. (13) model uses $V_3=144.72\cm$, $F=296758\MHz$,
+$\rho=-0.498963$, and $e_z=-2038\MHz$.  The production contracted solver gives
+a maximum coupling-induced shift of $17.484\MHz$ and a maximum Hermiticity
+defect of $1.14\times10^{-12}\MHz$.  The independent DVR/Fourier comparison
+has maximum error $1.73\times10^{-7}\MHz$.  The arXiv source archive includes
+the manuscript and derivation but no assigned 371-line table; the present work
+therefore reports an operator qualification rather than a full experimental
+refit.
+
+\subsection{Public radical blind fits}
+The CH$_3$O Supporting Information contains 970 assigned transition records
+from 82 to 854 GHz together with its SPFIT parameter and residual files. The
+frozen split places records through 371 GHz in training and all higher-frequency
+records in validation. Official SPFIT source gives a training RMS of
+$0.047703\MHz$ and a blind pre-update validation RMS of $2.385872\MHz$; the
+distributed all-data fit has RMS $0.097572\MHz$. The source DOI, license, file
+identity, aggregate \texttt{N,K,v,nn,F} labels, split, and metrics are stored in
+the benchmark report. This artifact is marked as an external compatibility
+calculation, not as a native LOCK Hamiltonian result.
+
+The independent LOCK blind test uses the public 34-line HO$_2$ subset. Six
+frequency-stratified lines are excluded, and 15 general Hamiltonian parameters
+are fitted to the remaining 28. Training and validation RMS values are
+$0.132042$ and $0.210567\MHz$, respectively; 1, 4, and 6 of the six validation
+lines lie within the propagated one-, two-, and three-sigma intervals.
+
+\subsection{Three crossed examples}
+The rigid example evaluates twelve common LOCK and WMS-Rot lines and runs
+SPFIT on a synthetic assigned set. The internal-rotor example compiles the
+official XIAM 2.5E and ERHAM V16g-R3 acetone inputs in a temporary directory,
+checks their distributed outputs, and maps the XIAM low-order constants onto a
+two-coordinate LOCK DVR. The external programs and LOCK do not share all
+higher-order operators, so this is a crossed limit rather than full
+Hamiltonian parity.
+
+The independent acetone QM-seeded calculation uses 44 positive-weight ERHAM
+lines with 35 assigned to the fit and nine to a deterministic blind holdout.
+The extended rank screen retains $D_{ab}$ and rejects the null $D_{ac}$,
+$D_{bc}$, and sine--sine $V_{33}$ columns. The holdout RMS changes from
+$1268.665$ to $1169.965\MHz$; the large residual records the inadequacy of the
+compact ground-torsional-state subset rather than measurement accuracy.
+
+For 2-methylfuran, the initial $A,B,C,F,\rho,V_3,V_6$ values are from the
+B3LYP/aug-cc-pVTZ results of Bruckhuisen \textit{et al.} The extended LOCK
+surface also includes $k_5,F_v,c_2,\Delta_{ab},L_v,G_v,k_4,N_v,H_K$ through
+coordinate-dependent rotational metrics, $p_\alpha^2J_aJ_b$,
+$p_\alpha J_aJ^2$, $p_\alpha^4$, and Watson sextic operators. All nine begin
+at zero in the QM-seeded fit. The subset contains every published row with
+$J\leq8$, $K_a\leq3$, and frequency below 20 GHz; every fourth source-order
+row is held out. Gaussian priors are appended to the data residual, and data
+rank is reported separately from augmented rank. Training and holdout RMS
+values decrease from 213.626 and 414.078 MHz to 0.818 and 2.000 MHz. The
+16-dimensional data Jacobian has full rank. A four-worker $J=0\ldots35$
+benchmark is 1.30 times faster than the serial calculation, with no energy
+difference at printed precision.
+
+For the complete RAM benchmark, coordinated tail exchanges of adjacent
+asymmetric-top ladders are accepted only when they lower the aggregate residual
+of all incident transitions. This removes four exchanged E-doublet assignments
+without a molecule-specific line list. The assignment-only LOCK--BELGI RMS
+decreases from 3.455 to 2.495 kHz. An unregularized continuation with one
+refreshed analytic Jacobian followed by two reused-Jacobian steps reaches
+0.468 kHz at rank 21/21. The same Apple arm64 host gives 1.42-fold speedup for a
+ten-column two-LAM response Jacobian and 1.28-fold for all $J\le70$ RAM blocks
+and 21 derivative columns; both serial--parallel parity errors are zero.
+
+The public overlap-tracking API was also exercised across parameter points.
+For CH$_3$SH, 967 transitions in the $J=37$--39 window give mean squared
+overlap 0.9763 in the selected clusters and essentially unchanged anchor/overlap RMS values of
+0.314402/0.314356 MHz. For 2-methylfuran, the $J=68$--70 blocks give mean
+squared overlap 0.9810 in the selected clusters and reduce the local term-value differential from
+0.545250 to 0.478084 MHz. These results qualify local state continuity while
+showing that the global ladder optimization remains necessary for the final
+0.468 kHz BELGI equivalence.
+
+A separate differential audit groups every line by $J$, torsional state, and
+symmetry. Exact Hellmann--Feynman responses for six additional Watson sextic
+operators form a full-rank design with condition number 10.62. Applied to the
+earlier incompletely converged state, nonlinear verification gives 1.401 kHz
+RMS on all lines and 1.420 kHz RMS on an unseen fifth. Continuing the original
+21-parameter Hamiltonian without the step prior reaches 0.468 kHz, so the
+sextic tomography is retained as a residual diagnostic rather than as evidence
+for missing operators.
+
+\section{Reproducible commands}
+Run from the repository root after an editable or wheel installation:
+\begin{verbatim}
+python tools/validation/fit_lock_ho2_saito.py --check
+python tools/validation/validate_lock_literature_regimes.py --check
+python tools/validation/validate_lock_radical_blind.py --check
+python tools/benchmarks/lock_spin_matrix_free_crossover.py \
+  --out docs/reports/lock_spin_matrix_free_crossover_20261015.json \
+  --repeats 2 --workers 2
+
+matrix lock coupled surface.npz molecule.xyzin spin-hyperfine.json \
+  --n-max 8 --lam-states 12 --levels-per-f 24 --workers 2 \
+  --out lock-unified-levels.json
+
+matrix lock variational-rovibronic contracted-model.npz \
+  --j-min 0.5 --j-max 12.5 --levels-per-block 80 \
+  --assembly-backend matrix-free --out variational-levels.json \
+  --lines variational-lines.csv --temperature-k 20
+
+matrix lock fit-calpgm ch3o.par ch3o.lin --spfit /path/to/spfit \
+  --validation-above-mhz 371000 --out ch3o-calpgm.json
+
+python examples/lock/cross_rigid/run.py \
+  --out docs/reports/lock_cross_rigid_20261015.json
+python examples/lock/cross_internal_rotor/run.py --workers 4 \
+  --out docs/reports/lock_cross_internal_rotor_20261015.json
+python examples/lock/qm_seeded_refinement/run.py --workers 4 \
+  --out docs/reports/lock_qm_seeded_refinement_20261015.json
+python examples/lock/acetone_qm_blind/run.py --workers 4 --extended --check \
+  --out docs/reports/lock_acetone_qm_blind_extended_20261016.json
+python tools/validation/audit_lock_belgi_differential.py --check \
+  --fit-report docs/reports/lock_belgi_2mf_operator_parity_20261016.json.gz \
+  --lines examples/lock/belgi_2mf_global/lines.csv.gz \
+  --out docs/reports/lock_belgi_2mf_differential_20261016.json
+python tools/validation/tomograph_lock_belgi_operators.py --check \
+  --fit-report docs/reports/lock_belgi_2mf_operator_parity_20261016.json.gz \
+  --lines examples/lock/belgi_2mf_global/lines.csv.gz --verify-nonlinear \
+  --out docs/reports/lock_belgi_2mf_operator_tomography_20261016.json
+python examples/lock/belgi_2mf_global/refine_k.py \
+  --start-report docs/reports/lock_belgi_2mf_operator_parity_20261016.json.gz \
+  --target belgi --jacobian analytic --jacobian-refresh-interval 3 \
+  --step-prior-sigma 1e12 --parity-rms-target-khz 0.5 --resume \
+  --checkpoint docs/reports/lock_belgi_2mf_unregularized_convergence_20261016.checkpoint.json \
+  --out docs/reports/lock_belgi_2mf_unregularized_convergence_20261016.json.gz
+python tools/validation/validate_lock_scientific_suite4.py --check \
+  --out docs/reports/lock_scientific_qualification_suite4_20261016.json
+python tools/validation/freeze_lock_release_candidate.py --check
+python tools/validation/benchmark_lock_multi_lam_jacobian.py --check \
+  --workers 4 --repeats 2 \
+  --out docs/reports/lock_multi_lam_jacobian_performance_20261016.json
+python tools/validation/validate_lock_malonaldehyde_end_to_end.py \
+  --regenerated-model /tmp/malonaldehyde_general_lam_model.npz \
+  --out docs/reports/lock_malonaldehyde_end_to_end_20261017.json --check
+python tools/validation/qualify_lock_scientific_workflow.py \
+  --out docs/reports/lock_integrated_scientific_workflow_qualification_20261018.json
+python tools/validation/qualify_lock_reference_scope.py --check \
+  --out docs/reports/lock_reference_scope_qualification_20261018.json
+python tools/validation/audit_lock_dme_cdms_catalog.py c046514.cat --check \
+  --out docs/reports/lock_dme_cdms_catalog_audit_20261018.json
+\end{verbatim}
+Force a parity comparison with \texttt{--spin-matrix-free} or
+\texttt{--no-spin-matrix-free}.  The matrix-free option requires fewer than
+$n-1$ requested levels for each block.
+
+\section{Artifact fields added in this increment}
+\begingroup
+\small
+\begin{tabular}{p{5.2cm}p{9.0cm}}
+\toprule
+Field & Meaning\\\midrule
+\path{electron.spin_lam_momentum_vectors_MHz} & One body-fixed coefficient vector per LAM coordinate for $\tfrac12\{e,p\}\cdot S$\\
+\path{permutation_inversion_json} & Embedded species table, LAM/rotational maps, nuclear-spin weights, required species, and filtering policy\\
+\path{levels_per_f} & Number of lowest eigenpairs retained from each field-free $F$ block\\
+\path{spin_matrix_free} & Automatic, forced matrix-free, or forced dense policy\\
+\path{workers} & Number of independent $F$ blocks processed concurrently\\
+\path{jacobian_workers} & Independent LAM-fit finite-difference columns processed concurrently\\
+\path{block_workers} & Inner $J$-block workers, reduced during a parallel Jacobian to avoid oversubscription\\
+\path{multiplier} & Physical coefficient multiplying a dimensionless fit variable\\
+\path{lam_quartic_kinetic_MHz} & $p_\mu^2 k_\mu(\bm q)p_\mu^2$ coefficient surfaces\\
+\path{p2_rotational_metric_MHz} & $p_\mu^2J_aJ_b$ coefficient surfaces\\
+\path{p_rotational_cubic_MHz} & $p_\mu J_aJ^2$ coefficient surfaces\\
+\path{p_rotational_anticommutator_MHz} & $p_\mu\{J_a^2,J_b\}/2$ surfaces, including $p_\mu J_a^3$ for $a=b$\\
+\path{variational_rovibronic.v1} & NPZ handoff containing the common contracted $H_{vib}$, $L$, $l$, $S$, and rotational metric\\
+\path{variational_rovibronic_result.v1} & Energies, Hermiticity defects, residual norms, and diagonalizer identity\\
+\path{calpgm_fit_result.v1} & External-engine identity, aggregate quantum numbers, split and blind metrics\\
+\path{release_candidate.v1} & Frozen SHA-256 identities, numerical qualification gates, and native-wheel build contract\\
+\path{malonaldehyde_end_to_end.v1} & ORACLE symmetry, SMITH coordinate, general-LAM, DVR, contracted-model, automatic-selection, and SHA-256 qualification gates\\
+\path{nmode_path_surface.v1} & Symmetry-complete one-mode transverse increments, polynomial rank, and pointwise fit errors along a nonperiodic path\\
+\path{nmode_interaction_path_surface.v1} & Pure pair increments after lower-order subtraction, with mode identities and path-grid provenance\\
+\path{vscf_maximum_iterations} & Largest modal SCF iteration count over the sampled path and active-coordinate grid\\
+\path{vscf_density_mixing} & Declared damping coefficient used for modal density iteration\\
+\path{pair_contraction_maximum_fit_error_cm-1} & Maximum error when the VSCF effective surface is projected into the active LOCK polynomial basis\\
+Integrated workflow report (v1) & Frozen adaptive-surface, staged-project, QM-graph, model-selection, resource-planning, Studio, and production-regression gates\\
+Reference-scope report (v1) & Frozen $G_{36}$ production projection, multidimensional manifold, three-system QM-to-fit comparison, and performance boundaries\\
+Dimethyl-ether CDMS audit (v1) & Hash, 45,654 records, $J=80$ limit, quantum-number format, and AA/EE/EA/AE label coverage\\
+Dimethyl-ether observations (v1) & 6830 measured components, uncertainties, blend identities, $J\le70$, four $G_{36}$ species, and frozen prospective split\\
+Predictive-uncertainty report (v1) & Standardized-residual coverage and explicit calibration status for DME, 2-methylfuran, DMTP, and malonaldehyde\\
+\bottomrule
+\end{tabular}
+\endgroup
+
+\section{Integrated scientific-workflow qualification}
+The dated October 18 qualification comprises 19 independently evaluated
+gates, all of which pass.  An exactly representable test surface selects degree
+four and is recovered with a maximum error of
+$1.78\times10^{-15}$; a deliberately nonpolynomial surface switches to the
+tabulated representation, reproduces its nodes exactly, and gives a Hermitian
+oscillator projection to machine precision.  Content-addressed promotion
+reaches the validation stage after two recorded gates without relabeling the
+parameter registry.  In the synthetic identifiability test, experimental data
+give rank two and the declared QM predicates increase the augmented rank to
+three; a deliberately displaced parameter is flagged rather than hidden by
+the prior.
+
+The registered physical hierarchy selects the rigid-plus-quartic model from
+held-out and prospective residuals.  Under a 512 MiB memory budget the planner
+chooses a dense solve for a 50-dimensional block and a matrix-free solve for a
+6000-dimensional block, limits execution to two workers, and reproduces the
+same schedule and checkpoint identities on repetition.  Regression evidence
+included in the same artifact records a compiled-kernel speedup of 4.01, 15
+cross-program cases and four molecular cases.  The formic-acid-dimer VSCF
+case is used only as a numerical stress test: its 30447-dimensional operator
+has a maximum residual of $5.22\times10^{-7}\,\mathrm{cm}^{-1}$ and a
+$2.359\,\mathrm{cm}^{-1}$ effective-surface projection error against a declared
+$10\,\mathrm{cm}^{-1}$ numerical tolerance.  These figures do not constitute
+a validated physical spectrum for that molecule.
+
+The expanded reference-scope report retains all 19 preceding gates.  The
+production $G_{36}$ test transforms the two-top Fourier representation to the
+primitive DVR, contracts it with the LAM eigenvectors, and resolves all nine
+irreducible species in the $J=0,1$ blocks; the maximum Hermiticity defect is
+$1.94\times10^{-13}\,\mathrm{MHz}$.  Its $a$-, $b$-, and $c$-type dipoles
+transform as $A_2A_1$, $A_1A_2$, and $A_2A_2$.  The multidimensional SMITH--LOCK
+fixture retains a positive full kinetic metric and has a maximum eigenpair
+residual of $5.40\times10^{-8}\,\mathrm{MHz}$.  The molecular extension uses
+the 117-point DCOOH--HCOOH grid for the proton-transfer coordinate and
+transverse mode 2.  Its metric remains positive, but the splitting and boundary
+population fail the declared convergence gate; no molecular splitting is
+therefore reported from this finite domain.
+
+The separate dimethyl-ether audit reads the official CDMS tag 046514 catalog
+in its fixed-column Pickett format.  Its SHA-256 digest is frozen in the audit
+artifact.  The file contains 45,654 records through $J=80$ and covers the four
+CDMS designations mapped to AA, EE, EA, and AE.  The separate public VizieR
+Table A.1 supplies the missing experimental layer: 6830 assigned observed
+components through $J=70$, individual uncertainties, sources, blends, and all
+four torsional species.  The normalized archive retains the published ERHAM
+residuals and assigns rotationally identical components to the same prospective
+split.  Published all-data RMS and weighted RMS are $0.71364\,\mathrm{MHz}$ and
+5.835; the corresponding 1, 2, and $3\sigma$ coverage fractions are 0.416,
+0.592, and 0.684.  These values reveal undercoverage and are not labeled as a
+blind LOCK fit.  The native 34-parameter LOCK refinement retains all 6830
+components and obtains $0.70616\,\mathrm{MHz}$ component RMS.  Native 300 K
+$b$-type line strengths collapse the assignments to 2941 measured features
+with $0.16601\,\mathrm{MHz}$ RMS.  The output catalog records each strength and
+its linearized predictive standard uncertainty; the latter includes the full
+coefficient covariance and analytic $\rho$-axis derivatives.  All ten ERHAM
+symmetry codes and both projection signs pass the phase and Hermiticity audit,
+and direct Wang/GETMASK sectors reproduce dense eigenvalues through $J=80$
+within $7.2\times10^{-7}\,\mathrm{MHz}$.
+
+The pre-vectorization timing artifact is retained separately.  Vectorized
+two-axis Fourier and $B_{kprq}$ assembly plus cached immutable rotational
+registries give assembly speedups of 2.61, 2.83, 2.82, and 2.78 at
+$J=20,40,60,80$, respectively, on the same host and with unchanged numerical
+qualification thresholds.
+
+The non-equivalent-top qualification imports the published
+2,4-dimethylfluorobenzene values $A,B,C=(2927.5,1277.53,909.3679)$ MHz,
+$\rho=(0.012953,0.018843)$, and rho-axis angles $(132.97,12.29)^\circ$.
+The five reported species (00), (10), (01), (11), and (12) are exercised at
+$J=0,5,12,20$.  The largest Hermiticity defect is zero at printed precision,
+the smallest pairwise spectral separation is 0.979 MHz, and the largest
+analytic--finite-difference motion derivative discrepancy is
+$1.1\times10^{-6}$ MHz.  Effective Fourier coefficients in this audit are
+declared probes, so the artifact does not claim reproduction of the 885-line
+BELGI-C$_s$-2Tops fit.
+
+The subsequent all-line nonlinear audit uses 81 contracted two-top functions
+and 200 requested roots per $J$ block.  Direct product-symmetry assembly agrees
+with the full $J=12$ diagonalization within $1.9\times10^{-8}$ MHz.  Twenty-four
+Hamiltonian evaluations reduce the 885-line RMS from 94.896 to 63.712 MHz, with
+a 458.584 MHz largest residual and full numerical rank (8/8).  The optimizer
+does not meet its convergence criterion, so the archived result has status
+\texttt{failed} and qualification \texttt{not\_equivalent}; it is an explicit
+negative test of the low-order parameter subset, not a BELGI reproduction.
+
+For the independent intensity audit, the byte-identical VizieR
+J/ApJS/190/315 table is stored with its uncompressed SHA-256 digest.  The
+selection rule is fixed before comparison: unblended, explicitly assigned
+$v_t=0$ A-species transitions with $J\le12$.  For 213 lines, LOCK gives a
+log-strength Pearson coefficient 0.9999869 and median normalization ratio
+1.0005705.  The median and 95th-percentile absolute relative discrepancies
+after reporting that normalization diagnostic are 0.001382 and 0.009942.
+
+Three distinct QC-to-fit records are frozen without suppressing unfavorable
+results.  The 2-methylfuran validation RMS changes from $5.526$ to
+$5.529\,\mathrm{MHz}$ in the small predicate test, despite full rank.  For
+2,5-dimethylthiophene, higher-order operators reduce the excluded-set RMS from
+$3.543$ to $1.353$ kHz, compared with $1.298$ kHz from XIAM parameters fitted
+to all lines; the excluded set was inspected during development.  The selected
+malonaldehyde model has $0.06070\,\mathrm{MHz}$ holdout RMS, with 56
+experimentally determined and two predicate-regularized directions.  These
+different outcomes are retained to distinguish numerical functionality from
+predictive validation.
+
+The consolidated uncertainty audit applies the same rule to all four cases:
+covariances and predictive intervals are called calibrated only when held-out
+standardized residuals support their nominal coverage.  The 2-methylfuran
+artifact already rejects reproduction of experimental uncertainty, the DMTP
+predicate widths remain model-discrepancy assumptions, and the malonaldehyde
+prospective weighted RMS of 26.779 shows that measurement uncertainty alone
+does not include Hamiltonian truncation error.
+
+Recorded internal LOCK speedups are 1.99 for cached RAM36 assembly, 2.67 for
+four-worker RAM36 blocks, 12.12 for compiled RAM36 derivatives, and 1.42 for
+the multi-LAM Jacobian.  Each timing has an exact or tolerance-based numerical
+parity gate.  They are same-code-path measurements on the recorded host and
+are not cross-machine speed claims against SPFIT, XIAM, ERHAM, BELGI, or
+RAM36.
+
+\section{Primary data sources}
+\begin{itemize}
+ \item B. J. Drouin, \textit{J. Phys. Chem. A} \textbf{117}, 10076--10091 (2013), DOI: \href{https://doi.org/10.1021/jp400923z}{10.1021/jp400923z}; JPL tag 17001 catalog.
+ \item S. Saito, \textit{J. Mol. Spectrosc.} \textbf{65}, 229--238 (1977); JPL tag 33001 SPFIT/SPCAT archive line file.
+ \item M. D. Allen \textit{et al.}, \textit{J. Mol. Spectrosc.} \textbf{201}, 18--29 (2000), DOI: \href{https://doi.org/10.1006/jmsp.2000.8075}{10.1006/jmsp.2000.8075}.
+ \item L. H. Coudert \textit{et al.}, \textit{Phys. Rev. Lett.} \textbf{134}, 173001 (2025), DOI: \href{https://doi.org/10.1103/PhysRevLett.134.173001}{10.1103/PhysRevLett.134.173001}.
+ \item M.-A. Martin-Drumel \textit{et al.}, \textit{J. Phys. Chem. A} \textbf{129}, 754--761 (2025), DOI: \href{https://doi.org/10.1021/acs.jpca.4c07638}{10.1021/acs.jpca.4c07638}; Supporting Information DOI: \href{https://doi.org/10.1021/acs.jpca.4c07638.s001}{10.1021/acs.jpca.4c07638.s001}.
+ \item J. Bruckhuisen \textit{et al.}, \textit{Molecules} \textbf{27}, 3591 (2022), DOI: \href{https://doi.org/10.3390/molecules27113591}{10.3390/molecules27113591}; the example records SHA-256 identities for the article and Supplementary Information.
+\end{itemize}
+
+\section{Known scope limits}
+Non-collinear external fields require blocks larger than fixed $M_F$. The
+native CH$_3$O path uses the aggregate map and a reduced Wigner-coupled $F$
+Hamiltonian for all 38 effective operators. It assigns all 970 components and
+reproduces the 629 SPFIT-weighted unresolved features with an RMS of
+$0.097649\MHz$, versus $0.097572\MHz$ in the printed SPFIT report. The
+demonstrated BELGI equivalence is tied to the public
+2-methylfuran BELGI-C$_s$ calculation and does not yet cover multiple internal
+rotors, other symmetry reductions, or every historical BELGI convention.
+Non-Abelian symmetry, multiple LAM coordinates, hyperfine intensities, and
+rovibronic blocks have independent analytic and numerical qualifications, but
+they have not yet been combined in one complete experimental global fit.
+
+\end{document}

@@ -1,0 +1,61 @@
+{
+  "schema": "matrix.keymaker.freeform-intent-benchmark.v1",
+  "cases": [
+    {
+      "id": "english-optimization",
+      "category": "equivalent-english",
+      "text": "Optimize the geometry from water.xyz with ORCA at B3LYP/def2-TZVP and verify the minimum with harmonic frequencies",
+      "expected_status": "ready",
+      "expected_recipe": "geometry_optimization",
+      "expected_requirements": {
+        "backend": "orca",
+        "method": "B3LYP",
+        "basis": "def2-TZVP",
+        "derivative": "hessian"
+      }
+    },
+    {
+      "id": "italian-optimization",
+      "category": "equivalent-italian",
+      "text": "Ottimizza la geometria partendo da glicina.xyz con Molpro a livello PBE0/def2-SVP e verifica che non ci siano frequenze immaginarie",
+      "expected_status": "ready",
+      "expected_recipe": "geometry_optimization",
+      "expected_requirements": {
+        "backend": "molpro",
+        "method": "PBE0",
+        "basis": "def2-SVP",
+        "derivative": "hessian"
+      }
+    },
+    {
+      "id": "sonic",
+      "category": "coordinate-construction",
+      "text": "Construct SONIC coordinates from benzene.xyz and validate full rank",
+      "expected_status": "ready",
+      "expected_recipe": "structure_to_sonic",
+      "expected_requirements": {}
+    },
+    {
+      "id": "ambiguous-hessian",
+      "category": "ambiguous",
+      "text": "Calculate a Hessian",
+      "expected_status": "needs_clarification",
+      "expected_recipe": "",
+      "expected_requirements": {
+        "derivative": "hessian"
+      }
+    },
+    {
+      "id": "conflicting-backends",
+      "category": "incompatible",
+      "text": "Optimize from water.xyz using ORCA with G16 at B3LYP/def2-SVP and verify the gradient",
+      "expected_status": "needs_clarification",
+      "expected_recipe": "",
+      "expected_requirements": {
+        "method": "B3LYP",
+        "basis": "def2-SVP",
+        "derivative": "gradient"
+      }
+    }
+  ]
+}

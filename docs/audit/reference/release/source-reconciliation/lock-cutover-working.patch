@@ -1,0 +1,496 @@
+diff --git a/benchmarks/sati_4pyrone_composite/README.md b/benchmarks/sati_4pyrone_composite/README.md
+index 70277bca2..138ff5dec 100644
+--- a/benchmarks/sati_4pyrone_composite/README.md
++++ b/benchmarks/sati_4pyrone_composite/README.md
+@@ -1276,3 +1276,114 @@ these runs do not establish sampling or basis convergence.
+ `qualify_out_of_plane_locality.py --wide` additionally qualifies reduced
+ three-mode {OOP,19,23} subspaces for modes 1,2,6,8,12. This is not qualification
+ of their full five-mode initial-state additions.
++
++### Native composite ZAFF construction (23 October 2026)
++
++`prepare_native_zaff.py` constructs separate S0/T1 native PIC references on
++Oracle with a 128 GiB address-space limit. ORACLE perceives the existing revDSD
++geometries. Its rigid reorientation is applied to the Hessian; atoms and internal
++geometry are preserved. ARCHITECT's Morse/cosine/Fourier bonded terms and the
++complete frozen Gaussian-electrostatic/Exp-PE terms are retained. An independently
++checked native linear/quadratic correction restores zero reference force and the
++full 27-dimensional revDSD vibrational Hessian. The negligible nonstationary rigid
++component of the raw Cartesian Hessian is explicitly removed and reported, rather
++than forcing it into a translationally/rotationally invariant molecular PES. The
++initial typed PIC reference alone failed stationarity and is not accepted.
++
++`fit_native_zaff.py` fits **only observed** B3LYP cubic/quartic derivatives to
++native corrections with zero E/G/H at reference. Source derivatives remain at
++the original B3LYP geometry and are tangent-transported into the stationary
++reference, as in the preceding composite approximation. T1 uses the previously
++verified real signed-mode convention, including the B3LYP-negative direction;
++its quadratic curvature is supplied by revDSD. Missing printed entries are not
++zero observations. No off-reference polynomial energies are treated as QM data.
++All support-bond switches are retained in the actual evaluated potential.
++
++The connected three-primitive catalog fitted all 1000 S0 cubic observations but
++failed the quartic gate (maximum residual 17.19 cm-1). `--quartic-completion`
++therefore adds the full fourth-order product space of a rank-certified independent
++native coordinate view, including four distinct primitive supports. It adds no
++unmeasured modal derivatives. The failed result remains archived separately.
++
++Oracle commands, in the campaign source root:
++
++```sh
++python benchmarks/sati_4pyrone_composite/acquire_zaff_cm5.py
++python benchmarks/sati_4pyrone_composite/prepare_native_zaff.py \
++  --population-directory native_zaff_4pyrone_20261023/cm5-pbe0-def2svp \
++  --output-root native_zaff_4pyrone_cm5_20261023
++python benchmarks/sati_4pyrone_composite/fit_native_zaff.py \
++  --directory native_zaff_4pyrone_20261023 --state S0 --quartic-completion
++python benchmarks/sati_4pyrone_composite/fit_native_zaff.py \
++  --directory native_zaff_4pyrone_20261023 --state T1 --quartic-completion
++python benchmarks/sati_4pyrone_composite/qualify_native_zaff_derivatives.py
++```
++
++The general implementation is in `matrix_architect.native_pic_field` and
++`matrix_architect.native_modal_derivatives`; benchmark scripts only select the
++existing molecular data and write provenance. Portable native JSON artifacts
++can be loaded with `load_native_pic_field`, which provides direct `energy`,
++`energies` (batch), and analytic E/G/H callbacks. The artifact retains native
++functions; it does not serialize a reconstructed modal quartic. An explicit
++`physical_field_qualified=false` remains until independent GDV off-reference
++points and domain controls have passed. A local derivative fit alone does not
++qualify a global potential, the enlarged initial local state, or the rate.
++
++### CM5 protocol correction and stopped exploratory fits
++
++The exploratory `native_zaff_4pyrone_20261023` fields used ORACLE
++**electronegativity estimates**, despite retaining Gaussian electrostatics and
++Exp-PE. They do not meet the KEYMAKER population policy and are superseded;
++the active joint fit was stopped on the user's instruction. Their fit and
++pruning results are diagnostic history, not production fields. In particular,
++S0 passed joint calibration but failed the new independent mixed-mode points
++(energy errors -373.69 and +346.98 cm-1). It is not a validated potential.
++
++The installed `architect-zaff-hierarchy.v5` requires PBE0/def2-SVP on the
++**declared reference geometry**, complete atom-mapped CM5 charges and Mayer
++bond orders. `acquire_zaff_cm5.py` runs fixed-geometry GDV single points on
++Oracle (128 GB each), seeded from the corresponding revDSD checkpoint, and
++calls the owner of `apoc-electronic-analysis.v1`, `matrix_apoc.service.analyze_source`.
++The APOC computation consumes the electronic density and AO basis without
++another geometry optimization. Both S0/T1 analyses passed whole-vector charge,
++electron and spin checks; total CM5 charges were 5.55e-17 e for each neutral.
++
++`prepare_native_zaff.py` now requires an explicit population directory and a
++separate output root. It attaches the complete APOC population before ARCHITECT
++construction, checks that CM5 and Mayer were actually consumed, and refuses
++an estimated-charge fallback. The native bonded reference must be refitted
++with the CM5 nonbonded contribution subtracted exactly once; swapping charge
++vectors in an already fitted field is not a consistent replacement.
++Geometries, revDSD harmonic tensors and existing B3LYP observations are retained.
++
++The T1 population-state continuity check compares occupied alpha/beta subspaces
++across the two AO bases using the explicit cross-AO overlap. Occupied counts
++remain 26/24; minimum singular overlaps are 0.995560/0.993846, with mean squared
++overlaps 0.998571/0.998093. This supports the intended electronic occupation
++rather than relying on multiplicity alone. Compact population and overlap
++reports are in `results/native_zaff_cm5_20261023/`.
++
++### Joint anharmonic fit resumed with CM5
++
++Both CM5 parent fields were rebuilt successfully. Their anchored native E/G/H
++retain the revDSD vibrational Hessian (maximum Hessian changes 4.385e-10 and
++3.854e-10 Eh/bohr² for S0/T1). The initial typed fit remains a diagnostic stage;
++its REVIEW status is not a physical qualification of the final PES.
++
++The current runner prepares molecule-specific observations and calls the
++registered general `zaff4-native-coupling-fit.v2` owner. It requires the CM5
++parent provenance and identical old/new reference frames. Outputs are separate
++from the superseded electronegativity-charge campaign.
++
++```sh
++python benchmarks/sati_4pyrone_composite/fit_native_nonlocal_zaff4.py --state S0 --workers 16
++python benchmarks/sati_4pyrone_composite/fit_native_nonlocal_zaff4.py --state T1 --workers 16
++```
++
++Defaults select `native_zaff_4pyrone_cm5_20261023` for fields and the original
++campaign solely for measured QM data. S0 uses 1000 cubic, 2797 quartic and four
++nonlocal E/G/H points; T1 uses 1004 cubic, 2911 quartic and twelve nonlocal
++E/G/H points. The two S0 mixed points and six T1 intermediate points remain
++excluded from calibration. The Oracle run scripts execute their independent
++comparison after each successful joint fit. A completed fit is not an independent
++validation pass. Each numerical fit has a 128 GiB address-space limit.
+diff --git a/packages/matrix-architect/src/matrix_architect/__init__.py b/packages/matrix-architect/src/matrix_architect/__init__.py
+index aca8d209f..37276ec5c 100644
+--- a/packages/matrix-architect/src/matrix_architect/__init__.py
++++ b/packages/matrix-architect/src/matrix_architect/__init__.py
+@@ -7,6 +7,25 @@ import os
+ import warnings
+ 
+ _LAZY_EXPORTS = {
++    'run_native_nonlocal_protocol': ('.native_nonlocal_fit','run_native_nonlocal_protocol'),
++    'fit_native_local_and_nonlocal': ('.native_nonlocal_fit','fit_native_local_and_nonlocal'),
++    'compress_native_harmonic_parent': ('.native_nonlocal_fit','compress_native_harmonic_parent'),
++    'run_native_coupling_pruning': ('.native_coupling_pruning','run_native_coupling_pruning'),
++    'NativeCouplingPruning': ('.native_coupling_pruning','NativeCouplingPruning'),
++    'prune_native_couplings': ('.native_coupling_pruning','prune_native_couplings'),
++    'build_native_zaff4_field': ('.zaff4','build_native_zaff4_field'),
++    'run_zaff4_native_protocol': ('.zaff4','run_zaff4_native_protocol'),
++    'complete_native_quartic_catalog': ('.native_modal_derivatives', 'complete_native_quartic_catalog'),
++    'NativePicField': ('.native_pic_field', 'NativePicField'),
++    'NativePicPoint': ('.native_pic_field', 'NativePicPoint'),
++    'FrozenNativeNonbonded': ('.native_pic_field', 'FrozenNativeNonbonded'),
++    'anchor_native_pic_reference': ('.native_pic_field', 'anchor_native_pic_reference'),
++    'save_native_pic_field': ('.native_pic_field', 'save_native_pic_field'),
++    'load_native_pic_field': ('.native_pic_field', 'load_native_pic_field'),
++    'native_factor_modal_two_jet': ('.native_modal_derivatives', 'native_factor_modal_two_jet'),
++    'native_modal_derivative_design': ('.native_modal_derivatives', 'native_modal_derivative_design'),
++    'fit_native_modal_derivatives': ('.native_modal_derivatives', 'fit_native_modal_derivatives'),
++
+     'EsalciHessianStencil': ('.esalci_reconstruction', 'EsalciHessianStencil'),
+     'esalci_tangent_projection': ('.esalci_reconstruction', 'esalci_tangent_projection'),
+     'NativeHessianReconstruction': ('.esalci_reconstruction', 'NativeHessianReconstruction'),
+@@ -521,3 +540,17 @@ def __getattr__(name: str):
+ 
+ def __dir__() -> list[str]:
+     return sorted(set(globals()) | set(__all__))
++
++__all__.extend(['NativePicField', 'NativePicPoint', 'FrozenNativeNonbonded', 'anchor_native_pic_reference', 'save_native_pic_field', 'load_native_pic_field', 'native_factor_modal_two_jet', 'native_modal_derivative_design', 'fit_native_modal_derivatives'])
++
++__all__.append('complete_native_quartic_catalog')
++
++__all__.extend(('build_native_zaff4_field','run_zaff4_native_protocol'))
++
++__all__.extend(('NativeCouplingPruning','prune_native_couplings'))
++
++__all__.append('run_native_coupling_pruning')
++
++__all__.extend(('fit_native_local_and_nonlocal','compress_native_harmonic_parent'))
++
++__all__.append("run_native_nonlocal_protocol")
+diff --git a/packages/matrix-architect/src/matrix_architect/cli.py b/packages/matrix-architect/src/matrix_architect/cli.py
+index ca7277035..03dcff70d 100644
+--- a/packages/matrix-architect/src/matrix_architect/cli.py
++++ b/packages/matrix-architect/src/matrix_architect/cli.py
+@@ -63,6 +63,12 @@ def _parser() -> argparse.ArgumentParser:
+         description="ARCHITECT constructor and runtime for ZAFF force fields",
+     )
+     sub = parser.add_subparsers(dest="command", required=True)
++    pruning = sub.add_parser("prune-couplings", help="Remove insignificant native coupling terms under observable controls")
++    pruning.add_argument("request",type=Path)
++    zaff4 = sub.add_parser("zaff4", help="Build a native ZAFF4 local candidate including four-primitive products")
++    zaff4.add_argument("request",type=Path)
++    nonlocal_fit = sub.add_parser("zaff4-nonlocal", help="Fit local derivatives and measured nonlocal E/G/H jointly")
++    nonlocal_fit.add_argument("request", type=Path)
+     backend = sub.add_parser(
+         "backend",
+         help="Report CPU/GPU/Neural Engine backends and runtime policies",
+@@ -335,6 +341,27 @@ def _parser() -> argparse.ArgumentParser:
+ 
+ def main(argv: Sequence[str] | None = None) -> int:
+     args = _parser().parse_args(argv)
++    if args.command == "prune-couplings":
++        from .native_coupling_pruning import run_native_coupling_pruning
++        try:result=run_native_coupling_pruning(args.request)
++        except (OSError,ValueError,RuntimeError,MemoryError) as error:
++            print(f"ARCHITECT coupling pruning: {error}");return 1
++        print(json.dumps(result,indent=2))
++        return 0 if result["reduction_accepted"] else 1
++    if args.command == "zaff4-nonlocal":
++        from .native_nonlocal_fit import run_native_nonlocal_protocol
++        try:result=run_native_nonlocal_protocol(args.request)
++        except (OSError,ValueError,RuntimeError,MemoryError) as error:
++            print(f"ARCHITECT joint ZAFF4: {error}");return 1
++        print(json.dumps(result,indent=2))
++        return 0 if result["local_and_nonlocal_gates_passed"] else 1
++    if args.command == "zaff4":
++        from .zaff4 import run_zaff4_native_protocol
++        try:result=run_zaff4_native_protocol(args.request)
++        except (OSError,ValueError,RuntimeError,MemoryError) as error:
++            print(f"ARCHITECT ZAFF4: {error}");return 1
++        print(json.dumps(result,indent=2))
++        return 0 if result["local_derivatives_passed"] else 1
+     if args.command == "backend":
+         payload = compute_backend_report()
+         if args.json_output:
+@@ -707,6 +734,9 @@ def main(argv: Sequence[str] | None = None) -> int:
+ 
+ 
+ def _summary(field) -> dict[str, object]:
++    from .native_pic_field import NativePicField
++    if isinstance(field,NativePicField):
++        return dict(schema=field.schema,atoms=len(field.atoms),runtime="direct native PIC E/G/H",model_level=field.metadata.get("model_level"),construction_status=field.metadata.get("construction_status"),native_corrections=len(field.corrections),physical_field_qualified=False)
+     return {
+         "schema": field.schema,
+         "atoms": len(field.atoms),
+diff --git a/packages/matrix-architect/src/matrix_architect/model.py b/packages/matrix-architect/src/matrix_architect/model.py
+index e4aba338a..7cb1174f6 100644
+--- a/packages/matrix-architect/src/matrix_architect/model.py
++++ b/packages/matrix-architect/src/matrix_architect/model.py
+@@ -451,6 +451,18 @@ def evaluate_force_field(
+     """
+ 
+     requested = _normalize_properties(properties)
++    from .native_pic_field import NativePicField
++    if isinstance(force_field,NativePicField):
++        if xyzin is not None:raise ValueError("native PIC fields carry their frozen primitives; --xyzin is not used")
++        if zoom_level is not None:
++            from .protocol import select_zaff_level
++            selected=select_zaff_level(force_field,zoom_level)
++            if selected.value!=force_field.metadata.get("model_level"):raise ValueError("load the corresponding parent artifact for another native level")
++        if "hessian" in requested:
++            point=force_field(coordinates_angstrom);energy=point.energy_hartree;gradient=point.gradient_hartree_per_bohr;hessian=point.hessian_hartree_per_bohr2
++        elif "gradient" in requested:energy,gradient=force_field.energy_gradient(coordinates_angstrom);hessian=None
++        else:energy=force_field.energy(coordinates_angstrom);gradient=hessian=None
++        return ArchitectEvaluation(energy if "energy" in requested else None,gradient if "gradient" in requested else None,hessian,requested,source="ZAFF_NATIVE_PIC",execution={"runtime":"native_pic","model_level":force_field.metadata.get("model_level"),"physical_field_qualified":False})
+     from matrix_zaff.nonbonded import select_mm_runtime_policy
+ 
+     parameters = dict(force_field.metadata.get("nonbonded_parameters", {}))
+@@ -635,6 +647,13 @@ def evaluate_force_field_batch(
+     """
+ 
+     requested = _normalize_properties(properties)
++    from .native_pic_field import NativePicField
++    if isinstance(force_field,NativePicField):
++        if device not in (None,"auto","cpu"):raise ValueError("native PIC batch evaluation currently uses CPU")
++        if requested==("energy",) and zoom_level is None and xyzin is None:
++            energies=force_field.energies(geometries_angstrom)
++            return tuple(ArchitectEvaluation(float(e),None,None,requested,source="ZAFF_NATIVE_PIC",execution={"runtime":"native_pic_batch","device":"cpu"}) for e in energies)
++        return tuple(evaluate_force_field(force_field,x,properties=requested,zoom_level=zoom_level,xyzin=xyzin) for x in geometries_angstrom)
+     if force_field.geminal_xh_couplings:
+         return tuple(
+             evaluate_force_field(
+@@ -1024,6 +1043,9 @@ def validate_force_field_derivatives(
+     if gradient_tolerance < 0.0 or resolved_hessian_tolerance < 0.0:
+         raise ValueError("ARCHITECT derivative tolerances must be non-negative")
+     reference = force_field.reference_coordinates_angstrom
++    if reference is None:
++        if coordinates_angstrom is None:raise ValueError("native artifact has no reference geometry; provide a validation geometry")
++        reference=np.asarray(coordinates_angstrom,float)
+     ncart = reference.size
+     if coordinates_angstrom is None:
+         pattern = np.sin(np.arange(1, ncart + 1, dtype=float))
+@@ -1125,9 +1147,11 @@ def _evaluate_sonic_runtime(
+ 
+ 
+ def load_force_field(path: Path | str) -> ZaffForceField:
+-    payload = normalize_legacy_zaff_payload(
+-        json.loads(Path(path).read_text(encoding="utf-8"))
+-    )
++    payload=json.loads(Path(path).read_text(encoding="utf-8"))
++    if isinstance(payload,dict) and payload.get("schema")=="matrix.architect.native_pic_field.v1":
++        from .native_pic_field import load_native_pic_field
++        return load_native_pic_field(path)
++    payload = normalize_legacy_zaff_payload(payload)
+     if not isinstance(payload, dict):
+         raise ValueError("ZAFF force-field file must contain a JSON object")
+     return ZaffForceField.from_dict(payload)
+@@ -1136,6 +1160,8 @@ def load_force_field(path: Path | str) -> ZaffForceField:
+ def save_force_field(path: Path | str, force_field: ZaffForceField) -> Path:
+     target = Path(path)
+     target.parent.mkdir(parents=True, exist_ok=True)
++    from .native_pic_field import NativePicField,save_native_pic_field
++    if isinstance(force_field,NativePicField):return save_native_pic_field(target,force_field)
+     target.write_text(
+         json.dumps(
+             force_field.to_dict(),
+diff --git a/packages/matrix-architect/src/matrix_architect/protocol.py b/packages/matrix-architect/src/matrix_architect/protocol.py
+index 6095177e6..2007883ba 100644
+--- a/packages/matrix-architect/src/matrix_architect/protocol.py
++++ b/packages/matrix-architect/src/matrix_architect/protocol.py
+@@ -18,6 +18,7 @@ _LEVEL_ORDER = {
+     "ZAFF1": 1,
+     "ZAFF2": 2,
+     "ZAFF3": 3,
++    "ZAFF4": 4,
+ }
+ 
+ 
+@@ -30,12 +31,17 @@ def available_zaff_levels(force_field: Any) -> tuple[ZaffFieldLevel, ...]:
+     levels = [ZaffFieldLevel.ZERO]
+     if (
+         force_field.metadata.get("source_xyzin")
+-        and force_field.hessian_hartree_per_bohr2 is not None
++        and getattr(force_field,"hessian_hartree_per_bohr2",None) is not None
+     ):
+         levels.extend((ZaffFieldLevel.ONE, ZaffFieldLevel.TWO))
+     model = getattr(force_field, "anharmonic_model", None)
+     if str(getattr(model, "status", "")).upper() == "COMPILED":
+         levels.append(ZaffFieldLevel.THREE)
++    if getattr(force_field,"native_zaff4_runtime",False):
++        certificate=force_field.metadata.get("zaff4_certificate",{})
++        required=("parent_zaff3_qualified","local_derivatives_passed","reference_jet_preserved","independent_holdouts_passed","asymptotic_controls_passed","rank_support_verified")
++        if certificate.get("status")=="qualified" and all(certificate.get(k) is True for k in required):
++            levels=list(ZaffFieldLevel)
+     return tuple(levels)
+ 
+ 
+@@ -50,7 +56,7 @@ def select_zaff_level(
+     value = requested.value if isinstance(requested, ZaffFieldLevel) else str(requested).strip()
+     aliases = {
+         "Z0": "ZAFF0", "FAST": "ZAFF0", "ZAFF-FAST": "ZAFF0",
+-        "Z1": "ZAFF1", "Z2": "ZAFF2", "Z3": "ZAFF3",
++        "Z1": "ZAFF1", "Z2": "ZAFF2", "Z3": "ZAFF3", "Z4": "ZAFF4",
+     }
+     value = aliases.get(value.upper(), value)
+     try:
+@@ -77,6 +83,7 @@ class ZaffFieldLevel(str, Enum):
+     ONE = "ZAFF1"
+     TWO = "ZAFF2"
+     THREE = "ZAFF3"
++    FOUR = "ZAFF4"
+ 
+ 
+ @dataclass(frozen=True)
+@@ -144,6 +151,10 @@ class ZaffProtocolManifest:
+             raise ValueError("ZAFF3 requires anharmonic provenance")
+         if ZaffFieldLevel.THREE in levels and ZaffFieldLevel.TWO not in levels:
+             raise ValueError("ZAFF3 requires ZAFF2")
++        if ZaffFieldLevel.FOUR in levels:
++            if ZaffFieldLevel.THREE not in levels:raise ValueError("ZAFF4 requires ZAFF3")
++            required={"rank_support_verified","four_primitive_native_support","reference_jet_preserved","independent_holdouts_passed","asymptotic_controls_passed"}
++            if not all(diagnostics.get(k) is True for k in required):raise ValueError("ZAFF4 promotion requires native support, invariant reference jet and independent validation")
+         for calculation in self.targeted_qm_calculations:
+             mode = str(calculation.get("geometry_mode", "")).upper()
+             terms = calculation.get("terms", ())
+@@ -164,6 +175,7 @@ class ZaffProtocolManifest:
+             ZaffFieldLevel.ONE: ZaffFieldLevel.ZERO,
+             ZaffFieldLevel.TWO: ZaffFieldLevel.ONE,
+             ZaffFieldLevel.THREE: ZaffFieldLevel.TWO,
++            ZaffFieldLevel.FOUR: ZaffFieldLevel.THREE,
+         }
+         return {
+             "schema": self.schema,
+diff --git a/packages/matrix-architect/src/matrix_architect/workflow.py b/packages/matrix-architect/src/matrix_architect/workflow.py
+index 8c31c0e80..fe7991d2a 100644
+--- a/packages/matrix-architect/src/matrix_architect/workflow.py
++++ b/packages/matrix-architect/src/matrix_architect/workflow.py
+@@ -48,7 +48,7 @@ def zaff_workflow_contract() -> dict[str, Any]:
+             "atom_order": "IMMUTABLE",
+             "reference_geometry": "IMMUTABLE_WITH_CONTENT_HASH",
+             "complete_quadratic_field": (
+-                "IDENTICAL_FROM_ZAFF2_THROUGH_ZAFF3"
++                "IDENTICAL_FROM_ZAFF2_THROUGH_ZAFF4"
+             ),
+             "field_coordinates": "MAY_BE_REDUNDANT",
+             "analysis_coordinates": "RANK_CERTIFIED_NONREDUNDANT_SMITH_VIEW",
+@@ -64,10 +64,11 @@ def zaff_workflow_contract() -> dict[str, Any]:
+             "ZAFF1",
+             "ZAFF2",
+             "ZAFF3",
++            "ZAFF4",
+         ],
+         "diagnostic_harmonic_levels": ["H0", "H1", "H2", "H3"],
+         "physical_level_gate": (
+-            "ONLY_NATIVE_ASYMPTOTIC_ZAFF0_ZAFF1_ZAFF2_ZAFF3_MAY_BE_PROMOTED"
++            "ONLY_NATIVE_ASYMPTOTIC_ZAFF0_ZAFF1_ZAFF2_ZAFF3_ZAFF4_MAY_BE_PROMOTED"
+         ),
+         "level1_exception": (
+             "DIAGONAL_PHYSICAL_FIELD_PLUS_DISSOCIATING_GEMINAL_XH_COUPLINGS_ONLY"
+diff --git a/packages/matrix-core/src/matrix_core/architect_zaff_reference.py b/packages/matrix-core/src/matrix_core/architect_zaff_reference.py
+index d89060e4e..f5527084c 100644
+--- a/packages/matrix-core/src/matrix_core/architect_zaff_reference.py
++++ b/packages/matrix-core/src/matrix_core/architect_zaff_reference.py
+@@ -8,9 +8,9 @@ from importlib import resources
+ import json
+ 
+ 
+-ARCHITECT_ZAFF_REFERENCE_PROTOCOL_ID = "architect-zaff-hierarchy.v4"
++ARCHITECT_ZAFF_REFERENCE_PROTOCOL_ID = "architect-zaff-hierarchy.v5"
+ ARCHITECT_ZAFF_REFERENCE_SHA256 = (
+-    "db10f53d18d874ab4ab2e41c863cedce59d5f9dde7938f12bdf6870813e67f21"
++    "411879b44dd83e3efec4f561bc9ce2857aab7399633cdae533e53f7fa6b71863"
+ )
+ ARCHITECT_ZAFF_REFERENCE_VERSIONS = {
+     "architect-zaff-hierarchy.v1": (
+@@ -25,8 +25,11 @@ ARCHITECT_ZAFF_REFERENCE_VERSIONS = {
+         "architect_zaff_hierarchy_v3.json",
+         "0b23e7f25ec1b621d267d47235dfe4351c84708b83bc330fb00b5bba729bb7a3",
+     ),
++    "architect-zaff-hierarchy.v4": (
++        "architect_zaff_hierarchy_v4.json", "db10f53d18d874ab4ab2e41c863cedce59d5f9dde7938f12bdf6870813e67f21",
++    ),
+     ARCHITECT_ZAFF_REFERENCE_PROTOCOL_ID: (
+-        "architect_zaff_hierarchy_v4.json", ARCHITECT_ZAFF_REFERENCE_SHA256,
++        "architect_zaff_hierarchy_v5.json", ARCHITECT_ZAFF_REFERENCE_SHA256,
+     ),
+ }
+ 
+diff --git a/packages/matrix-core/src/matrix_core/protocol_library.py b/packages/matrix-core/src/matrix_core/protocol_library.py
+index 6acf3fcab..ee48ae836 100644
+--- a/packages/matrix-core/src/matrix_core/protocol_library.py
++++ b/packages/matrix-core/src/matrix_core/protocol_library.py
+@@ -34,9 +34,12 @@ TWO_MORSE_GFN2_ZAFF_FIT_PROTOCOL_IDS = frozenset({
+     "zaff-gfn2-residual-fit.v3", ACTIVE_GFN2_ZAFF_FIT_PROTOCOL_ID,
+ })
+ EXPECTED_KEYMAKER_PROTOCOL_LIBRARY_SHA256 = (
+-    "6da81e5be6425aa0eedf6c22648e32e1c455315c9fe2cbc3a590f977f1242a54"
++    "a3d5a6a49cd707be2b2a00b29f773bc993a05dc927739fe6cf4c7c43c7a51830"
+ )
+ KNOWN_KEYMAKER_PROTOCOL_LIBRARY_SHA256S = frozenset({
++    "65439e613154804691857db710080aca56ac285b6726a6a4813804261a73689f",
++    "d03470b7882b6ca8ed285980c8006b657202c03b78fffc5679c2f99b571f41ed",
++    "6da81e5be6425aa0eedf6c22648e32e1c455315c9fe2cbc3a590f977f1242a54",
+     "c456ccc64914e05c04dcb32845ae6819179ebb053c63a54c8165c5e81bcf73a6",
+     "76e4735f099557ee408ab519d4790fbe8d2c65b2b88f8dc52336423cf31e223c",
+     "180f2547d3150e71484dabc78bd2b744466a3c013d4d336bb1f87bc195e9855c",
+diff --git a/packages/matrix-gui/src/matrix_gui/keymaker_cli.py b/packages/matrix-gui/src/matrix_gui/keymaker_cli.py
+index 2564c8eb8..a8acc1e0a 100644
+--- a/packages/matrix-gui/src/matrix_gui/keymaker_cli.py
++++ b/packages/matrix-gui/src/matrix_gui/keymaker_cli.py
+@@ -458,6 +458,9 @@ def build_parser() -> argparse.ArgumentParser:
+     parser.add_argument("--fit-xtb-hessian-scales", action="store_true", help="Run the approved xTB primitive-Hessian Pareto scaling")
+     parser.add_argument("--fit-xtb-hessian-corpus", action="store_true", help="Run the approved whole-molecule LINK-XTB Hessian fit")
+     parser.add_argument("--fit-b3lyp-mp2-hessian-corpus", action="store_true", help="Run the approved B3LYP/6-31+G* to MP2/def2-TZVP Hessian fit")
++    parser.add_argument("--zaff4-nonlocal-fit", type=Path, metavar="REQUEST_JSON", help="Joint native local and nonlocal ZAFF4 calibration")
++    parser.add_argument("--zaff4-prune-couplings", type=Path, metavar="REQUEST_JSON", help="Prune insignificant native couplings under observable and reference-jet gates")
++    parser.add_argument("--zaff4-native-fit", type=Path, metavar="REQUEST_JSON", help="Build a native ARCHITECT ZAFF4 local candidate")
+     parser.add_argument("--native-pes-variational", type=Path, metavar="REQUEST_JSON", help="Qualify a local state using complete native ZAFF potential grids")
+     parser.add_argument(
+         "--list-protocols",
+@@ -566,7 +569,7 @@ def run(argv: list[str] | None = None) -> int:
+         args.canonical_trinity_selective, args.canonical_morpheus_msr_cached,
+         args.canonical_morpheus_computed, args.canonical_status,
+     )
+-    if sum((bool(args.native_pes_variational), bool(args.trinity_isotope_acquire), bool(args.trinity_chart_evidence_check),
++    if sum((bool(args.zaff4_nonlocal_fit), bool(args.zaff4_prune_couplings), bool(args.zaff4_native_fit), bool(args.native_pes_variational), bool(args.trinity_isotope_acquire), bool(args.trinity_chart_evidence_check),
+             bool(any(canonical_operations)))) > 1:
+         if args.trinity_isotope_acquire and any(canonical_operations):
+             print("Keymaker: select one TRINITY acquisition or canonical toolchain operation")
+@@ -718,6 +721,39 @@ def run(argv: list[str] | None = None) -> int:
+             return 1
+         print(json.dumps(status, indent=2, sort_keys=True))
+         return 0
++    if args.zaff4_prune_couplings:
++        from matrix_core import load_keymaker_protocol_library
++        from matrix_architect.native_coupling_pruning import run_native_coupling_pruning
++        try:
++            manifest=load_keymaker_protocol_library().resolve_action("prediction_assignment","architect.prune_native_couplings")
++            if manifest.status!="approved" or manifest.owner_api!="matrix_architect.native_coupling_pruning":raise RuntimeError("native pruning owner mismatch")
++            result=run_native_coupling_pruning(args.zaff4_prune_couplings)
++        except (OSError,ValueError,RuntimeError,MemoryError) as error:
++            print(f"Keymaker coupling pruning: {error}");return 1
++        print(json.dumps(result,indent=2));return 0 if result["reduction_accepted"] else 1
++    if args.zaff4_nonlocal_fit:
++        from matrix_core import load_keymaker_protocol_library
++        from matrix_architect.native_nonlocal_fit import run_native_nonlocal_protocol
++        try:
++            manifest=load_keymaker_protocol_library().resolve_action("prediction_assignment","architect.native_zaff4_nonlocal")
++            if manifest.status!="approved" or (manifest.owner_api,manifest.action)!=("matrix_architect.native_nonlocal_fit","run_native_nonlocal_protocol"):
++                raise RuntimeError("joint ZAFF4 owner protocol mismatch")
++            result=run_native_nonlocal_protocol(args.zaff4_nonlocal_fit)
++        except (OSError,ValueError,RuntimeError,MemoryError) as error:
++            print(f"Keymaker joint ZAFF4: {error}");return 1
++        print(json.dumps(result,indent=2));return 0 if result["local_and_nonlocal_gates_passed"] else 1
++    if args.zaff4_native_fit:
++        from matrix_core import load_keymaker_protocol_library
++        from matrix_architect.zaff4 import run_zaff4_native_protocol
++        try:
++            manifest=load_keymaker_protocol_library().resolve_action("prediction_assignment","architect.native_zaff4")
++            if manifest.status!="approved" or (manifest.owner_api,manifest.action)!=("matrix_architect.zaff4","run_zaff4_native_protocol"):
++                raise RuntimeError("ZAFF4 owner protocol mismatch")
++            result=run_zaff4_native_protocol(args.zaff4_native_fit)
++        except (OSError,ValueError,RuntimeError,MemoryError) as error:
++            print(f"Keymaker ZAFF4: {error}");return 1
++        print(json.dumps(result,indent=2))
++        return 0 if result["local_derivatives_passed"] else 1
+     if args.native_pes_variational:
+         from matrix_core import load_keymaker_protocol_library
+         from matrix_trinity.native_pes_variational import run_native_pes_variational_protocol

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.global_spectral_fit_result.v1",
+  "type": "object",
+  "required": ["schema", "status", "success", "systems", "variables", "comparisons", "metrics", "covariance"],
+  "properties": {
+    "schema": {"const": "matrix.lock.global_spectral_fit_result.v1"},
+    "status": {"enum": ["converged", "rank_deficient", "failed"]},
+    "success": {"type": "boolean"},
+    "systems": {"type": "object"}, "variables": {"type": "array"},
+    "comparisons": {"type": "array"}, "metrics": {"type": "object"},
+    "fixed_parameters": {"type": "array"},
+    "covariance": {"type": "array"},
+    "correlation": {"type": "array"},
+    "singular_values_scaled": {"type": "array"}
+  }
+}

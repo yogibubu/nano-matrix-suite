@@ -1,0 +1,269 @@
+SEFIT TEXT OUTPUT v1
+MATRIX/MORPHEUS semiexperimental equilibrium-geometry fit
+========================================================================
+
+[method]
+program = MATRIX/MORPHEUS
+method = semiexperimental equilibrium-geometry least squares
+solver = adaptive_lm_trust_region
+coordinate_model = gic
+coordinate_basis = SMITH non-redundant symmetry-adapted SONICs; active subspace is totally symmetric
+excluded_rotational_constants = none
+initial_geometry = /example/local-workspace/Documents/git/software/nano-MATRIX/docs/reports/glycine_II_v4_computed_trinity_20261005/full-cubic-working.xyzin
+observable = moments
+components = Ia,Ib,Ic
+isotopologues = parent, N15, C13_methylene, C13_carboxyl, O18_carbonyl, O18_hydroxyl, OD_NH2, CD2, OH_ND2, OD_ND2
+stationary_point = minimum
+
+[constraints]
+fixed_parameter = RCH7=R(5,7)
+fixed_parameter = RCH8=R(5,8)
+fixed_parameter = RNH9=R(6,9)
+fixed_parameter = RNH10=R(6,10)
+fixed_parameter = ACH8N=A(8,5,6)
+fixed_parameter = ACH8C=A(8,5,1)
+fixed_parameter = ACH7N=A(7,5,6)
+fixed_parameter = ACH7C=A(7,5,1)
+fixed_parameter = DN10CC=D(10,6,5,1)
+fixed_parameter = DN9CC=D(9,6,5,1)
+fixed_parameter = DRCH(Frozen,Value=0.000091749296)=RCH8-RCH7
+fixed_parameter = DRNH(Frozen,Value=0.001425022132)=RNH10-RNH9
+fixed_parameter = CH2ROCK(Frozen,Value=5.952336039351)=ACH8N+ACH8C-ACH7N-ACH7C
+fixed_parameter = CH2TWIST(Frozen,Value=3.372267118858)=ACH8N-ACH8C-ACH7N+ACH7C
+fixed_parameter = HNCCAV(Frozen,Value=-44.452723919609)=DN10CC+DN9CC
+parameter_class = none
+qm_predicate = none
+
+[constraint_diagnostics]
+input_records = 15
+input_expression_constraints = 5
+input_coordinate_definitions = 10
+symmetry_expanded_fixed_primitives = 0
+parameter_classes = 0
+definition_record = RCH7=R(5,7); active_label_matches=0
+definition_record = RCH8=R(5,8); active_label_matches=0
+definition_record = RNH9=R(6,9); active_label_matches=0
+definition_record = RNH10=R(6,10); active_label_matches=0
+definition_record = ACH8N=A(8,5,6); active_label_matches=0
+definition_record = ACH8C=A(8,5,1); active_label_matches=0
+definition_record = ACH7N=A(7,5,6); active_label_matches=0
+definition_record = ACH7C=A(7,5,1); active_label_matches=0
+definition_record = DN10CC=D(10,6,5,1); active_label_matches=0
+definition_record = DN9CC=D(9,6,5,1); active_label_matches=0
+constraint_record = DRCH(Frozen,Value=0.000091749296)=RCH8-RCH7; active_label_matches=0
+constraint_record = DRNH(Frozen,Value=0.001425022132)=RNH10-RNH9; active_label_matches=0
+constraint_record = CH2ROCK(Frozen,Value=5.952336039351)=ACH8N+ACH8C-ACH7N-ACH7C; active_label_matches=0
+constraint_record = CH2TWIST(Frozen,Value=3.372267118858)=ACH8N-ACH8C-ACH7N+ACH7C; active_label_matches=0
+constraint_record = HNCCAV(Frozen,Value=-44.452723919609)=DN10CC+DN9CC; active_label_matches=0
+
+[fit_statistics]
+convergence = step_tolerance
+iterations = 32
+accepted_steps = 14
+rejected_steps = 18
+max_iterations = 100
+n_optimized_parameters = 19
+objective = 240.811096037
+weighted_rms = 4.00675343254
+reduced_chi_square = 43.7838356432
+rank = 19
+incremental_rank = 19
+condition_number = 14825.0417113
+damping = 8e-14
+linear_solver = svd_more_hebden_trust_region
+robust_loss = none
+robust_scale = 0
+robust_downweighted_observations = 0
+robust_downweighted_isotopologues = 0
+trust_radius = 1.55297622481e-09
+last_trust_ratio = 0
+last_line_search_scale = 0
+gicforge_calls = 1
+coordinate_model_reuse_steps = 9
+b_projector_analytic_refreshes = 7
+b_projector_secant_updates = 9
+b_projector_secant_rejections = 0
+last_b_projector_secant_error = 0.291669946732
+parameter_scale_min = 0.154815275196
+parameter_scale_max = 9.7850234627
+
+[rotational_residual_statistics]
+n_rotational_constants = 30
+rotational_rms_MHz = 0.274039961283
+rotational_mean_square_MHz2 = 0.07509790038
+rotational_mean_square_1e3_MHz2 = 75.09790038
+rotational_max_abs_MHz = 1.18395229621
+note = RMS is sqrt(mean(diff_MHz^2)); mean_square_1e3 is printed to compare unambiguously with legacy residual conventions.
+
+[warnings]
+warning = severity:warning; code:many_rejected_steps; message:Trust-region globalization rejected a large fraction of proposed steps.; context:rejected_fraction=0.5625;accepted=14;rejected=18
+warning = severity:warning; code:small_trust_radius; message:Final trust radius is close to the numerical lower range.; context:trust_radius=1.55298e-09
+warning = severity:warning; code:large_reduced_chi_square; message:Reduced chi-square is larger than expected for the supplied uncertainties.; context:reduced_chi_square=43.7838
+warning = severity:warning; code:large_weighted_residual; message:A fitted observable has a large normalized residual.; context:row=3;isotopologue=parent;observable=Ic;weighted_residual=-5.62786
+warning = severity:warning; code:large_weighted_residual; message:A fitted observable has a large normalized residual.; context:row=6;isotopologue=N15;observable=Ic;weighted_residual=7.07036
+warning = severity:warning; code:large_weighted_residual; message:A fitted observable has a large normalized residual.; context:row=7;isotopologue=C13_methylene;observable=Ia;weighted_residual=-7.89395
+warning = severity:warning; code:large_weighted_residual; message:A fitted observable has a large normalized residual.; context:row=8;isotopologue=C13_methylene;observable=Ib;weighted_residual=13.9999
+warning = severity:warning; code:large_weighted_residual; message:A fitted observable has a large normalized residual.; context:row=12;isotopologue=C13_carboxyl;observable=Ic;weighted_residual=-6.89718
+warning = severity:info; code:high_leverage_observation; message:A fitted observable has high statistical leverage in the final linearized model.; context:row=22;isotopologue=CD2;observable=Ia;leverage=0.999915
+warning = severity:info; code:high_leverage_observation; message:A fitted observable has high statistical leverage in the final linearized model.; context:row=23;isotopologue=CD2;observable=Ib;leverage=0.999338
+warning = severity:info; code:high_leverage_observation; message:A fitted observable has high statistical leverage in the final linearized model.; context:row=24;isotopologue=CD2;observable=Ic;leverage=0.999241
+warning = severity:warning; code:repeated_final_rejections; message:The final iterations were rejected by the trust-region acceptance test.; context:iterations=30,31,32
+warning = severity:info; code:small_final_step_with_gradient; message:The final step is very small while the gradient remains non-zero.; context:gradient_inf_norm=2.75949;step_norm=0
+
+[rank_diagnostics]
+index singular_value relative near_null dominant_coordinate_combination
+15 1369.62 0.000901496 0 +0.6461*constrained_006 +0.2900*constrained_013 +0.2527*constrained_004 +0.2494*constrained_010 +0.2353*constrained_016
+16 1127.65 0.000742231 0 +0.4767*constrained_016 +0.4677*constrained_013 -0.4005*constrained_006 -0.3994*constrained_014 +0.2296*constrained_018
+17 434.182 0.000285783 0 +0.7284*constrained_015 +0.4215*constrained_016 +0.3227*constrained_014 -0.2836*constrained_013 +0.2214*constrained_017
+18 142.135 9.35547e-05 0 -0.6025*constrained_017 -0.5482*constrained_019 +0.4182*constrained_015 -0.3168*constrained_016 -0.2148*constrained_014
+19 102.48 6.74534e-05 0 -0.5269*constrained_015 -0.4302*constrained_019 -0.4208*constrained_013 +0.3987*constrained_016 +0.2814*constrained_018
+
+[iteration_trace]
+iter status objective_before objective_after rho damping trust_radius step_norm rank smin rel_smin constraint_max
+21 rejected 240.811096037 240.811096037 0 8e-14 0.000160848242187 0 19 80.2346862148 0.000163967741594 2.22044604925e-16
+22 rejected 240.811096037 240.811096037 0 8e-14 5.62968847656e-05 0 19 80.2346862148 0.000163967741594 2.22044604925e-16
+23 rejected 240.811096037 240.811096037 0 8e-14 1.9703909668e-05 0 19 80.2346862148 0.000163967741594 2.22044604925e-16
+24 rejected 240.811096037 240.811096037 0 8e-14 6.89636838379e-06 0 19 80.2346862148 0.000163967741594 2.22044604925e-16
+25 rejected 240.811096037 240.811096037 0 8e-14 2.41372893433e-06 0 19 80.2346862148 0.000163967741594 2.22044604925e-16
+26 rejected 240.811096037 240.811096037 0 8e-14 8.44805127014e-07 0 19 80.2346862148 0.000163967741594 2.22044604925e-16
+27 rejected 240.811096037 240.811096037 0 8e-14 2.95681794455e-07 0 19 80.2346862148 0.000163967741594 2.22044604925e-16
+28 rejected 240.811096037 240.811096037 0 8e-14 1.03488628059e-07 0 19 80.2346862148 0.000163967741594 2.22044604925e-16
+29 rejected 240.811096037 240.811096037 0 8e-14 3.62210198207e-08 0 19 80.2346862148 0.000163967741594 2.22044604925e-16
+30 rejected 240.811096037 240.811096037 0 8e-14 1.26773569373e-08 0 19 80.2346862148 0.000163967741594 2.22044604925e-16
+31 rejected 240.811096037 240.811096037 0 8e-14 4.43707492804e-09 0 19 80.2346862148 0.000163967741594 2.22044604925e-16
+32 rejected 240.811096037 240.811096037 0 8e-14 1.55297622481e-09 0 19 80.2346862148 0.000163967741594 2.22044604925e-16
+
+[working_coordinates]
+coordinate_count = 24
+index active class value sigma label
+1 yes - 1.79104689807 0.000242257435472 GIC001 SMITH AStrS001 irrep=A components=+0.70710678118654746*R(1,2)+0.70710678118654746*R(1,3)
+2 yes - 0.0908948607398 0.000456915754582 GIC002 SMITH AStrD001 irrep=A components=+0.70710678118654746*R(1,2)-0.70710678118654746*R(1,3)
+3 yes - 1.52407523081 0.000451908385384 GIC003 SMITH AStre0003 irrep=A components=+1*R(1,5)
+4 yes - 0.982438777638 0.000391093156265 GIC004 SMITH AStre0004 irrep=A components=+1*R(2,4)
+5 yes - 1.46427858442 0.000503535752654 GIC005 SMITH AStre0005 irrep=A components=+1*R(5,6)
+6 yes - 1.53255442596 0.000233487645477 GIC006 SMITH AStrS002 irrep=A components=+0.70710678118654746*R(5,7)+0.70710678118654746*R(5,8)
+7 yes - -6.48765493706e-05 4.27656816843e-14 GIC007 SMITH AStrD002 irrep=A components=+0.70710678118654746*R(5,7)-0.70710678118654746*R(5,8)
+8 yes - 1.40080767574 0.00058796699921 GIC008 SMITH AStrS003 irrep=A components=+0.70710678118654746*R(6,9)+0.70710678118654746*R(6,10)
+9 yes - -0.00100764281288 3.06118099029e-13 GIC009 SMITH AStrD003 irrep=A components=+0.70710678118654746*R(6,9)-0.70710678118654746*R(6,10)
+10 yes - -0.118402306565 0.000632382526246 GIC010 SMITH ASymD0001 irrep=A components=+0.81649658092772615*A(2,1,5)-0.40824829046386307*A(2,1,3)-0.40824829046386307*A(3,1,5)
+11 yes - 0.0189983636988 0.000912688451705 GIC011 SMITH ARock0002 irrep=A components=+0.70710678118654757*A(2,1,3)-0.70710678118654757*A(3,1,5)
+12 yes - 1.83748591409 0.000312780304999 GIC012 SMITH ABend0003 irrep=A components=+1*A(1,2,4)
+13 yes - 0.00531466217384 0.000391382877032 GIC013 SMITH AHCAn0004 irrep=A components=-0.033742522548835793*A(1,5,6)-0.11603690180403968*A(1,5,7)+0.69670429853113525*A(1,5,8)-0.69670429853113525*A(6,5,7)+0.11603690180403939*A(6,5,8)+0.033742522548835904*A(7,5,8)
+14 yes - 0.0471099915574 0.000506414009581 GIC014 SMITH AHCAn0005 irrep=A components=-0.29773750724201503*A(1,5,6)-0.63016050060155127*A(1,5,7)-0.1193738675879831*A(1,5,8)+0.11937386758798338*A(6,5,7)+0.63016050060155149*A(6,5,8)+0.29773750724201492*A(7,5,8)
+15 yes - 0.0840678970629 0.000471511944365 GIC015 SMITH AHCAn0006 irrep=A components=+0.64047936653209425*A(1,5,6)-0.29905380937436987*A(1,5,7)-0.018788298095507514*A(1,5,8)+0.018788298095507638*A(6,5,7)+0.29905380937436993*A(6,5,8)-0.6404793665320937*A(7,5,8)
+16 yes - -0.00833370693569 0.000915698338063 GIC016 SMITH AHCAn0007 irrep=A components=+0.54674954491967886*A(1,5,6)-0.1127550309969888*A(1,5,7)-0.43399451392269051*A(1,5,8)-0.43399451392269034*A(6,5,7)-0.11275503099698858*A(6,5,8)+0.54674954491967886*A(7,5,8)
+17 yes - 0.0339026040801 0.000310622053554 GIC017 SMITH AHCAn0008 irrep=A components=-0.18546770194148998*A(1,5,6)+0.56623284637876792*A(1,5,7)-0.38076514443727788*A(1,5,8)-0.3807651444372781*A(6,5,7)+0.56623284637876814*A(6,5,8)-0.18546770194149023*A(7,5,8)
+18 yes - 0.148684463781 0.00414870889281 GIC018 SMITH ASymD0009 irrep=A components=+0.81649658092772615*A(5,6,10)-0.40824829046386307*A(5,6,9)-0.40824829046386307*A(9,6,10)
+19 yes - 0.0554032795133 0.00256554997507 GIC019 SMITH ARock0010 irrep=A components=+0.70710678118654757*A(5,6,9)-0.70710678118654757*A(9,6,10)
+20 yes - -0.0746466698014 0.00615497196101 GIC020 SMITH ATors0001 irrep=A components=+1*D(3,1,2,4)
+21 yes - 0.240107329938 0.0046133583098 GIC021 SMITH ATors0002 irrep=A components=+1*D(3,1,5,6)
+22 yes - 0.694767400107 0.00475410944847 GIC022 SMITH ATors0003 irrep=A components=+1*D(1,5,6,9)
+23 yes - -0.738580189149 0.00281292991668 GIC023 SMITH AOuPl0001 irrep=A components=+1*SOOP(1,2,3,4,5,6,7,8,9,10)
+24 yes - 0.11257382493 0.00587228052858 GIC024 SMITH AOuPl0002 irrep=A components=+1*SOOP(1,2,3,4,5,6,7,8,9,10)
+
+[primitive_internal_coordinates]
+Final topological geometry with propagated errors and initial-to-final shifts
+kind label atoms symbols final initial delta sigma unit
+bond R(1,2) 1-2 C-O 1.33073377945 1.33934896799 -0.00861518853517 0.000371742529226 Angstrom
+bond R(1,3) 1-3 C-O 1.20218903465 1.20242411405 -0.00023507940094 0.000359538820979 Angstrom
+bond R(1,5) 1-5 C-C 1.52407523081 1.52932359108 -0.00524836027034 0.000451908385384 Angstrom
+bond R(2,4) 2-4 O-H 0.982438777638 0.978496483544 0.00394229409387 0.000391093156265 Angstrom
+bond R(5,6) 5-6 C-N 1.46427858442 1.46469083793 -0.000412253504867 0.000503535752654 Angstrom
+bond R(5,7) 5-7 C-H 1.08363375249 1.09156978486 -0.00793603236911 0.000165100697457 Angstrom
+bond R(5,8) 5-8 C-H 1.08372550178 1.09166153415 -0.00793603236887 0.000165100697423 Angstrom
+bond R(6,9) 6-9 N-H 0.989808095589 1.0102199843 -0.020411888706 0.000415755452406 Angstrom
+bond R(6,10) 6-10 N-H 0.991233117721 1.01164500643 -0.0204118887062 0.000415755452104 Angstrom
+angle A(2,1,3) 2-1-3 O-C-O 123.534051561 123.208837634 0.325213926689 0.0414402824321 degree
+angle A(2,1,5) 2-1-5 O-C-C 114.455736432 114.093461491 0.362274940996 0.0333793883119 degree
+angle A(3,1,5) 3-1-5 O-C-C 121.994643247 122.687733094 -0.693089846811 0.0358072656594 degree
+angle A(1,2,4) 1-2-4 C-O-H 105.280187792 105.185849722 0.0943380700909 0.0179209913913 degree
+angle A(1,5,6) 1-5-6 C-C-N 111.076139163 111.447505629 -0.371366466145 0.0404240172956 degree
+angle A(1,5,7) 1-5-7 C-C-H 107.403384263 106.263168536 1.14021572684 0.030939197551 degree
+angle A(1,5,8) 1-5-8 C-C-H 108.693418723 107.553202996 1.14021572684 0.0309391975482 degree
+angle A(6,5,7) 6-5-7 N-C-H 109.094540359 109.692870743 -0.598330383646 0.0175231255324 degree
+angle A(6,5,8) 6-5-8 N-C-H 113.756841938 114.355172322 -0.598330383646 0.0175231255261 degree
+angle A(7,5,8) 7-5-8 H-C-H 106.533957583 107.128950399 -0.594992816025 0.0313494279502 degree
+angle A(5,6,9) 5-6-9 C-N-H 110.935780222 111.872516638 -0.936736416529 0.23733871546 degree
+angle A(5,6,10) 5-6-10 C-N-H 119.124750851 111.533781653 7.59096919766 0.329177914754 degree
+angle A(9,6,10) 9-6-10 H-N-H 106.446537335 107.574836434 -1.12829909909 0.120904442209 degree
+dihedral D(3,1,2,4) 3-1-2-4 O-C-O-H -4.27693913433 -0.929403705481 -3.34753542885 0.352653916387 degree
+dihedral D(5,1,2,4) 5-1-2-4 C-C-O-H 174.310968336 177.948724159 -3.63775582227 0.374208601023 degree
+dihedral D(2,1,5,6) 2-1-5-6 O-C-C-N -164.854984857 -168.261822271 3.40683741412 0.363831058941 degree
+dihedral D(2,1,5,7) 2-1-5-7 O-C-C-H 75.9228177736 72.2829025364 3.63991523722 0.364286857328 degree
+dihedral D(2,1,5,8) 2-1-5-8 O-C-C-H -38.9686315953 -42.1772614978 3.20862990258 0.36274622471 degree
+dihedral D(3,1,5,6) 3-1-5-6 O-C-C-N 13.7571366356 10.62290013 3.13423650556 0.264325960533 degree
+dihedral D(3,1,5,7) 3-1-5-7 O-C-C-H -105.465060734 -108.832375063 3.36731432866 0.264399225949 degree
+dihedral D(3,1,5,8) 3-1-5-8 O-C-C-H 139.643489897 136.707460903 2.93602899402 0.266161682384 degree
+dihedral D(1,5,6,9) 1-5-6-9 C-C-N-H 39.8072397694 38.0454077784 1.761831991 0.27239040674 degree
+dihedral D(1,5,6,10) 1-5-6-10 C-C-N-H -84.259963689 -82.498131698 -1.761831991 0.272390406755 degree
+dihedral D(7,5,6,9) 7-5-6-9 H-C-N-H 158.011422258 155.444304654 2.56711760391 0.278156657965 degree
+dihedral D(7,5,6,10) 7-5-6-10 H-C-N-H 33.9442188 34.9007651781 -0.956546378096 0.267987688474 degree
+dihedral D(8,5,6,9) 8-5-6-9 H-C-N-H -83.2114435951 -84.1980582866 0.986614691475 0.266569706348 degree
+dihedral D(8,5,6,10) 8-5-6-10 H-C-N-H 152.721352947 155.258402237 -2.53704929053 0.279428196161 degree
+
+[rotational_constants]
+Rotational constants (MHz)
+isotopologue component corrected_experimental_MHz calculated_MHz exp_minus_calc_MHz
+parent A 10149.0461056 10149.7655678 -0.719462202331
+parent B 4109.09890665 4109.07166136 0.0272452910258
+parent C 3043.57905239 3043.51714717 0.0619052146822
+N15 A 10147.1537274 10147.1880277 -0.0343003227536
+N15 B 3998.44244559 3998.45742845 -0.0149828547874
+N15 C 2982.44475547 2982.49071349 -0.0459580268976
+C13_methylene A 10016.6464838 10015.4625315 1.18395229621
+C13_methylene B 4091.6924448 4091.93045636 -0.238011556397
+C13_methylene C 3022.50904354 3022.55542554 -0.0463819962279
+C13_carboxyl A 10149.1346965 10149.3686366 -0.233940147393
+C13_carboxyl B 4097.14430555 4097.09692401 0.0473815333116
+C13_carboxyl C 3036.98723023 3036.91136318 0.0758670483119
+O18_carbonyl A 10015.4099275 10015.3491091 0.0608184285593
+O18_carbonyl B 3934.2977433 3934.2949692 0.00277410038416
+O18_carbonyl C 2935.57858651 2935.57615735 0.0024291618397
+O18_hydroxyl A 9539.46930901 9539.53008783 -0.060778817824
+O18_hydroxyl B 4094.02409053 4093.99790068 0.0261898448475
+O18_hydroxyl C 2978.45489105 2978.44937648 0.00551457497977
+OD_NH2 A 9746.10734386 9746.26430841 -0.156964552476
+OD_NH2 B 4100.42179936 4100.41539386 0.0064055042958
+OD_NH2 C 3001.69294154 3001.68810329 0.00483825763104
+CD2 A 9108.72286316 9108.71941364 0.00344951950683
+CD2 B 4022.74867684 4022.75249698 -0.00382014849356
+CD2 C 2951.48914645 2951.49078682 -0.00164036290926
+OH_ND2 A 9888.65516348 9888.78500969 -0.129846206482
+OH_ND2 B 3719.39217486 3719.38637072 0.00580413584839
+OH_ND2 C 2844.08074971 2844.07586925 0.00488046013834
+OD_ND2 A 9504.34065991 9503.94992061 0.390739306498
+OD_ND2 B 3713.96115374 3713.98078521 -0.0196314651239
+OD_ND2 C 2808.38848174 2808.42189298 -0.0334112375945
+
+[fit_residuals]
+isotopologue observable observed calculated residual
+parent Ia 49.7957151793 49.7921854293 0.00352974998981
+parent Ib 122.990227468 122.991042957 -0.00081548943821
+parent Ic 166.047603994 166.050981407 -0.00337741240668
+N15 Ia 49.8050017566 49.8048334018 0.000168354782659
+N15 Ib 126.393968675 126.393495057 0.000473618267179
+N15 Ic 169.451255816 169.448644695 0.00261112141521
+C13_methylene Ia 50.4539128973 50.4598771776 -0.00596428031554
+C13_methylene Ib 123.513439985 123.506255692 0.00718429269517
+C13_methylene Ic 167.205127243 167.202561431 0.00256581153667
+C13_carboxyl Ia 49.7952805171 49.7941327496 0.00114776748
+C13_carboxyl Ib 123.349086956 123.350513446 -0.00142649026395
+C13_carboxyl Ic 166.408012581 166.412169727 -0.00415714626479
+O18_carbonyl Ia 50.4601422082 50.4604486285 -0.000306420327497
+O18_carbonyl Ib 128.454693109 128.454783684 -9.05743509918e-05
+O18_carbonyl Ic 172.156525306 172.156667764 -0.000142457916041
+O18_hydroxyl Ia 52.9776859536 52.9773484191 0.000337534563407
+O18_hydroxyl Ib 123.443096094 123.443885775 -0.000789681776254
+O18_hydroxyl Ic 169.678248522 169.67856268 -0.000314157907553
+OD_NH2 Ia 51.8544472564 51.8536121353 0.000835121011484
+OD_NH2 Ib 123.250493229 123.250685766 -0.000192536971994
+OD_NH2 Ic 168.36465923 168.364930608 -0.000271377827829
+CD2 Ia 55.4829713023 55.482992314 -2.10116903432e-05
+CD2 Ib 125.630271691 125.630152388 0.000119302963213
+CD2 Ic 171.228483027 171.228387862 9.51644009319e-05
+OH_ND2 Ia 51.1069504257 51.1062793581 0.000671067641889
+OH_ND2 Ib 135.8767738 135.876985837 -0.000212036926314
+OH_ND2 Ic 177.695028268 177.695333195 -0.00030492628963
+OD_ND2 Ia 53.1734948589 53.1756809999 -0.00218614099178
+OD_ND2 Ib 136.075469908 136.074750637 0.000719271583847
+OD_ND2 Ic 179.953383409 179.95124254 0.0021408696692

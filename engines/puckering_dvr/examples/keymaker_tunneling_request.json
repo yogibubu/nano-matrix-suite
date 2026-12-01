@@ -1,0 +1,24 @@
+{
+  "schema": "matrix.keymaker.menu_request.v1",
+  "menu": "exploitation",
+  "owner": "MATRIX-ROVIB",
+  "action": "tunneling",
+  "inputs": [
+    {
+      "role": "tunneling_path",
+      "path": "scan.log",
+      "source_type": "GAUSSIAN_LOG"
+    }
+  ],
+  "options": {
+    "output_directory": "tunneling-results",
+    "prefix": "meyer_caminati",
+    "boundary": "periodic",
+    "solver": "fourier",
+    "levels": 12,
+    "workers": 4,
+    "rotational_constants": true,
+    "cremer_pople_labels": true
+  },
+  "expected_result": "tunneling-results/keymaker-tunneling-result.json"
+}

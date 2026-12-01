@@ -1,0 +1,24 @@
+{
+  "created_utc": "2026-10-22T14:06:32.165353+00:00",
+  "formula": "delta_omega_Ha=c*a_response*max(1/sigma_h_bohr-1/sigma_p_bohr,0)",
+  "parameters": 1,
+  "bounds": "c>=0",
+  "objective": "minimize maximum absolute vertical excitation energy error by linear programming",
+  "training_molecules": [
+    "pyridine",
+    "pyrrole",
+    "imidazole"
+  ],
+  "control_molecules": [
+    "cytosine",
+    "thymine",
+    "uracil"
+  ],
+  "cross_validation": "leave-one-entire-molecule-out across six inspected molecules, no state-level random splitting",
+  "eligibility": "Explicit fixed Rydberg assignments from archived reports, zero shift for other states, no nearest-reference-energy assignment",
+  "status": "Experimental opt-in, no default coefficient. Prior data inspected; not blind external validation.",
+  "source_report": "tda_rydberg_diagnosis_20261022",
+  "no_new_scf": true,
+  "no_backend_two_electron_integrals": true,
+  "no_geometry_or_derivative_changes": true
+}

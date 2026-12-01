@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.smith.delta_ml.record.v1",
+  "type": "object",
+  "required": ["schema", "geometry_id", "dataset_id", "reference_model", "qm_method", "energy_reference_hartree", "energy_qm_hartree", "residual_energy_hartree"],
+  "properties": {
+    "schema": {"const": "matrix.smith.delta_ml.record.v1"},
+    "geometry_id": {"type": "string", "minLength": 1},
+    "dataset_id": {"type": "string", "minLength": 1},
+    "reference_model": {"type": "string", "minLength": 1},
+    "qm_method": {"type": "string", "minLength": 1},
+    "energy_reference_hartree": {"type": "number"},
+    "energy_qm_hartree": {"type": "number"},
+    "residual_energy_hartree": {"type": "number"},
+    "gradient_qm_hartree_per_bohr": {"type": "array", "items": {"type": "number"}}
+  },
+  "additionalProperties": false
+}

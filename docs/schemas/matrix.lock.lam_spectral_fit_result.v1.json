@@ -1,0 +1,228 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.lam_spectral_fit_result.v1",
+  "type": "object",
+  "required": [
+    "schema",
+    "status",
+    "success",
+    "tracking",
+    "variables",
+    "comparisons",
+    "metrics",
+    "covariance"
+  ],
+  "properties": {
+    "numerical_basis": {
+      "type": "object",
+      "properties": {
+        "primitive_representation": {
+          "enum": [
+            "dvr",
+            "fourier",
+            "fourier-dvr"
+          ]
+        },
+        "primitive_size": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "fourier_cutoffs": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          }
+        },
+        "k_contraction_states": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "k_contraction_frozen": {
+          "type": "boolean"
+        },
+        "k_contraction_reference_values": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "number"
+          }
+        },
+        "k_contractions": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "lam_contraction": {
+          "enum": [
+            "moving",
+            "fixed"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "schema": {
+      "const": "matrix.lock.lam_spectral_fit_result.v1"
+    },
+    "status": {
+      "enum": [
+        "converged",
+        "rank_deficient",
+        "failed"
+      ]
+    },
+    "success": {
+      "type": "boolean"
+    },
+    "tracking": {
+      "enum": [
+        "labels",
+        "overlap"
+      ]
+    },
+    "tracking_diagnostics": {
+      "type": "object",
+      "properties": {
+        "minimum_principal_overlap": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "minimum_state_overlap": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "continuation_steps": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "state_assignments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "state_id",
+          "J",
+          "torsional_state",
+          "reference_index",
+          "assigned_energy_MHz"
+        ]
+      }
+    },
+    "variables": {
+      "type": "array"
+    },
+    "comparisons": {
+      "type": "array"
+    },
+    "predicates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "path",
+          "value",
+          "sigma",
+          "fitted_value",
+          "standardized_residual"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "path_pattern": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "value": {
+            "type": "number"
+          },
+          "sigma": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "source": {
+            "type": "string"
+          },
+          "fitted_value": {
+            "type": "number"
+          },
+          "standardized_residual": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "metrics": {
+      "type": "object"
+    },
+    "covariance": {
+      "type": "array"
+    },
+    "correlation": {
+      "type": "array"
+    },
+    "identifiability": {
+      "type": "object"
+    },
+    "convergence": {
+      "type": "object"
+    },
+    "linearization": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "optimizer": {
+      "type": "object"
+    },
+    "operator_manifest_digest": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "operator_parameters_MHz": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": {
+        "type": "number"
+      }
+    },
+    "parallelism": {
+      "type": "object"
+    }
+  }
+}

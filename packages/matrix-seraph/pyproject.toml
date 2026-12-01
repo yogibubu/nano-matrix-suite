@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools==84.0.0", "wheel==0.48.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "matrix-seraph"
+version = "0.1.0rc8"
+description = "Solvent Environment Reconstruction by Adaptive Placement and Handoff"
+requires-python = ">=3.11"
+dependencies = [
+  "matrix-core==0.1.0rc8",
+  "matrix-epoc==0.1.0rc8",
+  "matrix-chem==0.1.0rc8",
+  "matrix-numerics==0.1.0rc8",
+  "matrix-qm==0.1.0rc8",
+  "matrix-zaff==0.1.0rc8",
+  "numba>=0.62,<0.63",
+  "numpy>=1.24,<2.4",
+]
+
+[project.optional-dependencies]
+gpu = ["torch>=2.6"]
+
+[project.scripts]
+matrix-seraph = "matrix_seraph.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+extend = "../../pyproject.toml"
+
+[tool.ruff.lint]
+extend-select = ["F"]

@@ -1,0 +1,22 @@
+***,Common archived H2CO polynomial; no electronic surface acquisition
+memory,128,m
+orient,mass
+geometry={
+4
+H2CO
+O 0.000000000000000 -0.000000000000000 0.603394174210628
+C -0.000000000000000 0.000000000000000 -0.603083823468269
+H 0.000000000000000 0.937794999447844 -1.197743824383767
+H -0.000000000000001 -0.937794999447844 -1.197743824383767
+}
+mass,iso
+basis=sto-3g
+hf
+frequencies,sym=auto
+label1
+{xsurf,ndim=3,orient=old,skip=0
+ vtaylor,type=qff
+ disk,where=home,extern='h2co_shared.pot'}
+poly,vam=0,show=1
+vscf,pot=poly,basis=ho,maxiter=0,vam=0,nbas=16
+vci,pot=poly,version=1,multivci=0,reference=0,cimax=8,citype=6,levex=8,vam=0,thrup=1d-14,thrcf=1d-14,info=1

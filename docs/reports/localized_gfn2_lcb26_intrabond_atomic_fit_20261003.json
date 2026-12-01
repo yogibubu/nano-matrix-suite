@@ -1,0 +1,118 @@
+{
+  "schema": "matrix.localized_gfn2_lcb26_intrabond_atomic_fit.v2",
+  "fit_data": "docs/reports/localized_gfn2_lcb26_bond_fit_data_20261003.json",
+  "model": "GFN2 reference plus intrabond -K(R)^2/[2 Delta_ref]",
+  "atomic_combination_rule": "geometric mean of atomic strengths",
+  "atomic_synthon_modulation": "k_Z exp[c_q abs(q)+c_d(delocalization-1)]",
+  "bond_order_modulation": "Pauling B(R)^nu, B(R)=B_ref exp[-(R-R_ref)/(0.30 angstrom)]",
+  "radial_modulation": "exp[mean(s_Za,s_Zb)*(R-R0)-beta(R-R0)^2] with Pyykko R0 fixed at reference",
+  "coefficient_names": [
+    "atomic_H",
+    "atomic_C",
+    "atomic_N",
+    "atomic_O",
+    "atomic_radial_slope_H",
+    "atomic_radial_slope_C",
+    "atomic_radial_slope_N",
+    "atomic_radial_slope_O",
+    "synthon_abs_charge",
+    "synthon_delocalization",
+    "bond_order_exponent",
+    "beta_per_bohr2"
+  ],
+  "coefficients": [
+    0.5697246314360261,
+    0.36307054098704433,
+    0.37651944208619276,
+    0.6840782441640856,
+    0.1689677700409397,
+    0.23632510396952322,
+    0.34055258092382545,
+    0.3314694970865924,
+    -0.35942234017438107,
+    0.039233426484654124,
+    0.11124528783216574,
+    0.10000000000000253
+  ],
+  "adjustable_correction_parameters": 12,
+  "fit_objective": {
+    "indexed_gradient_group_weight": 0.25,
+    "harmonic_gradient_group_weight": 1.0,
+    "harmonic_curvature_group_weight": 0.5,
+    "gradient_scale_hartree_per_bohr": 0.005,
+    "curvature_scale_hartree_per_bohr2": 0.02,
+    "regularization": 0.002,
+    "bounds": [
+      [
+        0.005,
+        0.005,
+        0.005,
+        0.005,
+        -3.0,
+        -3.0,
+        -3.0,
+        -3.0,
+        -3.0,
+        -3.0,
+        -2.0,
+        0.1
+      ],
+      [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        2.0,
+        8.0
+      ]
+    ]
+  },
+  "optimizer": {
+    "success": true,
+    "message": "`ftol` termination condition is satisfied.",
+    "evaluations": 32,
+    "cost": 0.8578700374822539
+  },
+  "scores": {
+    "train_geometry": {
+      "cases": 315,
+      "mean_gradient_rms_before_hartree_per_bohr": 0.004668419179214261,
+      "mean_gradient_rms_after_hartree_per_bohr": 0.004459622900834144,
+      "mean_cartesian_hessian_rms_before_hartree_per_bohr2": null,
+      "mean_cartesian_hessian_rms_after_hartree_per_bohr2": null
+    },
+    "train": {
+      "cases": 11,
+      "mean_gradient_rms_before_hartree_per_bohr": 0.0051130297802097205,
+      "mean_gradient_rms_after_hartree_per_bohr": 0.0027888670326593483,
+      "mean_cartesian_hessian_rms_before_hartree_per_bohr2": 0.015307550297491595,
+      "mean_cartesian_hessian_rms_after_hartree_per_bohr2": 0.006985283339874479
+    },
+    "validation": {
+      "cases": 7,
+      "mean_gradient_rms_before_hartree_per_bohr": 0.00457849563721207,
+      "mean_gradient_rms_after_hartree_per_bohr": 0.0028049953222910448,
+      "mean_cartesian_hessian_rms_before_hartree_per_bohr2": 0.011724034270163664,
+      "mean_cartesian_hessian_rms_after_hartree_per_bohr2": 0.006375260428527397
+    },
+    "external_validation": {
+      "cases": 1,
+      "mean_gradient_rms_before_hartree_per_bohr": 0.0029286490086289515,
+      "mean_gradient_rms_after_hartree_per_bohr": 0.0019970875518225766,
+      "mean_cartesian_hessian_rms_before_hartree_per_bohr2": 0.009370979125561323,
+      "mean_cartesian_hessian_rms_after_hartree_per_bohr2": 0.00509343806215976
+    }
+  },
+  "selection_status": "experimental; optimized bond MAE remains worse than v2",
+  "limitations": [
+    "GFN2 nonlocal terms are unchanged.",
+    "Atomic synthons and local gap are frozen at the reference geometry.",
+    "H,C,N,O neutral singlets only; held-out set is exploratory, not blind."
+  ]
+}

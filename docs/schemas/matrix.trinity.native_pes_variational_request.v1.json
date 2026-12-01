@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Native PES local initial-state request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "required_host",
+    "memory_gib",
+    "cases",
+    "output_directory",
+    "field_identifier",
+    "electronic_state",
+    "scope",
+    "native_field_certificate"
+  ],
+  "properties": {
+    "schema": {
+      "const": "matrix.trinity.native_pes_variational_request.v1"
+    },
+    "required_host": {
+      "type": "string",
+      "minLength": 1
+    },
+    "memory_gib": {
+      "const": 128
+    },
+    "workers": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 128
+    },
+    "scope": {
+      "const": "LOCAL_INITIAL_STATE"
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "grid",
+          "maximum_total_quanta"
+        ],
+        "properties": {
+          "grid": {
+            "type": "string",
+            "minLength": 1
+          },
+          "maximum_total_quanta": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "tolerances": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "energy_cm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "wavefunction_loss": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "outer_box_probability": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "projection_loss": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "grid_residual_cm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "maximum_grid_points": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "maximum_ho_states": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "output_directory": {
+      "type": "string",
+      "minLength": 1
+    },
+    "field_identifier": {
+      "type": "string",
+      "minLength": 1
+    },
+    "electronic_state": {
+      "type": "string",
+      "minLength": 1
+    },
+    "native_field_certificate": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

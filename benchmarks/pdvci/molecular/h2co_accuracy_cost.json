@@ -1,0 +1,119 @@
+{
+  "scope": "12 lowest roots and all upward transitions, including hot lines; identical finite 3003-state field",
+  "candidate_states": 3003,
+  "symmetry_provenance": {
+    "source": "/example/local-workspace/Documents/git/software/nano-MATRIX/benchmarks/trinity_esalci_h2co_gdv/reference_gaussian_h2co.log",
+    "sha256": "6496be95f275d5bdc707fe132a85511d9945342c636ee6782caae8034346cb0e",
+    "parser": "matrix_gaussian.read_gaussian_log_normal_modes",
+    "character_table": "matrix_smith.symmetry_labels.irrep_characters_for_operations",
+    "mode_irreps": [
+      "B1",
+      "B2",
+      "A1",
+      "A1",
+      "A1",
+      "B2"
+    ],
+    "property_irreps": [
+      "B1",
+      "B2",
+      "A1"
+    ],
+    "assignment": "saved reference mode order; no geometry symmetry recalculation"
+  },
+  "assembly_seconds": 9.268185500055552,
+  "full_vci_diagonalization_and_properties_seconds": 1.207071459153667,
+  "criteria": {
+    "band_error_cm": 0.1,
+    "significant_ir_minimum_km_mol": 1.0,
+    "significant_ir_relative_error": 0.001,
+    "weak_ir_absolute_error_km_mol": 0.01
+  },
+  "results": [
+    {
+      "name": "loose",
+      "selected": 480,
+      "seconds": 11.025234958156943,
+      "converged": true,
+      "energy_score_cm": 0.03,
+      "wave_weight": 0.0001,
+      "strength_score_au": 1e-06,
+      "resonance_promotions": 1,
+      "max_band_error_cm": 0.2519319067678225,
+      "max_significant_ir_relative_error": 0.006036387484698066,
+      "max_weak_ir_absolute_error_km_mol": 0.004526565251907644,
+      "passes": false
+    },
+    {
+      "name": "medium",
+      "selected": 842,
+      "seconds": 13.620770542183891,
+      "converged": true,
+      "energy_score_cm": 0.01,
+      "wave_weight": 1e-05,
+      "strength_score_au": 1e-07,
+      "resonance_promotions": 1,
+      "max_band_error_cm": 0.05603578654154262,
+      "max_significant_ir_relative_error": 0.0012515074243399336,
+      "max_weak_ir_absolute_error_km_mol": 0.0006768966077487226,
+      "passes": false
+    },
+    {
+      "name": "tight",
+      "selected": 1236,
+      "seconds": 18.33709212508984,
+      "converged": true,
+      "energy_score_cm": 0.003,
+      "wave_weight": 1e-06,
+      "strength_score_au": 3e-08,
+      "resonance_promotions": 1,
+      "max_band_error_cm": 0.009035936966938607,
+      "max_significant_ir_relative_error": 0.0005756821863321053,
+      "max_weak_ir_absolute_error_km_mol": 0.0002644591420069009,
+      "passes": true
+    }
+  ],
+  "strongest_hot_lines": [
+    {
+      "lower_root": 2,
+      "upper_root": 7,
+      "full_band_cm": 1252.420795384579,
+      "pdvci_band_cm": 1252.424455110382,
+      "full_ir_km_mol": 22.96218915455023,
+      "pdvci_ir_km_mol": 22.963152483516016
+    },
+    {
+      "lower_root": 1,
+      "upper_root": 6,
+      "full_band_cm": 1261.841106012721,
+      "pdvci_band_cm": 1261.8450846874412,
+      "full_ir_km_mol": 13.135179217418088,
+      "pdvci_ir_km_mol": 13.135773703303
+    },
+    {
+      "lower_root": 2,
+      "upper_root": 9,
+      "full_band_cm": 1458.6135667023545,
+      "pdvci_band_cm": 1458.6220787018628,
+      "full_ir_km_mol": 8.971148781877492,
+      "pdvci_ir_km_mol": 8.969900569513555
+    },
+    {
+      "lower_root": 3,
+      "upper_root": 11,
+      "full_band_cm": 1328.4816806190302,
+      "pdvci_band_cm": 1328.4825081154058,
+      "full_ir_km_mol": 8.476092969269452,
+      "pdvci_ir_km_mol": 8.47573369961
+    },
+    {
+      "lower_root": 1,
+      "upper_root": 8,
+      "full_band_cm": 1524.4371496302092,
+      "pdvci_band_cm": 1524.440170199291,
+      "full_ir_km_mol": 8.283777549362041,
+      "pdvci_ir_km_mol": 8.282853546157602
+    }
+  ],
+  "least_expensive_passing": "tight"
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "matrix.lock.native_four_increments_qualification.v1",
+  "implemented": [
+    "correlated experimental and QM Gaussian blocks; scaled-Jacobian SVD covariance",
+    "native unresolved centroids with analytic dipole/eigenvector/intensity response and optional temperature",
+    "moving K contraction response with finite-group closure, including non-Abelian actions",
+    "joint native Fourier/DVR isotope fitting with shared physical targets and mass-specific metrics"
+  ],
+  "regression": {
+    "report": "lock_native_measurements_joint_fit_tests_20261019.json",
+    "result": "307 passed",
+    "wall_seconds": 27.065191665897146
+  },
+  "production_replay": {
+    "report": "lock_native_four_increments_replay_20261019.json",
+    "observations": 885,
+    "maximum_frequency_change_Hz": 0.0,
+    "converged": true
+  },
+  "verification_limits": [
+    "New blend and joint-PES algorithms qualified against synthetic known parameters and independent eigensolutions; no new experimental accuracy claim.",
+    "Degenerate contraction boundaries, split unresolved multiplets and failed Sternheimer responses are rejected.",
+    "General LAM physical tensors are not automatically identified with effective A/B/C constants for MORPHEUS."
+  ],
+  "entry_points": [
+    "matrix lock fit-lam",
+    "matrix lock fit-global",
+    "matrix_rovib.fit_global_lam_spectra",
+    "matrix_rovib.fit_isotopologue_tunneling_results"
+  ],
+  "documentation": "docs/LOCK_native_measurements_and_joint_fit.md",
+  "static_check": "ruff check --select F passed; git diff --check passed"
+}

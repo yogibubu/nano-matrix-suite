@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "$id": "matrix.lock.qc_campaign.v1",
+  "required": [
+    "schema",
+    "configuration_sha256",
+    "configuration",
+    "rounds",
+    "acquired_ids",
+    "status"
+  ],
+  "properties": {
+    "schema": {
+      "const": "matrix.lock.qc_campaign.v1"
+    },
+    "configuration_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "configuration": {
+      "type": "object"
+    },
+    "rounds": {
+      "type": "array"
+    },
+    "acquired_ids": {
+      "type": "array",
+      "uniqueItems": true
+    },
+    "status": {
+      "enum": [
+        "initial",
+        "awaiting_QC",
+        "fit_not_qualified",
+        "target_reached",
+        "budget_exhausted",
+        "no_informative_candidates"
+      ]
+    }
+  }
+}

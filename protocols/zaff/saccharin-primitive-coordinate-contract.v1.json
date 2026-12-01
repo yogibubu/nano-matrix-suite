@@ -1,0 +1,36 @@
+{
+  "schema": "matrix.zaff.saccharin_primitive_coordinate_contract.v1",
+  "molecule": "saccharin",
+  "reference_geometry": "/example/local-workspace/Desktop/saccharin/saccharin_ppcs2_final.xyzin",
+  "indexing": "one_based",
+  "source_of_truth": "primitive_internal_coordinates",
+  "sonic_coordinates": "derived_later",
+  "rules": {
+    "stretches": "all covalent bonds",
+    "valence_angles": "all unordered neighbour pairs at every centre",
+    "soop": "three per tricoordinate centre; one moving neighbour out of the plane of the other two neighbours and the centre",
+    "tetracoordinate_centres": "valence angles only; no SOOP",
+    "dihedrals": "only proper dihedrals with an exocyclic central bond",
+    "endocyclic_dihedrals": "forbidden",
+    "ring_coordinates": "generated as combinations of the redundant local pool"
+  },
+  "topology": {
+    "bond_count": 18,
+    "angle_count": 30,
+    "tricoordinate_centres": [1, 2, 3, 4, 5, 6, 12, 16],
+    "tetracoordinate_centres": [13],
+    "soop_count": 24,
+    "endocyclic_dihedral_count": 0,
+    "exocyclic_dihedral_count": 0,
+    "primitive_count_before_rank_reduction": 72
+  },
+  "fit_policy": {
+    "hessian_geometry": "MP2/def2-TZVP optimized geometry",
+    "subtract_before_fit": ["electrostatics", "van_der_Waals"],
+    "first_stage": "diagonal ZAFF terms only",
+    "second_stage": "minimum necessary off-diagonal terms",
+    "stationarity_geometry": "PPCS2",
+    "stationarity_updates": ["r0", "theta0", "other equilibrium values"],
+    "stationarity_frozen": ["force constants", "exponents", "functional-shape parameters"]
+  }
+}

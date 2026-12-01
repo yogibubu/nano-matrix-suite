@@ -1,0 +1,40 @@
+{
+  "schema": "matrix.kinetics.master_equation.request.v1",
+  "mode": "numerical_diagnostic",
+  "energy_reference": "synthetic separated reactants",
+  "temperatures_K": [200.0, 300.0, 500.0],
+  "pressures_Pa": [0.0, 1.0, 1000.0, 101325.0],
+  "wells": [
+    {
+      "well": "complex",
+      "energy_cm": [-50.0, 50.0, 150.0],
+      "width_cm": [100.0, 100.0, 100.0],
+      "log_counts": [0.6931471805599453, 1.3862943611198906, 2.0794415416798357],
+      "included_sectors": ["SAM", "LAM", "rotation"]
+    }
+  ],
+  "capture": {
+    "well": "complex",
+    "crp": [0.0, 1e-12, 2e-12],
+    "reactant_log_partition_per_cm3": [35.0, 36.0, 38.0],
+    "partition_energy_reference": "synthetic separated reactants"
+  },
+  "product_channels": [
+    {"well": "complex", "name": "product_1", "crp": [1e-13, 1e-12, 3e-12]},
+    {"well": "complex", "name": "product_2", "crp": [2e-13, 2e-12, 1e-12]}
+  ],
+  "bath_gases": [{"name": "N2", "mass_amu": 28.0, "mole_fraction": 1.0}],
+  "well_bath_parameters": {
+    "complex": {
+      "N2": {
+        "well_mass_amu": 49.0,
+        "collision_diameter_angstrom": 4.0,
+        "alpha_300_cm": 200.0,
+        "alpha_exponent": 0.85
+      }
+    }
+  },
+  "provenance": {
+    "scope": "Synthetic software example only; no molecular rates or physical capture parameters are claimed."
+  }
+}

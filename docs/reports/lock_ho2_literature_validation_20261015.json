@@ -1,0 +1,176 @@
+{
+  "schema": "matrix.lock.literature_validation_result.v1",
+  "molecule": "HO2",
+  "electronic_state": "X 2A''",
+  "reference": {
+    "authors": [
+      "K. V. Chance",
+      "K. Park",
+      "K. M. Evenson",
+      "L. R. Zink",
+      "F. Stroh"
+    ],
+    "title": "Far-Infrared Spectrum of HO2",
+    "journal": "Journal of Molecular Spectroscopy",
+    "volume": 172,
+    "pages": "407-420",
+    "year": 1995,
+    "doi": "10.1006/jmsp.1995.1188",
+    "source_url": "https://tf.nist.gov/general/pdf/1105.pdf",
+    "tables": [
+      "I",
+      "II"
+    ]
+  },
+  "fixture": "tests/fixtures/lock/ho2_chance_1995.json",
+  "calculation": {
+    "method": "direct prediction from published fitted constants",
+    "fitted_by_lock": false,
+    "assembly_backends": [
+      "lock-cpp-spin"
+    ],
+    "diagonalizer_backends": [
+      "numpy"
+    ],
+    "maximum_hermiticity_error_MHz": 0.0,
+    "maximum_scaled_residual": 3.8123543735023544e-16
+  },
+  "comparisons": [
+    {
+      "lower": {
+        "N": 0,
+        "two_J": 1,
+        "two_F": 0,
+        "Ka": 0,
+        "Kc": 0
+      },
+      "upper": {
+        "N": 1,
+        "two_J": 3,
+        "two_F": 2,
+        "Ka": 0,
+        "Kc": 1
+      },
+      "observed_MHz": 65070.85,
+      "uncertainty_MHz": 0.08,
+      "calculated_MHz": 65070.90256110451,
+      "calculated_minus_observed_MHz": 0.05256110450864071,
+      "relative_intensity": 33.19458393431272
+    },
+    {
+      "lower": {
+        "N": 0,
+        "two_J": 1,
+        "two_F": 2,
+        "Ka": 0,
+        "Kc": 0
+      },
+      "upper": {
+        "N": 1,
+        "two_J": 3,
+        "two_F": 4,
+        "Ka": 0,
+        "Kc": 1
+      },
+      "observed_MHz": 65081.82,
+      "uncertainty_MHz": 0.04,
+      "calculated_MHz": 65081.83614130007,
+      "calculated_minus_observed_MHz": 0.016141300067829434,
+      "relative_intensity": 88.88888888888869
+    },
+    {
+      "lower": {
+        "N": 0,
+        "two_J": 1,
+        "two_F": 2,
+        "Ka": 0,
+        "Kc": 0
+      },
+      "upper": {
+        "N": 1,
+        "two_J": 3,
+        "two_F": 2,
+        "Ka": 0,
+        "Kc": 1
+      },
+      "observed_MHz": 65098.44,
+      "uncertainty_MHz": 0.09,
+      "calculated_MHz": 65098.430561104506,
+      "calculated_minus_observed_MHz": -0.009438895496714395,
+      "relative_intensity": 20.13874935916065
+    },
+    {
+      "lower": {
+        "N": 0,
+        "two_J": 1,
+        "two_F": 0,
+        "Ka": 0,
+        "Kc": 0
+      },
+      "upper": {
+        "N": 1,
+        "two_J": 1,
+        "two_F": 2,
+        "Ka": 0,
+        "Kc": 1
+      },
+      "observed_MHz": 65373.03,
+      "uncertainty_MHz": 0.1,
+      "calculated_MHz": 65373.05437801015,
+      "calculated_minus_observed_MHz": 0.024378010151849594,
+      "relative_intensity": 20.13874905264692
+    },
+    {
+      "lower": {
+        "N": 0,
+        "two_J": 1,
+        "two_F": 2,
+        "Ka": 0,
+        "Kc": 0
+      },
+      "upper": {
+        "N": 1,
+        "two_J": 1,
+        "two_F": 0,
+        "Ka": 0,
+        "Kc": 1
+      },
+      "observed_MHz": 65396.15,
+      "uncertainty_MHz": 0.1,
+      "calculated_MHz": 65396.31091363653,
+      "calculated_minus_observed_MHz": 0.16091363652958535,
+      "relative_intensity": 17.777777352998186
+    },
+    {
+      "lower": {
+        "N": 0,
+        "two_J": 1,
+        "two_F": 2,
+        "Ka": 0,
+        "Kc": 0
+      },
+      "upper": {
+        "N": 1,
+        "two_J": 1,
+        "two_F": 2,
+        "Ka": 0,
+        "Kc": 1
+      },
+      "observed_MHz": 65400.63,
+      "uncertainty_MHz": 0.1,
+      "calculated_MHz": 65400.58237801015,
+      "calculated_minus_observed_MHz": -0.04762198984826682,
+      "relative_intensity": 33.19458335294616
+    }
+  ],
+  "metrics": {
+    "line_count": 6,
+    "rms_residual_MHz": 0.07287848761293632,
+    "maximum_absolute_residual_MHz": 0.16091363652958535
+  },
+  "acceptance": {
+    "rms_residual_MHz_max": 0.1,
+    "maximum_absolute_residual_MHz_max": 0.2
+  },
+  "passed": true
+}

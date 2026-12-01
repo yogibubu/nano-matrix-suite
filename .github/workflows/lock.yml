@@ -1,0 +1,250 @@
+name: LOCK
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 3 * * 0"
+  pull_request:
+    paths:
+      - ".github/workflows/lock.yml"
+      - "docs/manuals/LOCK_USER_GUIDE.md"
+      - "docs/schemas/matrix.lock.*"
+      - "docs/releases/lock-*"
+      - "docs/reports/LOCK_RELEASE_CANDIDATE_*"
+      - "docs/reports/lock_belgi_2mf_ram_k_global_fit_observed_20261015.json.gz"
+      - "examples/lock/**"
+      - "packages/matrix-cli/src/matrix_cli/commands/spectroscopy.py"
+      - "packages/matrix-cli/src/matrix_cli/parsers/spectroscopy.py"
+      - "packages/matrix-dvr/**"
+      - "packages/matrix-rovib/**"
+      - "packages/matrix-trinity/**"
+      - "packages/matrix-gui/src/matrix_gui/keymaker_tool_runner.py"
+      - "packages/matrix-gui/src/matrix_gui/actions.py"
+      - "packages/matrix-gui/src/matrix_gui/windows.py"
+      - "packages/matrix-gui/src/matrix_gui/__init__.py"
+      - "tests/fixtures/lock/**"
+      - "tests/test_matrix_lock.py"
+      - "tests/test_matrix_lock_spin_hyperfine.py"
+      - "tests/test_matrix_lock_spectral_fit.py"
+      - "tests/test_matrix_lock*.py"
+      - "tools/validation/validate_lock_*.py"
+      - "tools/validation/benchmark_lock_calpgm_runtime.py"
+      - "tools/validation/benchmark_lock_calpgm_scaling.py"
+      - "tools/audit/check_lock_native_parity.py"
+      - "tests/test_matrix_cli.py"
+      - "tools/examples/run_lock_zenodo_workflows.py"
+      - "tools/validation/validate_lock_zenodo.py"
+      - "tools/validation/fit_lock_ho2.py"
+      - "tools/validation/validate_lock_fit_suite.py"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/lock.yml"
+      - "docs/manuals/LOCK_USER_GUIDE.md"
+      - "docs/schemas/matrix.lock.*"
+      - "docs/releases/lock-*"
+      - "docs/reports/LOCK_RELEASE_CANDIDATE_*"
+      - "docs/reports/lock_belgi_2mf_ram_k_global_fit_observed_20261015.json.gz"
+      - "examples/lock/**"
+      - "packages/matrix-cli/src/matrix_cli/commands/spectroscopy.py"
+      - "packages/matrix-cli/src/matrix_cli/parsers/spectroscopy.py"
+      - "packages/matrix-dvr/**"
+      - "packages/matrix-rovib/**"
+      - "packages/matrix-trinity/**"
+      - "packages/matrix-gui/src/matrix_gui/keymaker_tool_runner.py"
+      - "packages/matrix-gui/src/matrix_gui/actions.py"
+      - "packages/matrix-gui/src/matrix_gui/windows.py"
+      - "packages/matrix-gui/src/matrix_gui/__init__.py"
+      - "tests/fixtures/lock/**"
+      - "tests/test_matrix_lock.py"
+      - "tests/test_matrix_lock_spin_hyperfine.py"
+      - "tests/test_matrix_lock_spectral_fit.py"
+      - "tests/test_matrix_lock*.py"
+      - "tools/validation/validate_lock_*.py"
+      - "tools/validation/benchmark_lock_calpgm_runtime.py"
+      - "tools/validation/benchmark_lock_calpgm_scaling.py"
+      - "tools/audit/check_lock_native_parity.py"
+      - "tests/test_matrix_cli.py"
+      - "tools/validation/validate_lock_zenodo.py"
+      - "tools/validation/fit_lock_ho2.py"
+      - "tools/validation/validate_lock_fit_suite.py"
+
+jobs:
+  native-parity:
+    name: Native parity / ${{ matrix.os }} / Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-15]
+        python: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - name: Build LOCK and compare native kernels with Python
+        shell: bash
+        run: |
+          source scripts/matrix_env.sh
+          matrix-set
+          matrix-install-runtime-deps
+          python -m pip install --no-deps -e packages/matrix-rovib
+          python tools/audit/check_lock_native_parity.py
+
+  native-lock:
+    name: ${{ matrix.os }} / Python 3.12
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-15]
+    env:
+      MATRIX_VENV: ${{ github.workspace }}/.venv-lock
+      MPLBACKEND: Agg
+
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install MATRIX source and compile LOCK
+        shell: bash
+        run: |
+          source scripts/matrix_env.sh
+          matrix-set
+          matrix-install-runtime-deps
+          python -m pip install --no-deps \
+            -e packages/matrix-rovib \
+            -e packages/matrix-cli
+      - name: Build installable LOCK wheel
+        shell: bash
+        run: |
+          source scripts/matrix_env.sh
+          matrix-set
+          python -m pip wheel --no-deps packages/matrix-rovib -w /tmp/lock-wheel
+          wheel_path=$(find /tmp/lock-wheel -name 'matrix_rovib-*.whl' -print -quit)
+          python - "$wheel_path" <<'PY'
+          import sys
+          from zipfile import ZipFile
+          with ZipFile(sys.argv[1]) as wheel:
+              native = [name for name in wheel.namelist() if "_lock_native" in name]
+          if not any(name.endswith((".so", ".pyd")) for name in native):
+              raise SystemExit("LOCK wheel does not contain a compiled extension")
+          PY
+      - name: Verify native extension and public names
+        shell: bash
+        run: |
+          source scripts/matrix_env.sh
+          matrix-set
+          python - <<'PY'
+          from matrix_rovib import lock_native_available
+          if not lock_native_available():
+              raise SystemExit("compiled LOCK extension is unavailable")
+          PY
+          matrix lock --help > /tmp/lock-help.txt
+          matrix lock tunneling esalc-scan --help > /tmp/lock-esalc-help.txt
+          if grep -Eiq 'sonic|wms' /tmp/lock-help.txt /tmp/lock-esalc-help.txt; then
+            echo "legacy naming leaked into the public LOCK command" >&2
+            exit 1
+          fi
+      - name: Test and validate LOCK
+        shell: bash
+        run: |
+          source scripts/matrix_env.sh
+          matrix-set
+          python -m pytest -q tests/test_matrix_lock*.py
+          python -m pytest -q tests/test_matrix_cli.py -k lock
+          python -m pytest -q tests/test_matrix_gui.py -k spectroscopy_and_state_counting
+          python tools/validation/validate_lock_zenodo.py \
+            --out /tmp/lock-zenodo-validation.json
+          python tools/validation/fit_lock_ho2.py \
+            --output /tmp/lock-ho2-fit.json --check
+          python tools/validation/validate_lock_fit_suite.py \
+            --output /tmp/lock-fit-suite.json --check
+          python tools/validation/validate_lock_qualification_suite2.py \
+            --output /tmp/lock-qualification-suite2.json --check
+          python tools/validation/validate_lock_literature_regimes.py \
+            --output /tmp/lock-literature-regimes.json --check
+          python tools/validation/validate_lock_qm_predicates.py \
+            --out /tmp/lock-qm-predicates.json --check
+          python tools/validation/validate_lock_ram_k.py \
+            --output /tmp/lock-ram-k-quick.json --check
+          python examples/lock/multi_lam_spin/run.py \
+            --out /tmp/lock-multi-lam-spin.json
+          python tools/validation/validate_lock_scientific_suite3.py \
+            --output /tmp/lock-scientific-suite3.json --check
+          python tools/validation/validate_lock_scientific_suite4.py \
+            --out /tmp/lock-scientific-suite4.json --check
+          python tools/validation/validate_lock_fad_multidimensional.py --portable \
+            --out /tmp/lock-fad-multidimensional.json --check
+          python tools/validation/qualify_lock_predictive_uncertainty.py \
+            --out /tmp/lock-predictive-uncertainty.json --check
+          python tools/validation/benchmark_lock_confined_metric.py \
+            --out /tmp/lock-confined-metric-benchmark.json --check
+          python tools/validation/validate_lock_ch3sh_overlap_tracking.py \
+            --j-values 7,8,9 --out /tmp/lock-ch3sh-overlap.json --check
+          python tools/validation/validate_lock_2mf_overlap_tracking.py \
+            --j-values 18,19,20 --out /tmp/lock-2mf-overlap.json --check
+          python tools/validation/decide_lock_overlap_refinement.py \
+            --out /tmp/lock-overlap-refinement-decision.json --check
+          python tools/validation/validate_lock_calpgm_general.py \
+            --out /tmp/lock-calpgm-general.json --check
+          python tools/validation/benchmark_lock_calpgm_runtime.py \
+            --out /tmp/lock-calpgm-runtime.json --check
+          python tools/validation/benchmark_lock_calpgm_scaling.py \
+            --F-values 0,8,12,16 --out /tmp/lock-calpgm-scaling.json --check
+          python tools/validation/validate_lock_ch3o_spcat_intensity.py \
+            --out /tmp/lock-ch3o-spcat-intensity.json --check
+          python tools/validation/freeze_lock_release_candidate.py --publication --check
+      - name: Full native CH3O fit qualification
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        shell: bash
+        run: |
+          source scripts/matrix_env.sh
+          matrix-set
+          python tools/validation/validate_lock_ch3o_native_fit.py \
+            --out /tmp/lock-ch3o-native-fit.json --check
+      - name: Full J=70 RAM qualification
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        shell: bash
+        run: |
+          source scripts/matrix_env.sh
+          matrix-set
+          python tools/validation/validate_lock_ram_k.py \
+            --full --workers 4 --output /tmp/lock-ram-k-full.json --check
+      - name: Preserve LOCK validation report
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: lock-validation-${{ matrix.os }}-python-3.12
+          path: |
+            /tmp/lock-zenodo-validation.json
+            /tmp/lock-ho2-fit.json
+            /tmp/lock-fit-suite.json
+            /tmp/lock-qualification-suite2.json
+            /tmp/lock-literature-regimes.json
+            /tmp/lock-ram-k-quick.json
+            /tmp/lock-ram-k-full.json
+            /tmp/lock-multi-lam-spin.json
+            /tmp/lock-scientific-suite3.json
+            /tmp/lock-scientific-suite4.json
+            /tmp/lock-fad-multidimensional.json
+            /tmp/lock-predictive-uncertainty.json
+            /tmp/lock-confined-metric-benchmark.json
+            /tmp/lock-ch3sh-overlap.json
+            /tmp/lock-2mf-overlap.json
+            /tmp/lock-overlap-refinement-decision.json
+            /tmp/lock-calpgm-general.json
+            /tmp/lock-calpgm-runtime.json
+            /tmp/lock-calpgm-scaling.json
+            /tmp/lock-ch3o-spcat-intensity.json
+            /tmp/lock-ch3o-native-fit.json
+            /tmp/lock-wheel/*.whl
+            docs/releases/lock-0.1.0rc8-manifest.json
+            docs/releases/lock-publication-source-manifest.json
+          if-no-files-found: warn

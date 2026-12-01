@@ -1,0 +1,270 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{cmap}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{listings}
+
+\hypersetup{hidelinks,pdftitle={ORACLE 0.1.0rc8 Manual},pdfauthor={MATRIX}}
+\definecolor{MatrixBlue}{HTML}{245C73}
+\definecolor{MatrixSlate}{HTML}{4A5561}
+\definecolor{MatrixBg}{HTML}{F7F8F6}
+\emergencystretch=2em
+\lstdefinestyle{matrix}{basicstyle=\ttfamily\small,breaklines=true,
+  columns=fullflexible,keepspaces=true,frame=single,
+  rulecolor=\color{MatrixSlate!45},backgroundcolor=\color{MatrixBg}}
+\newcommand{\matrixcode}{\texttt{MATRIX}}
+\newcommand{\oracle}{\texttt{ORACLE}}
+\newcommand{\xyzin}{\texttt{xyzin}}
+
+\title{\textbf{ORACLE 0.1.0rc8 Manual}\\
+\large Continuous molecular perception and redundant primitive coordinates in MATRIX}
+\author{MATRIX Documentation}
+\date{18 July 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\oracle{} is the molecular-perception layer of \matrixcode{}.  It imports a
+structure and freezes topology, fragments, pseudo-bonds, rings, aromaticity,
+orientation-covariant symmetry, continuous atom and bond descriptors, synthons,
+atom classes, redundant primitive internal coordinates and their Wilson B
+matrix.  This manual defines the release-candidate workflow, its reproducibility
+contract and its boundary with SMITH, LINK, MORPHEUS, ARCHITECT and TRINITY.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Scientific and software boundary}
+
+\oracle{} owns molecular import and normalization, continuous and discrete
+topology, fragments and pseudo-bonds, rings and aromaticity, point-group
+perception and threshold-controlled Cartesian symmetrization, continuous
+$\sigma$, $\pi$ and $\pi$--$\pi$ descriptors, effective atomic numbers,
+synthons and atom classes, redundant primitive coordinates and the Wilson B
+matrix.  It also owns structural improvement in the perceived primitive state.
+The current posterior L1-to-PL1 correction is one calibrated application of
+that general operation, rather than the definition of ORACLE's scope.
+
+The downstream ownership is intentionally separate:
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Capability & Owner \\
+\midrule
+Nonredundant locally symmetry-adapted SONIC & SMITH \\
+Geometry optimization, scans and external paths & LINK \\
+Symmetry use in vibrational analysis & MORPHEUS \\
+Hessian reduction, coupling selection and ZAFF & ARCHITECT \\
+Multilevel derivatives and vibrational treatments & TRINITY \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The machine-readable boundary is \nolinkurl{matrix.oracle.scope.v2}.  It is
+returned by \nolinkurl{oracle_scope_contract()} and embedded in every complete
+JSON report.
+There is no ORACLE force-field entry point or compatibility model:
+ARCHITECT is the sole constructor and serializer of ZAFF force fields.
+
+\section{Installation without machine-specific paths}
+
+The installer chooses every runtime path.  No directory from the development
+machine is compiled into the package.
+
+\begin{lstlisting}[style=matrix,language=bash]
+python3.11 -m venv /path/to/oracle-venv
+source /path/to/oracle-venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install --find-links /path/to/release/wheels matrix-oracle
+cp /path/to/release/oracle.example.toml /path/to/oracle.toml
+export ORACLE_CONFIG=/path/to/oracle.toml
+oracle doctor
+\end{lstlisting}
+
+Set \texttt{data\_dir}, \texttt{cache\_dir} and \texttt{work\_dir} in the TOML
+file.  The environment variables \texttt{ORACLE\_DATA\_DIR},
+\texttt{ORACLE\_CACHE\_DIR} and \texttt{ORACLE\_WORK\_DIR} override it.
+
+\section{One complete perception}
+
+\begin{lstlisting}[style=matrix,language=bash]
+oracle examples /path/to/examples
+oracle analyze /path/to/examples/benzene.xyz \
+  -o benzene.xyzin \
+  --report benzene.oracle.json \
+  --human-report benzene.oracle.txt \
+  --snapshot benzene.topology.json
+\end{lstlisting}
+
+The \xyzin{} file is the primary exchange state.  The JSON report is the
+versioned machine contract and the text report is intended for human audit.  A
+report can be regenerated from an existing frozen state without repeating
+perception or changing coordinates:
+
+\begin{lstlisting}[style=matrix,language=bash]
+oracle report benzene.xyzin \
+  --human-output benzene.oracle.txt \
+  --json-output benzene.oracle.json
+\end{lstlisting}
+
+\subsection{Accepted inputs}
+
+Built-in readers accept XYZ or extensionless XYZ, enriched XYZ/\xyzin{}, MDL
+MOL/SDF, MOL2 and Z matrices.  Optional adapters accept SMILES, Gaussian input,
+log and formatted checkpoint files, and Molpro, MRCC and ORCA output.  Run
+\texttt{oracle formats} on the installed environment for the authoritative
+list and optional dependency status.
+
+SMILES input is hydrogen-completed before perception.  The desktop view shows
+these explicit hydrogens, so the two-dimensional depiction and the saved
+three-dimensional state describe the same atom list.
+
+\section{The frozen enriched state}
+
+\begin{longtable}{p{0.29\linewidth}p{0.63\linewidth}}
+\toprule
+Section & Meaning \\
+\midrule
+\endhead
+\texttt{\#BASIC} & normalized atom list and Cartesian geometry \\
+\texttt{\#SYMMETRY} & point group, operations, permutations, thresholds and projection residuals \\
+\texttt{\#TOPOLOGY} & bonds, fragments, pseudo-bonds, rings, aromaticity and bond-order components \\
+\texttt{\#SYNTHONS} & $Z_{\rm eff}$, charge, covalency, delocalization, strain and $\sigma/\pi/\pi$--$\pi$ indices \\
+\texttt{\#PRIMITIVES} & ordered redundant PIC, reference values, analytic B contract, rank and fingerprints \\
+\texttt{\#VALIDATION} & schema, consistency and numerical validation result \\
+\bottomrule
+\end{longtable}
+
+Consumers read these sections instead of independently reperceiving equivalent
+information.  This rule is essential for identical ORACLE--SMITH--LINK--
+MORPHEUS--TRINITY semantics.
+
+\section{Symmetry, thresholds and covariance}
+
+Distance and relative-inertia thresholds are explicit inputs and are recorded
+with the result.  In degenerate inertia subspaces the algorithm constructs a
+canonical molecular frame from molecular invariants rather than accepting the
+arbitrary eigenvectors returned by a diagonalizer.  Rigidly rotating or
+translating the input therefore preserves the perceived group, permutations,
+topology and descriptor contract up to the stored numerical tolerance.
+
+For a nearly symmetric structure, \oracle{} can project the Cartesian geometry
+onto the selected group and records maximum and RMS displacements.  In scans or
+PES exploration the group is identified anew at every point.  SONIC coordinates
+remain locally adapted and are not globally symmetrized unless a retained
+minimum group is explicitly requested by the scan definition.
+
+\section{Continuous perception and primitive coordinates}
+
+Bond information is retained as one total bond order and its continuous
+$\sigma$, $\pi$ and $\pi$--$\pi$ components.  With a complete QM observation
+ORACLE uses CM5 charges and Mayer orders; otherwise it uses the
+electronegativity and Pauling estimates.  These are two data-availability
+levels of one model, selected as a pair rather than alternative synthon
+definitions.  Unless both QM vectors are complete, the entire state uses the
+geometric level; the smooth graph-connectivity weight is never exported as a
+second bond order.  Atom descriptors vary
+continuously with geometry and feed synthon signatures and thresholded atom
+classes.  A topology change triggers a fresh ORACLE perception; continuous
+descriptors reduce discontinuities in the downstream typing decision.
+
+The same uniqueness applies to structural improvement.  The posterior CV
+correction always uses the radius-aware period-line Gaussian calibration;
+there is no alternate amplitude model in the Python API, CLI or GUI.  Radius
+tables used by continuous descriptors and by the UFF non-bonded potential are
+accessed through distinct purpose-specific functions rather than through a
+scientific-model selector.
+
+Primitive coordinates include all covalent stretches, ordinary or linear
+valence bends, out-of-plane coordinates for trigonal centers, torsions,
+ring-special coordinates and interfragment pseudo-bonds.  Out-of-plane
+coordinates are native; conversion to a Gaussian improper torsion is performed
+only by a requested Gaussian compatibility writer.  ORACLE never removes a
+ring-special coordinate merely in favour of exocyclic angles.
+
+The report prints every primitive identifier, kind, defining atoms, mode and
+reference value, together with B-matrix dimensions, rank and SHA256 fingerprint.
+
+\section{Parallel perception}
+
+Independent molecular perceptions can use process parallelism.  A manifest
+uses schema \texttt{matrix.oracle.batch.v1}; relative paths are resolved from
+the manifest directory.
+
+\begin{lstlisting}[style=matrix]
+{
+  "schema": "matrix.oracle.batch.v1",
+  "requests": [
+    {"source": "inputs/water.xyz", "output": "states/water.xyzin"},
+    {"source": "inputs/benzene.xyz", "output": "states/benzene.xyzin"}
+  ]
+}
+\end{lstlisting}
+
+\begin{lstlisting}[style=matrix,language=bash]
+oracle batch oracle-batch.json --workers 0
+\end{lstlisting}
+
+Zero selects the smaller of the structure count and available logical CPUs.
+Output files must be distinct.  Results preserve manifest order regardless of
+worker completion order.
+
+\section{Structural improvement in primitive space}
+
+The current reference implementation realizes structural improvement as an
+L1-to-PL1 posterior correction.  Core--valence (CV) is a transversal layer available at every valence rung.
+BL1 conjugation and calibrated PL1 selected-pair corrections are attached only
+to L1.  ORACLE currently parameterizes the O--H$\cdots$O(H) class and perceives
+other N/O/P/S contacts without applying unvalidated parameters.  Interfragment
+contacts use the same pseudo-bond primitives as intramolecular contacts.
+
+\begin{lstlisting}[style=matrix,language=bash]
+oracle refine-l1 molecule-l1.xyzin -o molecule-pl1.xyzin
+\end{lstlisting}
+
+The source and destination must differ.  The corrected geometry is perceived
+again, so topology, symmetry, synthons and PIC fingerprints all refer to the
+output geometry.  The refinement section records enabled layers, target count,
+iterations and final back-transformation residual.
+
+LINK can instead add a smooth exponential CV energy and its analytic gradient
+and Hessian while optimizing.  That runtime term is not the posterior ORACLE
+geometry transformer.
+
+\section{Desktop workflow}
+
+\begin{lstlisting}[style=matrix,language=bash]
+matrix gui ORACLE molecule.xyzin
+\end{lstlisting}
+
+The window imports files or typed SMILES, shows the explicit-hydrogen 2D
+structure, opens Avogadro for 3D editing or force-field optimization, imports a
+saved geometry and repeats perception.  Separate tables expose bonds, rings,
+synthons and primitive coordinates.  \textbf{Complete ORACLE report} writes
+both human and JSON contracts.  The Structural improvement tab provides the
+current L1-to-PL1 controls and an explicit ARCHITECT/ZAFF hand-off when a
+Cartesian Hessian is available.
+
+\section{Publication and release checklist}
+
+Before distributing a result, verify:
+\begin{enumerate}
+  \item \texttt{oracle doctor} passes in a clean environment;
+  \item \texttt{\#VALIDATION} is PASS or an understood WARN;
+  \item the human report has been inspected for topology, rings, symmetry,
+        descriptors, atom classes and primitive definitions;
+  \item orientation-covariance and threshold-continuity tests pass;
+  \item SMITH, LINK and MORPHEUS consume the same frozen state;
+  \item the published version, source commit and thresholds are recorded.
+\end{enumerate}
+
+\end{document}

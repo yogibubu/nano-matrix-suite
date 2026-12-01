@@ -1,0 +1,188 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.structure_pes_fit.v1",
+  "type": "object",
+  "required": [
+    "schema",
+    "datasets",
+    "variables"
+  ],
+  "properties": {
+    "schema": {
+      "const": "matrix.lock.structure_pes_fit.v1"
+    },
+    "datasets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "system",
+          "request"
+        ],
+        "properties": {
+          "system": {
+            "type": "string"
+          },
+          "request": {
+            "type": "object",
+            "required": [
+              "observations"
+            ]
+          }
+        }
+      }
+    },
+    "variables": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "kind",
+          "initial",
+          "scale"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "structure",
+              "pes"
+            ]
+          },
+          "initial": {
+            "type": "number"
+          },
+          "scale": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "lower": {
+            "type": "number"
+          },
+          "upper": {
+            "type": "number"
+          },
+          "prior": {
+            "type": "object",
+            "required": [
+              "value",
+              "sigma"
+            ],
+            "properties": {
+              "value": {
+                "type": "number"
+              },
+              "sigma": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "predicates": {
+      "type": "array"
+    },
+    "predicate_covariance": {
+      "type": "array"
+    },
+    "prior_covariance": {
+      "type": "array"
+    },
+    "covariance_MHz2": {
+      "type": "array"
+    },
+    "options": {
+      "type": "object",
+      "properties": {
+        "jacobian": {
+          "enum": [
+            "auto",
+            "analytic",
+            "numerical"
+          ]
+        },
+        "numerical_accuracy": {
+          "type": "object"
+        },
+        "nonlinear_uncertainty": {
+          "type": "object"
+        },
+        "max_nfev": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "parameter_selection": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "enum": [
+                "report",
+                "refit"
+              ]
+            },
+            "source": {
+              "enum": [
+                "experimental",
+                "augmented"
+              ]
+            },
+            "rcond": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "exclusiveMaximum": 1
+            },
+            "minimum_singular_value": {
+              "type": "number",
+              "minimum": 0
+            },
+            "verify_nonlinear": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        },
+        "return_spectral_sensitivities": {
+          "type": "boolean"
+        },
+        "execution_budget": {
+          "type": "object",
+          "properties": {
+            "workers": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "memory_budget_bytes": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "shared_resident_bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "cache_budget_bytes": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "producer": {
+      "type": [
+        "object",
+        "string"
+      ]
+    },
+    "qm_information_sources": {
+      "type": "object"
+    }
+  }
+}

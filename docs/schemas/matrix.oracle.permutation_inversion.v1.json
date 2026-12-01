@@ -1,0 +1,214 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "scope",
+    "data"
+  ],
+  "properties": {
+    "schema": {
+      "const": "matrix.oracle.permutation_inversion.v1"
+    },
+    "scope": {
+      "enum": [
+        "KINEMATIC_RIGID_CYCLIC_BRIDGE_ROTORS",
+        "KINEMATIC_SCAN_CERTIFIED_BRIDGE_ROTORS",
+        "KINEMATIC_SCAN_CERTIFIED_CONFINED_PATH",
+        "KINEMATIC_POINT_OPERATIONS",
+        "KINEMATIC_GEOMETRY_GRID_COMPLETE"
+      ]
+    },
+    "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "atoms",
+        "nuclear_labels",
+        "geometry_sha256",
+        "point_group",
+        "generators",
+        "generator_sources",
+        "operations",
+        "words",
+        "rotors",
+        "rotor_diagnostics",
+        "tolerance_angstrom"
+      ],
+      "properties": {
+        "atoms": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "nuclear_labels": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "geometry_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "point_group": {
+          "type": "string"
+        },
+        "generators": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/operation"
+          }
+        },
+        "generator_sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "operations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/operation"
+          }
+        },
+        "words": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "rotors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "axis",
+              "top_atoms",
+              "order",
+              "operation",
+              "maximum_deviation_angstrom"
+            ],
+            "properties": {
+              "axis": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "minItems": 2,
+                "maxItems": 2,
+                "uniqueItems": true
+              },
+              "top_atoms": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              },
+              "order": {
+                "type": "integer",
+                "minimum": 2
+              },
+              "operation": {
+                "$ref": "#/$defs/operation"
+              },
+              "maximum_deviation_angstrom": {
+                "type": "number",
+                "minimum": 0
+              },
+              "certification": {
+                "enum": [
+                  "rigid_geometry",
+                  "scan_translation"
+                ]
+              },
+              "scan_sha256": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            }
+          }
+        },
+        "rotor_diagnostics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tolerance_angstrom": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "labelled_bonds": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "enum": [
+                  "SINGLE",
+                  "DOUBLE",
+                  "TRIPLE",
+                  "AROMATIC"
+                ]
+              }
+            ],
+            "minItems": 3,
+            "maxItems": 3
+          }
+        }
+      }
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.oracle.permutation_inversion.v1.json",
+  "$defs": {
+    "operation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "permutation",
+        "inverted"
+      ],
+      "properties": {
+        "permutation": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "inverted": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

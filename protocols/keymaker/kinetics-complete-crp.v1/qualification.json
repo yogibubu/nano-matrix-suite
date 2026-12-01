@@ -1,0 +1,47 @@
+{
+  "protocol_id": "kinetics-complete-crp.v1",
+  "date": "2026-11-04T16:05:47.117939+01:00",
+  "host": "mac-studio.example.invalid (mac-studio)",
+  "remote_root": "/example/local-workspace/MATRIX-runs/complete-crp-protocol-20261104",
+  "qualification_scope": "General CRP assembly, resident numerical-owner regressions, immutable implementation and Keymaker dispatch; synthetic controls, not OH+C2H4 molecular-rate certification",
+  "regression": {
+    "passed": 87,
+    "failed": 0,
+    "seconds": 49.87,
+    "test_files": [
+      "test_complete_crp.py",
+      "test_master_equation_molecular_inputs.py",
+      "test_shared_statistical_components.py",
+      "test_advanced_tunneling.py",
+      "test_miller_matched_tail.py",
+      "test_kinetic_statistical_completion.py"
+    ]
+  },
+  "final_expanded_lock_check": {
+    "passed": 20,
+    "failed": 0,
+    "seconds": 10.07,
+    "scientific_modules": 12
+  },
+  "checks": [
+    "independent explicit channel sum",
+    "fractional positive spectral shifts",
+    "absolute energy-origin invariance",
+    "M degeneracy counted once",
+    "complete bound-mode partition",
+    "consecutive J coverage",
+    "LAM ground-state inclusion",
+    "canonical back-integration",
+    "combined truncation and statistical error budget",
+    "missing evidence rejection",
+    "scientific source tampering rejection",
+    "real KEYMAKER dispatch and failure propagation"
+  ],
+  "files_sha256": {
+    "packages/matrix-kinetics/src/matrix_kinetics/complete_crp.py": "5a119740618bc13d2858bab23056ac71a3f8efc7f5dfe8028ea6f5d3e2a36d11",
+    "packages/matrix-gui/src/matrix_gui/keymaker_cli.py": "2f0f6489a9b78e059ef65cf37ea8b2400c5187493be1f98339fc5db3143d2b58",
+    "tests/test_complete_crp.py": "49c758ef8c570a2055c39bd9fa450cae486adb94f3bad0a472a66c3693917632",
+    "packages/matrix-core/src/matrix_core/data/keymaker_protocols/kinetics-complete-crp.v1.json": "0f6bba815e4856880efcfa1c5602f1565d8adbc66bfdcc7a08ecc46c1ec14101",
+    "packages/matrix-core/src/matrix_core/data/complete_crp_v1.lock.json": "a58fc19073e85c84757eb497820f4303230c19553ca02ec70f37480a9e30a4cd"
+  }
+}

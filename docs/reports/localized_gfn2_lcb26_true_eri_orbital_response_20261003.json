@@ -1,0 +1,94 @@
+{
+  "schema": "matrix.localized_gfn2_true_eri_orbital_response.v1",
+  "step_bohr": 0.0001,
+  "diagnostic_scf_tolerances": {
+    "scf_energy_tolerance_hartree": 1e-10,
+    "scf_wavefunction_tolerance_electron": 1e-09,
+    "scf_mixer_tolerance": 1e-09
+  },
+  "scope": "analytic directional first derivatives of local ERI and gap at current geometry with fixed covalent connectivity; H,C,N,O sp hybrids only",
+  "components": [
+    "GFN2 CPSCF Fock response",
+    "analytic directed-hybrid Gram-Schmidt response",
+    "generalized two-state orbital response",
+    "PySCF/libcint ERI center derivative"
+  ],
+  "cases": [
+    {
+      "id": "LCB26:harmonic:water",
+      "bond_atoms_zero_based": [
+        0,
+        1
+      ],
+      "coupling_hartree": 0.1684741578446556,
+      "analytic_coupling_derivative_hartree_per_bohr": 0.07021699956225963,
+      "coefficient_response_contribution_hartree_per_bohr": -0.11324772536988556,
+      "explicit_eri_contribution_hartree_per_bohr": 0.1834647249321452,
+      "gap_hartree": 0.7461208995898891,
+      "analytic_gap_derivative_hartree_per_bohr": -0.8840716384125478,
+      "cpscf_max_residual": 1.7039650801145186e-15,
+      "hybrid_derivative_max": 0.18267024702070467,
+      "numeric_coupling_derivative_hartree_per_bohr": 0.07021701351000997,
+      "numeric_gap_derivative_hartree_per_bohr": -0.8840716226049539,
+      "coupling_derivative_absolute_error_hartree_per_bohr": 1.3947750343579202e-08,
+      "gap_derivative_absolute_error_hartree_per_bohr": 1.5807593900518668e-08
+    },
+    {
+      "id": "LCB26:harmonic:ethene",
+      "bond_atoms_zero_based": [
+        0,
+        1
+      ],
+      "coupling_hartree": 0.14346129852418804,
+      "analytic_coupling_derivative_hartree_per_bohr": 0.10737458925350418,
+      "coefficient_response_contribution_hartree_per_bohr": -0.08886208246218696,
+      "explicit_eri_contribution_hartree_per_bohr": 0.19623667171569115,
+      "gap_hartree": 0.9791801779967246,
+      "analytic_gap_derivative_hartree_per_bohr": -1.0835428026089544,
+      "cpscf_max_residual": 1.2010122232037157e-14,
+      "hybrid_derivative_max": 0.18120504271009494,
+      "numeric_coupling_derivative_hartree_per_bohr": 0.10737458970330738,
+      "numeric_gap_derivative_hartree_per_bohr": -1.0835428197913943,
+      "coupling_derivative_absolute_error_hartree_per_bohr": 4.498031946909009e-10,
+      "gap_derivative_absolute_error_hartree_per_bohr": 1.718243991533086e-08
+    },
+    {
+      "id": "LCB26:harmonic:formaldehyde",
+      "bond_atoms_zero_based": [
+        0,
+        1
+      ],
+      "coupling_hartree": 0.15242871200981592,
+      "analytic_coupling_derivative_hartree_per_bohr": 0.1274570761182639,
+      "coefficient_response_contribution_hartree_per_bohr": -0.10336687742991213,
+      "explicit_eri_contribution_hartree_per_bohr": 0.23082395354817603,
+      "gap_hartree": 1.1073540476989248,
+      "analytic_gap_derivative_hartree_per_bohr": -1.2677192007960136,
+      "cpscf_max_residual": 4.275501196229465e-15,
+      "hybrid_derivative_max": 0.17738558451944506,
+      "numeric_coupling_derivative_hartree_per_bohr": 0.12745707677508378,
+      "numeric_gap_derivative_hartree_per_bohr": -1.2677191967214174,
+      "coupling_derivative_absolute_error_hartree_per_bohr": 6.568198762657573e-10,
+      "gap_derivative_absolute_error_hartree_per_bohr": 4.074596215986048e-09
+    },
+    {
+      "id": "LCB26:harmonic:phenol",
+      "bond_atoms_zero_based": [
+        11,
+        12
+      ],
+      "coupling_hartree": 0.16740450365794737,
+      "analytic_coupling_derivative_hartree_per_bohr": 0.0666938638208654,
+      "coefficient_response_contribution_hartree_per_bohr": -0.11357698333214339,
+      "explicit_eri_contribution_hartree_per_bohr": 0.18027084715300878,
+      "gap_hartree": 0.7455052151922836,
+      "analytic_gap_derivative_hartree_per_bohr": -0.865705645268068,
+      "cpscf_max_residual": 6.54514041914989e-14,
+      "hybrid_derivative_max": 4.187067934220207e-17,
+      "numeric_coupling_derivative_hartree_per_bohr": 0.0666938640800363,
+      "numeric_gap_derivative_hartree_per_bohr": -0.865705647343229,
+      "coupling_derivative_absolute_error_hartree_per_bohr": 2.591709069577064e-10,
+      "gap_derivative_absolute_error_hartree_per_bohr": 2.0751609319802355e-09
+    }
+  ]
+}

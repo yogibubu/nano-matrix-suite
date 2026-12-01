@@ -1,0 +1,31 @@
+{
+  "schema": "matrix.lock.performance.v1",
+  "date": "2026-10-15",
+  "platform": "macOS-26.5.2-arm64",
+  "case": {
+    "source": "DOI 10.5281/zenodo.23365308",
+    "model": "methyl/P+F_rel",
+    "grid_points": 148,
+    "lam_states": 49,
+    "j_values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  },
+  "block_assembly": {
+    "case": "49 LAM states, J=10, dimension=1029",
+    "python_seconds": 0.04095356665784493,
+    "compiled_cpp17_seconds": 0.011421764560509473,
+    "speedup": 3.585538910335801
+  },
+  "end_to_end": {
+    "python_numpy_full_seconds": 2.2421,
+    "cpp_numpy_full_seconds": 2.1813,
+    "cpp_scipy_lowest_128_seconds": 0.7831,
+    "full_to_low_spectrum_speedup": 2.8633635551015196,
+    "full_levels": 5929,
+    "retained_levels": 1329
+  },
+  "parity": {
+    "maximum_compiled_vs_python_eigenvalue_error_MHz": 2.9103830456733704e-10,
+    "partial_lapack_tolerance_MHz": 2e-6,
+    "status": "pass"
+  }
+}

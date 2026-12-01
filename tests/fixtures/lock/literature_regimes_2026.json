@@ -1,0 +1,104 @@
+{
+  "schema": "matrix.lock.literature_regimes.v1",
+  "oh": {
+    "molecule": "16OH",
+    "state": "X 2Pi, v=0, J=3/2 ground lambda doublet",
+    "catalog_url": "https://spec.jpl.nasa.gov/ftp/pub/catalog/c017001.cat",
+    "catalog_documentation_url": "https://spec.jpl.nasa.gov/ftp/pub/catalog/doc/d017001.cat",
+    "primary_reference": {
+      "citation": "B. J. Drouin, J. Phys. Chem. A 117, 10076-10091 (2013)",
+      "doi": "10.1021/jp400923z"
+    },
+    "lines_MHz": [
+      1612.2309,
+      1665.4018,
+      1667.359,
+      1720.5299
+    ]
+  },
+  "ccn": {
+    "molecule": "CCN",
+    "state": "X 2Pi bending system",
+    "primary_reference": {
+      "citation": "M. D. Allen, K. M. Evenson, D. A. Gillett, and J. M. Brown, J. Mol. Spectrosc. 201, 18-29 (2000)",
+      "doi": "10.1006/jmsp.2000.8075",
+      "open_pdf": "https://tf.nist.gov/general/pdf/1371.pdf"
+    },
+    "band_origin_cm-1": 179.598176,
+    "band_origin_uncertainty_cm-1": 6.7e-05,
+    "renner_epsilon": 0.4179,
+    "renner_epsilon_omega2_cm-1": 133.639,
+    "spin_orbit_splittings_cm-1": [
+      {
+        "v2": 0,
+        "K": 1,
+        "A_true": 42.5394,
+        "A_second_order": 40.682,
+        "A_effective_experimental": 40.3799
+      },
+      {
+        "v2": 1,
+        "K": 2,
+        "A_true": 42.1034,
+        "A_second_order": 36.5884,
+        "A_effective_experimental": 35.9977
+      }
+    ]
+  },
+  "ch3co": {
+    "molecule": "CH3CO",
+    "state": "X 2Sigma, methyl torsion",
+    "primary_reference": {
+      "citation": "L. H. Coudert et al., Phys. Rev. Lett. 134, 173001 (2025)",
+      "doi": "10.1103/PhysRevLett.134.173001",
+      "open_preprint": "https://arxiv.org/abs/2504.10144"
+    },
+    "V3_cm-1": 144.72,
+    "F_MHz": 296758.0,
+    "rho": -0.498963,
+    "A_MHz": 83904.3,
+    "B_MHz": 10128.944,
+    "C_MHz": 9419.819,
+    "ez_MHz": -2038.0,
+    "ez_uncertainty_MHz": 19.0,
+    "ez_from_spin_rotation_MHz": -1992.3,
+    "model_I_rms_MHz": {
+      "millimeter": 2.27,
+      "hyperfine": 0.89
+    },
+    "model_II_rms_MHz": {
+      "millimeter": 0.35,
+      "hyperfine": 0.13
+    }
+  },
+  "clcn": {
+    "molecule": "35Cl12C14N",
+    "state": "linear closed-shell ground state",
+    "primary_reference": {
+      "citation": "C. D. Cogley, H. A. Fry, and S. G. Kukolich, J. Mol. Spectrosc. 75, 447-453 (1979)",
+      "doi": "10.1016/0022-2852(79)90088-2"
+    },
+    "B_MHz": 5970.820,
+    "B_uncertainty_MHz": 0.010,
+    "eqQ_35Cl_MHz": -83.26,
+    "eqQ_35Cl_uncertainty_MHz": 0.04,
+    "eqQ_14N_MHz": -3.60,
+    "eqQ_14N_uncertainty_MHz": 0.08
+  },
+  "dimethyl_ether": {
+    "molecule": "CH3OCH3",
+    "state": "ground vibrational state, two equivalent methyl rotors",
+    "primary_reference": {
+      "citation": "C. P. Endres et al., Astron. Astrophys. 504, 635-640 (2009)",
+      "doi": "10.1051/0004-6361/200912409",
+      "catalog": "https://cdms.astro.uni-koeln.de/cgi-bin/cdmsinfo?file=e046514.cat"
+    },
+    "catalog_line_count": 45654,
+    "maximum_J": 80,
+    "torsional_species": ["AA", "EE", "EA", "AE"],
+    "equivalent_spin_sets": [
+      {"label": "CH3-left", "two_I": 1, "count": 3},
+      {"label": "CH3-right", "two_I": 1, "count": 3}
+    ]
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "schema": "matrix.lock.ram36_operator_registry_validation.v1",
+  "source_equation": "RAM36 k,n,p,q,r,s,t Hermitian half-sum expansion",
+  "terms": [
+    {
+      "schema": "matrix.lock.ram36_operator_term.v1",
+      "coefficient_MHz": 1.0,
+      "k": 1,
+      "n": 0,
+      "p": 0,
+      "q": 0,
+      "r": 0,
+      "s": 0,
+      "t": 0,
+      "label": "J2"
+    },
+    {
+      "schema": "matrix.lock.ram36_operator_term.v1",
+      "coefficient_MHz": 1.0,
+      "k": 0,
+      "n": 0,
+      "p": 0,
+      "q": 0,
+      "r": 2,
+      "s": 0,
+      "t": 0,
+      "label": "p2"
+    },
+    {
+      "schema": "matrix.lock.ram36_operator_term.v1",
+      "coefficient_MHz": 1.0,
+      "k": 0,
+      "n": 1,
+      "p": 0,
+      "q": 0,
+      "r": 1,
+      "s": 0,
+      "t": 0,
+      "label": "pJa"
+    },
+    {
+      "schema": "matrix.lock.ram36_operator_term.v1",
+      "coefficient_MHz": 1.0,
+      "k": 1,
+      "n": 0,
+      "p": 0,
+      "q": 0,
+      "r": 0,
+      "s": 1,
+      "t": 0,
+      "label": "J2cos3a"
+    },
+    {
+      "schema": "matrix.lock.ram36_operator_term.v1",
+      "coefficient_MHz": 1.0,
+      "k": 0,
+      "n": 1,
+      "p": 0,
+      "q": 0,
+      "r": 3,
+      "s": 0,
+      "t": 0,
+      "label": "p3Ja"
+    },
+    {
+      "schema": "matrix.lock.ram36_operator_term.v1",
+      "coefficient_MHz": 1.0,
+      "k": 0,
+      "n": 0,
+      "p": 1,
+      "q": 0,
+      "r": 1,
+      "s": 0,
+      "t": 1,
+      "label": "pJbSin3a"
+    }
+  ],
+  "hermiticity_errors_MHz": {
+    "J2": 0.0,
+    "p2": 0.0,
+    "pJa": 0.0,
+    "J2cos3a": 0.0,
+    "p3Ja": 0.0,
+    "pJbSin3a": 0.0
+  },
+  "reverse_order_parity_errors_MHz": {
+    "J2": 0.0,
+    "p2": 0.0,
+    "pJa": 0.0,
+    "J2cos3a": 0.0,
+    "p3Ja": 0.0,
+    "pJbSin3a": 0.0
+  },
+  "solver_J2_shift_errors_MHz": {
+    "0": 0.0,
+    "1": 7.450580596923828e-09,
+    "2": 1.862645149230957e-09
+  },
+  "grouped_parameter": {
+    "schema": "matrix.lock.ram36_operator_parameter.v1",
+    "name": "V3bc",
+    "value_MHz": 0.037,
+    "source_operator": "(Jb^2-Jc^2)(1-cos(3 alpha))",
+    "contributions": [
+      {
+        "multiplier": 1.0,
+        "k": 0,
+        "n": 0,
+        "p": 2,
+        "q": 0,
+        "r": 0,
+        "s": 0,
+        "t": 0
+      },
+      {
+        "multiplier": -1.0,
+        "k": 0,
+        "n": 0,
+        "p": 0,
+        "q": 2,
+        "r": 0,
+        "s": 0,
+        "t": 0
+      },
+      {
+        "multiplier": -1.0,
+        "k": 0,
+        "n": 0,
+        "p": 2,
+        "q": 0,
+        "r": 0,
+        "s": 1,
+        "t": 0
+      },
+      {
+        "multiplier": 1.0,
+        "k": 0,
+        "n": 0,
+        "p": 0,
+        "q": 2,
+        "r": 0,
+        "s": 1,
+        "t": 0
+      }
+    ]
+  },
+  "grouped_parameter_derivative_errors": {
+    "0": 0.0,
+    "1": 2.9916611227590734e-05,
+    "2": 2.922867759713732e-05
+  },
+  "acceptance": {
+    "all_terms_hermitian": true,
+    "reverse_order_definition_exact": true,
+    "odd_time_reversal_term_rejected": true,
+    "Cs_ab_symmetry_filter": true,
+    "solver_J2_shift_exact": true,
+    "grouped_parameter_derivative": true
+  },
+  "passed": true
+}

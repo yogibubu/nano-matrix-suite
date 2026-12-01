@@ -1,0 +1,74 @@
+[build-system]
+requires = ["setuptools==84.0.0", "wheel==0.48.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "matrix-cli"
+version = "0.1.0rc8"
+description = "Installed top-level command dispatcher for the MATRIX suite"
+requires-python = ">=3.11"
+dependencies = [
+  "matrix-apoc==0.1.0rc8",
+  "matrix-architect==0.1.0rc8",
+  "matrix-cfour==0.1.0rc8",
+  "matrix-chem==0.1.0rc8",
+  "matrix-composite==0.1.0rc8",
+  "matrix-core==0.1.0rc8",
+  "matrix-cypher==0.1.0rc8",
+  "matrix-dvr==0.1.0rc8",
+  "matrix-engines==0.1.0rc8",
+  "matrix-epoc==0.1.0rc8",
+  "matrix-et==0.1.0rc8",
+  "matrix-fragments==0.1.0rc8",
+  "matrix-gaussian==0.1.0rc8",
+  "matrix-gf==0.1.0rc8",
+  "matrix-gfn2==0.1.0rc8",
+  "matrix-gui==0.1.0rc8",
+  "matrix-kinetics==0.1.0rc8",
+  "matrix-link==0.1.0rc8",
+  "matrix-mifune==0.1.0rc8",
+  "matrix-molpro==0.1.0rc8",
+  "matrix-morpheus==0.1.0rc8",
+  "matrix-niobe==0.1.0rc8",
+  "matrix-mrcc==0.1.0rc8",
+  "matrix-neo==0.1.0rc8",
+  "matrix-numerics==0.1.0rc8",
+  "matrix-oracle==0.1.0rc8",
+  "matrix-orca==0.1.0rc8",
+  "matrix-pyscf==0.1.0rc8",
+  "matrix-qm==0.1.0rc8",
+  "matrix-rama==0.1.0rc8",
+  "matrix-rovib==0.1.0rc8",
+  "matrix-sentinel==0.1.0rc8",
+  "matrix-seraph==0.1.0rc8",
+  "matrix-sparks==0.1.0rc8",
+  "matrix-smith==0.1.0rc8",
+  "matrix-switch==0.1.0rc8",
+  "matrix-thermo==0.1.0rc8",
+  "matrix-trinity==0.1.0rc8",
+  "matrix-turbomole==0.1.0rc8",
+  "matrix-xtb==0.1.0rc8",
+  "matrix-vpt2-vci[full]==0.1.0rc8",
+  "matrix-zaff==0.1.0rc8",
+]
+
+[project.optional-dependencies]
+# Keep the legacy extra accepted by existing install commands.
+geomlearn = []
+validation = ["matrix-xtb[validation]==0.1.0rc8"]
+
+[project.scripts]
+matrix = "matrix_cli.cli:matrix_main"
+link = "matrix_cli.cli:link_main"
+smith = "matrix_cli.cli:smith_main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+extend = "../../pyproject.toml"
+
+[tool.ruff.lint]
+# The installed dispatcher must stay lightweight after command-family splits.
+# Broader legacy-package F401 cleanup is intentionally staged separately.
+extend-select = ["F401"]

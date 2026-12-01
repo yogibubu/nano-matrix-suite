@@ -1,0 +1,27 @@
+{
+  "schema": "matrix.localized_gfn2_lcb26_isobutane_mm_timing.v1",
+  "molecule": "LCB26:harmonic:isobutane",
+  "atom_count": 14,
+  "source": "data/lcb26/harmonic/MP2_def2-TZVP/isobutane.json",
+  "fit": "docs/reports/localized_gfn2_lcb26_geminal_fit_v3_20261003.json",
+  "timing_protocol": "same saved LCB26 geometry with deterministic 0.001 angstrom displacements; warmed GFN2 and UFF objects; serial energy+gradient calls",
+  "repeats": {
+    "gfn2": 40,
+    "gfn2_plus_local": 40,
+    "local_only": 1000,
+    "uff": 1000
+  },
+  "median_seconds": {
+    "gfn2": 0.0007583125261589885,
+    "gfn2_plus_local": 0.0007887505926191807,
+    "local_only": 3.400002606213093e-05,
+    "uff": 6.292015314102173e-06
+  },
+  "gfn2_plus_local_over_uff": 125.35738602723505,
+  "local_only_over_uff": 5.40367821195974,
+  "limitations": [
+    "UFF is a speed reference, not an accuracy reference.",
+    "Local-only timing excludes the GFN2 baseline and is not a complete energy model.",
+    "Python call overhead contributes to the small-molecule timings."
+  ]
+}

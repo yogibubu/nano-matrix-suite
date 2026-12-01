@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.native_parity.v1",
+  "type": "object",
+  "required": [
+    "schema", "status", "python", "numpy", "build",
+    "maximum_kronecker_error", "wigner_error", "tolerance"
+  ],
+  "properties": {
+    "schema": {"const": "matrix.lock.native_parity.v1"},
+    "status": {"enum": ["PASS", "FAIL"]},
+    "python": {"type": "string"},
+    "numpy": {"type": "string"},
+    "build": {"type": "object"},
+    "maximum_kronecker_error": {"type": "number", "minimum": 0},
+    "wigner_error": {"type": "number", "minimum": 0},
+    "tolerance": {"type": "number", "exclusiveMinimum": 0}
+  },
+  "additionalProperties": false
+}

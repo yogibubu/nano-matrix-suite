@@ -1,0 +1,2054 @@
+{
+  "schema": "matrix.gfn2.xtb-oracle-corpus.v2",
+  "generated_at_utc": "2026-09-23T12:07:56.688314+00:00",
+  "oracle": {
+    "name": "xTB executable",
+    "version": "6.7.1 (edcfbbe) compiled by 'runner@sat12-gn217-0cbadaec-b866-44ae-a866-732403219ae3-6E01A8DFFD18.local' on 2026-06-10",
+    "method": "GFN2-xTB",
+    "runtime_only": true,
+    "restart": false,
+    "omp_threads": 1,
+    "accuracy": 0.01,
+    "maximum_scf_iterations": 250,
+    "electronic_temperature_kelvin": 300.0,
+    "reported_scf_energy_convergence_hartree": 1e-08,
+    "reported_wavefunction_convergence_electron": 1e-06
+  },
+  "reference_policy": {
+    "gradient": "central finite difference of the converged xTB total energy",
+    "finite_difference_step_bohr": 0.0002,
+    "xtb_analytic_gradient": "diagnostic only",
+    "bond_orders": "compare only atom pairs explicitly emitted by xTB wbo"
+  },
+  "units": {
+    "coordinates": "angstrom",
+    "energy": "hartree",
+    "gradient": "hartree/bohr",
+    "charges": "electron"
+  },
+  "acceptance": {
+    "energy_absolute_hartree": 1e-07,
+    "gradient_max_absolute_hartree_per_bohr": 2e-06,
+    "charge_max_absolute_electron": 2e-05,
+    "bond_order_max_absolute": 0.0002
+  },
+  "acceptance_rationale": {
+    "energy": "sub-microhartree model parity",
+    "gradient": "approximately 1e-4 eV/angstrom force parity",
+    "charges": "stable population-analysis parity without last-digit coupling",
+    "bond_orders": "stable reported-pair parity without sparse-output ambiguity"
+  },
+  "cases": [
+    {
+      "case_id": "h2_equilibrium",
+      "purpose": [
+        "bond",
+        "s-block"
+      ],
+      "atoms": [
+        "H",
+        "H"
+      ],
+      "coordinates_angstrom": [
+        [
+          0,
+          0,
+          -0.37
+        ],
+        [
+          0,
+          0,
+          0.37
+        ]
+      ],
+      "charge": 0,
+      "multiplicity": 1,
+      "energy_hartree": -0.981983694723,
+      "gradient_hartree_per_bohr": [
+        [
+          0.0,
+          0.0,
+          0.021144510000126182
+        ],
+        [
+          0.0,
+          0.0,
+          -0.021144510000126182
+        ]
+      ],
+      "xtb_analytic_gradient_hartree_per_bohr": [
+        [
+          0.0,
+          0.0,
+          0.021144501362
+        ],
+        [
+          0.0,
+          0.0,
+          -0.021144501362
+        ]
+      ],
+      "xtb_gradient_self_consistency_max_hartree_per_bohr": 8.638126183097006e-09,
+      "charges_electron": [
+        0.0,
+        0.0
+      ],
+      "bond_orders": [
+        [
+          0.0,
+          0.9999999999999998
+        ],
+        [
+          0.9999999999999998,
+          0.0
+        ]
+      ],
+      "bond_order_reported_mask": [
+        [
+          false,
+          true
+        ],
+        [
+          true,
+          false
+        ]
+      ]
+    },
+    {
+      "case_id": "h2_stretched",
+      "purpose": [
+        "distorted",
+        "scf"
+      ],
+      "atoms": [
+        "H",
+        "H"
+      ],
+      "coordinates_angstrom": [
+        [
+          0,
+          0,
+          -1.25
+        ],
+        [
+          0,
+          0,
+          1.25
+        ]
+      ],
+      "charge": 0,
+      "multiplicity": 1,
+      "energy_hartree": -0.815327791676,
+      "gradient_hartree_per_bohr": [
+        [
+          0.0,
+          0.0,
+          -0.025560852499884046
+        ],
+        [
+          0.0,
+          0.0,
+          0.025560852499884046
+        ]
+      ],
+      "xtb_analytic_gradient_hartree_per_bohr": [
+        [
+          0.0,
+          0.0,
+          -0.025560853405
+        ],
+        [
+          0.0,
+          0.0,
+          0.025560853405
+        ]
+      ],
+      "xtb_gradient_self_consistency_max_hartree_per_bohr": 9.05115954408231e-10,
+      "charges_electron": [
+        -0.0,
+        0.0
+      ],
+      "bond_orders": [
+        [
+          0.0,
+          0.9999983000143597
+        ],
+        [
+          0.9999983000143597,
+          0.0
+        ]
+      ],
+      "bond_order_reported_mask": [
+        [
+          false,
+          true
+        ],
+        [
+          true,
+          false
+        ]
+      ]
+    },
+    {
+      "case_id": "water_equilibrium",
+      "purpose": [
+        "bent",
+        "hydrogen-bond-donor",
+        "oxygen"
+      ],
+      "atoms": [
+        "O",
+        "H",
+        "H"
+      ],
+      "coordinates_angstrom": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0.758602,
+          0,
+          0.504284
+        ],
+        [
+          -0.758602,
+          0,
+          0.504284
+        ]
+      ],
+      "charge": 0,
+      "multiplicity": 1,
+      "energy_hartree": -5.065772968305,
+      "gradient_hartree_per_bohr": [
+        [
+          0.0,
+          0.0,
+          0.06446170999874212
+        ],
+        [
+          -0.03996615250079216,
+          0.0,
+          -0.032230855000481284
+        ],
+        [
+          0.03996615250079216,
+          0.0,
+          -0.032230855000481284
+        ]
+      ],
+      "xtb_analytic_gradient_hartree_per_bohr": [
+        [
+          0.0,
+          0.0,
+          0.064461711307
+        ],
+        [
+          -0.039966144292,
+          -0.0,
+          -0.032230855653
+        ],
+        [
+          0.039966144292,
+          0.0,
+          -0.032230855653
+        ]
+      ],
+      "xtb_gradient_self_consistency_max_hartree_per_bohr": 8.208792159902778e-09,
+      "charges_electron": [
+        -0.57833609,
+        0.28916805,
+        0.28916805
+      ],
+      "bond_orders": [
+        [
+          0.0,
+          0.9163343141510448,
+          0.9163343141510442
+        ],
+        [
+          0.9163343141510448,
+          0.0,
+          0.0
+        ],
+        [
+          0.9163343141510442,
+          0.0,
+          0.0
+        ]
+      ],
+      "bond_order_reported_mask": [
+        [
+          false,
+          true,
+          true
+        ],
+        [
+          true,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "case_id": "water_distorted",
+      "purpose": [
+        "distorted",
+        "gradient"
+      ],
+      "atoms": [
+        "O",
+        "H",
+        "H"
+      ],
+      "coordinates_angstrom": [
+        [
+          0.02,
+          -0.03,
+          0.01
+        ],
+        [
+          0.91,
+          0.08,
+          0.42
+        ],
+        [
+          -0.69,
+          -0.12,
+          0.62
+        ]
+      ],
+      "charge": 0,
+      "multiplicity": 1,
+      "energy_hartree": -5.068383887765,
+      "gradient_hartree_per_bohr": [
+        [
+          -0.030957637500161894,
+          -0.0038982750005800426,
+          0.015783142499614655
+        ],
+        [
+          0.026470214999907427,
+          0.0032972725017010873,
+          0.001490054999386814
+        ],
+        [
+          0.004487422500254468,
+          0.0006010050013216528,
+          -0.01727319749900147
+        ]
+      ],
+      "xtb_analytic_gradient_hartree_per_bohr": [
+        [
+          -0.030957641844,
+          -0.003898274624,
+          0.015783142071
+        ],
+        [
+          0.026470223949,
+          0.003297270004,
+          0.001490053668
+        ],
+        [
+          0.004487417895,
+          0.00060100462,
+          -0.01727319574
+        ]
+      ],
+      "xtb_gradient_self_consistency_max_hartree_per_bohr": 8.94909257462273e-09,
+      "charges_electron": [
+        -0.57094794,
+        0.28449595,
+        0.28645199
+      ],
+      "bond_orders": [
+        [
+          0.0,
+          0.9184157782528993,
+          0.9172989799100492
+        ],
+        [
+          0.9184157782528993,
+          0.0,
+          0.0
+        ],
+        [
+          0.9172989799100492,
+          0.0,
+          0.0
+        ]
+      ],
+      "bond_order_reported_mask": [
+        [
+          false,
+          true,
+          true
+        ],
+        [
+          true,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "case_id": "ammonia",
+      "purpose": [
+        "pyramidal",
+        "nitrogen"
+      ],
+      "atoms": [
+        "N",
+        "H",
+        "H",
+        "H"
+      ],
+      "coordinates_angstrom": [
+        [
+          0,
+          0,
+          0.116
+        ],
+        [
+          0.94,
+          0,
+          -0.271
+        ],
+        [
+          -0.47,
+          0.814,
+          -0.271
+        ],
+        [
+          -0.47,
+          -0.814,
+          -0.271
+        ]
+      ],
+      "charge": 0,
+      "multiplicity": 1,
+      "energy_hartree": -4.426136100133,
+      "gradient_hartree_per_bohr": [
+        [
+          -2.9132500856121624e-05,
+          0.0,
+          0.006354749999548659
+        ],
+        [
+          0.0010090425006659132,
+          0.0,
+          -0.0021262474980687784
+        ],
+        [
+          -0.0004899550010151188,
+          0.0008349475000279938,
+          -0.002114252501961289
+        ],
+        [
+          -0.0004899550010151188,
+          -0.0008349475000279938,
+          -0.002114252501961289
+        ]
+      ],
+      "xtb_analytic_gradient_hartree_per_bohr": [
+        [
+          -2.9140789e-05,
+          0.0,
+          0.006354747141
+        ],
+        [
+          0.001009049592,
+          -0.0,
+          -0.002126247264
+        ],
+        [
+          -0.000489954401,
+          0.00083495193,
+          -0.002114249939
+        ],
+        [
+          -0.000489954401,
+          -0.00083495193,
+          -0.002114249939
+        ]
+      ],
+      "xtb_gradient_self_consistency_max_hartree_per_bohr": 8.288143878376836e-09,
+      "charges_electron": [
+        -0.4265554,
+        0.14218097,
+        0.14218721,
+        0.14218721
+      ],
+      "bond_orders": [
+        [
+          0.0,
+          0.978705224091805,
+          0.9787021698444219,
+          0.9787021698444194
+        ],
+        [
+          0.978705224091805,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.9787021698444219,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.9787021698444194,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "bond_order_reported_mask": [
+        [
+          false,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          false,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "case_id": "methane",
+      "purpose": [
+        "tetrahedral",
+        "carbon"
+      ],
+      "atoms": [
+        "C",
+        "H",
+        "H",
+        "H",
+        "H"
+      ],
+      "coordinates_angstrom": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0.629,
+          0.629,
+          0.629
+        ],
+        [
+          -0.629,
+          -0.629,
+          0.629
+        ],
+        [
+          -0.629,
+          0.629,
+          -0.629
+        ],
+        [
+          0.629,
+          -0.629,
+          -0.629
+        ]
+      ],
+      "charge": 0,
+      "multiplicity": 1,
+      "energy_hartree": -4.175082252835,
+      "gradient_hartree_per_bohr": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.002831004999315212,
+          0.002831004999315212,
+          0.002831004999315212
+        ],
+        [
+          -0.002831004999315212,
+          -0.002831004999315212,
+          0.002831004999315212
+        ],
+        [
+          -0.002831004999315212,
+          0.002831004999315212,
+          -0.002831004999315212
+        ],
+        [
+          0.002831004999315212,
+          -0.002831004999315212,
+          -0.002831004999315212
+        ]
+      ],
+      "xtb_analytic_gradient_hartree_per_bohr": [
+        [
+          0.0,
+          -0.0,
+          -0.0
+        ],
+        [
+          0.002831006219,
+          0.002831006219,
+          0.002831006219
+        ],
+        [
+          -0.002831006219,
+          -0.002831006219,
+          0.002831006219
+        ],
+        [
+          -0.002831006219,
+          0.002831006219,
+          -0.002831006219
+        ],
+        [
+          0.002831006219,
+          -0.002831006219,
+          -0.002831006219
+        ]
+      ],
+      "xtb_gradient_self_consistency_max_hartree_per_bohr": 1.21968478806328e-09,
+      "charges_electron": [
+        -0.15295655,
+        0.03823914,
+        0.03823914,
+        0.03823914,
+        0.03823914
+      ],
+      "bond_orders": [
+        [
+          0.0,
+          0.9984907609996632,
+          0.9984907609996624,
+          0.9984907609996622,
+          0.9984907609996636
+        ],
+        [
+          0.9984907609996632,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.9984907609996624,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.9984907609996622,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.9984907609996636,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "bond_order_reported_mask": [
+        [
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false,
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "case_id": "carbon_monoxide",
+      "purpose": [
+        "heteronuclear",
+        "multiple-bond"
+      ],
+      "atoms": [
+        "C",
+        "O"
+      ],
+      "coordinates_angstrom": [
+        [
+          0,
+          0,
+          -0.564
+        ],
+        [
+          0,
+          0,
+          0.564
+        ]
+      ],
+      "charge": 0,
+      "multiplicity": 1,
+      "energy_hartree": -6.121849192983,
+      "gradient_hartree_per_bohr": [
+        [
+          0.0,
+          0.0,
+          -0.0016402900016032618
+        ],
+        [
+          0.0,
+          0.0,
+          0.0016402900016032618
+        ]
+      ],
+      "xtb_analytic_gradient_hartree_per_bohr": [
+        [
+          0.0,
+          -0.0,
+          -0.001640323667
+        ],
+        [
+          -0.0,
+          0.0,
+          0.001640323667
+        ]
+      ],
+      "xtb_gradient_self_consistency_max_hartree_per_bohr": 3.366539673812022e-08,
+      "charges_electron": [
+        0.04905732,
+        -0.04905732
+      ],
+      "bond_orders": [
+        [
+          0.0,
+          2.61109556164011
+        ],
+        [
+          2.61109556164011,
+          0.0
+        ]
+      ],
+      "bond_order_reported_mask": [
+        [
+          false,
+          true
+        ],
+        [
+          true,
+          false
+        ]
+      ]
+    },
+    {
+      "case_id": "nitrogen",
+      "purpose": [
+        "homonuclear",
+        "multiple-bond"
+      ],
+      "atoms": [
+        "N",
+        "N"
+      ],
+      "coordinates_angstrom": [
+        [
+          0,
+          0,
+          -0.549
+        ],
+        [
+          0,
+          0,
+          0.549
+        ]
+      ],
+      "charge": 0,
+      "multiplicity": 1,
+      "energy_hartree": -5.763935283638,
+      "gradient_hartree_per_bohr": [
+        [
+          0.0,
+          0.0,
+          0.0006563275012361203
+        ],
+        [
+          0.0,
+          0.0,
+          -0.0006563275012361203
+        ]
+      ],
+      "xtb_analytic_gradient_hartree_per_bohr": [
+        [
+          0.0,
+          0.0,
+          0.000656285722
+        ],
+        [
+          -0.0,
+          -0.0,
+          -0.000656285722
+        ]
+      ],
+      "xtb_gradient_self_consistency_max_hartree_per_bohr": 4.177923612028612e-08,
+      "charges_electron": [
+        -0.0,
+        0.0
+      ],
+      "bond_orders": [
+        [
+          0.0,
+          3.0000000000000013
+        ],
+        [
+          3.0000000000000013,
+          0.0
+        ]
+      ],
+      "bond_order_reported_mask": [
+        [
+          false,
+          true
+        ],
+        [
+          true,
+          false
+        ]
+      ]
+    },
+    {
+      "case_id": "hydrogen_fluoride",
+      "purpose": [
+        "halogen",
+        "polar"
+      ],
+      "atoms": [
+        "H",
+        "F"
+      ],
+      "coordinates_angstrom": [
+        [
+          0,
+          0,
+          -0.4585
+        ],
+        [
+          0,
+          0,
+          0.4585
+        ]
+      ],
+      "charge": 0,
+      "multiplicity": 1,
+      "energy_hartree": -5.2226454243,
+      "gradient_hartree_per_bohr": [
+        [
+          0.0,
+          0.0,
+          0.01607352750010449
+        ],
+        [
+          0.0,
+          0.0,
+          -0.01607352750010449
+        ]
+      ],
+      "xtb_analytic_gradient_hartree_per_bohr": [
+        [
+          -0.0,
+          -0.0,
+          0.016073507267
+        ],
+        [
+          0.0,
+          0.0,
+          -0.016073507267
+        ]
+      ],
+      "xtb_gradient_self_consistency_max_hartree_per_bohr": 2.0233104490452458e-08,
+      "charges_electron": [
+        0.39043863,
+        -0.39043863
+      ],
+      "bond_orders": [
+        [
+          0.0,
+          0.8475576738881077
+        ],
+        [
+          0.8475576738881077,
+          0.0
+        ]
+      ],
+      "bond_order_reported_mask": [
+        [
+          false,
+          true
+        ],
+        [
+          true,
+          false
+        ]
+      ]
+    },
+    {
+      "case_id": "lithium_hydride",
+      "purpose": [
+        "ionic",
+        "alkali"
+      ],
+      "atoms": [
+        "Li",
+        "H"
+      ],
+      "coordinates_angstrom": [
+        [
+          0,
+          0,
+          -0.798
+        ],
+        [
+          0,
+          0,
+          0.798
+        ]
+      ],
+      "charge": 0,
+      "multiplicity": 1,
+      "energy_hartree": -0.779242519031,
+      "gradient_hartree_per_bohr": [
+        [
+          0.0,
+          0.0,
+          -0.018895422499998205
+        ],
+        [
+          0.0,
+          0.0,
+          0.018895422499998205
+        ]
+      ],
+      "xtb_analytic_gradient_hartree_per_bohr": [
+        [
+          0.0,
+          0.0,
+          -0.018895423981
+        ],
+        [
+          0.0,
+          -0.0,
+          0.018895423981
+        ]
+      ],
+      "xtb_gradient_self_consistency_max_hartree_per_bohr": 1.4810017968935885e-09,
+      "charges_electron": [
+        0.35941664,
+        -0.35941664
+      ],
+      "bond_orders": [
+        [
+          0.0,
+          0.8708196848229458
+        ],
+        [
+          0.8708196848229458,
+          0.0
+        ]
+      ],
+      "bond_order_reported_mask": [
+        [
+          false,
+          true
+        ],
+        [
+          true,
+          false
+        ]
+      ]
+    },
+    {
+      "case_id": "sodium_chloride",
+      "purpose": [
+        "ionic",
+        "third-row"
+      ],
+      "atoms": [
+        "Na",
+        "Cl"
+      ],
+      "coordinates_angstrom": [
+        [
+          0,
+          0,
+          -1.18
+        ],
+        [
+          0,
+          0,
+          1.18
+        ]
+      ],
+      "charge": 0,
+      "multiplicity": 1,
+      "energy_hartree": -4.81946931122,
+      "gradient_hartree_per_bohr": [
+        [
+          0.0,
+          0.0,
+          -0.008364890000667202
+        ],
+        [
+          0.0,
+          0.0,
+          0.008364890000667202
+        ]
+      ],
+      "xtb_analytic_gradient_hartree_per_bohr": [
+        [
+          0.0,
+          -0.0,
+          -0.008364891007
+        ],
+        [
+          -0.0,
+          0.0,
+          0.008364891007
+        ]
+      ],
+      "xtb_gradient_self_consistency_max_hartree_per_bohr": 1.0063327983422798e-09,
+      "charges_electron": [
+        0.65716839,
+        -0.65716839
+      ],
+      "bond_orders": [
+        [
+          0.0,
+          0.6302907628079907
+        ],
+        [
+          0.6302907628079907,
+          0.0
+        ]
+      ],
+      "bond_order_reported_mask": [
+        [
+          false,
+          true
+        ],
+        [
+          true,
+          false
+        ]
+      ]
+    },
+    {
+      "case_id": "formaldehyde",
+      "purpose": [
+        "carbonyl",
+        "planar",
+        "multipole"
+      ],
+      "atoms": [
+        "C",
+        "O",
+        "H",
+        "H"
+      ],
+      "coordinates_angstrom": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1.21,
+          0,
+          0
+        ],
+        [
+          -0.59,
+          0.935,
+          0
+        ],
+        [
+          -0.59,
+          -0.935,
+          0
+        ]
+      ],
+      "charge": 0,
+      "multiplicity": 1,
+      "energy_hartree": -7.175142746534,
+      "gradient_hartree_per_bohr": [
+        [
+          -0.025363272500023015,
+          0.0,
+          0.0
+        ],
+        [
+          0.027647512501616234,
+          0.0,
+          0.0
+        ],
+        [
+          -0.0011421200007966092,
+          0.002995977501640823,
+          0.0
+        ],
+        [
+          -0.0011421200007966092,
+          -0.002995977501640823,
+          0.0
+        ]
+      ],
+      "xtb_analytic_gradient_hartree_per_bohr": [
+        [
+          -0.025363286946,
+          -0.0,
+          -0.0
+        ],
+        [
+          0.027647531987,
+          0.0,
+          0.0
+        ],
+        [
+          -0.001142122521,
+          0.002995981392,
+          -0.0
+        ],
+        [
+          -0.001142122521,
+          -0.002995981392,
+          -0.0
+        ]
+      ],
+      "xtb_gradient_self_consistency_max_hartree_per_bohr": 1.9485383764838993e-08,
+      "charges_electron": [
+        0.17789142,
+        -0.27372718,
+        0.04791788,
+        0.04791788
+      ],
+      "bond_orders": [
+        [
+          0.0,
+          2.011127786248185,
+          0.9454684304141179,
+          0.9454684304141183
+        ],
+        [
+          2.011127786248185,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.9454684304141179,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.9454684304141183,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "bond_order_reported_mask": [
+        [
+          false,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          false,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "case_id": "water_dimer",
+      "purpose": [
+        "noncovalent",
+        "hydrogen-bond",
+        "dispersion"
+      ],
+      "atoms": [
+        "O",
+        "H",
+        "H",
+        "O",
+        "H",
+        "H"
+      ],
+      "coordinates_angstrom": [
+        [
+          -1.46,
+          0,
+          0
+        ],
+        [
+          -0.5,
+          0,
+          0
+        ],
+        [
+          -1.78,
+          0.9,
+          0
+        ],
+        [
+          1.46,
+          0,
+          0
+        ],
+        [
+          1.78,
+          -0.9,
+          0
+        ],
+        [
+          1.78,
+          0.45,
+          0.78
+        ]
+      ],
+      "charge": 0,
+      "multiplicity": 1,
+      "energy_hartree": -10.147761511779,
+      "gradient_hartree_per_bohr": [
+        [
+          0.007206202501386372,
+          0.006937005001539376,
+          -0.0019662375017048817
+        ],
+        [
+          -0.005210725002591232,
+          -0.0038028600002348867,
+          0.0021510424996762367
+        ],
+        [
+          -0.0031105125009034396,
+          -0.002940165000353545,
+          0.000642687498775274
+        ],
+        [
+          0.005834987497621569,
+          -0.0036068774988962105,
+          0.003991107497824942
+        ],
+        [
+          -0.0020290700009084617,
+          0.002667699998681883,
+          -0.0016082999998445757
+        ],
+        [
+          -0.002690882499045699,
+          0.0007451999994856351,
+          -0.0032103024993901386
+        ]
+      ],
+      "xtb_analytic_gradient_hartree_per_bohr": [
+        [
+          0.007206189917,
+          -0.015690248007,
+          -0.00194067236
+        ],
+        [
+          -0.005210711726,
+          0.01867871596,
+          0.002553811988
+        ],
+        [
+          -0.003110513629,
+          -0.00294013084,
+          0.000518567727
+        ],
+        [
+          0.00583498231,
+          -0.003461215353,
+          -0.015588908332
+        ],
+        [
+          -0.002029065068,
+          0.002667677676,
+          0.017667493324
+        ],
+        [
+          -0.002690881804,
+          0.000745200564,
+          -0.003210292348
+        ]
+      ],
+      "xtb_gradient_self_consistency_max_hartree_per_bohr": 0.022627253008539377,
+      "charges_electron": [
+        -0.59102045,
+        0.30157175,
+        0.27251377,
+        -0.56858742,
+        0.29470324,
+        0.29081911
+      ],
+      "bond_orders": [
+        [
+          0.0,
+          0.885347619617959,
+          0.9256095803216315,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.885347619617959,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.9256095803216315,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.912337302557666,
+          0.914553978062059
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.912337302557666,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.914553978062059,
+          0.0,
+          0.0
+        ]
+      ],
+      "bond_order_reported_mask": [
+        [
+          false,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          true,
+          true
+        ],
+        [
+          false,
+          false,
+          false,
+          true,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          true,
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "case_id": "ammonium",
+      "purpose": [
+        "charged",
+        "cation"
+      ],
+      "atoms": [
+        "N",
+        "H",
+        "H",
+        "H",
+        "H"
+      ],
+      "coordinates_angstrom": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0.6,
+          0.6,
+          0.6
+        ],
+        [
+          -0.6,
+          -0.6,
+          0.6
+        ],
+        [
+          -0.6,
+          0.6,
+          -0.6
+        ],
+        [
+          0.6,
+          -0.6,
+          -0.6
+        ]
+      ],
+      "charge": 1,
+      "multiplicity": 1,
+      "energy_hartree": -4.494604983452,
+      "gradient_hartree_per_bohr": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.004254627499200581,
+          0.004254627499200581,
+          0.004254627499200581
+        ],
+        [
+          -0.004254627499200581,
+          -0.004254627499200581,
+          0.004254627499200581
+        ],
+        [
+          -0.004254627499200581,
+          0.004254627499200581,
+          -0.004254627499200581
+        ],
+        [
+          0.004254627499200581,
+          -0.004254627499200581,
+          -0.004254627499200581
+        ]
+      ],
+      "xtb_analytic_gradient_hartree_per_bohr": [
+        [
+          -0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.00425462659,
+          0.00425462659,
+          0.00425462659
+        ],
+        [
+          -0.00425462659,
+          -0.00425462659,
+          0.00425462659
+        ],
+        [
+          -0.00425462659,
+          0.00425462659,
+          -0.00425462659
+        ],
+        [
+          0.00425462659,
+          -0.00425462659,
+          -0.00425462659
+        ]
+      ],
+      "xtb_gradient_self_consistency_max_hartree_per_bohr": 9.092005802749381e-10,
+      "charges_electron": [
+        -0.22168353,
+        0.30542088,
+        0.30542088,
+        0.30542088,
+        0.30542088
+      ],
+      "bond_orders": [
+        [
+          0.0,
+          0.9043959249304018,
+          0.9043959249304023,
+          0.9043959249304019,
+          0.9043959249304034
+        ],
+        [
+          0.9043959249304018,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.9043959249304023,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.9043959249304019,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.9043959249304034,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "bond_order_reported_mask": [
+        [
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false,
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "case_id": "hydroxyl_radical",
+      "purpose": [
+        "open-shell",
+        "radical"
+      ],
+      "atoms": [
+        "O",
+        "H"
+      ],
+      "coordinates_angstrom": [
+        [
+          0,
+          0,
+          -0.485
+        ],
+        [
+          0,
+          0,
+          0.485
+        ]
+      ],
+      "charge": 0,
+      "multiplicity": 2,
+      "energy_hartree": -4.428339108294,
+      "gradient_hartree_per_bohr": [
+        [
+          0.0,
+          0.0,
+          -0.005639844999905108
+        ],
+        [
+          0.0,
+          0.0,
+          0.005639844999905108
+        ]
+      ],
+      "xtb_analytic_gradient_hartree_per_bohr": [
+        [
+          0.0,
+          0.0,
+          -0.005639857513
+        ],
+        [
+          -0.0,
+          -0.0,
+          0.005639857513
+        ]
+      ],
+      "xtb_gradient_self_consistency_max_hartree_per_bohr": 1.251309489185004e-08,
+      "charges_electron": [
+        -0.33069871,
+        0.33069871
+      ],
+      "bond_orders": [
+        [
+          0.0,
+          0.8906383597580906
+        ],
+        [
+          0.8906383597580906,
+          0.0
+        ]
+      ],
+      "bond_order_reported_mask": [
+        [
+          false,
+          true
+        ],
+        [
+          true,
+          false
+        ]
+      ]
+    },
+    {
+      "case_id": "silane",
+      "purpose": [
+        "third-row",
+        "hypervalence-basis"
+      ],
+      "atoms": [
+        "Si",
+        "H",
+        "H",
+        "H",
+        "H"
+      ],
+      "coordinates_angstrom": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0.855,
+          0.855,
+          0.855
+        ],
+        [
+          -0.855,
+          -0.855,
+          0.855
+        ],
+        [
+          -0.855,
+          0.855,
+          -0.855
+        ],
+        [
+          0.855,
+          -0.855,
+          -0.855
+        ]
+      ],
+      "charge": 0,
+      "multiplicity": 1,
+      "energy_hartree": -3.763334731345,
+      "gradient_hartree_per_bohr": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.004106407499593345,
+          0.004106407499593345,
+          0.004106407499593345
+        ],
+        [
+          -0.004106407499593345,
+          -0.004106407499593345,
+          0.004106407499593345
+        ],
+        [
+          -0.004106407499593345,
+          0.004106407499593345,
+          -0.004106407499593345
+        ],
+        [
+          0.004106407499593345,
+          -0.004106407499593345,
+          -0.004106407499593345
+        ]
+      ],
+      "xtb_analytic_gradient_hartree_per_bohr": [
+        [
+          0.0,
+          -0.0,
+          -0.0
+        ],
+        [
+          0.004106408978,
+          0.004106408978,
+          0.004106408978
+        ],
+        [
+          -0.004106408978,
+          -0.004106408978,
+          0.004106408978
+        ],
+        [
+          -0.004106408978,
+          0.004106408978,
+          -0.004106408978
+        ],
+        [
+          0.004106408978,
+          -0.004106408978,
+          -0.004106408978
+        ]
+      ],
+      "xtb_gradient_self_consistency_max_hartree_per_bohr": 1.4784066549103358e-09,
+      "charges_electron": [
+        0.44007396,
+        -0.11001849,
+        -0.11001849,
+        -0.11001849,
+        -0.11001849
+      ],
+      "bond_orders": [
+        [
+          0.0,
+          0.9048265124276932,
+          0.9048265124276937,
+          0.9048265124276943,
+          0.9048265124276939
+        ],
+        [
+          0.9048265124276932,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.9048265124276937,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.9048265124276943,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.9048265124276939,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "bond_order_reported_mask": [
+        [
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          true,
+          false,
+          false,
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "case_id": "iodine",
+      "purpose": [
+        "heavy-element",
+        "dispersion"
+      ],
+      "atoms": [
+        "I",
+        "I"
+      ],
+      "coordinates_angstrom": [
+        [
+          0,
+          0,
+          -1.333
+        ],
+        [
+          0,
+          0,
+          1.333
+        ]
+      ],
+      "charge": 0,
+      "multiplicity": 1,
+      "energy_hartree": -7.652429621436,
+      "gradient_hartree_per_bohr": [
+        [
+          0.0,
+          0.0,
+          -0.0006229700000304206
+        ],
+        [
+          0.0,
+          0.0,
+          0.0006229700000304206
+        ]
+      ],
+      "xtb_analytic_gradient_hartree_per_bohr": [
+        [
+          -0.0,
+          -0.0,
+          -0.000622973325
+        ],
+        [
+          0.0,
+          0.0,
+          0.000622973325
+        ]
+      ],
+      "xtb_gradient_self_consistency_max_hartree_per_bohr": 3.3249695793966666e-09,
+      "charges_electron": [
+        -0.0,
+        0.0
+      ],
+      "bond_orders": [
+        [
+          0.0,
+          1.2482633441378537
+        ],
+        [
+          1.2482633441378537,
+          0.0
+        ]
+      ],
+      "bond_order_reported_mask": [
+        [
+          false,
+          true
+        ],
+        [
+          true,
+          false
+        ]
+      ]
+    },
+    {
+      "case_id": "iron_oxide",
+      "purpose": [
+        "transition-metal",
+        "open-shell"
+      ],
+      "atoms": [
+        "Fe",
+        "O"
+      ],
+      "coordinates_angstrom": [
+        [
+          0,
+          0,
+          -0.81
+        ],
+        [
+          0,
+          0,
+          0.81
+        ]
+      ],
+      "charge": 0,
+      "multiplicity": 5,
+      "energy_hartree": -7.050690384042,
+      "gradient_hartree_per_bohr": [
+        [
+          0.0,
+          0.0,
+          -0.01032122999955476
+        ],
+        [
+          0.0,
+          0.0,
+          0.01032122999955476
+        ]
+      ],
+      "xtb_analytic_gradient_hartree_per_bohr": [
+        [
+          0.0,
+          -0.0,
+          -0.010321242722
+        ],
+        [
+          -0.0,
+          0.0,
+          0.010321242722
+        ]
+      ],
+      "xtb_gradient_self_consistency_max_hartree_per_bohr": 1.2722445239671254e-08,
+      "charges_electron": [
+        0.62833046,
+        -0.62833046
+      ],
+      "bond_orders": [
+        [
+          0.0,
+          2.1100844065264592
+        ],
+        [
+          2.1100844065264592,
+          0.0
+        ]
+      ],
+      "bond_order_reported_mask": [
+        [
+          false,
+          true
+        ],
+        [
+          true,
+          false
+        ]
+      ]
+    }
+  ],
+  "content_sha256": "5abc298eb6725f3ea15664f45f5eb666da6c5e8d68137a6847f5b34f52d394a9"
+}

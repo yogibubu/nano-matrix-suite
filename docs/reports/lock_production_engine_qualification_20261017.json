@@ -1,0 +1,46 @@
+{
+  "schema": "matrix.lock.production_engine_qualification.v1",
+  "checks": {
+    "compiled_python_parity": true,
+    "compiled_backend_available": true,
+    "serial_parallel_results_identical": true,
+    "serial_parallel_checkpoint_bytes_identical": true,
+    "resume_skips_completed_blocks": true,
+    "cross_program_suite_passed": true,
+    "real_case_profile_passed": true
+  },
+  "operator_profile": {
+    "schema": "matrix.lock.performance_profile.v1",
+    "dimension": 6,
+    "term_count": 2,
+    "vector_count": 4,
+    "repeats": 3,
+    "seed": 1729,
+    "dense_bytes": 576,
+    "kernels": {
+      "python_factorized": {
+        "median_seconds": 5.3125000000000004e-05,
+        "available": true
+      },
+      "compiled_factorized": {
+        "available": true,
+        "median_seconds": 1.325e-05,
+        "speedup": 4.0094339622641515,
+        "maximum_absolute_error": 2.482534153247273e-16,
+        "passed": true
+      },
+      "dense_assembly_and_matvec": {
+        "available": true,
+        "median_seconds": 4.4542e-05,
+        "maximum_absolute_error": 2.220446049250313e-16,
+        "passed": true
+      }
+    },
+    "recommended_backend": "compiled-factorized",
+    "certified": true
+  },
+  "checkpoint_block_count": 12,
+  "cross_program_case_count": 15,
+  "real_case_count": 4,
+  "passed": true
+}

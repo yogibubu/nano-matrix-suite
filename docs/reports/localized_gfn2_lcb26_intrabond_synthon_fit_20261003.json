@@ -1,0 +1,116 @@
+{
+  "schema": "matrix.localized_gfn2_lcb26_intrabond_synthon_fit.v1",
+  "fit_data": "docs/reports/localized_gfn2_lcb26_bond_fit_data_20261003.json",
+  "adjustable_correction_parameters": 16,
+  "no_element_pair_or_bond_order_classes": true,
+  "energy_per_bond": "-exp[-2 beta (R-R0)^2] P(B,PaulingChi,p,atomic_synthons,R-R0)^2/[2 Delta_ref exp(s_gap*(R-Rref))]",
+  "bond_order_definition": "ORACLE Pauling B(R), dB/dR=-B/(0.30 angstrom)",
+  "radial_center_definition": "Pyykko single/double/triple radii interpolated at the reference Pauling bond order; frozen during local optimization",
+  "gap_definition": "local two-level generalized GFN2 Fock/overlap gap at the reference geometry; one shared fitted logarithmic radial slope",
+  "synthon_definition": "ORACLE geometry-only atomic charge, covalency, delocalization, strain, sigma, pi, and pi-pi indices at the stored geometry",
+  "frozen_descriptors_during_geometry_optimization": [
+    "bonding orbital polarization",
+    "atomic synthons",
+    "radial center",
+    "reference local gap"
+  ],
+  "electronegativity_values_pauling": {
+    "H": 2.2,
+    "C": 2.55,
+    "N": 3.04,
+    "O": 3.44
+  },
+  "coefficient_names": [
+    "a0",
+    "a_order",
+    "a_chi_mean",
+    "a_chi_difference",
+    "a_orbital_polarization",
+    "a_synthon_charge_difference",
+    "a_synthon_delocalization_mean",
+    "a_synthon_pi_mean",
+    "a_synthon_strain_mean",
+    "b0",
+    "b_order",
+    "b_chi_difference",
+    "b_synthon_pi_mean",
+    "c_radial",
+    "beta_per_bohr2",
+    "gap_log_slope_per_bohr"
+  ],
+  "coefficients": [
+    0.07745186148785596,
+    0.03756802761761147,
+    -0.03627290485984875,
+    0.04094669156957155,
+    0.15698832161916965,
+    0.0070879207277430405,
+    -0.007379172680689712,
+    0.007068996122240864,
+    -0.0967604257889163,
+    -0.04738234868359347,
+    0.1947873510978665,
+    -0.013674951028319948,
+    0.005204589890031958,
+    0.3464533421415726,
+    2.238560178347856,
+    -2.9999999999999996
+  ],
+  "fit_objective": {
+    "indexed_gradient_group_weight": 0.25,
+    "harmonic_gradient_group_weight": 1.0,
+    "harmonic_curvature_group_weight": 0.5,
+    "gradient_scale_hartree_per_bohr": 0.005,
+    "curvature_scale_hartree_per_bohr2": 0.02,
+    "coefficient_regularization": 0.002
+  },
+  "optimizer": {
+    "success": true,
+    "message": "`ftol` termination condition is satisfied.",
+    "evaluations": 24,
+    "cost": 0.47531763632245394
+  },
+  "scores": {
+    "train_geometry": {
+      "cases": 315,
+      "mean_gradient_rms_before_hartree_per_bohr": 0.004668419179214261,
+      "mean_gradient_rms_after_hartree_per_bohr": 0.004922310249975225,
+      "stretch_curvature_rms_before_hartree_per_bohr2": null,
+      "stretch_curvature_rms_after_hartree_per_bohr2": null,
+      "mean_cartesian_hessian_rms_before_hartree_per_bohr2": null,
+      "mean_cartesian_hessian_rms_after_hartree_per_bohr2": null
+    },
+    "train": {
+      "cases": 11,
+      "mean_gradient_rms_before_hartree_per_bohr": 0.0051130297802097205,
+      "mean_gradient_rms_after_hartree_per_bohr": 0.0023405746776573354,
+      "stretch_curvature_rms_before_hartree_per_bohr2": 0.11418788685911925,
+      "stretch_curvature_rms_after_hartree_per_bohr2": 0.019507041133752945,
+      "mean_cartesian_hessian_rms_before_hartree_per_bohr2": 0.015307550297491595,
+      "mean_cartesian_hessian_rms_after_hartree_per_bohr2": 0.006492876272238204
+    },
+    "validation": {
+      "cases": 7,
+      "mean_gradient_rms_before_hartree_per_bohr": 0.00457849563721207,
+      "mean_gradient_rms_after_hartree_per_bohr": 0.0022797752336654454,
+      "stretch_curvature_rms_before_hartree_per_bohr2": 0.11134540139470178,
+      "stretch_curvature_rms_after_hartree_per_bohr2": 0.01576832933224358,
+      "mean_cartesian_hessian_rms_before_hartree_per_bohr2": 0.011724034270163664,
+      "mean_cartesian_hessian_rms_after_hartree_per_bohr2": 0.006060211496349543
+    },
+    "external_validation": {
+      "cases": 1,
+      "mean_gradient_rms_before_hartree_per_bohr": 0.0029286490086289515,
+      "mean_gradient_rms_after_hartree_per_bohr": 0.0012393754225901324,
+      "stretch_curvature_rms_before_hartree_per_bohr2": 0.10950553056545542,
+      "stretch_curvature_rms_after_hartree_per_bohr2": 0.011081854521197126,
+      "mean_cartesian_hessian_rms_before_hartree_per_bohr2": 0.009370979125561323,
+      "mean_cartesian_hessian_rms_after_hartree_per_bohr2": 0.004837815863867169
+    }
+  },
+  "limitations": [
+    "The local gap and synthon descriptors require one reference electronic and topology evaluation.",
+    "Frozen electronic/synthon descriptors omit their geometry response in subsequent steps.",
+    "Only H,C,N,O neutral singlets are included."
+  ]
+}

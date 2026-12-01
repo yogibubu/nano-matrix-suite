@@ -1,0 +1,36 @@
+{
+  "schema": "matrix.tda.molecular_analytic_hessian.v1",
+  "molecule": "formaldehyde distorted",
+  "scope": "derivative consistency of native Hamiltonian, not positive excitation-energy or spectral accuracy",
+  "route": "analytic molecular mixed CPSCF and TDA eigenvector response",
+  "diagnostics": [
+    {
+      "fock_primal_error": 1.362648327507543e-10,
+      "fock_first_error": 1.6653345369377348e-16,
+      "mixed_eigen_residual": 1.4113710200547303e-14,
+      "mixed_normalization_residual": 1.8596235662471372e-15,
+      "tda_primal_error": 1.1102230246251565e-16,
+      "tda_first_error": 2.220446049250313e-16
+    }
+  ],
+  "finite_difference": [
+    {
+      "step_bohr": 0.002,
+      "maximum_action_error": 1.3517466628254482e-06,
+      "directional_action": 0.539609547842751,
+      "directional_finite": 0.539609842305101
+    },
+    {
+      "step_bohr": 0.001,
+      "maximum_action_error": 3.2808505601167326e-07,
+      "directional_action": 0.539609547842751,
+      "directional_finite": 0.5396096149464851
+    },
+    {
+      "step_bohr": 0.0005,
+      "maximum_action_error": 4.134945911161286e-06,
+      "directional_action": 0.539609547842751,
+      "directional_finite": 0.5396106002118167
+    }
+  ]
+}

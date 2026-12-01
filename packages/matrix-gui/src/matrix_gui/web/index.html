@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>KEYMAKER</title>
+    <link rel="stylesheet" href="/keymaker-modern.css" />
+  </head>
+  <body>
+    <main id="keymaker" class="km-shell">
+      <header class="km-header">
+        <div class="km-brand"><img src="/assets/keymaker.png" alt="" /><div><strong>KEYMAKER</strong><span data-t="subtitle">open doors in the nano-MATRIX world</span></div></div>
+        <div class="km-language"><button data-locale="it" class="active">Italiano</button><button data-locale="en">English</button></div>
+      </header>
+
+      <section id="problem-screen" class="km-screen km-centered">
+        <img class="km-hero-logo" src="/assets/keymaker.png" alt="KEYMAKER" />
+        <h1 data-t="chooseProblem">Scegli il problema</h1>
+        <p class="km-lead" data-t="pathPromise">Scelgo io il percorso e gli algoritmi</p>
+        <div class="km-choice-grid">
+          <button class="km-choice" data-problem="molecule"><span>01</span><strong data-t="molecule">Molecola</strong><small data-t="moleculeLead">Una singola molecola flessibile</small></button>
+          <button class="km-choice" data-problem="fragments"><span>02</span><strong data-t="fragments">Frammenti</strong><small data-t="fragmentsLead">Percorso per più frammenti</small></button>
+          <button class="km-choice" data-problem="polypeptide"><span>03</span><strong data-t="polypeptide">Polipeptide</strong><small data-t="polypeptideLead">Sequenza e diedri del backbone</small></button>
+        </div>
+      </section>
+
+      <section id="workflow-screen" class="km-screen hidden">
+        <div class="km-workflow-head"><button class="km-back" data-back>← <span data-t="back">Indietro</span></button><div class="km-stage-heading"><p class="km-kicker" data-t="moleculePath">MOLECULE</p><h1 id="stage-title">Input</h1></div><div id="stage-counter" class="km-counter"></div></div>
+        <nav id="stage-nav" class="km-stage-nav" aria-label="Workflow"></nav>
+
+        <section data-stage-panel="input" class="km-panel">
+          <p class="km-kicker" data-t="inputKicker">INPUT</p><h2 data-t="inputTitle">Acquisisci la molecola</h2>
+          <p class="km-lead" data-t="inputLead">Fornisci un file XYZ, un output QM o uno SMILES.</p>
+          <section id="polypeptide-builder" class="km-card hidden">
+            <p class="km-kicker">KEYMAKER · ORACLE</p>
+            <h3 data-t="polypeptideTitle">Costruisci un polipeptide</h3>
+            <p class="km-muted" data-t="polypeptideLeadLong">La struttura iniziale è fully extended (C5): ω=180°; specifica φ, ψ e, se necessario, χ.</p>
+            <div class="km-inline"><label><span data-t="nCapping">N-terminale</span><select id="peptide-n-terminus"><option value="amine" data-t="capAmine">Ammina</option><option value="formyl" data-t="capFormyl">Formile</option><option value="acetyl" data-t="capAcetyl">Acetile</option></select></label><label><span data-t="cCapping">C-terminale</span><select id="peptide-c-terminus"><option value="carboxylic_acid" data-t="capCarboxylic">Acido carbossilico</option><option value="amide" data-t="capAmide">Ammide</option><option value="n_methylamide" data-t="capNMA">N-metilammide</option></select></label></div>
+            <div class="km-inline"><label><span data-t="residueCount">Numero di residui</span><input id="peptide-count" type="number" min="1" max="100" value="2" /></label><button id="peptide-generate" class="km-secondary" type="button" data-t="generateResidues">Prepara residui</button></div>
+            <div id="peptide-residue-rows" class="km-table-wrap"></div>
+            <button id="peptide-build" class="km-primary" type="button" data-t="buildPolypeptide">Costruisci struttura C5</button>
+            <div id="peptide-status" class="km-status"></div>
+          </section>
+          <form id="input-form" class="km-card km-form-card">
+            <label><span data-t="inputType">Tipo di input</span><select id="input-type"><option value="LCB26_CATALOG" data-t="chooseCatalog" selected>Scegli dal catalogo</option><option value="XYZ">File XYZ</option><option value="QM_OUTPUT">Output QM</option><option value="FCHK">File FCHK</option><option value="SMILES">SMILES</option></select></label>
+            <section id="lcb26-catalog-picker" class="km-card km-catalog-picker hidden">
+              <p class="km-kicker">LCB26</p>
+              <h3 data-t="catalogTitle">Scegli dal catalogo</h3>
+              <p class="km-muted" data-t="catalogLead">Seleziona una famiglia, un aminoacido o residuo e la conformazione.</p>
+              <button id="lcb26-open-catalog" class="km-secondary" type="button" data-t="openCatalog">Apri il catalogo</button>
+              <div class="km-inline">
+                <label><span data-t="catalogFamily">Famiglia</span><select id="lcb26-family"></select></label>
+                <label><span data-t="catalogResidue">Aminoacido / residuo</span><select id="lcb26-residue"></select></label>
+              </div>
+              <label><span data-t="catalogConformer">Conformazione</span><select id="lcb26-conformer"></select></label>
+              <label><span data-t="catalogLevel">Livello geometrico</span><select id="lcb26-level"></select></label>
+              <div id="lcb26-availability" class="km-status"></div>
+            </section>
+            <label id="input-program-row" class="hidden"><span data-t="qmProgram">Programma del file QM</span><select id="input-program"><option>Gaussian</option><option>Molpro</option><option>MRCC</option><option>ORCA</option><option>PySCF</option><option>XTB</option><option>eT</option></select></label>
+            <label><span data-t="source">Percorso del file o SMILES</span><input id="input-source" required placeholder="/percorso/molecola.xyz" /></label>
+            <label id="input-quality-row"><span data-t="geometryQuality">Qualità della geometria</span><select id="input-quality"><option value="auto" data-t="qualityAuto">Automatica</option><option value="good" data-t="qualityGood">Geometria già buona</option><option value="requires_preoptimization" data-t="qualityPreoptimize">Richiede preottimizzazione</option></select></label>
+            <div class="km-inline"><label><span data-t="charge">Carica</span><input id="input-charge" type="number" value="0" /></label><label><span data-t="multiplicity">Molteplicità</span><input id="input-multiplicity" type="number" min="1" value="1" /></label></div>
+            <button class="km-primary" type="submit" data-t="acquire">Acquisisci molecola</button>
+            <div id="input-status" class="km-status"></div>
+          </form>
+          <section id="molecule-preview" class="km-card km-preview-card hidden"><div><h3 data-t="preview">Rappresentazione 2D</h3><p id="preview-text"></p><button id="show-3d" class="km-secondary hidden" data-t="show3d">Mostra in Avogadro</button></div><div class="km-preview-image"><img id="preview-image" alt="Molecule 2D" /></div></section>
+          <div class="km-actions"><button class="km-primary" data-continue disabled data-t="continue">Continua</button></div>
+        </section>
+
+        <section data-stage-panel="perception" class="km-panel hidden">
+          <p class="km-kicker">PERCEPTION</p><h2 data-t="perceptionTitle">ORACLE + SMITH</h2>
+          <p class="km-lead" data-t="perceptionLead">Descrizione, simmetria, cariche, legami, sintoni e coordinate SONIC.</p>
+          <div id="perception-launch" class="km-card km-launch-card">
+            <div id="perception-status" class="km-status" data-t="waiting">In attesa dell'input.</div>
+            <button id="perception-run" class="km-primary" data-t="runPerception">Avvia ORACLE</button>
+          </div>
+          <section id="perception-results" class="km-results hidden" aria-live="polite">
+            <div id="oracle-summary" class="km-metric-grid"></div>
+            <div class="km-result-toolbar">
+              <div><p class="km-kicker">ORACLE</p><h3 data-t="oracleResults">Risultati della percezione</h3></div>
+              <div class="km-toolbar-actions"><button id="oracle-report-open" class="km-secondary" data-t="oracleReport">Cariche, ordini di legame e sintoni</button><button id="sonic-viewer-open" class="km-primary" data-t="viewSonic">Visualizza le coordinate SONIC</button></div>
+            </div>
+            <div id="cartesian-symmetry-choice" class="km-card km-sonic-choice hidden">
+              <div><p class="km-kicker">ORACLE</p><h3 data-t="cartesianSymmetryTitle">Quasi-simmetria rilevata</h3><p id="cartesian-symmetry-message" class="km-muted"></p></div>
+              <div class="km-toolbar-actions"><button id="cartesian-symmetry-retain" class="km-secondary" data-t="retainCartesian">Mantieni la geometria</button><button id="cartesian-symmetry-apply" class="km-primary" data-t="applyCartesian">Simmetrizza le Cartesiane</button></div>
+            </div>
+            <div id="sonic-choice" class="km-card km-sonic-choice hidden">
+              <div><p class="km-kicker">SMITH</p><h3 data-t="sonicChoiceTitle">Come costruire le SONIC?</h3><p id="sonic-choice-message" class="km-muted" data-t="sonicChoiceLead">ORACLE ha terminato. Scegli ora se applicare la simmetria alle coordinate SONIC.</p></div>
+              <div class="km-toolbar-actions"><button id="sonic-build-plain" class="km-secondary" data-t="buildPlainSonic">SONIC non simmetrizzate</button><button id="sonic-build-symmetric" class="km-primary" data-t="buildSymmetricSonic">SONIC simmetrizzate</button></div>
+            </div>
+            <div id="sonic-results" class="km-card km-sonic-card hidden">
+              <div class="km-sonic-heading"><div><p class="km-kicker">SMITH</p><h3 data-t="sonicCoordinates">Coordinate SONIC</h3><p id="sonic-rank" class="km-muted"></p></div><div id="sonic-family-summary" class="km-family-summary"></div></div>
+              <div class="km-filter-row"><label><span data-t="filterFamily">Famiglia</span><select id="sonic-family-filter"></select></label><label><span data-t="searchCoordinate">Cerca coordinata</span><input id="sonic-search" type="search" /></label><span id="sonic-visible-count" class="km-count-badge"></span></div>
+              <div class="km-table-wrap"><table class="km-sonic-table"><thead><tr><th data-t="coordinate">Coordinata</th><th data-t="family">Famiglia</th><th data-t="symmetry">Simmetria</th><th data-t="definition">Definizione</th><th data-t="quality">Qualità</th></tr></thead><tbody id="sonic-table-body"></tbody></table></div>
+            </div>
+          </section>
+          <div class="km-actions"><button class="km-secondary" data-back data-t="back">Indietro</button><button class="km-primary" data-continue disabled data-t="continue">Continua</button></div>
+        </section>
+
+        <section data-stage-panel="path" class="km-panel hidden">
+          <p class="km-kicker" data-t="pathKicker">MOLECULE</p><h2 data-t="pathTitle">Scegli il percorso</h2><p class="km-lead" data-t="pathLead">La presenza di diedri soft determina il percorso successivo.</p>
+          <div class="km-choice-grid km-two"><button class="km-choice" data-path="semi-rigid"><strong data-t="semiRigid">Semi-rigid</strong><small data-t="semiRigidLead">Direttamente a exploitation</small></button><button class="km-choice" data-path="flexible"><strong data-t="flexible">Flexible</strong><small data-t="flexibleLead">Prima exploration, poi exploitation</small></button></div>
+          <div class="km-actions"><button class="km-secondary" data-back data-t="back">Indietro</button></div>
+        </section>
+
+        <section data-stage-panel="exploration" class="km-panel hidden">
+          <p class="km-kicker">EXPLORATION</p><h2 data-t="explorationTitle">Esplora i diedri soft</h2><p class="km-lead" data-t="explorationLead">Scegli quali diedri esplorare e quali scansionare con periodicità definita.</p>
+          <div class="km-card km-exploration-card">
+            <h3 data-t="explorationKeymakerTitle">Decisione guidata da KEYMAKER</h3>
+            <p class="km-muted" data-t="explorationKeymakerLead">Classifica i diedri in soft e hard. I valori hard definiscono bacini distinti, esplorati con GA separati.</p>
+            <div id="exploration-coordinates" class="km-exploration-coordinates"></div>
+            <div class="km-toolbar-actions km-exploration-actions"><button id="exploration-classify" class="km-secondary" data-t="explorationClassify">Conferma soft/hard</button><button id="exploration-configure" class="km-primary" data-t="explorationConfigure" disabled>Prepara bacini e GA</button><button id="exploration-launch" class="km-primary" data-t="explorationLaunch" disabled>Lancia GA separati</button></div>
+            <div id="exploration-plan-status" class="km-status"></div>
+            <p class="km-note" data-t="explorationNote">Dopo la conferma KEYMAKER genera un GA indipendente per ogni combinazione dei diedri hard e passa tutti gli archivi a CYPHER per i medoidi.</p>
+            <div class="km-toolbar-actions"><button id="exploration-analyze" class="km-secondary" data-t="explorationAnalyze" disabled>Analizza con CYPHER</button></div>
+            <div id="exploration-medoids" class="km-medoid-gallery" aria-live="polite"></div>
+          </div>
+          <div class="km-actions"><button class="km-secondary" data-back data-t="back">Indietro</button><button class="km-primary" data-continue data-t="continue">Continua</button></div>
+        </section>
+
+        <section data-stage-panel="exploitation" class="km-panel hidden">
+          <p class="km-kicker">EXPLOITATION · RRHO</p><h2 data-t="exploitationTitle">Costruisci il livello armonico</h2><p class="km-lead" data-t="exploitationLead">KEYMAKER organizza il calcolo QM e lascia il risultato ispezionabile.</p>
+          <div class="km-card">
+            <label><span data-t="stationaryPoint">Punto stazionario</span><select id="qm-stationary-point"><option value="minimum" data-t="minimum">Minimo</option><option value="transition_state" data-t="transitionState">Stato di transizione</option></select></label>
+            <label><span>Composite methods</span><select id="qm-composite-method"><option value="">Standard (non-composite)</option><option value="pcs2-molpro">L2F12 · canonical CCSD(T*)-F12b/CABS + explicit CV</option><option value="l2-lite-f12-molpro">L2F12_lite · canonical CCSD(T*)-F12b/CABS + empirical CV</option><option value="l2fpa-lite-molpro">L2FPA_lite · MP2/CBS[T,Q] + [CCSD(T)-MP2]/DZ + empirical CV</option><option value="pl2-lite-mp2-molpro">PL2_lite-MP2(TZ/QZ) · PNO correction + MP2/QZ + empirical CV</option><option value="pl2-lite-f12-molpro">PL2F12_lite · PNO-LCCSD(T*)-F12b/CABS + empirical CV</option><option value="l2-lite-db-molpro">L2DB_lite · canonical correction + density-based completion + empirical CV</option><option value="pl2-lite-db-molpro">PL2DB_lite · PNO correction + density-based completion + empirical CV</option></select></label>
+            <label id="qm-composite-implementation-row" class="hidden"><span>Implementation</span><select id="qm-composite-implementation"></select></label>
+            <label id="qm-method-row"><span data-t="method">Metodo</span><select id="qm-method"><option>L0</option><option>L1</option><option>Standard</option><option>Other</option></select></label>
+            <label id="nwchem-method-row" class="hidden"><span>Metodo NWChem</span><select id="nwchem-method"><option value="PBE0">PBE0</option><option value="B3LYP">B3LYP</option><option value="PBE">PBE</option><option value="HF">HF</option><option value="MP2">MP2</option></select></label>
+            <label id="nwchem-basis-row" class="hidden"><span>Base NWChem</span><input id="nwchem-basis" type="text" value="def2-SVP" /></label>
+            <label><span data-t="program">Programma QM</span><select id="qm-program"><option value="matrix-gfn2">MATRIX-GFN2</option><option value="pyscf">PySCF</option><option value="pyfock">PyFock</option></select></label>
+            <label><span data-t="optimizer">Ottimizzatore</span><select id="qm-optimizer"><option value="link">LINK · chiamata QM a ogni iterazione</option><option value="native">Ottimizzatore nativo del programma QM</option></select></label>
+            <label><span>Hessiano iniziale</span><select id="qm-initial-hessian-mode"><option value="protocol_default">Protocollo automatico corrente</option><option value="optimizer_default">Default interno di LINK</option><option value="seed">Calcolo esplicito a un altro livello</option><option value="file">Importa da file</option></select></label>
+            <div id="qm-initial-hessian-seed-options" class="km-inline hidden"><label>Backend Hessiano<input id="qm-initial-hessian-backend" type="text" value="pyscf" /></label><label>Metodo Hessiano<input id="qm-initial-hessian-method" type="text" /></label><label>Base Hessiano<input id="qm-initial-hessian-basis" type="text" /></label><label>Route Hessiano<input id="qm-initial-hessian-route" type="text" /></label></div>
+            <div id="qm-initial-hessian-file-options" class="km-inline hidden"><label>Formato/engine<input id="qm-initial-hessian-engine" type="text" value="gdv" /></label><label>File Hessiano<input id="qm-initial-hessian-file" type="text" /></label><label>Origine<select id="qm-initial-hessian-kind"><option value="qm">QM</option><option value="force-field">Force field</option></select></label></div>
+            <label id="xtb-model-row" class="hidden"><span data-t="xtbModel">Modello xTB</span><select id="xtb-model"><option>GFN-FF</option><option>GFN-xTB</option></select></label>
+            <label id="gdv-coordinate-row" class="hidden"><span data-t="gdvCoordinates">Coordinate dell’ottimizzatore GDV</span><select id="gdv-coordinates"><option value="native">Coordinate interne ridondanti native</option><option value="readallgic">SONIC · ReadAllGIC</option></select></label>
+            <label><span data-t="machine">Macchina</span><select id="qm-machine"><option value="auto">Automatica</option><option value="local">Locale</option></select></label>
+            <div class="km-inline"><label><span data-t="processors">Processori</span><input id="qm-cpu" type="number" min="1" value="1" /></label><label><span data-t="memory">Memoria (GB)</span><input id="qm-memory" type="number" min="1" value="8" /></label></div>
+            <div class="km-inline"><label>Stato (0 = fondamentale)<input id="qm-state" type="number" min="0" value="0" /></label><label>Radici calcolate<input id="qm-roots" type="number" min="1" value="3" /></label><label>Spin<select id="qm-spin"><option value="singlet">Singlet</option><option value="triplet">Triplet</option></select></label></div>
+            <label class="km-check"><input id="qm-freeze-core" type="checkbox" /><span>Frozen core</span></label>
+            <label>Spazio di ottimizzazione<select id="qm-coordinate-scope"><option value="totally-symmetric">SONIC totalsimmetriche</option><option value="full">SONIC complete</option></select></label>
+            <div class="km-inline"><label>Gradiente<select id="qm-gradient"><option value="analytic">Analitico</option><option value="numerical">Numerico in SONIC</option><option value="hybrid">Ibrido fissato dal composito</option></select></label><label>Passo (bohr)<input id="qm-gradient-step" type="number" min="0.000001" step="0.0001" value="0.001" /></label><label>Stencil<select id="qm-gradient-stencil"><option value="central">Centrale</option><option value="forward">In avanti</option></select></label></div>
+            <div class="km-inline"><label>Thread/calcolo<input id="qm-backend-threads" type="number" min="1" value="1" /></label><label>Energie parallele (0 = auto)<input id="qm-fd-workers" type="number" min="0" value="0" /></label></div>
+            <label class="km-check"><input id="qm-hessian" type="checkbox" /><span data-t="hessian">Calcolare anche l'Hessiano</span></label>
+            <div id="qm-hessian-options" class="km-inline hidden">
+              <label>Base Hessiana<select id="qm-hessian-basis"><option value="sycart">SYCART · TR-free (MATRIX-GFN2)</option><option value="sonic">SONIC · coordinate interne di simmetria</option><option value="normal-modes">Modi normali da livello inferiore</option></select></label>
+              <label id="qm-normal-mode-source-row" class="hidden">Sorgente modi normali<input id="qm-normal-mode-source" type="text" placeholder="file XYzin con #NORMAL_MODES" /></label>
+              <label id="qm-normal-mode-step-row" class="hidden">Passo Q (√amu·bohr)<input id="qm-normal-mode-step" type="number" min="0.0001" step="0.01" value="0.10" /></label>
+              <label id="qm-normal-mode-generate-row" class="km-check hidden"><input id="qm-normal-mode-generate" type="checkbox" /><span>Genera prima i modi a livello inferiore</span></label>
+              <div id="qm-normal-mode-reference-row" class="km-inline hidden"><label>Backend riferimento<select id="qm-normal-mode-reference-program"><option>GDV</option><option>ORCA</option><option>PySCF</option><option>eT</option></select></label><label>Metodo riferimento<input id="qm-normal-mode-reference-method" type="text" value="B3LYP" /></label><label>Base riferimento<input id="qm-normal-mode-reference-basis" type="text" value="6-31+G(d)" /></label></div>
+            </div>
+            <button id="qm-prepare" class="km-secondary" data-t="prepareInput">Prepara input</button><button id="qm-launch" class="km-primary" data-t="launch">Lancia in background</button>
+            <div class="km-inline"><button id="qm-open-input" class="km-secondary" data-t="inspectInput">Ispeziona input</button><button id="qm-open-output" class="km-secondary" data-t="inspectOutput">Ispeziona output</button></div><div class="km-inline"><button id="qm-pause" class="km-secondary" data-t="pauseJob">Pausa</button><button id="qm-resume" class="km-secondary" data-t="resumeJob">Riprendi</button><button id="qm-cancel" class="km-secondary" data-t="cancelJob">Annulla</button><button id="qm-restart" class="km-secondary" data-t="restartJob">Rilancia</button></div><div id="qm-status" class="km-status"></div><div id="qm-live-status" class="km-qm-live-status" aria-live="polite"><div id="qm-progress-label"></div><progress id="qm-progress" max="1" value="0"></progress><div id="qm-metrics" class="km-qm-metrics"></div><div id="qm-events" class="km-qm-events"></div></div>
+            <button id="hessian-analysis-open" class="km-secondary hidden" data-t="analyzeHessian">Analizza Hessiano</button>
+          </div>
+          <div class="km-actions"><button class="km-secondary" data-back data-t="back">Indietro</button><button class="km-primary" data-continue data-t="continue">Continua</button></div>
+        </section>
+
+        <section data-stage-panel="prediction_assignment" class="km-panel hidden">
+          <p class="km-kicker">PREDICTION / ASSIGNMENT</p><h2 data-t="predictionTitle">Prediction / Assignment</h2><p class="km-lead" data-t="predictionLead">Il seguito anharmonico usa gli Hessiani e gli artefatti prodotti da exploitation.</p><div class="km-card"><div id="prediction-status" class="km-status" data-t="predictionReady">In attesa dei risultati di exploitation.</div><button class="km-primary" data-t="anharmonic">Anharmonic contributions</button></div><div class="km-actions"><button class="km-secondary" data-back data-t="back">Indietro</button></div>
+        </section>
+      </section>
+
+      <dialog id="lcb26-catalog-dialog" class="km-dialog km-catalog-dialog">
+        <div class="km-dialog-head"><div><p class="km-kicker">LCB26</p><h2 data-t="catalogTitle">Scegli dal catalogo LCB26</h2></div><button id="lcb26-catalog-close" class="km-secondary" type="button" data-t="close">Chiudi</button></div>
+        <div class="km-catalog-family-tabs"><button type="button" data-catalog-family="amino_acids" class="km-secondary" data-t="catalogAminoAcids">Aminoacidi</button><button type="button" data-catalog-family="noncanonical_amino_acids" class="km-secondary" data-t="catalogNoncanonicalAminoAcids">Aminoacidi non canonici</button><button type="button" data-catalog-family="aminoacidic_residues" class="km-secondary" data-t="catalogResidues">Dipeptidi analoghi</button><button type="button" data-catalog-family="dna_bases" class="km-secondary" data-t="catalogDnaBases">Basi del DNA</button><button type="button" data-catalog-family="sugars" class="km-secondary" data-t="catalogSugars">Zuccheri</button><button type="button" data-catalog-family="pahs" class="km-secondary" data-t="catalogPahs">PAH</button><button type="button" data-catalog-family="drugs" class="km-secondary" data-t="catalogDrugs">Farmaci</button><button type="button" data-catalog-family="cage_systems" class="km-secondary" data-t="catalogCage">Sistemi gabbia/tensionati</button><button type="button" data-catalog-family="n_heterocycles" class="km-secondary" data-t="catalogNHeterocycles">Eterocicli N</button><button type="button" data-catalog-family="o_s_heterocycles" class="km-secondary" data-t="catalogOSHeterocycles">Eterocicli O/S</button><button type="button" data-catalog-family="carbonyls_acids" class="km-secondary" data-t="catalogCarbonyls">Carbonili/acidi</button><button type="button" data-catalog-family="halogenated" class="km-secondary" data-t="catalogHalogenated">Alogenati</button><button type="button" data-catalog-family="s_p_b_compounds" class="km-secondary" data-t="catalogSPB">S/P/B</button><button type="button" data-catalog-family="miscellaneous" class="km-secondary" data-t="catalogMiscellaneous">Miscellanea</button></div>
+        <p id="lcb26-catalog-status" class="km-status"></p>
+        <div id="lcb26-catalog-grid" class="km-catalog-grid"></div>
+      </dialog>
+      <dialog id="hessian-dialog" class="km-dialog km-hessian-dialog">
+        <div class="km-dialog-head"><div><p class="km-kicker">MATRIX GF / PED</p><h2 data-t="hessianAnalysis">Analisi dell’Hessiano</h2></div><button id="hessian-close" class="km-secondary" data-t="close">Chiudi</button></div>
+        <div id="hessian-analysis-status" class="km-status"></div>
+        <div id="hessian-analysis-content" class="hidden">
+          <div class="km-hessian-grid"><section><h3 data-t="cartesianHeatmap">Hessiano Cartesiano</h3><canvas id="cartesian-heatmap" width="520" height="520"></canvas></section><section><h3 data-t="sonicHeatmap">Hessiano SONIC</h3><canvas id="sonic-heatmap" width="520" height="520"></canvas></section></div>
+          <div class="km-dialog-toolbar"><button id="normal-modes-open" class="km-primary" data-t="viewNormalModes">Visualizza modi normali</button><label><span data-t="pedThreshold">Soglia relativa al massimo del modo</span><select id="ped-threshold"><option value="10">10%</option><option value="20">20%</option></select></label></div>
+          <section><h3 data-t="frequencies">Frequenze</h3><div id="frequency-list" class="km-frequency-list"></div></section>
+          <section><h3> PED</h3><div id="ped-by-mode" class="km-ped-list"></div></section>
+        </div>
+      </dialog>
+      <div id="toast" class="km-toast" role="status"></div>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

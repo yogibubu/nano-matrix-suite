@@ -1,0 +1,107 @@
+{
+  "version": "version_1",
+  "supplementary_architecture_study": {
+    "date": "2026-10-19",
+    "path": "reproducibility/ablation/README.md",
+    "type": "Three-seed warm-start adaptation; not from-scratch comparison",
+    "reference_weights_changed": false,
+    "conclusion": "No appreciable validation gain from added dot product; retain joint triplet/quartet updates. Two no-block seeds reached epoch cap."
+  },
+  "role": "User-selected reference for fitted-atomic CV",
+  "technical_model_id": "hpcs2-pcs2-minus-cv-alpha-v1",
+  "model_manifest": "model/manifest.json",
+  "cv": {
+    "version": "cv-eq14-atomic-fitted119-w1-20261019",
+    "reference": "A Continuous Transferable Core-Valence Geometry Correction, Eq.14 atomic sum; Table 4 operational 119-scan fit, H fixed to zero",
+    "doi": "10.1021/acs.jctc.6c01401",
+    "model": "Eq.14 fitted alpha_A + alpha_B, w=1",
+    "alpha_milliangstrom": {
+      "H": 0.0,
+      "B": -2.14579821916234,
+      "C": -1.568858963687482,
+      "N": -1.159519468450236,
+      "O": -0.6738774591445151,
+      "F": -0.20071799163733228,
+      "Al": -6.871317608814878,
+      "Si": -4.15027961880849,
+      "P": -3.4250957278614926,
+      "S": -2.946513637153669,
+      "Cl": -1.409888530357897
+    },
+    "supporting_data_doi": "10.1021/acs.jctc.6c01401.s001",
+    "supporting_zip_md5": "05f36191385379ea08c7ad2b7cd1cc4c",
+    "calibration_n": 119,
+    "calibration_mae_milliangstrom": 0.520404693650454,
+    "calibration_rmse_milliangstrom": 0.750023515224231,
+    "fit_uses_pcs2": false,
+    "weight": 1.0,
+    "distance_dependent": false,
+    "conjugation": false,
+    "hydrogen_bond": false,
+    "acid": false,
+    "target": "r_PCS2 - CV_AB",
+    "prediction": "r_HPCS2 + delta_ML + CV_AB",
+    "angle_cv": 0.0
+  },
+  "prediction": "HPCS2 + mean(delta_ML) + signed CV; angular CV=0",
+  "public_pretraining_molecules": 10808,
+  "historical_public_hpo_molecules": 1000,
+  "pcs2_systems": 321,
+  "split_counts": {
+    "train": 255,
+    "validation": 32,
+    "test": 34
+  },
+  "metrics": {
+    "train": {
+      "bond_mae_angstrom": 0.00016208253218289516,
+      "bond_rmse_angstrom": 0.0004079215910331054,
+      "source_bond_mae_angstrom": 0.006751397107158713,
+      "bond_count": 2666,
+      "bond_fraction_within_target": 0.9913728432108027,
+      "angle_mae_degrees": 0.008512318861870894,
+      "angle_rmse_degrees": 0.030321173905605507,
+      "source_angle_mae_degrees": 0.33700683547459265,
+      "angle_count": 4263,
+      "angle_fraction_within_target": 0.993431855500821,
+      "selection_score": 0.24720572080160408
+    },
+    "validation": {
+      "bond_mae_angstrom": 0.001217293901800632,
+      "bond_rmse_angstrom": 0.0038554178573697263,
+      "source_bond_mae_angstrom": 0.005950677373367183,
+      "bond_count": 477,
+      "bond_fraction_within_target": 0.750524109014675,
+      "angle_mae_degrees": 0.13679578373341283,
+      "angle_rmse_degrees": 0.3460298864969745,
+      "source_angle_mae_degrees": 0.24973533957031632,
+      "angle_count": 814,
+      "angle_fraction_within_target": 0.6928746928746928,
+      "selection_score": 2.58525173913476
+    },
+    "test": {
+      "bond_mae_angstrom": 0.0009129865574434422,
+      "bond_rmse_angstrom": 0.0014656738827836173,
+      "source_bond_mae_angstrom": 0.006141204854407145,
+      "bond_count": 480,
+      "bond_fraction_within_target": 0.6916666666666667,
+      "angle_mae_degrees": 0.10300729759115639,
+      "angle_rmse_degrees": 0.20693273224901101,
+      "source_angle_mae_degrees": 0.20460431042624144,
+      "angle_count": 819,
+      "angle_fraction_within_target": 0.6923076923076923,
+      "selection_score": 1.943059533355006
+    }
+  },
+  "training_chain": [
+    "public xTB->DFT",
+    "xTB->PCS2",
+    "HPCS2->PCS2",
+    "HPCS2->PCS2-CV"
+  ],
+  "source_run": "runs/transfer/hpcs2-pcs2-minus-cv-alpha-v1",
+  "no_rmsd_loss": true,
+  "no_torsion_targets": true,
+  "replay_status": "Smoke/preflight validation only unless a replay completion marker states otherwise",
+  "caveat": "Reference chosen by user, not established superior. Historically inspected test remains descriptive."
+}

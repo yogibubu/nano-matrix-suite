@@ -1,0 +1,41 @@
+{
+  "schema": "matrix.gfn2.hybrid-solver-qualification.v1",
+  "generated_at_utc": "2026-09-23T14:22:57.232222+00:00",
+  "passed": true,
+  "acceptance": {
+    "inverse_sqrt_residual": 5e-12,
+    "mixed_product_max_absolute": 5e-05,
+    "sp2_energy_max_absolute_hartree": 2e-10,
+    "sp2_gradient_max_absolute_hartree_per_bohr": 2e-07,
+    "sp2_charge_max_absolute_electron": 2e-08,
+    "batch_energy_max_absolute_hartree": 1e-12,
+    "implicit_adjoint_residual": 1e-12
+  },
+  "maxima": {
+    "inverse_sqrt_residual": 2.8780968012433086e-14,
+    "mixed_product_max_absolute": 5.1512755021576595e-06,
+    "sp2_energy_max_absolute_hartree": 1.7763568394002505e-15,
+    "sp2_gradient_max_absolute_hartree_per_bohr": 2.820897834765468e-09,
+    "sp2_charge_max_absolute_electron": 1.5295558597472336e-08,
+    "batch_energy_max_absolute_hartree": 0.0,
+    "implicit_adjoint_residual": 2.7755575615628914e-17
+  },
+  "newton_schulz_iterations": 11,
+  "open_shell_fallback_solver": "diagonalization",
+  "cases": [
+    {
+      "case_id": "hydrogen",
+      "solver": "dense-sp2",
+      "energy_absolute_hartree": 0.0,
+      "gradient_max_absolute_hartree_per_bohr": 8.326672684688674e-17,
+      "charge_max_absolute_electron": 0.0
+    },
+    {
+      "case_id": "water",
+      "solver": "dense-sp2",
+      "energy_absolute_hartree": 1.7763568394002505e-15,
+      "gradient_max_absolute_hartree_per_bohr": 2.820897834765468e-09,
+      "charge_max_absolute_electron": 1.5295558597472336e-08
+    }
+  ]
+}

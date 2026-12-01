@@ -1,0 +1,48 @@
+{
+  "schema": "matrix.keymaker.protocol_manifest.v1",
+  "protocol_id": "lock-lam-cut-pruning.v1",
+  "manifest_version": "1.0.0",
+  "status": "approved",
+  "owner_operation": "rovib",
+  "entrypoint": "KEYMAKER",
+  "title": "Qualify energy pruning of coupled LOCK LAM states",
+  "summary": "Compare cut-product pruning and time-reversal reuse on a frozen two- to four-coordinate LOCK surface against a same-quadrature reference. Methoxyacetaldehyde is the worked case.",
+  "calculation_protocol": "spectroscopy.rotational.v1",
+  "aliases": ["lock_lam_pruning"],
+  "dependencies": ["lock-rovibrational-workflow.v1"],
+  "routes": [],
+  "inputs": [
+    {
+      "name": "frozen_request",
+      "schema": "matrix.lock.lam_cut_pruning_request.v1",
+      "required": true
+    },
+    {
+      "name": "versioned_surface",
+      "schema": "matrix.lock.lam_rotation_surface.v5",
+      "required": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "qualification",
+      "schema": "matrix.lock.lam_cut_pruning_result.v1",
+      "required": true
+    }
+  ],
+  "gates": [
+    "Freeze the surface bytes and request by SHA256, record the verified compute host and resume completed controls only against the same identity.",
+    "Declare the grid budget, J blocks, retained LAM states, strictly increasing product counts, and signed energy differences with tolerances before numerical execution.",
+    "Use the existing LOCK cut-product solver and the same full coupled potential, kinetic metric, scalar terms, boundary conditions and rotation contraction for the full and pruned reference.",
+    "Test any reuse of time-reversed sectors against independent diagonalization on the same pruned basis and check the assigned observables as well as the ordered energies.",
+    "Accept a reduced product count only if all declared observables and the rotation check pass at that count and at a genuinely larger retained basis. Test the tunneling gap and individual resolved A/E line separations for methoxyacetaldehyde.",
+    "This qualifies basis reduction on the supplied finite quadrature. Convergence in domain, quadrature, electronic surface accuracy and experimental line strengths requires independent controls."
+  ],
+  "implementation": {
+    "owner_api": "matrix_rovib.lam_pruning_protocol",
+    "action": "run_lam_cut_pruning_protocol"
+  },
+  "coordinate_policy": "Preserve the TRINITY or LOCK surface representation, frame, units and symmetry. Form trial products from frozen-coordinate cuts through the grid minimum; project the full operator for qualification.",
+  "backend_policy": "Registration launches no work. Execute only on the declared verified host and in a finite checkpointed numerical ladder. No electronic jobs, additional potential points or fits are part of this protocol.",
+  "change_policy": "new_version_and_explicit_approval"
+}

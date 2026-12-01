@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.scientific_qualification_suite.v3",
+  "title": "LOCK scientific qualification suite v3",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "checks", "evidence", "source_artifacts", "passed"],
+  "properties": {
+    "schema": {"const": "matrix.lock.scientific_qualification_suite.v3"},
+    "checks": {"type": "object", "additionalProperties": {"type": "boolean"}},
+    "evidence": {"type": "object", "additionalProperties": {"type": ["number", "integer"]}},
+    "source_artifacts": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "passed": {"type": "boolean"}
+  }
+}

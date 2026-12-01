@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.ram_k_performance.v1",
+  "type": "object",
+  "required": ["schema", "platform", "python", "configuration", "timings_seconds", "parallel_speedup", "parity"],
+  "properties": {
+    "schema": {"const": "matrix.lock.ram_k_performance.v1"},
+    "platform": {"type": "string"},
+    "python": {"type": "string"},
+    "configuration": {"type": "object"},
+    "timings_seconds": {"type": "object"},
+    "parallel_speedup": {"type": "number", "exclusiveMinimum": 0},
+    "parity": {"type": "object"}
+  }
+}

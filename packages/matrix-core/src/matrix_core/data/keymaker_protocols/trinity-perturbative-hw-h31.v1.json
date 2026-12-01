@@ -1,0 +1,57 @@
+{
+  "schema": "matrix.keymaker.protocol_manifest.v1",
+  "protocol_id": "trinity-perturbative-hw-h31.v1",
+  "manifest_version": "1.0.0",
+  "status": "approved",
+  "owner_operation": "trinity",
+  "entrypoint": "KEYMAKER",
+  "title": "Perturbative Herman-Wallis and H31 in matched rectilinear and curvilinear normals",
+  "summary": "Explicit order-two Hamiltonian/dipole contact response, retained resonances, closed normal-polynomial coefficients and independent PDVCI references.",
+  "calculation_protocol": "surface.selective_anharmonic.v1",
+  "aliases": [
+    "trinity_perturbative_hw_h31"
+  ],
+  "dependencies": [
+    "dvr-eckart-coordinate-jet.v1",
+    "trinity-harmonic-field.v1"
+  ],
+  "routes": [],
+  "inputs": [
+    {
+      "name": "coefficient_request",
+      "schema": "matrix.trinity.perturbative_hw_h31_request.v1",
+      "required": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "coefficient_plan",
+      "schema": "matrix.trinity.perturbative_hw_h31_plan.v1",
+      "required": true
+    },
+    {
+      "name": "coefficient_qualification",
+      "schema": "matrix.trinity.perturbative_hw_h31_qualification.v1",
+      "required": true
+    }
+  ],
+  "gates": [
+    "Freeze the common acquired PES/DMS, geometry, atom order, masses, units, normal scaling, both coordinate jets, frame, phases and contact partition by content hash. No independent refit may masquerade as a coordinate comparison.",
+    "Primary results are perturbative HW amplitudes and bare/induced/retained H31, not factors extracted from a variational diagonalization. PDVCI is an independent reference; DMRG is an internal solver of its selected block.",
+    "Declare H0, Hamiltonian/property grades, exact equilibrium-rotor versus harmonic denominators, rotational polynomial order, both endpoint normalization and same-order rotationless band reference. Never report an asymmetric-top line factor as fitted scalar linear-band A1/A2.",
+    "Expand intermediate vibrational-state sums into closed finite mode-index/factorial/frequency contractions. Retain angular operator ordering and direction-cosine commutators. Label established identities separately from new curvilinear derivative content.",
+    "Retain the complete kinetic metric and measure, residual source force and its fourth-coordinate-map derivative contraction. Use a qualified stationary reference for stationary VPT2; an explicitly force-retained bare-Taylor family is a different declared calculation.",
+    "Reuse existing nano-MATRIX normal-ordering, occupation-shift, resonance, canonical wave, property and LOCK angular owners. Complete finite virtual closure before projecting endpoints. Numerical budgets raise errors, never silently discard allowed coefficients.",
+    "Keep internal polyad denominators out of external sums; do not floor a resonant pole. Save bare, induced, pre-second-elimination and retained H31 with the same state phases and partition. Do not add effective H31 to a Hamiltonian already containing its bare channel and the same contact correction.",
+    "Check the physical Watson metric/scalar limit and independent oscillator/canonical references. Freeze derivative/polyad/phase controls. A coefficient-numerics certificate alone never qualifies an absolute molecular intensity or establishes curvilinear superiority.",
+    "Launch calculations only on verified MAC-STUDIO or Oracle. Freeze a finite control plan, resume compatible completed checkpoints, and never enrich the acquired electronic field automatically.",
+    "All existing manifests remain immutable. Physics, conventions or acceptance changes require a new protocol version and explicit user approval."
+  ],
+  "implementation": {
+    "owner_api": "matrix_trinity.hw_h31_protocol",
+    "action": "freeze_hw_h31_plan"
+  },
+  "coordinate_policy": "Matched physical field in rectilinear/curvilinear normal coordinates; qualified Eckart jets, complete metric/measure and phase transport.",
+  "backend_policy": "Remote-only perturbative owners; PDVCI is independent validation. No new quantum-chemistry job, new solver or unbounded control loop.",
+  "change_policy": "new_version_and_explicit_approval"
+}

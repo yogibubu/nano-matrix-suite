@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools==84.0.0", "wheel==0.48.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "matrix-kinetics"
+version = "0.1.0rc8"
+description = "BANE: activated and barrierless reaction kinetics and chemical master equations for MATRIX"
+requires-python = ">=3.11"
+dependencies = [
+  "matrix-chem==0.1.0rc8",
+  "matrix-core==0.1.0rc8",
+  "matrix-rovib==0.1.0rc8",
+  "matrix-thermo==0.1.0rc8",
+  "matrix-gf==0.1.0rc8",
+  "numpy>=1.26,<2.4",
+  "scipy>=1.12",
+  "threadpoolctl>=3.1",
+]
+
+[project.scripts]
+matrix-bane = "matrix_kinetics.bane:main"
+matrix-vrc-tst = "matrix_kinetics.vrc_cli:main"
+
+[project.optional-dependencies]
+vrc-processes = ["joblib>=1.3"]
+vrc-tst = ["matrix-architect==0.1.0rc8", "matrix-sentinel==0.1.0rc8", "matrix-mifune==0.1.0rc8", "matrix-oracle==0.1.0rc8"]
+master-equation-precision = ["mpmath>=1.3"]
+master-equation-mpi = ["mpi4py>=4.0"]
+collision-dynamics = ["matrix-mifune==0.1.0rc8"]
+advanced-tunneling = ["matrix-trinity[anharmonic,sampling]==0.1.0rc8"]
+integrations = [
+  "matrix-dvr==0.1.0rc8",
+  "matrix-link==0.1.0rc8",
+  "matrix-smith==0.1.0rc8",
+  "matrix-zaff==0.1.0rc8",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

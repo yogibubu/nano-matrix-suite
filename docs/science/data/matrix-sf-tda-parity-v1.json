@@ -1,0 +1,365 @@
+{
+  "schema": "matrix.sf_tda.external_parity.v1",
+  "model": "SF-TDA-MATRIX-GFN2-R.v1",
+  "external_oracle": {
+    "path": "/opt/homebrew/bin/std2",
+    "sha256": "63b760dd59b9b2f85cf690ba3c47e105de343ee689c0514bc1c513a4febe7aca",
+    "command": [
+      "stda",
+      "-xtb",
+      "-sf",
+      "-e",
+      "7.0"
+    ]
+  },
+  "tolerances": {
+    "root_energy_ev": 2e-05,
+    "matrix_hartree": 2e-13,
+    "eigenvalue_hartree": 2e-10,
+    "eigenvector_residual_hartree": 2e-10
+  },
+  "cases": [
+    {
+      "case": "oh-doublet",
+      "symbols": [
+        "O",
+        "H"
+      ],
+      "multiplicity": 2,
+      "active_rectangle": {
+        "occupied_alpha": 4,
+        "virtual_beta": 2
+      },
+      "resident": {
+        "primary_configurations": 4,
+        "pt_included": 0,
+        "total_configurations": 4,
+        "roots_ev": [
+          -8.049319356554635,
+          -7.913381036315064,
+          -5.494484166996769,
+          -2.1313592230926632
+        ],
+        "matrix_free_literal_max_abs_hartree": 0.0,
+        "dense_davidson_eigenvalue_max_abs_hartree": 0.0,
+        "eigenvector_residual_max_hartree": 2.3313075501003857e-16
+      },
+      "external": {
+        "primary_configurations": 4,
+        "pt_candidates": 4,
+        "pt_included": 0,
+        "total_configurations": 4,
+        "roots_ev": [
+          -8.04931,
+          -7.91339,
+          -5.49448,
+          -2.13136
+        ]
+      },
+      "compared_roots": 4,
+      "maximum_absolute_root_residual_ev": 9.356554635076009e-06,
+      "configuration_counts_match": true
+    },
+    {
+      "case": "cn-doublet",
+      "symbols": [
+        "C",
+        "N"
+      ],
+      "multiplicity": 2,
+      "active_rectangle": {
+        "occupied_alpha": 5,
+        "virtual_beta": 3
+      },
+      "resident": {
+        "primary_configurations": 15,
+        "pt_included": 0,
+        "total_configurations": 15,
+        "roots_ev": [
+          -6.132324171731109,
+          -3.681125187637848,
+          -3.6811251876378437,
+          -2.9184224993368466,
+          -1.6897412832998977,
+          -1.6897412832998824,
+          0.7140443197973441,
+          0.76167062360448,
+          0.7616706236044849,
+          0.7616706236044944,
+          0.7616706236044991,
+          1.5242493685893514,
+          1.5242493685893659,
+          5.156705613660516,
+          5.156705613660532
+        ],
+        "matrix_free_literal_max_abs_hartree": 0.0,
+        "dense_davidson_eigenvalue_max_abs_hartree": 0.0,
+        "eigenvector_residual_max_hartree": 1.0660934637488099e-16
+      },
+      "external": {
+        "primary_configurations": 15,
+        "pt_candidates": 0,
+        "pt_included": 0,
+        "total_configurations": 15,
+        "roots_ev": [
+          -6.13233,
+          -3.68112,
+          -3.68112,
+          -2.91843,
+          -1.68974,
+          -1.68974,
+          0.71405,
+          0.76166,
+          0.76166,
+          0.76166,
+          0.76167,
+          1.52425,
+          1.52425,
+          5.15671,
+          5.15671
+        ]
+      },
+      "compared_roots": 15,
+      "maximum_absolute_root_residual_ev": 1.0623604494441885e-05,
+      "configuration_counts_match": true
+    },
+    {
+      "case": "ch3-doublet",
+      "symbols": [
+        "C",
+        "H",
+        "H",
+        "H"
+      ],
+      "multiplicity": 2,
+      "active_rectangle": {
+        "occupied_alpha": 4,
+        "virtual_beta": 4
+      },
+      "resident": {
+        "primary_configurations": 5,
+        "pt_included": 0,
+        "total_configurations": 5,
+        "roots_ev": [
+          -5.7869068931991485,
+          -2.0240804998158817,
+          -2.024079895844152,
+          0.600115463737958,
+          6.137332496730455
+        ],
+        "matrix_free_literal_max_abs_hartree": 0.0,
+        "dense_davidson_eigenvalue_max_abs_hartree": 0.0,
+        "eigenvector_residual_max_hartree": 5.072075145853784e-17
+      },
+      "external": {
+        "primary_configurations": 5,
+        "pt_candidates": 11,
+        "pt_included": 0,
+        "total_configurations": 5,
+        "roots_ev": [
+          -5.7869,
+          -2.02408,
+          -2.02408,
+          0.60011,
+          6.13733
+        ]
+      },
+      "compared_roots": 5,
+      "maximum_absolute_root_residual_ev": 6.8931991483722754e-06,
+      "configuration_counts_match": true
+    },
+    {
+      "case": "ch2-triplet",
+      "symbols": [
+        "C",
+        "H",
+        "H"
+      ],
+      "multiplicity": 3,
+      "active_rectangle": {
+        "occupied_alpha": 4,
+        "virtual_beta": 4
+      },
+      "resident": {
+        "primary_configurations": 8,
+        "pt_included": 0,
+        "total_configurations": 8,
+        "roots_ev": [
+          -6.993854697786163,
+          -5.807528531116009,
+          -5.786906893199127,
+          -4.600617783447915,
+          -3.4764255062988494,
+          -2.269732149384844,
+          -0.6266366043951859,
+          0.5800809865614105
+        ],
+        "matrix_free_literal_max_abs_hartree": 0.0,
+        "dense_davidson_eigenvalue_max_abs_hartree": 0.0,
+        "eigenvector_residual_max_hartree": 2.932097992366429e-16
+      },
+      "external": {
+        "primary_configurations": 8,
+        "pt_candidates": 8,
+        "pt_included": 0,
+        "total_configurations": 8,
+        "roots_ev": [
+          -6.99385,
+          -5.80752,
+          -5.78691,
+          -4.60063,
+          -3.47642,
+          -2.26972,
+          -0.62663,
+          0.58007
+        ]
+      },
+      "compared_roots": 8,
+      "maximum_absolute_root_residual_ev": 1.2216552084609589e-05,
+      "configuration_counts_match": true
+    },
+    {
+      "case": "o2-triplet",
+      "symbols": [
+        "O",
+        "O"
+      ],
+      "multiplicity": 3,
+      "active_rectangle": {
+        "occupied_alpha": 7,
+        "virtual_beta": 3
+      },
+      "resident": {
+        "primary_configurations": 14,
+        "pt_included": 0,
+        "total_configurations": 14,
+        "roots_ev": [
+          -7.705277528212705,
+          -7.705277528212677,
+          -7.705277528212645,
+          -7.705277528212621,
+          -2.3740780534881725,
+          -2.3740780534881187,
+          -1.7219482678058207,
+          -1.7219482678058002,
+          -1.7219482678057625,
+          -1.7219482678057454,
+          0.3194115878636409,
+          0.31941158786369533,
+          2.783311733837186,
+          2.7833117338372424
+        ],
+        "matrix_free_literal_max_abs_hartree": 0.0,
+        "dense_davidson_eigenvalue_max_abs_hartree": 2.220446049250313e-16,
+        "eigenvector_residual_max_hartree": 2.4130399682438285e-16
+      },
+      "external": {
+        "primary_configurations": 14,
+        "pt_candidates": 7,
+        "pt_included": 0,
+        "total_configurations": 14,
+        "roots_ev": [
+          -7.70527,
+          -7.70527,
+          -7.70527,
+          -7.70527,
+          -2.37409,
+          -2.37409,
+          -1.72194,
+          -1.72194,
+          -1.72194,
+          -1.72194,
+          0.31942,
+          0.31942,
+          2.78331,
+          2.78332
+        ]
+      },
+      "compared_roots": 14,
+      "maximum_absolute_root_residual_ev": 1.1946511881077981e-05,
+      "configuration_counts_match": true
+    },
+    {
+      "case": "allyl-doublet",
+      "symbols": [
+        "C",
+        "C",
+        "C",
+        "H",
+        "H",
+        "H",
+        "H",
+        "H"
+      ],
+      "multiplicity": 2,
+      "active_rectangle": {
+        "occupied_alpha": 9,
+        "virtual_beta": 6
+      },
+      "resident": {
+        "primary_configurations": 21,
+        "pt_included": 5,
+        "total_configurations": 26,
+        "roots_ev": [
+          -5.067874528049717,
+          -4.211264525251118,
+          -2.760484366777488,
+          -1.3541661064894712,
+          -1.1615223951377691,
+          -0.793306953175855,
+          -0.3692764588547741,
+          0.12485399954280861,
+          0.34763005767659083,
+          1.5450887046082777,
+          1.8394406049356296,
+          2.4438144759420934,
+          2.961281348786622,
+          3.3111269038654263,
+          3.4985022659781655,
+          3.9915471595552203,
+          4.366285859837015,
+          4.729714563672255,
+          5.872362115387233,
+          6.202161139682079,
+          6.724770808027179
+        ],
+        "matrix_free_literal_max_abs_hartree": 0.0,
+        "dense_davidson_eigenvalue_max_abs_hartree": 6.661338147750939e-16,
+        "eigenvector_residual_max_hartree": 3.9049782279018133e-16
+      },
+      "external": {
+        "primary_configurations": 21,
+        "pt_candidates": 33,
+        "pt_included": 5,
+        "total_configurations": 26,
+        "roots_ev": [
+          -5.06787,
+          -4.21128,
+          -2.76049,
+          -1.35417,
+          -1.16152,
+          -0.7933,
+          -0.36927,
+          0.12485,
+          0.34763,
+          1.54509,
+          1.83943,
+          2.44381,
+          2.96128,
+          3.31112,
+          3.4985,
+          3.99155,
+          4.36629,
+          4.72971,
+          5.87237,
+          6.20216,
+          6.72478
+        ]
+      },
+      "compared_roots": 21,
+      "maximum_absolute_root_residual_ev": 1.5474748882304823e-05,
+      "configuration_counts_match": true
+    }
+  ],
+  "passed": true
+}

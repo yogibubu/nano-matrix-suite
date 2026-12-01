@@ -1,0 +1,748 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{cmap}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{listings}
+
+\hypersetup{
+  hidelinks,
+  pdftitle={MATRIX Remote QM Execution on oracle},
+  pdfauthor={MATRIX Development Team}
+}
+
+\definecolor{MatrixBlue}{HTML}{245C73}
+\definecolor{MatrixSlate}{HTML}{4A5561}
+\definecolor{MatrixGold}{HTML}{C88A2D}
+\definecolor{MatrixBg}{HTML}{F7F8F6}
+\emergencystretch=2em
+
+\lstdefinestyle{matrix}{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  frame=single,
+  rulecolor=\color{MatrixSlate!45},
+  backgroundcolor=\color{MatrixBg},
+  xleftmargin=0.5em,
+  xrightmargin=0.5em
+}
+
+\newcommand{\framework}{\texttt{MATRIX}}
+\newcommand{\host}{\texttt{ORACLE}}
+\newcommand{\xyzin}{\texttt{xyzin}}
+
+\title{\textbf{MATRIX Remote QM Execution on oracle}\\
+\large Running Gaussian, Molpro, ORCA, MRCC and CFOUR jobs for MATRIX workflows}
+\author{MATRIX Development Notes}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This manual describes the operational contract for running external quantum
+chemistry programs on the private Linux host \host{} and bringing the completed
+results back into \framework{}.  The remote machine is used only for execution
+of heavy QM jobs.  \framework{} remains the owner of the molecular state,
+shared \xyzin{} sections, generated Gaussian GIC inputs and normalized
+post-processing through the single QM-adapter layer.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Scope}
+
+The \host{} machine is intended for long background calculations with Gaussian,
+Molpro, ORCA, MRCC and CFOUR.  It is not a replacement for the local \framework{} source
+tree and it must not become a second set of parsers.  The normal workflow is:
+
+\begin{enumerate}
+  \item prepare or validate the molecule locally with \framework{};
+  \item generate the QM input locally when \framework{} owns the input format,
+        for example Gaussian ReadAllGIC files from frozen SMITH/SONIC data;
+  \item copy the input file to \host{};
+  \item submit the job in the remote \texttt{\textasciitilde/matrix} work area;
+  \item copy completed logs, checkpoint-derived files or Molden files back;
+  \item promote the output through the corresponding \framework{} adapter into
+        shared \xyzin{} sections.
+\end{enumerate}
+
+Passwords, personal credentials and site-specific secrets must not be written
+in the repository, in job inputs or in shell scripts.  Use the interactive SSH
+prompt or a normal SSH key managed outside the repository.
+
+\section{Remote Directory Layout}
+
+The remote execution area is \texttt{\textasciitilde/matrix}.  The following
+subdirectories have fixed meanings:
+
+\begin{longtable}{
+  >{\raggedright\arraybackslash}p{0.25\linewidth}
+  >{\raggedright\arraybackslash}p{0.65\linewidth}}
+\toprule
+Directory & Purpose \\
+\midrule
+\texttt{\textasciitilde/matrix/bin} & MATRIX helper scripts on the remote host. \\
+\texttt{\textasciitilde/matrix/inputs} & Input files copied from the local workstation. \\
+\texttt{\textasciitilde/matrix/jobs} & Per-job working directories created by the submit helper. \\
+\texttt{\textasciitilde/matrix/logs} & Lightweight submit logs and redirected program output. \\
+\texttt{\textasciitilde/matrix/outputs} & Optional collection area for selected final products. \\
+\texttt{\textasciitilde/matrix/repo} & Optional clone or mirror of MATRIX when needed for tests. \\
+\texttt{\textasciitilde/matrix/scratch} & MATRIX-owned scratch area; large Gaussian scratch is controlled separately. \\
+\bottomrule
+\end{longtable}
+
+Gaussian scratch is configured through \texttt{GAUSS\_SCRDIR}.  The current
+policy is to keep large Gaussian scratch under the local scratch filesystem
+configured on \host{}, not inside the Git repository.
+
+\section{Environment}
+
+The login shell on \host{} sources \texttt{\textasciitilde/.matrix\_env.sh}
+from both \texttt{\textasciitilde/.bashrc} and, when available,
+\texttt{\textasciitilde/.zshrc}.  The environment file is intentionally narrow:
+it exposes only the production Gaussian choices and the supported module stack.
+
+\begin{lstlisting}[style=matrix]
+setgau gdv32
+setgau g16
+module load molpro/2025.3
+module load orca/6.1.1
+export MATRIX_CFOUR_HOME=/path/to/cfour_versions/cfour_2_precompiled
+\end{lstlisting}
+
+Older GDV variants are disabled for MATRIX use.  Jobs must use only
+\texttt{gdv32} or \texttt{g16}.  Do not source historical external-code
+environments such as \texttt{elecext-env}, \texttt{External} or
+\texttt{RunGauExternal}; they are outside the MATRIX execution contract.
+
+Useful checks after login are:
+
+\begin{lstlisting}[style=matrix]
+command -v gdv
+command -v g16
+command -v molpro
+command -v orca
+command -v /opt/MRCC/2023-08-28.binary/dmrcc
+test -x "$MATRIX_CFOUR_HOME/bin/xcfour"
+module list
+echo "$GAUSS_SCRDIR"
+\end{lstlisting}
+
+The expected Molpro version for this machine is Molpro 2025.3.  If
+\texttt{module load molpro/2025.3} stops working, treat that as an environment
+configuration problem and do not silently fall back to an older Molpro module.
+MRCC is installed outside the module tree under
+\path{/opt/MRCC/2023-08-28.binary}.  CFOUR must use the precompiled tree
+\path{/path/to/cfour_versions/cfour_2_precompiled}.  The system
+\path{/opt/cfour/2.1} tree now resolves \texttt{libopenblas.so.0}, but its
+\texttt{xjoda} executable still requires \texttt{GLIBC\_2.29}; it is therefore
+not the MATRIX production target on \host{}.
+
+\section{Direct Program Commands}
+
+The direct commands are useful for small checks and for debugging the
+environment.
+
+\subsection{Gaussian GDV32}
+
+\begin{lstlisting}[style=matrix]
+setgau gdv32
+gdv32run molecule.gjf
+\end{lstlisting}
+
+For non-interactive LINK point scans that call the built-in Gaussian backend
+directly, make the GDV32 executable environment explicit if \texttt{setgau}
+is not available in the launched shell:
+
+\begin{lstlisting}[style=matrix]
+export gdvroot=/path/to/gaussian_versions/gdv.j32/gdv
+export GAUSS_EXEDIR="$gdvroot/bsd:$gdvroot/local:$gdvroot/extras:$gdvroot"
+export PATH="$gdvroot:$PATH"
+\end{lstlisting}
+
+Use GDV32 for Gaussian jobs that need the current group-specific Gaussian
+features.  For MATRIX-generated ReadAllGIC optimizations, the Gaussian route
+must use \texttt{Opt=ReadAllGIC}; for single-point jobs with a GIC geometry
+read, use the corresponding \texttt{Geom} form.  MATRIX symmetrizes the GICs
+itself, so Gaussian-side automatic GIC symmetrization should not be requested.
+All Gaussian inputs generated by MATRIX include \texttt{output=pickett}; this
+keeps rotational and hyperfine constants in the form consumed by Pickett/SPFIT
+and by the MATRIX rovibrational adapters.
+
+\subsection{Gaussian G16}
+
+\begin{lstlisting}[style=matrix]
+setgau g16
+g16run molecule.gjf
+\end{lstlisting}
+
+Use G16 when the job does not need GDV32-specific behavior.  The same MATRIX
+adapter policy applies: logs, FCHK files and QFF data are copied back and then
+promoted through \texttt{matrix gaussian ...} commands.
+
+\subsection{Molpro}
+
+\begin{lstlisting}[style=matrix]
+module load molpro/2025.3
+molpro molecule.com
+\end{lstlisting}
+
+Molpro outputs enter MATRIX through the Molpro adapter.  Downstream tools
+should consume the promoted \xyzin{} sections and must not parse Molpro text
+privately.
+
+\subsection{ORCA}
+
+\begin{lstlisting}[style=matrix]
+module load orca/6.1.1
+orca molecule.inp > molecule.out
+\end{lstlisting}
+
+ORCA calculations can be launched on \host{} for electronic-structure data.
+The MATRIX ORCA adapter currently promotes the final Cartesian geometry and,
+when ORCA prints a Cartesian Hessian, the shared
+\texttt{\#CARTESIAN\_HESSIAN} section used by GF/PED.  Quantities not yet
+normalized into \xyzin{} remain external data and must not be parsed privately
+by downstream scientific tools.
+
+\subsection{MRCC}
+
+\begin{lstlisting}[style=matrix]
+export MATRIX_MRCC_EXE=/opt/MRCC/2023-08-28.binary/dmrcc
+matrix mrcc run . --memory-per-job-gb 8
+\end{lstlisting}
+
+MRCC reads \texttt{MINP} from the working directory.  MATRIX point-gradient
+inputs use \texttt{dens=2}, which makes the current MRCC build print Cartesian
+gradients and write the binary \texttt{GRAD} artifact.  MATRIX automatically
+adds the directory containing \texttt{dmrcc} to the child \texttt{PATH}, so its
+sibling executables remain discoverable.  The LINK point adapter reads the
+final energy and prefers the full-precision \texttt{GRAD} values; it uses the
+printed gradient as a fallback while retaining the correct coordinate frame.
+
+\subsection{CFOUR}
+
+\begin{lstlisting}[style=matrix]
+export MATRIX_CFOUR_HOME=/path/to/cfour_versions/cfour_2_precompiled
+export PATH="$PATH:$MATRIX_CFOUR_HOME/bin"
+export CFOUR_PATH=4
+cp "$MATRIX_CFOUR_HOME/basis/GENBAS" .
+xcfour > cfour.out
+\end{lstlisting}
+
+CFOUR reads \texttt{ZMAT} and expects \texttt{GENBAS} in the working directory.
+The \texttt{ZMAT} file must end with a blank line after the \texttt{*CFOUR}
+control block.  Use the precompiled executable above.  Do not use
+\path{/opt/cfour/2.1} for MATRIX jobs on \host{}: after the OpenBLAS runtime is
+available, that tree still fails because \texttt{xjoda} requires
+\texttt{GLIBC\_2.29}.  The current precompiled CFOUR profile has been checked
+with a non-linear water HF/\texttt{6-31G*} first-derivative smoke test, which
+writes a \texttt{GRD} file consumed by the MATRIX CFOUR point adapter.
+
+\section{LINK Finite-Difference Scans}
+
+For L1 diagonal and selected off-diagonal acquisition, TRINITY can execute
+finite-difference points through the same program adapters used by the direct
+commands above.  The built-in backend mode writes one work directory per point,
+runs the selected electronic-structure program, parses energy and Cartesian
+gradient, and stores the normalized LINK \texttt{point.json} result:
+
+\begin{lstlisting}[style=matrix]
+matrix link scan-run molecule.xyzin \
+  --run-dir scans/S1-hf \
+  --coordinate-kind sonic \
+  --coordinate S1 \
+  --retained-group C1 \
+  --step 0.01 \
+  --points-each-side 1 \
+  --backend gaussian \
+  --route "#p HF/STO-3G Force"
+\end{lstlisting}
+
+Supported backend names are \texttt{gaussian}, \texttt{orca},
+\texttt{molpro}, \texttt{mrcc} and \texttt{cfour}.  Gaussian accepts
+\texttt{--route}; ORCA accepts \texttt{--route}; Molpro, MRCC and CFOUR accept
+\texttt{--method} and \texttt{--basis}.  Use the environment checks in this
+manual before launching production scans on \host{}.  For CFOUR, keep
+\texttt{MATRIX\_CFOUR\_HOME} set to the precompiled tree so that
+\texttt{GENBAS} is copied into each point directory.
+
+Scans, SENTINEL populations and future fitted-PES acquisition all use this same
+PES-exploration policy.  The SONIC definition is built transiently in the
+minimum symmetry common to the whole path, selected by
+\texttt{--retained-group} and defaulted to \(C_1\); exocyclic torsions remain
+individual dihedrals.  ORACLE then redetermines and projects the instantaneous
+Cartesian point group separately for every point before launching the backend.
+Do not request \texttt{NoSymm} unless the electronic program has a specific
+symmetry problem, because the pointwise projection is intended to make the
+individual energy calculations exploit their actual symmetry.
+
+\section{LINK Geometry Optimization}
+
+The same energy/gradient execution layer is used by the LINK
+information-efficient geometry optimizer.  The optimizer runs in a fixed
+SONIC coordinate chart with a finite-predictor/constrained-corrector Cartesian
+back-transformation, evaluates new geometries through either an
+external JSON evaluator or a built-in QM backend, and records every accepted or
+rejected step:
+
+When the frozen SMITH contract is symmetry adapted, LINK activates only the
+totally symmetric irrep by default. Non-totally-symmetric torsions,
+out-of-plane deformations, and other symmetry-breaking rows remain in the
+frozen contract for analysis but are not optimization variables. An explicit
+\texttt{--coordinate} selection remains an intentional override.
+
+\begin{lstlisting}[style=matrix]
+matrix link optimize molecule.xyzin \
+  --run-dir opt/hf-sto3g \
+  --coordinate-kind cartesian \
+  --backend gaussian \
+  --route "#p HF/STO-3G Force" \
+  --max-steps 50 \
+  --trust-radius 0.2
+\end{lstlisting}
+
+Convergence follows Gaussian-like combined criteria rather than a single
+gradient threshold.  A geometry is accepted as converged only when the energy
+change, maximum force, RMS force, maximum displacement and RMS displacement are
+all below their thresholds.  The default thresholds mirror Gaussian's normal
+optimization scale: \texttt{4.5e-4} and \texttt{3.0e-4} for maximum and RMS
+forces, and \texttt{1.8e-3} and \texttt{1.2e-3} for maximum and RMS
+displacements in the active coordinate space.  They can be overridden with
+\texttt{--energy-tolerance}, \texttt{--max-force-tolerance},
+\texttt{--rms-force-tolerance}, \texttt{--max-displacement-tolerance} and
+\texttt{--rms-displacement-tolerance}.  The legacy
+\texttt{--gradient-tolerance} and \texttt{--step-tolerance} options set the
+maximum-force and maximum-displacement defaults when the explicit options are
+not supplied.
+
+The command-line preset \texttt{--convergence tight} changes the five LINK
+tests to $10^{-8}\,E_h$ for the energy change,
+$1.5\times10^{-5}/1.0\times10^{-5}\,E_h/a_0$ for maximum/RMS Cartesian
+forces, and $6.0\times10^{-5}/4.0\times10^{-5}\,a_0$ for maximum/RMS
+Cartesian displacements. The default \texttt{normal} preset remains unchanged;
+explicit tolerance options take precedence over preset values.
+
+Both \texttt{optimize} and the complete SMILES-based
+\texttt{optimize-chain} accept \texttt{--background}. MATRIX detaches the
+whole workflow, not an individual electronic-structure point, and writes
+\texttt{matrix\_background.json} and \texttt{matrix\_background.log} in the
+run directory. In a multilevel chain the optimized geometry and final SONIC
+Hessian of level $n$ initialize level $n+1$ by default.
+Multilevel JSON entries may set \texttt{processors} and \texttt{memory\_gb};
+for Gaussian these become \texttt{\%NProcShared} and \texttt{\%Mem} Link~0
+directives in every generated point input.
+
+For a custom evaluator, replace \texttt{--backend} with
+\texttt{--engine-command}.  The command template may use the placeholders
+\texttt{\{xyz\}}, \texttt{\{result\}}, \texttt{\{index\}},
+\texttt{\{workdir\}} and \texttt{\{tag\}}.  The evaluator must write the same
+\texttt{oracle.link.point\_result.v1} JSON file used by LINK scans.  If a
+Cartesian gradient is present and \texttt{--no-analytic-gradient} is not set,
+the optimizer projects it onto the active coordinate basis; otherwise it
+refreshes gradients by finite differences of energies.
+
+The gradient policy is intentionally different in the two cases.  With analytic
+gradients, the external program returns the complete Cartesian gradient and
+LINK transforms all terms to the working coordinates at once; selective FD
+refresh and surrogate prediction are bypassed.  With energy-only backends,
+derivatives are acquired directly in the working coordinate basis, so LINK can
+refresh only the coordinates required by the current information model and
+reuse surrogate predictions for the rest.
+
+The iteration count reported by LINK is the number of accepted or attempted
+macro-optimization steps and is therefore the quantity to compare with a
+standard Gaussian \texttt{Opt} cycle count.  The raw QM-evaluation count is a
+cost measure, not an iteration measure: for analytic gradients it is close to
+one external calculation per macro-step plus rejected trust-region probes, whereas for
+energy finite differences it also includes all displaced single-point energies
+needed to reconstruct the active-coordinate gradient.  To make this distinction
+explicit, \texttt{optimizer\_summary.json} records
+\texttt{optimization\_steps}, \texttt{gaussian\_equivalent\_steps},
+\texttt{energy\_evaluations}, \texttt{gradient\_evaluations},
+\texttt{hessian\_evaluations} and \texttt{fd\_displacements} separately.
+
+The current production core includes the shared evaluation cache, anisotropic
+metric lookup, one- and two-sided finite differences, final gradient refresh,
+a restricted-step rational-function (RS-RFO) step, BFGS Hessian updates and
+JSONL iteration logging. The step is obtained from the lowest minimization root
+of the augmented Hessian problem, with a scalar shift chosen to impose its
+bound on the Cartesian RMS displacement produced by the nonlinear
+back-transformation. This is
+essential because SONIC rows have heterogeneous units and their Euclidean norm
+is not a molecular displacement. Production minimizations use this single
+RS-RFO path; geometry GDIIS substitution is disabled by
+default and remains available only through the diagnostic option
+\texttt{--enable-gdiis}. When no external Hessian is supplied, Berny/GRedFC is
+the production default. \texttt{--initial-hessian-model almloef} selects instead the diagonal primitive model
+of Fischer and Almlöf followed by the frozen linear primitive-to-SONIC
+transformation. The reference is T.~H. Fischer and J. Almlöf, ``General
+methods for geometry and wave function optimization,'' \emph{J. Phys. Chem.}
+\textbf{96} (1992) 9768--9774, doi:10.1021/j100203a036. This is distinct from
+the Lindh model published in 1995. Its historical STO-3G calibration is the
+reason it remains opt-in. The shift is bracketed and refined until the
+Cartesian RMS displacement lies within the requested trust radius, with a 10\%
+relative tolerance. Each requested internal step is realized by a hybrid
+predictor--corrector. Acyclic one-dihedral coordinates and complete fragment
+poses use exact finite rigid motions; ring puckering, inversions and mixed soft
+coordinates use continuation. At every stage a damped least-squares corrector
+acts on hard coordinates in the numerical null space of the protected soft
+Wilson rows. The finite predictor is reapplied after correction so that the
+hard projection cannot retract the requested soft motion. The continuation
+increment defaults to 0.12 rad and can be changed with
+\texttt{--backtransform-continuation-step};
+\texttt{--backtransform-max-substeps} sets its safety bound. Iteration continues until
+the frozen SONIC values at the Cartesian trial geometry reproduce the target;
+the realized, rather than requested, internal displacement is then used for
+the predicted energy reduction and Hessian update.  Periodic primitive values
+are unwrapped continuously with respect to the frozen reference, preventing
+torsional branch changes from appearing as discontinuous optimization steps.
+Analytic B-matrix
+refreshes are alternated with accepted secant projector updates, and the
+projector is refreshed after poor line-search scaling, poor trust ratios or
+excessive model age.  Since the frozen SONIC values define one coordinate
+chart, quasi-Newton secants use the realized value differences directly; the
+Cartesian projector is refreshed without re-labelling that chart.  Step
+quality is the ratio \(Q=\Delta E_{\rm actual}/\Delta E_{\rm predicted}\).
+Following the geomeTRIC policy, \(Q\geq0.75\) expands the Cartesian trust radius
+by \(\sqrt{2}\), \(0.25\leq Q<0.75\) leaves it unchanged, and
+\(-1\leq Q<0.25\) accepts the step but contracts the radius to half the smaller
+of the previous radius and realized Cartesian RMS displacement.  Only
+\(Q<-1\) rejects an otherwise valid electronic-structure point.  Thus a small
+energy increase can be accepted when it remains consistent with the local
+quadratic model; acceptance is not based on monotonic energy descent.
+MORPHEUS continues to solve its nonlinear least-squares problem with its
+Levenberg--Marquardt model and shares only the nonlinear SONIC machinery.  The default
+\texttt{--hessian-update auto} policy uses a positive-definite
+BFGS update for minimum searches; fixed \texttt{bfgs}, \texttt{sr1} and
+\texttt{bofill} policies remain available for diagnostic runs.  If no explicit Hessian is supplied, the first quasi-Newton
+model is initialized from a simple covalent-radius valence Hessian for SONIC
+coordinates; Cartesian and single-atom jobs use the metric diagonal.  The cache is stored in
+\texttt{optimizer\_cache.jsonl};
+rerun the command with \texttt{--resume} to reuse completed point evaluations
+from the same run directory.  The run directory contains:
+
+When finite-difference gradients are used, the step size is controlled by the
+declared energy-noise floor.  For noisy backends, add
+\texttt{--auto-energy-noise-samples N}; LINK will repeat the initial point
+\texttt{N} times with cache bypassed, estimate the energy scatter and use the
+larger of that value and \texttt{--energy-noise} for the adaptive FD-step
+formula.  The sampled energies and effective noise floor are written to
+\texttt{optimizer\_summary.json}.
+
+The optimizer also exposes opt-in information-efficient controls for larger
+SONIC jobs.  \texttt{--selective-fd-refresh} lets stable coordinates reuse a
+local linear surrogate between mandatory refreshes, while
+\texttt{--fd-refresh-interval} sets the maximum interval before explicit
+refresh.  \texttt{--adaptive-fd-mode} allows one-sided and two-sided finite
+differences to be chosen per coordinate from the local stiffness/noise model,
+and \texttt{--fd-parallel-workers} evaluates independent FD points as a
+synchronous batch.  \texttt{--sparse-hessian-updates} projects quasi-Newton
+updates back onto the local SONIC coupling pattern; the same coupling pattern
+is reported as local coordinate groups in the trace.  \texttt{--symmetry-reduction}
+currently records the SONIC symmetry status for diagnostics and is kept
+conservative until representative-orbit propagation is enabled for production.
+Each iteration reports refreshed and surrogate-predicted coordinate counts,
+one- and two-sided FD counts, local group sizes, surrogate sample count,
+parallel worker count, Hessian sparsity and symmetry status.
+
+For regression and method-development benchmarks, use:
+
+\begin{lstlisting}[style=matrix]
+tools/benchmarks/link_optimizer_benchmark.py \
+  --cases h2o,nh3,h2co \
+  --outdir working/link_optimizer_benchmarks \
+  --executable /path/to/gdv
+\end{lstlisting}
+
+The script compares Gaussian \texttt{Opt}, LINK with analytic gradients, LINK
+with full energy finite differences and LINK with selective finite-difference
+refresh.  It writes both CSV and Markdown tables with energy, geometry,
+convergence, Gaussian-equivalent macro-step counts, split energy/gradient/
+Hessian-evaluation counts, cache hits, refreshed/predicted coordinate counts
+and wall time.  The selective policy is conservative: a surrogate value can
+replace an explicit FD refresh only for coordinates whose previous and
+predicted forces are already below the maximum-force threshold.  Benchmark
+tables should still keep any non-converged cases visible.
+
+For internal method development, the summary also records rejected-step counts,
+rejected trial counts, trust/component-limited step counts and quasi-Newton
+update statuses in \texttt{optimizer\_diagnostics}.  These diagnostics are used
+to tune the optimizer against reference optimizers without exposing the method
+as tied to one external program.
+
+\begin{itemize}
+  \item \texttt{optimizer\_summary.json}: final status, energy, geometry,
+        evaluation counts and cache statistics;
+  \item \texttt{optimizer\_trace.jsonl}: per-iteration trust radius, trust
+        ratio, FD mode, FD step range, active coordinates and cache counters;
+  \item \texttt{optimizer\_trajectory.xyz}: accepted geometries;
+  \item \texttt{optimizer\_cache.jsonl}: reusable energy/gradient evaluations;
+  \item \texttt{points/}: normalized point-result JSON files and point XYZ
+        geometries.
+\end{itemize}
+
+Before a convergence status is accepted, the optimizer refreshes the full
+active-coordinate gradient, using an analytic backend gradient when available
+and finite differences otherwise.  With an analytic electronic-structure
+gradient, Gaussian-like force tests are applied to the complete Cartesian
+gradient and displacement tests to the Cartesian displacement in bohr.  For
+energy-only jobs the force tests necessarily use the explicitly refreshed
+working-coordinate gradient.  Thus convergence is neither decided from a
+partially predicted gradient nor from an assumed linear SONIC displacement.
+
+Trial geometries are screened for short contacts before a QM program is
+launched, and failed trial evaluations are treated as failed trust-region
+points.  This allows the optimizer to reduce the step and continue after common
+external-code failures without discarding the whole optimization.
+
+A copy-ready water example with the input geometry, frozen SONIC definition,
+LINK command and optimizer output is stored in
+\path{docs/manuals/link_optimizer_sonic_water_example.md}.  It demonstrates the
+same workflow in an explicitly selected SONIC active space, where LINK obtains
+the Cartesian displacement directions from the frozen SMITH B matrix and then
+projects external Cartesian gradients onto the selected internal-coordinate
+basis.
+
+For internal production checks, the compact benchmark can include SONIC
+coordinates:
+
+\begin{lstlisting}[style=matrix]
+matrix link benchmark-optimizer \
+  --run-dir working/link_optimizer_benchmarks \
+  --include-sonic
+\end{lstlisting}
+
+The default benchmark remains Cartesian-only to keep CI and smoke tests short.
+
+\section{SMILES-to-Multilevel Optimization Chains}
+
+The LINK optimizer can also be run as a sequential multilevel chain starting
+from an RDKit-generated SMILES geometry.  Each level receives the optimized
+geometry from the previous level and, by default, the previous level's final
+optimizer Hessian.  The chain stops at the first non-converged level and writes
+a partial manifest/report rather than launching higher-level calculations from
+an unconverged geometry:
+
+\begin{lstlisting}[style=matrix]
+matrix link optimize-chain \
+  --smiles "NCC(=O)O" \
+  --title glycine \
+  --run-dir glycine_chain \
+  --level '{"name":"hf_sto3g","backend":"gaussian","route":"#p HF/STO-3G Force","executable":"g16"}' \
+  --level '{"name":"b3lyp_631gd","backend":"gaussian","route":"#p B3LYP/6-31G(d) Force","executable":"g16"}' \
+  --level '{"name":"revdsd_ccpvtz","backend":"orca","route":"revDSD-PBEP86 D4 cc-pVTZ EnGrad","executable":"/path/to/orca"}'
+\end{lstlisting}
+
+The chain writes \texttt{00\_rdkit.xyzin}, one run directory per level, the
+optimized \texttt{xyzin} for each level and a
+\texttt{multilevel\_optimization.json} manifest.  It also writes
+\texttt{optimization\_report.txt} for human inspection and
+\texttt{optimization\_report.json} for downstream tools.  Each level reports
+the program/backend used, for example Gaussian through \texttt{g16} for the
+first two levels and ORCA for the final revDSD level.
+
+\section{Background Submission}
+
+For production use, prefer the lightweight MATRIX submit helpers installed in
+\texttt{\textasciitilde/matrix/bin}.  The source version of the submit helper
+is stored in the MATRIX repository as
+\path{scripts/remote/oracle/matrix-submit}.  It creates one working
+directory per job, records the native program output, exposes a stable log
+link in \texttt{\textasciitilde/matrix/logs} and keeps a small metadata file
+with the command and process id.
+
+\begin{lstlisting}[style=matrix]
+matrix-submit gdv32 ~/matrix/inputs/molecule.gjf
+matrix-submit g16 ~/matrix/inputs/molecule.gjf
+matrix-submit molpro ~/matrix/inputs/molecule.com
+matrix-submit orca ~/matrix/inputs/molecule.inp
+matrix-submit mrcc ~/matrix/inputs/MINP
+matrix-submit cfour ~/matrix/inputs/ZMAT
+\end{lstlisting}
+
+Monitor jobs with:
+
+\begin{lstlisting}[style=matrix]
+matrix-status
+matrix-tail 20260628-101010-gdv32-molecule
+matrix-tail ~/matrix/logs/20260628-101010-gdv32-molecule.log
+\end{lstlisting}
+
+\texttt{matrix-submit} is a background wrapper based on ordinary Unix process
+management.  It is not a queueing system.  It is appropriate for this private
+machine, but it does not implement resource accounting, priorities or node
+scheduling.  Each job writes \texttt{metadata.txt}; the fields
+\texttt{log}, \texttt{native\_output} and \texttt{stdout} distinguish the
+stable log link, the scientific program output in the work directory and any
+launcher stdout/stderr stream.
+
+\section{Local MATRIX Remote Commands}
+
+The preferred human interface is Keymaker.  Every local or remote QM launch is
+fail-closed until the user has reviewed the exact backend, host, input digest,
+process count, threads per process, concurrency and maximum memory.  The CLI
+offers the same two-pass contract: the first invocation prints the immutable
+launch-plan SHA-256 and starts nothing; the second must repeat that exact hash.
+SSH and SCP are transport only, and credentials are never stored.
+
+\begin{lstlisting}[style=matrix]
+matrix qm remote-submit molecule.inp --engine orca --machine ORACLE \
+  --processes-per-job 8 --threads-per-process 1 \
+  --memory-per-job-gb 32 --concurrent-jobs 1
+
+matrix qm remote-submit molecule.inp --engine orca --machine ORACLE \
+  --processes-per-job 8 --threads-per-process 1 \
+  --memory-per-job-gb 32 --concurrent-jobs 1 \
+  --authorize-launch-plan-sha256 EXACT_SHA256_PRINTED_ABOVE
+
+matrix qm remote-status --machine ORACLE
+matrix qm remote-fetch JOB_NAME --machine ORACLE --dest runs
+\end{lstlisting}
+
+Changing the input, command, host or any resource limit changes the digest and
+therefore requires a new explicit authorization.  A Keymaker authorization may
+be delegated to child evaluations, including a remote LINK workflow, only on
+the authorized host and within the displayed aggregate CPU and memory limits.
+
+\texttt{remote-fetch} reads the remote \texttt{metadata.txt}, copies the
+\texttt{native\_output} file into a local job directory and writes
+\texttt{remote\_qm\_fetch\_manifest.json}.  When a safe adapter is already
+defined, fetching and promotion can be combined:
+
+\begin{lstlisting}[style=matrix]
+matrix qm remote-fetch JOB_NAME --machine ORACLE \
+  --dest runs --promote molpro --xyzin molecule.xyzin
+
+matrix qm remote-fetch JOB_NAME --machine ORACLE \
+  --dest runs --promote gaussian-log-hessian --xyzin molecule.xyzin
+
+matrix qm remote-fetch JOB_NAME --machine ORACLE \
+  --dest runs --promote orca --xyzin molecule.xyzin
+\end{lstlisting}
+
+\texttt{--promote auto} promotes Molpro outputs and ORCA outputs because those
+promotion paths are unambiguous.  Gaussian promotion is deliberately explicit
+because a single log can contain different useful sections; choose
+\texttt{gaussian-log-hessian}, \texttt{gaussian-rovib},
+\texttt{gaussian-electronic} or \texttt{gaussian-fchk}.
+
+\section{Copying Files}
+
+Manual copying remains a fallback.  Copy inputs from the local workstation to
+the remote input directory:
+
+\begin{lstlisting}[style=matrix]
+QM_HOST=researcher@oracle.example.invalid
+scp molecule.gjf "$QM_HOST:~/matrix/inputs/"
+scp molecule.com "$QM_HOST:~/matrix/inputs/"
+scp molecule.inp "$QM_HOST:~/matrix/inputs/"
+\end{lstlisting}
+
+Submit remotely:
+
+\begin{lstlisting}[style=matrix]
+ssh "$QM_HOST" 'matrix-submit gdv32 ~/matrix/inputs/molecule.gjf'
+ssh "$QM_HOST" 'matrix-submit molpro ~/matrix/inputs/molecule.com'
+\end{lstlisting}
+
+After the run, copy back the files needed by MATRIX adapters.  The safest
+target is the \texttt{native\_output} path recorded in
+\texttt{metadata.txt}; for Gaussian this is normally a \texttt{.log}, for
+Molpro a \texttt{.out} and for ORCA a \texttt{.out}.
+
+\begin{lstlisting}[style=matrix]
+scp "$QM_HOST:~/matrix/jobs/JOB_NAME/molecule.log" .
+scp "$QM_HOST:~/matrix/jobs/JOB_NAME/molecule.fchk" .
+scp "$QM_HOST:~/matrix/jobs/JOB_NAME/molecule.out" .
+\end{lstlisting}
+
+Use the actual job directory name printed by \texttt{matrix-submit} or listed
+by \texttt{matrix-status}.  Keep large scratch files remote unless they are
+needed for a specific adapter or viewer.
+
+\section{Returning Results To MATRIX}
+
+The completed QM output must be normalized before GF/PED, MORPHEUS,
+VPT2/VCI, DVR, spectroscopy or GUI tools consume it.  Typical local commands
+after copying files back are:
+
+\begin{lstlisting}[style=matrix]
+matrix gaussian promote-fchk molecule.fchk molecule.xyzin
+matrix gaussian promote-log-hessian molecule.log molecule.xyzin
+matrix gaussian promote-rovib molecule.log molecule.xyzin
+matrix gaussian promote-electronic molecule.log molecule.xyzin
+matrix molpro promote molecule.out molecule.xyzin
+matrix orca promote molecule.out molecule.xyzin
+\end{lstlisting}
+
+For Gaussian ReadAllGIC optimization checks, keep the coordinate definition and
+the completed Gaussian result separate:
+
+\begin{itemize}
+  \item the frozen MATRIX \texttt{\#GIC} section is the authoritative
+        coordinate source;
+  \item the Gaussian input is only an external representation of those GICs;
+  \item the Gaussian log supplies the final optimized geometry, Hessian and
+        normal modes;
+  \item GF/PED must rebuild B rows from the frozen MATRIX GIC definition on
+        the final log geometry.
+\end{itemize}
+
+This avoids accidentally trusting a hand-edited or Gaussian-modified input
+block as the scientific coordinate definition.
+
+\section{Troubleshooting}
+
+\begin{longtable}{
+  >{\raggedright\arraybackslash}p{0.33\linewidth}
+  >{\raggedright\arraybackslash}p{0.57\linewidth}}
+\toprule
+Problem & Checks \\
+\midrule
+Gaussian command not found &
+Run \texttt{setgau gdv32}, then \texttt{command -v gdv}.  For standard Gaussian
+run \texttt{setgau g16}, then \texttt{command -v g16}. \\
+Wrong Gaussian executable &
+Use only \texttt{gdv32} or \texttt{g16}.  Do not use older GDV aliases. \\
+Molpro unavailable &
+Run \texttt{module load molpro/2025.3} and \texttt{molpro --version}. \\
+ORCA unavailable &
+Run \texttt{module load orca/6.1.1} and \texttt{command -v orca}. \\
+No live output &
+Use \texttt{matrix-tail JOB\_NAME} or inspect the log in
+\texttt{\textasciitilde/matrix/logs}. \\
+Possible scratch/disk issue &
+Check \texttt{df -h \textasciitilde{} /local/scratch} and the program log. \\
+MATRIX tool cannot use a result &
+Promote the QM output first and verify that the required \xyzin{} section is
+present with \texttt{matrix validate} or the GUI readiness panel. \\
+\bottomrule
+\end{longtable}
+
+\section{Operational Policy}
+
+\begin{itemize}
+  \item Keep \host{} as an execution backend, not a parallel MATRIX
+        development tree.
+  \item Keep one adapter per external format.  Gaussian, Molpro and ORCA
+        outputs must be normalized before scientific tools consume them.
+  \item Use \texttt{gdv32} or \texttt{g16}; do not revive older GDV variants.
+  \item Use Molpro 2025.3 through \texttt{module load molpro/2025.3}.
+  \item Use ORCA through the configured ORCA module.
+  \item Keep credentials outside the repository and outside documentation.
+  \item Keep job provenance: input file, MATRIX version, remote command,
+        program version, log path and promoted \xyzin{} sections.
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,1299 @@
+{
+  "protocol": {
+    "system": "pyrrole",
+    "geometry": "pyrrole.xyz",
+    "production_commit": "c609f5455",
+    "quest_repository": "https://github.com/pfloos/QUESTDB",
+    "quest_commit": "460482bcc6231dab41fe32188dc43959a7c2bdaa",
+    "license": "CC BY-SA 4.0",
+    "cases": [
+      {
+        "method": "PBE0",
+        "basis": "aug-cc-pVDZ"
+      },
+      {
+        "method": "PBE0",
+        "basis": "aug-cc-pVTZ"
+      }
+    ],
+    "response_scale": 0.9,
+    "radial_model": "original exponent-two Ohno J and K",
+    "targets": [
+      {
+        "metadata_index": 0,
+        "state": "^1A_2",
+        "family": "rydberg",
+        "type": "p3s",
+        "ordinal_in_family": 1,
+        "tbe_ev": 5.252,
+        "reference_strength": null,
+        "reference_intensity_level": null,
+        "reference_method": "CC4/AVDZ + [CCSDT/AVTZ - CCSDT/AVDZ]"
+      },
+      {
+        "metadata_index": 1,
+        "state": "^1B_1",
+        "family": "rydberg",
+        "type": "n.d.",
+        "ordinal_in_family": 1,
+        "tbe_ev": 5.99,
+        "reference_strength": 0.015,
+        "reference_intensity_level": "f [LR-CC3/AVTZ]",
+        "reference_method": "CC4/AVDZ + [CCSDT/AVTZ - CCSDT/AVDZ]"
+      },
+      {
+        "metadata_index": 2,
+        "state": "^1A_2",
+        "family": "rydberg",
+        "type": "p3p",
+        "ordinal_in_family": 2,
+        "tbe_ev": 6.027,
+        "reference_strength": null,
+        "reference_intensity_level": null,
+        "reference_method": "CC4/AVDZ + [CCSDT/AVTZ - CCSDT/AVDZ]"
+      },
+      {
+        "metadata_index": 3,
+        "state": "^1B_1",
+        "family": "rydberg",
+        "type": "n.d.",
+        "ordinal_in_family": 2,
+        "tbe_ev": 6.111,
+        "reference_strength": 0.02,
+        "reference_intensity_level": "f [LR-CC3/AVTZ]",
+        "reference_method": "CC4/AVDZ + [CCSDT/AVTZ - CCSDT/AVDZ]"
+      },
+      {
+        "metadata_index": 4,
+        "state": "^1B_2",
+        "family": "ppi",
+        "type": "ppi",
+        "ordinal_in_family": 1,
+        "tbe_ev": 6.247,
+        "reference_strength": 0.164,
+        "reference_intensity_level": "f [LR-CC3/AVTZ]",
+        "reference_method": "CC4/AVDZ + [CCSDT/AVTZ - CCSDT/AVDZ]"
+      },
+      {
+        "metadata_index": 5,
+        "state": "^1A_1",
+        "family": "ppi",
+        "type": "ppi",
+        "ordinal_in_family": 1,
+        "tbe_ev": 6.276,
+        "reference_strength": 0.001,
+        "reference_intensity_level": "f [LR-CC3/AVTZ]",
+        "reference_method": "CC4/AVDZ + [CCSDT/AVTZ - CCSDT/AVDZ]"
+      },
+      {
+        "metadata_index": 6,
+        "state": "^1B_2",
+        "family": "rydberg",
+        "type": "p3p",
+        "ordinal_in_family": 1,
+        "tbe_ev": 6.832,
+        "reference_strength": 0.003,
+        "reference_intensity_level": "f [LR-CC3/AVTZ]",
+        "reference_method": "CC4/AVDZ + [CCSDT/AVTZ - CCSDT/AVDZ]"
+      }
+    ],
+    "reference_intensity_level": "LR-CCSD/aug-cc-pVTZ; diagnostic comparison, not exact intensities",
+    "windows_ev": [
+      50.0,
+      100.0
+    ],
+    "roots": 24,
+    "eigen_residual_hartree": 1e-09,
+    "convergence": {
+      "energy_ev": 0.01,
+      "strength_absolute": 0.0001,
+      "strength_relative": 0.01,
+      "overlap": 0.9,
+      "margin": 0.1,
+      "reference": "full supplied virtual space"
+    },
+    "assignment": "Strict C2v irrep equality at the supplied yz-plane geometry (C2 along z); fixed character/family ordinal and overlap tracking, never closest reference energy.",
+    "scope": "Requested pyridine/pyrrole diagnostic with frozen parameters; emphasize maximum absolute errors and state coverage, not only MAE. Pyrrole entered prior imported-reference exploration and is not an independent holdout.",
+    "input_sha256": {
+      "Pyrrole.json": "08f0b6b71355f033585a53c2850888458ab1bd34695398d987219bc420ab2f71",
+      "pyrrole.xyz": "3b1951001fac6b3ef9be34185af14cf51226f802d18200684c220187eaeec31c",
+      "QUEST_LICENSE": "23ee78c8bae49cf08ea2f0c84945c66b987ebe4520881fb51b3dad4fb43d07c2"
+    },
+    "prior_imported_exploration": true
+  },
+  "cases": {
+    "pbe0_avdz": {
+      "method": "PBE0",
+      "basis": "aug-cc-pVDZ",
+      "assigned": 7,
+      "expected": 7,
+      "common_states": 7,
+      "secondary_quest_mae_ev": {
+        "original": 0.6955127196268258,
+        "selected": 0.626331016927468,
+        "std2_20": 0.7016358921613525
+      },
+      "windows": [
+        {
+          "window_ev": 50.0,
+          "targets": 7,
+          "accepted": false,
+          "max_energy_change_ev": 0.011580901172404623,
+          "max_strength_change": 0.005053266639633236,
+          "nvirtual": 106
+        },
+        {
+          "window_ev": 100.0,
+          "targets": 7,
+          "accepted": true,
+          "max_energy_change_ev": 0.0014640424206380231,
+          "max_strength_change": 0.0005992518909787026,
+          "nvirtual": 144
+        }
+      ],
+      "accepted_reduced_window_ev": 100.0,
+      "full_virtual_count": 152,
+      "secondary_lr_ccsd_strength_mae": {
+        "selected": 0.06809147324872082,
+        "std2_20": 0.0669878
+      }
+    },
+    "pbe0_avtz": {
+      "method": "PBE0",
+      "basis": "aug-cc-pVTZ",
+      "assigned": 5,
+      "expected": 7,
+      "common_states": 5,
+      "secondary_quest_mae_ev": {
+        "original": 1.043110436681696,
+        "selected": 0.8721482584347882,
+        "std2_20": 1.0266540762214234
+      },
+      "windows": [
+        {
+          "window_ev": 50.0,
+          "targets": 5,
+          "accepted": false,
+          "max_energy_change_ev": 0.002713577826914282,
+          "max_strength_change": 0.0037684953911045482,
+          "nvirtual": 168
+        },
+        {
+          "window_ev": 100.0,
+          "targets": 5,
+          "accepted": false,
+          "max_energy_change_ev": 0.0010060665748028441,
+          "max_strength_change": 0.0013116985689807514,
+          "nvirtual": 248
+        }
+      ],
+      "accepted_reduced_window_ev": null,
+      "full_virtual_count": 382,
+      "secondary_lr_ccsd_strength_mae": {
+        "selected": 0.04408991834692669,
+        "std2_20": 0.04553366666666667
+      }
+    }
+  },
+  "rows": [
+    {
+      "case": "pyrrole_pbe0_avdz",
+      "method": "PBE0",
+      "basis": "aug-cc-pVDZ",
+      "target": 0,
+      "family": "rydberg",
+      "state": "^1A_2",
+      "tbe_ev": 5.252,
+      "reference_strength": null,
+      "resolved": true,
+      "selected_root": 1,
+      "predictions": {
+        "selected": {
+          "energy_ev": 4.593437522854545,
+          "error_ev": -0.6585624771454546,
+          "strength": 1.3077400306924387e-24
+        },
+        "original": {
+          "energy_ev": 4.4337661608880286,
+          "error_ev": -0.8182338391119712,
+          "strength": 1.2996215346070316e-24,
+          "match": {
+            "root": 1,
+            "reference_root": 1,
+            "overlap": 0.9999441429149163,
+            "two_sided_margin": 0.9938918197966492,
+            "reliable": true,
+            "difference_ev": -0.15967136196651666
+          }
+        },
+        "std2_15": {
+          "energy_ev": 4.429422465175832,
+          "error_ev": -0.822577534824168,
+          "strength": 0.0,
+          "match": {
+            "root": 1,
+            "reference_root": 1,
+            "overlap": 0.9997227216098217,
+            "two_sided_margin": 0.9857176652267468,
+            "reliable": true,
+            "difference_ev": -0.16401505767871338
+          },
+          "common_ao_strength": 8.288397921663795e-14
+        },
+        "std2_20": {
+          "energy_ev": 4.42936934713172,
+          "error_ev": -0.8226306528682796,
+          "strength": 0.0,
+          "match": {
+            "root": 1,
+            "reference_root": 1,
+            "overlap": 0.999743097925034,
+            "two_sided_margin": 0.9857988829150311,
+            "reliable": true,
+            "difference_ev": -0.16406817572282506
+          },
+          "common_ao_strength": 1.9502318062941383e-13
+        }
+      },
+      "system": "pyrrole"
+    },
+    {
+      "case": "pyrrole_pbe0_avdz",
+      "method": "PBE0",
+      "basis": "aug-cc-pVDZ",
+      "target": 1,
+      "family": "rydberg",
+      "state": "^1B_1",
+      "tbe_ev": 5.99,
+      "reference_strength": 0.015,
+      "resolved": true,
+      "selected_root": 2,
+      "predictions": {
+        "selected": {
+          "energy_ev": 5.144599099882772,
+          "error_ev": -0.8454009001172285,
+          "strength": 0.027817076612426633
+        },
+        "original": {
+          "energy_ev": 4.9736044419686865,
+          "error_ev": -1.0163955580313138,
+          "strength": 0.027012082990666677,
+          "match": {
+            "root": 2,
+            "reference_root": 2,
+            "overlap": 0.9998593572843009,
+            "two_sided_margin": 0.9870497947349721,
+            "reliable": true,
+            "difference_ev": -0.1709946579140853
+          }
+        },
+        "std2_15": {
+          "energy_ev": 5.003525124301658,
+          "error_ev": -0.9864748756983426,
+          "strength": 0.026149,
+          "match": {
+            "root": 2,
+            "reference_root": 2,
+            "overlap": 0.9983636109714791,
+            "two_sided_margin": 0.9479154493365991,
+            "reliable": true,
+            "difference_ev": -0.14107397558111412
+          },
+          "common_ao_strength": 0.026148593293767314
+        },
+        "std2_20": {
+          "energy_ev": 5.003461869226228,
+          "error_ev": -0.9865381307737726,
+          "strength": 0.026006,
+          "match": {
+            "root": 2,
+            "reference_root": 2,
+            "overlap": 0.9983808793537716,
+            "two_sided_margin": 0.9480124598846202,
+            "reliable": true,
+            "difference_ev": -0.14113723065654415
+          },
+          "common_ao_strength": 0.026006329504214373
+        }
+      },
+      "system": "pyrrole"
+    },
+    {
+      "case": "pyrrole_pbe0_avdz",
+      "method": "PBE0",
+      "basis": "aug-cc-pVDZ",
+      "target": 2,
+      "family": "rydberg",
+      "state": "^1A_2",
+      "tbe_ev": 6.027,
+      "reference_strength": null,
+      "resolved": true,
+      "selected_root": 3,
+      "predictions": {
+        "selected": {
+          "energy_ev": 5.234246783574268,
+          "error_ev": -0.7927532164257318,
+          "strength": 1.2842164644282383e-23
+        },
+        "original": {
+          "energy_ev": 5.072424777228206,
+          "error_ev": -0.9545752227717941,
+          "strength": 8.813409362644927e-24,
+          "match": {
+            "root": 3,
+            "reference_root": 3,
+            "overlap": 0.9997975139738444,
+            "two_sided_margin": 0.9885198190498569,
+            "reliable": true,
+            "difference_ev": -0.16182200634606225
+          }
+        },
+        "std2_15": {
+          "energy_ev": 5.07172585457205,
+          "error_ev": -0.9552741454279499,
+          "strength": 0.0,
+          "match": {
+            "root": 3,
+            "reference_root": 3,
+            "overlap": 0.9991502761876107,
+            "two_sided_margin": 0.9728746148020313,
+            "reliable": true,
+            "difference_ev": -0.16252092900221804
+          },
+          "common_ao_strength": 1.6545324609512352e-12
+        },
+        "std2_20": {
+          "energy_ev": 5.071688144815544,
+          "error_ev": -0.9553118551844557,
+          "strength": 0.0,
+          "match": {
+            "root": 3,
+            "reference_root": 3,
+            "overlap": 0.9991645589252626,
+            "two_sided_margin": 0.9728827769157056,
+            "reliable": true,
+            "difference_ev": -0.1625586387587239
+          },
+          "common_ao_strength": 1.1905744313939994e-13
+        }
+      },
+      "system": "pyrrole"
+    },
+    {
+      "case": "pyrrole_pbe0_avdz",
+      "method": "PBE0",
+      "basis": "aug-cc-pVDZ",
+      "target": 3,
+      "family": "rydberg",
+      "state": "^1B_1",
+      "tbe_ev": 6.111,
+      "reference_strength": 0.02,
+      "resolved": true,
+      "selected_root": 4,
+      "predictions": {
+        "selected": {
+          "energy_ev": 5.442192870467091,
+          "error_ev": -0.668807129532909,
+          "strength": 0.0028470042783435975
+        },
+        "original": {
+          "energy_ev": 5.278842732776874,
+          "error_ev": -0.8321572672231259,
+          "strength": 0.0033405000276468273,
+          "match": {
+            "root": 4,
+            "reference_root": 4,
+            "overlap": 0.9997073095998356,
+            "two_sided_margin": 0.9868977470505069,
+            "reliable": true,
+            "difference_ev": -0.1633501376902169
+          }
+        },
+        "std2_15": {
+          "energy_ev": 5.270732404095146,
+          "error_ev": -0.8402675959048533,
+          "strength": 0.001529,
+          "match": {
+            "root": 4,
+            "reference_root": 4,
+            "overlap": 0.9979692257441525,
+            "two_sided_margin": 0.9475210641092726,
+            "reliable": true,
+            "difference_ev": -0.17146046637194434
+          },
+          "common_ao_strength": 0.0015288869275180742
+        },
+        "std2_20": {
+          "energy_ev": 5.270624546081911,
+          "error_ev": -0.8403754539180888,
+          "strength": 0.001502,
+          "match": {
+            "root": 4,
+            "reference_root": 4,
+            "overlap": 0.9980032611327564,
+            "two_sided_margin": 0.9476348416636051,
+            "reliable": true,
+            "difference_ev": -0.17156832438517977
+          },
+          "common_ao_strength": 0.001502416841175474
+        }
+      },
+      "system": "pyrrole"
+    },
+    {
+      "case": "pyrrole_pbe0_avdz",
+      "method": "PBE0",
+      "basis": "aug-cc-pVDZ",
+      "target": 4,
+      "family": "ppi",
+      "state": "^1B_2",
+      "tbe_ev": 6.247,
+      "reference_strength": 0.164,
+      "resolved": true,
+      "selected_root": 12,
+      "predictions": {
+        "selected": {
+          "energy_ev": 6.466373518790895,
+          "error_ev": 0.21937351879089473,
+          "strength": 0.028867103270810886
+        },
+        "original": {
+          "energy_ev": 6.2766989734453755,
+          "error_ev": 0.029698973445375643,
+          "strength": 0.028236858796558125,
+          "match": {
+            "root": 11,
+            "reference_root": 12,
+            "overlap": 0.9999478097269994,
+            "two_sided_margin": 0.9949199011558945,
+            "reliable": true,
+            "difference_ev": -0.18967454534551909
+          }
+        },
+        "std2_15": {
+          "energy_ev": 6.366109597331023,
+          "error_ev": 0.11910959733102278,
+          "strength": 0.028512,
+          "match": {
+            "root": 12,
+            "reference_root": 12,
+            "overlap": 0.9991704421640313,
+            "two_sided_margin": 0.9859522989647316,
+            "reliable": true,
+            "difference_ev": -0.10026392145987195
+          },
+          "common_ao_strength": 0.028512352931397478
+        },
+        "std2_20": {
+          "energy_ev": 6.360521660186744,
+          "error_ev": 0.11352166018674392,
+          "strength": 0.030153,
+          "match": {
+            "root": 12,
+            "reference_root": 12,
+            "overlap": 0.9995579698541367,
+            "two_sided_margin": 0.9901184524230986,
+            "reliable": true,
+            "difference_ev": -0.1058518586041508
+          },
+          "common_ao_strength": 0.030153008516706006
+        }
+      },
+      "system": "pyrrole"
+    },
+    {
+      "case": "pyrrole_pbe0_avdz",
+      "method": "PBE0",
+      "basis": "aug-cc-pVDZ",
+      "target": 5,
+      "family": "ppi",
+      "state": "^1A_1",
+      "tbe_ev": 6.276,
+      "reference_strength": 0.001,
+      "resolved": true,
+      "selected_root": 11,
+      "predictions": {
+        "selected": {
+          "energy_ev": 6.459874595440596,
+          "error_ev": 0.1838745954405958,
+          "strength": 0.0013954255814071902
+        },
+        "original": {
+          "energy_ev": 6.286044032236943,
+          "error_ev": 0.010044032236943501,
+          "strength": 0.0013350008990702178,
+          "match": {
+            "root": 12,
+            "reference_root": 11,
+            "overlap": 0.9998261295028483,
+            "two_sided_margin": 0.981989978927858,
+            "reliable": true,
+            "difference_ev": -0.1738305632036523
+          }
+        },
+        "std2_15": {
+          "energy_ev": 6.3191508134489425,
+          "error_ev": 0.04315081344894267,
+          "strength": 0.001777,
+          "match": {
+            "root": 10,
+            "reference_root": 11,
+            "overlap": 0.9989492419418202,
+            "two_sided_margin": 0.9584775278033055,
+            "reliable": true,
+            "difference_ev": -0.14072378199165314
+          },
+          "common_ao_strength": 0.0017768099476704248
+        },
+        "std2_20": {
+          "energy_ev": 6.324701446317968,
+          "error_ev": 0.0487014463179678,
+          "strength": 0.00161,
+          "match": {
+            "root": 11,
+            "reference_root": 11,
+            "overlap": 0.9990252147190901,
+            "two_sided_margin": 0.9586763814893158,
+            "reliable": true,
+            "difference_ev": -0.135173149122628
+          },
+          "common_ao_strength": 0.0016099478703671094
+        }
+      },
+      "system": "pyrrole"
+    },
+    {
+      "case": "pyrrole_pbe0_avdz",
+      "method": "PBE0",
+      "basis": "aug-cc-pVDZ",
+      "target": 6,
+      "family": "rydberg",
+      "state": "^1B_2",
+      "tbe_ev": 6.832,
+      "reference_strength": 0.003,
+      "resolved": true,
+      "selected_root": 7,
+      "predictions": {
+        "selected": {
+          "energy_ev": 5.8164547189605385,
+          "error_ev": -1.0155452810394614,
+          "strength": 0.17795897159892476
+        },
+        "original": {
+          "energy_ev": 5.624515855432743,
+          "error_ev": -1.2074841445672568,
+          "strength": 0.17043158663984603,
+          "match": {
+            "root": 7,
+            "reference_root": 7,
+            "overlap": 0.999963748589955,
+            "two_sided_margin": 0.99493584001885,
+            "reliable": true,
+            "difference_ev": -0.19193886352779543
+          }
+        },
+        "std2_15": {
+          "energy_ev": 5.6782876934625275,
+          "error_ev": -1.1537123065374724,
+          "strength": 0.17102,
+          "match": {
+            "root": 7,
+            "reference_root": 7,
+            "overlap": 0.9995198896592525,
+            "two_sided_margin": 0.9863017464599528,
+            "reliable": true,
+            "difference_ev": -0.13816702549801096
+          },
+          "common_ao_strength": 0.17101991234855746
+        },
+        "std2_20": {
+          "energy_ev": 5.687627954119841,
+          "error_ev": -1.144372045880159,
+          "strength": 0.173978,
+          "match": {
+            "root": 7,
+            "reference_root": 7,
+            "overlap": 0.9997065065898433,
+            "two_sided_margin": 0.9885094024371053,
+            "reliable": true,
+            "difference_ev": -0.12882676484069755
+          },
+          "common_ao_strength": 0.17397791242659205
+        }
+      },
+      "system": "pyrrole"
+    },
+    {
+      "case": "pyrrole_pbe0_avtz",
+      "method": "PBE0",
+      "basis": "aug-cc-pVTZ",
+      "target": 0,
+      "family": "rydberg",
+      "state": "^1A_2",
+      "tbe_ev": 5.252,
+      "reference_strength": null,
+      "resolved": true,
+      "selected_root": 1,
+      "predictions": {
+        "selected": {
+          "energy_ev": 4.5684177574834255,
+          "error_ev": -0.6835822425165743,
+          "strength": 1.0586228038369076e-24
+        },
+        "original": {
+          "energy_ev": 4.407013628792543,
+          "error_ev": -0.8449863712074563,
+          "strength": 1.0634631067478956e-24,
+          "match": {
+            "root": 1,
+            "reference_root": 1,
+            "overlap": 0.9999338192091143,
+            "two_sided_margin": 0.9932292391434726,
+            "reliable": true,
+            "difference_ev": -0.16140412869088205
+          }
+        },
+        "std2_15": {
+          "energy_ev": 4.407764089540934,
+          "error_ev": -0.8442359104590658,
+          "strength": 0.0,
+          "match": {
+            "root": 1,
+            "reference_root": 1,
+            "overlap": 0.999557079293048,
+            "two_sided_margin": 0.9834724033065371,
+            "reliable": true,
+            "difference_ev": -0.16065366794249147
+          },
+          "common_ao_strength": 1.0693924460881077e-13
+        },
+        "std2_20": {
+          "energy_ev": 4.407741382590781,
+          "error_ev": -0.8442586174092188,
+          "strength": 0.0,
+          "match": {
+            "root": 1,
+            "reference_root": 1,
+            "overlap": 0.9995642153574288,
+            "two_sided_margin": 0.9834332433169951,
+            "reliable": true,
+            "difference_ev": -0.16067637489264452
+          },
+          "common_ao_strength": 6.595587826191308e-14
+        }
+      },
+      "system": "pyrrole"
+    },
+    {
+      "case": "pyrrole_pbe0_avtz",
+      "method": "PBE0",
+      "basis": "aug-cc-pVTZ",
+      "target": 1,
+      "family": "rydberg",
+      "state": "^1B_1",
+      "tbe_ev": 5.99,
+      "reference_strength": 0.015,
+      "resolved": true,
+      "selected_root": 2,
+      "predictions": {
+        "selected": {
+          "energy_ev": 5.076340984493285,
+          "error_ev": -0.913659015506715,
+          "strength": 0.024621250235665196
+        },
+        "original": {
+          "energy_ev": 4.903508963352135,
+          "error_ev": -1.0864910366478648,
+          "strength": 0.02405748252273265,
+          "match": {
+            "root": 2,
+            "reference_root": 2,
+            "overlap": 0.9998662690349174,
+            "two_sided_margin": 0.9886122251883099,
+            "reliable": true,
+            "difference_ev": -0.17283202114114982
+          }
+        },
+        "std2_15": {
+          "energy_ev": 4.940135023614003,
+          "error_ev": -1.0498649763859973,
+          "strength": 0.022902,
+          "match": {
+            "root": 2,
+            "reference_root": 2,
+            "overlap": 0.9983626256099197,
+            "two_sided_margin": 0.9493791567131042,
+            "reliable": true,
+            "difference_ev": -0.13620596087928227
+          },
+          "common_ao_strength": 0.02290158869328218
+        },
+        "std2_20": {
+          "energy_ev": 4.940111505701345,
+          "error_ev": -1.0498884942986555,
+          "strength": 0.022837,
+          "match": {
+            "root": 2,
+            "reference_root": 2,
+            "overlap": 0.9983672211613314,
+            "two_sided_margin": 0.9494040085151841,
+            "reliable": true,
+            "difference_ev": -0.13622947879194047
+          },
+          "common_ao_strength": 0.022836762582691458
+        }
+      },
+      "system": "pyrrole"
+    },
+    {
+      "case": "pyrrole_pbe0_avtz",
+      "method": "PBE0",
+      "basis": "aug-cc-pVTZ",
+      "target": 2,
+      "family": "rydberg",
+      "state": "^1A_2",
+      "tbe_ev": 6.027,
+      "reference_strength": null,
+      "resolved": true,
+      "selected_root": 3,
+      "predictions": {
+        "selected": {
+          "energy_ev": 5.1645341256265835,
+          "error_ev": -0.8624658743734166,
+          "strength": 2.176129838610874e-22
+        },
+        "original": {
+          "energy_ev": 5.001350782461142,
+          "error_ev": -1.0256492175388585,
+          "strength": 2.2099382174304586e-22,
+          "match": {
+            "root": 3,
+            "reference_root": 3,
+            "overlap": 0.9997938195958818,
+            "two_sided_margin": 0.9895436781893423,
+            "reliable": true,
+            "difference_ev": -0.16318334316544192
+          }
+        },
+        "std2_15": {
+          "energy_ev": 5.001639230995072,
+          "error_ev": -1.0253607690049282,
+          "strength": 0.0,
+          "match": {
+            "root": 3,
+            "reference_root": 3,
+            "overlap": 0.9989850736754199,
+            "two_sided_margin": 0.9705312929900856,
+            "reliable": true,
+            "difference_ev": -0.16289489463151163
+          },
+          "common_ao_strength": 8.361362710990832e-13
+        },
+        "std2_20": {
+          "energy_ev": 5.001625444632478,
+          "error_ev": -1.025374555367522,
+          "strength": 0.0,
+          "match": {
+            "root": 3,
+            "reference_root": 3,
+            "overlap": 0.9989893901515534,
+            "two_sided_margin": 0.9705473527357348,
+            "reliable": true,
+            "difference_ev": -0.16290868099410538
+          },
+          "common_ao_strength": 9.528852977089684e-12
+        }
+      },
+      "system": "pyrrole"
+    },
+    {
+      "case": "pyrrole_pbe0_avtz",
+      "method": "PBE0",
+      "basis": "aug-cc-pVTZ",
+      "target": 3,
+      "family": "rydberg",
+      "state": "^1B_1",
+      "tbe_ev": 6.111,
+      "reference_strength": 0.02,
+      "resolved": true,
+      "selected_root": 4,
+      "predictions": {
+        "selected": {
+          "energy_ev": 5.42637205404141,
+          "error_ev": -0.6846279459585896,
+          "strength": 0.0016612698043620465
+        },
+        "original": {
+          "energy_ev": 5.261420874749343,
+          "error_ev": -0.8495791252506564,
+          "strength": 0.0019938956042353747,
+          "match": {
+            "root": 4,
+            "reference_root": 4,
+            "overlap": 0.9997237706472684,
+            "two_sided_margin": 0.9878696554445582,
+            "reliable": true,
+            "difference_ev": -0.16495117929206682
+          }
+        },
+        "std2_15": {
+          "energy_ev": 5.26307894544931,
+          "error_ev": -0.8479210545506897,
+          "strength": 0.000829,
+          "match": {
+            "root": 4,
+            "reference_root": 4,
+            "overlap": 0.9979817125426703,
+            "two_sided_margin": 0.9489982436458548,
+            "reliable": true,
+            "difference_ev": -0.1632931085921001
+          },
+          "common_ao_strength": 0.0008290662558799692
+        },
+        "std2_20": {
+          "energy_ev": 5.262992983423724,
+          "error_ev": -0.8480070165762754,
+          "strength": 0.000818,
+          "match": {
+            "root": 4,
+            "reference_root": 4,
+            "overlap": 0.9979972546718382,
+            "two_sided_margin": 0.949034042025691,
+            "reliable": true,
+            "difference_ev": -0.16337907061768586
+          },
+          "common_ao_strength": 0.0008182369930313189
+        }
+      },
+      "system": "pyrrole"
+    },
+    {
+      "case": "pyrrole_pbe0_avtz",
+      "method": "PBE0",
+      "basis": "aug-cc-pVTZ",
+      "target": 4,
+      "family": "ppi",
+      "state": "^1B_2",
+      "tbe_ev": 6.247,
+      "reference_strength": 0.164,
+      "resolved": false,
+      "selected_root": null,
+      "predictions": {},
+      "system": "pyrrole"
+    },
+    {
+      "case": "pyrrole_pbe0_avtz",
+      "method": "PBE0",
+      "basis": "aug-cc-pVTZ",
+      "target": 5,
+      "family": "ppi",
+      "state": "^1A_1",
+      "tbe_ev": 6.276,
+      "reference_strength": 0.001,
+      "resolved": false,
+      "selected_root": null,
+      "predictions": {},
+      "system": "pyrrole"
+    },
+    {
+      "case": "pyrrole_pbe0_avtz",
+      "method": "PBE0",
+      "basis": "aug-cc-pVTZ",
+      "target": 6,
+      "family": "rydberg",
+      "state": "^1B_2",
+      "tbe_ev": 6.832,
+      "reference_strength": 0.003,
+      "resolved": true,
+      "selected_root": 6,
+      "predictions": {
+        "selected": {
+          "energy_ev": 5.615593786181354,
+          "error_ev": -1.2164062138186456,
+          "strength": 0.10730977460947691
+        },
+        "original": {
+          "energy_ev": 5.423153567236357,
+          "error_ev": -1.4088464327636432,
+          "strength": 0.10260627733925404,
+          "match": {
+            "root": 5,
+            "reference_root": 6,
+            "overlap": 0.9999634070934953,
+            "two_sided_margin": 0.9976068487713708,
+            "reliable": true,
+            "difference_ev": -0.19244021894499763
+          }
+        },
+        "std2_15": {
+          "energy_ev": 5.461008942246329,
+          "error_ev": -1.3709910577536712,
+          "strength": 0.111447,
+          "match": {
+            "root": 5,
+            "reference_root": 6,
+            "overlap": 0.9992561606037013,
+            "two_sided_margin": 0.9654649127735567,
+            "reliable": true,
+            "difference_ev": -0.1545848439350257
+          },
+          "common_ao_strength": 0.11144678368091242
+        },
+        "std2_20": {
+          "energy_ev": 5.466258302544555,
+          "error_ev": -1.3657416974554453,
+          "strength": 0.112582,
+          "match": {
+            "root": 6,
+            "reference_root": 6,
+            "overlap": 0.9991708817636575,
+            "two_sided_margin": 0.9620813064777151,
+            "reliable": true,
+            "difference_ev": -0.14933548363679972
+          },
+          "common_ao_strength": 0.11258193968146074
+        }
+      },
+      "system": "pyrrole"
+    }
+  ],
+  "window_details": [
+    {
+      "case": "pbe0_avdz",
+      "target": 0,
+      "window_ev": 50.0,
+      "nvirtual": 106,
+      "resolved": true,
+      "accepted": true,
+      "energy_change_ev": 2.7071018160462756e-05,
+      "strength_change": 2.849245412545163e-26,
+      "overlap": 0.9999997891835012,
+      "margin": 0.9999871681442009
+    },
+    {
+      "case": "pbe0_avdz",
+      "target": 0,
+      "window_ev": 100.0,
+      "nvirtual": 144,
+      "resolved": true,
+      "accepted": true,
+      "energy_change_ev": 1.6726425817736867e-06,
+      "strength_change": 1.0123849787849409e-26,
+      "overlap": 0.9999999935282311,
+      "margin": 0.999999095424983
+    },
+    {
+      "case": "pbe0_avdz",
+      "target": 1,
+      "window_ev": 50.0,
+      "nvirtual": 106,
+      "resolved": true,
+      "accepted": true,
+      "energy_change_ev": 1.3922735170979195e-05,
+      "strength_change": 1.397511483570979e-06,
+      "overlap": 0.9999999014716681,
+      "margin": 0.9999824530808221
+    },
+    {
+      "case": "pbe0_avdz",
+      "target": 1,
+      "window_ev": 100.0,
+      "nvirtual": 144,
+      "resolved": true,
+      "accepted": true,
+      "energy_change_ev": 7.433757387431683e-07,
+      "strength_change": -8.577911811066818e-08,
+      "overlap": 0.9999999970741522,
+      "margin": 0.9999977082249429
+    },
+    {
+      "case": "pbe0_avdz",
+      "target": 2,
+      "window_ev": 50.0,
+      "nvirtual": 106,
+      "resolved": true,
+      "accepted": true,
+      "energy_change_ev": 1.9920218588431737e-05,
+      "strength_change": -9.43850073524983e-25,
+      "overlap": 0.9999998594533572,
+      "margin": 0.9999905894719212
+    },
+    {
+      "case": "pbe0_avdz",
+      "target": 2,
+      "window_ev": 100.0,
+      "nvirtual": 144,
+      "resolved": true,
+      "accepted": true,
+      "energy_change_ev": 3.418431602675298e-06,
+      "strength_change": -1.600924001561778e-24,
+      "overlap": 0.9999999878450777,
+      "margin": 0.9999968561340657
+    },
+    {
+      "case": "pbe0_avdz",
+      "target": 3,
+      "window_ev": 50.0,
+      "nvirtual": 106,
+      "resolved": true,
+      "accepted": true,
+      "energy_change_ev": 4.21777728698558e-05,
+      "strength_change": -3.359581754931208e-06,
+      "overlap": 0.9999996859398131,
+      "margin": 0.9999822375489673
+    },
+    {
+      "case": "pbe0_avdz",
+      "target": 3,
+      "window_ev": 100.0,
+      "nvirtual": 144,
+      "resolved": true,
+      "accepted": true,
+      "energy_change_ev": 2.279474682786997e-06,
+      "strength_change": 8.64218666902887e-08,
+      "overlap": 0.9999999899494462,
+      "margin": 0.9999977011002369
+    },
+    {
+      "case": "pbe0_avdz",
+      "target": 4,
+      "window_ev": 50.0,
+      "nvirtual": 106,
+      "resolved": true,
+      "accepted": false,
+      "energy_change_ev": 0.011580901172404623,
+      "strength_change": -0.0003801345018600369,
+      "overlap": 0.9998091327635608,
+      "margin": 0.9869172351020915
+    },
+    {
+      "case": "pbe0_avdz",
+      "target": 4,
+      "window_ev": 100.0,
+      "nvirtual": 144,
+      "resolved": true,
+      "accepted": true,
+      "energy_change_ev": 0.0014640424206380231,
+      "strength_change": -1.992364675524813e-05,
+      "overlap": 0.9999934807316915,
+      "margin": 0.9983838971923303
+    },
+    {
+      "case": "pbe0_avdz",
+      "target": 5,
+      "window_ev": 50.0,
+      "nvirtual": 106,
+      "resolved": true,
+      "accepted": false,
+      "energy_change_ev": 0.0035119193594157494,
+      "strength_change": 0.0003615681386467311,
+      "overlap": 0.9999653169867184,
+      "margin": 0.9959311043437699
+    },
+    {
+      "case": "pbe0_avdz",
+      "target": 5,
+      "window_ev": 100.0,
+      "nvirtual": 144,
+      "resolved": true,
+      "accepted": true,
+      "energy_change_ev": 0.00043337630504769464,
+      "strength_change": 2.8399645709126925e-05,
+      "overlap": 0.9999986739075957,
+      "margin": 0.9996757808264671
+    },
+    {
+      "case": "pbe0_avdz",
+      "target": 6,
+      "window_ev": 50.0,
+      "nvirtual": 106,
+      "resolved": true,
+      "accepted": false,
+      "energy_change_ev": 0.006153263421696309,
+      "strength_change": -0.005053266639633236,
+      "overlap": 0.9998681032331148,
+      "margin": 0.9869762055716456
+    },
+    {
+      "case": "pbe0_avdz",
+      "target": 6,
+      "window_ev": 100.0,
+      "nvirtual": 144,
+      "resolved": true,
+      "accepted": true,
+      "energy_change_ev": 0.000770952984273876,
+      "strength_change": -0.0005992518909787026,
+      "overlap": 0.9999960443663256,
+      "margin": 0.9983864608269645
+    },
+    {
+      "case": "pbe0_avtz",
+      "target": 0,
+      "window_ev": 50.0,
+      "nvirtual": 168,
+      "resolved": true,
+      "accepted": true,
+      "energy_change_ev": 5.9043333976660506e-05,
+      "strength_change": 3.3505500771645982e-25,
+      "overlap": 0.9999995229176546,
+      "margin": 0.9999674933045376
+    },
+    {
+      "case": "pbe0_avtz",
+      "target": 0,
+      "window_ev": 100.0,
+      "nvirtual": 248,
+      "resolved": true,
+      "accepted": true,
+      "energy_change_ev": 1.3207498160028308e-05,
+      "strength_change": 1.9543947438596596e-26,
+      "overlap": 0.9999999554012273,
+      "margin": 0.9999937697046442
+    },
+    {
+      "case": "pbe0_avtz",
+      "target": 1,
+      "window_ev": 50.0,
+      "nvirtual": 168,
+      "resolved": true,
+      "accepted": true,
+      "energy_change_ev": 2.198193190583453e-05,
+      "strength_change": -5.255898041754692e-07,
+      "overlap": 0.9999998459630761,
+      "margin": 0.9999765888502069
+    },
+    {
+      "case": "pbe0_avtz",
+      "target": 1,
+      "window_ev": 100.0,
+      "nvirtual": 248,
+      "resolved": true,
+      "accepted": true,
+      "energy_change_ev": 8.958139355641492e-06,
+      "strength_change": -3.838736130704068e-08,
+      "overlap": 0.9999999686039189,
+      "margin": 0.9999964898199374
+    },
+    {
+      "case": "pbe0_avtz",
+      "target": 2,
+      "window_ev": 50.0,
+      "nvirtual": 168,
+      "resolved": true,
+      "accepted": true,
+      "energy_change_ev": 2.3363303625956178e-05,
+      "strength_change": 5.843241326416069e-24,
+      "overlap": 0.9999998420079037,
+      "margin": 0.9999902206041145
+    },
+    {
+      "case": "pbe0_avtz",
+      "target": 2,
+      "window_ev": 100.0,
+      "nvirtual": 248,
+      "resolved": true,
+      "accepted": true,
+      "energy_change_ev": 9.262585974667559e-06,
+      "strength_change": 5.033210034375426e-24,
+      "overlap": 0.9999999664701578,
+      "margin": 0.9999962209312
+    },
+    {
+      "case": "pbe0_avtz",
+      "target": 3,
+      "window_ev": 50.0,
+      "nvirtual": 168,
+      "resolved": true,
+      "accepted": true,
+      "energy_change_ev": 7.457498479812585e-05,
+      "strength_change": -1.8769036564615562e-06,
+      "overlap": 0.9999994119979242,
+      "margin": 0.999976154885055
+    },
+    {
+      "case": "pbe0_avtz",
+      "target": 3,
+      "window_ev": 100.0,
+      "nvirtual": 248,
+      "resolved": true,
+      "accepted": true,
+      "energy_change_ev": 1.6995487855275826e-05,
+      "strength_change": -2.3762936242647734e-08,
+      "overlap": 0.9999999441558493,
+      "margin": 0.9999950098003104
+    },
+    {
+      "case": "pbe0_avtz",
+      "target": 6,
+      "window_ev": 50.0,
+      "nvirtual": 168,
+      "resolved": true,
+      "accepted": false,
+      "energy_change_ev": 0.002713577826914282,
+      "strength_change": -0.0037684953911045482,
+      "overlap": 0.9999340254798377,
+      "margin": 0.9908216838688008
+    },
+    {
+      "case": "pbe0_avtz",
+      "target": 6,
+      "window_ev": 100.0,
+      "nvirtual": 248,
+      "resolved": true,
+      "accepted": false,
+      "energy_change_ev": 0.0010060665748028441,
+      "strength_change": -0.0013116985689807514,
+      "overlap": 0.9999894915878792,
+      "margin": 0.996534591638091
+    }
+  ],
+  "basis_checks": [
+    {
+      "target": 0,
+      "transition_density_overlap": 0.9973124193815636,
+      "margin": 0.9476592290743427,
+      "energy_change_ev": -0.025019765371119718,
+      "strength_change": -2.491172268555311e-25
+    },
+    {
+      "target": 1,
+      "transition_density_overlap": 0.993430828782208,
+      "margin": 0.9210593138125738,
+      "energy_change_ev": -0.06825811538948656,
+      "strength_change": -0.003195826376761437
+    },
+    {
+      "target": 2,
+      "transition_density_overlap": 0.9935415739426147,
+      "margin": 0.9122285268869037,
+      "energy_change_ev": -0.06971265794768478,
+      "strength_change": 2.0477081921680501e-22
+    },
+    {
+      "target": 3,
+      "transition_density_overlap": 0.9965785218401297,
+      "margin": 0.9627427201167778,
+      "energy_change_ev": -0.01582081642568056,
+      "strength_change": -0.001185734473981551
+    },
+    {
+      "target": 4,
+      "resolved": false
+    },
+    {
+      "target": 5,
+      "resolved": false
+    },
+    {
+      "target": 6,
+      "transition_density_overlap": 0.9464811631357254,
+      "margin": 0.6757427107784089,
+      "energy_change_ev": -0.20086093277918415,
+      "strength_change": -0.07064919698944785
+    }
+  ],
+  "max_residual_hartree": 1.9256813079429675e-11,
+  "primary_experimental_reference": null,
+  "experimental_band_comparison": {},
+  "note": "High-level correlated vertical-energy references. Fixed lambda=.9; no refit. Intensities are LR-CCSD or LR-CC3 theoretical references; no experimental band maximum is treated as vertical energy."
+}

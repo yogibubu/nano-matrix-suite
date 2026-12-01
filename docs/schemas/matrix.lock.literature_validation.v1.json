@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.literature_validation.v1",
+  "title": "LOCK literature validation input",
+  "type": "object",
+  "required": ["schema", "molecule", "electronic_state", "reference", "rotor", "spin_hyperfine", "convention_notes", "transition", "acceptance"],
+  "properties": {
+    "schema": {"const": "matrix.lock.literature_validation.v1"},
+    "molecule": {"type": "string", "minLength": 1},
+    "electronic_state": {"type": "string", "minLength": 1},
+    "reference": {
+      "type": "object",
+      "required": ["authors", "title", "journal", "volume", "pages", "year", "doi", "source_url", "tables"]
+    },
+    "rotor": {
+      "type": "object",
+      "required": ["A_MHz", "B_MHz", "C_MHz", "quartic_MHz", "reduction", "representation"],
+      "properties": {
+        "A_MHz": {"type": "number", "exclusiveMinimum": 0},
+        "B_MHz": {"type": "number", "exclusiveMinimum": 0},
+        "C_MHz": {"type": "number", "exclusiveMinimum": 0},
+        "quartic_MHz": {"type": "array", "minItems": 5, "maxItems": 5, "items": {"type": "number"}},
+        "reduction": {"enum": ["A", "S"]},
+        "representation": {"type": "string"}
+      }
+    },
+    "spin_hyperfine": {"type": "object", "required": ["electron", "nuclei"]},
+    "convention_notes": {"type": "object"},
+    "transition": {
+      "type": "object",
+      "required": ["dipole_debye", "label", "observed_lines"],
+      "properties": {
+        "dipole_debye": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number"}},
+        "label": {"type": "string"},
+        "observed_lines": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["frequency_MHz", "uncertainty_MHz", "lower", "upper"],
+            "properties": {
+              "frequency_MHz": {"type": "number", "exclusiveMinimum": 0},
+              "uncertainty_MHz": {"type": "number", "minimum": 0},
+              "lower": {"$ref": "#/$defs/state"},
+              "upper": {"$ref": "#/$defs/state"}
+            }
+          }
+        }
+      }
+    },
+    "acceptance": {
+      "type": "object",
+      "required": ["rms_residual_MHz_max", "maximum_absolute_residual_MHz_max"],
+      "properties": {
+        "rms_residual_MHz_max": {"type": "number", "exclusiveMinimum": 0},
+        "maximum_absolute_residual_MHz_max": {"type": "number", "exclusiveMinimum": 0}
+      }
+    }
+  },
+  "$defs": {
+    "state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["N", "two_J", "two_F", "Ka", "Kc"],
+      "properties": {
+        "N": {"type": "integer", "minimum": 0},
+        "two_J": {"type": "integer", "minimum": 0},
+        "two_F": {"type": "integer", "minimum": 0},
+        "Ka": {"type": "integer", "minimum": 0},
+        "Kc": {"type": "integer", "minimum": 0}
+      }
+    }
+  }
+}

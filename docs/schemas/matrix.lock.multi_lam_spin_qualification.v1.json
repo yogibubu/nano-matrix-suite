@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.multi_lam_spin_qualification.v1",
+  "title": "LOCK multi-LAM spin qualification",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "model",
+    "results",
+    "sample_lines",
+    "acceptance"
+  ],
+  "properties": {
+    "schema": {
+      "const": "matrix.lock.multi_lam_spin_qualification.v1"
+    },
+    "model": {
+      "type": "object"
+    },
+    "results": {
+      "type": "object"
+    },
+    "sample_lines": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "acceptance": {
+      "type": "object",
+      "required": [
+        "passed"
+      ],
+      "properties": {
+        "passed": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

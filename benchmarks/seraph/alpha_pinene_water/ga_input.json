@@ -1,0 +1,68 @@
+{
+  "case": "alpha-pinene",
+  "solvent": "water",
+  "solvent_count": 1,
+  "physical_model": "gas-phase",
+  "continuum": null,
+  "wall": {
+    "purpose": "anti-dissociation only",
+    "shape": "ellipsoid",
+    "base_semiaxes_angstrom": [7.6, 7.6, 5.4],
+    "gas_phase_padding_angstrom": 2.5
+  },
+  "initial_population": {
+    "provider": "orientation-stratified hybrid",
+    "guided_fraction": 0.75,
+    "unguided_fraction": 0.25,
+    "directional_site_coverage": {
+      "soft": true,
+      "azimuth_sectors": 8,
+      "reference_families_used_for_generation": false
+    },
+    "population_size_per_replica": 32,
+    "replicas": 4,
+    "offspring_size_per_replica": 24,
+    "generations": 200,
+    "seed": 20260729
+  },
+  "pareto_objectives": [
+    {
+      "name": "physical-energy",
+      "sense": "minimize",
+      "search_hamiltonian": "GFN-FF single point"
+    },
+    {
+      "name": "hydrogen-bond-network",
+      "sense": "maximize",
+      "soft": true,
+      "pi_acceptor_atom_groups_zero_based": [[1, 2]]
+    }
+  ],
+  "constraints": {
+    "solute_coverage": false,
+    "solvent_chain": false,
+    "first_shell": false
+  },
+  "retention": {
+    "policy": "hybrid",
+    "maximum_minima": 24,
+    "maximum_pareto_experimental_minima": 12
+  },
+  "handoff": {
+    "gfn_ff_geometry_optimization": false,
+    "stage": "L0 single-point screening",
+    "l0_single_point_selection": {
+      "energy_window_kcal_mol": 10.0,
+      "maximum_optimizations": null,
+      "note": "broad preoptimization window; queue cardinality is energy-dependent"
+    },
+    "l0_geometry_optimization": "CalcHFFC",
+    "l1_geometry_optimization": "ReadFC from matching L0 checkpoint; CalcHFFC fallback",
+    "post_l1": "PL1",
+    "spectroscopy": "L0 harmonic frequencies followed by L0 GVPT2"
+  },
+  "validation_only_references": [
+    "reference_anti.xyz",
+    "reference_syn.xyz"
+  ]
+}

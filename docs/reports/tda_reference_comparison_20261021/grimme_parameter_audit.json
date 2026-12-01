@@ -1,0 +1,27 @@
+{
+  "scope": "restricted singlet std2 -xtb; no production code changes",
+  "kernel": {
+    "exchange_fraction": 0.5,
+    "alpha_K": 2.0,
+    "beta_J": 4.0,
+    "K_shift_max_ev": 0.5,
+    "K_shift_width_ev": 0.1,
+    "K_shift_power": 4,
+    "PT2_threshold_hartree": 0.0001,
+    "atomic_hardness_entries": 94,
+    "atomic_hardness_maximum_difference_hartree": 0.0
+  },
+  "xtb4stda_reference": {
+    "parameter_file": ".param_stda2.xtb",
+    "lshift_virtual_ev": 3.1,
+    "lshift_singly_occupied_ev": 0.2,
+    "rydberg_H_split": 0.7,
+    "all_eight_run_logs_confirm_virtual_shift": true,
+    "virtual_shift_already_present_in_exported_wfn": true
+  },
+  "resident_gfn2_reference": {
+    "uses_original_gfn2_orbital_energies": true,
+    "has_xtb4stda_virtual_shift": false
+  },
+  "interpretation": "kernel parameters agree; complete Grimme optical reference also includes its distinct Hamiltonian, extended basis and virtual shift; do not add 3.1 eV again to xtb4stda-based spectra"
+}

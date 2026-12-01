@@ -1,0 +1,58 @@
+{
+  "schema": "matrix.scientific_suite.v1",
+  "name": "nano-MATRIX representative molecular suite",
+  "description": "Small deterministic probes spanning geometry, topology, aromaticity, metal coordination and disconnected-fragment handling.",
+  "required_categories": [
+    "linear",
+    "rigid",
+    "flexible",
+    "cyclic",
+    "aromatic",
+    "metal",
+    "fragments"
+  ],
+  "cases": [
+    {
+      "id": "acetylene_linear",
+      "category": "linear",
+      "path": "tests/fixtures/test_molecules/molecules/c2h2.inp",
+      "expected": {"formula": "C2H2", "natoms": 4, "linear": true, "fragment_count": 1}
+    },
+    {
+      "id": "cubane_rigid",
+      "category": "rigid",
+      "path": "tests/fixtures/test_molecules/molecules/cubane.inp",
+      "expected": {"formula": "C8H8", "natoms": 16, "min_rings": 5, "max_rotatable_bonds": 0, "fragment_count": 1}
+    },
+    {
+      "id": "glycine_flexible",
+      "category": "flexible",
+      "path": "tests/fixtures/test_molecules/molecules/glycineI_PCS2.inp",
+      "expected": {"formula": "C2H5NO2", "natoms": 10, "min_rotatable_bonds": 1, "fragment_count": 1}
+    },
+    {
+      "id": "cyclohexane_cyclic",
+      "category": "cyclic",
+      "path": "tests/fixtures/test_molecules/molecules/cyclohexane.inp",
+      "expected": {"formula": "C6H12", "natoms": 18, "min_rings": 1, "fragment_count": 1}
+    },
+    {
+      "id": "benzene_aromatic",
+      "category": "aromatic",
+      "path": "tests/fixtures/test_molecules/molecules/benzene.inp",
+      "expected": {"formula": "C6H6", "natoms": 12, "min_rings": 1, "min_aromatic_rings": 1, "fragment_count": 1}
+    },
+    {
+      "id": "ferrocene_metal",
+      "category": "metal",
+      "path": "tests/fixtures/test_molecules/molecules/ferrocene.inp",
+      "expected": {"formula": "C10H10Fe", "natoms": 21, "metal_atomic_numbers": [26], "min_rings": 2, "fragment_count": 1}
+    },
+    {
+      "id": "formic_acid_water_fragments",
+      "category": "fragments",
+      "path": "tests/fixtures/golden_corpus/formic_acid_water.xyz",
+      "expected": {"formula": "CH4O3", "natoms": 8, "fragment_count": 2}
+    }
+  ]
+}

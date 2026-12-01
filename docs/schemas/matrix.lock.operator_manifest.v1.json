@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.operator_manifest.v1.json",
+  "title": "LOCK portable operator manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "name", "profile", "spaces", "parameters", "terms"],
+  "properties": {
+    "schema": {"const": "matrix.lock.operator_manifest.v1"},
+    "name": {"type": "string", "minLength": 1},
+    "description": {"type": "string"},
+    "profile": {"enum": ["portable", "wms-rot", "lock-full"]},
+    "spaces": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "basis"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "basis": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "parameters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "value", "unit"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "value": {"type": "number"},
+          "unit": {"type": "string", "minLength": 1},
+          "source": {"type": "string"}
+        }
+      }
+    },
+    "terms": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label", "parameter", "coefficient", "hermitian", "symmetry", "factors"],
+        "properties": {
+          "label": {"type": "string", "minLength": 1},
+          "parameter": {"type": "string"},
+          "coefficient": {"$ref": "#/$defs/scalar"},
+          "hermitian": {"enum": ["half_sum", "already_hermitian"]},
+          "symmetry": {"type": "string", "minLength": 1},
+          "factors": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["space", "expression"],
+              "properties": {
+                "space": {"type": "string", "minLength": 1},
+                "expression": {"$ref": "#/$defs/expression"}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "scalar": {
+      "oneOf": [
+        {"type": "number"},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["real"],
+          "properties": {
+            "real": {"type": "number"},
+            "imag": {"type": "number"}
+          }
+        }
+      ]
+    },
+    "expression": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["primitive"],
+          "properties": {"primitive": {"type": "string", "minLength": 1}}
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["identity"],
+          "properties": {"identity": {"const": true}}
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["adjoint"],
+          "properties": {"adjoint": {"$ref": "#/$defs/expression"}}
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["negative"],
+          "properties": {"negative": {"$ref": "#/$defs/expression"}}
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["scale"],
+          "properties": {
+            "scale": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["coefficient", "expression"],
+              "properties": {
+                "coefficient": {"$ref": "#/$defs/scalar"},
+                "expression": {"$ref": "#/$defs/expression"}
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["power"],
+          "properties": {
+            "power": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["base", "exponent"],
+              "properties": {
+                "base": {"$ref": "#/$defs/expression"},
+                "exponent": {"type": "integer", "minimum": 0}
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["product"],
+          "properties": {"product": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/expression"}}}
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["sum"],
+          "properties": {"sum": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/expression"}}}
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["symmetrized_product"],
+          "properties": {"symmetrized_product": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"$ref": "#/$defs/expression"}}}
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["commutator"],
+          "properties": {"commutator": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"$ref": "#/$defs/expression"}}}
+        }
+      ]
+    }
+  }
+}

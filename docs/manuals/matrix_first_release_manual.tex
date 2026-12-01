@@ -1,0 +1,579 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{cmap}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{amsmath}
+
+\hypersetup{
+  hidelinks,
+  pdftitle={MATRIX First Release Manual},
+  pdfauthor={MATRIX Development Team}
+}
+
+\definecolor{MatrixBlue}{HTML}{245C73}
+\definecolor{MatrixSlate}{HTML}{4A5561}
+\definecolor{MatrixGold}{HTML}{C88A2D}
+\definecolor{MatrixBg}{HTML}{F7F8F6}
+\emergencystretch=2em
+
+\lstdefinestyle{matrix}{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  frame=single,
+  rulecolor=\color{MatrixSlate!45},
+  backgroundcolor=\color{MatrixBg},
+  xleftmargin=0.5em,
+  xrightmargin=0.5em
+}
+
+\newcommand{\framework}{\texttt{MATRIX}}
+\newcommand{\oracle}{\texttt{ORACLE}}
+\newcommand{\xyzin}{\texttt{xyzin}}
+\newcommand{\sectionname}[1]{\texttt{\##1}}
+
+\title{\textbf{MATRIX First Release Manual}\\
+\large Operational guide for the implemented MATRIX tools}
+\author{MATRIX Development Notes}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This manual defines the first release boundary of \framework{} and gives the
+operational contract for the implemented tools.  \framework{} is the framework:
+each tool reads and writes shared enriched \xyzin{} sections, uses shared
+libraries for repeated tasks, and can run independently when its required
+sections are already present.  Fragment search, nano-LEGO assembly and the
+production LINK optimizer and multidimensional PES fitting runner are reserved
+for the next release; this release is closed by ORACLE import, ORACLE
+perception, SMITH/SONIC coordinate construction, implemented TRINITY GF/DVR and
+VPT2/VCI modules, MORPHEUS, rovibrational, thermochemical, QM-adapter and GUI
+workflows documented here.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Release Boundary}
+
+The first \framework{} release is a refactored, documented and testable
+replacement for the corresponding implemented parts of reference/ORACLE.  The
+release is complete when the following conditions hold:
+
+\begin{itemize}
+  \item every implemented scientific tool can run from the command line using
+        only its declared \xyzin{} sections;
+  \item the GUI launches the same public commands and does not contain private
+        parsers or scientific algorithms;
+  \item all external file formats enter through one adapter per format;
+  \item the same libraries are used for geometry, topology, symmetry,
+        normal-mode data, diagonalization and publication exports;
+  \item manuals identify consumed sections, produced sections, standalone
+        commands, GUI placement and regression tests;
+  \item CLI help, manual links and GUI help panels are generated from the same
+        tool-contract metadata used by the \xyzin{} readiness checks.
+\end{itemize}
+
+The next release owns robust fragment search, nano-LEGO fragmentation and
+assembly, LCB25 fragment indexing, the production LINK external
+energy/gradient optimization loop, LINK multidimensional PES fitting,
+PySCF launch/analysis adapters, VSCF for local anharmonic oscillators,
+vibronic spectroscopy, ionization potentials,
+electron affinities and expanded help content for new tools.  The current
+release keeps the fragment and TRINITY schemas, command skeletons, GUI entry
+points and online help for implemented tools so downstream design does not need
+another reorganization.
+
+\section{Shared Container Contract}
+
+The central object is the enriched \xyzin{} file.  Each tool appends or updates
+sections instead of passing private scratch formats between modules.  A tool
+must not reparse Gaussian, Molpro, ORCA, MRCC, SMILES or geometry data if the
+corresponding shared section is already present.
+
+\begin{longtable}{
+  >{\raggedright\arraybackslash}p{0.25\linewidth}
+  >{\raggedright\arraybackslash}p{0.33\linewidth}
+  >{\raggedright\arraybackslash}p{0.32\linewidth}}
+\toprule
+Section & Owner & Main consumers \\
+\midrule
+\sectionname{BASIC} & ORACLE import & all molecular tools \\
+\sectionname{SYMMETRY} & ORACLE perception & SMITH/SONIC, GUI \\
+\sectionname{TOPOLOGY} & ORACLE perception & synthons, fragments, SMITH/SONIC \\
+\sectionname{SYNTHONS} & ORACLE perception & TRINITY, MORPHEUS, future fragments \\
+\sectionname{GIC}, \sectionname{SYCART} & SMITH/SONIC & TRINITY, MORPHEUS \\
+\sectionname{CARTESIAN\_HESSIAN} & QM adapters & TRINITY GF, diagnostics \\
+\sectionname{NORMAL\_MODES} & QM adapters & vibrational comparison, hybrid spectra \\
+\sectionname{QFF} & QM adapters & TRINITY VPT2/VCI \\
+\sectionname{ROTATIONAL} & rovib/QM adapters & WMS-Rot, thermo \\
+\sectionname{VIBRATIONAL} & rovib/QM adapters & spectra, thermo, DOS \\
+\sectionname{GF\_PED} & TRINITY GF/PED & GUI, vibrational workbench \\
+\sectionname{MORPHEUS} & MORPHEUS/SEFit & GUI, reports \\
+\sectionname{THERMO} & thermo & publication exports \\
+\sectionname{VPT2\_VCI} & TRINITY VPT2/VCI & vibrational workbench \\
+\sectionname{DVR} & TRINITY DVR & GUI, post-run analysis \\
+\bottomrule
+\end{longtable}
+
+The practical rule is simple: if two tools need the same information, that
+information belongs in a shared section and in a shared library, not in two
+tool-local parsers.
+
+\section{ORACLE Import and Preprocessing}
+
+ORACLE import is the import gate.  It obtains an initial Cartesian geometry by
+reading an XYZ file directly, importing from a supported QM format, or building
+from SMILES through RDKit.  In the normal preprocessing command it then invokes
+ORACLE perception, which performs symmetry detection, topology analysis,
+synthon typing and validation once, and writes the results back to the same
+\xyzin{} container.  The historical command name \texttt{matrix link
+preprocess} remains available for compatibility, but LINK now names the
+SONIC-based optimization, scan and PES-fitting layer.
+
+\begin{lstlisting}[style=matrix]
+matrix link preprocess input.xyz molecule.xyzin
+matrix link preprocess smiles.txt molecule.xyzin --source-kind auto
+matrix link preprocess calc.fchk molecule.xyzin --source-kind fchk
+matrix link preprocess structure.sdf molecule.xyzin --source-kind sdf
+matrix link preprocess structure.mol2 molecule.xyzin --source-kind mol2
+matrix validate molecule.xyzin
+\end{lstlisting}
+
+The output sections are normally \sectionname{SOURCE}, \sectionname{BASIC},
+\sectionname{SYMMETRY}, \sectionname{TOPOLOGY} and \sectionname{SYNTHONS}.
+Downstream tools must consume those sections rather than re-detecting bonds,
+rings, point groups or atom classes.
+
+The supported direct geometry sources are XYZ, Gaussian geometry/log input,
+Gaussian formatted checkpoints (\texttt{.fchk}/\texttt{.fch}), MOL/SDF V2000,
+Tripos MOL2 and SMILES through RDKit.  When MOL, SDF or MOL2 provide explicit
+bonds, ORACLE import records those bond orders as overrides and then writes the same
+normalized \sectionname{TOPOLOGY} contract used by all MATRIX tools.  Ring
+records are an elementary non-metal minimum cycle basis with diagnostics stored
+in \sectionname{TOPOLOGY}; SMITH/SONIC, TRINITY, LINK and MORPHEUS must use that
+frozen section instead of rebuilding a private graph.
+
+Avogadro remains the preferred manual 3D inspection and editing tool.  After
+the user accepts the molecular structure, the GUI displays the 2D molecular
+view and all later tasks work from the enriched \xyzin{} state.
+
+\section{QM Adapters}
+
+QM adapters are the only code allowed to understand external program outputs.
+Gaussian, Molpro, ORCA and MRCC data are promoted into shared sections.
+Scientific tools consume these sections and never scan log files privately.
+
+\begin{lstlisting}[style=matrix]
+matrix gaussian promote-fchk calc.fchk molecule.xyzin
+matrix gaussian promote-rovib calc.log molecule.xyzin
+matrix gaussian promote-electronic calc.log molecule.xyzin
+matrix molpro promote molpro.out molecule.xyzin
+matrix orca promote orca.out molecule.xyzin
+matrix mrcc promote mrcc.out molecule.xyzin
+matrix molpro molden molpro.out molecule.xyzin --molden molpro.molden
+matrix orca molden orca.gbw molecule.xyzin --output orca.molden.input
+\end{lstlisting}
+
+The main promoted sections are \sectionname{CARTESIAN\_HESSIAN},
+\sectionname{NORMAL\_MODES}, \sectionname{QFF}, \sectionname{ROTATIONAL},
+\sectionname{VIBRATIONAL}, \sectionname{DELTABVIB},
+\sectionname{ELECTRONIC}, \sectionname{TRANSITIONS} and
+\sectionname{ORBITALS}.  Orbital files are passed to Molden, Avogadro or
+MOrbVis-compatible viewers through the GUI command layer.  Molpro Molden files
+must be produced by the Molpro job and then registered with
+\texttt{matrix molpro molden}.  ORCA Molden files are generated from the
+\texttt{.gbw} file with \texttt{orca\_2mkl -molden} through
+\texttt{matrix orca molden}.
+
+General QM properties are stored in \sectionname{PROPERTIES}.  This section is
+owned by \texttt{matrix-qm} and records the property name, target, atom or
+fragment selector, isotope, values, units, axes, source program, method, level
+and any conversion label.  It is meant for quantities whose availability and
+units depend on the external code, for example raw Molpro electric-field
+gradients and converted nuclear quadrupole coupling constants.  Downstream
+spectroscopic tools must read this normalized section instead of reparsing QM
+outputs.
+
+The first concrete \sectionname{PROPERTIES} utility is nuclear quadrupole
+coupling.  Molpro \texttt{expec,fg} output is converted from electric-field
+gradient components in atomic units with
+\texttt{sign * 234.9647 * Q(barn) * V(a.u.)}.  Converted constants are stored
+in the spectroscopic/Pickett convention and the sign is written explicitly in
+the \texttt{CONVERSION} metadata.  Gaussian inputs generated by MATRIX include
+\texttt{output=pickett}; the resulting constants are promoted directly because
+they are already printed in MHz.  ORCA constants are promoted directly when
+present or converted from EFG tensors otherwise.
+
+\begin{lstlisting}[style=matrix]
+matrix molpro promote-quadrupole molpro.out molecule.xyzin --atom 1 --isotope 14N
+matrix gaussian promote-quadrupole gaussian.log molecule.xyzin
+matrix orca promote-quadrupole orca.out molecule.xyzin
+matrix properties summary molecule.xyzin --name NUCLEAR_QUADRUPOLE_COUPLING
+matrix properties compare gaussian.xyzin molpro.xyzin orca.xyzin \
+  --name NUCLEAR_QUADRUPOLE_COUPLING --atom 1 --atol 0.0005
+\end{lstlisting}
+
+The \texttt{properties compare} command is the regression utility for
+program-independent checks: it compares already-normalized rows in
+\sectionname{PROPERTIES} and therefore remains valid for future electric,
+magnetic and hyperfine properties without duplicating parsers in scientific
+tools.
+
+Orbital visualization and property conversion are separate contracts:
+\texttt{matrix molpro molden} and \texttt{matrix orca molden} only update
+\sectionname{ORBITALS}; quadrupole constants and their nontrivial Molpro/ORCA
+unit/sign conversions must go through the dedicated \texttt{promote-quadrupole}
+commands and \sectionname{PROPERTIES}.
+
+\subsection{Remote QM Execution}
+
+Heavy QM jobs can be launched on the private Linux host \texttt{oracle} and
+then copied back for adapter promotion.  The operational details are in
+\texttt{oracle\_qm\_remote\_manual.pdf}.  The current remote contract is:
+
+\begin{itemize}
+  \item use only \texttt{gdv32} or \texttt{g16} for Gaussian jobs;
+  \item load Molpro as \texttt{module load molpro/2025.3};
+  \item load ORCA through the configured ORCA module;
+  \item submit long jobs through \texttt{matrix-submit} when possible;
+  \item copy completed logs, FCHK files and outputs back to the local MATRIX
+        workspace;
+  \item promote those files through \texttt{matrix gaussian ...},
+        \texttt{matrix molpro ...} or the corresponding QM adapter before any
+        scientific tool consumes the data.
+\end{itemize}
+
+The remote machine is an execution backend, not a second parser stack.  The
+single-adapter-per-format rule is unchanged.
+
+\section{SMITH / SONIC}
+
+The implemented GIC tool is SMITH.  Its canonical command is \texttt{smith};
+\texttt{gicforge} is retained only as a compatibility alias.  SONIC,
+``Symmetry-Oriented Non-redundant Internal Coordinates'', is the name of the
+coordinate family generated by SMITH, not the executable tool.  The specialist manual
+\texttt{gicforge\_manual.pdf} remains the detailed reference for primitive
+construction, ring puckering, symmetry projectors, special fragment-aware
+coordinates, B-matrix construction and Python/Fortran parity.
+
+\begin{lstlisting}[style=matrix]
+matrix gicforge molecule.xyzin
+matrix smith molecule.xyzin
+oracle gic-bmatrix oracle.gic.definition.json geometry.xyz
+\end{lstlisting}
+
+SMITH consumes \sectionname{VALIDATION}, \sectionname{SYMMETRY},
+\sectionname{TOPOLOGY}, \sectionname{SYNTHONS} and optional
+\sectionname{FRAGMENTS}.  It produces \sectionname{GIC} and
+\sectionname{SYCART}.  Symmetry-adapted GIC labels begin with the irrep label;
+totally symmetric blocks can therefore be selected directly in optimization or
+least-squares workflows.  Symmetrization is a typed projector: stretches,
+bends, torsions, out-of-plane coordinates, ring-puckering blocks and protected
+special coordinates are never mixed just because they share an irrep.  For
+ring-puckering source spaces, the projector is also checked against the
+analytic B-row space used downstream, so the frozen labels, Gaussian export and
+Wilson B matrix remain the same mathematical object.
+
+\section{TRINITY GF/PED}
+
+TRINITY GF/PED consumes a frozen SONIC basis and a Cartesian Hessian.  The specialist
+manual \texttt{gf\_manual.pdf} is the detailed reference for Wilson GF theory,
+internal force constants, PEDs, local force-field approximations and
+Pulay-style scaling of force constants in GIC space.
+
+\begin{lstlisting}[style=matrix]
+matrix gf --xyzin molecule.xyzin --out gf.report
+matrix gf --xyzin molecule.xyzin --csv-dir gf_tables
+\end{lstlisting}
+
+The module writes \sectionname{GF\_PED}. It analytically evaluates radial
+electrostatic and van der Waals derivatives, transforms their Hessians to the
+non-redundant SONIC basis and subtracts them there before a local force-field
+model is built. ORACLE instead owns the corresponding redundant-PIC field. Frequency
+scaling is not a MATRIX vibrational-spectrum operation; scaling belongs here,
+at the force-constant level, where diagonal class scaling and geometric-mean
+off-diagonal scaling are chemically meaningful.  When symmetry-block solution is
+requested, TRINITY GF/PED first verifies that the internal \(F\) and \(G\) matrices are
+block diagonal in the stored GIC irreps.  Couplings between different irreps are
+treated as a contract error in the coordinate/symmetry layer, not as a
+recoverable GF fallback.
+
+\section{MORPHEUS / SEFit}
+
+MORPHEUS performs semiexperimental geometry refinement.  It includes the SEFit
+single-structure workflow and the multi-structure class-correction workflows.
+The detailed manuals are \texttt{morpheus\_manual.pdf} and
+\texttt{multistructure\_manual.pdf}.
+
+\begin{lstlisting}[style=matrix]
+matrix semiexp --xyzin molecule.xyzin --job job.toml --outdir run
+matrix semiexp-ensemble ensemble.toml --outdir ensemble_run
+matrix semiexp-benchmark snapshot.json --outdir benchmark
+\end{lstlisting}
+
+MORPHEUS consumes isotopologue data and optional \sectionname{GIC},
+\sectionname{SYCART} or \sectionname{MORPHEUS} state.  It writes
+\sectionname{MORPHEUS}, diagnostics, CSV tables and paper-oriented summaries.
+The local \texttt{se\_geometries} library is an implemented support library;
+large-scale fragment search and nano-LEGO assembly remain next-release work.
+
+\section{Rotational Spectroscopy / WMS-Rot}
+
+The rotational workbench uses the local WMS-Rot Hamiltonian engine imported
+from the group web service.  MATRIX does not reimplement the Hamiltonian.  It
+normalizes constants, dipoles and vibration-rotation corrections through
+\sectionname{ROTATIONAL}, \sectionname{VIBRATIONAL} and
+\sectionname{DELTABVIB}, then calls the local engine.
+
+\begin{lstlisting}[style=matrix]
+matrix rovib summarize molecule.xyzin
+matrix lock rotor-input molecule.xyzin --out wmsrot.in
+matrix lock rotor-spectrum molecule.xyzin --out rotational_lines.csv
+\end{lstlisting}
+
+The run writes line lists suitable for plotting and publication export.  Future
+database comparison should query microwave/submillimeter catalogs through a
+shared experimental-spectrum adapter, not from GUI-local code.  The planned
+catalog targets are CDMS, JPL and Splatalogue, with molecule identifiers,
+frequency windows, isotopic species and provenance saved in export metadata.
+
+\section{Vibrational Spectroscopy}
+
+The vibrational workbench plots IR, Raman, VCD and ROA spectra when the
+corresponding harmonic or anharmonic data are present in
+\sectionname{VIBRATIONAL}.  It can compare spectra from one or two \xyzin{}
+files.  For ordinary IR and Raman comparisons, the second trace is plotted with
+negative intensity.  VCD and ROA are signed observables and are therefore not
+mirrored.
+
+\begin{lstlisting}[style=matrix]
+matrix rovib vib-spectrum molecule.xyzin --observable IR \
+  --source harmonic --csv ir.csv --plot ir.svg
+
+matrix rovib vib-compare level1.xyzin level2.xyzin \
+  --observable IR --first-source harmonic --second-source anharmonic \
+  --csv compare.csv --plot compare.svg
+\end{lstlisting}
+
+Hybrid spectra are implemented as
+\[
+  \nu_\mathrm{hybrid}
+  =
+  \nu_\mathrm{harm}(\mathrm{level1})
+  +
+  \left[
+    \nu_\mathrm{anh}(\mathrm{level2})
+    -
+    \nu_\mathrm{harm}(\mathrm{level2})
+  \right].
+\]
+Before applying the correction, MATRIX reads \sectionname{NORMAL\_MODES} from
+both files and performs a global assignment that maximizes the absolute
+normal-mode overlap.  If any assigned overlap is below the threshold, the
+hybrid spectrum is rejected.
+
+\begin{lstlisting}[style=matrix]
+matrix rovib vib-spectrum level1.xyzin --source hybrid \
+  --level2-xyzin level2.xyzin --observable IR \
+  --csv hybrid.csv --plot hybrid.svg \
+  --mode-match-csv mode_matches.csv --min-mode-overlap 0.70
+\end{lstlisting}
+
+Experimental NIST IR spectra are fetched automatically only when the NIST
+JCAMP record declares a gas-phase state.  Condensed-phase records, missing
+records and unparseable records are returned to the GUI as states requiring
+user instructions.
+
+\begin{lstlisting}[style=matrix]
+matrix rovib nist-ir 74-82-8 --out methane_nist_ir.csv
+\end{lstlisting}
+
+\section{Thermochemistry and Kinetics}
+
+The implemented thermochemistry tool consumes normalized molecular, rotational
+and vibrational sections and writes \sectionname{THERMO}.  The GUI
+Thermo/Kinetics workbench displays the generated thermochemical tables and
+vibrational/rovibrational density of states, cumulative number of states and
+partition functions. Imaginary modes are excluded from transition-state state
+counting and TS outputs are labelled separately. Repeated direct-sum
+calculations can reuse the settings-and-input cache.  The single-reaction
+kinetics service computes canonical unimolecular TST and microcanonical RRKM
+from the same reactant and transition-state DOS and writes
+\sectionname{KINETICS}.  Its JSON manifest represents species nodes and
+reaction-channel edges so that later multiwell/master-equation work can consume
+the same inputs.  The current barrier is the zero-point-referenced $E_0$;
+canonical Wigner tunnelling is optional.  Collisional energy transfer and the
+master-equation solver remain a future extension boundary. Hard-sphere
+collision, the historical reference Gorin capture expression and spin-forbidden
+Landau--Zener TST are available as distinct channel models; the legacy
+convention is recorded explicitly because the archived collision expression
+contains historical unit and prefactor choices.
+
+\begin{lstlisting}[style=matrix]
+matrix thermo molecule.xyzin --out thermo.report
+matrix rovib dos molecule.xyzin --out dos_vib.dat \
+  --q-out vib_qt.dat --number-out n_vib.dat
+matrix rovib dos-rovib molecule.xyzin --out dos_rovib.dat \
+  --q-out rovib_qt.dat --number-out n_rovib.dat
+matrix kinetics single reactant.xyzin ts.xyzin \
+  --reactant-dos reactant.dos_rovib.dat \
+  --ts-dos ts.dos_rovib.dat --barrier-cm1 12500 \
+  --tunneling wigner
+matrix kinetics collision --mass-a-amu 32 --mass-b-amu 50 \
+  --radius-a-angstrom 1.8 --radius-b-angstrom 2.45 --temperature 298.15
+matrix kinetics gorin --mass-a-amu 1 --mass-b-amu 1 --c6 1 --temperature 298.15
+matrix kinetics nonadiabatic --reduced-mass-amu 13.31 --spin-orbit-cm1 44.8 \
+  --gradient-difference-ha-angstrom 0.1318 --crossing-energy-cm1 1419 \
+  --q-mecp 1.19406e15 --q-reactants 1.15586e16 --temperature 298.15
+\end{lstlisting}
+
+Gaussian one-mode validation and external CeDiTT/alpha-resonance promotion use
+the shared rovibrational contracts:
+
+\begin{lstlisting}[style=matrix]
+matrix rovib one-mode --log anharmonic.log --fchk harmonic.fchk \
+  --mode 3 --axis A --out mode3.json
+matrix rovib import-external molecule.xyzin ceditt_or_alpha.json
+\end{lstlisting}
+
+The first command aligns Gaussian and MATRIX normal-mode conventions and
+reports $dI/dQ$, $I(Q)$, $1/I(Q)$ and optional one-dimensional
+variational/perturbative averages. The second imports already computed
+quartic/sextic constants and mode-resolved alpha rows; it does not reimplement
+CeDiTT theory.
+
+Publication exports should keep temperature, pressure, symmetry number,
+frequency set, rotational constants and data provenance in the table metadata.
+
+\section{TRINITY VPT2 / VCI}
+
+The TRINITY VPT2/VCI package consumes \sectionname{QFF}.  Gaussian FCHK or QFF text is
+only an adapter input; standalone operation reads the normalized \xyzin{}
+section.  Reports and CSV tables are attached to the vibrational workbench.
+
+\begin{lstlisting}[style=matrix]
+matrix vpt2-vci --xyzin molecule.xyzin --run-dir vpt2_run
+matrix vpt2-vci --xyzin molecule.xyzin --run-dir vci_run --model vci
+\end{lstlisting}
+
+TRINITY VPT2/VCI uses the shared diagonalization policy where matrix diagonalization is
+the dominant cost.  GPU acceleration is delegated to the shared
+\texttt{matrix-core} diagonalization layer when supported by the local machine.
+
+\section{TRINITY DVR}
+
+TRINITY DVR workflows prepare and run scan/path DVR calculations and then normalize the
+post-run outputs into the GUI state.  Large Hamiltonian diagonalizations are
+routed through the same shared diagonalizer used by other MATRIX modules.
+
+\begin{lstlisting}[style=matrix]
+matrix dvr prepare molecule.xyzin --scan-log scan.log --run-dir dvr_run
+matrix dvr run --xyzin molecule.xyzin --run-dir dvr_run
+matrix dvr status molecule.xyzin
+\end{lstlisting}
+
+The implemented GUI state is \sectionname{DVR}.  New DVR engines must not add
+private diagonalization wrappers; they should call the shared diagonalizer so
+CPU/GPU policy is controlled in one place.
+
+\section{KEYMAKER MC/MD orchestration}
+
+KEYMAKER routes genetic and Monte Carlo sampling to SENTINEL and molecular
+dynamics to MIFUNE.  The MIFUNE parameter form exposes the NVE, NVT and NPT
+ensembles.  NVE uses velocity Verlet; NVT uses BAOAB Langevin dynamics; NPT
+uses rigid BAOAB dynamics interleaved with Metropolis-correct ellipsoid volume
+and shape proposals.
+
+An NPT request must select fixed intramolecular geometry and an explicit
+spherical or ellipsoidal NPBC boundary.  Its controls include pressure,
+optional surface tension, the cell-move interval, equilibration/adaptation
+horizon, independent log-volume and log-shape amplitudes, and their target
+acceptance fractions.  Every proposed cell revision receives a new signed
+boundary contract.  The configured LINK/ZAFF evaluator is rebuilt for that
+cell and must acknowledge the exact contract before MIFUNE evaluates it.
+
+The owner bridge writes \texttt{ensemble.npz},
+\texttt{mifune-trajectory.npz} and
+\texttt{mifune-checkpoint.json}.  NPT archives include matched coordinate,
+cell-axis, volume and step samples.  The checkpoint contains the complete
+rigid-body state, cell RNG, diminishing-adaptation state, active signed
+boundary and wall-collision counters.  Resuming may extend the total step
+horizon but rejects changes to the Hamiltonian, engine factory, boundary or
+NPT controls.
+
+\section{ORACLE GUI}
+
+The GUI keeps the ORACLE name in the MATRIX framework.  Its planned expansion
+is ``Operator for Routing, Analysis, Control, Launch and Exploration''.  The
+GUI owns project state, command construction, missing-section guidance, file
+selection, external viewer launches and publication export orchestration.  It
+does not own scientific parsers or algorithms.
+
+\begin{lstlisting}[style=matrix]
+oracle-gui molecule.xyzin
+matrix gui ORACLE molecule.xyzin
+\end{lstlisting}
+
+The first-release GUI exposes:
+
+\begin{itemize}
+  \item project dashboard and section readiness;
+  \item structure/synthon/topology inspection and Avogadro handoff;
+  \item SMITH/SONIC, TRINITY GF/PED, MORPHEUS, TRINITY VPT2/VCI,
+        TRINITY DVR and LINK optimizer panels;
+  \item rotational, vibrational, electronic and thermochemistry workbenches;
+  \item orbital viewer launch through Molden, Avogadro or MOrbVis-compatible
+        external viewers;
+  \item missing-section suggestions that point to the owning adapter or tool.
+\end{itemize}
+
+\section{Regression and Release Tests}
+
+The release gate is the full test suite plus focused smoke tests for workflows
+that cross tool boundaries.  The minimum command is:
+
+\begin{lstlisting}[style=matrix]
+source scripts/matrix_env.sh
+matrix-set
+python -m ruff check .
+python -m pytest -q
+\end{lstlisting}
+
+Important cross-module checks include:
+
+\begin{itemize}
+  \item Python/Fortran SMITH/SONIC primitive, coordinate and B-row agreement;
+  \item Gaussian ReadAllGIC closed-loop checks using final log geometry,
+        promoted Cartesian Hessian, strict GF symmetry blocks and PED irrep
+        purity;
+  \item TRINITY GF/PED writing and reading \sectionname{GF\_PED};
+  \item MORPHEUS standalone and multi-structure runs;
+  \item WMS-Rot local line-list generation;
+  \item vibrational mirror comparison and hybrid level1+level2 normal-mode
+        matching;
+  \item TRINITY VPT2/VCI and DVR diagonalizer routing;
+  \item GUI command builders matching the public CLI.
+\end{itemize}
+
+\section{First Release Closure}
+
+With this manual and the specialist manuals present, the first \framework{}
+release can be declared closed when the repository is clean, the full tests
+pass, and the manuals are generated from source.  The next release then starts
+from a clear scope: robust fragments, nano-LEGO, LCB25 fragment indexing,
+production LINK optimization, PySCF adapters, VSCF, vibronic spectroscopy,
+IP/EA workflows and expanded help/manual coverage for those new tools.
+
+\end{document}

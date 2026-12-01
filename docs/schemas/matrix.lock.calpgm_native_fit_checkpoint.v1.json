@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.calpgm_native_fit_checkpoint.v1",
+  "type": "object",
+  "required": ["schema", "variables", "parameters", "cost", "workspace"],
+  "properties": {
+    "schema": {"const": "matrix.lock.calpgm_native_fit_checkpoint.v1"},
+    "variables": {"type": "array", "items": {"type": "string"}},
+    "parameters": {"type": "object", "additionalProperties": {"type": "number"}},
+    "cost": {"type": "number", "minimum": 0},
+    "workspace": {"type": "string", "minLength": 1}
+  }
+}

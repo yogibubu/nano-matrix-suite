@@ -1,0 +1,144 @@
+{
+  "schema": "matrix.architect.glycine_zaff3_certification_audit.v1",
+  "molecule": "glycine conformer I",
+  "qm_method": "B3LYP-D3BJ/6-31G(d)",
+  "qm_host": "ORACLE",
+  "status": "NOT_CERTIFIED",
+  "harmonic_baseline": {
+    "source": "full physical PIC fit with frozen PCS2 charges and discrete-graph ExpPE",
+    "retained_couplings": 250,
+    "available_couplings": 861,
+    "cartesian_hessian_rms_hartree_per_bohr2": 1.6002906683109585e-06,
+    "cartesian_hessian_max_hartree_per_bohr2": 1.0883277376402748e-05,
+    "reference_gradient_max_hartree_per_bohr": 5.134411036050783e-11,
+    "maximum_harmonic_frequency_error_cm1": 0.4227198413187523
+  },
+  "independent_mixed_primitive_holdout": {
+    "training_single_primitive_points": 107,
+    "mixed_primitive_pairs_zero_based": [
+      [
+        7,
+        8
+      ],
+      [
+        3,
+        12
+      ],
+      [
+        7,
+        20
+      ]
+    ],
+    "mixed_training_points": 6,
+    "independent_heldout_points": 3,
+    "raw_three_diagonal_term_max_energy_error_cm1": 3.2818,
+    "raw_three_diagonal_term_max_gradient_error_hartree_per_angstrom": 0.0011555,
+    "native_inverse_distance_cosine_sine_refinement_with_bond_dissociation_switch": {
+      "candidate_selection": "rank-conditioned orthogonal matching pursuit on energy and Cartesian gradient rows",
+      "retained_terms": 21,
+      "support_condition_number": 2.6815752507542334,
+      "training_max_energy_error_cm1": 0.4388581265788142,
+      "training_max_gradient_error_hartree_per_angstrom": 0.00021931797821627143,
+      "heldout_max_energy_error_cm1": 0.3789481512364039,
+      "heldout_max_gradient_error_hartree_per_angstrom": 0.0002464789434516902,
+      "radial_switch": "diagnostic product of r0/r for active bond primitives; vanishes at each such bond dissociation",
+      "runtime_integration": "NOT_DONE"
+    }
+  },
+  "lam_screen": {
+    "carboxyl_oh_axis": "stiff by frozen ORACLE Mayer bond order and existing matrix_rama stiffness policy; scan corroborates high barrier",
+    "nh2_axis": "periodic by frozen ORACLE Mayer bond order and existing matrix_rama stiffness policy",
+    "nh2_qm_60_cm1": 754.93,
+    "nh2_qm_120_cm1": 909.29,
+    "nh2_qm_240_cm1": 980.23,
+    "nh2_qm_300_cm1": 784.96,
+    "full_cycle_status": "COMPLETE: 24 relaxed reference/15-degree points around 0--345 degrees",
+    "symmetry_inference": "240 and 120 degrees, and 300 and 60 degrees, are not energy-equivalent within numerical noise; an even half-cycle Fourier is invalid",
+    "independent_midpoint_job": {
+      "machine": "oracle",
+      "job": "20261015-053602-gdv32-gly_nh2_independent_midpoints_no_tight",
+      "method": "B3LYP-D3BJ/6-31G(d)",
+      "point_count": 12,
+      "angles_degrees": [
+        7.5,
+        37.5,
+        67.5,
+        97.5,
+        127.5,
+        157.5,
+        187.5,
+        217.5,
+        247.5,
+        277.5,
+        307.5,
+        337.5
+      ],
+      "optimization": "constrained NH2 torsion, no Tight, 1 process, 2 GB",
+      "keymaker_launch_plan_sha256": "8b3581657d7e958cd8c0613eec760600385ebf5b7c1b088fcd634c44e399984f",
+      "status": "COMPLETED"
+    },
+    "independent_midpoint_diagnostics": {
+      "raw_QM_Fourier_harmonics": 10,
+      "raw_QM_max_train_energy_error_cm1": 0.2,
+      "raw_QM_max_independent_energy_error_cm1": 0.46,
+      "complete_ZAFF2_wrapped_torsion_couplings": "Rejected: local torsion-torsion terms extrapolate to tens of thousands of cm-1 over the cycle",
+      "sine_substitution_max_independent_energy_error_cm1": 6.38,
+      "replace_rotor_block_with_Fourier_and_keep_nonrotor_ZAFF2_max_independent_energy_error_cm1": 3.59,
+      "conclusion": "The raw periodic surface is smooth, but the current complete ZAFF2 plus periodic replacement has not passed the 1--2 cm-1 independent-point target. Do not promote this torsional form as ZAFF default."
+    },
+    "superseded": true,
+    "superseded_reason": "The earlier scan energy extraction added D3BJ to SCF total energies a second time. Use architect_glycine_joint_zaff_fit_20261015.json and the energy audit instead."
+  },
+  "remaining_certification_gates": [
+    "refit every ZAFF2 torsional coefficient and connected coupling in asymptotically correct native forms without changing the fitted reference two-jet",
+    "fit periodic torsional and torsion--SAM ZAFF terms while preserving the reference energy/gradient/Hessian jet",
+    "select and validate those terms on independent energy/gradient geometries beyond the relaxed one-dimensional scan",
+    "integrate asymptotically correct native mixed terms in runtime field",
+    "validate independent energy/gradient/Hessian and anharmonic frequencies with compiled field"
+  ],
+  "source_reports": [
+    "docs/reports/architect_glycine_zaff3_screen_20261014.json",
+    "docs/reports/architect_glycine_oracle_torsion_20261014.json"
+  ],
+  "asymptotic_zaff2_reassessment": {
+    "protocol_id": "architect-zaff-hierarchy.v2",
+    "old_wrapped_torsion_bonded_scan_span_cm1": 77935.7,
+    "reference_jet_preserving_native_switch": "Morse-alpha quartic radial switches on defining bonds; periodic sine torsion couplings",
+    "reference_energy_difference_hartree": 0.0,
+    "reference_gradient_max_difference_hartree_per_angstrom": 2.24e-17,
+    "reference_hessian_max_difference_hartree_per_angstrom2": 1.32e-08,
+    "new_bonded_scan_span_cm1": 10147.38,
+    "qm_minus_complete_new_zaff2_fourier_order": 11,
+    "maximum_independent_midpoint_error_cm1": 6.32,
+    "status": "NOT_CERTIFIED",
+    "reason": "asymptotic baseline is correct in form, but previous torsional parameters and connected couplings require joint refit; do not cancel a spurious previous-level term only at ZAFF3"
+  },
+  "latest_joint_refit": {
+    "status": "SCAN_ENERGY_TARGET_PASSED_FULL_FIELD_NOT_CERTIFIED",
+    "training_scan_points": 24,
+    "independent_scan_points": 12,
+    "local_energy_gradient_points": 107,
+    "selected_by": "minimum training leave-one-out scan error; no independent energies used for coefficient/order selection",
+    "fourier_order": 5,
+    "scan_max_training_cm1": 0.18833087900776957,
+    "scan_max_independent_cm1": 1.3903260427011397,
+    "local_max_training_energy_cm1": 0.381777877350094,
+    "local_max_training_gradient_hartree_per_angstrom": 0.0002641289208594317,
+    "training_scan_loo_cm1": 2.71372053636798,
+    "reference_gradient_change_max_hartree_per_angstrom": 3.571934414914324e-13,
+    "reference_hessian_change_max_hartree_per_angstrom2": 7.640069132897054e-09,
+    "analytic_gradient_fd_error_hartree_per_angstrom": 3.048200303279458e-10,
+    "hydrogen_dissociation_correction_energy_hartree": 0.0,
+    "hydrogen_dissociation_correction_gradient_hartree_per_angstrom": 0.0,
+    "replacement_terms": 243,
+    "anharmonic_terms": 148,
+    "energy_input_correction": "Removed duplicate addition of D3BJ dispersion; Gaussian total SCF/FCHK energy already includes it. Prior scan barriers and fits based on SCF+D3BJ are superseded.",
+    "precision": "17 of 36 energies recovered from FCHK. Other retained log energies are diagnostic only; full precision recovery still required for final certification.",
+    "remaining": [
+      "full-precision energy/gradient recovery for every scan point",
+      "independent off-path energy/gradient checks of this new field",
+      "harmonic/anharmonic calculation with compiled final field",
+      "sparse term selection without degrading independent errors"
+    ]
+  }
+}

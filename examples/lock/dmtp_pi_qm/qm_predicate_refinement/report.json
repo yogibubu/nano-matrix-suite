@@ -1,0 +1,363 @@
+{
+  "schema": "matrix.lock.pi_qm_predicate_qualification.v1",
+  "molecule": "2,5-dimethylthiophene",
+  "experimental_source_doi": "10.1039/C5CP03513A",
+  "training_count": 130,
+  "held_out_count": 27,
+  "included_line_count": 157,
+  "parameter_count": 16,
+  "training_RMS_kHz": 2.8138731412639664,
+  "held_out_RMS_kHz": 3.5425344041819655,
+  "all_line_RMS_kHz": 2.9142163076286867,
+  "XIAM_tabulated_residual_RMS_kHz": 1.7477556126440168,
+  "XIAM_comparison_scope": "Unweighted RMS of the same 157 included Table S5 residuals, rounded in the source to 0.1 kHz; this is not a degrees-of-freedom-adjusted fit standard deviation.",
+  "all_line_maximum_kHz": 11.055694696551654,
+  "by_species": {
+    "00": {
+      "count": 41,
+      "RMS_kHz": 3.9125443461917087,
+      "maximum_kHz": 11.055694696551654
+    },
+    "01": {
+      "count": 39,
+      "RMS_kHz": 2.405817931181709,
+      "maximum_kHz": 6.134192088211421
+    },
+    "11": {
+      "count": 42,
+      "RMS_kHz": 2.6197642231857827,
+      "maximum_kHz": 7.828744041034952
+    },
+    "12": {
+      "count": 35,
+      "RMS_kHz": 2.340547047703321,
+      "maximum_kHz": 5.1223130540165585
+    }
+  },
+  "training_optimizer": {
+    "method": "scipy.optimize.least_squares/trf/exact",
+    "success": true,
+    "message": "`xtol` termination condition is satisfied.",
+    "nfev": 286,
+    "njev": 235,
+    "optimality": 29.414288463564446
+  },
+  "all_line_optimizer": {
+    "method": "scipy.optimize.least_squares/trf/exact",
+    "success": true,
+    "message": "`xtol` termination condition is satisfied.",
+    "nfev": 37,
+    "njev": 21,
+    "optimality": 143.13812300349028
+  },
+  "numerical_checks": {
+    "independent_endpoint": {
+      "maximum_Hz": 0.0,
+      "RMS_Hz": 0.0
+    },
+    "contraction_49_to_81": {
+      "maximum_Hz": 125.41888281702995,
+      "RMS_Hz": 30.60504563495029
+    },
+    "grid_45_to_51_at_81": {
+      "maximum_Hz": 0.13690441846847534,
+      "RMS_Hz": 0.03359204058671539
+    },
+    "recontraction_at_fitted_parameters_81": {
+      "maximum_Hz": 0.2915039658546448,
+      "RMS_Hz": 0.06746848070595438
+    },
+    "Jacobian_directional_relative_errors": {
+      "grid51_states49": 2.1757117409482863e-08,
+      "grid51_states81": 2.2488470159580624e-08,
+      "grid45_states81": 2.1508974770736007e-08,
+      "recontracted81": 2.2032379380927042e-08
+    },
+    "cache": {
+      "frequency_seconds": 1.0176368390675634,
+      "cached_jacobian_seconds": 0.13396663288585842,
+      "full_jacobian_seconds": 1.1390727448742837,
+      "predictions_maximum_change_MHz": 0.0,
+      "jacobian_maximum_change": 0.0,
+      "producer_sha256": "42b8cbae54d0bde1341afda38f370cc3b11a1978119b418b5abe427a87e0fbd0",
+      "kinetic_split_symmetry_check": "passed"
+    },
+    "current_driver_frequency_change": {
+      "maximum_Hz": 0.0,
+      "RMS_Hz": 0.0
+    },
+    "current_driver_Jacobian_maximum_change": 0.0,
+    "stationarity": {
+      "maximum_linearized_frequency_step_Hz": 0.2256208215258796,
+      "predicted_objective_reduction": 3.8395404544644407e-07,
+      "objective": 356.6297653868841,
+      "maximum_parameter_step_in_formal_sigma": 0.00042851695959168214
+    }
+  },
+  "QM_vs_fitted_parameters": [
+    {
+      "parameter": "R.0.scale",
+      "quantity": "A",
+      "unit": "MHz",
+      "QM_initial": 4940.127222254651,
+      "fitted": 4963.665622832474,
+      "change_percent": 0.47647357079763086,
+      "formal_standard_error": 0.0011697785669100885,
+      "predicate_pull": 0.1588245235992103,
+      "definition": "Principal rotational metric at the QM potential minimum; the fitted correction is constant over the grid, not a new Cartesian geometry.",
+      "QM_predicate_relative_model_width": 0.03
+    },
+    {
+      "parameter": "R.1.scale",
+      "quantity": "B",
+      "unit": "MHz",
+      "QM_initial": 1729.957560544093,
+      "fitted": 1747.0821879967375,
+      "change_percent": 0.989887141928425,
+      "formal_standard_error": 0.00019418647105645806,
+      "predicate_pull": 0.32996238064280836,
+      "definition": "Principal rotational metric at the QM potential minimum; the fitted correction is constant over the grid, not a new Cartesian geometry.",
+      "QM_predicate_relative_model_width": 0.03
+    },
+    {
+      "parameter": "R.2.scale",
+      "quantity": "C",
+      "unit": "MHz",
+      "QM_initial": 1302.0103363393175,
+      "fitted": 1313.2657259662217,
+      "change_percent": 0.8644623865697865,
+      "formal_standard_error": 0.00014290239797431286,
+      "predicate_pull": 0.2881541288565955,
+      "definition": "Principal rotational metric at the QM potential minimum; the fitted correction is constant over the grid, not a new Cartesian geometry.",
+      "QM_predicate_relative_model_width": 0.03
+    },
+    {
+      "parameter": "F.scale",
+      "quantity": "mean diagonal F",
+      "unit": "MHz",
+      "QM_initial": 163119.33282902717,
+      "fitted": 159448.72659006677,
+      "change_percent": -2.2502582467080923,
+      "formal_standard_error": 920.2302338290585,
+      "predicate_pull": -0.45005164934161845,
+      "definition": "Mean over both diagonal entries and the torsional grid; full angular dependence retained.",
+      "QM_predicate_relative_model_width": 0.05
+    },
+    {
+      "parameter": "F.off_diagonal.scale",
+      "quantity": "mean F12",
+      "unit": "MHz",
+      "QM_initial": -4667.746608635122,
+      "fitted": -4895.88033768386,
+      "change_percent": 4.88744887365351,
+      "formal_standard_error": 188.85548476673785,
+      "predicate_pull": 0.09774897747307021,
+      "definition": "Mean off-diagonal kinetic field over the torsional grid; negative sign retained.",
+      "QM_predicate_relative_model_width": 0.5
+    },
+    {
+      "parameter": "rho.0.scale",
+      "quantity": "RMS rho_a",
+      "unit": "1",
+      "QM_initial": 0.02976344372117148,
+      "fitted": 0.030141825604062915,
+      "change_percent": 1.2712973889586587,
+      "formal_standard_error": 1.0090549144258409e-06,
+      "predicate_pull": 0.12712973889586587,
+      "definition": "RMS amplitude over both LAM components and the torsional grid in the common principal frame; component signs and angular dependence retained.",
+      "QM_predicate_relative_model_width": 0.1
+    },
+    {
+      "parameter": "rho.1.scale",
+      "quantity": "RMS rho_b",
+      "unit": "1",
+      "QM_initial": 0.003008163582373846,
+      "fitted": 0.0031618074552352154,
+      "change_percent": 5.107563756227762,
+      "formal_standard_error": 1.1122157987776002e-06,
+      "predicate_pull": 0.5107563756227762,
+      "definition": "RMS amplitude over both LAM components and the torsional grid in the common principal frame; component signs and angular dependence retained.",
+      "QM_predicate_relative_model_width": 0.1
+    },
+    {
+      "parameter": "rho.2.scale",
+      "quantity": "RMS rho_c",
+      "unit": "1",
+      "QM_initial": 0.0005473666664541942,
+      "fitted": 0.0005461760744175249,
+      "change_percent": -0.21751270393974842,
+      "formal_standard_error": 5.456830453576142e-05,
+      "predicate_pull": -0.021751270393974842,
+      "definition": "RMS amplitude over both LAM components and the torsional grid in the common principal frame; component signs and angular dependence retained.",
+      "QM_predicate_relative_model_width": 0.1
+    },
+    {
+      "parameter": "potential.0.scale",
+      "quantity": "c_phi1",
+      "unit": "cm^-1",
+      "QM_initial": -1.1291906819204878,
+      "fitted": -1.244944307590037,
+      "change_percent": 10.251025581674078,
+      "formal_standard_error": 0.2250143235702288,
+      "predicate_pull": 0.5125512790837039,
+      "definition": "Coefficient of zero-mean, unit-RMS PI projection of cos([3, -3].q); same fixed field in initial and fitted columns, not a barrier height.",
+      "QM_predicate_relative_model_width": 0.2
+    },
+    {
+      "parameter": "potential.1.scale",
+      "quantity": "c_phi2",
+      "unit": "cm^-1",
+      "QM_initial": -1.1716249490895425,
+      "fitted": -1.1044724348589536,
+      "change_percent": -5.731570865128166,
+      "formal_standard_error": 0.2322080005656456,
+      "predicate_pull": -0.2865785432564083,
+      "definition": "Coefficient of zero-mean, unit-RMS PI projection of cos([3, 3].q); same fixed field in initial and fitted columns, not a barrier height.",
+      "QM_predicate_relative_model_width": 0.2
+    },
+    {
+      "parameter": "potential.2.scale",
+      "quantity": "c_phi3",
+      "unit": "cm^-1",
+      "QM_initial": -132.71606532703998,
+      "fitted": -115.84620896937368,
+      "change_percent": -12.71123907727032,
+      "formal_standard_error": 0.9314500019986102,
+      "predicate_pull": -0.635561953863516,
+      "definition": "Coefficient of zero-mean, unit-RMS PI projection of cos([0, 3].q); same fixed field in initial and fitted columns, not a barrier height.",
+      "QM_predicate_relative_model_width": 0.2
+    },
+    {
+      "parameter": "quartic.0.scale",
+      "quantity": "Delta_J",
+      "unit": "kHz",
+      "QM_initial": 0.063,
+      "fitted": 0.06576119112621369,
+      "change_percent": 4.382843057482044,
+      "formal_standard_error": 0.0011138193089599542,
+      "predicate_pull": 0.04382843057482044,
+      "definition": "Conventional Watson A/Ir quartic constant; initial MP2 calculated column of primary Table S6(a).",
+      "QM_predicate_relative_model_width": 1.0
+    },
+    {
+      "parameter": "quartic.1.scale",
+      "quantity": "Delta_JK",
+      "unit": "kHz",
+      "QM_initial": 0.171,
+      "fitted": 0.1379468045757792,
+      "change_percent": -19.329354049251933,
+      "formal_standard_error": 0.003905466839993765,
+      "predicate_pull": -0.19329354049251934,
+      "definition": "Conventional Watson A/Ir quartic constant; initial MP2 calculated column of primary Table S6(a).",
+      "QM_predicate_relative_model_width": 1.0
+    },
+    {
+      "parameter": "quartic.2.scale",
+      "quantity": "Delta_K",
+      "unit": "kHz",
+      "QM_initial": 0.803,
+      "fitted": 0.8923120744087293,
+      "change_percent": 11.122300673565277,
+      "formal_standard_error": 0.00414086107536041,
+      "predicate_pull": 0.11122300673565277,
+      "definition": "Conventional Watson A/Ir quartic constant; initial MP2 calculated column of primary Table S6(a).",
+      "QM_predicate_relative_model_width": 1.0
+    },
+    {
+      "parameter": "quartic.3.scale",
+      "quantity": "delta_J",
+      "unit": "kHz",
+      "QM_initial": 0.0171,
+      "fitted": 0.01768481671903348,
+      "change_percent": 3.4199808130612963,
+      "formal_standard_error": 0.0005410070402635989,
+      "predicate_pull": 0.03419980813061296,
+      "definition": "Conventional Watson A/Ir quartic constant; initial MP2 calculated column of primary Table S6(a).",
+      "QM_predicate_relative_model_width": 1.0
+    },
+    {
+      "parameter": "quartic.4.scale",
+      "quantity": "delta_K",
+      "unit": "kHz",
+      "QM_initial": 0.039,
+      "fitted": 0.22102871421994358,
+      "change_percent": 466.7402928716502,
+      "formal_standard_error": 0.00911120904286535,
+      "predicate_pull": 4.667402928716502,
+      "definition": "Conventional Watson A/Ir quartic constant; initial MP2 calculated column of primary Table S6(a).",
+      "QM_predicate_relative_model_width": 1.0
+    },
+    {
+      "parameter": "potential.2.scale",
+      "quantity": "V3 one-top component (derived)",
+      "unit": "cm^-1",
+      "QM_initial": 265.43213065407997,
+      "fitted": 231.69241793874735,
+      "change_percent": -12.71123907727032,
+      "formal_standard_error": 1.8629000039972203,
+      "predicate_pull": -0.635561953863516,
+      "definition": "Derived, not an additional parameter: phi3 = cos(3 q1)+cos(3 q2), so V3 = -2 c_phi3. Cross-torsional terms also contribute to barriers along constrained paths.",
+      "QM_predicate_relative_model_width": 0.2
+    }
+  ],
+  "bound_contacts": [],
+  "predicate_widths_calibrated": false,
+  "line_weighting_scale_MHz": 0.002,
+  "line_weighting_status": "equal weighting scale, not individual published uncertainties",
+  "scientific_scope": "Native two-LAM fit with fixed invariant QM Fourier fields and physical tensor/quartic parameters; no line-specific corrections. Full-line calibration is separate from the held-out prediction check.",
+  "limits": [
+    "Formal errors are conditional on assumed QM predicate widths and equal experimental weights, without model-discrepancy correction.",
+    "The original QM scan does not independently identify sixth versus third torsional harmonics.",
+    "The fit refines an effective Hamiltonian, not a unique Cartesian geometry or independently measured torsional surface."
+  ],
+  "input_sha256": {
+    "all_lines/fit.json": "862a9b6fd559bc612b48c763fc5ea24f413e70abdebf267fdfbd51febc762304",
+    "all_lines/initial_identifiability.json": "97b055c1247a55b306f5ad88650b7ff7e8d39186b93741660dbcfe4802d1cc08",
+    "all_lines/model.json": "6bc9f820ebbfeff35325713d0908205057380d2fb93f1a75faed7fb9954532a2",
+    "all_lines/qm_seed.json": "efe1090e74f0c574c8b3f8ea652a881ecbb483de6dc7c7e618aff86b44c16658",
+    "all_lines/trf_checkpoint.json": "91d170985473c7a41574e61988f1a3d439663f085bf77ad4ade29b4d428c14b1",
+    "attempts/cross16/fit.json": "4123c4e761bd95cb10e572a371690f63126f8e8c10bc938fee87a43ad62665ae",
+    "attempts/cross16/initial_identifiability.json": "e5d7517b568ea406313c7ff11514bc02d0c7cdd5faaa7d2efa42e033bd377433",
+    "attempts/cross16/model.json": "7a750e2c7745dc71096cde3169ff8ca88c04da7bd9dd0a5e24517ef7b41e8d98",
+    "attempts/cross16/qm_seed.json": "efe1090e74f0c574c8b3f8ea652a881ecbb483de6dc7c7e618aff86b44c16658",
+    "attempts/cross16/trf_checkpoint.json": "9ee71049ba0addf235d5112378c8b2f6b88029574101bd5f7adeaeb77a42dd74",
+    "attempts/legacy_gn/checkpoint.json": "8ff691a2c054a9948019323a7002e826da23cd3265a6795c23e8856992f23517",
+    "attempts/legacy_gn/fit.json": "bf167fee3985415c423c30c349abd4ca7c38726d7851a6b15760416f3f45c99a",
+    "attempts/legacy_gn/initial_identifiability.json": "bab8f61a29f07b44dc9cd7e7b64f09239f190f4aa9201cb3ec4324b52bd04be5",
+    "attempts/legacy_gn/model.json": "6c5f7f2f290dae441d6c67953a6859b0dba84cc65753f98725db15e6cb09cf99",
+    "attempts/legacy_gn/qm_seed.json": "7900e2f35fc427f6621254f8b815b71aac81199160cbf8cf3074c829d2eb19a8",
+    "attempts/trf15/fit.json": "c40477caeba8de49fcfd0bcb88d95fc60fbf33d24b76880029aa5598a582c782",
+    "attempts/trf15/initial_identifiability.json": "bab8f61a29f07b44dc9cd7e7b64f09239f190f4aa9201cb3ec4324b52bd04be5",
+    "attempts/trf15/model.json": "6c5f7f2f290dae441d6c67953a6859b0dba84cc65753f98725db15e6cb09cf99",
+    "attempts/trf15/qm_seed.json": "7900e2f35fc427f6621254f8b815b71aac81199160cbf8cf3074c829d2eb19a8",
+    "attempts/trf15/trf_checkpoint.json": "748550f2f517a692e58957e63e170fc42d70c698494abf8d222748d82d23f2ba",
+    "attempts/trf16_continuation/fit.json": "00803702680562fa073c3ba02138cef3434c3cfcc415dd3905ac68a53638c030",
+    "attempts/trf16_continuation/initial_identifiability.json": "e5d7517b568ea406313c7ff11514bc02d0c7cdd5faaa7d2efa42e033bd377433",
+    "attempts/trf16_continuation/model.json": "7a750e2c7745dc71096cde3169ff8ca88c04da7bd9dd0a5e24517ef7b41e8d98",
+    "attempts/trf16_continuation/qm_seed.json": "efe1090e74f0c574c8b3f8ea652a881ecbb483de6dc7c7e618aff86b44c16658",
+    "attempts/trf16_continuation/trf_checkpoint.json": "f9c20b583c2ed850871a4ea4bcf34bac621f6347229379aac8db2c371b2a7ebe",
+    "oracle_runtime.json": "04ecdb0a4cc37abba2b79157f5845cca39a77f7f4c919793f799ebd166d270b6",
+    "training/fit.json": "61098a5bc50737a5ba6b0c64898d4fbd00320905b187aece4901cb40ab8966d3",
+    "training/initial_identifiability.json": "e5d7517b568ea406313c7ff11514bc02d0c7cdd5faaa7d2efa42e033bd377433",
+    "training/model.json": "7a750e2c7745dc71096cde3169ff8ca88c04da7bd9dd0a5e24517ef7b41e8d98",
+    "training/qm_seed.json": "efe1090e74f0c574c8b3f8ea652a881ecbb483de6dc7c7e618aff86b44c16658",
+    "training/trf_checkpoint.json": "19dcc0441083b1118f68ea61fe2f67d0c9179c1a4cc6dd52b27df9ae786316d7",
+    "validation/cache_audit.json": "2905de14cde9859582bf4c972bd20a8c897ad611cd5295efdfb74dca14d2e120",
+    "validation/current_driver/evaluation.json": "9bb49e7ce66e76c66dfcfa6566c062e04916654b63fff384015fd1a7f7ac71a4",
+    "validation/current_driver/model.json": "c1a0fc0aeb3b4f150c6dfa9f6d0dbca259c1fc7e1a1a832fd4212e28f2ef746a",
+    "validation/current_driver/qm_seed.json": "efe1090e74f0c574c8b3f8ea652a881ecbb483de6dc7c7e618aff86b44c16658",
+    "validation/grid45_states81/evaluation.json": "f6f4a6e748399800b9367f63a6d898d25c335b1e546cdcc799be61e6f4def462",
+    "validation/grid45_states81/model.json": "251f73103cffb340a658332136aacd3990a59570fe4bc00bd2102167a3c035ab",
+    "validation/grid45_states81/qm_seed.json": "efe1090e74f0c574c8b3f8ea652a881ecbb483de6dc7c7e618aff86b44c16658",
+    "validation/grid51_states49/evaluation.json": "0d0dc61b9eecea2f50f819d929feb49c969712e8c1d01d64ea4c0c074f794ba2",
+    "validation/grid51_states49/model.json": "6bc9f820ebbfeff35325713d0908205057380d2fb93f1a75faed7fb9954532a2",
+    "validation/grid51_states49/qm_seed.json": "efe1090e74f0c574c8b3f8ea652a881ecbb483de6dc7c7e618aff86b44c16658",
+    "validation/grid51_states81/evaluation.json": "4519e066d892b8e27089d91ae996a3e4528a15005f4ee2154252bee16261ab1c",
+    "validation/grid51_states81/model.json": "6bc9f820ebbfeff35325713d0908205057380d2fb93f1a75faed7fb9954532a2",
+    "validation/grid51_states81/qm_seed.json": "efe1090e74f0c574c8b3f8ea652a881ecbb483de6dc7c7e618aff86b44c16658",
+    "validation/recontracted81/evaluation.json": "24277cac891ebd514075c172ffd05d6e9ad4f648027c08770432cd8a8822abe7",
+    "validation/recontracted81/model.json": "82a638436906cc152966e5ecee771d70c2f545ef7f73a25d024fa28cd9d8c7b8",
+    "validation/recontracted81/qm_seed.json": "efe1090e74f0c574c8b3f8ea652a881ecbb483de6dc7c7e618aff86b44c16658",
+    "validation/stationarity.json": "58e461a598ceea10f15cfb6d0598ca7fba66b86c7da94cace831f71882aff7c3"
+  }
+}

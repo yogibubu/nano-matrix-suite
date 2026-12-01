@@ -1,0 +1,453 @@
+{
+  "quest_repository": "https://github.com/pfloos/QUESTDB",
+  "quest_commit": "460482bcc6231dab41fe32188dc43959a7c2bdaa",
+  "license": "CC BY-SA 4.0",
+  "basis": "aug-cc-pVDZ Cartesian",
+  "methods": [
+    "B3LYP",
+    "PBE0"
+  ],
+  "assignment": "Lowest root in the predeclared symmetry and density-character family; never proximity to TBE. B1/B2 treated as an axis-convention pair, with parity/character resolving the family. Ambiguous/unavailable targets retained as unresolved. New model/std2 roots follow baseline vectors by overlap.",
+  "criteria": {
+    "minimum_matched_fraction": 0.8,
+    "pooled_mae_lower_than_baseline": true,
+    "maximum_mae_regression_per_functional_ev": 0.05,
+    "accurate_state_baseline_cutoff_ev": 0.15,
+    "maximum_absolute_regression_on_accurate_state_ev": 0.1,
+    "maximum_eigen_residual_hartree": 1e-08,
+    "basis_check_maximum_change_ev": 0.1,
+    "virtual_check_maximum_change_ev": 0.01
+  },
+  "basis_checks": [
+    {
+      "system": "cyanoformaldehyde",
+      "method": "B3LYP",
+      "basis": "aug-cc-pVTZ"
+    },
+    {
+      "system": "thiopropynal",
+      "method": "B3LYP",
+      "basis": "aug-cc-pVTZ"
+    }
+  ],
+  "training": [
+    {
+      "system": "nitroxyl",
+      "geometry": "nitroxyl.xyz",
+      "metadata": "Nitroxyl.json",
+      "geometry_sha256": "b0bcc8767eee0aa6d45533a11fd96e58deb7cd1c3be27bb5ac28ae91d9618412",
+      "targets": [
+        {
+          "metadata_index": 0,
+          "state": "^1A''",
+          "family": "npi",
+          "type": "npi",
+          "tbe_ev": 1.743,
+          "ordinal_in_family": 1
+        },
+        {
+          "metadata_index": 2,
+          "state": "^1A'",
+          "family": "rydberg",
+          "type": "n.d.",
+          "tbe_ev": 6.271,
+          "ordinal_in_family": 1
+        }
+      ]
+    },
+    {
+      "system": "nitrous_acid",
+      "geometry": "nitrous_acid.xyz",
+      "metadata": "Nitrous_acid.json",
+      "geometry_sha256": "1f731cde3fd9d1280f8bcd20837a02d892e56c9cafde0b8785b48b24cb7c7613",
+      "targets": [
+        {
+          "metadata_index": 0,
+          "state": "^1A''",
+          "family": "npi",
+          "type": "npi",
+          "tbe_ev": 3.527,
+          "ordinal_in_family": 1
+        }
+      ]
+    },
+    {
+      "system": "ketene_1",
+      "geometry": "ketene_1.xyz",
+      "metadata": "Ketene.json",
+      "geometry_sha256": "64bea503b441176bf712948346daac1a8fdcf4e48141401fbc65b4a4a32f4147",
+      "targets": [
+        {
+          "metadata_index": 0,
+          "state": "^1A_2",
+          "family": "ppi",
+          "type": "ppi",
+          "tbe_ev": 3.86,
+          "ordinal_in_family": 1
+        },
+        {
+          "metadata_index": 1,
+          "state": "^1B_1",
+          "family": "rydberg",
+          "type": "p3s",
+          "tbe_ev": 5.987,
+          "ordinal_in_family": 1
+        }
+      ]
+    },
+    {
+      "system": "diazomethane_1",
+      "geometry": "diazomethane_1.xyz",
+      "metadata": "Diazomethane.json",
+      "geometry_sha256": "372210458f1d1e428536346ccd749b8ac107ae38d9792962ca182a0e12e6d437",
+      "targets": [
+        {
+          "metadata_index": 0,
+          "state": "^1A_2",
+          "family": "ppi",
+          "type": "ppi",
+          "tbe_ev": 3.0470000000000006,
+          "ordinal_in_family": 1
+        },
+        {
+          "metadata_index": 1,
+          "state": "^1B_1",
+          "family": "rydberg",
+          "type": "p3s",
+          "tbe_ev": 5.4639999999999995,
+          "ordinal_in_family": 1
+        }
+      ]
+    },
+    {
+      "system": "propynal",
+      "geometry": "propynal.xyz",
+      "metadata": "Propynal.json",
+      "geometry_sha256": "afcd814993c81560c0257f484ce12358360e663e513c63a9411a0a4b076c444d",
+      "targets": [
+        {
+          "metadata_index": 0,
+          "state": " ^1A''",
+          "family": "npi",
+          "type": "npi",
+          "tbe_ev": 3.8079999999999994,
+          "ordinal_in_family": 1
+        },
+        {
+          "metadata_index": 1,
+          "state": "^1A''",
+          "family": "ppi",
+          "type": "ppi",
+          "tbe_ev": 5.512999999999999,
+          "ordinal_in_family": 1
+        }
+      ]
+    },
+    {
+      "system": "pyrrole",
+      "geometry": "pyrrole.xyz",
+      "metadata": "Pyrrole.json",
+      "geometry_sha256": "3b1951001fac6b3ef9be34185af14cf51226f802d18200684c220187eaeec31c",
+      "targets": [
+        {
+          "metadata_index": 0,
+          "state": "^1A_2",
+          "family": "rydberg",
+          "type": "p3s",
+          "tbe_ev": 5.252,
+          "ordinal_in_family": 1
+        },
+        {
+          "metadata_index": 5,
+          "state": "^1A_1",
+          "family": "ppi",
+          "type": "ppi",
+          "tbe_ev": 6.276,
+          "ordinal_in_family": 1
+        }
+      ]
+    },
+    {
+      "system": "benzonitrile",
+      "geometry": "benzonitrile.xyz",
+      "metadata": "Benzonitrile.json",
+      "geometry_sha256": "86b3b9038942df572b569f560639551f4357a8b3565c5b1eb22944fd8dff33f0",
+      "targets": [
+        {
+          "metadata_index": 0,
+          "state": "^1B_2",
+          "family": "ppi",
+          "type": "ppi",
+          "tbe_ev": 4.863999999999999,
+          "ordinal_in_family": 1
+        },
+        {
+          "metadata_index": 1,
+          "state": "^1A_1",
+          "family": "ppi",
+          "type": "ppi",
+          "tbe_ev": 6.026,
+          "ordinal_in_family": 1
+        }
+      ]
+    },
+    {
+      "system": "nitroaniline",
+      "geometry": "nitroaniline.xyz",
+      "metadata": "Nitroaniline.json",
+      "geometry_sha256": "dff9508c0876f15ebf456d7427fc690a58262fe03723f7ef8b820eb820d33cd4",
+      "targets": [
+        {
+          "metadata_index": 0,
+          "state": "^1A_2",
+          "family": "npi",
+          "type": "npi",
+          "tbe_ev": 3.998,
+          "ordinal_in_family": 1
+        },
+        {
+          "metadata_index": 1,
+          "state": "^1A_1",
+          "family": "ct",
+          "type": "ppi",
+          "tbe_ev": 4.402,
+          "ordinal_in_family": 1
+        }
+      ]
+    }
+  ],
+  "holdout": [
+    {
+      "system": "cyanoformaldehyde",
+      "geometry": "cyanoformaldehyde.xyz",
+      "metadata": "Cyanoformaldehyde.json",
+      "geometry_sha256": "c1ba0ca88b1d18fe306c9e0c0155884b0f4799576ae88cf34e7adb7b6f7a4d68",
+      "targets": [
+        {
+          "metadata_index": 0,
+          "state": "^1A''",
+          "family": "npi",
+          "type": "npi",
+          "tbe_ev": 3.8169999999999993,
+          "ordinal_in_family": 1
+        },
+        {
+          "metadata_index": 1,
+          "state": "^1A''",
+          "family": "ppi",
+          "type": "ppi",
+          "tbe_ev": 6.428999999999999,
+          "ordinal_in_family": 1
+        }
+      ]
+    },
+    {
+      "system": "cyclopropenone",
+      "geometry": "cyclopropenone.xyz",
+      "metadata": "Cyclopropenone.json",
+      "geometry_sha256": "c126673edd49eb6dfe16daa6ac343190c680d40534656ac428c731ef72b698c6",
+      "targets": [
+        {
+          "metadata_index": 0,
+          "state": "^1B_1",
+          "family": "npi",
+          "type": "npi",
+          "tbe_ev": 4.274,
+          "ordinal_in_family": 1
+        },
+        {
+          "metadata_index": 1,
+          "state": "^1A_2",
+          "family": "npi",
+          "type": "npi",
+          "tbe_ev": 5.5520000000000005,
+          "ordinal_in_family": 1
+        },
+        {
+          "metadata_index": 2,
+          "state": "^1B_2",
+          "family": "rydberg",
+          "type": "n3s",
+          "tbe_ev": 6.369999999999999,
+          "ordinal_in_family": 1
+        },
+        {
+          "metadata_index": 3,
+          "state": "^1B_2",
+          "family": "ppi",
+          "type": "ppi",
+          "tbe_ev": 6.541,
+          "ordinal_in_family": 1
+        }
+      ]
+    },
+    {
+      "system": "cyclopropenethione",
+      "geometry": "cyclopropenethione.xyz",
+      "metadata": "Cyclopropenethione.json",
+      "geometry_sha256": "4b3c8e7594820535b77671224e859e8c8f063cad41260c5f288c8285d8adf098",
+      "targets": [
+        {
+          "metadata_index": 0,
+          "state": "^1A_2",
+          "family": "npi",
+          "type": "npi",
+          "tbe_ev": 3.4099999999999993,
+          "ordinal_in_family": 1
+        },
+        {
+          "metadata_index": 2,
+          "state": "^1B_2",
+          "family": "ppi",
+          "type": "ppi",
+          "tbe_ev": 4.598000000000001,
+          "ordinal_in_family": 1
+        },
+        {
+          "metadata_index": 3,
+          "state": "^1B_2",
+          "family": "rydberg",
+          "type": "n3s",
+          "tbe_ev": 5.354000000000001,
+          "ordinal_in_family": 1
+        },
+        {
+          "metadata_index": 4,
+          "state": "^1A_1",
+          "family": "ppi",
+          "type": "ppi",
+          "tbe_ev": 5.468999999999999,
+          "ordinal_in_family": 1
+        }
+      ]
+    },
+    {
+      "system": "methylenecyclopropene",
+      "geometry": "methylenecyclopropene.xyz",
+      "metadata": "Methylenecyclopropene.json",
+      "geometry_sha256": "6cb59c4a45aed2360e459f41d99413a90232d8324d818117d59c1a8daca50357",
+      "targets": [
+        {
+          "metadata_index": 0,
+          "state": "^1B_2",
+          "family": "ppi",
+          "type": "ppi",
+          "tbe_ev": 4.28,
+          "ordinal_in_family": 1
+        },
+        {
+          "metadata_index": 1,
+          "state": "^1B_1",
+          "family": "rydberg",
+          "type": "p3s",
+          "tbe_ev": 5.44,
+          "ordinal_in_family": 1
+        },
+        {
+          "metadata_index": 3,
+          "state": "^1A_1",
+          "family": "ppi",
+          "type": "ppi",
+          "tbe_ev": 6.12,
+          "ordinal_in_family": 1
+        }
+      ]
+    },
+    {
+      "system": "thiopropynal",
+      "geometry": "thiopropynal.xyz",
+      "metadata": "Thiopropynal.json",
+      "geometry_sha256": "09a8b74907ccf4d77505b8009d615809875b81af791bd2146bf4bf6c0fa90e46",
+      "targets": [
+        {
+          "metadata_index": 0,
+          "state": "^1A''",
+          "family": "npi",
+          "type": "npi",
+          "tbe_ev": 2.023,
+          "ordinal_in_family": 1
+        }
+      ]
+    },
+    {
+      "system": "pyridazine",
+      "geometry": "pyridazine.xyz",
+      "metadata": "Pyridazine.json",
+      "geometry_sha256": "5c03eb9c5a31fc5f3e02fb00035ab715246b65356e49c07e12850af3d302bd7d",
+      "targets": [
+        {
+          "metadata_index": 0,
+          "state": "^1B_1",
+          "family": "npi",
+          "type": "npi",
+          "tbe_ev": 3.829999999999999,
+          "ordinal_in_family": 1
+        },
+        {
+          "metadata_index": 2,
+          "state": "^1A_1",
+          "family": "ppi",
+          "type": "ppi",
+          "tbe_ev": 5.244999999999999,
+          "ordinal_in_family": 1
+        },
+        {
+          "metadata_index": 4,
+          "state": "^1B_2",
+          "family": "rydberg",
+          "type": "n3s",
+          "tbe_ev": 6.203,
+          "ordinal_in_family": 1
+        }
+      ]
+    },
+    {
+      "system": "aniline",
+      "geometry": "aniline.xyz",
+      "metadata": "Aniline.json",
+      "geometry_sha256": "76bcfb3e83cac48bb193db0dcb325ce45d43acb88c88ce67f70369c07b098e30",
+      "targets": [
+        {
+          "metadata_index": 0,
+          "state": "^1B_2",
+          "family": "ppi",
+          "type": "ppi",
+          "tbe_ev": 4.486,
+          "ordinal_in_family": 1
+        },
+        {
+          "metadata_index": 3,
+          "state": "^1A_2",
+          "family": "rydberg",
+          "type": "n.d.",
+          "tbe_ev": 5.433,
+          "ordinal_in_family": 1
+        }
+      ]
+    },
+    {
+      "system": "nitrobenzene",
+      "geometry": "nitrobenzene.xyz",
+      "metadata": "Nitrobenzene.json",
+      "geometry_sha256": "53f381bd1da891fea5eccb2f651e7374456b6e315e59dd6992bcd7f859774beb",
+      "targets": [
+        {
+          "metadata_index": 0,
+          "state": "^1A_2",
+          "family": "npi",
+          "type": "npi",
+          "tbe_ev": 3.9259999999999997,
+          "ordinal_in_family": 1
+        },
+        {
+          "metadata_index": 3,
+          "state": "^1A_1",
+          "family": "ct",
+          "type": "ppi",
+          "tbe_ev": 5.41,
+          "ordinal_in_family": 1
+        }
+      ]
+    }
+  ]
+}

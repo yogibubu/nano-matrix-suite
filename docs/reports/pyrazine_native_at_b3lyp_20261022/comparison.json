@@ -1,0 +1,76 @@
+{
+  "scope": "Fixed-coordinate directional curvature comparison, calculator defaults; numerical central differences of analytic gradients, not full analytic Hessians or physical harmonic frequencies at nonstationary points",
+  "settings": "GFN2Calculator defaults; fresh calculator per point; no optimization",
+  "mass_direction_amu": 1.252262411705468,
+  "geometries": {
+    "native_minimum": {
+      "center": {
+        "root": 1,
+        "overlap": 1.0,
+        "gradient_max": 1.3057616279898987e-08
+      },
+      "checks": [
+        {
+          "step_bohr": 0.02,
+          "gradient_curvature_hartree_per_bohr2": 0.02659076172603696,
+          "energy_curvature_hartree_per_bohr2": 0.026617112354188066,
+          "curvature_wavenumber_gradient_cm": 749.0692928899931,
+          "curvature_wavenumber_energy_cm": 749.4403533164033,
+          "minimum_root_overlap": 0.9999929289908291
+        },
+        {
+          "step_bohr": 0.01,
+          "gradient_curvature_hartree_per_bohr2": 0.026586296008774882,
+          "energy_curvature_hartree_per_bohr2": 0.026679672089358064,
+          "curvature_wavenumber_gradient_cm": 749.0063899885005,
+          "curvature_wavenumber_energy_cm": 750.3205628734411,
+          "minimum_root_overlap": 0.9999982322219908
+        },
+        {
+          "step_bohr": 0.005,
+          "gradient_curvature_hartree_per_bohr2": 0.026585178213918436,
+          "energy_curvature_hartree_per_bohr2": 0.02679518672721315,
+          "curvature_wavenumber_gradient_cm": 748.9906442018314,
+          "curvature_wavenumber_energy_cm": 751.9431351749349,
+          "minimum_root_overlap": 0.9999995580538623
+        }
+      ]
+    },
+    "b3lyp_minimum": {
+      "center": {
+        "root": 2,
+        "overlap": 0.9869650620505973,
+        "gradient_max": 0.09882432504692572
+      },
+      "checks": [
+        {
+          "step_bohr": 0.02,
+          "gradient_curvature_hartree_per_bohr2": 0.02450587755471558,
+          "energy_curvature_hartree_per_bohr2": 0.02457347649809094,
+          "curvature_wavenumber_gradient_cm": 719.1040496385956,
+          "curvature_wavenumber_energy_cm": 720.0951832371039,
+          "minimum_root_overlap": 0.9869568273559508
+        },
+        {
+          "step_bohr": 0.01,
+          "gradient_curvature_hartree_per_bohr2": 0.024501410730583793,
+          "energy_curvature_hartree_per_bohr2": 0.024571260937023,
+          "curvature_wavenumber_gradient_cm": 719.038509082034,
+          "curvature_wavenumber_energy_cm": 720.0627203738243,
+          "minimum_root_overlap": 0.9869630032971303
+        },
+        {
+          "step_bohr": 0.005,
+          "gradient_curvature_hartree_per_bohr2": 0.02450029382453791,
+          "energy_curvature_hartree_per_bohr2": 0.024570709058480134,
+          "curvature_wavenumber_gradient_cm": 719.0221200744899,
+          "curvature_wavenumber_energy_cm": 720.0546339065222,
+          "minimum_root_overlap": 0.9869645473521039
+        }
+      ]
+    }
+  },
+  "native_reference_mode_overlap": 0.9999982688622439,
+  "native_reference_analytic_cm": 748.9865653309314,
+  "interpretation": "Fixed-geometry change reduces native directional curvature wavenumber by about 30 cm^-1, leaving about 343 cm^-1 relative to B3LYP at exactly the same geometry and direction. Geometry alone does not explain the difference. No eigenfrequency or Hessian at a nonstationary native geometry is claimed."
+}

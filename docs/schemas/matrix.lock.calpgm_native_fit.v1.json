@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.calpgm_native_fit.v1",
+  "type": "object",
+  "required": ["schema", "observations"],
+  "properties": {
+    "schema": {"const": "matrix.lock.calpgm_native_fit.v1"},
+    "variables": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "scales": {"type": "object", "additionalProperties": {"type": "number", "exclusiveMinimum": 0}},
+    "initial_parameters": {"type": "object", "additionalProperties": {"type": "number"}},
+    "ratio_constraints": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["master", "factor"],
+        "properties": {
+          "master": {"type": "string"},
+          "factor": {"type": "number"}
+        }
+      }
+    },
+    "priors": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "prefixItems": [{"type": "number"}, {"type": "number", "exclusiveMinimum": 0}],
+        "minItems": 2,
+        "maxItems": 2
+      }
+    },
+    "qm_seed": {"type": "object"},
+    "observations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["frequency_MHz", "uncertainty_MHz"],
+        "oneOf": [
+          {"required": ["lower", "upper"]},
+          {"required": ["components"]}
+        ],
+        "properties": {
+          "lower": {"$ref": "#/$defs/level"},
+          "upper": {"$ref": "#/$defs/level"},
+          "components": {
+            "type": "array",
+            "minItems": 1,
+            "items": {"$ref": "#/$defs/component"}
+          },
+          "frequency_MHz": {"type": "number"},
+          "uncertainty_MHz": {"type": "number", "exclusiveMinimum": 0}
+        }
+      }
+    },
+    "workers": {"type": "integer", "minimum": 1},
+    "blas_threads": {"type": "integer", "minimum": 1},
+    "matrix_free_threshold": {"type": "integer", "minimum": 1},
+    "factorized_backend": {"enum": ["auto", "python", "compiled"]},
+    "loss": {"enum": ["linear", "soft_l1", "huber", "cauchy", "arctan"]},
+    "maximum_evaluations": {"type": "integer", "minimum": 1},
+    "function_tolerance": {"type": "number", "exclusiveMinimum": 0},
+    "step_tolerance": {"type": "number", "exclusiveMinimum": 0},
+    "gradient_tolerance": {"type": "number", "exclusiveMinimum": 0},
+    "unobservable_derivative_tolerance": {"type": "number", "minimum": 0, "exclusiveMaximum": 1},
+    "tracking_buffer": {"type": "integer", "minimum": 0},
+    "relative_rank_tolerance": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1}
+  },
+  "$defs": {
+    "level": {
+      "type": "object",
+      "required": ["level"],
+      "oneOf": [
+        {"required": ["J"]},
+        {"required": ["F"]}
+      ],
+      "properties": {
+        "J": {"type": "integer", "minimum": 0},
+        "F": {"type": "integer", "minimum": 0},
+        "level": {"type": "integer", "minimum": 0}
+      }
+    },
+    "component": {
+      "type": "object",
+      "required": ["lower", "upper"],
+      "properties": {
+        "lower": {"$ref": "#/$defs/level"},
+        "upper": {"$ref": "#/$defs/level"},
+        "weight": {"type": "number", "exclusiveMinimum": 0}
+      }
+    }
+  }
+}

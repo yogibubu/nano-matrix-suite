@@ -1,0 +1,346 @@
+{
+  "schema": "matrix.lock.lam_rotation_surface.v5",
+  "container": "numpy-npz",
+  "coordinate_limit": 4,
+  "axis_convention": "body-fixed a,b,c",
+  "fields": {
+    "schema": {
+      "required": true,
+      "dtype": "unicode-scalar",
+      "const": "matrix.lock.lam_rotation_surface.v5"
+    },
+    "dimension": {
+      "required": true,
+      "dtype": "integer-scalar",
+      "allowed": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "q1": {
+      "required": true,
+      "dtype": "float",
+      "shape": [
+        "n1"
+      ],
+      "units": "coordinate-defined"
+    },
+    "q2": {
+      "required_when": "dimension >= 2",
+      "dtype": "float",
+      "shape": [
+        "n2"
+      ],
+      "units": "coordinate-defined"
+    },
+    "q3": {
+      "required_when": "dimension >= 3",
+      "dtype": "float",
+      "shape": [
+        "n3"
+      ],
+      "units": "coordinate-defined"
+    },
+    "q4": {
+      "required_when": "dimension == 4",
+      "dtype": "float",
+      "shape": [
+        "n4"
+      ],
+      "units": "coordinate-defined"
+    },
+    "periodic": {
+      "required": true,
+      "dtype": "bool",
+      "shape": [
+        "dimension"
+      ]
+    },
+    "labels": {
+      "required": true,
+      "dtype": "unicode",
+      "shape": [
+        "dimension"
+      ]
+    },
+    "potential_MHz": {
+      "required": true,
+      "dtype": "float",
+      "shape": [
+        "n1",
+        "n2?",
+        "n3?",
+        "n4?"
+      ],
+      "units": "MHz"
+    },
+    "F_MHz": {
+      "required": true,
+      "dtype": "float",
+      "shape": [
+        "n1",
+        "n2?",
+        "n3?",
+        "n4?",
+        "dimension",
+        "dimension"
+      ],
+      "units": "MHz"
+    },
+    "rho": {
+      "required": true,
+      "dtype": "float",
+      "shape": [
+        "n1",
+        "n2?",
+        "n3?",
+        "n4?",
+        3,
+        "dimension"
+      ],
+      "units": "coordinate momentum coupling"
+    },
+    "R_MHz": {
+      "required": true,
+      "dtype": "float",
+      "shape": [
+        "n1",
+        "n2?",
+        "n3?",
+        "n4?",
+        3,
+        3
+      ],
+      "units": "MHz"
+    },
+    "torsional_symmetry_order": {
+      "required": true,
+      "dtype": "integer-scalar",
+      "minimum": 1
+    },
+    "lam_symmetry_orders": {
+      "required": true,
+      "dtype": "integer",
+      "shape": [
+        "dimension"
+      ],
+      "minimum": 1
+    },
+    "nuclear_spin_weights": {
+      "required": true,
+      "dtype": "float",
+      "shape": [
+        "product(lam_symmetry_orders) or 0"
+      ]
+    },
+    "permutation_inversion_json": {
+      "required": false,
+      "dtype": "unicode-scalar",
+      "encoding": "JSON null or permutation-inversion symmetry object"
+    },
+    "dipole_au": {
+      "required": false,
+      "dtype": "float",
+      "shape": [
+        "n1",
+        "n2?",
+        "n3?",
+        "n4?",
+        3
+      ],
+      "units": "atomic-unit"
+    },
+    "quartic_distortion_MHz": {
+      "required": false,
+      "dtype": "float",
+      "shape": [
+        "n1",
+        "n2?",
+        "n3?",
+        "n4?",
+        5
+      ],
+      "units": "MHz",
+      "order": [
+        "DJ",
+        "DJK",
+        "DK",
+        "delta1",
+        "delta2"
+      ]
+    },
+    "sextic_distortion_MHz": {
+      "required": false,
+      "dtype": "float",
+      "shape": [
+        "n1",
+        "n2?",
+        "n3?",
+        "n4?",
+        7
+      ],
+      "units": "MHz",
+      "order": [
+        "HJ",
+        "HJK",
+        "HKJ",
+        "HK",
+        "h1",
+        "h2",
+        "h3"
+      ]
+    },
+    "distortion_reduction": {
+      "required": true,
+      "dtype": "unicode-scalar",
+      "allowed": [
+        "A",
+        "S"
+      ]
+    },
+    "geometric_potential_MHz": {
+      "required": false,
+      "dtype": "float",
+      "shape": [
+        "n1",
+        "n2?",
+        "n3?",
+        "n4?"
+      ],
+      "units": "MHz"
+    },
+    "spin_tensor_surface_names": {
+      "required": true,
+      "dtype": "unicode",
+      "shape": [
+        "nspin"
+      ]
+    },
+    "spin_tensor_surface_N": {
+      "required_when": "N < nspin",
+      "dtype": "float",
+      "shape": [
+        [
+          "n1",
+          "n2?",
+          "n3?",
+          "n4?"
+        ],
+        [
+          "n1",
+          "n2?",
+          "n3?",
+          "n4?",
+          6
+        ],
+        [
+          "n1",
+          "n2?",
+          "n3?",
+          "n4?",
+          "dimension",
+          3
+        ]
+      ],
+      "units": "MHz",
+      "tensor_order": [
+        "aa",
+        "bb",
+        "cc",
+        "ab",
+        "ac",
+        "bc"
+      ]
+    },
+    "metadata_json": {
+      "required": true,
+      "dtype": "unicode-scalar",
+      "encoding": "JSON object"
+    },
+    "lam_quartic_kinetic_MHz": {
+      "required": false,
+      "dtype": "float",
+      "shape": [
+        "n1",
+        "n2?",
+        "n3?",
+        "n4?",
+        "dimension"
+      ],
+      "units": "MHz",
+      "operator": "sum_mu p_mu^2 k4_mu(q) p_mu^2"
+    },
+    "p2_rotational_metric_MHz": {
+      "required": false,
+      "dtype": "float",
+      "shape": [
+        "n1",
+        "n2?",
+        "n3?",
+        "n4?",
+        "dimension",
+        3,
+        3
+      ],
+      "units": "MHz",
+      "operator": "symmetrized p_mu^2 times symmetrized J_a J_b"
+    },
+    "p_rotational_cubic_MHz": {
+      "required": false,
+      "dtype": "float",
+      "shape": [
+        "n1",
+        "n2?",
+        "n3?",
+        "n4?",
+        "dimension",
+        3
+      ],
+      "units": "MHz",
+      "operator": "symmetrized p_mu times J_a J^2"
+    },
+    "p_rotational_anticommutator_MHz": {
+      "required": false,
+      "dtype": "float",
+      "shape": [
+        "n1",
+        "n2?",
+        "n3?",
+        "n4?",
+        "dimension",
+        3,
+        3
+      ],
+      "units": "MHz",
+      "operator": "symmetrized p_mu times {J_a^2,J_b}/2; a=b gives p_mu J_a^3"
+    },
+    "pi2_rotation_MHz": {
+      "required": false,
+      "dtype": "float",
+      "shape": [
+        3
+      ],
+      "units": "MHz",
+      "coefficient_order": [
+        "J",
+        "K",
+        "minus"
+      ],
+      "operator": "{sum_mu (p_mu-rho_mu.J)^2, B}; B=J^2, Ja^2, Jb^2-Jc^2"
+    }
+  },
+  "invariants": [
+    "coordinate grids are strictly increasing and uniform",
+    "F_MHz and R_MHz are pointwise symmetric positive definite",
+    "every active symmetry grid is periodic and divisible by its lam_symmetry_orders entry",
+    "all numeric fields are finite"
+  ],
+  "reader_compatibility": [
+    "matrix.lock.lam_rotation_surface.v1",
+    "matrix.lock.lam_rotation_surface.v2",
+    "matrix.lock.lam_rotation_surface.v3",
+    "matrix.lock.lam_rotation_surface.v4"
+  ]
+}

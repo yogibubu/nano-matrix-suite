@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.ram_k_operator_tomography.v1",
+  "title": "LOCK RAM K operator tomography",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "fit_report", "configuration", "frozen_prediction_parity", "design", "coefficients", "baseline", "linear_response", "nonlinear_verification", "acceptance", "passed"],
+  "properties": {
+    "schema": {"const": "matrix.lock.ram_k_operator_tomography.v1"},
+    "fit_report": {"type": "string"},
+    "configuration": {"type": "object"},
+    "frozen_prediction_parity": {"type": "object"},
+    "design": {"type": "object"},
+    "coefficients": {"type": "array", "items": {"type": "object"}},
+    "baseline": {"type": "object"},
+    "linear_response": {"type": "object"},
+    "nonlinear_verification": {"type": ["object", "null"]},
+    "acceptance": {"type": "object", "additionalProperties": {"type": "boolean"}},
+    "passed": {"type": "boolean"}
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "schema": "matrix.lock.model_use_qualification.v1",
+  "date": "2026-10-19",
+  "status": "closed",
+  "policy": {
+    "target_relative_accuracy": 0.25,
+    "numerical_fraction_of_target": 0.2,
+    "numerical_relative_budget": 0.05,
+    "purpose": "benchmark exploration with a fixed reduced Hamiltonian; not precision prediction or a complete n-mode variational limit",
+    "origin": "25 percent exploratory splitting accuracy discussed by the user; numerical changes restricted to one fifth of that target"
+  },
+  "reference_configuration": {
+    "explicit_pair": [
+      17,
+      6
+    ],
+    "contracted_modes": [
+      20,
+      11,
+      15
+    ],
+    "contracted_pairs": [
+      [
+        17,
+        20
+      ],
+      [
+        17,
+        11
+      ],
+      [
+        17,
+        15
+      ]
+    ],
+    "maximum_quanta": 16,
+    "grid_points": 401
+  },
+  "splitting": {
+    "predicted_MHz": 304.3921856035103,
+    "spectral_fit_reference_MHz": 331.39868040277344,
+    "absolute_deviation_MHz": 27.006494799263123,
+    "relative_deviation": 0.08149246329659528,
+    "grid_change_MHz": 3.6613746390457322,
+    "grid_relative_change": 0.01202847777378523,
+    "eigensolver_gap_residual_estimate_MHz": 0.01564033629845603,
+    "tested_numerical_relative_estimate": 0.01207985996110205,
+    "exploration_benchmark_passed": true,
+    "scope": "reference-case adequacy and tested longitudinal-grid sensitivity, conditional on the retained basis; not an uncertainty bound"
+  },
+  "experimental_refinement": {
+    "line_count": 100,
+    "rms_kHz": 4.031120091647974,
+    "maximum_residual_kHz": 16.724562352465,
+    "reduced_chi_square": 2.0287052675765254,
+    "optimizer_success": true,
+    "parameter_rank": 11,
+    "parameter_count": 11,
+    "scope": "in-sample reproduction of assigned lines with QM predicates; not blind predictive validation"
+  },
+  "hierarchy": [
+    {
+      "source": "nmode_channel_final_801.json",
+      "splitting_MHz": 173.18207965836015
+    },
+    {
+      "source": "nmode_complete_pair_channel_201.json",
+      "splitting_MHz": 839.9878000774861
+    },
+    {
+      "source": "nmode_complete_pair_vscf_channel_201.json",
+      "splitting_MHz": 2141.6259837041416
+    },
+    {
+      "source": "corrected_complete_nmode_followed_201.json",
+      "splitting_MHz": 382875.6616975944
+    },
+    {
+      "source": "corrected_b3lyp_nmode_vscf_d6_201.json",
+      "splitting_MHz": 6355986.008426654
+    }
+  ],
+  "decision": {
+    "adopted": "fixed reduced 17-6 model with the listed contracted modes and pair increments",
+    "qualified_for": [
+      "exploratory reference-case prediction at the declared 25 percent target",
+      "starting model for semi-experimental refinement; the archived fit reproduces 100 lines at 4.03 kHz RMS"
+    ],
+    "excluded": "unstable extended n-mode variants are not part of the qualified reference configuration",
+    "full_nmode_hierarchy_converged": false,
+    "global_variational_limit_established": false,
+    "general_accuracy_guarantee": false,
+    "precision_QM_splitting_claim": false,
+    "rationale": "The existing reference passes the stated exploratory comparison and tested grid budget. Large shifts in extended variants preclude claiming complete n-mode convergence. Local absolute-energy tolerances do not define the use qualification."
+  },
+  "new_QM_calculations": 0,
+  "source_sha256": {
+    "benchmarks/pdvci/molecular/formic_acid_dimer/results/curvilinear_b3lyp/nmode_pair_channel_201.json": "4a5a50bdddd2bb5560e7e4f5ade10f3c0821460389051fccfab00a4e40686953",
+    "benchmarks/pdvci/molecular/formic_acid_dimer/results/curvilinear_b3lyp/nmode_pair_channel_401.json": "d8949f0f398d0eb17ccce3ca2be3a76554ee55e2bf1fefe899c069197032966b",
+    "benchmarks/pdvci/molecular/formic_acid_dimer/results/curvilinear_b3lyp/experimental_line_fit_predicated.json": "df2db30adcaf35d8db271e9665125338159575e12c5357c6485a117a9084ce62",
+    "benchmarks/pdvci/molecular/formic_acid_dimer/results/curvilinear_b3lyp/nmode_channel_final_801.json": "e34b34856bcc8c89f65a95f7781865a9f04c7c191b014fd467212c98e74b3ff5",
+    "benchmarks/pdvci/molecular/formic_acid_dimer/results/curvilinear_b3lyp/nmode_complete_pair_channel_201.json": "b887496183de183c5a119b2c5b6063bd5a78d059a9a8559f6f26a4701a30f618",
+    "benchmarks/pdvci/molecular/formic_acid_dimer/results/curvilinear_b3lyp/nmode_complete_pair_vscf_channel_201.json": "082a2623fb5cf052648a8fe86c1a720c272a0a6a8294a748aea3d153b0a600f7",
+    "benchmarks/pdvci/molecular/formic_acid_dimer/results/curvilinear_b3lyp/corrected_complete_nmode_followed_201.json": "ba26ed140b9d88977e1637ea00077572cb7344b0d3e2ced6f96aeeda918b9854",
+    "benchmarks/pdvci/molecular/formic_acid_dimer/results/curvilinear_b3lyp/corrected_b3lyp_nmode_vscf_d6_201.json": "075764fc632f4a65276a4b677c98e58fb4b8a41c48c42f02971b45ae6e2eced4"
+  }
+}

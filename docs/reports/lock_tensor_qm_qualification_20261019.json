@@ -1,0 +1,448 @@
+{
+  "schema": "matrix.lock.tensor_qm_qualification.v1",
+  "date": "2026-10-19",
+  "base_commit": "caaba1848da44923b8953b50802bf5a99625294a",
+  "scope": "four authorized code developments; no molecular empirical adjustment or new electronic-structure calculation",
+  "molecular_profile": {
+    "dataset": "primary acetone assigned-line fixture",
+    "fixture": "examples/lock/acetone_qm_blind/erham_reference.json",
+    "baseline": {
+      "iterations": 6,
+      "wall_seconds": 43.04020049981773,
+      "component_count": 671,
+      "linear_parameter_count": 38,
+      "motion_parameter_count": 2,
+      "metrics": {
+        "component_count": 671,
+        "feature_count": 621,
+        "rms_MHz": 0.2186650408723777,
+        "chi_square": 3394.9158611808957,
+        "weighted_rms": 2.3381302869208507,
+        "standard_deviation_40_parameters": 2.4172771203838663
+      },
+      "frequency_sha256": "74ff8f20b6c84c222a4e2531971cf02a652959e3c153a7ff24f2eef0d707600b",
+      "history_sha256": "285ba370ddff5e714a36c10ae606f3e75a84aa65e0c41fc56af0da1f80cb1f99",
+      "profile_top": [
+        {
+          "function": "fit_erham_mixed",
+          "calls": 1,
+          "self_seconds": 0.018146702,
+          "cumulative_seconds": 43.034740416000005
+        },
+        {
+          "function": "solve_erham_block",
+          "calls": 1792,
+          "self_seconds": 0.146896257,
+          "cumulative_seconds": 36.129897056000004
+        },
+        {
+          "function": "_degenerate_hellmann_feynman",
+          "calls": 86016,
+          "self_seconds": 20.108262787,
+          "cumulative_seconds": 30.821955779000003
+        },
+        {
+          "function": "evaluate_erham_observations",
+          "calls": 8,
+          "self_seconds": 0.034513694000000004,
+          "cumulative_seconds": 22.034453584
+        },
+        {
+          "function": "<genexpr>",
+          "calls": 1032,
+          "self_seconds": 0.000520989,
+          "cumulative_seconds": 21.999680241
+        },
+        {
+          "function": "solve",
+          "calls": 1024,
+          "self_seconds": 0.005188692,
+          "cumulative_seconds": 21.999159252000002
+        },
+        {
+          "function": "erham_motion_jacobian",
+          "calls": 6,
+          "self_seconds": 0.037947584,
+          "cumulative_seconds": 20.919902083
+        },
+        {
+          "function": "<genexpr>",
+          "calls": 774,
+          "self_seconds": 0.00030936200000000004,
+          "cumulative_seconds": 14.139223986000001
+        },
+        {
+          "function": "solve",
+          "calls": 768,
+          "self_seconds": 0.002988128,
+          "cumulative_seconds": 14.138914624000002
+        },
+        {
+          "function": "erham_hamiltonian_motion_derivative",
+          "calls": 3072,
+          "self_seconds": 0.129096828,
+          "cumulative_seconds": 6.7313088080000005
+        },
+        {
+          "function": "eigh",
+          "calls": 407444,
+          "self_seconds": 3.764602752,
+          "cumulative_seconds": 5.511636903
+        },
+        {
+          "function": "_kpr_rho_derivative",
+          "calls": 30720,
+          "self_seconds": 2.417291729,
+          "cumulative_seconds": 4.024373384
+        },
+        {
+          "function": "<built-in method builtins.abs>",
+          "calls": 81612075,
+          "self_seconds": 3.9722307380000004,
+          "cumulative_seconds": 3.9722307380000004
+        },
+        {
+          "function": "_energy_fourier_motion_derivative",
+          "calls": 12288,
+          "self_seconds": 2.274885299,
+          "cumulative_seconds": 2.560751427
+        },
+        {
+          "function": "diagonalize_rotor",
+          "calls": 273,
+          "self_seconds": 0.001314316,
+          "cumulative_seconds": 2.435339662
+        },
+        {
+          "function": "_adiabatic_asymmetric_top_assignments",
+          "calls": 273,
+          "self_seconds": 0.03561673,
+          "cumulative_seconds": 2.338809833
+        }
+      ]
+    },
+    "accelerated": {
+      "iterations": 6,
+      "wall_seconds": 14.479010957991704,
+      "component_count": 671,
+      "linear_parameter_count": 38,
+      "motion_parameter_count": 2,
+      "metrics": {
+        "component_count": 671,
+        "feature_count": 621,
+        "rms_MHz": 0.2186650408723777,
+        "chi_square": 3394.9158611808957,
+        "weighted_rms": 2.3381302869208507,
+        "standard_deviation_40_parameters": 2.4172771203838663
+      },
+      "frequency_sha256": "74ff8f20b6c84c222a4e2531971cf02a652959e3c153a7ff24f2eef0d707600b",
+      "history_sha256": "285ba370ddff5e714a36c10ae606f3e75a84aa65e0c41fc56af0da1f80cb1f99",
+      "profile_top": [
+        {
+          "function": "fit_erham_mixed",
+          "calls": 1,
+          "self_seconds": 0.006898999,
+          "cumulative_seconds": 14.472405834000002
+        },
+        {
+          "function": "evaluate_erham_observations",
+          "calls": 8,
+          "self_seconds": 0.032899043,
+          "cumulative_seconds": 7.6315683750000005
+        },
+        {
+          "function": "<genexpr>",
+          "calls": 1032,
+          "self_seconds": 0.000382689,
+          "cumulative_seconds": 7.598426292
+        },
+        {
+          "function": "solve",
+          "calls": 1024,
+          "self_seconds": 0.004455106,
+          "cumulative_seconds": 7.598043603000001
+        },
+        {
+          "function": "solve_erham_block",
+          "calls": 1024,
+          "self_seconds": 0.07203598600000001,
+          "cumulative_seconds": 7.593588497000001
+        },
+        {
+          "function": "erham_motion_jacobian",
+          "calls": 6,
+          "self_seconds": 0.035726021000000004,
+          "cumulative_seconds": 6.773003084000001
+        },
+        {
+          "function": "erham_hamiltonian_motion_derivative",
+          "calls": 3072,
+          "self_seconds": 0.127397641,
+          "cumulative_seconds": 6.726320965
+        },
+        {
+          "function": "_kpr_rho_derivative",
+          "calls": 30720,
+          "self_seconds": 2.440648769,
+          "cumulative_seconds": 4.052540778
+        },
+        {
+          "function": "_degenerate_hellmann_feynman",
+          "calls": 29184,
+          "self_seconds": 1.698216342,
+          "cumulative_seconds": 3.478060054
+        },
+        {
+          "function": "eigh",
+          "calls": 143844,
+          "self_seconds": 2.463808826,
+          "cumulative_seconds": 3.045531893
+        },
+        {
+          "function": "_energy_fourier_motion_derivative",
+          "calls": 12288,
+          "self_seconds": 2.249208546,
+          "cumulative_seconds": 2.52931601
+        },
+        {
+          "function": "diagonalize_rotor",
+          "calls": 273,
+          "self_seconds": 0.001129786,
+          "cumulative_seconds": 2.4458729200000002
+        },
+        {
+          "function": "_adiabatic_asymmetric_top_assignments",
+          "calls": 273,
+          "self_seconds": 0.033200353,
+          "cumulative_seconds": 2.349386634
+        },
+        {
+          "function": "continue_with",
+          "calls": 6552,
+          "self_seconds": 0.11760274100000001,
+          "cumulative_seconds": 1.8514689020000001
+        },
+        {
+          "function": "erham_operator_matrices",
+          "calls": 1024,
+          "self_seconds": 0.033329842000000005,
+          "cumulative_seconds": 1.043525673
+        },
+        {
+          "function": "<built-in method builtins.sum>",
+          "calls": 1193424,
+          "self_seconds": 0.39769654200000004,
+          "cumulative_seconds": 0.7283642800000001
+        }
+      ]
+    },
+    "speedup": 2.972592577261753,
+    "maximum_frequency_difference_MHz": 0.0,
+    "identical_iteration_history": true,
+    "mechanisms": [
+      "transitive degeneracy components once per eigensystem",
+      "only requested coefficient derivatives",
+      "reuse same-point blocks in linear and motion Jacobians"
+    ],
+    "commands": [
+      "python tests/benchmarks/lock_molecular_profile.py --baseline --out build/lock_tensor_qm/molecular_baseline.json",
+      "python tests/benchmarks/lock_molecular_profile.py --out build/lock_tensor_qm/molecular_accelerated.json"
+    ],
+    "limit": "one profiled six-iteration molecular fit, one host and one BLAS thread; cumulative kernel timings overlap",
+    "historical_baseline_reproducer_smoke_test": {
+      "iterations": 1,
+      "completed": true,
+      "metrics": {
+        "component_count": 671,
+        "feature_count": 621,
+        "rms_MHz": 0.21864185160664087,
+        "chi_square": 3395.1138035859312,
+        "weighted_rms": 2.3381984489026535,
+        "standard_deviation_40_parameters": 2.4173475896814987
+      }
+    }
+  },
+  "tensor_contraction": {
+    "implementation": "production GF VSCF and native LAMRotationSurface",
+    "targets": [
+      "kinetic F/rho/R via complete quadratic form",
+      "rotational metric",
+      "dipole",
+      "spin fields",
+      "supplied geometric scalar"
+    ],
+    "checks": [
+      "harmonic second and fourth moments",
+      "active-coordinate dependent VSCF response",
+      "rho fluctuation contribution to effective rotational metric",
+      "reference-frame/positivity/increment validation",
+      "two active coordinates and packed spin tensors"
+    ],
+    "limit": "coordinate properties in product VSCF states; no unsupplied transverse momentum or nonadiabatic terms"
+  },
+  "joint_qualification": {
+    "example_selected_blocks": [
+      "active-transverse"
+    ],
+    "qualified": true,
+    "basis_convergence_certified": true,
+    "combined_error_estimate_MHz": [
+      9.313225746154785e-10,
+      1.4686957001686096e-06,
+      1.4863908290863037e-06
+    ],
+    "checks": [
+      "full/reduced model absolute error plus both numerical envelopes",
+      "independent VSCF basis enlargement",
+      "native independent and joint refinement",
+      "failure on exhausted VSCF/native budgets",
+      "transport from promoted reference and returned continuation request",
+      "production VSCF default preserved; qualification never silently reduces the starting basis"
+    ],
+    "limit": "only requested native axes and supplied coupling registry; represented-grid refinement adds no QC information"
+  },
+  "correlated_qm": {
+    "qualified": true,
+    "predicate_covariance": [
+      [
+        3.9999999999017746,
+        -1.1999999999841748
+      ],
+      [
+        -1.1999999999841748,
+        0.999999999998181
+      ]
+    ],
+    "frequency_covariance_MHz2": [
+      [
+        3.9999997094273634,
+        -1.1999999556690577,
+        -1.2000012595206009
+      ],
+      [
+        -1.1999999556690577,
+        0.9999994523824511,
+        1.0000001415610342
+      ],
+      [
+        -1.2000012595206009,
+        1.0000001415610342,
+        1.000000830740181
+      ]
+    ],
+    "native_fit_accepts_predicates": true,
+    "checks": [
+      "full off-diagonal QC covariance retained",
+      "VSCF state response included",
+      "moving harmonic ZPE reference",
+      "contracted/frequency cross covariance",
+      "h versus h/2 derivative comparison",
+      "shared native covariance whitening"
+    ],
+    "limit": "local delta-method propagation of supplied QC covariance; analytic regression, not an empirical molecular QC accuracy estimate"
+  },
+  "regression": {
+    "command": [
+      "/example/local-workspace/.venvs/matrix/bin/python3",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short",
+      "tests/test_matrix_lock.py",
+      "tests/test_matrix_lock_spectral_fit.py",
+      "tests/test_matrix_oracle_pi_lock.py",
+      "tests/test_matrix_lock_general_lam_manifest.py",
+      "tests/test_matrix_lock_two_top_transport.py",
+      "tests/test_matrix_lock_fourier_lam.py",
+      "tests/test_matrix_lock_g36_rovib.py",
+      "tests/test_matrix_lock_tunneling_manifold.py",
+      "tests/test_matrix_lock_spin_hyperfine.py",
+      "tests/test_matrix_rovib_workflows.py",
+      "tests/test_matrix_lock_unified.py",
+      "tests/test_matrix_cli.py::test_gaussian_promote_rovib_cli_calls_adapter",
+      "tests/test_matrix_cli.py::test_rovib_summarize_cli_prints_summary",
+      "tests/test_matrix_cli.py::test_lock_rotor_input_cli_writes_compatibility_input",
+      "tests/test_matrix_cli.py::test_lock_esalc_scan_help_uses_only_public_esalc_name",
+      "tests/test_matrix_cli.py::test_lock_rotor_spectrum_cli_calls_native_writer",
+      "tests/test_matrix_lock_fit_convergence.py",
+      "tests/test_matrix_numerics_trust_region.py",
+      "tests/test_matrix_morpheus.py",
+      "tests/test_oracle_fragment_rotation_analytic.py",
+      "tests/test_oracle_face_primitives.py",
+      "tests/test_matrix_smith_relative_pose_blocks.py",
+      "tests/test_matrix_smith_disconnected_chart_selection.py",
+      "tests/test_matrix_smith_coordinate_runtime.py",
+      "tests/test_matrix_gaussian_gic_writer.py",
+      "tests/test_matrix_lock_fit_analysis.py",
+      "tests/test_matrix_lock_identifiability.py",
+      "tests/test_matrix_lock_correlated_lam.py",
+      "tests/test_matrix_lock_moving_contraction.py",
+      "tests/test_matrix_lock_lam_measurements.py",
+      "tests/test_matrix_lock_acetone_reference.py",
+      "tests/test_matrix_lock_response_acceleration.py",
+      "tests/test_matrix_lock_joint_parallel.py",
+      "tests/test_matrix_lock_basis_qualification.py",
+      "tests/test_matrix_lock_lam_rotational_observables.py",
+      "tests/test_matrix_lock_joint_morpheus.py",
+      "tests/test_matrix_lock_prediction_budget.py",
+      "tests/test_matrix_lock_full_workspace.py",
+      "tests/test_matrix_lock_degenerate_manifold.py",
+      "tests/test_matrix_lock_structured_acquisition.py",
+      "tests/test_matrix_lock_structure_spectrum.py",
+      "tests/test_smith_eckart_chart.py",
+      "tests/test_matrix_lock_methodological_extensions.py",
+      "tests/test_matrix_lock_single_system_diagnostics.py",
+      "tests/test_matrix_lock_closure.py",
+      "tests/test_matrix_lock_fixed_variational.py",
+      "tests/test_matrix_lock_build_contract.py",
+      "tests/test_matrix_lock_kinetic_hierarchy.py",
+      "tests/test_matrix_lock_model_hierarchy_qualification.py",
+      "tests/test_matrix_lock_response_reuse.py",
+      "tests/test_matrix_lock_fit_benchmark.py",
+      "tests/test_matrix_lock_qm_subspace_fit.py",
+      "tests/test_matrix_lock_adaptive_couplings.py",
+      "tests/test_matrix_lock_vscf_tensors.py",
+      "tests/test_matrix_lock_erham_profile_reuse.py",
+      "tests/test_matrix_gf.py"
+    ],
+    "seconds": 30.67229516711086,
+    "exit_code": 0,
+    "stdout": "........................................................................ [ 12%]\n........................................................................ [ 25%]\n........................................................................ [ 38%]\n........................................................................ [ 51%]\n........................................................................ [ 64%]\n........................................................................ [ 77%]\n........................................................................ [ 90%]\n......................................................                   [100%]\n558 passed in 29.86s\n",
+    "stderr": "",
+    "passed_count": 558
+  },
+  "lint": {
+    "new_or_extended_contraction_and_test_files": "passed E9/F checks",
+    "preexisting_findings_unchanged": [
+      "erham.py: unused fourth, sixth, eighth, sym",
+      "erham_fit.py: unused ERHAMFourierTerm import"
+    ],
+    "baseline_verified": "same codes/messages reproduced directly from caaba1848; unrelated lines not changed"
+  },
+  "environment": {
+    "python": "3.13.11 | packaged by Anaconda, Inc. | (main, Dec 10 2025, 21:21:08) [Clang 20.1.8 ]",
+    "numpy": "2.3.5",
+    "scipy": "1.18.0",
+    "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+    "threadpools": []
+  },
+  "example_report": "docs/reports/lock_tensor_qm_example_20261019.json",
+  "documentation": "docs/lock/vscf_tensor_qm.md",
+  "source_sha256": {
+    "docs/lock/vscf_tensor_qm.md": "4fbc0673a596dc3097d7ec4081cf2cdd49acd578d49a5341a17167e9fa059196",
+    "docs/reports/lock_tensor_qm_example_20261019.json": "9b73805a601131753a4c4be67c17d2eb89a021c46f7068a9e17573468d23d340",
+    "examples/lock/vscf_tensor_qm/workflow.py": "248484a320ca075e9c28dc3874c034b3f6c2781bb49376224c001b29a8910259",
+    "packages/matrix-gf/src/matrix_gf/reduced_anharmonic.py": "8d6af3ca547f22b712c21bf8faad25474921ca0675bfc3754c5732c90f81bd8e",
+    "packages/matrix-rovib/src/matrix_rovib/__init__.py": "e604e433dfcc18629c71ba7dcd0497018638ca784e0470229b573881233f2227",
+    "packages/matrix-rovib/src/matrix_rovib/adaptive_couplings.py": "b80865c9a3d4b08d77e038dea4f30d4ddb8b4d42a494d41246523196b9ae5c8a",
+    "packages/matrix-rovib/src/matrix_rovib/api.py": "204030353d484815dd0f3f3727583e058679b909696b55a5c5560ae7ffccc449",
+    "packages/matrix-rovib/src/matrix_rovib/erham.py": "32fed37eb43b03e514e69d921a459ea717b7b673f4217cdc2563e8ce0a19c84b",
+    "packages/matrix-rovib/src/matrix_rovib/erham_fit.py": "7a45eca53546c4430daba2c8e643485564463ef451f4fc5182f15d95387bee7b",
+    "packages/matrix-rovib/src/matrix_rovib/nmode_accuracy.py": "1c7f3745a4201f017dd14b0c56d60631b5f85e387c2cee0231befb70e6ba5904",
+    "packages/matrix-rovib/src/matrix_rovib/nmode_uncertainty.py": "489392a8b89aacb34d0882048795323daa7d5da91ceb736f9a8c2da1fbad358a",
+    "packages/matrix-rovib/src/matrix_rovib/vscf_tensors.py": "131b9be99d974eda216347ebb24eb523a7b2901ef9373ce224d8dd254ca0691e",
+    "tests/benchmarks/lock_molecular_profile.py": "ca6eeaf2fe447d91472b995c96441b2d62f80f30aec584821b71bfdcfb51ce30",
+    "tests/test_matrix_lock_erham_profile_reuse.py": "f3b1ea86937cdb5399fc937bc12486399c3f40e0c26682b2875444d108d6d7b7",
+    "tests/test_matrix_lock_vscf_tensors.py": "1388a2f0e7a491783e33ee26b71d41627235b0777c2260630f5a541fe283dab8"
+  }
+}

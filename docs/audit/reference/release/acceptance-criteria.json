@@ -1,0 +1,28 @@
+{
+  "schema": "matrix.reference.acceptance.v1",
+  "candidate_id": "nano-matrix-reference-2026.10.23-rc1",
+  "package_version": "0.1.0rc8",
+  "qualification_scope": {
+    "local_host": "Darwin arm64",
+    "release_packages": 41,
+    "research_packages": [
+      "matrix-geomlearn",
+      "matrix-pdvci",
+      "matrix-fragment-ndo"
+    ],
+    "external_backends": "adapter/contract qualification only unless an explicit executable and provenance-bearing numerical result are available"
+  },
+  "required_gates": [
+    "all_source_features_reconciled",
+    "all_public_source_apis_resolve",
+    "all_keymaker_routes_bound_and_manifests_valid",
+    "exchange_contracts_validated_at_owner_boundaries",
+    "full_local_test_suite",
+    "real_scientific_pipeline_and_benchmark_invariants",
+    "release_wheelhouse_and_clean_install",
+    "frozen_source_and_dependency_inventory",
+    "private_git_publication_and_remote_verification",
+    "historical_worktrees_preserved_and_retired"
+  ],
+  "promotion_policy": "Every required gate must report passed for the stated scope. Unavailable external hosts and research methods must not be represented as universally qualified."
+}

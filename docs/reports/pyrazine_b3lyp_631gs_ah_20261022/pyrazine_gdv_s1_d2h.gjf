@@ -1,0 +1,28 @@
+%nprocshared=8
+%mem=8GB
+%chk=pyrazine_s1_d2h.chk
+#p B3LYP/6-31G(d) TDA=(NStates=6,Root=1)
+   Opt=(ZMatrix,VeryTight) Freq=(Analytic,HPModes)
+   Int=UltraFine SCF=(Conver=10,XQC) Symmetry=(PG=D2h,Follow)
+
+Pyrazine S1: five independent D2h geometry parameters, full analytic final Hessian
+
+0 1
+N
+N 1 RNN
+X 1 1.0 2 90.0
+C 1 RCN 2 ACN 3 0.0
+C 1 RCN 2 ACN 3 180.0
+C 2 RCN 1 ACN 3 0.0
+C 2 RCN 1 ACN 3 180.0
+H 1 RHN 2 AHN 3 0.0
+H 1 RHN 2 AHN 3 180.0
+H 2 RHN 1 AHN 3 0.0
+H 2 RHN 1 AHN 3 180.0
+
+RNN=2.818331874774
+RCN=1.337797594099
+ACN=57.916160969384
+RHN=2.073033155522
+AHN=85.804234583971
+

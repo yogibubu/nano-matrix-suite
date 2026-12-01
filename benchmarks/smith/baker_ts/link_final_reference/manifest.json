@@ -1,0 +1,1583 @@
+{
+  "acceptance_policy": {
+    "exact_frequency_validation_required": true,
+    "frequency_validation_reason": "Exact Cartesian PBE0/def2-SVP Hessians confirm one totally symmetric imaginary mode for all 25 symmetry-preserving LINK structures; TS20 and TS22 each additionally retain one A-double-prime symmetry-breaking imaginary mode.",
+    "maximum_aligned_geometry_rmsd_angstrom": 0.0001,
+    "maximum_final_energy_deviation_hartree": 0.000005,
+    "maximum_link_iterations_by_case": "reference_link_gdv_optimization_steps",
+    "required_approximate_hessian_index": 1,
+    "required_converged_cases": 25,
+    "required_totally_symmetric_imaginary_frequency_count": 1,
+    "full_space_first_order_required": false,
+    "symmetry_preservation_required": true,
+    "exact_frequency_reference_path": "exact_frequency_validation.json",
+    "exact_frequency_reference_sha256": "b481a911f0bec286d68dd8ac2e81cb1878731267d84b4f0b48794b8f20f5055b"
+  },
+  "case_count": 25,
+  "cases": [
+    {
+      "case_id": 1,
+      "g16_native": {
+        "converged": true,
+        "optimization_steps": 10,
+        "source": "baker_ts_link_final_20260829"
+      },
+      "input_reference": {
+        "initial_geometry_sha256": "a4afe0b1ab4fdef8c06349d21b58347e65d8403cc14044bb4f58f0c98f462e76",
+        "sonic_definition_sha256": "1b4e0c09e67b3418707399ab5978360837620411ee8e450574b6ca86a0a81208",
+        "source_campaign": "static_protocol_20260823",
+        "target_rank": 3,
+        "xyzin_sha256": "47546a7ce4cf88ee1519c9b586592970222b613e766bd154b2713bd562d5b01a"
+      },
+      "link_gdv": {
+        "approximate_hessian_index": 1,
+        "converged": true,
+        "exact_frequency_validation": {
+          "performed": true,
+          "final_point_group": "CS",
+          "totally_symmetric_irrep": "A'",
+          "imaginary_frequency_count": 1,
+          "imaginary_frequencies_cm_1": [
+            -1130.1242
+          ],
+          "imaginary_mode_irreps": [
+            "A'"
+          ],
+          "totally_symmetric_imaginary_frequency_count": 1,
+          "symmetry_breaking_imaginary_frequency_count": 0,
+          "full_space_hessian_index": 1,
+          "classification": "full_space_first_order_saddle"
+        },
+        "final_displacement_inf_norm": 0.00006357999830737316,
+        "final_displacement_rms_norm": 0.00002947937312973454,
+        "final_energy_hartree": -93.1613852117,
+        "final_geometry_path": "geometries/01_hcn.xyz",
+        "final_geometry_sha256": "8ce202cf39aa12d19aaeaa4808ade126265c611dc19923fd603d9ae982869bff",
+        "final_gradient_inf_norm": 0.00007930114057972164,
+        "final_gradient_rms_norm": 0.000047969617009814546,
+        "optimization_steps": 10,
+        "qm_evaluations": 10,
+        "source": {
+          "artifact_path": "jobs/baker_ts_link_totalsym_rank_655ee403_full25_mac_20260829/01_hcn/optimizer_summary.json",
+          "host": "mac-studio",
+          "optimizer_protocol_sha256": "25f9a625055f0c534afc7debbabd7e22f29a07d77ec3790886baf148185772b2",
+          "optimizer_protocol_version": "2.31.0",
+          "optimizer_summary_sha256": "39c82f906212b60e0d3c735c1add58511c00b4551cc9172302bd631fc7e3d20a",
+          "repository_commit": "655ee4037c515a2a5afd0d992f36a56142e72e99",
+          "runtime_method_manifest_sha256": "4697113d6f0610798ef54f2fa5a50c319ac642d26a3174a2836d168df7c3c048"
+        },
+        "status": "converged_transition_state"
+      },
+      "name": "01_hcn",
+      "sonic_readallgic": {
+        "converged": true,
+        "optimization_steps": 10,
+        "source": "baker-ts-gdv-sonic-accepted-20260824"
+      },
+      "system": "HCN"
+    },
+    {
+      "case_id": 2,
+      "g16_native": {
+        "converged": true,
+        "optimization_steps": 13,
+        "source": "baker_ts_link_final_20260829"
+      },
+      "input_reference": {
+        "initial_geometry_sha256": "a68a4edd8a55fbdd7c840d767c79eea0ae53221f025b21dfd3a4bd0b4eb3b034",
+        "sonic_definition_sha256": "1037fb289ed068c42af7925945960ea5b222398084d02ea106db1942edde3b8a",
+        "source_campaign": "locality5_terminal_seed_20260824",
+        "target_rank": 6,
+        "xyzin_sha256": "91de5fc62ce3fd127efd7048787323610e533712c5dae4f4a20706b6cb7a806d"
+      },
+      "link_gdv": {
+        "approximate_hessian_index": 1,
+        "converged": true,
+        "exact_frequency_validation": {
+          "performed": true,
+          "final_point_group": "CS",
+          "totally_symmetric_irrep": "A'",
+          "imaginary_frequency_count": 1,
+          "imaginary_frequencies_cm_1": [
+            -858.9819
+          ],
+          "imaginary_mode_irreps": [
+            "A'"
+          ],
+          "totally_symmetric_imaginary_frequency_count": 1,
+          "symmetry_breaking_imaginary_frequency_count": 0,
+          "full_space_hessian_index": 1,
+          "classification": "full_space_first_order_saddle"
+        },
+        "final_displacement_inf_norm": 0.00030086442221823295,
+        "final_displacement_rms_norm": 0.00012311638349050166,
+        "final_energy_hartree": -77.0952486948,
+        "final_geometry_path": "geometries/02_hcch.xyz",
+        "final_geometry_sha256": "90f0cc845b90a2d13cf8a178c60a82ed8a1e82da989c7506cf9d5c66854f2944",
+        "final_gradient_inf_norm": 0.000060752454603753246,
+        "final_gradient_rms_norm": 0.000039905433285065485,
+        "optimization_steps": 7,
+        "qm_evaluations": 7,
+        "source": {
+          "artifact_path": "jobs/baker_ts_link_totalsym_rank_655ee403_full25_oracle_20260829/02_hcch/optimizer_summary.json",
+          "host": "oracle",
+          "optimizer_protocol_sha256": "25f9a625055f0c534afc7debbabd7e22f29a07d77ec3790886baf148185772b2",
+          "optimizer_protocol_version": "2.31.0",
+          "optimizer_summary_sha256": "d5ce26d59ad63a13f1a7f57b0b732928452c53445c5c1dc35adc4d27277a6128",
+          "repository_commit": "655ee4037c515a2a5afd0d992f36a56142e72e99",
+          "runtime_method_manifest_sha256": "4697113d6f0610798ef54f2fa5a50c319ac642d26a3174a2836d168df7c3c048"
+        },
+        "status": "converged_transition_state"
+      },
+      "name": "02_hcch",
+      "sonic_readallgic": {
+        "converged": true,
+        "optimization_steps": 17,
+        "source": "baker-ts-gdv-sonic-accepted-20260824"
+      },
+      "system": "HCCH"
+    },
+    {
+      "case_id": 3,
+      "g16_native": {
+        "converged": true,
+        "optimization_steps": 21,
+        "source": "baker_ts_link_final_20260829"
+      },
+      "input_reference": {
+        "initial_geometry_sha256": "93b359097f9af7700fb1016b83a1c1e93e6dc279d773e7deedc94651706981c9",
+        "sonic_definition_sha256": "70cb31dfeea1d0f4d4ae7c21a3d6e36f994110c4a62e7af5cd748e4a283b5c37",
+        "source_campaign": "static_protocol_20260823",
+        "target_rank": 6,
+        "xyzin_sha256": "f8a26828f9493a0bfbb5bdcdfc90acf9b6aa3bc4bf1aaea390ed04f04a96904b"
+      },
+      "link_gdv": {
+        "approximate_hessian_index": 1,
+        "converged": true,
+        "exact_frequency_validation": {
+          "performed": true,
+          "final_point_group": "CS",
+          "totally_symmetric_irrep": "A'",
+          "imaginary_frequency_count": 1,
+          "imaginary_frequencies_cm_1": [
+            -1924.5112
+          ],
+          "imaginary_mode_irreps": [
+            "A'"
+          ],
+          "totally_symmetric_imaginary_frequency_count": 1,
+          "symmetry_breaking_imaginary_frequency_count": 0,
+          "full_space_hessian_index": 1,
+          "classification": "full_space_first_order_saddle"
+        },
+        "final_displacement_inf_norm": 0.00026794305423124887,
+        "final_displacement_rms_norm": 0.00011842823874437523,
+        "final_energy_hartree": -114.145640583,
+        "final_geometry_path": "geometries/03_h2co.xyz",
+        "final_geometry_sha256": "dbf4064236e9fcaf42dc706b4737c34c47826679087fd92d5ed77d15a99f0645",
+        "final_gradient_inf_norm": 0.0002020508769946083,
+        "final_gradient_rms_norm": 0.00012875116016736825,
+        "optimization_steps": 11,
+        "qm_evaluations": 11,
+        "source": {
+          "artifact_path": "jobs/baker_ts_link_totalsym_rank_655ee403_full25_mac_20260829/03_h2co/optimizer_summary.json",
+          "host": "mac-studio",
+          "optimizer_protocol_sha256": "25f9a625055f0c534afc7debbabd7e22f29a07d77ec3790886baf148185772b2",
+          "optimizer_protocol_version": "2.31.0",
+          "optimizer_summary_sha256": "4ee876b1ed18b99df3bf16beab32523b7a5b10a13ca1385a641b559d5882ed7f",
+          "repository_commit": "655ee4037c515a2a5afd0d992f36a56142e72e99",
+          "runtime_method_manifest_sha256": "4697113d6f0610798ef54f2fa5a50c319ac642d26a3174a2836d168df7c3c048"
+        },
+        "status": "converged_transition_state"
+      },
+      "name": "03_h2co",
+      "sonic_readallgic": {
+        "converged": true,
+        "optimization_steps": 13,
+        "source": "baker-ts-gdv-sonic-accepted-20260824"
+      },
+      "system": "H2CO"
+    },
+    {
+      "case_id": 4,
+      "g16_native": {
+        "converged": true,
+        "optimization_steps": 11,
+        "source": "baker_ts_link_final_20260829"
+      },
+      "input_reference": {
+        "initial_geometry_sha256": "a62661bb68675efc5532e1868881fd909c1d8ff05e8b21bfe1d13b2d29d1196d",
+        "sonic_definition_sha256": "ea501755b8edff219a8fa750f0d1de363e16e04a2849f94fbee2b300d6cf73ad",
+        "source_campaign": "static_protocol_20260823",
+        "target_rank": 9,
+        "xyzin_sha256": "8dcaa86c0c5353441b6a5090036002ee13aebbd13b49b779cb664f75c0c7df45"
+      },
+      "link_gdv": {
+        "approximate_hessian_index": 1,
+        "converged": true,
+        "exact_frequency_validation": {
+          "performed": true,
+          "final_point_group": "CS",
+          "totally_symmetric_irrep": "A'",
+          "imaginary_frequency_count": 1,
+          "imaginary_frequencies_cm_1": [
+            -2030.3786
+          ],
+          "imaginary_mode_irreps": [
+            "A'"
+          ],
+          "totally_symmetric_imaginary_frequency_count": 1,
+          "symmetry_breaking_imaginary_frequency_count": 0,
+          "full_space_hessian_index": 1,
+          "classification": "full_space_first_order_saddle"
+        },
+        "final_displacement_inf_norm": 0.0006025349612421529,
+        "final_displacement_rms_norm": 0.0002494540132298707,
+        "final_energy_hartree": -114.777986569,
+        "final_geometry_path": "geometries/04_ch3o.xyz",
+        "final_geometry_sha256": "880e1e0ddc6a9f03cd6ee33f4fa677ad75e7f9a73667b1f479f89ffc823ebe50",
+        "final_gradient_inf_norm": 0.00014231082744027958,
+        "final_gradient_rms_norm": 0.00006046926825658872,
+        "optimization_steps": 7,
+        "qm_evaluations": 8,
+        "source": {
+          "artifact_path": "jobs/baker_ts_link_totalsym_rank_655ee403_full25_oracle_20260829/04_ch3o/optimizer_summary.json",
+          "host": "oracle",
+          "optimizer_protocol_sha256": "25f9a625055f0c534afc7debbabd7e22f29a07d77ec3790886baf148185772b2",
+          "optimizer_protocol_version": "2.31.0",
+          "optimizer_summary_sha256": "059f7561e3c32ab81cd7f52df3000b57c816d23ec405adb55b6a8038099a5e8c",
+          "repository_commit": "655ee4037c515a2a5afd0d992f36a56142e72e99",
+          "runtime_method_manifest_sha256": "df9d8e105af7194c22b6e9b2e1df8ce0b213bab047c21f435ce2bf1349f3d3ff"
+        },
+        "status": "converged_transition_state"
+      },
+      "name": "04_ch3o",
+      "sonic_readallgic": {
+        "converged": true,
+        "optimization_steps": 12,
+        "source": "baker-ts-gdv-sonic-accepted-20260824"
+      },
+      "system": "CH3O"
+    },
+    {
+      "case_id": 5,
+      "g16_native": {
+        "converged": true,
+        "optimization_steps": 11,
+        "source": "baker_ts_link_final_20260829"
+      },
+      "input_reference": {
+        "initial_geometry_sha256": "038a992c55834cdbbfdddd27e88bf3b1678804fdc06e60d06f72ab4d1a557956",
+        "sonic_definition_sha256": "b4db0f0e0c1eeba7e379bb2e2bce9c37310e047e7bcbd54624f00c2b58831c09",
+        "source_campaign": "static_protocol_20260823",
+        "target_rank": 18,
+        "xyzin_sha256": "401957487d4700cdff73179e12b4ed4d77f5d9d167f15f6369ddaea6198a6053"
+      },
+      "link_gdv": {
+        "approximate_hessian_index": 1,
+        "converged": true,
+        "exact_frequency_validation": {
+          "performed": true,
+          "final_point_group": "C1",
+          "totally_symmetric_irrep": "A",
+          "imaginary_frequency_count": 1,
+          "imaginary_frequencies_cm_1": [
+            -990.713
+          ],
+          "imaginary_mode_irreps": [
+            "A"
+          ],
+          "totally_symmetric_imaginary_frequency_count": 1,
+          "symmetry_breaking_imaginary_frequency_count": 0,
+          "full_space_hessian_index": 1,
+          "classification": "full_space_first_order_saddle"
+        },
+        "final_displacement_inf_norm": 0.00040912493098178935,
+        "final_displacement_rms_norm": 0.00018723446368338752,
+        "final_energy_hartree": -116.940777159,
+        "final_geometry_path": "geometries/05_cyclopropyl.xyz",
+        "final_geometry_sha256": "44453ba36151615128280ba7a6a7397ab7d09c21e7aab49c31f59a4a023d8d7a",
+        "final_gradient_inf_norm": 0.00008860787437198387,
+        "final_gradient_rms_norm": 0.000044119762178011224,
+        "optimization_steps": 9,
+        "qm_evaluations": 9,
+        "source": {
+          "artifact_path": "jobs/baker_ts_link_totalsym_rank_655ee403_full25_mac_20260829/05_cyclopropyl/optimizer_summary.json",
+          "host": "mac-studio",
+          "optimizer_protocol_sha256": "25f9a625055f0c534afc7debbabd7e22f29a07d77ec3790886baf148185772b2",
+          "optimizer_protocol_version": "2.31.0",
+          "optimizer_summary_sha256": "611b7baf028d74ecc7bcf94d0646bfdc359213ad52f7b8d7313fae50401ae45d",
+          "repository_commit": "655ee4037c515a2a5afd0d992f36a56142e72e99",
+          "runtime_method_manifest_sha256": "df9d8e105af7194c22b6e9b2e1df8ce0b213bab047c21f435ce2bf1349f3d3ff"
+        },
+        "status": "converged_transition_state"
+      },
+      "name": "05_cyclopropyl",
+      "sonic_readallgic": {
+        "converged": true,
+        "optimization_steps": 9,
+        "source": "baker-ts-gdv-sonic-accepted-20260824"
+      },
+      "system": "Cyclopropyl"
+    },
+    {
+      "case_id": 6,
+      "g16_native": {
+        "converged": true,
+        "optimization_steps": 8,
+        "source": "baker_ts_link_final_20260829"
+      },
+      "input_reference": {
+        "initial_geometry_sha256": "cedc4ff3f1f86e6fac6dd640cb7952451d90a0340480f779c29533a0e8678aad",
+        "sonic_definition_sha256": "4dc72c376f97fa41815605f11abcce7c4b94cfb047290a9e1613e81983fea01b",
+        "source_campaign": "static_protocol_20260823",
+        "target_rank": 24,
+        "xyzin_sha256": "0899964c18aa454001b62e9434c27bca6a1d65b25c355340782feca3cd86d116"
+      },
+      "link_gdv": {
+        "approximate_hessian_index": 1,
+        "converged": true,
+        "exact_frequency_validation": {
+          "performed": true,
+          "final_point_group": "C1",
+          "totally_symmetric_irrep": "A",
+          "imaginary_frequency_count": 1,
+          "imaginary_frequencies_cm_1": [
+            -307.8565
+          ],
+          "imaginary_mode_irreps": [
+            "A"
+          ],
+          "totally_symmetric_imaginary_frequency_count": 1,
+          "symmetry_breaking_imaginary_frequency_count": 0,
+          "full_space_hessian_index": 1,
+          "classification": "full_space_first_order_saddle"
+        },
+        "final_displacement_inf_norm": 0.0014644055282536869,
+        "final_displacement_rms_norm": 0.0006307436446107097,
+        "final_energy_hartree": -155.568817486,
+        "final_geometry_path": "geometries/06_bicyclobutane.xyz",
+        "final_geometry_sha256": "15569dbae42a3c13cff05985111ea6464b9df770aab368a0b70bf735bd2a8192",
+        "final_gradient_inf_norm": 0.00026714102033543514,
+        "final_gradient_rms_norm": 0.00008586120228042057,
+        "optimization_steps": 9,
+        "qm_evaluations": 9,
+        "source": {
+          "artifact_path": "jobs/baker_ts_link_totalsym_rank_655ee403_full25_oracle_20260829/06_bicyclobutane/optimizer_summary.json",
+          "host": "oracle",
+          "optimizer_protocol_sha256": "25f9a625055f0c534afc7debbabd7e22f29a07d77ec3790886baf148185772b2",
+          "optimizer_protocol_version": "2.31.0",
+          "optimizer_summary_sha256": "8b9ec75981c715c05248b514b42a97a9a585ec80309dfb4ca89f4cac30bc9141",
+          "repository_commit": "655ee4037c515a2a5afd0d992f36a56142e72e99",
+          "runtime_method_manifest_sha256": "4697113d6f0610798ef54f2fa5a50c319ac642d26a3174a2836d168df7c3c048"
+        },
+        "status": "converged_transition_state"
+      },
+      "name": "06_bicyclobutane",
+      "sonic_readallgic": {
+        "converged": true,
+        "optimization_steps": 9,
+        "source": "baker-ts-gdv-sonic-accepted-20260824"
+      },
+      "system": "Bicyclobutane"
+    },
+    {
+      "case_id": 7,
+      "g16_native": {
+        "converged": true,
+        "optimization_steps": 68,
+        "source": "baker_ts_link_final_20260829"
+      },
+      "input_reference": {
+        "initial_geometry_sha256": "b6c95d88bce1815ad9e3755a65bee460713acd1661aa9c97208c79eba6234bde",
+        "sonic_definition_sha256": "4dc72c376f97fa41815605f11abcce7c4b94cfb047290a9e1613e81983fea01b",
+        "source_campaign": "static_protocol_20260823",
+        "target_rank": 24,
+        "xyzin_sha256": "69c224324e129b5569fef296fd96e27f289b9c4dca4db0146c6dc7b3863e2c1f"
+      },
+      "link_gdv": {
+        "approximate_hessian_index": 1,
+        "converged": true,
+        "exact_frequency_validation": {
+          "performed": true,
+          "final_point_group": "C1",
+          "totally_symmetric_irrep": "A",
+          "imaginary_frequency_count": 1,
+          "imaginary_frequencies_cm_1": [
+            -565.1044
+          ],
+          "imaginary_mode_irreps": [
+            "A"
+          ],
+          "totally_symmetric_imaginary_frequency_count": 1,
+          "symmetry_breaking_imaginary_frequency_count": 0,
+          "full_space_hessian_index": 1,
+          "classification": "full_space_first_order_saddle"
+        },
+        "final_displacement_inf_norm": 0.001392304869453831,
+        "final_displacement_rms_norm": 0.0006083678619239226,
+        "final_energy_hartree": -155.532983459,
+        "final_geometry_path": "geometries/07_bicyclobutane.xyz",
+        "final_geometry_sha256": "82c1766a5b4376f54c6991f6cf384df31d9a0fe1be921ec1540a30539bee0fab",
+        "final_gradient_inf_norm": 0.00037413640940230536,
+        "final_gradient_rms_norm": 0.00012063701913281982,
+        "optimization_steps": 29,
+        "qm_evaluations": 29,
+        "source": {
+          "artifact_path": "jobs/baker_ts_link_totalsym_rank_655ee403_full25_mac_20260829/07_bicyclobutane/optimizer_summary.json",
+          "host": "mac-studio",
+          "optimizer_protocol_sha256": "25f9a625055f0c534afc7debbabd7e22f29a07d77ec3790886baf148185772b2",
+          "optimizer_protocol_version": "2.31.0",
+          "optimizer_summary_sha256": "a9e03aa3614b69bbc83830965496648f72fcea256d6a6321384eab275cebe849",
+          "repository_commit": "655ee4037c515a2a5afd0d992f36a56142e72e99",
+          "runtime_method_manifest_sha256": "4697113d6f0610798ef54f2fa5a50c319ac642d26a3174a2836d168df7c3c048"
+        },
+        "status": "converged_transition_state"
+      },
+      "name": "07_bicyclobutane",
+      "sonic_readallgic": {
+        "converged": true,
+        "optimization_steps": 29,
+        "source": "baker-ts-gdv-sonic-accepted-20260824"
+      },
+      "system": "Bicyclobutane"
+    },
+    {
+      "case_id": 8,
+      "g16_native": {
+        "converged": true,
+        "optimization_steps": 14,
+        "source": "baker_ts_link_final_20260829"
+      },
+      "input_reference": {
+        "initial_geometry_sha256": "b00be01caf0e3f87ab52e3c70d0a4bc2b59b657bcf70a8b2c8a5df8f798bcde2",
+        "sonic_definition_sha256": "8a37eaa5a961bcfd53db1e944c1e5e8b47b3704dba11ff0f1016f6b1bcfca598",
+        "source_campaign": "static_protocol_20260823",
+        "target_rank": 24,
+        "xyzin_sha256": "9ecbf5fe10cea62b760bd2413c20f67de6f6f6de59232f1085ddaf3d8be54652"
+      },
+      "link_gdv": {
+        "approximate_hessian_index": 1,
+        "converged": true,
+        "exact_frequency_validation": {
+          "performed": true,
+          "final_point_group": "C1",
+          "totally_symmetric_irrep": "A",
+          "imaginary_frequency_count": 1,
+          "imaginary_frequencies_cm_1": [
+            -954.2103
+          ],
+          "imaginary_mode_irreps": [
+            "A"
+          ],
+          "totally_symmetric_imaginary_frequency_count": 1,
+          "symmetry_breaking_imaginary_frequency_count": 0,
+          "full_space_hessian_index": 1,
+          "classification": "full_space_first_order_saddle"
+        },
+        "final_displacement_inf_norm": 0.0011701692235801175,
+        "final_displacement_rms_norm": 0.00033792202071275534,
+        "final_energy_hartree": -267.165052118,
+        "final_geometry_path": "geometries/08_formyloxyethyl.xyz",
+        "final_geometry_sha256": "d6c33a4f0345054aee9f689f536f5f2646115e0cd13763850421d5cead5dec6d",
+        "final_gradient_inf_norm": 0.00008738308819364365,
+        "final_gradient_rms_norm": 0.00002913946574855391,
+        "optimization_steps": 7,
+        "qm_evaluations": 7,
+        "source": {
+          "artifact_path": "jobs/baker_ts_link_totalsym_rank_655ee403_full25_oracle_20260829/08_formyloxyethyl/optimizer_summary.json",
+          "host": "oracle",
+          "optimizer_protocol_sha256": "25f9a625055f0c534afc7debbabd7e22f29a07d77ec3790886baf148185772b2",
+          "optimizer_protocol_version": "2.31.0",
+          "optimizer_summary_sha256": "b0534bae073d961fbc874fe3fe5527813ac69d5ac51bcabf7f3f1b632bd504f8",
+          "repository_commit": "655ee4037c515a2a5afd0d992f36a56142e72e99",
+          "runtime_method_manifest_sha256": "df9d8e105af7194c22b6e9b2e1df8ce0b213bab047c21f435ce2bf1349f3d3ff"
+        },
+        "status": "converged_transition_state"
+      },
+      "name": "08_formyloxyethyl",
+      "sonic_readallgic": {
+        "converged": true,
+        "optimization_steps": 7,
+        "source": "baker-ts-gdv-sonic-accepted-20260824"
+      },
+      "system": "Formyloxyethyl"
+    },
+    {
+      "case_id": 9,
+      "g16_native": {
+        "converged": true,
+        "optimization_steps": 18,
+        "source": "baker_ts_link_final_20260829"
+      },
+      "input_reference": {
+        "initial_geometry_sha256": "147520c079e65cde562bea21160df6ef196e0a1a3ed032cb22cba8e8a507f13a",
+        "sonic_definition_sha256": "b02377202d2916f40d53e6b657cfe8ccf1d32b785b9df3d8ce4403b609784c5c",
+        "source_campaign": "locality5_terminal_seed_20260824",
+        "target_rank": 42,
+        "xyzin_sha256": "bd50224b89fdd65b0533d99d736d0215927a1709f7a0fb15433007e479b283dc"
+      },
+      "link_gdv": {
+        "approximate_hessian_index": 1,
+        "converged": true,
+        "exact_frequency_validation": {
+          "performed": true,
+          "final_point_group": "CS",
+          "totally_symmetric_irrep": "A'",
+          "imaginary_frequency_count": 1,
+          "imaginary_frequencies_cm_1": [
+            -495.9145
+          ],
+          "imaginary_mode_irreps": [
+            "A'"
+          ],
+          "totally_symmetric_imaginary_frequency_count": 1,
+          "symmetry_breaking_imaginary_frequency_count": 0,
+          "full_space_hessian_index": 1,
+          "classification": "full_space_first_order_saddle"
+        },
+        "final_displacement_inf_norm": 0.0004930170905270706,
+        "final_displacement_rms_norm": 0.00017249823345938552,
+        "final_energy_hartree": -234.07730514,
+        "final_geometry_path": "geometries/09_parentdieslalder.xyz",
+        "final_geometry_sha256": "8b6ae168dd1aec497309b56943f047fcd8ecc43c3b4cd6bf9466069fa2a9bdd8",
+        "final_gradient_inf_norm": 0.00010296150907596554,
+        "final_gradient_rms_norm": 0.000043348291276550994,
+        "optimization_steps": 11,
+        "qm_evaluations": 11,
+        "source": {
+          "artifact_path": "jobs/baker_ts_link_totalsym_rank_655ee403_full25_mac_20260829/09_parentdieslalder/optimizer_summary.json",
+          "host": "mac-studio",
+          "optimizer_protocol_sha256": "25f9a625055f0c534afc7debbabd7e22f29a07d77ec3790886baf148185772b2",
+          "optimizer_protocol_version": "2.31.0",
+          "optimizer_summary_sha256": "9541225ea5b4ce31e263f5669bb78a24a4b463571a6d6e6d576d9a9bfa600a73",
+          "repository_commit": "655ee4037c515a2a5afd0d992f36a56142e72e99",
+          "runtime_method_manifest_sha256": "4697113d6f0610798ef54f2fa5a50c319ac642d26a3174a2836d168df7c3c048"
+        },
+        "status": "converged_transition_state"
+      },
+      "name": "09_parentdieslalder",
+      "sonic_readallgic": {
+        "converged": true,
+        "optimization_steps": 18,
+        "source": "baker-ts-gdv-sonic-accepted-20260824"
+      },
+      "system": "Parent Diels-Alder"
+    },
+    {
+      "case_id": 10,
+      "g16_native": {
+        "converged": true,
+        "optimization_steps": 6,
+        "source": "baker_ts_link_final_20260829"
+      },
+      "input_reference": {
+        "initial_geometry_sha256": "70c0074074f6faab13834396470d147c313cf7b8e14ebe6dc2ad80b36ede5c5e",
+        "sonic_definition_sha256": "558da3c8f8fce6392362b9ea2dabc9a11897d9c94d8870858dc8ec73ae5d449f",
+        "source_campaign": "locality5_terminal_seed_20260824",
+        "target_rank": 18,
+        "xyzin_sha256": "1c272455db6ecaebaf5feb8193b356779e978ad8687cfd7a312d06c7f58e674f"
+      },
+      "link_gdv": {
+        "approximate_hessian_index": 1,
+        "converged": true,
+        "exact_frequency_validation": {
+          "performed": true,
+          "final_point_group": "C1",
+          "totally_symmetric_irrep": "A",
+          "imaginary_frequency_count": 1,
+          "imaginary_frequencies_cm_1": [
+            -647.5505
+          ],
+          "imaginary_mode_irreps": [
+            "A"
+          ],
+          "totally_symmetric_imaginary_frequency_count": 1,
+          "symmetry_breaking_imaginary_frequency_count": 0,
+          "full_space_hessian_index": 1,
+          "classification": "full_space_first_order_saddle"
+        },
+        "final_displacement_inf_norm": 0.00026718301175828417,
+        "final_displacement_rms_norm": 0.00008921609270380167,
+        "final_energy_hartree": -295.638082089,
+        "final_geometry_path": "geometries/10_tetrazine.xyz",
+        "final_geometry_sha256": "6e5c91fccf38b23fe46784c3c4682eba0ea5c787ee75080cab8372bfffc708be",
+        "final_gradient_inf_norm": 0.000031020053646365254,
+        "final_gradient_rms_norm": 0.000014180005351400471,
+        "optimization_steps": 6,
+        "qm_evaluations": 6,
+        "source": {
+          "artifact_path": "jobs/baker_ts_link_totalsym_rank_655ee403_full25_oracle_20260829/10_tetrazine/optimizer_summary.json",
+          "host": "oracle",
+          "optimizer_protocol_sha256": "25f9a625055f0c534afc7debbabd7e22f29a07d77ec3790886baf148185772b2",
+          "optimizer_protocol_version": "2.31.0",
+          "optimizer_summary_sha256": "71d727d28a363dd378836194e5a687a9466d2043eadb750d8aa2bb530a3e9af9",
+          "repository_commit": "655ee4037c515a2a5afd0d992f36a56142e72e99",
+          "runtime_method_manifest_sha256": "4697113d6f0610798ef54f2fa5a50c319ac642d26a3174a2836d168df7c3c048"
+        },
+        "status": "converged_transition_state"
+      },
+      "name": "10_tetrazine",
+      "sonic_readallgic": {
+        "converged": true,
+        "optimization_steps": 6,
+        "source": "baker-ts-gdv-sonic-accepted-20260824"
+      },
+      "system": "s-Tetrazine"
+    },
+    {
+      "case_id": 11,
+      "g16_native": {
+        "converged": true,
+        "optimization_steps": 5,
+        "source": "baker_ts_link_final_20260829"
+      },
+      "input_reference": {
+        "initial_geometry_sha256": "e998bb2fcd09bcd9230ddf443e3122ee2db970c0839869be06948b06dc0a6451",
+        "sonic_definition_sha256": "b07ee36f521581f1fe616e57092f870eca7f025c250df7bf1d504a19f9488649",
+        "source_campaign": "static_protocol_20260823",
+        "target_rank": 24,
+        "xyzin_sha256": "1d5f53dd795e269ff2c20008bd0e37e30ed80daea8dbbc547ff9da79d7260e46"
+      },
+      "link_gdv": {
+        "approximate_hessian_index": 1,
+        "converged": true,
+        "exact_frequency_validation": {
+          "performed": true,
+          "final_point_group": "C2",
+          "totally_symmetric_irrep": "A",
+          "imaginary_frequency_count": 1,
+          "imaginary_frequencies_cm_1": [
+            -190.28
+          ],
+          "imaginary_mode_irreps": [
+            "A"
+          ],
+          "totally_symmetric_imaginary_frequency_count": 1,
+          "symmetry_breaking_imaginary_frequency_count": 0,
+          "full_space_hessian_index": 1,
+          "classification": "full_space_first_order_saddle"
+        },
+        "final_displacement_inf_norm": 0.0016212554895638893,
+        "final_displacement_rms_norm": 0.0007726512949360899,
+        "final_energy_hartree": -155.668760711,
+        "final_geometry_path": "geometries/11_trans_butadiene.xyz",
+        "final_geometry_sha256": "55752d39934f3f2d676e7d48209c1ca34cd2e98ec6d6de830d31bab020a421f2",
+        "final_gradient_inf_norm": 0.00008427536911633038,
+        "final_gradient_rms_norm": 0.00004511238328682247,
+        "optimization_steps": 4,
+        "qm_evaluations": 4,
+        "source": {
+          "artifact_path": "jobs/baker_ts_link_totalsym_rank_655ee403_full25_mac_20260829/11_trans_butadiene/optimizer_summary.json",
+          "host": "mac-studio",
+          "optimizer_protocol_sha256": "25f9a625055f0c534afc7debbabd7e22f29a07d77ec3790886baf148185772b2",
+          "optimizer_protocol_version": "2.31.0",
+          "optimizer_summary_sha256": "6f80453c49908942f4febfbb0c4ecb4f493533c82e11a62d2e1f48765014129d",
+          "repository_commit": "655ee4037c515a2a5afd0d992f36a56142e72e99",
+          "runtime_method_manifest_sha256": "4697113d6f0610798ef54f2fa5a50c319ac642d26a3174a2836d168df7c3c048"
+        },
+        "status": "converged_transition_state"
+      },
+      "name": "11_trans_butadiene",
+      "sonic_readallgic": {
+        "converged": true,
+        "optimization_steps": 4,
+        "source": "baker-ts-gdv-sonic-accepted-20260824"
+      },
+      "system": "trans-Butadiene"
+    },
+    {
+      "case_id": 12,
+      "g16_native": {
+        "converged": true,
+        "optimization_steps": 9,
+        "source": "baker_ts_link_final_20260829"
+      },
+      "input_reference": {
+        "initial_geometry_sha256": "c57acf24655f7a7e8e139f0660f4cfdfd27e94688bf0d040105a8ad53f25a2c1",
+        "sonic_definition_sha256": "6f5dcf0a1b3010abf4a7ca3fabd3608cd53041b3c23a328e30ddaa06fee0b2d9",
+        "source_campaign": "static_protocol_20260823",
+        "target_rank": 18,
+        "xyzin_sha256": "e615201564eeedf2373cd8dbc5e1e101249e80a6c57a42cd3b45bcee1e6da769"
+      },
+      "link_gdv": {
+        "approximate_hessian_index": 1,
+        "converged": true,
+        "exact_frequency_validation": {
+          "performed": true,
+          "final_point_group": "CS",
+          "totally_symmetric_irrep": "A'",
+          "imaginary_frequency_count": 1,
+          "imaginary_frequencies_cm_1": [
+            -2071.2611
+          ],
+          "imaginary_mode_irreps": [
+            "A'"
+          ],
+          "totally_symmetric_imaginary_frequency_count": 1,
+          "symmetry_breaking_imaginary_frequency_count": 0,
+          "full_space_hessian_index": 1,
+          "classification": "full_space_first_order_saddle"
+        },
+        "final_displacement_inf_norm": 0.0003387597555739673,
+        "final_displacement_rms_norm": 0.00017794227713656253,
+        "final_energy_hartree": -79.4711681938,
+        "final_geometry_path": "geometries/12_ethane_h2_abstraction.xyz",
+        "final_geometry_sha256": "d43943a2b23b8f18d0cfff91eb00dc6b2f6ef87b447009cf24eec93709582271",
+        "final_gradient_inf_norm": 0.00011536014774777843,
+        "final_gradient_rms_norm": 0.000057035997448424866,
+        "optimization_steps": 12,
+        "qm_evaluations": 12,
+        "source": {
+          "artifact_path": "jobs/baker_ts_link_totalsym_rank_655ee403_full25_oracle_20260829/12_ethane_h2_abstraction/optimizer_summary.json",
+          "host": "oracle",
+          "optimizer_protocol_sha256": "25f9a625055f0c534afc7debbabd7e22f29a07d77ec3790886baf148185772b2",
+          "optimizer_protocol_version": "2.31.0",
+          "optimizer_summary_sha256": "97fb781048886f0dbe065d5211aae5872e07545e8400310d50983e7ccc9dd474",
+          "repository_commit": "655ee4037c515a2a5afd0d992f36a56142e72e99",
+          "runtime_method_manifest_sha256": "4697113d6f0610798ef54f2fa5a50c319ac642d26a3174a2836d168df7c3c048"
+        },
+        "status": "converged_transition_state"
+      },
+      "name": "12_ethane_h2_abstraction",
+      "sonic_readallgic": {
+        "converged": true,
+        "optimization_steps": 11,
+        "source": "baker-ts-gdv-sonic-accepted-20260824"
+      },
+      "system": "Ethane H2 abstraction"
+    },
+    {
+      "case_id": 13,
+      "g16_native": {
+        "converged": true,
+        "optimization_steps": 14,
+        "source": "baker_ts_link_final_20260829"
+      },
+      "input_reference": {
+        "initial_geometry_sha256": "b861aa5eb9cec43ef18888e962ffe2cb0670a716209b3761da70426a15aacb56",
+        "sonic_definition_sha256": "dddfbd9f3ce85bec11859e89d8867401e2995e0a120902280aee46e294e27fa1",
+        "source_campaign": "static_protocol_20260823",
+        "target_rank": 18,
+        "xyzin_sha256": "0af3d87b30139a2e3dbebbd7e35732a81b363dedaed277ad2956caf7bf633cb3"
+      },
+      "link_gdv": {
+        "approximate_hessian_index": 1,
+        "converged": true,
+        "exact_frequency_validation": {
+          "performed": true,
+          "final_point_group": "CS",
+          "totally_symmetric_irrep": "A'",
+          "imaginary_frequency_count": 1,
+          "imaginary_frequencies_cm_1": [
+            -1787.3646
+          ],
+          "imaginary_mode_irreps": [
+            "A'"
+          ],
+          "totally_symmetric_imaginary_frequency_count": 1,
+          "symmetry_breaking_imaginary_frequency_count": 0,
+          "full_space_hessian_index": 1,
+          "classification": "full_space_first_order_saddle"
+        },
+        "final_displacement_inf_norm": 0.00024206450753619667,
+        "final_displacement_rms_norm": 0.00010252376314364263,
+        "final_energy_hartree": -178.624757232,
+        "final_geometry_path": "geometries/13_hf_abstraction.xyz",
+        "final_geometry_sha256": "cb3452ba8e547a9990b817648e3d509befea28afaf9c80a5966c3e52a50c7adf",
+        "final_gradient_inf_norm": 0.00010742089609936798,
+        "final_gradient_rms_norm": 0.00004592543385609074,
+        "optimization_steps": 10,
+        "qm_evaluations": 10,
+        "source": {
+          "artifact_path": "jobs/baker_ts_link_totalsym_rank_655ee403_full25_mac_20260829/13_hf_abstraction/optimizer_summary.json",
+          "host": "mac-studio",
+          "optimizer_protocol_sha256": "25f9a625055f0c534afc7debbabd7e22f29a07d77ec3790886baf148185772b2",
+          "optimizer_protocol_version": "2.31.0",
+          "optimizer_summary_sha256": "c71b233173193a7c30608f3268c201b6d40aa72f745f50038e96dbe0e4deb583",
+          "repository_commit": "655ee4037c515a2a5afd0d992f36a56142e72e99",
+          "runtime_method_manifest_sha256": "4697113d6f0610798ef54f2fa5a50c319ac642d26a3174a2836d168df7c3c048"
+        },
+        "status": "converged_transition_state"
+      },
+      "name": "13_hf_abstraction",
+      "sonic_readallgic": {
+        "converged": true,
+        "optimization_steps": 18,
+        "source": "baker-ts-gdv-sonic-accepted-20260824"
+      },
+      "system": "HF abstraction"
+    },
+    {
+      "case_id": 14,
+      "g16_native": {
+        "converged": true,
+        "optimization_steps": 13,
+        "source": "baker_ts_link_final_20260829"
+      },
+      "input_reference": {
+        "initial_geometry_sha256": "96426348f301128215c00a4fb95168cbdd42495347e14bc73cb384dcf5ca16f5",
+        "sonic_definition_sha256": "91b61821587408570c147f99879bfd6bd8ca9325aa24a8796223b4b5abda23cf",
+        "source_campaign": "static_protocol_20260823",
+        "target_rank": 15,
+        "xyzin_sha256": "3e6a2e108a28390ecd66c4a7fc3ae6f9f26c15e4fb4abdd36c34f2467461f4a6"
+      },
+      "link_gdv": {
+        "approximate_hessian_index": 1,
+        "converged": true,
+        "exact_frequency_validation": {
+          "performed": true,
+          "final_point_group": "C1",
+          "totally_symmetric_irrep": "A",
+          "imaginary_frequency_count": 1,
+          "imaginary_frequencies_cm_1": [
+            -2165.8006
+          ],
+          "imaginary_mode_irreps": [
+            "A"
+          ],
+          "totally_symmetric_imaginary_frequency_count": 1,
+          "symmetry_breaking_imaginary_frequency_count": 0,
+          "full_space_hessian_index": 1,
+          "classification": "full_space_first_order_saddle"
+        },
+        "final_displacement_inf_norm": 0.0014709339583062813,
+        "final_displacement_rms_norm": 0.000797525698595145,
+        "final_energy_hartree": -153.430360803,
+        "final_geometry_path": "geometries/14_vinyl_alcohol.xyz",
+        "final_geometry_sha256": "0d7cdfc1d47192c06ea67fa234d8e72917bf834d42985f3c2ad5498184df9b29",
+        "final_gradient_inf_norm": 0.00044877770082833046,
+        "final_gradient_rms_norm": 0.0002475806607585855,
+        "optimization_steps": 20,
+        "qm_evaluations": 20,
+        "source": {
+          "artifact_path": "jobs/baker_ts_link_totalsym_rank_655ee403_full25_oracle_20260829/14_vinyl_alcohol/optimizer_summary.json",
+          "host": "oracle",
+          "optimizer_protocol_sha256": "25f9a625055f0c534afc7debbabd7e22f29a07d77ec3790886baf148185772b2",
+          "optimizer_protocol_version": "2.31.0",
+          "optimizer_summary_sha256": "9cad6fcecb1ac26c8462200d598c5a3c17a0e96c8c20a64a82a51331b301eecc",
+          "repository_commit": "655ee4037c515a2a5afd0d992f36a56142e72e99",
+          "runtime_method_manifest_sha256": "4697113d6f0610798ef54f2fa5a50c319ac642d26a3174a2836d168df7c3c048"
+        },
+        "status": "converged_transition_state"
+      },
+      "name": "14_vinyl_alcohol",
+      "sonic_readallgic": {
+        "converged": true,
+        "optimization_steps": 20,
+        "source": "baker-ts-gdv-sonic-accepted-20260824"
+      },
+      "system": "Vinyl alcohol"
+    },
+    {
+      "case_id": 15,
+      "g16_native": {
+        "converged": true,
+        "optimization_steps": 9,
+        "source": "baker_ts_link_final_20260829"
+      },
+      "input_reference": {
+        "initial_geometry_sha256": "b91ffde0e6ea44e6976ee57c537f8782f1e5b16b9b3f1e0143e615ac74db6194",
+        "sonic_definition_sha256": "b44514a1896e78073a856a5b8a365dbaaf348ff86fcaeafae5c0cb7cdbe5a79f",
+        "source_campaign": "static_protocol_20260823",
+        "target_rank": 6,
+        "xyzin_sha256": "4bce58b4649887f9f7f7a1339e029caee7bf374eff3ab8e4a0e839d136cfac8d"
+      },
+      "link_gdv": {
+        "approximate_hessian_index": 1,
+        "converged": true,
+        "exact_frequency_validation": {
+          "performed": true,
+          "final_point_group": "CS",
+          "totally_symmetric_irrep": "A'",
+          "imaginary_frequency_count": 1,
+          "imaginary_frequencies_cm_1": [
+            -1254.7354
+          ],
+          "imaginary_mode_irreps": [
+            "A'"
+          ],
+          "totally_symmetric_imaginary_frequency_count": 1,
+          "symmetry_breaking_imaginary_frequency_count": 0,
+          "full_space_hessian_index": 1,
+          "classification": "full_space_first_order_saddle"
+        },
+        "final_displacement_inf_norm": 0.00012733465620638564,
+        "final_displacement_rms_norm": 0.00005550932278901145,
+        "final_energy_hartree": -573.54715756,
+        "final_geometry_path": "geometries/15_hocl.xyz",
+        "final_geometry_sha256": "80c6cf2b26129ae683235eb2846a322c24d66c5bdfb7c90f2f8ef7a37f93ef7a",
+        "final_gradient_inf_norm": 0.0003339846932449551,
+        "final_gradient_rms_norm": 0.00015255196097736974,
+        "optimization_steps": 9,
+        "qm_evaluations": 9,
+        "source": {
+          "artifact_path": "jobs/baker_ts_link_totalsym_rank_655ee403_full25_mac_20260829/15_hocl/optimizer_summary.json",
+          "host": "mac-studio",
+          "optimizer_protocol_sha256": "25f9a625055f0c534afc7debbabd7e22f29a07d77ec3790886baf148185772b2",
+          "optimizer_protocol_version": "2.31.0",
+          "optimizer_summary_sha256": "da0b9512dbc7080a98546cdffaf482631c3ad7084d52dbe52ad5a596d0d5d593",
+          "repository_commit": "655ee4037c515a2a5afd0d992f36a56142e72e99",
+          "runtime_method_manifest_sha256": "4697113d6f0610798ef54f2fa5a50c319ac642d26a3174a2836d168df7c3c048"
+        },
+        "status": "converged_transition_state"
+      },
+      "name": "15_hocl",
+      "sonic_readallgic": {
+        "converged": true,
+        "optimization_steps": 9,
+        "source": "baker-ts-gdv-sonic-accepted-20260824"
+      },
+      "system": "HOCl"
+    },
+    {
+      "case_id": 16,
+      "g16_native": {
+        "converged": true,
+        "optimization_steps": 12,
+        "source": "baker_ts_link_final_20260829"
+      },
+      "input_reference": {
+        "initial_geometry_sha256": "9a8faa1e314722be2c557e1fcd0710b7344aeb3f5b9d1817d77887e6658ebb0e",
+        "sonic_definition_sha256": "540fbd06c24b1c7bb8452dd4e28ee3cfa2544373740055f8b28a75632853b63b",
+        "source_campaign": "static_protocol_20260823",
+        "target_rank": 15,
+        "xyzin_sha256": "a2ce7d4c5dcdbfe98e932ebfe287d211381bcc23d874285da3661f8633ac17fe"
+      },
+      "link_gdv": {
+        "approximate_hessian_index": 1,
+        "converged": true,
+        "exact_frequency_validation": {
+          "performed": true,
+          "final_point_group": "C1",
+          "totally_symmetric_irrep": "A",
+          "imaginary_frequency_count": 1,
+          "imaginary_frequencies_cm_1": [
+            -1123.1044
+          ],
+          "imaginary_mode_irreps": [
+            "A"
+          ],
+          "totally_symmetric_imaginary_frequency_count": 1,
+          "symmetry_breaking_imaginary_frequency_count": 0,
+          "full_space_hessian_index": 1,
+          "classification": "full_space_first_order_saddle"
+        },
+        "final_displacement_inf_norm": 0.0014763158333619747,
+        "final_displacement_rms_norm": 0.0007486534618067838,
+        "final_energy_hartree": -642.765332112,
+        "final_geometry_path": "geometries/16_h2po4_anion.xyz",
+        "final_geometry_sha256": "434cb2e0a78bd2854aa1992a459cd598d7a9ed5e4c30c4245d3654d489726351",
+        "final_gradient_inf_norm": 0.0002286674485325118,
+        "final_gradient_rms_norm": 0.00009814395471274969,
+        "optimization_steps": 12,
+        "qm_evaluations": 13,
+        "source": {
+          "artifact_path": "jobs/baker_ts_link_totalsym_rank_655ee403_full25_oracle_20260829/16_h2po4_anion/optimizer_summary.json",
+          "host": "oracle",
+          "optimizer_protocol_sha256": "25f9a625055f0c534afc7debbabd7e22f29a07d77ec3790886baf148185772b2",
+          "optimizer_protocol_version": "2.31.0",
+          "optimizer_summary_sha256": "c0781562d77fd663867ff7a32c117395438b165bafe00a22ce2e4477374daa46",
+          "repository_commit": "655ee4037c515a2a5afd0d992f36a56142e72e99",
+          "runtime_method_manifest_sha256": "99264f6b3ce01eb49f8c5184ef56a22490d3f7c747f85373aac654e9955e0923"
+        },
+        "status": "converged_transition_state"
+      },
+      "name": "16_h2po4_anion",
+      "sonic_readallgic": {
+        "converged": true,
+        "optimization_steps": 13,
+        "source": "baker-ts-gdv-sonic-accepted-20260824"
+      },
+      "system": "H2PO4-"
+    },
+    {
+      "case_id": 17,
+      "g16_native": {
+        "converged": true,
+        "optimization_steps": 8,
+        "source": "baker_ts_link_final_20260829"
+      },
+      "input_reference": {
+        "initial_geometry_sha256": "fe142accf5b23ca9a675c4b224094fd4a2c15b8baf1fd238e1846f2c71fed284",
+        "sonic_definition_sha256": "a63300de924b976aab6ef650312fd91e08bb894040d66cb4ce3ba0ba64fd87fc",
+        "source_campaign": "static_protocol_20260823",
+        "target_rank": 36,
+        "xyzin_sha256": "8b2cf35beda970c4029d31816e5d4dd70f19f266501380a99b2e010964943a93"
+      },
+      "link_gdv": {
+        "approximate_hessian_index": 1,
+        "converged": true,
+        "exact_frequency_validation": {
+          "performed": true,
+          "final_point_group": "C1",
+          "totally_symmetric_irrep": "A",
+          "imaginary_frequency_count": 1,
+          "imaginary_frequencies_cm_1": [
+            -554.0405
+          ],
+          "imaginary_mode_irreps": [
+            "A"
+          ],
+          "totally_symmetric_imaginary_frequency_count": 1,
+          "symmetry_breaking_imaginary_frequency_count": 0,
+          "full_space_hessian_index": 1,
+          "classification": "full_space_first_order_saddle"
+        },
+        "final_displacement_inf_norm": 0.0008295056101090655,
+        "final_displacement_rms_norm": 0.00024732008320856296,
+        "final_energy_hartree": -269.938081925,
+        "final_geometry_path": "geometries/17_claisen.xyz",
+        "final_geometry_sha256": "e7c560917517a82b61d714ecc7112c253f3f490cf34a20e76423993eac8f60c6",
+        "final_gradient_inf_norm": 0.00011072010573906613,
+        "final_gradient_rms_norm": 0.000030447420472740398,
+        "optimization_steps": 11,
+        "qm_evaluations": 11,
+        "source": {
+          "artifact_path": "jobs/baker_ts_link_totalsym_rank_655ee403_full25_mac_20260829/17_claisen/optimizer_summary.json",
+          "host": "mac-studio",
+          "optimizer_protocol_sha256": "25f9a625055f0c534afc7debbabd7e22f29a07d77ec3790886baf148185772b2",
+          "optimizer_protocol_version": "2.31.0",
+          "optimizer_summary_sha256": "f0feaca62f31879868699a694588fea7e2ccb3e8237e75b7acdd5caf2bff92f9",
+          "repository_commit": "655ee4037c515a2a5afd0d992f36a56142e72e99",
+          "runtime_method_manifest_sha256": "4697113d6f0610798ef54f2fa5a50c319ac642d26a3174a2836d168df7c3c048"
+        },
+        "status": "converged_transition_state"
+      },
+      "name": "17_claisen",
+      "sonic_readallgic": {
+        "converged": true,
+        "optimization_steps": 11,
+        "source": "baker-ts-gdv-sonic-accepted-20260824"
+      },
+      "system": "Claisen rearrangement"
+    },
+    {
+      "case_id": 18,
+      "g16_native": {
+        "converged": true,
+        "optimization_steps": 20,
+        "source": "baker_ts_link_final_20260829"
+      },
+      "input_reference": {
+        "initial_geometry_sha256": "5f799b64cf7a2f372ae0ee6968598c67456df9f67a103d0c05f6b11101d775ab",
+        "sonic_definition_sha256": "62d55f1778b1e897775af43ae80d8713c6be2c64dbe491eef957312873370ee1",
+        "source_campaign": "static_protocol_20260823",
+        "target_rank": 27,
+        "xyzin_sha256": "27186fee0c25b079ae2e5702c8dd3c52f3955e4008cbb315fe45777b85942a8c"
+      },
+      "link_gdv": {
+        "approximate_hessian_index": 1,
+        "converged": true,
+        "exact_frequency_validation": {
+          "performed": true,
+          "final_point_group": "C1",
+          "totally_symmetric_irrep": "A",
+          "imaginary_frequency_count": 1,
+          "imaginary_frequencies_cm_1": [
+            -1193.3483
+          ],
+          "imaginary_mode_irreps": [
+            "A"
+          ],
+          "totally_symmetric_imaginary_frequency_count": 1,
+          "symmetry_breaking_imaginary_frequency_count": 0,
+          "full_space_hessian_index": 1,
+          "classification": "full_space_first_order_saddle"
+        },
+        "final_displacement_inf_norm": 0.0013689833267667819,
+        "final_displacement_rms_norm": 0.0006170974366208538,
+        "final_energy_hartree": -370.028406817,
+        "final_geometry_path": "geometries/18_silyene_insertion.xyz",
+        "final_geometry_sha256": "9666da64106904d326bde8bdd47d0dc3b245b037e38e8c9f74343eeb2f141f12",
+        "final_gradient_inf_norm": 0.00002384541721159334,
+        "final_gradient_rms_norm": 0.0000071350412366850484,
+        "optimization_steps": 10,
+        "qm_evaluations": 10,
+        "source": {
+          "artifact_path": "jobs/baker_ts_link_totalsym_rank_655ee403_full25_oracle_20260829/18_silyene_insertion/optimizer_summary.json",
+          "host": "oracle",
+          "optimizer_protocol_sha256": "25f9a625055f0c534afc7debbabd7e22f29a07d77ec3790886baf148185772b2",
+          "optimizer_protocol_version": "2.31.0",
+          "optimizer_summary_sha256": "499a1cb3f36b5b32a1be0f3efed086cc5821b6b37a8e96b714f7521a27c3e8a8",
+          "repository_commit": "655ee4037c515a2a5afd0d992f36a56142e72e99",
+          "runtime_method_manifest_sha256": "4697113d6f0610798ef54f2fa5a50c319ac642d26a3174a2836d168df7c3c048"
+        },
+        "status": "converged_transition_state"
+      },
+      "name": "18_silyene_insertion",
+      "sonic_readallgic": {
+        "converged": true,
+        "optimization_steps": 11,
+        "source": "baker-ts-gdv-sonic-accepted-20260824"
+      },
+      "system": "Silylene insertion"
+    },
+    {
+      "case_id": 19,
+      "g16_native": {
+        "converged": true,
+        "optimization_steps": 4,
+        "source": "baker_ts_link_final_20260829"
+      },
+      "input_reference": {
+        "initial_geometry_sha256": "14171a7554d653fe258a2fc27cf5ed79a7fb825fe7cf06d6bc74fadd89c23cc0",
+        "sonic_definition_sha256": "b498d69c6a3ceedcf151d7d5e89ce2d9a5f565c6a60ae6af007fef72bd1f0e58",
+        "source_campaign": "static_protocol_20260823",
+        "target_rank": 9,
+        "xyzin_sha256": "4b785d6f94cb644207af4422c7490a7e4891a10ca3857b5d4e30e34834d9f2ba"
+      },
+      "link_gdv": {
+        "approximate_hessian_index": 1,
+        "converged": true,
+        "exact_frequency_validation": {
+          "performed": true,
+          "final_point_group": "CS",
+          "totally_symmetric_irrep": "A'",
+          "imaginary_frequency_count": 1,
+          "imaginary_frequencies_cm_1": [
+            -380.8905
+          ],
+          "imaginary_mode_irreps": [
+            "A'"
+          ],
+          "totally_symmetric_imaginary_frequency_count": 1,
+          "symmetry_breaking_imaginary_frequency_count": 0,
+          "full_space_hessian_index": 1,
+          "classification": "full_space_first_order_saddle"
+        },
+        "final_displacement_inf_norm": 0.0009299860298151976,
+        "final_displacement_rms_norm": 0.0005102856437966555,
+        "final_energy_hartree": -529.069839386,
+        "final_geometry_path": "geometries/19_hnccs.xyz",
+        "final_geometry_sha256": "f18e93a15a34f1d7092410156b2bfd16f2f66fd50dece12b2810f28dc23d032c",
+        "final_gradient_inf_norm": 0.00008366814612889596,
+        "final_gradient_rms_norm": 0.000035113388351076714,
+        "optimization_steps": 4,
+        "qm_evaluations": 5,
+        "source": {
+          "artifact_path": "jobs/baker_ts_link_totalsym_rank_655ee403_full25_mac_20260829/19_hnccs/optimizer_summary.json",
+          "host": "mac-studio",
+          "optimizer_protocol_sha256": "25f9a625055f0c534afc7debbabd7e22f29a07d77ec3790886baf148185772b2",
+          "optimizer_protocol_version": "2.31.0",
+          "optimizer_summary_sha256": "05d830dd09e8dd2b5ffacba61619107a1e472a5ed9ac8179d24dd7031b202996",
+          "repository_commit": "655ee4037c515a2a5afd0d992f36a56142e72e99",
+          "runtime_method_manifest_sha256": "4697113d6f0610798ef54f2fa5a50c319ac642d26a3174a2836d168df7c3c048"
+        },
+        "status": "converged_transition_state"
+      },
+      "name": "19_hnccs",
+      "sonic_readallgic": {
+        "converged": true,
+        "optimization_steps": 4,
+        "source": "baker-ts-gdv-sonic-accepted-20260824"
+      },
+      "system": "HNCCS"
+    },
+    {
+      "case_id": 20,
+      "g16_native": {
+        "converged": true,
+        "optimization_steps": 42,
+        "source": "baker_ts_link_final_20260829"
+      },
+      "input_reference": {
+        "initial_geometry_sha256": "49da806995acb50ae70b7185a9fdf03b95fbf8f93e1cec01c37f6dc192ce6d44",
+        "sonic_definition_sha256": "1c0bcab0f492bc439ff881a289af0b3e83fb875754f9019a94f653a4c92a9841",
+        "source_campaign": "current_oracle_smith_protocol_20260828",
+        "target_rank": 15,
+        "xyzin_sha256": "fdfce88a5e34d1abff51f1e2e5823e3e0825690a80d2bf01442c21c721516eb5"
+      },
+      "link_gdv": {
+        "approximate_hessian_index": 1,
+        "converged": true,
+        "exact_frequency_validation": {
+          "performed": true,
+          "final_point_group": "CS",
+          "totally_symmetric_irrep": "A'",
+          "imaginary_frequency_count": 2,
+          "imaginary_frequencies_cm_1": [
+            -889.8222,
+            -34.2311
+          ],
+          "imaginary_mode_irreps": [
+            "A'",
+            "A''"
+          ],
+          "totally_symmetric_imaginary_frequency_count": 1,
+          "symmetry_breaking_imaginary_frequency_count": 1,
+          "full_space_hessian_index": 2,
+          "classification": "symmetry_constrained_first_order_saddle"
+        },
+        "final_displacement_inf_norm": 0.0005028218884373899,
+        "final_displacement_rms_norm": 0.00017274312510804176,
+        "final_energy_hartree": -169.827463976,
+        "final_geometry_path": "geometries/20_hconh3_cation.xyz",
+        "final_geometry_sha256": "2cbb4ad03ee48737bdfce1b5c2dc69bf187ea0bfc256c80d87450278ec3fb04a",
+        "final_gradient_inf_norm": 0.00007171942570605978,
+        "final_gradient_rms_norm": 0.000027468635311262232,
+        "optimization_steps": 9,
+        "qm_evaluations": 9,
+        "source": {
+          "artifact_path": "jobs/baker_ts_link_symmetry_invariant_6b3a5fd2_full25_mac_20260828/20_hconh3_cation/optimizer_summary.json",
+          "host": "mac-studio",
+          "optimizer_protocol_sha256": "25f9a625055f0c534afc7debbabd7e22f29a07d77ec3790886baf148185772b2",
+          "optimizer_protocol_version": "2.31.0",
+          "optimizer_summary_sha256": "4cb68bb18ebe7d695ecf3a3c43bdb9f54340b2e33d574a74f148882740dbbd9c",
+          "repository_commit": "6b3a5fd2e887714ec708b40e0e26e1b322a22c24",
+          "runtime_method_manifest_sha256": "088192af38a9d9fe33aca1e4cd6e461579db9279f2edeff72a0ca2abb39d64fa"
+        },
+        "status": "converged_transition_state"
+      },
+      "name": "20_hconh3_cation",
+      "sonic_readallgic": {
+        "converged": true,
+        "optimization_steps": 9,
+        "source": "baker-ts-gdv-sonic-accepted-20260824"
+      },
+      "system": "HCONH3+"
+    },
+    {
+      "case_id": 21,
+      "g16_native": {
+        "converged": true,
+        "optimization_steps": 5,
+        "source": "baker_ts_link_final_20260829"
+      },
+      "input_reference": {
+        "initial_geometry_sha256": "f475060c8ce955502734379473184dfc59fbb09fb4527af2dac5b91e007ef822",
+        "sonic_definition_sha256": "bb51c284e8e42b455d6762814389793f42f13886d11c31200046459d3fd871ef",
+        "source_campaign": "static_protocol_20260823",
+        "target_rank": 18,
+        "xyzin_sha256": "9842063f9810b3e8aff86b9724f10bdbbf6a6cd7f0483362e16f4d2ee202a71a"
+      },
+      "link_gdv": {
+        "approximate_hessian_index": 1,
+        "converged": true,
+        "exact_frequency_validation": {
+          "performed": true,
+          "final_point_group": "C1",
+          "totally_symmetric_irrep": "A",
+          "imaginary_frequency_count": 1,
+          "imaginary_frequencies_cm_1": [
+            -226.6327
+          ],
+          "imaginary_mode_irreps": [
+            "A"
+          ],
+          "totally_symmetric_imaginary_frequency_count": 1,
+          "symmetry_breaking_imaginary_frequency_count": 0,
+          "full_space_hessian_index": 1,
+          "classification": "full_space_first_order_saddle"
+        },
+        "final_displacement_inf_norm": 0.00024380599494782667,
+        "final_displacement_rms_norm": 0.000105966208357259,
+        "final_energy_hartree": -191.530899185,
+        "final_geometry_path": "geometries/21_acrolein_rot.xyz",
+        "final_geometry_sha256": "8c844307b8764f9c464ddc6c5ec5443318e356b07b0a032f8c4a138be5df3490",
+        "final_gradient_inf_norm": 0.00012097151693285772,
+        "final_gradient_rms_norm": 0.00003728492202151471,
+        "optimization_steps": 4,
+        "qm_evaluations": 4,
+        "source": {
+          "artifact_path": "jobs/baker_ts_link_totalsym_rank_655ee403_full25_mac_20260829/21_acrolein_rot/optimizer_summary.json",
+          "host": "mac-studio",
+          "optimizer_protocol_sha256": "25f9a625055f0c534afc7debbabd7e22f29a07d77ec3790886baf148185772b2",
+          "optimizer_protocol_version": "2.31.0",
+          "optimizer_summary_sha256": "35a7a207668047e5dc82a79698eea9dd937b8247b6e22e647bf8a8f7ce5348b3",
+          "repository_commit": "655ee4037c515a2a5afd0d992f36a56142e72e99",
+          "runtime_method_manifest_sha256": "4697113d6f0610798ef54f2fa5a50c319ac642d26a3174a2836d168df7c3c048"
+        },
+        "status": "converged_transition_state"
+      },
+      "name": "21_acrolein_rot",
+      "sonic_readallgic": {
+        "converged": true,
+        "optimization_steps": 4,
+        "source": "baker-ts-gdv-sonic-accepted-20260824"
+      },
+      "system": "Acrolein rotation"
+    },
+    {
+      "case_id": 22,
+      "g16_native": {
+        "converged": true,
+        "optimization_steps": 10,
+        "source": "baker_ts_link_final_20260829"
+      },
+      "input_reference": {
+        "initial_geometry_sha256": "3536e9f40fc12d44cfca68019a96d7b11fab837ef18855171549d61d29a3cbdd",
+        "sonic_definition_sha256": "4269e1433c40823250d94e8f27ee11beb2d4b4275d3681c7d8a5fdae35ad5b2e",
+        "source_campaign": "static_protocol_20260823",
+        "target_rank": 15,
+        "xyzin_sha256": "54b8e996c342233fdcd647eaef15b15caa4a50fd4a94294d9e61b24f63033d55"
+      },
+      "link_gdv": {
+        "approximate_hessian_index": 1,
+        "converged": true,
+        "exact_frequency_validation": {
+          "performed": true,
+          "final_point_group": "CS",
+          "totally_symmetric_irrep": "A'",
+          "imaginary_frequency_count": 2,
+          "imaginary_frequencies_cm_1": [
+            -1819.6333,
+            -274.8469
+          ],
+          "imaginary_mode_irreps": [
+            "A'",
+            "A''"
+          ],
+          "totally_symmetric_imaginary_frequency_count": 1,
+          "symmetry_breaking_imaginary_frequency_count": 1,
+          "full_space_hessian_index": 2,
+          "classification": "symmetry_constrained_first_order_saddle"
+        },
+        "final_displacement_inf_norm": 0.0015862807287780273,
+        "final_displacement_rms_norm": 0.0005922287492945546,
+        "final_energy_hartree": -244.531932503,
+        "final_geometry_path": "geometries/22_hconhoh.xyz",
+        "final_geometry_sha256": "81aa56c63327d2f2aedd0f5f3610845769d7a7ae79581b4f8d3c2827a96340a1",
+        "final_gradient_inf_norm": 0.00015784935325884923,
+        "final_gradient_rms_norm": 0.00008556006727856721,
+        "optimization_steps": 5,
+        "qm_evaluations": 6,
+        "source": {
+          "artifact_path": "jobs/baker_ts_link_totalsym_rank_655ee403_full25_oracle_20260829/22_hconhoh/optimizer_summary.json",
+          "host": "oracle",
+          "optimizer_protocol_sha256": "25f9a625055f0c534afc7debbabd7e22f29a07d77ec3790886baf148185772b2",
+          "optimizer_protocol_version": "2.31.0",
+          "optimizer_summary_sha256": "b699af7153841ed6be29402be13b1af5cb9eaa08d15ff333fddd1d4746b3cde3",
+          "repository_commit": "655ee4037c515a2a5afd0d992f36a56142e72e99",
+          "runtime_method_manifest_sha256": "4697113d6f0610798ef54f2fa5a50c319ac642d26a3174a2836d168df7c3c048"
+        },
+        "status": "converged_transition_state"
+      },
+      "name": "22_hconhoh",
+      "sonic_readallgic": {
+        "converged": true,
+        "optimization_steps": 8,
+        "source": "baker-ts-gdv-sonic-accepted-20260824"
+      },
+      "system": "HCONHOH"
+    },
+    {
+      "case_id": 23,
+      "g16_native": {
+        "converged": true,
+        "optimization_steps": 7,
+        "source": "baker_ts_link_final_20260829"
+      },
+      "input_reference": {
+        "initial_geometry_sha256": "7ffe1911e0b119e9ed7064844a57090b431a243c54b3f10ad87aadf13da280e6",
+        "sonic_definition_sha256": "394830d0eacca42632b78988ced51c40bb12fe317fbd2e339671402a82f1fac6",
+        "source_campaign": "static_protocol_20260823",
+        "target_rank": 9,
+        "xyzin_sha256": "f1784fe3b4c3cc47d663d9bb2fdb17b27e8468c4d30f2523e8f77b639f7df5bb"
+      },
+      "link_gdv": {
+        "approximate_hessian_index": 1,
+        "converged": true,
+        "exact_frequency_validation": {
+          "performed": true,
+          "final_point_group": "C1",
+          "totally_symmetric_irrep": "A",
+          "imaginary_frequency_count": 1,
+          "imaginary_frequencies_cm_1": [
+            -1580.6301
+          ],
+          "imaginary_mode_irreps": [
+            "A"
+          ],
+          "totally_symmetric_imaginary_frequency_count": 1,
+          "symmetry_breaking_imaginary_frequency_count": 0,
+          "full_space_hessian_index": 1,
+          "classification": "full_space_first_order_saddle"
+        },
+        "final_displacement_inf_norm": 0.0010377421045743625,
+        "final_displacement_rms_norm": 0.0005525262502874393,
+        "final_energy_hartree": -94.2957218931,
+        "final_geometry_path": "geometries/23_hcn_h2.xyz",
+        "final_geometry_sha256": "75b3a70c6c2e965fb562c4eb3f58b8e0401454ba8189d2657cd93e9c702d0ecc",
+        "final_gradient_inf_norm": 0.00016176162209568013,
+        "final_gradient_rms_norm": 0.0000652687806837017,
+        "optimization_steps": 5,
+        "qm_evaluations": 6,
+        "source": {
+          "artifact_path": "jobs/baker_ts_link_totalsym_rank_655ee403_full25_mac_20260829/23_hcn_h2/optimizer_summary.json",
+          "host": "mac-studio",
+          "optimizer_protocol_sha256": "25f9a625055f0c534afc7debbabd7e22f29a07d77ec3790886baf148185772b2",
+          "optimizer_protocol_version": "2.31.0",
+          "optimizer_summary_sha256": "a4471944417ac909a865b762ca46f7778b88aededf5e9bcb716b74ceef4219cb",
+          "repository_commit": "655ee4037c515a2a5afd0d992f36a56142e72e99",
+          "runtime_method_manifest_sha256": "4697113d6f0610798ef54f2fa5a50c319ac642d26a3174a2836d168df7c3c048"
+        },
+        "status": "converged_transition_state"
+      },
+      "name": "23_hcn_h2",
+      "sonic_readallgic": {
+        "converged": true,
+        "optimization_steps": 6,
+        "source": "baker-ts-gdv-sonic-accepted-20260824"
+      },
+      "system": "HNC + H2"
+    },
+    {
+      "case_id": 24,
+      "g16_native": {
+        "converged": true,
+        "optimization_steps": 9,
+        "source": "baker_ts_link_final_20260829"
+      },
+      "input_reference": {
+        "initial_geometry_sha256": "2917889e0fe5f0711c12ba5697f9976307e9c09d491bd8ba671ef6197e15c449",
+        "sonic_definition_sha256": "ca6ea8936ece548254533ec8c2991fe66f3760865c2ff2dfff0c0b0c2395311a",
+        "source_campaign": "static_protocol_20260823",
+        "target_rank": 9,
+        "xyzin_sha256": "90ff967704c3b547edeec78a4c8d5aa7cc31e06909b9a637c2631ae875d139d6"
+      },
+      "link_gdv": {
+        "approximate_hessian_index": 1,
+        "converged": true,
+        "exact_frequency_validation": {
+          "performed": true,
+          "final_point_group": "C1",
+          "totally_symmetric_irrep": "A",
+          "imaginary_frequency_count": 1,
+          "imaginary_frequencies_cm_1": [
+            -1998.7028
+          ],
+          "imaginary_mode_irreps": [
+            "A"
+          ],
+          "totally_symmetric_imaginary_frequency_count": 1,
+          "symmetry_breaking_imaginary_frequency_count": 0,
+          "full_space_hessian_index": 1,
+          "classification": "full_space_first_order_saddle"
+        },
+        "final_displacement_inf_norm": 0.0005556100286643076,
+        "final_displacement_rms_norm": 0.0002564288220250046,
+        "final_energy_hartree": -94.3074777727,
+        "final_geometry_path": "geometries/24_h2cnh.xyz",
+        "final_geometry_sha256": "ab5f9ba261170443b0eef93e85230d8d886f5eade5c9e56699d25dc99535c5c3",
+        "final_gradient_inf_norm": 0.0001781405362417631,
+        "final_gradient_rms_norm": 0.00007304242818017161,
+        "optimization_steps": 10,
+        "qm_evaluations": 10,
+        "source": {
+          "artifact_path": "jobs/baker_ts_link_totalsym_rank_655ee403_full25_oracle_20260829/24_h2cnh/optimizer_summary.json",
+          "host": "oracle",
+          "optimizer_protocol_sha256": "25f9a625055f0c534afc7debbabd7e22f29a07d77ec3790886baf148185772b2",
+          "optimizer_protocol_version": "2.31.0",
+          "optimizer_summary_sha256": "57f9201fe706fd474ee110211f868042746d7f8794ab8f0284111fe1f5b4e578",
+          "repository_commit": "655ee4037c515a2a5afd0d992f36a56142e72e99",
+          "runtime_method_manifest_sha256": "4697113d6f0610798ef54f2fa5a50c319ac642d26a3174a2836d168df7c3c048"
+        },
+        "status": "converged_transition_state"
+      },
+      "name": "24_h2cnh",
+      "sonic_readallgic": {
+        "converged": true,
+        "optimization_steps": 10,
+        "source": "baker-ts-gdv-sonic-accepted-20260824"
+      },
+      "system": "H2CNH"
+    },
+    {
+      "case_id": 25,
+      "g16_native": {
+        "converged": true,
+        "optimization_steps": 11,
+        "source": "baker_ts_link_final_20260829"
+      },
+      "input_reference": {
+        "initial_geometry_sha256": "92630ac64668224491d9e36d479ab6c98e70f7dfd8a4150b484a8997a60b4fd5",
+        "sonic_definition_sha256": "225b1f7a54d3d1da1d3632d82c680bc5cf0392c4a78702781fe8a67c0f96fcf5",
+        "source_campaign": "static_protocol_20260823",
+        "target_rank": 9,
+        "xyzin_sha256": "bdbcb9b7b8667827c8b4713d9b0fa17ca387b06d16dec6c56af1b71e01447c7b"
+      },
+      "link_gdv": {
+        "approximate_hessian_index": 1,
+        "converged": true,
+        "exact_frequency_validation": {
+          "performed": true,
+          "final_point_group": "C1",
+          "totally_symmetric_irrep": "A",
+          "imaginary_frequency_count": 1,
+          "imaginary_frequencies_cm_1": [
+            -1850.3475
+          ],
+          "imaginary_mode_irreps": [
+            "A"
+          ],
+          "totally_symmetric_imaginary_frequency_count": 1,
+          "symmetry_breaking_imaginary_frequency_count": 0,
+          "full_space_hessian_index": 1,
+          "classification": "full_space_first_order_saddle"
+        },
+        "final_displacement_inf_norm": 0.0013906635512063485,
+        "final_displacement_rms_norm": 0.0007704409076158069,
+        "final_energy_hartree": -94.2514497662,
+        "final_geometry_path": "geometries/25_hcnh2.xyz",
+        "final_geometry_sha256": "c4a47192c9959bc2a5b231e9ec69d7696c5323f21847ee3420e79140ad996959",
+        "final_gradient_inf_norm": 0.00030436974875165613,
+        "final_gradient_rms_norm": 0.00013042696164899617,
+        "optimization_steps": 10,
+        "qm_evaluations": 10,
+        "source": {
+          "artifact_path": "jobs/baker_ts_link_totalsym_rank_655ee403_full25_mac_20260829/25_hcnh2/optimizer_summary.json",
+          "host": "mac-studio",
+          "optimizer_protocol_sha256": "25f9a625055f0c534afc7debbabd7e22f29a07d77ec3790886baf148185772b2",
+          "optimizer_protocol_version": "2.31.0",
+          "optimizer_summary_sha256": "a09e180773e8d0c5e2010e263c579da02a4292eb52ba78635447cd17baa93263",
+          "repository_commit": "655ee4037c515a2a5afd0d992f36a56142e72e99",
+          "runtime_method_manifest_sha256": "4697113d6f0610798ef54f2fa5a50c319ac642d26a3174a2836d168df7c3c048"
+        },
+        "status": "converged_transition_state"
+      },
+      "name": "25_hcnh2",
+      "sonic_readallgic": {
+        "converged": true,
+        "optimization_steps": 10,
+        "source": "baker-ts-gdv-sonic-accepted-20260824"
+      },
+      "system": "HCNH2"
+    }
+  ],
+  "contract_id": "baker-ts-link-final-20260829",
+  "electronic_structure": {
+    "basis": "def2-SVP",
+    "link_provider": "GDV",
+    "method": "PBE0"
+  },
+  "provenance": {
+    "accepted_on_utc_date": "2026-08-29",
+    "comparison_table_sha256": "b148c89508eb1db908d2ff6fb7204283846fd6f2e524831ee3678a17b001b7f2",
+    "comparison_table_source": "manuscripts/LINK/data/baker_ts_link_final_20260829.csv",
+    "frozen_chart_manifest": "benchmarks/smith/baker_ts/gdv_sonic_reference/manifest.tsv",
+    "frozen_chart_manifest_sha256": "501290bcad1d47bd1630ecc0241fa5255bb5cfec611ee3b2c959474515d49066",
+    "notes": "Final geometries and optimizer metrics are frozen from provenance-bearing optimizer summaries. Independent exact Cartesian Hessians preserve every geometry and establish one totally symmetric imaginary mode in all 25 cases; TS20 and TS22 each also have one symmetry-breaking A-double-prime imaginary mode.",
+    "exact_frequency_reference": "benchmarks/smith/baker_ts/link_final_reference/exact_frequency_validation.json",
+    "exact_frequency_reference_sha256": "b481a911f0bec286d68dd8ac2e81cb1878731267d84b4f0b48794b8f20f5055b"
+  },
+  "schema": "matrix.link.baker_ts_regression_contract.v1",
+  "summary": {
+    "g16_native": {
+      "converged_cases": 25,
+      "mean_iterations": 14.32,
+      "total_iterations": 358
+    },
+    "link_gdv": {
+      "converged_cases": 25,
+      "mean_iterations": 9.64,
+      "total_iterations": 241
+    },
+    "sonic_readallgic": {
+      "converged_cases": 25,
+      "mean_iterations": 11.12,
+      "total_iterations": 278
+    }
+  },
+  "task_regime": "TRANSITION_STATE"
+}

@@ -1,0 +1,169 @@
+{
+  "created_unix": 1792673156.5132651,
+  "specs": [
+    {
+      "label": "w0_l0.80627826",
+      "omega": 0.0,
+      "scale": 0.80627826
+    },
+    {
+      "label": "w0_l0.88627826",
+      "omega": 0.0,
+      "scale": 0.88627826
+    },
+    {
+      "label": "w0_l0.95631468",
+      "omega": 0.0,
+      "scale": 0.95631468
+    },
+    {
+      "label": "w0_l0.96627826",
+      "omega": 0.0,
+      "scale": 0.96627826
+    },
+    {
+      "label": "w0.005_l0.75211561",
+      "omega": 0.005,
+      "scale": 0.75211561
+    },
+    {
+      "label": "w0.005_l0.83211561",
+      "omega": 0.005,
+      "scale": 0.83211561
+    },
+    {
+      "label": "w0.005_l0.90196745",
+      "omega": 0.005,
+      "scale": 0.90196745
+    },
+    {
+      "label": "w0.005_l0.91211561",
+      "omega": 0.005,
+      "scale": 0.91211561
+    },
+    {
+      "label": "w0.01_l0.69468241",
+      "omega": 0.01,
+      "scale": 0.69468241
+    },
+    {
+      "label": "w0.01_l0.77468241",
+      "omega": 0.01,
+      "scale": 0.77468241
+    },
+    {
+      "label": "w0.01_l0.84570976",
+      "omega": 0.01,
+      "scale": 0.84570976
+    },
+    {
+      "label": "w0.01_l0.85468241",
+      "omega": 0.01,
+      "scale": 0.85468241
+    },
+    {
+      "label": "w0.02_l0.56353106",
+      "omega": 0.02,
+      "scale": 0.56353106
+    },
+    {
+      "label": "w0.02_l0.64353106",
+      "omega": 0.02,
+      "scale": 0.64353106
+    },
+    {
+      "label": "w0.02_l0.72353106",
+      "omega": 0.02,
+      "scale": 0.72353106
+    },
+    {
+      "label": "w0.04_l0.23555378",
+      "omega": 0.04,
+      "scale": 0.23555378
+    },
+    {
+      "label": "w0.04_l0.31555378",
+      "omega": 0.04,
+      "scale": 0.31555378
+    },
+    {
+      "label": "w0.04_l0.39555378",
+      "omega": 0.04,
+      "scale": 0.39555378
+    }
+  ],
+  "proposals": [
+    {
+      "omega": 0.0,
+      "linearized_mae_optimum": 0.8862782592124163,
+      "guard_interval": [
+        0.9543146758779266,
+        1.0437262647074703
+      ],
+      "candidates": [
+        0.80627826,
+        0.88627826,
+        0.95631468,
+        0.96627826
+      ]
+    },
+    {
+      "omega": 0.005,
+      "linearized_mae_optimum": 0.8321156146243246,
+      "guard_interval": [
+        0.8999674500939786,
+        0.9831296146210249
+      ],
+      "candidates": [
+        0.75211561,
+        0.83211561,
+        0.90196745,
+        0.91211561
+      ]
+    },
+    {
+      "omega": 0.01,
+      "linearized_mae_optimum": 0.774682407329504,
+      "guard_interval": [
+        0.843709759720763,
+        0.8898527557987987
+      ],
+      "candidates": [
+        0.69468241,
+        0.77468241,
+        0.84570976,
+        0.85468241
+      ]
+    },
+    {
+      "omega": 0.02,
+      "linearized_mae_optimum": 0.6435310550333341,
+      "guard_interval": [
+        0.7253190640501165,
+        0.6904015537213769
+      ],
+      "candidates": [
+        0.56353106,
+        0.64353106,
+        0.72353106
+      ]
+    },
+    {
+      "omega": 0.04,
+      "linearized_mae_optimum": 0.3155537762744226,
+      "guard_interval": [
+        0.46409414585463116,
+        0.23425846316275048
+      ],
+      "candidates": [
+        0.23555378,
+        0.31555378,
+        0.39555378
+      ]
+    }
+  ],
+  "formula": "gammaK=gammaOhno*(lambda*aGS+(1-lambda*aGS)*erf(omega/gammaOhno))",
+  "selection": "Per-omega minimum molecule-weighted training MAE after full rediagonalization; full target coverage required. Also retain best profile satisfying all training accurate-state guards.",
+  "note": "Training-only selection on reused QUEST data; external set reused, not a fresh blind test; no production changes",
+  "source_sha256": "55330c17db23161412f4117543194053a3379644c7d9826e7fda38314b6106e2"
+}

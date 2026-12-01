@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.sati.optical_request.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "spectroscopy",
+    "initial",
+    "final",
+    "electronic_gap_cm",
+    "properties"
+  ],
+  "properties": {
+    "schema": {
+      "const": "matrix.sati.optical_request.v1"
+    },
+    "spectroscopy": {
+      "enum": [
+        "ECD",
+        "CPL",
+        "MCD",
+        "TPA",
+        "TPCD"
+      ]
+    },
+    "initial": {
+      "type": "object"
+    },
+    "final": {
+      "type": "object"
+    },
+    "electronic_gap_cm": {
+      "type": "number"
+    },
+    "pes_model": {
+      "enum": [
+        "local",
+        "AH",
+        "AS",
+        "ASF",
+        "VH",
+        "VG",
+        "VGF",
+        "gVH"
+      ]
+    },
+    "reference_state": {
+      "enum": [
+        "initial",
+        "final"
+      ]
+    },
+    "properties": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "value"
+        ],
+        "properties": {
+          "value": {
+            "type": [
+              "array",
+              "object"
+            ]
+          },
+          "gradient_esalc": {
+            "type": [
+              "array",
+              "object"
+            ]
+          },
+          "reference_esalc": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "controls": {
+      "type": "object"
+    },
+    "response": {
+      "type": "object"
+    }
+  }
+}

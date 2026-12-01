@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.literature_validation_result.v1",
+  "title": "LOCK literature validation result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "molecule", "electronic_state", "reference", "fixture", "calculation", "comparisons", "metrics", "acceptance", "passed"],
+  "properties": {
+    "schema": {"const": "matrix.lock.literature_validation_result.v1"},
+    "molecule": {"type": "string"},
+    "electronic_state": {"type": "string"},
+    "reference": {"type": "object"},
+    "fixture": {"type": "string"},
+    "calculation": {
+      "type": "object",
+      "required": ["method", "fitted_by_lock", "assembly_backends", "diagonalizer_backends", "maximum_hermiticity_error_MHz", "maximum_scaled_residual"]
+    },
+    "comparisons": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["lower", "upper", "observed_MHz", "uncertainty_MHz", "calculated_MHz", "calculated_minus_observed_MHz", "relative_intensity"],
+        "properties": {
+          "lower": {"type": "object"},
+          "upper": {"type": "object"},
+          "observed_MHz": {"type": "number"},
+          "uncertainty_MHz": {"type": "number", "minimum": 0},
+          "calculated_MHz": {"type": "number"},
+          "calculated_minus_observed_MHz": {"type": "number"},
+          "relative_intensity": {"type": "number", "minimum": 0, "maximum": 100}
+        }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "required": ["line_count", "rms_residual_MHz", "maximum_absolute_residual_MHz"],
+      "properties": {
+        "line_count": {"type": "integer", "minimum": 1},
+        "rms_residual_MHz": {"type": "number", "minimum": 0},
+        "maximum_absolute_residual_MHz": {"type": "number", "minimum": 0}
+      }
+    },
+    "acceptance": {"type": "object"},
+    "passed": {"type": "boolean"}
+  }
+}

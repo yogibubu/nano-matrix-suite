@@ -1,0 +1,48 @@
+{
+  "schema": "matrix.seraph.camphor_water.experimental_targets.v1",
+  "citation": {
+    "authors": [
+      "Cristobal Perez",
+      "Anna Krin",
+      "Amanda L. Steber",
+      "Juan C. Lopez",
+      "Zbigniew Kisiel",
+      "Melanie Schnell"
+    ],
+    "title": "Wetting Camphor: Multi-Isotopic Substitution Identifies the Complementary Roles of Hydrogen Bonding and Dispersive Forces",
+    "journal": "Journal of Physical Chemistry Letters",
+    "year": 2016,
+    "volume": 7,
+    "pages": "154-160",
+    "doi": "10.1021/acs.jpclett.5b02541"
+  },
+  "experiment": {
+    "method": "chirped-pulse Fourier-transform microwave spectroscopy",
+    "frequency_range_ghz": [2.0, 8.0],
+    "observed_complexes": {
+      "1": ["1w(I)", "1w(II)"],
+      "2": ["2w(I)", "2w(II)"],
+      "3": ["3w"]
+    }
+  },
+  "ground_state_rotational_constants_mhz": {
+    "1w(I)": {"A": 1344.654, "B": 662.98812, "C": 637.90564},
+    "1w(II)": {"A": 1339.83, "B": 689.03465, "C": 672.95812},
+    "2w(I)": {"A": 1065.040, "B": 514.70479, "C": 472.43647},
+    "2w(II)": {"A": 1134.2098, "B": 528.38221, "C": 477.44192},
+    "3w": {"A": 893.24443, "B": 401.10981, "C": 356.27688}
+  },
+  "validation_geometries": {
+    "1w(I)": {"file": "reference_1w_I_r0.xyz", "si_table": "S32"},
+    "1w(II)": {"file": "reference_1w_II_r0.xyz", "si_table": "S33"},
+    "2w(I)": {"file": "reference_2w_I_r0.xyz", "si_table": "S34"},
+    "2w(II)": {"file": "reference_2w_II_r0.xyz", "si_table": "S35"},
+    "3w": {"file": "reference_3w_r0.xyz", "si_table": "S36"}
+  },
+  "scope": {
+    "references_used_for_generation": false,
+    "model": "gas-phase cluster",
+    "continuum": false,
+    "first_shell_constraints": false
+  }
+}

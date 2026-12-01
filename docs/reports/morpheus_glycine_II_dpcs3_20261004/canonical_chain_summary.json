@@ -1,0 +1,68 @@
+{
+  "link": {
+    "converged": true,
+    "iterations": 13,
+    "max_pairwise_distance_change_from_fchk_A": 0.22192584103609914,
+    "native_charge_model": "GFN2-SCC",
+    "status": "converged_gaussian"
+  },
+  "morpheus": {
+    "n_optimized_parameters": 19,
+    "rank": 19,
+    "rotational_rms_MHz": 0.2491148117144606,
+    "safety": {
+      "accepted": null,
+      "condition_limit": 100000000.0,
+      "condition_number": 14122.338015443846,
+      "full_rank": true,
+      "limit_A": null,
+      "max_atom_displacement_A": 0.06585027375465016,
+      "policy": "parameter_review_required",
+      "reliable": false,
+      "rms_atom_displacement_A": 0.04188510052179416,
+      "stationary_point": "minimum"
+    }
+  },
+  "protocol_library_sha256": "39359cc5c321c7ddf5d02bb78e33e0980472718cb18740b73bae1bcc441784b9",
+  "protocols": [
+    {
+      "id": "switch-source-normalization.v1",
+      "sha256": "4ea936b90993ce62bb927ebe300543c721fa898e9bf5e809e2b9a7df494bf5ff"
+    },
+    {
+      "id": "oracle-perception.v1",
+      "sha256": "c324fc43a3f16535a498b13b32578d259dd9d61a9e37eb08939ad54c43644383"
+    },
+    {
+      "id": "sonic-soop-default.v1",
+      "sha256": "c01c11ee12f0e00c68aa0164ae042359a558ca88c7351461598249f5f3a03b8f"
+    },
+    {
+      "id": "link-minimum-optimization.v1",
+      "sha256": "007cfa84c42a8edf34cbf9a41f901507d558806dd5507d853bfa92017e58f9ca"
+    },
+    {
+      "id": "apoc-electronic-analysis.v1",
+      "sha256": "ab14ad0dcca9efadb7a6a94042742aa5dbfda1b79040d9c84b3658c745a1d4fd"
+    },
+    {
+      "id": "trinity-harmonic-field.v1",
+      "sha256": "793acb38e0a1d604d9b9f1e6bd62ba1de02631dd42b7e0e70bc9f8ea709b6358"
+    },
+    {
+      "id": "morpheus-msr-cached-refinement.v1",
+      "sha256": "6dc69eb872e11baa3d871c91162c2df961c3bd563030a17f57f06c782d52f9c4"
+    }
+  ],
+  "schema": "matrix.keymaker.glycine_II_cached_msr_chain_summary.v1",
+  "scientific_status": "REVIEW_REQUIRED",
+  "source_hessian": "/example/compute-workspace/glycine/gly_II.fchk",
+  "source_hessian_sha256": "2457873af12cbf5dc8583952bce548b72f88efd4889909640648122e248afe29",
+  "source_host": "oracle.example.invalid",
+  "source_msr_sha256": "a26e8e0eb2b0c8ed6c6ab8577c57da1f9ff1065dbb288b4d833b5b066dda984d",
+  "trinity_harmonic": {
+    "primitive_rank": 24,
+    "roundtrip_max_abs_hartree_per_bohr2": 1.0547118733938987e-15,
+    "vibrational_rank": 24
+  }
+}

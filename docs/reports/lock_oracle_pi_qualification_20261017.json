@@ -1,0 +1,63 @@
+{
+  "schema": "matrix.lock.oracle_pi_qualification.v1",
+  "date": "2026-10-17",
+  "model": "synthetic rigid methyl rotor with planar OH frame; not a fit or measured spectrum",
+  "group_order": 6,
+  "grid_points": 15,
+  "levels_by_J": {
+    "0": 15,
+    "1": 45,
+    "2": 75
+  },
+  "max_energy_difference_MHz_by_J": {
+    "0": 4.470348358154297e-08,
+    "1": 1.043081283569336e-07,
+    "2": 6.705522537231445e-08
+  },
+  "normalized_max_energy_difference_by_J": {
+    "0": 1.0793105044895617e-15,
+    "1": 2.020431926383625e-15,
+    "2": 1.0610994626028453e-15
+  },
+  "max_geometry_rmsd_angstrom": 6.135748225049919e-16,
+  "max_frame_covariance_matrix_error": 4.001167400992542e-15,
+  "regressions": {
+    "passed": 83,
+    "new_cases": 12,
+    "existing_cases": 71,
+    "source_tree": "nano-MATRIX-lock-rovib-v01/packages/*/src",
+    "test_files": [
+      "tests/test_matrix_oracle_pi_lock.py",
+      "tests/test_matrix_trinity_oracle_lock_symmetry.py",
+      "tests/test_matrix_lock.py",
+      "tests/test_matrix_lock_g36_rovib.py",
+      "tests/test_matrix_trinity.py",
+      "tests/test_matrix_oracle.py"
+    ],
+    "result": "83 passed in 3.13s"
+  },
+  "validated_scope": [
+    "automatic ORACLE import and portable contract",
+    "C3 complex characters",
+    "two-top 36-element closure and irreducible dimensions",
+    "isotopic symmetry breaking",
+    "six rotational conventions and Cartesian tensor covariance",
+    "coordinate-dependent frame covariance",
+    "closed contraction and rejection of nonclosed contractions/grids",
+    "production spectrum equality and self-contained workflow",
+    "automatic SMITH coordinates with shuffled scan rows",
+    "noninvariant Hamiltonian rejection"
+  ],
+  "source_sha256": {
+    "packages/matrix-chem/src/matrix_chem/permutation_inversion.py": "0b1333179246358dbe6732c48f2aa7d37742bf304f5713bd575c481d4ac4daab",
+    "packages/matrix-chem/src/matrix_chem/permutation_inversion_grid.py": "f106787b0e658e94b510753254ceeaa6b38095109d5a91b9ff54b09eca835aa0",
+    "packages/matrix-rovib/src/matrix_rovib/pi_symmetry.py": "da31bee7b08bf869ee934a661f36b42f3b325577d135809aa568cc41f37d67ee",
+    "packages/matrix-rovib/src/matrix_rovib/lam_rotation.py": "06be5c2bf583613ee07c3eafee5041b708a8c4b1dfaaa51e4fc707a28a7a2da8",
+    "tests/test_matrix_oracle_pi_lock.py": "ce3e54918e02b1f5208754b01c183a942090e747c4cc41e20c5074120993db6d",
+    "packages/matrix-trinity/src/matrix_trinity/lock_handoff.py": "a9c1a59588811e35b59e14e528520e65e0d7621ccea6174091d370ed9a84c557",
+    "packages/matrix-trinity/src/matrix_trinity/lock_workflow.py": "81ab66c3d9c27ed60bcb285a800483124c7b59dd461097bdece5762e36f1ad9e",
+    "packages/matrix-dvr/src/matrix_dvr/lam_metric.py": "4a5761fb6411fe518288ca820567782a61cbd4c76b435a2e753a2ba3666c8193",
+    "packages/matrix-rovib/src/matrix_rovib/rovibrational_symmetry.py": "6bef3defd5d0ddb14591ae12b22210c9f88f89abe049221ffd8cf43a5f0a0839",
+    "packages/matrix-rovib/src/matrix_rovib/molecular_symmetry.py": "cf2eec1a0c0ad9abdfd114f9d86eeda4e6500a5efb87c24dd2a4ae6c6adba9a6"
+  }
+}

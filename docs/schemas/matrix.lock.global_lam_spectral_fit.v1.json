@@ -1,0 +1,289 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.global_lam_spectral_fit.v1",
+  "type": "object",
+  "required": [
+    "schema",
+    "datasets",
+    "variables"
+  ],
+  "properties": {
+    "schema": {
+      "const": "matrix.lock.global_lam_spectral_fit.v1"
+    },
+    "systems": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "surface"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "surface": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "datasets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "system",
+          "request"
+        ],
+        "properties": {
+          "system": {
+            "type": "string"
+          },
+          "request": {
+            "$ref": "matrix.lock.lam_spectral_fit.v1"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "rotational_observables": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "system"
+        ],
+        "properties": {
+          "system": {
+            "type": "string"
+          },
+          "lam_state": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "active_states": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "include_gap_MHz": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "variables": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "initial",
+          "targets"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "initial": {
+            "type": "number"
+          },
+          "scale": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "lower": {
+            "type": "number"
+          },
+          "upper": {
+            "type": "number"
+          },
+          "prior": {
+            "$ref": "#/$defs/gaussian"
+          },
+          "targets": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "system",
+                "path"
+              ],
+              "properties": {
+                "system": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "factor": {
+                  "type": "number",
+                  "not": {
+                    "const": 0
+                  }
+                },
+                "offset": {
+                  "type": "number"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "predicates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "value",
+          "sigma"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "value": {
+            "type": "number"
+          },
+          "sigma": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "covariance_MHz2": {
+      "$ref": "#/$defs/covariance"
+    },
+    "predicate_covariance": {
+      "$ref": "#/$defs/covariance"
+    },
+    "prior_covariance": {
+      "$ref": "#/$defs/covariance"
+    },
+    "options": {
+      "type": "object",
+      "properties": {
+        "max_nfev": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "workers": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "dataset_workers": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "memory_budget_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "checkpoint_path": {
+          "type": "string"
+        },
+        "resume_checkpoint": {
+          "type": "string"
+        },
+        "loss": {
+          "const": "linear"
+        },
+        "convergence": {
+          "type": "object",
+          "properties": {
+            "joint_tolerance": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "line_tolerance": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "rank_rcond": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "exclusiveMaximum": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        "basis_convergence": {
+          "type": "object"
+        },
+        "initial_trust_radius": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "initial_damping": {
+          "type": "number",
+          "minimum": 0
+        },
+        "workspace_checkpoint_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "resume_workspace": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "uncertainty_budget": {
+      "type": "object"
+    },
+    "structured_discrepancy": {
+      "type": "object"
+    },
+    "qc_acquisition": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "gaussian": {
+      "type": "object",
+      "required": [
+        "value",
+        "sigma"
+      ],
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "sigma": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "covariance": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        }
+      }
+    }
+  }
+}

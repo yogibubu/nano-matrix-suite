@@ -1,0 +1,215 @@
+{
+  "schema": "matrix.localized_gfn2_true_eri_equilibria_h2_fit.v1",
+  "fit_data": "docs/reports/localized_gfn2_lcb26_bond_fit_data_20261003.json",
+  "fit_data_sha256": "b69b4c35b75a9c92cb5425ec80660a310615f427d933a7f2e16019962486517b",
+  "eri_data": "docs/reports/localized_gfn2_lcb26_true_bond_eri_audit_20261003.json",
+  "eri_data_sha256": "dc5e07e502d666d536f41eeeb2ec51ffcc09ffb23742189da9cb2061c815156c",
+  "initial_fit": "docs/reports/localized_gfn2_lcb26_true_eri_atomic_tilt_fit_20261003.json",
+  "initial_fit_sha256": "a825f7a28f0d619413b43802098a2b3ec28ab362d72a5db5ec90cfde860739f1",
+  "reproduce_fit_command": "PYTHONPATH=packages/matrix-fragment-ndo/src python benchmarks/localized_gfn2_lcb26/fit_intrabond_true_eri_equilibria.py --h2-anchor",
+  "coefficient_names": [
+    "scale_H",
+    "scale_C",
+    "scale_N",
+    "scale_O",
+    "radial_tilt_H_per_bohr",
+    "radial_tilt_C_per_bohr",
+    "radial_tilt_N_per_bohr",
+    "radial_tilt_O_per_bohr",
+    "log_curvature_shift_per_bohr2"
+  ],
+  "parameters": {
+    "scale_H": 0.8277373928864296,
+    "scale_C": 0.2873989376508168,
+    "scale_N": 0.29134699249396406,
+    "scale_O": 1.8322846259854222,
+    "radial_tilt_H_per_bohr": -1.2164294974665038,
+    "radial_tilt_C_per_bohr": -0.48398581795330997,
+    "radial_tilt_N_per_bohr": -0.685807820674157,
+    "radial_tilt_O_per_bohr": -0.7590941027521437,
+    "log_curvature_shift_per_bohr2": -1.4276152249773366
+  },
+  "adjustable_parameters": 9,
+  "fixed_gap_log_slope_per_bohr": -1.2,
+  "objective": {
+    "optimized_training_bond_scale_angstrom": 0.005,
+    "reference_geometry_frequency_scale_cm1": 50.0,
+    "reference_geometry_frequency_weight": 0.5,
+    "indexed_training_gradient_weight": 0.25,
+    "indexed_training_gradient_scale_hartree_per_bohr": 0.005,
+    "regularization_coefficient": 0.03,
+    "train_cases": 11,
+    "train_bonds": 60,
+    "h2_training_bonds": 1,
+    "train_modes": 142,
+    "indexed_cases": 315
+  },
+  "optimizer": {
+    "success": true,
+    "message": "`xtol` termination condition is satisfied.",
+    "evaluations": 18,
+    "objective_calls": 99,
+    "cost": 0.9681977696300207
+  },
+  "initial_training": {
+    "pooled_bond_mae_angstrom": 0.0035168967080173546,
+    "pooled_reference_geometry_frequency_mae_cm1": 55.707178562658484,
+    "all_converged": true,
+    "cases": [
+      {
+        "id": "LCB26:harmonic:water",
+        "converged": true,
+        "bond_mae_angstrom": 0.003518661486514696,
+        "reference_geometry_frequency_mae_cm1": 66.58785252936006
+      },
+      {
+        "id": "LCB26:harmonic:ammonia",
+        "converged": true,
+        "bond_mae_angstrom": 0.0017745138553058037,
+        "reference_geometry_frequency_mae_cm1": 88.11645341247072
+      },
+      {
+        "id": "LCB26:harmonic:methane",
+        "converged": true,
+        "bond_mae_angstrom": 0.000917220723597123,
+        "reference_geometry_frequency_mae_cm1": 78.91914664090493
+      },
+      {
+        "id": "LCB26:harmonic:acetylene",
+        "converged": true,
+        "bond_mae_angstrom": 0.013356435440352588,
+        "reference_geometry_frequency_mae_cm1": 77.87426762178929
+      },
+      {
+        "id": "LCB26:harmonic:ethene",
+        "converged": true,
+        "bond_mae_angstrom": 0.004863466611265244,
+        "reference_geometry_frequency_mae_cm1": 46.61962033765681
+      },
+      {
+        "id": "LCB26:harmonic:ethane",
+        "converged": true,
+        "bond_mae_angstrom": 0.002163222407805706,
+        "reference_geometry_frequency_mae_cm1": 63.26459490769503
+      },
+      {
+        "id": "LCB26:harmonic:formaldehyde",
+        "converged": true,
+        "bond_mae_angstrom": 0.003810760055553697,
+        "reference_geometry_frequency_mae_cm1": 74.19317730788457
+      },
+      {
+        "id": "LCB26:harmonic:formamide",
+        "converged": true,
+        "bond_mae_angstrom": 0.002480178305030245,
+        "reference_geometry_frequency_mae_cm1": 66.21449156284831
+      },
+      {
+        "id": "LCB26:harmonic:acetic_acid",
+        "converged": true,
+        "bond_mae_angstrom": 0.0033949406015548267,
+        "reference_geometry_frequency_mae_cm1": 62.598827852732015
+      },
+      {
+        "id": "LCB26:harmonic:furan",
+        "converged": true,
+        "bond_mae_angstrom": 0.0038474742160793016,
+        "reference_geometry_frequency_mae_cm1": 27.69985629850545
+      },
+      {
+        "id": "LCB26:harmonic:benzene",
+        "converged": true,
+        "bond_mae_angstrom": 0.002769152914022688,
+        "reference_geometry_frequency_mae_cm1": 42.671929536808726
+      }
+    ]
+  },
+  "fitted_training": {
+    "pooled_bond_mae_angstrom": 0.003366874453181677,
+    "pooled_reference_geometry_frequency_mae_cm1": 47.100733859072264,
+    "all_converged": true,
+    "cases": [
+      {
+        "id": "LCB26:harmonic:water",
+        "converged": true,
+        "bond_mae_angstrom": 0.00099576177884092,
+        "reference_geometry_frequency_mae_cm1": 73.59914131626662
+      },
+      {
+        "id": "LCB26:harmonic:ammonia",
+        "converged": true,
+        "bond_mae_angstrom": 0.0025471311795242832,
+        "reference_geometry_frequency_mae_cm1": 71.35056649944313
+      },
+      {
+        "id": "LCB26:harmonic:methane",
+        "converged": true,
+        "bond_mae_angstrom": 0.0006622972651665338,
+        "reference_geometry_frequency_mae_cm1": 49.660674023243345
+      },
+      {
+        "id": "LCB26:harmonic:acetylene",
+        "converged": true,
+        "bond_mae_angstrom": 0.013062714088016255,
+        "reference_geometry_frequency_mae_cm1": 87.7850394712275
+      },
+      {
+        "id": "LCB26:harmonic:ethene",
+        "converged": true,
+        "bond_mae_angstrom": 0.004342200906674298,
+        "reference_geometry_frequency_mae_cm1": 39.201845359452165
+      },
+      {
+        "id": "LCB26:harmonic:ethane",
+        "converged": true,
+        "bond_mae_angstrom": 0.0022825155268541802,
+        "reference_geometry_frequency_mae_cm1": 38.63888320287785
+      },
+      {
+        "id": "LCB26:harmonic:formaldehyde",
+        "converged": true,
+        "bond_mae_angstrom": 0.0041439119943982305,
+        "reference_geometry_frequency_mae_cm1": 66.36722402693242
+      },
+      {
+        "id": "LCB26:harmonic:formamide",
+        "converged": true,
+        "bond_mae_angstrom": 0.0031889367615228537,
+        "reference_geometry_frequency_mae_cm1": 67.73333218921225
+      },
+      {
+        "id": "LCB26:harmonic:acetic_acid",
+        "converged": true,
+        "bond_mae_angstrom": 0.0031545731488908935,
+        "reference_geometry_frequency_mae_cm1": 52.40935683888368
+      },
+      {
+        "id": "LCB26:harmonic:furan",
+        "converged": true,
+        "bond_mae_angstrom": 0.0029772413422119014,
+        "reference_geometry_frequency_mae_cm1": 28.60985935509272
+      },
+      {
+        "id": "LCB26:harmonic:benzene",
+        "converged": true,
+        "bond_mae_angstrom": 0.0029666668029689944,
+        "reference_geometry_frequency_mae_cm1": 35.22870668602659
+      }
+    ]
+  },
+  "h2_reference": {
+    "method": "MP2/def2-TZVP",
+    "equilibrium_angstrom": 0.7375312908391843,
+    "electronic_energy_hartree": -1.1602986929603722,
+    "optimized_initial_angstrom": 0.7491074414450387,
+    "optimized_fitted_angstrom": 0.7437736423522961
+  },
+  "selection_status": "experimental: H2 transfer improves and LCB26 geometry/frequencies improve versus atomic Morse; not promoted",
+  "optimized_geometry_validation": "docs/reports/localized_gfn2_lcb26_optimized_validation_true_eri_equilibria_h2_20261003.json",
+  "optimized_force_constant_validation": "docs/reports/localized_gfn2_lcb26_true_eri_equilibria_h2_force_constants_20261003.json",
+  "validation_warning": "Validation and external cases were excluded from the fit objective but had been consulted during earlier model development; these results are exploratory rather than blind.",
+  "limitations": [
+    "Training frequencies use analytic Hessians at MP2 reference geometries; held-out validation must recompute Hessians at optimized geometries.",
+    "Exact ERIs anchor the reference geometry, while the radial continuation and gap response remain approximate."
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "matrix.lock.ram_overlap_refinement_decision.v1",
+  "policy": "Run an exact expensive iteration only after overlap tracking gives a material CH3SH reduction or the complete 2-methylfuran fit exceeds the resolution of the public BELGI frequencies.",
+  "decisions": {
+    "CH3SH": {
+      "overlap_rms_reduction_MHz": 4.569716859997852e-05,
+      "minimum_material_reduction_MHz": 0.001,
+      "launch_refinement": false,
+      "reason": "overlap changes the difficult-window RMS below the material gate"
+    },
+    "2-methylfuran": {
+      "local_overlap_rms_reduction_MHz": 0.06716648043890716,
+      "global_LOCK_minus_BELGI_rms_MHz": 0.00046756085113383946,
+      "public_frequency_resolution_gate_MHz": 0.0005,
+      "launch_refinement": false,
+      "reason": "the accepted global ladder fit already meets the 0.5 kHz gate"
+    }
+  },
+  "launched_refinement_count": 0,
+  "passed": true
+}

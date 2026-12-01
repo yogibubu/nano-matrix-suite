@@ -1,0 +1,249 @@
+{
+  "schema": "matrix.lock.qm_seed.v1",
+  "method": "QM tensor/Fourier model plus MP2 quartic constants",
+  "parameters": [
+    {
+      "name": "R.0.scale",
+      "path": "R.0.scale",
+      "value": 1.0,
+      "sigma": 0.03,
+      "scale": 0.03,
+      "lower": 0.8,
+      "upper": 1.2,
+      "use_as_prior": false
+    },
+    {
+      "name": "R.1.scale",
+      "path": "R.1.scale",
+      "value": 1.0,
+      "sigma": 0.03,
+      "scale": 0.03,
+      "lower": 0.8,
+      "upper": 1.2,
+      "use_as_prior": false
+    },
+    {
+      "name": "R.2.scale",
+      "path": "R.2.scale",
+      "value": 1.0,
+      "sigma": 0.03,
+      "scale": 0.03,
+      "lower": 0.8,
+      "upper": 1.2,
+      "use_as_prior": false
+    },
+    {
+      "name": "F.scale",
+      "path": "F.scale",
+      "value": 1.0,
+      "sigma": 0.05,
+      "scale": 0.05,
+      "lower": 0.5,
+      "upper": 1.5,
+      "use_as_prior": false
+    },
+    {
+      "name": "rho.0.scale",
+      "path": "rho.0.scale",
+      "value": 1.0,
+      "sigma": 0.1,
+      "scale": 0.1,
+      "lower": 0.5,
+      "upper": 1.5,
+      "use_as_prior": false
+    },
+    {
+      "name": "rho.1.scale",
+      "path": "rho.1.scale",
+      "value": 1.0,
+      "sigma": 0.1,
+      "scale": 0.1,
+      "lower": 0.5,
+      "upper": 1.5,
+      "use_as_prior": false
+    },
+    {
+      "name": "rho.2.scale",
+      "path": "rho.2.scale",
+      "value": 1.0,
+      "sigma": 0.1,
+      "scale": 0.1,
+      "lower": 0.5,
+      "upper": 1.5,
+      "use_as_prior": false
+    },
+    {
+      "name": "potential.0.scale",
+      "path": "potential.0.scale",
+      "value": 1.0,
+      "sigma": 0.2,
+      "scale": 0.2,
+      "lower": -5,
+      "upper": 5,
+      "use_as_prior": false
+    },
+    {
+      "name": "potential.1.scale",
+      "path": "potential.1.scale",
+      "value": 1.0,
+      "sigma": 0.2,
+      "scale": 0.2,
+      "lower": -5,
+      "upper": 5,
+      "use_as_prior": false
+    },
+    {
+      "name": "potential.2.scale",
+      "path": "potential.2.scale",
+      "value": 1.0,
+      "sigma": 0.2,
+      "scale": 0.2,
+      "lower": -5,
+      "upper": 5,
+      "use_as_prior": false
+    },
+    {
+      "name": "quartic.0.scale",
+      "path": "quartic.0.scale",
+      "value": 1.0,
+      "sigma": 1.0,
+      "scale": 1.0,
+      "lower": -100,
+      "upper": 100,
+      "use_as_prior": false
+    },
+    {
+      "name": "quartic.1.scale",
+      "path": "quartic.1.scale",
+      "value": 1.0,
+      "sigma": 1.0,
+      "scale": 1.0,
+      "lower": -100,
+      "upper": 100,
+      "use_as_prior": false
+    },
+    {
+      "name": "quartic.2.scale",
+      "path": "quartic.2.scale",
+      "value": 1.0,
+      "sigma": 1.0,
+      "scale": 1.0,
+      "lower": -100,
+      "upper": 100,
+      "use_as_prior": false
+    },
+    {
+      "name": "quartic.3.scale",
+      "path": "quartic.3.scale",
+      "value": 1.0,
+      "sigma": 1.0,
+      "scale": 1.0,
+      "lower": -100,
+      "upper": 100,
+      "use_as_prior": false
+    },
+    {
+      "name": "quartic.4.scale",
+      "path": "quartic.4.scale",
+      "value": 1.0,
+      "sigma": 1.0,
+      "scale": 1.0,
+      "lower": -100,
+      "upper": 100,
+      "use_as_prior": false
+    }
+  ],
+  "predicates": [
+    {
+      "name": "R.0.scale",
+      "path_pattern": "R.0.scale",
+      "sigma": 0.03,
+      "source": "B3LYP QM rotational metric; 3% modeling width"
+    },
+    {
+      "name": "R.1.scale",
+      "path_pattern": "R.1.scale",
+      "sigma": 0.03,
+      "source": "B3LYP QM rotational metric; 3% modeling width"
+    },
+    {
+      "name": "R.2.scale",
+      "path_pattern": "R.2.scale",
+      "sigma": 0.03,
+      "source": "B3LYP QM rotational metric; 3% modeling width"
+    },
+    {
+      "name": "F.scale",
+      "path_pattern": "F.scale",
+      "sigma": 0.05,
+      "source": "B3LYP QM internal metric; 5% modeling width"
+    },
+    {
+      "name": "rho.0.scale",
+      "path_pattern": "rho.0.scale",
+      "sigma": 0.1,
+      "source": "B3LYP QM rotation-LAM coupling; 10% modeling width"
+    },
+    {
+      "name": "rho.1.scale",
+      "path_pattern": "rho.1.scale",
+      "sigma": 0.1,
+      "source": "B3LYP QM rotation-LAM coupling; 10% modeling width"
+    },
+    {
+      "name": "rho.2.scale",
+      "path_pattern": "rho.2.scale",
+      "sigma": 0.1,
+      "source": "B3LYP QM rotation-LAM coupling; 10% modeling width"
+    },
+    {
+      "name": "potential.0.scale",
+      "path_pattern": "potential.0.scale",
+      "sigma": 0.2,
+      "source": "identifiable invariant QM Fourier field; 20% modeling width; no V6 prior"
+    },
+    {
+      "name": "potential.1.scale",
+      "path_pattern": "potential.1.scale",
+      "sigma": 0.2,
+      "source": "identifiable invariant QM Fourier field; 20% modeling width; no V6 prior"
+    },
+    {
+      "name": "potential.2.scale",
+      "path_pattern": "potential.2.scale",
+      "sigma": 0.2,
+      "source": "identifiable invariant QM Fourier field; 20% modeling width; no V6 prior"
+    },
+    {
+      "name": "quartic.0.scale",
+      "path_pattern": "quartic.0.scale",
+      "sigma": 1.0,
+      "source": "MP2 primary Table S6(a) calculated quartic; 100% modeling width"
+    },
+    {
+      "name": "quartic.1.scale",
+      "path_pattern": "quartic.1.scale",
+      "sigma": 1.0,
+      "source": "MP2 primary Table S6(a) calculated quartic; 100% modeling width"
+    },
+    {
+      "name": "quartic.2.scale",
+      "path_pattern": "quartic.2.scale",
+      "sigma": 1.0,
+      "source": "MP2 primary Table S6(a) calculated quartic; 100% modeling width"
+    },
+    {
+      "name": "quartic.3.scale",
+      "path_pattern": "quartic.3.scale",
+      "sigma": 1.0,
+      "source": "MP2 primary Table S6(a) calculated quartic; 100% modeling width"
+    },
+    {
+      "name": "quartic.4.scale",
+      "path_pattern": "quartic.4.scale",
+      "sigma": 1.0,
+      "source": "MP2 primary Table S6(a) calculated quartic; 100% modeling width"
+    }
+  ],
+  "uncertainty_policy": "These relative predicate widths are declared model-discrepancy assumptions, not calibrated ab initio uncertainties; fitted measurement values do not set their centers or widths."
+}

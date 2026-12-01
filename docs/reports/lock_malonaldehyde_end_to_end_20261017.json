@@ -1,0 +1,155 @@
+{
+  "schema": "matrix.lock.malonaldehyde_end_to_end.v2",
+  "system": "malonaldehyde proton transfer",
+  "source_pes": {
+    "url": "https://github.com/christophevaillant/pimd-tunneling/blob/master/pes_malonaldehyde.f90",
+    "sha256": "b3e48e09cb38e2f93b8170d9a5b0215b35da3d5190c00706f8737fb147207907",
+    "reference_doi": "10.1063/1.4897486"
+  },
+  "reproduction": {
+    "compile": "gfortran -O2 -fPIC -shared <pes_malonaldehyde.f90> <pes_eval_c.f90> -o <libmalonaldehyde_pes>",
+    "qualify": "python examples/lock/malonaldehyde_pes/qualify_multichannel.py <high_level_reference> <libmalonaldehyde_pes> --output examples/lock/malonaldehyde_pes/multichannel_qualification.json --model-output examples/lock/malonaldehyde_pes/multichannel_effective_model.npz --dms examples/lock/malonaldehyde_pes/malonaldehyde_dms.npz",
+    "validate": "python tools/validation/validate_lock_malonaldehyde_end_to_end.py --regenerated-model <regenerated_model.npz> --out docs/reports/lock_malonaldehyde_end_to_end_20261017.json --check"
+  },
+  "checks": {
+    "general_lam_surface_exact": true,
+    "oracle_point_group_found": true,
+    "smith_coordinates_automatic": true,
+    "dvr_source_levels_reproduced": true,
+    "constant_metric_reassembly_reproduced": true,
+    "bowman_qim_is_production_coordinate": true,
+    "smith_qim_coordinate_is_automatic": true,
+    "oracle_symmetry_action_carried_by_qim": true,
+    "qim_rebuilt_for_deuterated_isotopologue": true,
+    "production_uses_constant_mass_without_vam": true,
+    "production_qim_gap_reproduced": true,
+    "induced_metric_kept_as_diagnostic": true,
+    "automatic_hierarchy_reproduced": true,
+    "automatic_hierarchy_selects_octic_RAS8": true,
+    "selected_fit_converged": true,
+    "outer_local_metric_separable": true,
+    "dms_validation_below_0p005_D": true,
+    "dms_pi_covariant": true,
+    "contracted_dipole_hermitian": true,
+    "physical_catalog_reproduced": true,
+    "catalog_uses_qim_production_model": true,
+    "qm_to_fit_gap_refinement_recorded": true,
+    "regenerated_model_byte_identical": true
+  },
+  "selection": {
+    "schema": "matrix.lock.local_channel_hierarchy.v1",
+    "selection_uses_training_rms": false,
+    "minimum_prospective_improvement": 0.02,
+    "maximum_holdout_degradation": 0.25,
+    "candidates": [
+      {
+        "label": "sextic+RAS8",
+        "parameter_count": 40,
+        "data_rank": 40,
+        "augmented_rank": 40,
+        "data_rank_deficiency": 0,
+        "predicate_regularized_direction_count": 0,
+        "unresolved_direction_count": 0,
+        "eligible": true,
+        "training_rms_MHz": 0.16031192660198706,
+        "holdout_rms_MHz": 0.14811690896472518,
+        "prospective_rms_MHz": 1.6997034738622379,
+        "validation_status": "accepted_then_superseded"
+      },
+      {
+        "label": "octic+RAS6",
+        "parameter_count": 56,
+        "data_rank": 55,
+        "augmented_rank": 56,
+        "data_rank_deficiency": 1,
+        "predicate_regularized_direction_count": 1,
+        "unresolved_direction_count": 0,
+        "eligible": true,
+        "training_rms_MHz": 0.05866873718387316,
+        "holdout_rms_MHz": 0.053782690906961216,
+        "prospective_rms_MHz": 1.1510611917314764,
+        "validation_status": "accepted_then_superseded"
+      },
+      {
+        "label": "octic+RAS8",
+        "parameter_count": 58,
+        "data_rank": 56,
+        "augmented_rank": 58,
+        "data_rank_deficiency": 2,
+        "predicate_regularized_direction_count": 2,
+        "unresolved_direction_count": 0,
+        "eligible": true,
+        "training_rms_MHz": 0.048010271376496494,
+        "holdout_rms_MHz": 0.06069536767061982,
+        "prospective_rms_MHz": 0.43178912628461547,
+        "validation_status": "selected"
+      }
+    ],
+    "decisions": [
+      {
+        "from": "sextic+RAS8",
+        "to": "octic+RAS6",
+        "prospective_relative_improvement": 0.32278705701770505,
+        "holdout_relative_change": -0.6368902694305494,
+        "accepted": true,
+        "classification": "predictively_necessary_promotion"
+      },
+      {
+        "from": "octic+RAS6",
+        "to": "octic+RAS8",
+        "prospective_relative_improvement": 0.6248773484969123,
+        "holdout_relative_change": 0.1285297676090036,
+        "accepted": true,
+        "classification": "predictively_necessary_promotion"
+      }
+    ],
+    "selected": "octic+RAS8",
+    "identifiability_summary": {
+      "selected_model": "octic+RAS8",
+      "parameter_count": 58,
+      "experimental_direction_count": 56,
+      "predicate_regularized_direction_count": 2,
+      "unresolved_direction_count": 0,
+      "interpretation": "model selected by holdout and prospective validation; individual parameters require the fit-level singular-projector report"
+    }
+  },
+  "artifacts": {
+    "examples/lock/malonaldehyde_pes/multichannel_qualification.json": {
+      "sha256": "64102909703bd5da1328ab15f9620c9627d882cb51ef25eeaaff0d1920253c17",
+      "bytes": 10344
+    },
+    "examples/lock/malonaldehyde_pes/multichannel_effective_model.npz": {
+      "sha256": "c9989e194148facf83622f49c912ec96bfbec705d3a22208dc2e655f94a5054e",
+      "bytes": 2790
+    },
+    "examples/lock/malonaldehyde_pes/cdms_j50_hierarchy.json": {
+      "sha256": "25b684a01ae4600303e6e67800730ed882d04fd777b39e55a72f5bc657915d5e",
+      "bytes": 2691
+    },
+    "examples/lock/malonaldehyde_pes/cdms_j50_full_fit.json": {
+      "sha256": "8dc94e9435c1b467a2ee04f52349a53c6ef924b08909eff5748c51bc89fc0f19",
+      "bytes": 1839010
+    },
+    "examples/lock/malonaldehyde_pes/cdms_j50_full_residual_analysis.json": {
+      "sha256": "04f8f76b7f31e65dc2630a5ad7bab8b098456624043fe2b3eea652775d9d3350",
+      "bytes": 33957
+    },
+    "examples/lock/malonaldehyde_pes/malonaldehyde_dms.npz": {
+      "sha256": "a54ed7ce93631e061bae5b2fb7c2c7421874ae9a4c7fd9b4469cfb8998662652",
+      "bytes": 22503
+    },
+    "examples/lock/malonaldehyde_pes/malonaldehyde_dms.json": {
+      "sha256": "193628e647d445cbf9a5417aec7e5060cb3084267c4ad55d6f26bc2232a4b5c5",
+      "bytes": 481
+    },
+    "examples/lock/malonaldehyde_pes/physical_catalog_j15.csv": {
+      "sha256": "79291eed835516c92644241b60281c9bc5682b364fc3e749989be5649655a9e0",
+      "bytes": 482420
+    },
+    "examples/lock/malonaldehyde_pes/physical_catalog_j15.json": {
+      "sha256": "89fff913e877f8b1ed998a8bd31020d76d1da89208b5a00842af619b862c5a44",
+      "bytes": 6050
+    }
+  },
+  "passed": true
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.calpgm_fit_result.v1",
+  "title": "LOCK external CALPGM fit qualification",
+  "type": "object",
+  "required": ["schema", "backend", "model", "split", "training", "validation", "engine", "native_lock_hamiltonian"],
+  "properties": {
+    "schema": {"const": "matrix.lock.calpgm_fit_result.v1"},
+    "backend": {"type": "string"},
+    "model": {"type": "object"},
+    "split": {"type": "object"},
+    "training": {"type": "object"},
+    "validation": {"type": "object"},
+    "engine": {"type": "object"},
+    "native_lock_hamiltonian": {"const": false}
+  },
+  "additionalProperties": true
+}

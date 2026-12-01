@@ -1,0 +1,79 @@
+{
+  "schema": "matrix.lock.calpgm_scaling_benchmark.v1",
+  "platform": {
+    "system": "Darwin",
+    "release": "25.5.0",
+    "machine": "arm64",
+    "python": "3.13.11",
+    "numpy": "2.3.5"
+  },
+  "workers": 4,
+  "blas_threads": 1,
+  "n_max": 18,
+  "levels_per_block": 64,
+  "matrix_free_threshold": 256,
+  "compiled_block_cache": true,
+  "rows": [
+    {
+      "F": 12,
+      "dimension": 800,
+      "retained_levels": 64,
+      "compile_seconds": 0.6052514999173582,
+      "cold_solve_seconds": 0.5518572910223156,
+      "cold_compile_and_solve_seconds": 1.1571087909396738,
+      "warm_cached_solve_seconds": 0.5544850409496576,
+      "cold_over_warm": 0.9952609182696048,
+      "compile_and_cold_over_warm": 2.0868169661672247,
+      "warm_reused_subspace": true,
+      "maximum_cold_residual_MHz": 1.214416174549175e-07,
+      "maximum_warm_residual_MHz": 1.9873989963405254e-07,
+      "maximum_cached_spectrum_error_MHz": 1.4668330550193787e-07
+    },
+    {
+      "F": 17,
+      "dimension": 1042,
+      "retained_levels": 64,
+      "compile_seconds": 0.4468572910409421,
+      "cold_solve_seconds": 0.7363042079377919,
+      "cold_compile_and_solve_seconds": 1.183161498978734,
+      "warm_cached_solve_seconds": 0.7645751249510795,
+      "cold_over_warm": 0.9630240167503534,
+      "compile_and_cold_over_warm": 1.5474757945524809,
+      "warm_reused_subspace": true,
+      "maximum_cold_residual_MHz": 3.566667766020623e-07,
+      "maximum_warm_residual_MHz": 6.0614179770826e-07,
+      "maximum_cached_spectrum_error_MHz": 2.6635825634002686e-07
+    },
+    {
+      "F": 19,
+      "dimension": 366,
+      "retained_levels": 64,
+      "compile_seconds": 0.07742058299481869,
+      "cold_solve_seconds": 0.4717902911361307,
+      "cold_compile_and_solve_seconds": 0.5492108741309494,
+      "warm_cached_solve_seconds": 0.02062100009061396,
+      "cold_over_warm": 22.87911784408919,
+      "compile_and_cold_over_warm": 26.63357120011522,
+      "warm_reused_subspace": false,
+      "maximum_cold_residual_MHz": 4.2382011342322644e-08,
+      "maximum_warm_residual_MHz": 4.2382011342322644e-08,
+      "maximum_cached_spectrum_error_MHz": 0.0
+    },
+    {
+      "F": 20,
+      "dimension": 74,
+      "retained_levels": 64,
+      "compile_seconds": 0.010576165979728103,
+      "cold_solve_seconds": 0.001747166970744729,
+      "cold_compile_and_solve_seconds": 0.012323332950472832,
+      "warm_cached_solve_seconds": 0.0015490420628339052,
+      "cold_over_warm": 1.1279015674683248,
+      "compile_and_cold_over_warm": 7.955454048760838,
+      "warm_reused_subspace": false,
+      "maximum_cold_residual_MHz": 5.440917541544342e-08,
+      "maximum_warm_residual_MHz": 5.440917541544342e-08,
+      "maximum_cached_spectrum_error_MHz": 0.0
+    }
+  ],
+  "passed": true
+}

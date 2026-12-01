@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.global_lam_spectral_fit_result.v1",
+  "type": "object",
+  "required": ["schema", "status", "success", "systems", "variables", "covariance", "local_parameters", "local_parameter_covariance", "comparisons", "metrics", "convergence", "optimizer_state"],
+  "properties": {
+    "schema": {"const": "matrix.lock.global_lam_spectral_fit_result.v1"},
+    "status": {"enum": ["converged", "rank_deficient", "failed"]},
+    "success": {"type": "boolean"},
+    "systems": {"type": "array", "items": {"type": "string"}},
+    "variables": {"type": "array"},
+    "covariance": {"type": "array"},
+    "local_parameters": {"type": "array"},
+    "local_parameter_covariance": {"type": "array"},
+    "comparisons": {"type": "array"},
+    "metrics": {"type": "object"},
+    "convergence": {"type": "object"},
+    "optimizer_state": {"type": "object"}
+  }
+}

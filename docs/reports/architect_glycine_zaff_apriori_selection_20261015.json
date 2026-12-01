@@ -1,0 +1,110 @@
+{
+  "schema": "matrix.architect.zaff.apriori_posteriori_selection.v1",
+  "date": "2026-10-15",
+  "molecule": "glycine conformer I",
+  "selection_contract": {
+    "apriori_inputs": [
+      "ORACLE covalent topology",
+      "ZAFF primitive kinds and atom supports",
+      "local harmonic scales when available",
+      "declared torsions and geminal XH families"
+    ],
+    "zaff0_without_hessian": "The same topology/type catalog is built with the harmonic-scale filter disabled.",
+    "excluded_apriori_inputs": [
+      "cubic derivatives",
+      "quartic derivatives",
+      "VPT2 matrix x",
+      "anharmonic frequencies"
+    ],
+    "posteriori_role": "optional compression after the chemical catalog is fitted and frozen"
+  },
+  "apriori": {
+    "policy": {
+      "maximum_primitive_gap": 0,
+      "maximum_synthon_diameter": null,
+      "maximum_local_scale_ratio": 8.0,
+      "preserve_local_torsion_couplings": true,
+      "preserve_geminal_xh_couplings": true
+    },
+    "complete_candidates": 5499,
+    "catalog_candidates": 4080,
+    "independent_terms": 3608,
+    "reduction_percent": 34.388070558283324,
+    "families": {
+      "degree_3_support_1": 40,
+      "degree_3_support_2": 804,
+      "degree_3_support_3": 1008,
+      "degree_4_support_1": 39,
+      "degree_4_support_2": 1622,
+      "degree_2_support_2": 67,
+      "degree_1_support_1": 28
+    },
+    "matched_frequency_mae_cm-1": 0.9544547765028735,
+    "matched_frequency_max_cm-1": 2.6307771049246753,
+    "scan_checks": {
+      "NH2_scan": {
+        "points": 36,
+        "max_energy_error_cm": 2.9521275938931426,
+        "rms_energy_error_cm": 0.7520600831785467,
+        "max_gradient_error_Eh_angstrom": 0.00562951946935988
+      },
+      "local_saved_points": {
+        "points": 116,
+        "max_energy_error_cm": 0.5242073470985497,
+        "rms_energy_error_cm": 0.09366807415532317,
+        "max_gradient_error_Eh_angstrom": 0.00015842237866310616
+      },
+      "CC_scan": {
+        "points": 64,
+        "max_energy_error_cm": 1.4133465261329334,
+        "rms_energy_error_cm": 0.43722808365017246,
+        "max_gradient_error_Eh_angstrom": 0.002484728628181011
+      }
+    },
+    "dvr_gap_error_cm-1": 0.3388579682710571,
+    "fit_sha256": "e10c4dfdef474fdde8ea17d554c9e66d67147d61f0c045c46d98f8d6028e16ca"
+  },
+  "apriori_plus_posteriori": {
+    "posteriori_deleted_terms": 192,
+    "independent_terms": 3416,
+    "reduction_percent": 37.879614475359155,
+    "families": {
+      "degree_3_support_1": 40,
+      "degree_3_support_2": 780,
+      "degree_3_support_3": 898,
+      "degree_4_support_1": 39,
+      "degree_4_support_2": 1573,
+      "degree_2_support_2": 58,
+      "degree_1_support_1": 28
+    },
+    "matched_frequency_mae_cm-1": 0.9360459029849004,
+    "matched_frequency_max_cm-1": 2.629725627952155,
+    "scan_checks": {
+      "NH2_scan": {
+        "points": 36,
+        "max_energy_error_cm": 2.901108508493499,
+        "rms_energy_error_cm": 0.7437295488204071,
+        "max_gradient_error_Eh_angstrom": 0.005624731287536235
+      },
+      "local_saved_points": {
+        "points": 116,
+        "max_energy_error_cm": 0.5241331619048855,
+        "rms_energy_error_cm": 0.09376292499126736,
+        "max_gradient_error_Eh_angstrom": 0.00015845470469490197
+      },
+      "CC_scan": {
+        "points": 64,
+        "max_energy_error_cm": 1.347917371036208,
+        "rms_energy_error_cm": 0.4354215994882578,
+        "max_gradient_error_Eh_angstrom": 0.005520604592689111
+      }
+    },
+    "dvr_gap_error_cm-1": 0.3262119485523698,
+    "fit_sha256": "5c78acfaff2f0afd7493cfc324c08a0baff817ec7ae05da062b1a58078d3d217"
+  },
+  "production_decision": {
+    "current_operational_field_retained": true,
+    "reason": "The transferable catalog is spectroscopically acceptable but does not improve every E/G/H and scan gate relative to the current operational field.",
+    "next_default": "Apply the a-priori catalog before every ZAFF fit; report posteriori spectral compression separately."
+  }
+}

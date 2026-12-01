@@ -1,0 +1,100 @@
+{
+  "success": true,
+  "tests": "...........................................................              [100%]\n59 passed, 1 deselected in 12.54s\n",
+  "spectrum": {
+    "import_path": "/var/folders/j6/nr05scys3x59cnw5jlpk57n40000gn/T/lock-freeze-install-uq8zj33r/venv-numpy126/lib/python3.12/site-packages/matrix_rovib/__init__.py",
+    "native_extension": "/var/folders/j6/nr05scys3x59cnw5jlpk57n40000gn/T/lock-freeze-install-uq8zj33r/venv-numpy126/lib/python3.12/site-packages/matrix_rovib/_lock_native.cpython-312-darwin.so",
+    "maximum_energy_difference_MHz": 2.514570951461792e-08,
+    "assembly_backends": [
+      "lock-cpp"
+    ]
+  },
+  "versions": "1.26.4 1.17.1\n",
+  "matrix_wheel_sha256": {
+    "matrix_chem-0.1.0rc8-cp312-cp312-macosx_11_0_arm64.whl": "d4096295cd69a22cfb9e54d7799390e240addce2f4151cd7df545914a620c376",
+    "matrix_core-0.1.0rc8-py3-none-any.whl": "df955709abfaf9de6994ce0715e06e8cd36a8e088ef3b77c3ceb285304164ae6",
+    "matrix_numerics-0.1.0rc8-py3-none-any.whl": "402445e57701979ca359c4bc68f2ac145ef690976467bd5b385b2ed36464c156",
+    "matrix_rovib-0.1.0rc8-cp312-cp312-macosx_11_0_arm64.whl": "aa5b2097237aaf4da3c7ef90db47947c3a67683180d53f4e73909a8c10ff1f35"
+  },
+  "commands": [
+    {
+      "command": [
+        "/example/local-workspace/.venvs/matrix/bin/python3",
+        "-m",
+        "venv",
+        "/var/folders/j6/nr05scys3x59cnw5jlpk57n40000gn/T/lock-freeze-install-uq8zj33r/venv-numpy126"
+      ],
+      "returncode": 0,
+      "log": "/var/folders/j6/nr05scys3x59cnw5jlpk57n40000gn/T/lock-freeze-install-uq8zj33r/legacy-venv.log"
+    },
+    {
+      "command": [
+        "/var/folders/j6/nr05scys3x59cnw5jlpk57n40000gn/T/lock-freeze-install-uq8zj33r/venv-numpy126/bin/python",
+        "-m",
+        "pip",
+        "install",
+        "--find-links",
+        "/var/folders/j6/nr05scys3x59cnw5jlpk57n40000gn/T/lock-freeze-install-uq8zj33r/wheels",
+        "/var/folders/j6/nr05scys3x59cnw5jlpk57n40000gn/T/lock-freeze-install-uq8zj33r/wheels/matrix_chem-0.1.0rc8-cp312-cp312-macosx_11_0_arm64.whl",
+        "/var/folders/j6/nr05scys3x59cnw5jlpk57n40000gn/T/lock-freeze-install-uq8zj33r/wheels/matrix_core-0.1.0rc8-py3-none-any.whl",
+        "/var/folders/j6/nr05scys3x59cnw5jlpk57n40000gn/T/lock-freeze-install-uq8zj33r/wheels/matrix_numerics-0.1.0rc8-py3-none-any.whl",
+        "/var/folders/j6/nr05scys3x59cnw5jlpk57n40000gn/T/lock-freeze-install-uq8zj33r/wheels/matrix_rovib-0.1.0rc8-cp312-cp312-macosx_11_0_arm64.whl",
+        "numpy==1.26.4",
+        "pytest",
+        "jsonschema"
+      ],
+      "returncode": 0,
+      "log": "/var/folders/j6/nr05scys3x59cnw5jlpk57n40000gn/T/lock-freeze-install-uq8zj33r/legacy-install.log"
+    },
+    {
+      "command": [
+        "/var/folders/j6/nr05scys3x59cnw5jlpk57n40000gn/T/lock-freeze-install-uq8zj33r/venv-numpy126/bin/python",
+        "/var/folders/j6/nr05scys3x59cnw5jlpk57n40000gn/T/lock-freeze-install-uq8zj33r/verify.py",
+        "/example/local-workspace/Documents/git/software/nano-MATRIX-lock-freeze-20261019",
+        "/var/folders/j6/nr05scys3x59cnw5jlpk57n40000gn/T/lock-freeze-install-uq8zj33r/legacy-spectrum.json"
+      ],
+      "returncode": 0,
+      "log": "/var/folders/j6/nr05scys3x59cnw5jlpk57n40000gn/T/lock-freeze-install-uq8zj33r/legacy-spectrum.log"
+    },
+    {
+      "command": [
+        "/var/folders/j6/nr05scys3x59cnw5jlpk57n40000gn/T/lock-freeze-install-uq8zj33r/venv-numpy126/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "--import-mode=importlib",
+        "/example/local-workspace/Documents/git/software/nano-MATRIX-lock-freeze-20261019/tests/test_matrix_lock_closure.py",
+        "/example/local-workspace/Documents/git/software/nano-MATRIX-lock-freeze-20261019/tests/test_matrix_lock_fixed_variational.py",
+        "/example/local-workspace/Documents/git/software/nano-MATRIX-lock-freeze-20261019/tests/test_matrix_lock_acetone_reference.py",
+        "/example/local-workspace/Documents/git/software/nano-MATRIX-lock-freeze-20261019/tests/test_matrix_lock_basis_qualification.py",
+        "/example/local-workspace/Documents/git/software/nano-MATRIX-lock-freeze-20261019/tests/test_matrix_lock_fourier_lam.py",
+        "-k",
+        "not test_cli_passes_fourier_and_k_controls_to_production_solver",
+        "--tb=short"
+      ],
+      "returncode": 0,
+      "log": "/var/folders/j6/nr05scys3x59cnw5jlpk57n40000gn/T/lock-freeze-install-uq8zj33r/legacy-tests.log"
+    },
+    {
+      "command": [
+        "/var/folders/j6/nr05scys3x59cnw5jlpk57n40000gn/T/lock-freeze-install-uq8zj33r/venv-numpy126/bin/python",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "returncode": 0,
+      "log": "/var/folders/j6/nr05scys3x59cnw5jlpk57n40000gn/T/lock-freeze-install-uq8zj33r/legacy-dependencies.log"
+    },
+    {
+      "command": [
+        "/var/folders/j6/nr05scys3x59cnw5jlpk57n40000gn/T/lock-freeze-install-uq8zj33r/venv-numpy126/bin/python",
+        "-c",
+        "import numpy,scipy;print(numpy.__version__,scipy.__version__)"
+      ],
+      "returncode": 0,
+      "log": "/var/folders/j6/nr05scys3x59cnw5jlpk57n40000gn/T/lock-freeze-install-uq8zj33r/legacy-versions.log"
+    }
+  ],
+  "seconds": 41.93034691619687,
+  "scope": "Same NumPy-2-header matrix wheels, independent fresh NumPy 1.26 runtime; no source or Hamiltonian changes"
+}

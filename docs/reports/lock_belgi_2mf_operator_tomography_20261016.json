@@ -1,0 +1,147 @@
+{
+  "schema": "matrix.lock.ram_k_operator_tomography.v1",
+  "fit_report": "docs/reports/lock_belgi_2mf_operator_parity_20261016.json.gz",
+  "configuration": {
+    "line_count": 17894,
+    "J_max": 70,
+    "workers": 4,
+    "candidate_operators": [
+      "HJ",
+      "HJK",
+      "HKJ",
+      "h1",
+      "h2",
+      "h3"
+    ],
+    "training_rule": "source_line modulo 5; residue two is blind holdout",
+    "elapsed_seconds": 70.14236412500031
+  },
+  "frozen_prediction_parity": {
+    "count": 17894,
+    "rms_MHz": 1.4341058751545027e-08,
+    "mean_MHz": -8.436760330008331e-11,
+    "maximum_absolute_MHz": 1.0058283805847168e-07,
+    "p95_absolute_MHz": 2.9802322387695312e-08
+  },
+  "design": {
+    "rank": 6,
+    "singular_values": [
+      1.5090367055216016,
+      1.4885910804703233,
+      0.9847866430583578,
+      0.6235238523300364,
+      0.35794672755481227,
+      0.14209936662369968
+    ],
+    "condition_number": 10.619587837557052
+  },
+  "coefficients": [
+    {
+      "name": "HJ",
+      "delta_MHz": 1.8712481663388009e-13,
+      "delta_cm-1": 6.241812014960032e-18
+    },
+    {
+      "name": "HJK",
+      "delta_MHz": -1.7508504927127909e-12,
+      "delta_cm-1": -5.840208604289808e-17
+    },
+    {
+      "name": "HKJ",
+      "delta_MHz": 9.418283203336977e-13,
+      "delta_cm-1": 3.141601115041052e-17
+    },
+    {
+      "name": "h1",
+      "delta_MHz": 6.433170515034089e-14,
+      "delta_cm-1": 2.1458747021027754e-18
+    },
+    {
+      "name": "h2",
+      "delta_MHz": 1.4721644989712314e-11,
+      "delta_cm-1": 4.910612190821797e-16
+    },
+    {
+      "name": "h3",
+      "delta_MHz": 5.508124051811551e-12,
+      "delta_cm-1": 1.837312415581699e-16
+    }
+  ],
+  "baseline": {
+    "all": {
+      "count": 17894,
+      "rms_MHz": 0.002192422995472844,
+      "mean_MHz": 0.00040480288273199086,
+      "maximum_absolute_MHz": 0.020208887523040175,
+      "p95_absolute_MHz": 0.004953594203107057
+    },
+    "training": {
+      "count": 14312,
+      "rms_MHz": 0.0022002294256287954,
+      "mean_MHz": 0.0004101087206653538,
+      "maximum_absolute_MHz": 0.020208887523040175,
+      "p95_absolute_MHz": 0.004933211916795686
+    },
+    "holdout": {
+      "count": 3582,
+      "rms_MHz": 0.0021609507222012,
+      "mean_MHz": 0.0003836032310004749,
+      "maximum_absolute_MHz": 0.014829074731096625,
+      "p95_absolute_MHz": 0.0050707268717815135
+    }
+  },
+  "linear_response": {
+    "all": {
+      "count": 17894,
+      "rms_MHz": 0.0014006763571613266,
+      "mean_MHz": -0.00023167896406262888,
+      "maximum_absolute_MHz": 0.017412891131314997,
+      "p95_absolute_MHz": 0.0030662013508701656
+    },
+    "training": {
+      "count": 14312,
+      "rms_MHz": 0.0013961773730114242,
+      "mean_MHz": -0.000224661450939309,
+      "maximum_absolute_MHz": 0.017412891131314997,
+      "p95_absolute_MHz": 0.003068603384709548
+    },
+    "holdout": {
+      "count": 3582,
+      "rms_MHz": 0.0014185098006157025,
+      "mean_MHz": -0.0002597176708803156,
+      "maximum_absolute_MHz": 0.010613425330668814,
+      "p95_absolute_MHz": 0.0030567891151378956
+    }
+  },
+  "nonlinear_verification": {
+    "all": {
+      "count": 17894,
+      "rms_MHz": 0.0014012534866051157,
+      "mean_MHz": -0.00023137365401375515,
+      "maximum_absolute_MHz": 0.0174128832295537,
+      "p95_absolute_MHz": 0.003066922820289617
+    },
+    "training": {
+      "count": 14312,
+      "rms_MHz": 0.0013964755054498605,
+      "mean_MHz": -0.000224470598869381,
+      "maximum_absolute_MHz": 0.0174128832295537,
+      "p95_absolute_MHz": 0.003069149859948083
+    },
+    "holdout": {
+      "count": 3582,
+      "rms_MHz": 0.0014201836535060728,
+      "mean_MHz": -0.0002589550401740797,
+      "maximum_absolute_MHz": 0.010613416627165861,
+      "p95_absolute_MHz": 0.0030585761502152304
+    },
+    "linearization_maximum_difference_MHz": 0.0027317201058203807
+  },
+  "acceptance": {
+    "frozen_prediction_parity": true,
+    "full_rank": true,
+    "blind_holdout_improves": true,
+    "below_0_1_kHz_RMS": false
+  },
+  "passed": true
+}

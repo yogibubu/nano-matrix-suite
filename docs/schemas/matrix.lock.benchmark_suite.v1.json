@@ -1,0 +1,34 @@
+{
+  "$id": "matrix.lock.benchmark_suite.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": true,
+  "properties": {
+    "case_count": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "cases": {
+      "minItems": 1,
+      "type": "array"
+    },
+    "passed": {
+      "type": "boolean"
+    },
+    "schema": {
+      "const": "matrix.lock.benchmark_suite.v1"
+    },
+    "suite_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema",
+    "passed",
+    "case_count",
+    "suite_sha256",
+    "cases"
+  ],
+  "title": "matrix.lock.benchmark_suite.v1",
+  "type": "object"
+}

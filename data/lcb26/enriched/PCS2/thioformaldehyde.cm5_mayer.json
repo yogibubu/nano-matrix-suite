@@ -1,0 +1,274 @@
+{
+  "acceptance_diagnostics": {
+    "cm5_charge_residual_e": 0.0,
+    "geometry_hash_matches_r0": true,
+    "mayer_finite": true,
+    "raw_cm5_finite": true
+  },
+  "atoms": [
+    "C",
+    "S",
+    "H",
+    "H"
+  ],
+  "backend": "PySCF",
+  "charge_sum_cm5_e": 0.0,
+  "charge_sum_hirshfeld_e": 0.0,
+  "cm5_baseline_status": "DEFERRED_TO_ARCHITECT_FIELD_BUILD",
+  "cm5_charges_e": [
+    -0.13430012930344307,
+    -0.10660918500621937,
+    0.12045465715483111,
+    0.12045465715483133
+  ],
+  "cm5_provenance": {
+    "baseline": "ARCHITECT_DERIVED_AT_FIELD_BUILD",
+    "kind": "RAW_ISOLATED_MONOMER_CM5"
+  },
+  "cm5_raw_e": [
+    -0.13430012930344307,
+    -0.10660918500621937,
+    0.12045465715483111,
+    0.12045465715483133
+  ],
+  "converged": true,
+  "coordinates_angstrom": [
+    [
+      1.093405,
+      -0.0,
+      -0.0
+    ],
+    [
+      -0.515395,
+      -0.0,
+      0.0
+    ],
+    [
+      1.665666,
+      -0.922403,
+      -0.0
+    ],
+    [
+      1.665666,
+      0.922403,
+      0.0
+    ]
+  ],
+  "electron_count": 24,
+  "electronic_level": {
+    "accuracy_level": "L0",
+    "basis": "def2-TZVP",
+    "basis_convergence_contract": "SINGLE_L0_REFERENCE_NOT_FOR_SYSTEMATIC_EXTRAPOLATION",
+    "basis_domain": "H-Rn",
+    "density_contract": "PBE0_KOHN_SHAM_DENSITY",
+    "environment": "GAS_PHASE",
+    "extrapolation_role": "REFERENCE_ONLY",
+    "fallback": "ORACLE_ELECTRONEGATIVITY_PAULING",
+    "geometry": "FIXED_ORACLE_REFERENCE",
+    "hamiltonian": "NONRELATIVISTIC",
+    "hirshfeld_quadrature": "NUMERICAL_FOR_BOTH_PBE0_AND_MP2",
+    "integration_grid": "ULTRAFINE_OR_BACKEND_EQUIVALENT",
+    "method": "PBE0",
+    "natural_orbital_contract": "ONE_RDM_NATURAL_ORBITALS_PNO_REQUIRES_PAIR_CONSTRUCTION",
+    "pair_correlation_artifacts": [],
+    "pl1_compatibility": "NOT_APPLICABLE_L0",
+    "population_analyzer": "APOC",
+    "pseudopotential": "NONE_ALL_ELECTRON",
+    "relativistic_scope": "NOT_APPLICABLE",
+    "required_electronic_state": [
+      "AO_OVERLAP",
+      "AO_DENSITY",
+      "MO_COEFFICIENTS",
+      "MO_OCCUPATIONS",
+      "OCCUPIED_VIRTUAL_PARTITION",
+      "ONE_PARTICLE_DENSITY",
+      "NATURAL_ORBITALS",
+      "NATURAL_OCCUPATIONS"
+    ],
+    "required_observables": [
+      "CM5_CHARGES",
+      "MAYER_BOND_ORDERS"
+    ],
+    "scf": "TIGHT",
+    "schema": "matrix.qm.population_request.v1",
+    "spin_orbit_policy": "ENCODED_IN_DEF2_ECP_AVERAGE_NOT_EXPLICIT",
+    "task": "single_point_population"
+  },
+  "energy_hartree": -437.2972858561083,
+  "geometry_comment": "",
+  "geometry_level": "LCB26 rigid",
+  "geometry_sha256": "9d6155224894b8f648b9525adb57b12b3876d9e9b3c5c8ee329b349995a17799",
+  "geometry_source": "LCB26",
+  "hirshfeld_charges_e": [
+    -0.056308256904567866,
+    -0.07772204071677757,
+    0.06701514881067261,
+    0.06701514881067283
+  ],
+  "identifier": "LCB26:PCS2:thioformaldehyde",
+  "intrinsic_no_hbond": true,
+  "mayer_bond_components": [
+    {
+      "atoms": [
+        1,
+        2
+      ],
+      "pi": 1.0,
+      "pi_pi": 0.1154127167870711,
+      "sigma": 1.0,
+      "total": 2.115412716787071
+    },
+    {
+      "atoms": [
+        1,
+        3
+      ],
+      "pi": 0.0,
+      "pi_pi": 0.0,
+      "sigma": 0.9347415222088031,
+      "total": 0.9347415222088031
+    },
+    {
+      "atoms": [
+        1,
+        4
+      ],
+      "pi": 0.0,
+      "pi_pi": 0.0,
+      "sigma": 0.9347415222084602,
+      "total": 0.9347415222084602
+    }
+  ],
+  "mayer_bond_orders": [
+    [
+      0.0,
+      2.115412716787071,
+      0.9347415222088031,
+      0.9347415222084602
+    ],
+    [
+      2.115412716787071,
+      0.0,
+      0.013095807340762603,
+      0.013095807340833036
+    ],
+    [
+      0.9347415222088031,
+      0.013095807340762603,
+      0.0,
+      -0.008235712717367465
+    ],
+    [
+      0.9347415222084602,
+      0.013095807340833036,
+      -0.008235712717367465,
+      0.0
+    ]
+  ],
+  "mayer_provenance": {
+    "component_semantics": "DERIVED_SIGMA_PI_PI_PI_NOT_DIRECT_QM_COMPONENTS",
+    "component_source": "ORACLE_SYNTHON_DECOMPOSITION_OF_MAYER_TOTAL",
+    "kind": "RAW_COMPLETE_MAYER_MATRIX",
+    "total_source": "QM_APOC_MAYER_MATRIX"
+  },
+  "molecular_charge": 0,
+  "multiplicity": 1,
+  "oracle_audit": {
+    "atom_count": 4,
+    "bond_count": 3,
+    "point_group": "C2v",
+    "primitive_b_matrix_rank": 6,
+    "primitive_b_matrix_sha256": "217af239ecbf7c1836a5e22111203081757bba334940bb2c09c2909ab0ff0709",
+    "primitive_count": 7,
+    "ring_count": 0,
+    "schema": "matrix.oracle.analysis.v2",
+    "status": "PASS",
+    "topology_sha256": "7ac62d13060928dd5e701e2766e6dc0d4363a36397010612c4497c067ab069f7"
+  },
+  "promotion_status": "ELECTRONICALLY_ENRICHED_PROVISIONAL",
+  "protocol_schema": "matrix.architect.zaff_force_field_protocol.v1",
+  "protocol_stage": "LCB26_ELECTRONIC_ENRICHMENT_L0",
+  "r0_geometry_hash": "9d6155224894b8f648b9525adb57b12b3876d9e9b3c5c8ee329b349995a17799",
+  "response_model": "H_BOND_AND_X_BOND_DEPURATION_APPLIED_AT_USE_TIME",
+  "schema": "matrix.lcb26.electronic_enrichment.v1",
+  "skipped_stages": [
+    "PRIMITIVE_B_CONTRACT_UNAVAILABLE_IN_BATCH_RUNNER",
+    "OVERLAP_ATTACHMENT_PROMOTION_PENDING",
+    "E_G_H_ACCEPTANCE_PENDING"
+  ],
+  "source_dataset": "PCS2",
+  "source_geometry": "geometries/PCS2/thioformaldehyde.xyz",
+  "source_library": "LCB26",
+  "spin_population_status": "NOT_REQUIRED_CLOSED_SHELL",
+  "synthon_descriptors": [
+    {
+      "atom": 1,
+      "atomic_number": 6,
+      "canonical_signature": [
+        6,
+        false,
+        3,
+        2
+      ],
+      "cm5_charge_e": -0.13430012930344307,
+      "covalency": 0.48595778241391,
+      "pi_index": 1.0,
+      "pi_pi_index": 0.1154127167870711,
+      "sigma_index": 2.8694830444172634,
+      "zeff": 5.86857867191207,
+      "zeff_normalized": 0.06701430398401277
+    },
+    {
+      "atom": 2,
+      "atomic_number": 16,
+      "canonical_signature": [
+        16,
+        false,
+        3,
+        1
+      ],
+      "cm5_charge_e": -0.10660918500621937,
+      "covalency": 0.510400895722841,
+      "pi_index": 1.0,
+      "pi_pi_index": 0.1154127167870711,
+      "sigma_index": 1.0,
+      "zeff": 15.851904500775591,
+      "zeff_normalized": 0.06398263650465291
+    },
+    {
+      "atom": 3,
+      "atomic_number": 1,
+      "canonical_signature": [
+        1,
+        false,
+        1,
+        0
+      ],
+      "cm5_charge_e": 0.12045465715483111,
+      "covalency": 0.4737362257594446,
+      "pi_index": 0.0,
+      "pi_pi_index": 0.0,
+      "sigma_index": 0.9347415222088031,
+      "zeff": 0.8400181588961741,
+      "zeff_normalized": 0.061821483435668026
+    },
+    {
+      "atom": 4,
+      "atomic_number": 1,
+      "canonical_signature": [
+        1,
+        false,
+        1,
+        0
+      ],
+      "cm5_charge_e": 0.12045465715483133,
+      "covalency": 0.4737362257594446,
+      "pi_index": 0.0,
+      "pi_pi_index": 0.0,
+      "sigma_index": 0.9347415222084602,
+      "zeff": 0.8400181588961741,
+      "zeff_normalized": 0.061821483435668026
+    }
+  ],
+  "synthon_hash": "ecac90e5566d366e15c14fdff6d294ff29440a7f52a96dde8ac72d59d4a2a125"
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.ram36_operator_parameter.v1",
+  "title": "LOCK refinable RAM36 operator parameter",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "name", "value_MHz", "source_operator", "contributions"],
+  "properties": {
+    "schema": {"const": "matrix.lock.ram36_operator_parameter.v1"},
+    "name": {"type": "string", "minLength": 1},
+    "value_MHz": {"type": "number"},
+    "source_operator": {"type": "string"},
+    "contributions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["multiplier", "k", "n", "p", "q", "r", "s", "t"],
+        "properties": {
+          "multiplier": {"type": "number"},
+          "k": {"type": "integer", "minimum": 0},
+          "n": {"type": "integer", "minimum": 0},
+          "p": {"type": "integer", "minimum": 0},
+          "q": {"type": "integer", "minimum": 0},
+          "r": {"type": "integer", "minimum": 0},
+          "s": {"type": "integer", "minimum": 0},
+          "t": {"type": "integer", "minimum": 0}
+        }
+      }
+    }
+  }
+}

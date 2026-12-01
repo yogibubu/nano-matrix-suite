@@ -1,0 +1,57 @@
+{
+  "host": "oracle.example.invalid",
+  "python": "3.11.15 | packaged by conda-forge | (main, Jun 11 2026, 03:34:02) [GCC 14.3.0]",
+  "numpy": "2.3.5",
+  "scipy": "1.17.1",
+  "pyscf": "2.14.0",
+  "production_commit": "c609f5455",
+  "worker_initial_source_sha256": "96a0459ed261cbf44ca4aae0c19d5acc1d5db7e9a73f127e98126ca55e537a6f",
+  "final_source_sha256": {
+    "qualify_tda_frozen_validation.py": "96a0459ed261cbf44ca4aae0c19d5acc1d5db7e9a73f127e98126ca55e537a6f",
+    "qualify_tda_jk_references.py": "58046b532e132226cf904ad9e35078ea1bab78f536fbfb86e60c552ce30df956",
+    "summarize_tda_frozen_validation.py": "0034aa4f5d1897e9ef5bb703c95a6e4a80de0da58032a4168f72a360ee6bb715",
+    "summarize_tda_uracil_application.py": "98dc57281c40cde705e6177d9e9c78c3f6629ca48afef129705305cbe6f3b7d1"
+  },
+  "native_sha256": "98a3168de399240b1199238dd7be5f29ee26aa4214da2f1c83517bb63fb4f36f",
+  "std2_sha256": "7300618f4ee7e9520be3cf9675cc34e326dd2098a1dff4abbd7137b4fe21d962",
+  "assignment_note": "Exact molecular reflection/irrep plus character and fixed ordinal, no target energies used. For the three-molecule set, archived full-space vectors are uniformly reclassified with Cs projectors to include thymine off-plane H permutation; no electronic energies are changed. Pyridine/pyrrole use strict standard C2v irreps.",
+  "cases": [
+    {
+      "system": "pyridine",
+      "case": "pbe0_avdz",
+      "scf_converged": true,
+      "nmo": 195,
+      "full_virtuals": 174,
+      "max_residual_hartree": 1.10526249039984e-12,
+      "reference_sha256": "d4804f34b295829b0c3bc4078ee118ecdd7bec58313d849fdeb405984ba2fcf3"
+    },
+    {
+      "system": "pyridine",
+      "case": "pbe0_avtz",
+      "scf_converged": true,
+      "nmo": 455,
+      "full_virtuals": 434,
+      "max_residual_hartree": 5.766319531096893e-12,
+      "reference_sha256": "edca4a31b8225f3463afcbfd61d2b9b967d7a536d300232b24fca56c3e3b6c99"
+    },
+    {
+      "system": "pyrrole",
+      "case": "pbe0_avdz",
+      "scf_converged": true,
+      "nmo": 170,
+      "full_virtuals": 152,
+      "max_residual_hartree": 2.753063576761373e-14,
+      "reference_sha256": "1629fb5c3d3d3e39cf680c0712b0bef19376d3ffb0279da65ad2a5b4fe482345"
+    },
+    {
+      "system": "pyrrole",
+      "case": "pbe0_avtz",
+      "scf_converged": true,
+      "nmo": 400,
+      "full_virtuals": 382,
+      "max_residual_hartree": 1.9936789425305916e-12,
+      "reference_sha256": "be840678fe7968aa6ac5f2619e1e33a36f5b10063aae6295def6d93256b50b5a"
+    }
+  ],
+  "complete": true
+}

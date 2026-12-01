@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.lam_rotation_result.v1",
+  "title": "LOCK coupled LAM-rotation levels",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "surface", "representation", "lam_basis_energies_MHz", "ground_energy_MHz", "hermiticity_error_MHz", "distortion_model", "assembly_backends", "diagonalizer_backends", "blocks"],
+  "properties": {
+    "schema": {"const": "matrix.lock.lam_rotation_result.v1"},
+    "kinetic_convention": {"type": "string", "description": "Versioned primitive kinetic discretization"},
+    "surface": {"type": ["string", "null"]},
+    "representation": {"type": "string", "enum": ["Ir", "IIr", "IIIr", "Il", "IIl", "IIIl"]},
+    "lam_basis_energies_MHz": {"type": "array", "minItems": 1, "items": {"type": "number"}},
+    "lam_basis": {
+      "type": "object",
+      "properties": {
+        "primitive_representation": {"enum": ["dvr", "fourier", "fourier-dvr", "fourier-sine"]},
+        "primitive_size": {"type": ["integer", "null"], "minimum": 1},
+        "fourier_cutoffs": {"type": ["array", "null"], "items": {"type": ["integer", "null"], "minimum": 0}},
+        "diagnostics": {"type": ["object", "null"]}
+      }
+    },
+    "jk_contraction": {"type": ["object", "null"], "additionalProperties": {"type": "object"}},
+    "ground_energy_MHz": {"type": "number"},
+    "hermiticity_error_MHz": {"type": "number", "minimum": 0},
+    "distortion_model": {"type": ["string", "null"]},
+    "assembly_backends": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "diagonalizer_backends": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "operator_manifest_digest": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+    "operator_parameters_MHz": {
+      "type": ["object", "null"],
+      "additionalProperties": {"type": "number"}
+    },
+    "blocks": {
+      "type": "object",
+      "patternProperties": {
+        "^(0|[1-9][0-9]*)$": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/level"}
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "level": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["index", "energy_MHz", "energy_above_ground_MHz", "lam_parent", "Ka", "Kc", "parent_purity", "symmetry_sector", "lam_symmetry", "spin_weight", "torsional_state", "sector_index"],
+      "properties": {
+        "index": {"type": "integer", "minimum": 0},
+        "energy_MHz": {"type": "number"},
+        "energy_above_ground_MHz": {"type": "number", "minimum": 0},
+        "lam_parent": {"type": "integer", "minimum": 0},
+        "Ka": {"type": "integer", "minimum": 0},
+        "Kc": {"type": "integer", "minimum": 0},
+        "parent_purity": {"type": "number", "minimum": 0, "maximum": 1},
+        "symmetry_sector": {"type": "integer", "minimum": 0},
+        "lam_symmetry": {"type": "string"},
+        "rovibrational_irrep": {"type": ["string", "null"]},
+        "spin_weight": {"type": "number", "minimum": 0},
+        "torsional_state": {"type": "integer", "minimum": 0},
+        "sector_index": {"type": "integer", "minimum": 0}
+      }
+    }
+  }
+}

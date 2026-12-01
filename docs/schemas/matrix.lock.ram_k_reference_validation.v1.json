@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.ram_k_reference_validation.v1",
+  "title": "LOCK RAM K reference validation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "mode", "reference", "prediction_parity", "analytic_contracted_basis_response", "frozen_fit_metrics", "acceptance"],
+  "properties": {
+    "schema": {"const": "matrix.lock.ram_k_reference_validation.v1"},
+    "mode": {"enum": ["quick", "full"]},
+    "reference": {"type": "string"},
+    "prediction_parity": {"type": "object"},
+    "analytic_contracted_basis_response": {"type": "object"},
+    "frozen_fit_metrics": {"type": "object"},
+    "acceptance": {
+      "type": "object",
+      "required": ["passed"],
+      "properties": {"passed": {"type": "boolean"}}
+    }
+  }
+}

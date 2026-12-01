@@ -1,0 +1,162 @@
+{
+  "schema": "matrix.qm_backend_manifest.v1",
+  "purpose": "Single machine- and backend-independent execution and energy-read contract for LINK, SONIC and APOC.",
+  "protocol": {
+    "state_following": "APOC",
+    "minimum_overlap": 0.70,
+    "ambiguity_margin": 0.05,
+    "excited_state_models": ["TDA", "EOM-CCSD", "CC3"],
+    "numerical_gradient_coordinates": "totally_symmetric_nonredundant_SONIC",
+    "numerical_hessian_coordinates": "symmetry_adapted_SONIC_or_lower_level_normal_modes",
+    "fd_step_units": "bohr_for_cartesian_displacements_and_SONIC_protocol_units_as_declared",
+    "energy_only_gradient_mode": "LINK_finite_difference_of_QM_energies",
+    "symmetry_contract": {
+      "initial_geometry": "ORACLE_detect_and_symmetrize_before_SMITH_definition",
+      "gradient_every_iteration": "symmetrize_after_backend_or_finite_difference_for_all_QM_backends",
+      "reduced_symmetry_trials": "project_with_instantaneous_ORACLE_detected_reduced_group",
+      "immutable": true
+    },
+    "parallelization": {
+      "independent_displaced_points": "parallel",
+      "backend_threads_per_point": "explicit_manifest_value",
+      "no_backend_specific_stencil_changes": true
+    }
+  },
+  "energy_read_contracts": {
+    "gaussian_gdv": {
+      "ground_state": {
+        "protocol_id": "gaussian.scf.final_scf_energy.v1",
+        "quantity": "final_converged_SCF_energy_hartree"
+      },
+      "excited_state_tda": {
+        "protocol_id": "gaussian.tddft.tda.requested_root_energy.v1",
+        "quantity": "requested_root_total_energy_hartree",
+        "manifold": "TD-DFT/TDA configuration manifold",
+        "state_following": "APOC"
+      },
+      "excited_state_eom_ccsd": {
+        "protocol_id": "gaussian.eom_ccsd.precise_manifold_energy.v1",
+        "quantity": "CCSD_reference_energy_plus_converged_EOM_eigenvalue_hartree",
+        "reference_energy": "requested_root_total_energy_minus_matching_full_precision_EOM_eigenvalue",
+        "manifold": "EOM-CCSD right-alpha-singles amplitudes",
+        "state_following": "APOC",
+        "forbidden_fallbacks": [
+          "HF_SCF_energy_plus_EOM_excitation",
+          "rounded_excitation_energy_eV"
+        ]
+      }
+    },
+    "orca": {
+      "ground_state": {
+        "protocol_id": "orca.final_single_point_energy.v1",
+        "quantity": "FINAL_SINGLE_POINT_ENERGY_hartree"
+      },
+      "excited_state_tda": {
+        "protocol_id": "orca.tda.final_single_point_energy.v1",
+        "quantity": "FINAL_SINGLE_POINT_ENERGY_hartree_for_IRoot",
+        "input_requirements": ["%tddft", "NRoots", "IRoot", "TDA true"],
+        "double_hybrid_auxiliary_basis": "method_basis/C",
+        "manifold": "TD-DFT/TDA printed root amplitudes",
+        "state_following": "APOC"
+      }
+    },
+    "turbomole": {
+      "ground_state": {
+        "protocol_id": "turbomole.ridft.v1",
+        "quantity": "SCF energy from TURBOMOLE grad"
+      },
+      "ricc2": {
+        "protocol_id": "turbomole.ricc2.v1",
+        "quantity": "RI-MP2/CC2/ADC(2) energy and optional analytic gradient",
+        "methods": ["mp2", "cc2", "adc(2)", "cis(d)", "scs-cc2", "sos-cc2"],
+        "forbidden_methods": ["ccsdf12", "ccsd(t)", "pno-ccsd(t)"],
+        "forbidden_method_backend": "molpro_or_mrcc_or_orca"
+      }
+    },
+    "et": {
+      "ground_state": {
+        "protocol_id": "et.ground_state.total_energy.v1",
+        "quantity": "eT_ground_state_total_energy_hartree"
+      },
+      "excited_state_tda_or_eom": {
+        "protocol_id": "et.requested_excited_state.total_energy.v1",
+        "quantity": "requested_state_total_energy_hartree",
+        "manifold": "eT state vectors and excitation energies",
+        "state_following": "APOC"
+      }
+    },
+    "std2": {
+      "geometry": {
+        "optimization_protocol": "link-std2-optimization.v1",
+        "hessian_protocol": "link-std2-hessian.v1",
+        "adapter": "matrix_link.std2_workflow",
+        "reference_providers": ["pyscf", "command"],
+        "total_energy": "backend_S0_plus_std2_excitation_eigenvalue",
+        "gradient": "backend_S0_analytic_plus_excitation_central_fd",
+        "hessian": "central_finite_difference_of_complete_gradients",
+        "state_following": "APOC_spin_resolved"
+      },
+      "vertical_spectrum": {
+        "protocol_id": "link-std2-spectrum.v1",
+        "quantity": "vertical_excitation_energy_eV",
+        "adapter": "matrix_link.std2",
+        "methods": [
+          "stda",
+          "stddft",
+          "xstda",
+          "xstddft"
+        ],
+        "input": "converged_external_Molden_with_explicit_producer_style",
+        "total_energy": false,
+        "nuclear_gradient": false,
+        "state_following": "APOC",
+        "state_adapter": "matrix_apoc.electronic_state_from_std2",
+        "state_adapter_scope": "restricted_and_unrestricted_spin_conserving",
+        "energy_print_precision_ev": 0.0001
+      }
+    }
+  },
+  "machines": {
+    "local": {
+      "matrix_executable": "/opt/miniconda3/bin/matrix",
+      "gdv_executable": "/example/local-workspace/gdv_j32p/gdv/gdv",
+      "orca_executable": null,
+      "et_launcher": null,
+      "notes": "Development and validation only unless an executable is explicitly declared.",
+      "std2_executable": "/opt/homebrew/bin/std2"
+    },
+    "mac-studio": {
+      "matrix_executable": "/example/local-workspace/.venvs/matrix/bin/matrix",
+      "gdv_executable": "/example/local-workspace/Documents/gdv.j32+/gdv",
+      "orca_executable": "/example/local-workspace/orca_6_1_1/orca",
+      "et_launcher": "/example/local-workspace/apps/eT-2.5.1/build/eT_launch.py",
+      "cpu_logical": 32,
+      "default_point_workers": 6,
+      "std2_executable": "/opt/homebrew/bin/std2"
+    },
+    "oracle": {
+      "matrix_executable": "/example/compute-workspace/.venvs/matrix/bin/matrix",
+      "gdv_executable": "/example/compute-workspace/gaussian_versions/gdv.j32/gdv/gdv",
+      "orca_executable": "/example/compute-workspace/orca_6_1_1/orca",
+      "et_launcher": "/example/compute-workspace/apps/eT-2.5.1/build/eT_launch.py",
+      "cpu_logical": 128,
+      "default_point_workers": 6,
+      "std2_executable": "/example/compute-workspace/.local/bin/std2"
+    }
+  },
+  "validation": {
+    "required_result_fields": [
+      "energy_protocol_id",
+      "requested_state_energy_hartree",
+      "requested_electronic_state",
+      "state_fingerprint_file"
+    ],
+    "excited_state_failure_conditions": [
+      "missing_state_manifold",
+      "root_ambiguity",
+      "overlap_below_minimum",
+      "energy_protocol_mismatch",
+      "requested_state_energy_inconsistent_with_returned_energy"
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.spectral_fit_result.v1",
+  "title": "LOCK spectral fit result",
+  "type": "object",
+  "required": ["schema", "status", "success", "optimizer", "variables", "comparisons", "metrics", "identifiability", "covariance", "correlation", "fitted_rotor", "fitted_spin_hyperfine"],
+  "properties": {
+    "schema": {"const": "matrix.lock.spectral_fit_result.v1"},
+    "status": {"enum": ["converged", "rank_deficient", "failed"]},
+    "success": {"type": "boolean"},
+    "optimizer": {"type": "object"},
+    "variables": {"type": "array", "minItems": 1, "items": {"type": "object"}},
+    "comparisons": {"type": "array", "minItems": 1, "items": {"type": "object"}},
+    "metrics": {"type": "object", "required": ["observation_count", "free_parameter_count", "chi_square", "rms_residual_MHz"]},
+    "identifiability": {"type": "object", "required": ["identifiable_from_data", "identifiable_with_priors", "data", "augmented"]},
+    "covariance": {"type": "array"}, "correlation": {"type": "array"},
+    "fitted_rotor": {"type": "object"}, "fitted_spin_hyperfine": {"type": "object"}
+  }
+}

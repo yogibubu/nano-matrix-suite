@@ -1,0 +1,53 @@
+{
+  "schema": "matrix.lock.qualification_suite2.v1",
+  "status": "pass",
+  "platform": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "python": "3.13.11"
+  },
+  "compiled_extension_available": true,
+  "cases": {
+    "S_one_exact_case_b_limit": {
+      "status": "pass",
+      "maximum_error_MHz": 0.0
+    },
+    "rank2_ZFS_rotational_covariance": {
+      "status": "pass",
+      "maximum_spectral_error_MHz": 2.9103830456733704e-11,
+      "spherical_norm_error": 1.7763568394002505e-15
+    },
+    "three_nucleus_coupling_order_and_intensity_sum": {
+      "status": "pass",
+      "maximum_spectral_error_MHz": 1.8189894035458565e-11,
+      "transition_strength_sum_D2": [
+        179.9999999999995,
+        179.99999999999952
+      ],
+      "transition_strength_sum_error_D2": 2.842170943040401e-14
+    },
+    "three_equivalent_spin_half_multiplicity": {
+      "status": "pass",
+      "multiplicity_by_two_I": {
+        "1": 2,
+        "3": 1
+      },
+      "recovered_product_space_dimension": 8
+    },
+    "compiled_python_parity_and_timing": {
+      "status": "pass",
+      "maximum_eigenvalue_error_MHz": 0.0,
+      "median_wall_seconds": {
+        "python": 0.03351345786359161,
+        "compiled": 0.028458291431888938
+      },
+      "compiled_end_to_end_speedup": 1.177634221077591,
+      "performance_target_5x_met": false,
+      "note": "The timing includes cached angular algebra and dense diagonalization; it is recorded, not used as a scientific-correctness gate."
+    }
+  },
+  "remaining_scope": {
+    "exchange_symmetry_filtering": "requires a molecular permutation-inversion symmetry contract; multiplicity completeness is qualified here",
+    "sparse_matrix_free_spin_solver": "not yet implemented; dense and compiled dense paths are qualified here"
+  }
+}

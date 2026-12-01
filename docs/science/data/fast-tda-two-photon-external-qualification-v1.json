@@ -1,0 +1,777 @@
+{
+  "external_oracle": {
+    "path": "/opt/homebrew/bin/std2",
+    "response_repeat_max_absolute_residual": 0.0,
+    "sha256": "63b760dd59b9b2f85cf690ba3c47e105de343ee689c0514bc1c513a4febe7aca",
+    "sos_repeat_max_absolute_residual": 0.0,
+    "thread_policy": "OMP/BLAS/Accelerate fixed to one thread",
+    "thread_sensitivity": [
+      {
+        "response_parallel_max_absolute_change_au": 171.58800000000002,
+        "sos_parallel_max_absolute_change_au": 116.672,
+        "threads": 2
+      },
+      {
+        "response_parallel_max_absolute_change_au": 169.119,
+        "sos_parallel_max_absolute_change_au": 158.918,
+        "threads": 4
+      }
+    ],
+    "version": "std2 2.0"
+  },
+  "interpretation": {
+    "normalization": "FAST_TDA follows the explicit std2 spin-adapted convention: the excited-state dipole contraction carries one half while the ground-to-singlet transition carries sqrt(2).",
+    "parity": "FAST_TDA versus ordinary std2 TDA roots and the SOS tensor reconstructed from std2 -s2s moments are same-model parity tests.",
+    "response_2pa": "std2 -2PA is an sTD-DFT response calculation with X/Y normalization.",
+    "sos2pa": "std2 -SOS2PA sets the RPA flag and is therefore an sTD-DFT SOS comparison.",
+    "sos_completeness": "Pure-TDA external parity compares identical truncated sums over the std2 roots printed inside the requested spectral window.  The separate truncation-to-full-response residual measures the omitted high-state tail.",
+    "state_tracking": "TDA-to-RPA optical comparisons are interpreted together with the X+Y character-overlap matrix; the second root mixes appreciably with the first and is not a rootwise tensor-parity datum.",
+    "strength": "FAST_TDA isotropic_strength_au equals the std2 parallel Delta_2PA invariant when evaluated from the same transition tensor."
+  },
+  "keymaker": {
+    "action": "qualify_external_two_photon",
+    "manifest_version": "1.0.0",
+    "owner_api": "matrix_gfn2.tda_two_photon",
+    "protocol_id": "fast-tda-two-photon-qualification.v1",
+    "sha256": "b886f3061f79a79b314a7eca2a73abb863447926609b75b9d5ff9e5a18b2b6c7"
+  },
+  "maximum_pure_tda_tensor_relative_residual": 2.3411082304679826e-05,
+  "maximum_tda_energy_residual_ev": 4.0867137576228174e-05,
+  "orbital_reference": {
+    "path": "/example/local-workspace/saccharin_stda/isolated_local/wfn.xtb",
+    "sha256": "647ed73fb70c05d95b2a3fc1c4ea30180cb0f02944da9c5238765d2d058e1d49"
+  },
+  "schema": "matrix.fast_tda.two_photon_external_qualification.v1",
+  "spectral_range_ev": 10.0,
+  "state_character": {
+    "definition": "absolute cosine overlap of std2 TDA and RPA X+Y vectors",
+    "overlap_matrix": [
+      [
+        0.9766168468470197,
+        0.2596820910387712,
+        1.1530584953208054e-06,
+        7.786301234069923e-07,
+        0.048391527947457
+      ],
+      [
+        0.18463076319206348,
+        0.9628880742550322,
+        1.3544201359295509e-06,
+        1.4644229446291424e-07,
+        0.030522051412069783
+      ],
+      [
+        3.9276011536591455e-06,
+        2.896525241078552e-06,
+        0.9967880439226049,
+        0.014592454539826594,
+        3.154240030641779e-06
+      ],
+      [
+        9.113163312453028e-07,
+        3.841260814820262e-07,
+        0.0008875284407633781,
+        0.9879321656658393,
+        3.463520737218772e-07
+      ],
+      [
+        0.054166783276730836,
+        0.06528346803756596,
+        6.902225251447073e-07,
+        7.019664103334357e-08,
+        0.9870264195383023
+      ]
+    ],
+    "rpa_vector_energies_hartree": [
+      0.1730047762393951,
+      0.1777938604354858,
+      0.1837108582258224,
+      0.208258718252182,
+      0.214471623301506
+    ],
+    "tda_vector_energies_hartree": [
+      0.1753560304641724,
+      0.1800841391086578,
+      0.183813750743866,
+      0.2083576619625092,
+      0.2177328169345856
+    ]
+  },
+  "states": [
+    {
+      "comparisons": {
+        "fast_tda_to_pure_tda_parallel_ratio": 0.9999813813775867,
+        "fast_tda_to_response_parallel_ratio": 0.9761921079055742,
+        "fast_tda_to_sos_parallel_ratio": 0.9996748969941085,
+        "largest_off_diagonal_tda_rpa_character_overlap": 0.2596820910387712,
+        "pure_tda_tensor_relative_residual": 1.2149419263319919e-05,
+        "response_tensor_relative_residual": 0.0638660886228751,
+        "sos_tensor_relative_residual": 0.08255085782470571,
+        "tda_energy_residual_ev": -2.0462415737831918e-05,
+        "tda_rpa_x_plus_y_character_overlap": 0.9766168468470197,
+        "truncated_sos_to_full_response_tensor_residual": 0.04950385336492035
+      },
+      "fast_tda": {
+        "energy_ev": 4.771679537584262,
+        "invariants_au": {
+          "circular": 68.77209406300909,
+          "parallel": 59.80055233818757,
+          "perpendicular": 34.386047031504546,
+          "rho": 1.7390935423137825
+        },
+        "response_residual": 3.100147030460646e-10,
+        "tensor_au": [
+          [
+            -18.25565899715157,
+            1.4680929815153188,
+            6.304317874953616e-11
+          ],
+          [
+            1.4680929815153188,
+            6.937262166620479,
+            1.8444385516662007e-10
+          ],
+          [
+            6.304317874953616e-11,
+            1.8444385516662007e-10,
+            0.11248737767392913
+          ]
+        ]
+      },
+      "fast_tda_truncated_sos": {
+        "intermediate_states": 65,
+        "invariants_au": {
+          "circular": 63.4695668350827,
+          "parallel": 56.12550792336032,
+          "perpendicular": 31.73478341754135,
+          "rho": 1.7685801470552036
+        },
+        "tensor_au": [
+          [
+            17.691363050824187,
+            -1.767194378562659,
+            -1.1869322297780595e-10
+          ],
+          [
+            -1.767194378562659,
+            -6.283984679092681,
+            -2.142883606708861e-10
+          ],
+          [
+            -1.1869322297780595e-10,
+            -2.142883606708861e-10,
+            -0.25784159661180245
+          ]
+        ]
+      },
+      "state": 1,
+      "std2_2pa": {
+        "energy_ev": 4.708,
+        "method": "sTD-DFT response",
+        "parallel_strength_au": 61.259,
+        "tensor_au": [
+          [
+            18.403027,
+            -2.197205,
+            -1.4e-05
+          ],
+          [
+            -2.197205,
+            -6.235037,
+            -1e-06
+          ],
+          [
+            -1.4e-05,
+            -1e-06,
+            -0.149863
+          ]
+        ]
+      },
+      "std2_sos2pa": {
+        "energy_ev": 4.708,
+        "method": "sTD-DFT sum over states",
+        "parallel_strength_au": 59.82,
+        "tensor_au": [
+          [
+            18.173265,
+            -2.39055,
+            -1.6e-05
+          ],
+          [
+            -2.39055,
+            -6.018937,
+            -2e-06
+          ],
+          [
+            -1.6e-05,
+            -2e-06,
+            -0.267228
+          ]
+        ]
+      },
+      "std2_tda_energy_ev": 4.7717,
+      "std2_tda_s2s_reconstruction": {
+        "energy_ev": 4.7717,
+        "method": "pure TDA sum over std2 -s2s moments",
+        "parallel_strength_au": 56.12655292245654,
+        "tensor_au": [
+          [
+            17.691546764704402,
+            -1.7671219562760805,
+            -2.2593165474891628e-07
+          ],
+          [
+            -1.7671219562760805,
+            -6.283891526593409,
+            1.0693145557211497e-06
+          ],
+          [
+            -2.2593165474891628e-07,
+            1.0693145557211497e-06,
+            -0.25784791147540664
+          ]
+        ]
+      }
+    },
+    {
+      "comparisons": {
+        "fast_tda_to_pure_tda_parallel_ratio": 0.9999586369418928,
+        "fast_tda_to_response_parallel_ratio": 2.5394847809225483,
+        "fast_tda_to_sos_parallel_ratio": 2.992095343518808,
+        "largest_off_diagonal_tda_rpa_character_overlap": 0.18463076319206348,
+        "pure_tda_tensor_relative_residual": 2.3411082304679826e-05,
+        "response_tensor_relative_residual": 0.6609565936567326,
+        "sos_tensor_relative_residual": 0.7997520164500866,
+        "tda_energy_residual_ev": 4.0867137576228174e-05,
+        "tda_rpa_x_plus_y_character_overlap": 0.9628880742550322,
+        "truncated_sos_to_full_response_tensor_residual": 0.08733981943356393
+      },
+      "fast_tda": {
+        "energy_ev": 4.900340867137576,
+        "invariants_au": {
+          "circular": 26.78056130707337,
+          "parallel": 28.42191366808516,
+          "perpendicular": 13.390280653536685,
+          "rho": 2.1225778908956827
+        },
+        "response_residual": 3.6093471984651514e-10,
+        "tensor_au": [
+          [
+            -11.830524619274586,
+            3.2306590322280693,
+            -2.237254820108952e-10
+          ],
+          [
+            3.2306590322280693,
+            2.1819636904899697,
+            -5.882463268146151e-11
+          ],
+          [
+            -2.237254820108952e-10,
+            -5.882463268146151e-11,
+            -0.10407231410554132
+          ]
+        ]
+      },
+      "fast_tda_truncated_sos": {
+        "intermediate_states": 65,
+        "invariants_au": {
+          "circular": 22.657141679060018,
+          "parallel": 23.76369445716901,
+          "perpendicular": 11.328570839530009,
+          "rho": 2.0976780561099355
+        },
+        "tensor_au": [
+          [
+            10.942255341945621,
+            -2.766770438179672,
+            2.455131791389086e-10
+          ],
+          [
+            -2.766770438179672,
+            -2.0532349089154085,
+            5.834614434649254e-11
+          ],
+          [
+            2.455131791389086e-10,
+            5.834614434649254e-11,
+            -0.061200767894264624
+          ]
+        ]
+      },
+      "state": 2,
+      "std2_2pa": {
+        "energy_ev": 4.838,
+        "method": "sTD-DFT response",
+        "parallel_strength_au": 11.192,
+        "tensor_au": [
+          [
+            -6.961519,
+            2.632368,
+            -9e-06
+          ],
+          [
+            2.632368,
+            0.478416,
+            -1e-06
+          ],
+          [
+            -9e-06,
+            -1e-06,
+            -0.057128
+          ]
+        ]
+      },
+      "std2_sos2pa": {
+        "energy_ev": 4.838,
+        "method": "sTD-DFT sum over states",
+        "parallel_strength_au": 9.499,
+        "tensor_au": [
+          [
+            -6.344273,
+            2.561708,
+            -1e-06
+          ],
+          [
+            2.561708,
+            0.385423,
+            3e-06
+          ],
+          [
+            -1e-06,
+            3e-06,
+            0.005611
+          ]
+        ]
+      },
+      "std2_tda_energy_ev": 4.9003,
+      "std2_tda_s2s_reconstruction": {
+        "energy_ev": 4.9003,
+        "method": "pure TDA sum over std2 -s2s moments",
+        "parallel_strength_au": 23.76467743690273,
+        "tensor_au": [
+          [
+            -10.94252042155659,
+            2.7667233128432134,
+            -6.605189381288644e-07
+          ],
+          [
+            2.7667233128432134,
+            2.05327454857781,
+            -6.722355936916808e-07
+          ],
+          [
+            -6.605189381288644e-07,
+            -6.722355936916808e-07,
+            0.06120769141204792
+          ]
+        ]
+      }
+    },
+    {
+      "comparisons": {
+        "fast_tda_to_pure_tda_parallel_ratio": 0.9999938534648966,
+        "fast_tda_to_response_parallel_ratio": 1.2168493721669722,
+        "fast_tda_to_sos_parallel_ratio": 1.0383781309158162,
+        "largest_off_diagonal_tda_rpa_character_overlap": 0.014592454539826594,
+        "pure_tda_tensor_relative_residual": 4.9075168848864165e-06,
+        "response_tensor_relative_residual": 0.11799817477920602,
+        "sos_tensor_relative_residual": 0.0632290865266036,
+        "tda_energy_residual_ev": 2.212132054602023e-05,
+        "tda_rpa_x_plus_y_character_overlap": 0.9967880439226049,
+        "truncated_sos_to_full_response_tensor_residual": 0.042555702450481514
+      },
+      "fast_tda": {
+        "energy_ev": 5.001822121320546,
+        "invariants_au": {
+          "circular": 2.219533254832557,
+          "parallel": 1.479688836555038,
+          "perpendicular": 1.1097666274162785,
+          "rho": 1.3333333333333333
+        },
+        "response_residual": 4.07978561636926e-10,
+        "tensor_au": [
+          [
+            -6.589582322841674e-10,
+            -5.609089006279705e-10,
+            -2.2785619568351856
+          ],
+          [
+            -5.609089006279705e-10,
+            8.123499902271275e-10,
+            0.5974851847073721
+          ],
+          [
+            -2.2785619568351856,
+            0.5974851847073721,
+            -5.918912543610396e-12
+          ]
+        ]
+      },
+      "fast_tda_truncated_sos": {
+        "intermediate_states": 65,
+        "invariants_au": {
+          "circular": 2.229077518565886,
+          "parallel": 1.486051679043924,
+          "perpendicular": 1.114538759282943,
+          "rho": 1.3333333333333333
+        },
+        "tensor_au": [
+          [
+            7.031169663728589e-10,
+            4.921589688547248e-10,
+            2.3068133057925713
+          ],
+          [
+            4.921589688547248e-10,
+            -7.120685061608784e-10,
+            -0.501304466998912
+          ],
+          [
+            2.3068133057925713,
+            -0.501304466998912,
+            -4.2589793070191175e-12
+          ]
+        ]
+      },
+      "state": 3,
+      "std2_2pa": {
+        "energy_ev": 4.999,
+        "method": "sTD-DFT response",
+        "parallel_strength_au": 1.216,
+        "tensor_au": [
+          [
+            -0.000161,
+            -1.3e-05,
+            -2.092011
+          ],
+          [
+            -1.3e-05,
+            7e-05,
+            0.428112
+          ],
+          [
+            -2.092011,
+            0.428112,
+            -4e-06
+          ]
+        ]
+      },
+      "std2_sos2pa": {
+        "energy_ev": 4.999,
+        "method": "sTD-DFT sum over states",
+        "parallel_strength_au": 1.425,
+        "tensor_au": [
+          [
+            -0.000117,
+            -9e-06,
+            -2.26698
+          ],
+          [
+            -9e-06,
+            5.5e-05,
+            0.451787
+          ],
+          [
+            -2.26698,
+            0.451787,
+            -8e-06
+          ]
+        ]
+      },
+      "std2_tda_energy_ev": 5.0018,
+      "std2_tda_s2s_reconstruction": {
+        "energy_ev": 5.0018,
+        "method": "pure TDA sum over std2 -s2s moments",
+        "parallel_strength_au": 1.486060813168878,
+        "tensor_au": [
+          [
+            -1.2403563186336003e-06,
+            3.757291907102849e-06,
+            2.3068221050869346
+          ],
+          [
+            3.757291907102849e-06,
+            -7.426078831080083e-07,
+            -0.5012981396821778
+          ],
+          [
+            2.3068221050869346,
+            -0.5012981396821778,
+            1.7836164015355362e-06
+          ]
+        ]
+      }
+    },
+    {
+      "comparisons": {
+        "fast_tda_to_pure_tda_parallel_ratio": 1.0000013184959022,
+        "fast_tda_to_response_parallel_ratio": 1.3278734634284333,
+        "fast_tda_to_sos_parallel_ratio": 1.3452289714860468,
+        "largest_off_diagonal_tda_rpa_character_overlap": 0.0008875284407633781,
+        "pure_tda_tensor_relative_residual": 2.6490293952788716e-06,
+        "response_tensor_relative_residual": 0.15425554126014437,
+        "sos_tensor_relative_residual": 0.20631029363343525,
+        "tda_energy_residual_ev": -5.404008034837204e-06,
+        "tda_rpa_x_plus_y_character_overlap": 0.9879321656658393,
+        "truncated_sos_to_full_response_tensor_residual": 0.16436043349297424
+      },
+      "fast_tda": {
+        "energy_ev": 5.669694595991965,
+        "invariants_au": {
+          "circular": 7.564895121151784,
+          "parallel": 5.043263414101189,
+          "perpendicular": 3.782447560575892,
+          "rho": 1.3333333333333335
+        },
+        "response_residual": 2.0488461362998842e-10,
+        "tensor_au": [
+          [
+            4.5365194920237995e-09,
+            1.5173712954382322e-09,
+            -2.7264348353593952
+          ],
+          [
+            1.5173712954382322e-09,
+            1.7507861157317096e-10,
+            3.388036435963794
+          ],
+          [
+            -2.7264348353593952,
+            3.388036435963794,
+            1.5006463931446645e-10
+          ]
+        ]
+      },
+      "fast_tda_truncated_sos": {
+        "intermediate_states": 65,
+        "invariants_au": {
+          "circular": 5.865006503309103,
+          "parallel": 3.910004335539402,
+          "perpendicular": 2.9325032516545515,
+          "rho": 1.3333333333333333
+        },
+        "tensor_au": [
+          [
+            -4.375372301823424e-09,
+            -1.42639642038991e-09,
+            2.025153512638714
+          ],
+          [
+            -1.42639642038991e-09,
+            -3.267638325448618e-10,
+            -3.2498106881047444
+          ],
+          [
+            2.025153512638714,
+            -3.2498106881047444,
+            -8.899664255811064e-11
+          ]
+        ]
+      },
+      "state": 4,
+      "std2_2pa": {
+        "energy_ev": 5.667,
+        "method": "sTD-DFT response",
+        "parallel_strength_au": 3.798,
+        "tensor_au": [
+          [
+            3.4e-05,
+            2.2e-05,
+            -2.299546
+          ],
+          [
+            2.2e-05,
+            -1.9e-05,
+            2.992259
+          ],
+          [
+            -2.299546,
+            2.992259,
+            4e-06
+          ]
+        ]
+      },
+      "std2_sos2pa": {
+        "energy_ev": 5.667,
+        "method": "sTD-DFT sum over states",
+        "parallel_strength_au": 3.749,
+        "tensor_au": [
+          [
+            3.4e-05,
+            1.4e-05,
+            -1.980249
+          ],
+          [
+            1.4e-05,
+            -1.5e-05,
+            3.184011
+          ],
+          [
+            -1.980249,
+            3.184011,
+            3e-06
+          ]
+        ]
+      },
+      "std2_tda_energy_ev": 5.6697,
+      "std2_tda_s2s_reconstruction": {
+        "energy_ev": 5.6697,
+        "method": "pure TDA sum over std2 -s2s moments",
+        "parallel_strength_au": 3.9099991802215053,
+        "tensor_au": [
+          [
+            3.6562427944954692e-06,
+            6.997628708550419e-07,
+            2.025145782702993
+          ],
+          [
+            6.997628708550419e-07,
+            -8.068517371295961e-06,
+            -3.2498125306833554
+          ],
+          [
+            2.025145782702993,
+            -3.2498125306833554,
+            1.0374242542070359e-07
+          ]
+        ]
+      }
+    },
+    {
+      "comparisons": {
+        "fast_tda_to_pure_tda_parallel_ratio": 0.9999985809195335,
+        "fast_tda_to_response_parallel_ratio": 1.1412571064092936,
+        "fast_tda_to_sos_parallel_ratio": 1.2421909456410118,
+        "largest_off_diagonal_tda_rpa_character_overlap": 0.06528346803756596,
+        "pure_tda_tensor_relative_residual": 5.200442473514148e-06,
+        "response_tensor_relative_residual": 0.0752925717899837,
+        "sos_tensor_relative_residual": 0.13347832126381384,
+        "tda_energy_residual_ev": 5.499739369696499e-06,
+        "tda_rpa_x_plus_y_character_overlap": 0.9870264195383023,
+        "truncated_sos_to_full_response_tensor_residual": 0.04622514835601483
+      },
+      "fast_tda": {
+        "energy_ev": 5.92480549973937,
+        "invariants_au": {
+          "circular": 148.98459637842546,
+          "parallel": 197.74561882753832,
+          "perpendicular": 74.49229818921275,
+          "rho": 2.6545780387290283
+        },
+        "response_residual": 3.0298747083364607e-10,
+        "tensor_au": [
+          [
+            24.147733563209766,
+            14.689381171653661,
+            2.928363119605751e-10
+          ],
+          [
+            14.689381171653661,
+            5.016346613061488,
+            -2.840767483754175e-10
+          ],
+          [
+            2.928363119605751e-10,
+            -2.840767483754175e-10,
+            0.5983624515993942
+          ]
+        ]
+      },
+      "fast_tda_truncated_sos": {
+        "intermediate_states": 65,
+        "invariants_au": {
+          "circular": 138.16403255118092,
+          "parallel": 191.655519628192,
+          "perpendicular": 69.08201627559046,
+          "rho": 2.7743185558397174
+        },
+        "tensor_au": [
+          [
+            -23.329609029902308,
+            -14.275777499397599,
+            -2.0510971634353772e-10
+          ],
+          [
+            -14.275777499397599,
+            -6.111597525065631,
+            2.879698460500028e-10
+          ],
+          [
+            -2.0510971634353772e-10,
+            2.879698460500028e-10,
+            -0.49064072091268224
+          ]
+        ]
+      },
+      "state": 5,
+      "std2_2pa": {
+        "energy_ev": 5.836,
+        "method": "sTD-DFT response",
+        "parallel_strength_au": 173.27,
+        "tensor_au": [
+          [
+            22.985674,
+            13.347613,
+            -1.5e-05
+          ],
+          [
+            13.347613,
+            4.610183,
+            -3e-06
+          ],
+          [
+            -1.5e-05,
+            -3e-06,
+            0.454391
+          ]
+        ]
+      },
+      "std2_sos2pa": {
+        "energy_ev": 5.836,
+        "method": "sTD-DFT sum over states",
+        "parallel_strength_au": 159.191,
+        "tensor_au": [
+          [
+            21.382703,
+            12.868007,
+            -2.1e-05
+          ],
+          [
+            12.868007,
+            5.555525,
+            -5e-06
+          ],
+          [
+            -2.1e-05,
+            -5e-06,
+            0.429263
+          ]
+        ]
+      },
+      "std2_tda_energy_ev": 5.9248,
+      "std2_tda_s2s_reconstruction": {
+        "energy_ev": 5.9248,
+        "method": "pure TDA sum over std2 -s2s moments",
+        "parallel_strength_au": 191.65579160318214,
+        "tensor_au": [
+          [
+            -23.329725629861652,
+            -14.275722882422437,
+            7.273428823474212e-07
+          ],
+          [
+            -14.275722882422437,
+            -6.111513076117227,
+            3.0223026830445306e-06
+          ],
+          [
+            7.273428823474212e-07,
+            3.0223026830445306e-06,
+            -0.4906338635795083
+          ]
+        ]
+      }
+    }
+  ]
+}

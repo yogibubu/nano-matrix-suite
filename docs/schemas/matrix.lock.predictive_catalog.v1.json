@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.predictive_catalog.v1",
+  "title": "LOCK predictive catalog",
+  "type": "object",
+  "required": ["schema", "source_fit_schema", "temperature_K", "dipole_debye", "maximum_N", "uncertainty", "partition_function", "line_count", "lines"],
+  "properties": {
+    "schema": {"const": "matrix.lock.predictive_catalog.v1"},
+    "source_fit_schema": {"const": "matrix.lock.spectral_fit_result.v1"},
+    "model_schema": {"type": "string"},
+    "temperature_K": {"type": "number", "exclusiveMinimum": 0},
+    "dipole_debye": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number"}},
+    "maximum_N": {"type": "integer", "minimum": 0},
+    "solved_maximum_N": {"type": "integer", "minimum": 0},
+    "uncertainty": {
+      "type": "object",
+      "required": ["method", "coverage", "variables"]
+    },
+    "partition_function": {
+      "type": "object",
+      "required": ["catalog", "reference", "reference_maximum_N", "completeness_fraction", "missing_fraction_upper_estimate"],
+      "properties": {
+        "catalog": {"type": "number", "minimum": 0},
+        "reference": {"type": "number", "minimum": 0},
+        "reference_maximum_N": {"type": "integer", "minimum": 0},
+        "completeness_fraction": {"type": "number", "minimum": 0, "maximum": 1},
+        "missing_fraction_upper_estimate": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "line_count": {"type": "integer", "minimum": 0},
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["line", "frequency_MHz", "standard_uncertainty_MHz", "line_strength_D2", "intensity", "relative_intensity", "lower", "upper", "frequency_gradient"],
+        "properties": {
+          "line": {"type": "integer", "minimum": 1},
+          "frequency_MHz": {"type": "number", "exclusiveMinimum": 0},
+          "standard_uncertainty_MHz": {"type": "number", "minimum": 0},
+          "line_strength_D2": {"type": "number", "exclusiveMinimum": 0},
+          "intensity": {"type": "number", "exclusiveMinimum": 0},
+          "relative_intensity": {"type": "number", "exclusiveMinimum": 0, "maximum": 100},
+          "lower": {"$ref": "#/$defs/state"},
+          "upper": {"$ref": "#/$defs/state"},
+          "frequency_gradient": {"type": "object", "additionalProperties": {"type": "number"}}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "state": {
+      "type": "object",
+      "required": ["N", "two_J", "two_F", "Ka", "Kc", "nuclear_path"],
+      "properties": {
+        "N": {"type": "integer", "minimum": 0},
+        "two_J": {"type": "integer", "minimum": 0},
+        "two_F": {"type": "integer", "minimum": 0},
+        "Ka": {"type": "integer", "minimum": 0},
+        "Kc": {"type": "integer", "minimum": 0},
+        "nuclear_path": {"type": "array", "items": {"type": "integer", "minimum": 0}}
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.ram_k_fit_checkpoint.v1",
+  "title": "Restartable LOCK RAM K fit checkpoint",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "starting_source", "parameter_names", "scaled_coordinates", "fit_target", "jacobian", "loss", "completed_iterations", "target_rms_MHz", "history"],
+  "properties": {
+    "schema": {"const": "matrix.lock.ram_k_fit_checkpoint.v1"},
+    "starting_source": {"type": "string"},
+    "parameter_names": {"type": "array", "items": {"type": "string"}},
+    "scaled_coordinates": {"type": "array", "items": {"type": "number"}},
+    "fit_target": {"enum": ["observed", "belgi"]},
+    "jacobian": {"enum": ["analytic", "hybrid", "hellmann-feynman"]},
+    "loss": {"enum": ["linear", "soft_l1", "huber"]},
+    "completed_iterations": {"type": "integer", "minimum": 1},
+    "target_rms_MHz": {"type": "number", "minimum": 0},
+    "history": {"type": "array", "items": {"type": "object"}}
+  }
+}

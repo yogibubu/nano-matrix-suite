@@ -1,0 +1,34 @@
+{
+  "host": "oracle.example.invalid",
+  "remote_workdir": "/example/compute-workspace/sati_h2o_ionization_20261020",
+  "method": "B3LYP/6-31+G(d)",
+  "tasks": "optimization and anharmonic frequency analysis",
+  "resources": {
+    "threads_per_job": 4,
+    "memory_GB_per_job": 4,
+    "maximum_concurrent_jobs": 2
+  },
+  "authorization": "User explicitly requested on 2026-10-20: fai i calcoli B3LYP/6-31+G* anarmonici su oracle per H2O e catione. Sono brevi",
+  "jobs": [
+    {
+      "name": "h2o",
+      "charge": 0,
+      "multiplicity": 1,
+      "input_sha256": "735b873f54ae16de9ed831d982100d715d07c07806ef45721b10ba75bde37864",
+      "status": "normal_termination",
+      "elapsed_seconds": 8.3,
+      "log_sha256": "d1670e55964cd755534f770011fabaf11ac96420e6005652b01c1b939fdddb77",
+      "fchk_sha256": "2df3402d12316d9a1fa3cb137b616649f9fd6ffb6f272332bd7176317f4348c0"
+    },
+    {
+      "name": "h2o_plus",
+      "charge": 1,
+      "multiplicity": 2,
+      "input_sha256": "06ee77d72ce138c7ecd7c3821c72939f71129d1c517f1e52d3e53bfde4fcbcb6",
+      "status": "normal_termination",
+      "elapsed_seconds": 9.7,
+      "log_sha256": "037c717b42ae6e1568a6cade8287ec1997904683d6a510976640f7436dd68ee7",
+      "fchk_sha256": "054133c7ede2f34c4faa162043365d584b5b779eebdd68de4d48e93f88dec51a"
+    }
+  ]
+}

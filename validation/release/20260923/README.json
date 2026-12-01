@@ -1,0 +1,58 @@
+{
+  "benchmark": {
+    "file": "gfn2_symmetry_h2o_cpu.json",
+    "records": [
+      {
+        "ao_dimension": 6,
+        "atoms": 3,
+        "backend": "cpu",
+        "block_dimensions": [
+          3,
+          1,
+          2
+        ],
+        "block_labels": [
+          "A1",
+          "B1",
+          "B2"
+        ],
+        "blocked_device_transfers": 0,
+        "blocked_iscf_seconds": 0.9505690410733223,
+        "blocked_iterations": 21,
+        "blocked_matrix_bytes": 112,
+        "blocked_peak_device_bytes": 0,
+        "blocked_peak_rss_bytes": 249233408,
+        "blocked_total_seconds": 1.5957817089511082,
+        "energy_error_hartree": 1.7763568394002505e-15,
+        "full_iscf_seconds": 0.7230489159701392,
+        "full_iterations": 21,
+        "full_matrix_bytes": 288,
+        "full_total_seconds": 1.4148947909707204,
+        "gradient_error_hartree_per_bohr": 7.840950111415168e-16,
+        "iscf_speedup": 0.7606485007693057,
+        "memory_reduction": 2.5714285714285716,
+        "parity_tolerances": {
+          "energy_hartree": 5e-10,
+          "gradient_hartree_per_bohr": 5e-07,
+          "precision_note": "float64"
+        },
+        "point_group": "C2V",
+        "system": "H2O"
+      }
+    ]
+  },
+  "commit": "c4c025e2968c0aa4c18e080f30ec58164c603d56",
+  "corpus": {
+    "file": "gfn2_corpus_18_local.json",
+    "maxima": {
+      "bond_order_max_absolute": 7.490445639302123e-07,
+      "charge_max_absolute_electron": 5.069113998557029e-07,
+      "energy_absolute_hartree": 5.7287454779952895e-09,
+      "gradient_max_absolute_hartree_per_bohr": 4.4999450499183524e-08
+    },
+    "passed_cases": 18,
+    "total_cases": 18
+  },
+  "release_tag": "v0.1.0rc8-native-c4c025e29",
+  "schema": "matrix.release.measurements.v1"
+}

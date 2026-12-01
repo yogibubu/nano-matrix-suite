@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools==84.0.0", "wheel==0.48.0", "numpy==2.3.5"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "matrix-mifune"
+version = "0.1.0rc8"
+description = "MIFUNE state-of-the-art molecular dynamics and Langevin sampling for MATRIX"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "matrix-chem==0.1.0rc8",
+  "matrix-core==0.1.0rc8",
+  "matrix-epoc==0.1.0rc8",
+  "matrix-link==0.1.0rc8",
+  "matrix-numerics==0.1.0rc8",
+  "matrix-zaff==0.1.0rc8",
+  "matrix-smith==0.1.0rc8",
+  "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+gpu = ["torch>=2.6"]
+gfn2-zaff-composite = ["matrix-link[gfn2-zaff-composite]==0.1.0rc8"]
+
+[project.scripts]
+matrix-mifune = "matrix_mifune.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.exclude-package-data]
+matrix_mifune = ["*.cpp"]
+
+[tool.ruff]
+extend = "../../pyproject.toml"
+
+[tool.ruff.lint]
+extend-select = ["F"]

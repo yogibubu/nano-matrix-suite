@@ -1,0 +1,48 @@
+{
+  "schema": "matrix.lock.general_lam_kernel_benchmark.v1",
+  "date": "2026-10-19",
+  "base_commit": "e96e2a06888ab858bd0b27f59a2ea8f13461e694",
+  "source_sha256": {
+    "packages/matrix-rovib/src/matrix_rovib/general_lam_operator.py": "b180d880624280d128b309eabd987114ace2a6b679e061cb84a48c56be5b3765",
+    "packages/matrix-rovib/src/matrix_rovib/lam_fit.py": "ed68e209d17ad985c344033d777878d8fc7d009fb32f44c82072e8e9231e50bd",
+    "packages/matrix-rovib/src/matrix_rovib/lam_rotation.py": "477ee1ee8dfb2c504a0908db8f504c82b0fca99881944e73f51d2ce30e87d2f9",
+    "packages/matrix-rovib/src/matrix_rovib/operator_engine.py": "1f668c9ac68008f272a15118c0b25b9277d62ae3060e64e0f028f883b1d3770a"
+  },
+  "blas_threads": 1,
+  "checks": [
+    {
+      "kernel": "batched factorized Hellmann-Feynman",
+      "J": 6,
+      "parameter_count": 30,
+      "old_seconds": 0.3838040840346366,
+      "new_seconds": 0.11384249990805984,
+      "speedup": 3.3713602946579706,
+      "maximum_derivative_difference": 1.3642420526593924e-12,
+      "comparison": "Previous committed row-loop kernel applied to the same contracted factors and eigenvectors."
+    },
+    {
+      "kernel": "sparse rotational-block assembly",
+      "shape": [
+        1125,
+        1125
+      ],
+      "term_count": 50,
+      "old_seconds": 0.18930216692388058,
+      "new_seconds": 0.04820908303372562,
+      "speedup": 3.9266908850236892,
+      "maximum_matrix_difference_MHz": 9.094947017729282e-13,
+      "comparison": "Previous committed Kronecker-assembly kernel on identical deterministic synthetic factors (random seed 671)."
+    },
+    {
+      "kernel": "reusable DVR contractions",
+      "J": 6,
+      "lam_states": 401,
+      "requested_roots": 200,
+      "workspace_preparation_seconds": 6.613719291985035,
+      "uncached_seconds": 4.607377500040457,
+      "workspace_seconds": 1.1489212079904974,
+      "speedup": 4.010177084378935,
+      "maximum_level_difference_MHz": 0.0
+    }
+  ]
+}

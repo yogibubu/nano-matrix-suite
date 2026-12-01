@@ -1,0 +1,108 @@
+{
+  "schema": "matrix.localized_gfn2_lcb26_orbital_screened_fit.v1",
+  "fit_data": "docs/reports/localized_gfn2_lcb26_bond_fit_data_20261003.json",
+  "integral_definition": "K0 = w_A w_B [eta_A+eta_B-2 chi gamma_AB(R)], gamma_AB=(R^2+mean(eta_A,eta_B)^-2)^-1/2; chi is a single global screening factor",
+  "orbital_definition": "w_A,w_B are squared Lowdin coefficients of the local 2x2 GFN2 bonding orbital; antibonding transition charges are \u00b1sqrt(w_A w_B)",
+  "denominator": "local generalized 2x2 GFN2 antibonding-minus-bonding gap, frozen at reference",
+  "atomic_combination": "geometric mean of four positive atomic scale factors; continuous charge/delocalization and Pauling-order modulation",
+  "valence_hardness_hartree": {
+    "H": 0.405771,
+    "C": 0.594848644937,
+    "N": 0.5152519503756,
+    "O": 0.5195457349920001
+  },
+  "coefficient_names": [
+    "atomic_scale_H",
+    "atomic_scale_C",
+    "atomic_scale_N",
+    "atomic_scale_O",
+    "synthon_abs_charge",
+    "synthon_delocalization",
+    "bond_order_exponent",
+    "interatomic_screening"
+  ],
+  "coefficients": [
+    9.999999999999805,
+    1.1848241124332295,
+    0.8763517558126228,
+    1.4488013080561877,
+    1.2078137474031763,
+    0.29017823662359116,
+    0.10000000000248842,
+    0.5778838983619623
+  ],
+  "adjustable_correction_parameters": 8,
+  "fit_objective": {
+    "indexed_gradient_group_weight": 0.25,
+    "harmonic_gradient_group_weight": 1.0,
+    "harmonic_curvature_group_weight": 0.5,
+    "gradient_scale_hartree_per_bohr": 0.005,
+    "curvature_scale_hartree_per_bohr2": 0.02,
+    "regularization": 0.002,
+    "bounds": [
+      [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        -3.0,
+        -3.0,
+        0.1,
+        0.0
+      ],
+      [
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        3.0,
+        3.0,
+        3.0,
+        1.0
+      ]
+    ]
+  },
+  "optimizer": {
+    "success": true,
+    "message": "`ftol` termination condition is satisfied.",
+    "evaluations": 29,
+    "cost": 2.6660322221192967
+  },
+  "scores": {
+    "train_geometry": {
+      "cases": 315,
+      "mean_gradient_rms_before_hartree_per_bohr": 0.004668419179214261,
+      "mean_gradient_rms_after_hartree_per_bohr": 0.007093758681797694,
+      "mean_cartesian_hessian_rms_before_hartree_per_bohr2": null,
+      "mean_cartesian_hessian_rms_after_hartree_per_bohr2": null
+    },
+    "train": {
+      "cases": 11,
+      "mean_gradient_rms_before_hartree_per_bohr": 0.0051130297802097205,
+      "mean_gradient_rms_after_hartree_per_bohr": 0.006812261616007847,
+      "mean_cartesian_hessian_rms_before_hartree_per_bohr2": 0.015307550297491595,
+      "mean_cartesian_hessian_rms_after_hartree_per_bohr2": 0.007130529652181058
+    },
+    "validation": {
+      "cases": 7,
+      "mean_gradient_rms_before_hartree_per_bohr": 0.00457849563721207,
+      "mean_gradient_rms_after_hartree_per_bohr": 0.006357092834387695,
+      "mean_cartesian_hessian_rms_before_hartree_per_bohr2": 0.011724034270163664,
+      "mean_cartesian_hessian_rms_after_hartree_per_bohr2": 0.006941759098028313
+    },
+    "external_validation": {
+      "cases": 1,
+      "mean_gradient_rms_before_hartree_per_bohr": 0.0029286490086289515,
+      "mean_gradient_rms_after_hartree_per_bohr": 0.0050027597435817065,
+      "mean_cartesian_hessian_rms_before_hartree_per_bohr2": 0.009370979125561323,
+      "mean_cartesian_hessian_rms_after_hartree_per_bohr2": 0.006274071195018664
+    }
+  },
+  "selection_status": "rejected; optimized bond MAE 0.01209 angstrom exceeds uncorrected GFN2 0.00612 angstrom",
+  "optimized_geometry_validation": "docs/reports/localized_gfn2_lcb26_optimized_validation_orbital_screened_20261003.json",
+  "limitations": [
+    "The screened transition-charge monopole contraction approximates the full two-electron integral.",
+    "Local orbital coefficients and gap are frozen at reference geometry.",
+    "H,C,N,O neutral singlets only; held-out set is exploratory, not blind."
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "schema": "matrix.lock.adaptive_qm_qualification.v1",
+  "date": "2026-10-19",
+  "parent_commit": "1d3250a92a28a265ee06c1dc47583a1a81f398f0",
+  "implementation_state": "local uncommitted implementation; submission artifacts remain frozen",
+  "regression": {
+    "command": [
+      "/example/local-workspace/.venvs/matrix/bin/python3",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short",
+      "tests/test_matrix_lock.py",
+      "tests/test_matrix_lock_spectral_fit.py",
+      "tests/test_matrix_oracle_pi_lock.py",
+      "tests/test_matrix_lock_general_lam_manifest.py",
+      "tests/test_matrix_lock_two_top_transport.py",
+      "tests/test_matrix_lock_fourier_lam.py",
+      "tests/test_matrix_lock_g36_rovib.py",
+      "tests/test_matrix_lock_tunneling_manifold.py",
+      "tests/test_matrix_lock_spin_hyperfine.py",
+      "tests/test_matrix_rovib_workflows.py",
+      "tests/test_matrix_lock_unified.py",
+      "tests/test_matrix_cli.py::test_gaussian_promote_rovib_cli_calls_adapter",
+      "tests/test_matrix_cli.py::test_rovib_summarize_cli_prints_summary",
+      "tests/test_matrix_cli.py::test_lock_rotor_input_cli_writes_compatibility_input",
+      "tests/test_matrix_cli.py::test_lock_esalc_scan_help_uses_only_public_esalc_name",
+      "tests/test_matrix_cli.py::test_lock_rotor_spectrum_cli_calls_native_writer",
+      "tests/test_matrix_lock_fit_convergence.py",
+      "tests/test_matrix_numerics_trust_region.py",
+      "tests/test_matrix_morpheus.py",
+      "tests/test_oracle_fragment_rotation_analytic.py",
+      "tests/test_oracle_face_primitives.py",
+      "tests/test_matrix_smith_relative_pose_blocks.py",
+      "tests/test_matrix_smith_disconnected_chart_selection.py",
+      "tests/test_matrix_smith_coordinate_runtime.py",
+      "tests/test_matrix_gaussian_gic_writer.py",
+      "tests/test_matrix_lock_fit_analysis.py",
+      "tests/test_matrix_lock_identifiability.py",
+      "tests/test_matrix_lock_correlated_lam.py",
+      "tests/test_matrix_lock_moving_contraction.py",
+      "tests/test_matrix_lock_lam_measurements.py",
+      "tests/test_matrix_lock_acetone_reference.py",
+      "tests/test_matrix_lock_response_acceleration.py",
+      "tests/test_matrix_lock_joint_parallel.py",
+      "tests/test_matrix_lock_basis_qualification.py",
+      "tests/test_matrix_lock_lam_rotational_observables.py",
+      "tests/test_matrix_lock_joint_morpheus.py",
+      "tests/test_matrix_lock_prediction_budget.py",
+      "tests/test_matrix_lock_full_workspace.py",
+      "tests/test_matrix_lock_degenerate_manifold.py",
+      "tests/test_matrix_lock_structured_acquisition.py",
+      "tests/test_matrix_lock_structure_spectrum.py",
+      "tests/test_smith_eckart_chart.py",
+      "tests/test_matrix_lock_methodological_extensions.py",
+      "tests/test_matrix_lock_single_system_diagnostics.py",
+      "tests/test_matrix_lock_closure.py",
+      "tests/test_matrix_lock_fixed_variational.py",
+      "tests/test_matrix_lock_build_contract.py",
+      "tests/test_matrix_lock_kinetic_hierarchy.py",
+      "tests/test_matrix_lock_model_hierarchy_qualification.py",
+      "tests/test_matrix_lock_response_reuse.py",
+      "tests/test_matrix_lock_fit_benchmark.py",
+      "tests/test_matrix_lock_qm_subspace_fit.py",
+      "tests/test_matrix_lock_adaptive_couplings.py"
+    ],
+    "exit_code": 0,
+    "seconds": 31.629655207972974,
+    "passed": 459,
+    "log_sha256": "964d35151bf8f9726418c707ef46eaaffae1ae42d4747986338bb2ff89c395da",
+    "source_environment": "explicit packages/*/src PYTHONPATH; existing matrix virtual environment"
+  },
+  "static_checks": {
+    "ruff": "passed for changed files and new tests/benchmarks",
+    "git_diff_check": "passed"
+  },
+  "changes": [
+    "complete-fit benchmark with timing, tracked memory, parallelism, spectral equivalence and accepted-workspace replay",
+    "native spectral selection of supplied GF/TRINITY VSCF n-mode coupling blocks",
+    "QM-supported nonlinear combination refinement using the shared MORPHEUS bounded SVD LM kernel"
+  ],
+  "coupled_model": {
+    "selected_blocks": [
+      "important"
+    ],
+    "maximum_frequency_error_ratio": 0.00014831312000751495,
+    "basis_convergence_certified": false
+  },
+  "native_correlated_qm": {
+    "success": true,
+    "experimental_rank": 1,
+    "augmented_rank": 2,
+    "hamiltonian_solves": 4
+  },
+  "evidence_files": {
+    "docs/reports/lock_full_fit_benchmark_20261019.json": "0d45078e2e9883482dcc8fe07dff482880250a53b97459f1bc78c71374495cf2",
+    "docs/reports/lock_adaptive_qm_examples_20261019.json": "e2e418dc52b025c1ae0519ba0db6994c6389d4847598f92ed523ac7e4c18e9cc"
+  },
+  "source_sha256": {
+    "packages/matrix-rovib/src/matrix_rovib/adaptive_couplings.py": "5bf93e750d09aeecea6e9935be2d26849e000d2d4940860653205f26c0d2b195",
+    "packages/matrix-rovib/src/matrix_rovib/qm_subspace_fit.py": "b807371f161cb38fbfa2e63e7c6d4c30d9a533d14d59fd06156fa969068c7fd3",
+    "packages/matrix-rovib/src/matrix_rovib/fit_benchmark.py": "137187f45dec32d541d4e6629b85ad7e4688bcc21dc8233b97a9f396334db81a",
+    "packages/matrix-rovib/src/matrix_rovib/lam_fit.py": "d738713a847ddb4bdd537f7283fef62f2d9f934a4afce8e7653ed873070087cb",
+    "packages/matrix-rovib/src/matrix_rovib/api.py": "9991c06992b9eea8e9d8edc3d2008a20c187602ea9e07758899c24e462583ac0",
+    "packages/matrix-rovib/src/matrix_rovib/__init__.py": "cb5dd86ab89af52b193f9d3d173c3026d07a12c0909092c16fdef19c17c365c0",
+    "tests/test_matrix_lock_adaptive_couplings.py": "8c82e3a2c181b3a41235a92b506219313a58b5d484c518c9c1c0000233d74192",
+    "tests/test_matrix_lock_qm_subspace_fit.py": "bb2953ed6901ca3af7a3b9aef2157f7e9fb1dc8863b2cace19d87884c786f953",
+    "tests/test_matrix_lock_fit_benchmark.py": "83b0a643c7b5506706b11de0de7b44e971310307912e181734d2e8345e7d7c4e",
+    "tests/benchmarks/lock_full_fit.py": "8abeac1ae356d7d4f2c34a7d31b0b9b099380c7377365dcdc77428730bf5352c",
+    "tests/benchmarks/lock_adaptive_qm.py": "02c47dfab57820fef9fb30bdff096d5cde1a538476e466680fc71385ae13ac21",
+    "docs/lock/adaptive_qm_refinement.md": "4dbc1efe0984ddbad5168f210c2639c78aa91d6a2adbc455b65c4a2d4311292a"
+  },
+  "limits": [
+    "benchmarks and stress fixtures are synthetic; no new experimental molecular fit or accuracy claim",
+    "small complete fits show modest gains; parallel overhead can exceed useful work",
+    "allocation tracing excludes uninstrumented native memory; RSS is a process lifetime high-water mark",
+    "n-mode selection compresses only supplied couplings and requested frequencies; one-mode terms and supplied tensors remain present",
+    "the VSCF bridge currently uses a path plus confined active coordinates on the existing GF common active grid",
+    "model reduction does not certify missing QC couplings, VSCF correlation error or numerical grid/basis convergence",
+    "new QM method preserves all parameters, original bounds, covariance and Gaussian predicates; inner LM state is not serialized for this method"
+  ]
+}

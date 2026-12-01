@@ -1,0 +1,374 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.sati.resonance_raman_request.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "initial",
+    "surfaces",
+    "laser_wavenumbers_cm"
+  ],
+  "properties": {
+    "schema": {
+      "const": "matrix.sati.resonance_raman_request.v1"
+    },
+    "initial": {
+      "type": "object",
+      "required": [
+        "force_constants_hartree",
+        "metric_inverse_amu",
+        "reference_esalc",
+        "coordinate_identity"
+      ],
+      "properties": {
+        "force_constants_hartree": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "number"
+            }
+          }
+        },
+        "metric_inverse_amu": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "number"
+            }
+          }
+        },
+        "reference_esalc": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "number"
+          }
+        },
+        "coordinate_identity": {
+          "type": "string",
+          "minLength": 1
+        },
+        "gradient_hartree": {
+          "anyOf": [
+            {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "number"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "surfaces": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "final",
+          "electronic_gap_cm",
+          "transition_dipole_au"
+        ],
+        "properties": {
+          "final": {
+            "type": "object",
+            "required": [
+              "reference_esalc",
+              "coordinate_identity"
+            ],
+            "properties": {
+              "force_constants_hartree": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              },
+              "metric_inverse_amu": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              },
+              "reference_esalc": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "number"
+                }
+              },
+              "coordinate_identity": {
+                "type": "string",
+                "minLength": 1
+              },
+              "gradient_hartree": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "number"
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "label": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "electronic_gap_cm": {
+            "type": "number"
+          },
+          "transition_dipole_au": {
+            "anyOf": [
+              {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "number"
+                }
+              },
+              {
+                "type": "object",
+                "required": [
+                  "real",
+                  "imag"
+                ],
+                "properties": {
+                  "real": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "number"
+                    }
+                  },
+                  "imag": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "number"
+                    }
+                  }
+                },
+                "additionalProperties": false
+              }
+            ]
+          },
+          "transition_gradient_esalc_au": {
+            "anyOf": [
+              {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "required": [
+                  "real",
+                  "imag"
+                ],
+                "properties": {
+                  "real": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "type": "number"
+                      }
+                    }
+                  },
+                  "imag": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "type": "number"
+                      }
+                    }
+                  }
+                },
+                "additionalProperties": false
+              }
+            ]
+          },
+          "transition_reference_esalc": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "number"
+            }
+          },
+          "pes_model": {
+            "enum": [
+              "local",
+              "AH",
+              "AS",
+              "ASF",
+              "VH",
+              "VG",
+              "VGF",
+              "gVH"
+            ],
+            "default": "local"
+          },
+          "reference_state": {
+            "enum": [
+              "initial",
+              "final"
+            ],
+            "default": "initial"
+          }
+        }
+      }
+    },
+    "laser_wavenumbers_cm": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "number",
+        "exclusiveMinimum": 0
+      }
+    },
+    "raman": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "enum": [
+            "TI",
+            "TD"
+          ],
+          "default": "TI"
+        },
+        "operator": {
+          "enum": [
+            "FC",
+            "HT",
+            "FCHT"
+          ],
+          "default": "FCHT"
+        },
+        "gamma_cm": {
+          "oneOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          ]
+        },
+        "temperature_K": {
+          "type": "number",
+          "minimum": 0
+        },
+        "time_step_fs": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "maximum_initial_quanta": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maximum_final_quanta": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maximum_intermediate_quanta": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maximum_class": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "workers": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maximum_states": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maximum_transitions": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maximum_dipole_pairs": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maximum_integrals": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "chunk_size": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "memory_budget_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "time_points": {
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 131073
+        },
+        "include_rayleigh": {
+          "type": "boolean"
+        },
+        "include_antiresonant": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

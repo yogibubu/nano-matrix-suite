@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools==84.0.0", "wheel==0.48.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "matrix-neo"
+version = "0.1.0rc8"
+description = "NEO molecular geometry correction from pretrained ensembles"
+requires-python = ">=3.11"
+dependencies = ["matrix-chem==0.1.0rc8", "numpy>=1.24"]
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+matrix_neo = ["models/manifest.json", "models/xtb_7.npz", "models/xtb_19.npz", "models/xtb_31.npz"]

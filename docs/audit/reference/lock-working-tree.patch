@@ -1,0 +1,45 @@
+diff --git a/packages/matrix-core/src/matrix_core/calculation_protocols.py b/packages/matrix-core/src/matrix_core/calculation_protocols.py
+index cce5c50c3..bb09782ce 100644
+--- a/packages/matrix-core/src/matrix_core/calculation_protocols.py
++++ b/packages/matrix-core/src/matrix_core/calculation_protocols.py
+@@ -13,10 +13,10 @@ from .operation_registry import operation_contract
+ 
+ 
+ CALCULATION_PROTOCOL_ATLAS_SCHEMA = "matrix.calculation_protocol_atlas.v1"
+-CALCULATION_PROTOCOL_ATLAS_ID = "nano-matrix-calculation-protocols-v15"
+-CALCULATION_PROTOCOL_ATLAS_VERSION = "15.0.0"
++CALCULATION_PROTOCOL_ATLAS_ID = "nano-matrix-calculation-protocols-v16"
++CALCULATION_PROTOCOL_ATLAS_VERSION = "16.0.0"
+ EXPECTED_CALCULATION_PROTOCOL_ATLAS_SHA256 = (
+-    "8d277ff7496ff59fa126422e7b654e84028de69c08e3ce69530e3ed48a55cbb3"
++    "64e32904eced132cc71b95d79a2738cf5b4ec74a4bfb45ba0d58b0402db50dfa"
+ )
+ CALCULATION_LIFECYCLE = (
+     "request",
+@@ -190,7 +190,7 @@ class CalculationProtocolAtlas:
+ 
+ 
+ def load_calculation_protocol_atlas() -> CalculationProtocolAtlas:
+-    resource = resources.files("matrix_core").joinpath("data/calculation_protocol_atlas_v15.json")
++    resource = resources.files("matrix_core").joinpath("data/calculation_protocol_atlas_v16.json")
+     raw = resource.read_bytes()
+     digest = hashlib.sha256(raw).hexdigest()
+     if digest != EXPECTED_CALCULATION_PROTOCOL_ATLAS_SHA256:
+diff --git a/tests/test_matrix_calculation_protocol_atlas.py b/tests/test_matrix_calculation_protocol_atlas.py
+index 2422254ff..15f4c0003 100644
+--- a/tests/test_matrix_calculation_protocol_atlas.py
++++ b/tests/test_matrix_calculation_protocol_atlas.py
+@@ -24,8 +24,11 @@ def test_calculation_protocol_atlas_freezes_gateway_and_lifecycle() -> None:
+     assert atlas.payload["scientific_decision_policy"] == "scientific_owner_only"
+     assert tuple(atlas.payload["lifecycle"]) == CALCULATION_LIFECYCLE
+     assert len(atlas.protocols) == 25
+-    # The single-mode ESALC-I route is versioned separately from the complete route.
+-    assert len(atlas.keymaker_routes) == 61
++    # Includes chart validation and the native-PES variational calculation route.
++    assert len(atlas.keymaker_routes) == 63
++    assert atlas.resolve_keymaker_action(
++        "prediction_assignment", "trinity.native_pes_variational"
++    ).protocol_id == "surface.selective_anharmonic.v1"
+     assert atlas.resolve_keymaker_action(
+         "prediction_assignment", "trinity.esalci_gvpt2_ir"
+     ).protocol_id == "spectroscopy.variational.v1"

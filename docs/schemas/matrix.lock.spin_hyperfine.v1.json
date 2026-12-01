@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.spin_hyperfine.v1",
+  "title": "LOCK field-free spin and hyperfine model",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "tensor_frame", "coupling_tree", "electron", "nuclei"],
+  "properties": {
+    "schema": {"const": "matrix.lock.spin_hyperfine.v1"},
+    "tensor_frame": {"const": "body-fixed a,b,c"},
+    "coupling_tree": {"const": "N+S=J; sequential-nuclear-spins=I; J+I=F"},
+    "electron": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["two_S", "isotropic_spin_rotation_MHz"],
+      "properties": {
+        "two_S": {"type": "integer", "minimum": 0},
+        "isotropic_spin_rotation_MHz": {"type": "number"},
+        "anisotropic_spin_rotation_tensor_MHz": {"$ref": "#/$defs/tensor6"},
+        "zero_field_splitting_tensor_MHz": {"$ref": "#/$defs/tensor6"},
+        "spin_lam_momentum_vectors_MHz": {
+          "type": "array",
+          "maxItems": 2,
+          "items": {"$ref": "#/$defs/vector3"},
+          "description": "One body-fixed a,b,c coefficient vector per LAM for 1/2 {e_mu(q),p_mu}.S, in MHz"
+        }
+      }
+    },
+    "nuclei": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label", "two_I", "quadrupole_tensor_MHz"],
+        "properties": {
+          "label": {"type": "string", "minLength": 1},
+          "two_I": {"type": "integer", "minimum": 0},
+          "quadrupole_tensor_MHz": {
+            "type": "array",
+            "minItems": 6,
+            "maxItems": 6,
+            "items": {"type": "number"},
+            "description": "Cartesian aa,bb,cc,ab,ac,bc components in MHz"
+          },
+          "fermi_contact_MHz": {"type": "number", "default": 0.0},
+          "isotropic_nuclear_spin_rotation_MHz": {"type": "number", "default": 0.0},
+          "electron_nuclear_dipolar_tensor_MHz": {"$ref": "#/$defs/tensor6"}
+        }
+      }
+    },
+    "nuclear_spin_spin": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["left", "right", "isotropic_MHz", "dipolar_tensor_MHz"],
+        "properties": {
+          "left": {"type": "string", "minLength": 1},
+          "right": {"type": "string", "minLength": 1},
+          "isotropic_MHz": {"type": "number"},
+          "dipolar_tensor_MHz": {"$ref": "#/$defs/tensor6"}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "tensor6": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {"type": "number"},
+      "description": "Cartesian aa,bb,cc,ab,ac,bc components in MHz"
+    },
+    "vector3": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {"type": "number"}
+    }
+  }
+}

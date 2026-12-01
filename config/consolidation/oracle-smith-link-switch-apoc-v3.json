@@ -1,0 +1,75 @@
+{
+  "schema": "matrix.consolidation.freeze.v3",
+  "tools": [
+    "SWITCH",
+    "ORACLE",
+    "SMITH",
+    "APOC",
+    "LINK"
+  ],
+  "keymaker_only_user_access": true,
+  "public_api_counts": {
+    "matrix_switch": 52,
+    "matrix_oracle": 343,
+    "matrix_smith": 467,
+    "matrix_apoc": 82,
+    "matrix_link": 429
+  },
+  "source_module_counts": {
+    "matrix_switch": 18,
+    "matrix_oracle": 87,
+    "matrix_smith": 143,
+    "matrix_apoc": 10,
+    "matrix_link": 82
+  },
+  "manifest_sha256": {
+    "config/link_optimizer_method_manifests/et-runtime-analytic.json": "9810578424874f259c298fd82b0ac30d9859a4438af4b02688463ebafbc947aa",
+    "config/link_optimizer_method_manifests/et-runtime-energy-only.json": "1422272ad8dbf653a6a110366ba20d0b8ca4838b511e705e09fac069388ba678",
+    "config/link_optimizer_method_manifests/gaussian-ellipsoidal-cpcm-analytic.json": "cb31ae4236e154421b6966aec2f002f3d9e49be6a3ef1eb8cee9a0e4321bd136",
+    "config/link_optimizer_method_manifests/gaussian-pbe0-def2svp-d3bj-analytic.json": "d74ba4cebb2f14bf2c639f00e1b75c5b9e1fe1d15645ec68c3980b6f98966de7",
+    "config/link_optimizer_method_manifests/orca-runtime-analytic.json": "d42ef066ba3058b3125dba3dbbbfbdefeecb46bf6624d4adfd4f82d00698850a",
+    "config/link_optimizer_method_manifests/orca-runtime-energy-only.json": "e994910bb15b1e29db0add1cfa0c307de6db87420ea52b7a150b46c20e5dfc1e",
+    "config/link_optimizer_method_manifests/pyfock-r2scan-def2svp-analytic.json": "5aed6b0de5c554eb1011758d3be90f6bf370046368de7cd353ec434231a6a17c",
+    "config/link_optimizer_method_manifests/pyscf-runtime-analytic.json": "6b7c148c51c4ba4e1e64cc81961482324ac7a2f751bf9e27f3a1ca0480d6f714",
+    "config/link_optimizer_method_manifests/pyscf-runtime-energy-only.json": "4036e366d275e133ddb4a70180ea9b0b0a15fbf0ba48fb83bb2954fea1662462",
+    "config/link_optimizer_method_manifests/xtb-gfn2-analytic.json": "e39552033ba3cad85fb386544a7e2d801311754e9730d4499e690684bd9141ec",
+    "config/link_optimizer_method_manifests/xtb-gfn2-energy-only.json": "10b776bde039674a1639bc35c0e7b3807be2203147b6dfd2a8208ac52c7a3a58",
+    "packages/matrix-link/src/matrix_link/data/canonical_initialization_protocol_manifest.json": "fb19dc18aab522ba433938fbc2f5acd2e461d673cd65ae302808ead8e064e581",
+    "packages/matrix-link/src/matrix_link/data/initialization_protocol_manifest.json": "a5cd18fc79952d4a8d0cc09c6ccf5dae14eec491253d0d6656e0b260ceb0775a",
+    "packages/matrix-link/src/matrix_link/data/optimizer_protocol_manifest.json": "d98df7a27bed1aab70bb7d20ad7b9eb84e73586dca02517a9e2bb7cf5d02d869"
+  },
+  "duplicate_map": [
+    {
+      "surface": "matrix_link.scf_state and matrix_link.scf_adapters",
+      "owner": "matrix_apoc",
+      "decision": "adapt",
+      "status": "compatibility_facade"
+    },
+    {
+      "surface": "matrix_link.smiles",
+      "owner": "matrix_switch",
+      "decision": "adapt",
+      "status": "legacy_input_adapter_only"
+    },
+    {
+      "surface": "oracle_babel",
+      "owner": "matrix_switch",
+      "decision": "remove",
+      "status": "unreferenced_package_alias"
+    },
+    {
+      "surface": "matrix_oracle.sonic_contract_builder",
+      "owner": "matrix_smith",
+      "decision": "adapt",
+      "status": "oracle_handoff_compatibility_frontend"
+    },
+    {
+      "surface": "matrix_smith.fallback_legacy",
+      "owner": "matrix_smith",
+      "decision": "adapt",
+      "status": "read_only_migration_decoder"
+    }
+  ],
+  "supersedes": "oracle-smith-link-switch-apoc-v2.json",
+  "base_commit": "7e0e319348a15a0bc09f2198a1834fe881097bf6"
+}

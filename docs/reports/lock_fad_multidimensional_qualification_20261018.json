@@ -1,0 +1,64 @@
+{
+  "schema": "matrix.lock.molecular_multidimensional_qualification.v1",
+  "system": "formic acid dimer DCOOH-HCOOH",
+  "source": {
+    "sampling_plan": "benchmarks/pdvci/molecular/formic_acid_dimer/results/curvilinear_b3lyp/corrected_nmode_sampling_plan.json",
+    "sampling_plan_sha256": "fd56d3e4cc9e538295c23378dc2e19a9ba53debecb3c60b5b8f723ac33452131",
+    "energies": "benchmarks/pdvci/molecular/formic_acid_dimer/results/curvilinear_b3lyp/corrected_nmode_energies.json",
+    "energies_sha256": "cbcb3a7a84fe531215f53ee6d137de67a720850dcb3af729efb112792ae13e22",
+    "electronic_model": "transfer-learned PhysNet CCSD(T)/aug-cc-pVTZ",
+    "transverse_mode_one_based": 2
+  },
+  "surface": {
+    "sample_count": 117,
+    "source_grid_shape": [
+      13,
+      9
+    ],
+    "minimum_metric_eigenvalue": 0.028098428502397955,
+    "maximum_metric_eigenvalue": 5.860777754757802,
+    "maximum_off_diagonal_metric": 0.8969620118049145
+  },
+  "convergence": {
+    "grid_shapes": [
+      [
+        7,
+        7
+      ],
+      [
+        9,
+        9
+      ],
+      [
+        11,
+        9
+      ],
+      [
+        13,
+        9
+      ]
+    ],
+    "splittings_MHz": [
+      44272.30426150188,
+      2450.760783828795,
+      39049.571554891765,
+      4050.995142452419
+    ],
+    "boundary_probabilities": [
+      0.031820061904861696,
+      0.0325773588380045,
+      0.026530113004654084,
+      0.026926860724791318
+    ],
+    "tolerance_MHz": 1.0,
+    "converged": false
+  },
+  "scientific_decision": "The general two-dimensional molecular pipeline is numerically admissible, but this 117-point electronic surface is too narrow for a converged splitting. LOCK rejects the value rather than reporting it as a molecular prediction.",
+  "checks": {
+    "all_117_molecular_samples_loaded": true,
+    "full_metric_positive_definite": true,
+    "off_diagonal_metric_retained": true,
+    "insufficient_domain_detected": true
+  },
+  "passed": true
+}

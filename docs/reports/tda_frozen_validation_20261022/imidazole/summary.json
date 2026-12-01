@@ -1,0 +1,1039 @@
+{
+  "protocol": {
+    "system": "imidazole",
+    "geometry": "imidazole.xyz",
+    "production_commit": "c609f5455",
+    "quest_repository": "https://github.com/pfloos/QUESTDB",
+    "quest_commit": "460482bcc6231dab41fe32188dc43959a7c2bdaa",
+    "license": "CC BY-SA 4.0",
+    "cases": [
+      {
+        "method": "PBE0",
+        "basis": "aug-cc-pVDZ"
+      },
+      {
+        "method": "PBE0",
+        "basis": "aug-cc-pVTZ"
+      }
+    ],
+    "response_scale": 0.9,
+    "radial_model": "original exponent-two Ohno J and K",
+    "targets": [
+      {
+        "metadata_index": 0,
+        "state": "^1A''",
+        "family": "rydberg",
+        "type": "p3s",
+        "ordinal_in_family": 1,
+        "tbe_ev": 5.694999999999999,
+        "reference_strength": 0.001,
+        "reference_intensity_level": "f [LR-CC3/AVTZ]",
+        "reference_method": "CC4/6-31+G(d) + [CCSDT/AVTZ - CCSDT/6-31+G(d)]"
+      },
+      {
+        "metadata_index": 1,
+        "state": "^1A'",
+        "family": "rydberg",
+        "type": "p3p",
+        "ordinal_in_family": 1,
+        "tbe_ev": 6.391,
+        "reference_strength": 0.124,
+        "reference_intensity_level": "f [LR-CC3/AVTZ]",
+        "reference_method": "CC4/6-31+G(d) + [CCSDT/AVTZ - CCSDT/6-31+G(d)]"
+      },
+      {
+        "metadata_index": 2,
+        "state": "^1A''",
+        "family": "rydberg",
+        "type": "p3p",
+        "ordinal_in_family": 2,
+        "tbe_ev": 6.503,
+        "reference_strength": 0.028,
+        "reference_intensity_level": "f [LR-CC3/AVTZ]",
+        "reference_method": "CC4/6-31+G(d) + [CCSDT/AVTZ - CCSDT/6-31+G(d)]"
+      },
+      {
+        "metadata_index": 3,
+        "state": "^1A''",
+        "family": "npi",
+        "type": "npi",
+        "ordinal_in_family": 1,
+        "tbe_ev": 6.715,
+        "reference_strength": 0.004,
+        "reference_intensity_level": "f [LR-CC3/AVTZ]",
+        "reference_method": "CC4/6-31+G(d) + [CCSDT/AVTZ - CCSDT/6-31+G(d)]"
+      },
+      {
+        "metadata_index": 4,
+        "state": "^1A'",
+        "family": "ppi",
+        "type": "ppi",
+        "ordinal_in_family": 1,
+        "tbe_ev": 6.844,
+        "reference_strength": 0.035,
+        "reference_intensity_level": "f [LR-CC3/AVTZ]",
+        "reference_method": "CC4/6-31+G(d) + [CCSDT/AVTZ - CCSDT/6-31+G(d)]"
+      },
+      {
+        "metadata_index": 5,
+        "state": "^1A'",
+        "family": "rydberg",
+        "type": "n3s",
+        "ordinal_in_family": 1,
+        "tbe_ev": 7.039000000000001,
+        "reference_strength": 0.029,
+        "reference_intensity_level": "f [LR-CC3/AVTZ]",
+        "reference_method": "CC4/6-31+G(d) + [CCSDT/AVTZ - CCSDT/6-31+G(d)]"
+      }
+    ],
+    "reference_intensity_level": "LR-CCSD/aug-cc-pVTZ; diagnostic comparison, not exact intensities",
+    "windows_ev": [
+      50.0,
+      100.0
+    ],
+    "roots": 24,
+    "eigen_residual_hartree": 1e-09,
+    "convergence": {
+      "energy_ev": 0.01,
+      "strength_absolute": 0.0001,
+      "strength_relative": 0.01,
+      "overlap": 0.9,
+      "margin": 0.1,
+      "reference": "full supplied virtual space"
+    },
+    "assignment": "Fixed ordinal within symmetry/character family; overlap tracking across models/windows; never nearest TBE energy. Unavailable/ambiguous assignments remain unresolved.",
+    "scope": "Fresh imported-reference validation; no parameter fitting. Prior GFN2-only calibrations do not enter this model. All selected singlet states retained including unresolved targets.",
+    "input_sha256": {
+      "imidazole.xyz": "e21a90cfc72cc1e93540e33c12111d2a9458e2011a4e646eebf9aaedfb07c6ee",
+      "QUEST_LICENSE": "23ee78c8bae49cf08ea2f0c84945c66b987ebe4520881fb51b3dad4fb43d07c2",
+      "Imidazole.json": "20bab464ab6f881c2e931b3004d9f2e0958e28cfcd55c391ad18c5a7b43705b0"
+    },
+    "parity_protocol_amendment": {
+      "created_utc": "2026-10-22T13:32:37.434709+00:00",
+      "reason": "Thymine has Cs symmetry with exchanged methyl hydrogens outside plane. Use exact Cs symmetry projectors for hole/particle parity for every validation molecule; thresholds unchanged, no excitation energies enter assignment. Frozen before inspecting new thymine/cytosine response results."
+    }
+  },
+  "cases": {
+    "pbe0_avdz": {
+      "method": "PBE0",
+      "basis": "aug-cc-pVDZ",
+      "assigned": 5,
+      "expected": 6,
+      "common_states": 5,
+      "secondary_quest_mae_ev": {
+        "original": 0.7285714776331265,
+        "selected": 0.5541073855828034,
+        "std2_20": 0.7128462485452755
+      },
+      "windows": [
+        {
+          "window_ev": 50.0,
+          "targets": 5,
+          "accepted": false,
+          "max_energy_change_ev": 0.007917630048388524,
+          "max_strength_change": 0.005491383386783261,
+          "nvirtual": 97
+        },
+        {
+          "window_ev": 100.0,
+          "targets": 5,
+          "accepted": true,
+          "max_energy_change_ev": 0.0010509208635758327,
+          "max_strength_change": 0.0006722339394459043,
+          "nvirtual": 135
+        }
+      ],
+      "accepted_reduced_window_ev": 100.0,
+      "full_virtual_count": 143,
+      "secondary_lr_ccsd_strength_mae": {
+        "selected": 0.013061874208006818,
+        "std2_20": 0.011006800000000002
+      }
+    },
+    "pbe0_avtz": {
+      "method": "PBE0",
+      "basis": "aug-cc-pVTZ",
+      "assigned": 4,
+      "expected": 6,
+      "common_states": 4,
+      "secondary_quest_mae_ev": {
+        "original": 0.8877350797293722,
+        "selected": 0.7174311376525355,
+        "std2_20": 0.8878840736785343
+      },
+      "windows": [
+        {
+          "window_ev": 50.0,
+          "targets": 4,
+          "accepted": false,
+          "max_energy_change_ev": 0.005044940492134664,
+          "max_strength_change": 0.005320363718523957,
+          "nvirtual": 151
+        },
+        {
+          "window_ev": 100.0,
+          "targets": 4,
+          "accepted": false,
+          "max_energy_change_ev": 0.001828654246934569,
+          "max_strength_change": 0.0018205237530666274,
+          "nvirtual": 227
+        }
+      ],
+      "accepted_reduced_window_ev": null,
+      "full_virtual_count": 357,
+      "secondary_lr_ccsd_strength_mae": {
+        "selected": 0.004301345563986162,
+        "std2_20": 0.005603499999999998
+      }
+    }
+  },
+  "rows": [
+    {
+      "case": "imidazole_pbe0_avdz",
+      "method": "PBE0",
+      "basis": "aug-cc-pVDZ",
+      "target": 0,
+      "family": "rydberg",
+      "state": "^1A''",
+      "tbe_ev": 5.694999999999999,
+      "reference_strength": 0.001,
+      "resolved": true,
+      "selected_root": 1,
+      "predictions": {
+        "selected": {
+          "energy_ev": 5.012787396604011,
+          "error_ev": -0.6822126033959881,
+          "strength": 0.0004194366098535591
+        },
+        "original": {
+          "energy_ev": 4.850804109980926,
+          "error_ev": -0.8441958900190736,
+          "strength": 0.0004316548458221567,
+          "match": {
+            "root": 1,
+            "reference_root": 1,
+            "overlap": 0.9999253796425589,
+            "two_sided_margin": 0.9934555422090465,
+            "reliable": true,
+            "difference_ev": -0.16198328662308548
+          }
+        },
+        "std2_15": {
+          "energy_ev": 4.847480935433445,
+          "error_ev": -0.847519064566554,
+          "strength": 0.000271,
+          "match": {
+            "root": 1,
+            "reference_root": 1,
+            "overlap": 0.9994586203749806,
+            "two_sided_margin": 0.9732728271926305,
+            "reliable": true,
+            "difference_ev": -0.1653064611705659
+          },
+          "common_ao_strength": 0.0002708310376290224
+        },
+        "std2_20": {
+          "energy_ev": 4.847430250276848,
+          "error_ev": -0.8475697497231511,
+          "strength": 0.000281,
+          "match": {
+            "root": 1,
+            "reference_root": 1,
+            "overlap": 0.9994796016517851,
+            "two_sided_margin": 0.9732430350790761,
+            "reliable": true,
+            "difference_ev": -0.16535714632716303
+          },
+          "common_ao_strength": 0.00028051885559680033
+        }
+      },
+      "system": "imidazole"
+    },
+    {
+      "case": "imidazole_pbe0_avdz",
+      "method": "PBE0",
+      "basis": "aug-cc-pVDZ",
+      "target": 1,
+      "family": "rydberg",
+      "state": "^1A'",
+      "tbe_ev": 6.391,
+      "reference_strength": 0.124,
+      "resolved": true,
+      "selected_root": 4,
+      "predictions": {
+        "selected": {
+          "energy_ev": 6.069900211313091,
+          "error_ev": -0.3210997886869089,
+          "strength": 0.17448211468922598
+        },
+        "original": {
+          "energy_ev": 5.879313744524256,
+          "error_ev": -0.5116862554757438,
+          "strength": 0.1695122962887313,
+          "match": {
+            "root": 4,
+            "reference_root": 4,
+            "overlap": 0.9997325335519204,
+            "two_sided_margin": 0.9795965153079434,
+            "reliable": true,
+            "difference_ev": -0.19058646678883484
+          }
+        },
+        "std2_15": {
+          "energy_ev": 5.939111887375074,
+          "error_ev": -0.4518881126249257,
+          "strength": 0.162123,
+          "match": {
+            "root": 4,
+            "reference_root": 4,
+            "overlap": 0.9986806363808033,
+            "two_sided_margin": 0.9630986796946289,
+            "reliable": true,
+            "difference_ev": -0.13078832393801676
+          },
+          "common_ao_strength": 0.16212314974122896
+        },
+        "std2_20": {
+          "energy_ev": 5.946307557686544,
+          "error_ev": -0.44469244231345595,
+          "strength": 0.16517,
+          "match": {
+            "root": 4,
+            "reference_root": 4,
+            "overlap": 0.9985640624857397,
+            "two_sided_margin": 0.9529667171648266,
+            "reliable": true,
+            "difference_ev": -0.12359265362654703
+          },
+          "common_ao_strength": 0.165170259502483
+        }
+      },
+      "system": "imidazole"
+    },
+    {
+      "case": "imidazole_pbe0_avdz",
+      "method": "PBE0",
+      "basis": "aug-cc-pVDZ",
+      "target": 2,
+      "family": "rydberg",
+      "state": "^1A''",
+      "tbe_ev": 6.503,
+      "reference_strength": 0.028,
+      "resolved": true,
+      "selected_root": 2,
+      "predictions": {
+        "selected": {
+          "energy_ev": 5.609116117283542,
+          "error_ev": -0.8938838827164579,
+          "strength": 0.02468537774700534
+        },
+        "original": {
+          "energy_ev": 5.435677982692149,
+          "error_ev": -1.067322017307851,
+          "strength": 0.024054127659825453,
+          "match": {
+            "root": 2,
+            "reference_root": 2,
+            "overlap": 0.9998775013290055,
+            "two_sided_margin": 0.9916811259289464,
+            "reliable": true,
+            "difference_ev": -0.17343813459139312
+          }
+        },
+        "std2_15": {
+          "energy_ev": 5.468226508545448,
+          "error_ev": -1.034773491454552,
+          "strength": 0.023599,
+          "match": {
+            "root": 2,
+            "reference_root": 2,
+            "overlap": 0.998788333116934,
+            "two_sided_margin": 0.9642179317937727,
+            "reliable": true,
+            "difference_ev": -0.1408896087380942
+          },
+          "common_ao_strength": 0.023598865673915895
+        },
+        "std2_20": {
+          "energy_ev": 5.46815919865749,
+          "error_ev": -1.0348408013425106,
+          "strength": 0.023352,
+          "match": {
+            "root": 2,
+            "reference_root": 2,
+            "overlap": 0.9987964080247512,
+            "two_sided_margin": 0.9640625703306283,
+            "reliable": true,
+            "difference_ev": -0.14095691862605264
+          },
+          "common_ao_strength": 0.023352184369959714
+        }
+      },
+      "system": "imidazole"
+    },
+    {
+      "case": "imidazole_pbe0_avdz",
+      "method": "PBE0",
+      "basis": "aug-cc-pVDZ",
+      "target": 3,
+      "family": "npi",
+      "state": "^1A''",
+      "tbe_ev": 6.715,
+      "reference_strength": 0.004,
+      "resolved": true,
+      "selected_root": 8,
+      "predictions": {
+        "selected": {
+          "energy_ev": 6.59527491064386,
+          "error_ev": -0.11972508935614012,
+          "strength": 0.010037466623649864
+        },
+        "original": {
+          "energy_ev": 6.397339179213288,
+          "error_ev": -0.31766082078671154,
+          "strength": 0.010278916521870424,
+          "match": {
+            "root": 8,
+            "reference_root": 8,
+            "overlap": 0.9997126687659519,
+            "two_sided_margin": 0.9778284946656552,
+            "reliable": true,
+            "difference_ev": -0.19793573143057142
+          }
+        },
+        "std2_15": {
+          "energy_ev": 6.456392836626697,
+          "error_ev": -0.2586071633733029,
+          "strength": 0.009699,
+          "match": {
+            "root": 8,
+            "reference_root": 8,
+            "overlap": 0.9996267621319902,
+            "two_sided_margin": 0.9816284599996972,
+            "reliable": true,
+            "difference_ev": -0.1388820740171628
+          },
+          "common_ao_strength": 0.009698868753662491
+        },
+        "std2_20": {
+          "energy_ev": 6.456265110032079,
+          "error_ev": -0.25873488996792116,
+          "strength": 0.009866,
+          "match": {
+            "root": 8,
+            "reference_root": 8,
+            "overlap": 0.9996534111984484,
+            "two_sided_margin": 0.9814189007017691,
+            "reliable": true,
+            "difference_ev": -0.13900980061178103
+          },
+          "common_ao_strength": 0.009865595718743845
+        }
+      },
+      "system": "imidazole"
+    },
+    {
+      "case": "imidazole_pbe0_avdz",
+      "method": "PBE0",
+      "basis": "aug-cc-pVDZ",
+      "target": 4,
+      "family": "ppi",
+      "state": "^1A'",
+      "tbe_ev": 6.844,
+      "reference_strength": 0.035,
+      "resolved": false,
+      "selected_root": null,
+      "predictions": {},
+      "system": "imidazole"
+    },
+    {
+      "case": "imidazole_pbe0_avdz",
+      "method": "PBE0",
+      "basis": "aug-cc-pVDZ",
+      "target": 5,
+      "family": "rydberg",
+      "state": "^1A'",
+      "tbe_ev": 7.039000000000001,
+      "reference_strength": 0.029,
+      "resolved": true,
+      "selected_root": 6,
+      "predictions": {
+        "selected": {
+          "energy_ev": 6.285384436241479,
+          "error_ev": -0.7536155637585216,
+          "strength": 0.02410539591598285
+        },
+        "original": {
+          "energy_ev": 6.137007595423748,
+          "error_ev": -0.9019924045762524,
+          "strength": 0.020875255390971976,
+          "match": {
+            "root": 6,
+            "reference_root": 6,
+            "overlap": 0.9996092563053932,
+            "two_sided_margin": 0.9794732380614163,
+            "reliable": true,
+            "difference_ev": -0.14837684081773084
+          }
+        },
+        "std2_15": {
+          "energy_ev": 6.060178857899001,
+          "error_ev": -0.9788211421009994,
+          "strength": 0.030259,
+          "match": {
+            "root": 5,
+            "reference_root": 6,
+            "overlap": 0.9973221945053122,
+            "two_sided_margin": 0.9484147324529397,
+            "reliable": true,
+            "difference_ev": -0.22520557834247779
+          },
+          "common_ao_strength": 0.03025928644025295
+        },
+        "std2_20": {
+          "energy_ev": 6.060606640620662,
+          "error_ev": -0.9783933593793384,
+          "strength": 0.031631,
+          "match": {
+            "root": 5,
+            "reference_root": 6,
+            "overlap": 0.9968986348702726,
+            "two_sided_margin": 0.947556401890976,
+            "reliable": true,
+            "difference_ev": -0.2247777956208168
+          },
+          "common_ao_strength": 0.031631332018547474
+        }
+      },
+      "system": "imidazole"
+    },
+    {
+      "case": "imidazole_pbe0_avtz",
+      "method": "PBE0",
+      "basis": "aug-cc-pVTZ",
+      "target": 0,
+      "family": "rydberg",
+      "state": "^1A''",
+      "tbe_ev": 5.694999999999999,
+      "reference_strength": 0.001,
+      "resolved": true,
+      "selected_root": 1,
+      "predictions": {
+        "selected": {
+          "energy_ev": 4.990077037642308,
+          "error_ev": -0.7049229623576911,
+          "strength": 0.0004626335386224706
+        },
+        "original": {
+          "energy_ev": 4.826140357042488,
+          "error_ev": -0.8688596429575117,
+          "strength": 0.0004879840738447544,
+          "match": {
+            "root": 1,
+            "reference_root": 1,
+            "overlap": 0.9999052970399115,
+            "two_sided_margin": 0.9917063100667296,
+            "reliable": true,
+            "difference_ev": -0.16393668059982058
+          }
+        },
+        "std2_15": {
+          "energy_ev": 4.828204356677255,
+          "error_ev": -0.8667956433227442,
+          "strength": 0.00027,
+          "match": {
+            "root": 1,
+            "reference_root": 1,
+            "overlap": 0.9991411863270895,
+            "two_sided_margin": 0.9635818187551702,
+            "reliable": true,
+            "difference_ev": -0.16187268096505303
+          },
+          "common_ao_strength": 0.000269762564843355
+        },
+        "std2_20": {
+          "energy_ev": 4.82817678395207,
+          "error_ev": -0.866823216047929,
+          "strength": 0.000272,
+          "match": {
+            "root": 1,
+            "reference_root": 1,
+            "overlap": 0.9991489131244826,
+            "two_sided_margin": 0.9635598252413715,
+            "reliable": true,
+            "difference_ev": -0.16190025369023786
+          },
+          "common_ao_strength": 0.000272089754107838
+        }
+      },
+      "system": "imidazole"
+    },
+    {
+      "case": "imidazole_pbe0_avtz",
+      "method": "PBE0",
+      "basis": "aug-cc-pVTZ",
+      "target": 1,
+      "family": "rydberg",
+      "state": "^1A'",
+      "tbe_ev": 6.391,
+      "reference_strength": 0.124,
+      "resolved": true,
+      "selected_root": 4,
+      "predictions": {
+        "selected": {
+          "energy_ev": 5.965009787372813,
+          "error_ev": -0.4259902126271866,
+          "strength": 0.12363878129201517
+        },
+        "original": {
+          "energy_ev": 5.772530128491167,
+          "error_ev": -0.6184698715088333,
+          "strength": 0.11847267826560025,
+          "match": {
+            "root": 4,
+            "reference_root": 4,
+            "overlap": 0.9998626319032491,
+            "two_sided_margin": 0.9886464725938215,
+            "reliable": true,
+            "difference_ev": -0.19247965888164664
+          }
+        },
+        "std2_15": {
+          "energy_ev": 5.8008687309842575,
+          "error_ev": -0.5901312690157425,
+          "strength": 0.125784,
+          "match": {
+            "root": 4,
+            "reference_root": 4,
+            "overlap": 0.9992237738575686,
+            "two_sided_margin": 0.967672684254517,
+            "reliable": true,
+            "difference_ev": -0.16414105638855592
+          },
+          "common_ao_strength": 0.12578349575344636
+        },
+        "std2_20": {
+          "energy_ev": 5.806717392574059,
+          "error_ev": -0.5842826074259406,
+          "strength": 0.129235,
+          "match": {
+            "root": 4,
+            "reference_root": 4,
+            "overlap": 0.9989257225565505,
+            "two_sided_margin": 0.9579351803427234,
+            "reliable": true,
+            "difference_ev": -0.158292394798754
+          },
+          "common_ao_strength": 0.12923461277779894
+        }
+      },
+      "system": "imidazole"
+    },
+    {
+      "case": "imidazole_pbe0_avtz",
+      "method": "PBE0",
+      "basis": "aug-cc-pVTZ",
+      "target": 2,
+      "family": "rydberg",
+      "state": "^1A''",
+      "tbe_ev": 6.503,
+      "reference_strength": 0.028,
+      "resolved": true,
+      "selected_root": 2,
+      "predictions": {
+        "selected": {
+          "energy_ev": 5.548747897757985,
+          "error_ev": -0.9542521022420152,
+          "strength": 0.022124984428176495
+        },
+        "original": {
+          "energy_ev": 5.3738632949468625,
+          "error_ev": -1.1291367050531376,
+          "strength": 0.021629574967422606,
+          "match": {
+            "root": 2,
+            "reference_root": 2,
+            "overlap": 0.9998696253469217,
+            "two_sided_margin": 0.9916706383737398,
+            "reliable": true,
+            "difference_ev": -0.1748846028111224
+          }
+        },
+        "std2_15": {
+          "energy_ev": 5.409162081862234,
+          "error_ev": -1.0938379181377664,
+          "strength": 0.020946,
+          "match": {
+            "root": 2,
+            "reference_root": 2,
+            "overlap": 0.9986365996750365,
+            "two_sided_margin": 0.9630772321031172,
+            "reliable": true,
+            "difference_ev": -0.13958581589575125
+          },
+          "common_ao_strength": 0.02094647183167964
+        },
+        "std2_20": {
+          "energy_ev": 5.409135725580804,
+          "error_ev": -1.0938642744191958,
+          "strength": 0.020959,
+          "match": {
+            "root": 2,
+            "reference_root": 2,
+            "overlap": 0.9986413334607215,
+            "two_sided_margin": 0.9630522455776104,
+            "reliable": true,
+            "difference_ev": -0.13961217217718058
+          },
+          "common_ao_strength": 0.020959348213646978
+        }
+      },
+      "system": "imidazole"
+    },
+    {
+      "case": "imidazole_pbe0_avtz",
+      "method": "PBE0",
+      "basis": "aug-cc-pVTZ",
+      "target": 3,
+      "family": "npi",
+      "state": "^1A''",
+      "tbe_ev": 6.715,
+      "reference_strength": 0.004,
+      "resolved": false,
+      "selected_root": null,
+      "predictions": {},
+      "system": "imidazole"
+    },
+    {
+      "case": "imidazole_pbe0_avtz",
+      "method": "PBE0",
+      "basis": "aug-cc-pVTZ",
+      "target": 4,
+      "family": "ppi",
+      "state": "^1A'",
+      "tbe_ev": 6.844,
+      "reference_strength": 0.035,
+      "resolved": false,
+      "selected_root": null,
+      "predictions": {},
+      "system": "imidazole"
+    },
+    {
+      "case": "imidazole_pbe0_avtz",
+      "method": "PBE0",
+      "basis": "aug-cc-pVTZ",
+      "target": 5,
+      "family": "rydberg",
+      "state": "^1A'",
+      "tbe_ev": 7.039000000000001,
+      "reference_strength": 0.029,
+      "resolved": true,
+      "selected_root": 6,
+      "predictions": {
+        "selected": {
+          "energy_ev": 6.254440726616751,
+          "error_ev": -0.7845592733832492,
+          "strength": 0.018568218485241223
+        },
+        "original": {
+          "energy_ev": 6.1045259006019945,
+          "error_ev": -0.9344740993980061,
+          "strength": 0.016831668202569483,
+          "match": {
+            "root": 6,
+            "reference_root": 6,
+            "overlap": 0.9996880677418422,
+            "two_sided_margin": 0.9841852490826496,
+            "reliable": true,
+            "difference_ev": -0.14991482601475692
+          }
+        },
+        "std2_15": {
+          "energy_ev": 6.032014535563577,
+          "error_ev": -1.0069854644364238,
+          "strength": 0.019352,
+          "match": {
+            "root": 5,
+            "reference_root": 6,
+            "overlap": 0.9972576460245608,
+            "two_sided_margin": 0.9520626495961128,
+            "reliable": true,
+            "difference_ev": -0.22242619105317463
+          },
+          "common_ao_strength": 0.01935157048165252
+        },
+        "std2_20": {
+          "energy_ev": 6.032433803178929,
+          "error_ev": -1.0065661968210717,
+          "strength": 0.01959,
+          "match": {
+            "root": 5,
+            "reference_root": 6,
+            "overlap": 0.997228149306159,
+            "two_sided_margin": 0.9474932905606736,
+            "reliable": true,
+            "difference_ev": -0.22200692343782258
+          },
+          "common_ao_strength": 0.019590364049098977
+        }
+      },
+      "system": "imidazole"
+    }
+  ],
+  "window_details": [
+    {
+      "case": "pbe0_avdz",
+      "target": 0,
+      "window_ev": 50.0,
+      "nvirtual": 97,
+      "resolved": true,
+      "accepted": true,
+      "energy_change_ev": 3.0211734675766877e-05,
+      "strength_change": 5.382389722220706e-07,
+      "overlap": 0.9999997702125903,
+      "margin": 0.9999863509725316
+    },
+    {
+      "case": "pbe0_avdz",
+      "target": 0,
+      "window_ev": 100.0,
+      "nvirtual": 135,
+      "resolved": true,
+      "accepted": true,
+      "energy_change_ev": 2.062749029363431e-06,
+      "strength_change": -1.2622166779222704e-08,
+      "overlap": 0.9999999920477846,
+      "margin": 0.9999990239381534
+    },
+    {
+      "case": "pbe0_avdz",
+      "target": 1,
+      "window_ev": 50.0,
+      "nvirtual": 97,
+      "resolved": true,
+      "accepted": false,
+      "energy_change_ev": 0.007917630048388524,
+      "strength_change": -0.005491383386783261,
+      "overlap": 0.9998485967019421,
+      "margin": 0.987838294305866
+    },
+    {
+      "case": "pbe0_avdz",
+      "target": 1,
+      "window_ev": 100.0,
+      "nvirtual": 135,
+      "resolved": true,
+      "accepted": true,
+      "energy_change_ev": 0.0010509208635758327,
+      "strength_change": -0.0006722339394459043,
+      "overlap": 0.9999951080246667,
+      "margin": 0.9984450866507646
+    },
+    {
+      "case": "pbe0_avdz",
+      "target": 2,
+      "window_ev": 50.0,
+      "nvirtual": 97,
+      "resolved": true,
+      "accepted": true,
+      "energy_change_ev": 1.6159912431312762e-05,
+      "strength_change": -4.082834814077979e-06,
+      "overlap": 0.9999998876455776,
+      "margin": 0.9999927867166846
+    },
+    {
+      "case": "pbe0_avdz",
+      "target": 2,
+      "window_ev": 100.0,
+      "nvirtual": 135,
+      "resolved": true,
+      "accepted": true,
+      "energy_change_ev": 9.94701554901667e-07,
+      "strength_change": 4.122474946827159e-08,
+      "overlap": 0.9999999962653946,
+      "margin": 0.9999970964777419
+    },
+    {
+      "case": "pbe0_avdz",
+      "target": 3,
+      "window_ev": 50.0,
+      "nvirtual": 97,
+      "resolved": true,
+      "accepted": true,
+      "energy_change_ev": 4.4721594370855655e-05,
+      "strength_change": 3.347203491026879e-06,
+      "overlap": 0.9999995705822907,
+      "margin": 0.9999712592379175
+    },
+    {
+      "case": "pbe0_avdz",
+      "target": 3,
+      "window_ev": 100.0,
+      "nvirtual": 135,
+      "resolved": true,
+      "accepted": true,
+      "energy_change_ev": 6.306066779870889e-14,
+      "strength_change": -6.284903153463972e-15,
+      "overlap": 1.0000000000000022,
+      "margin": 0.9999999999996013
+    },
+    {
+      "case": "pbe0_avdz",
+      "target": 5,
+      "window_ev": 50.0,
+      "nvirtual": 97,
+      "resolved": true,
+      "accepted": true,
+      "energy_change_ev": 0.00019962112286542322,
+      "strength_change": -0.0001616965288583419,
+      "overlap": 0.9999957059734675,
+      "margin": 0.9979597972878479
+    },
+    {
+      "case": "pbe0_avdz",
+      "target": 5,
+      "window_ev": 100.0,
+      "nvirtual": 135,
+      "resolved": true,
+      "accepted": true,
+      "energy_change_ev": 2.675056989076552e-05,
+      "strength_change": -1.9165261109819337e-05,
+      "overlap": 0.9999998938905996,
+      "margin": 0.999869161681287
+    },
+    {
+      "case": "pbe0_avtz",
+      "target": 0,
+      "window_ev": 50.0,
+      "nvirtual": 151,
+      "resolved": true,
+      "accepted": true,
+      "energy_change_ev": 6.128958049700373e-05,
+      "strength_change": 2.1838268132647748e-07,
+      "overlap": 0.9999995076832747,
+      "margin": 0.9999713127152658
+    },
+    {
+      "case": "pbe0_avtz",
+      "target": 0,
+      "window_ev": 100.0,
+      "nvirtual": 227,
+      "resolved": true,
+      "accepted": true,
+      "energy_change_ev": 1.3733303059204616e-05,
+      "strength_change": -1.665434261403616e-08,
+      "overlap": 0.9999999531646256,
+      "margin": 0.9999945978073037
+    },
+    {
+      "case": "pbe0_avtz",
+      "target": 1,
+      "window_ev": 50.0,
+      "nvirtual": 151,
+      "resolved": true,
+      "accepted": false,
+      "energy_change_ev": 0.005044940492134664,
+      "strength_change": -0.005320363718523957,
+      "overlap": 0.9998750270057137,
+      "margin": 0.9869450966788018
+    },
+    {
+      "case": "pbe0_avtz",
+      "target": 1,
+      "window_ev": 100.0,
+      "nvirtual": 227,
+      "resolved": true,
+      "accepted": false,
+      "energy_change_ev": 0.001828654246934569,
+      "strength_change": -0.0018205237530666274,
+      "overlap": 0.9999808892548151,
+      "margin": 0.9952002717496435
+    },
+    {
+      "case": "pbe0_avtz",
+      "target": 2,
+      "window_ev": 50.0,
+      "nvirtual": 151,
+      "resolved": true,
+      "accepted": true,
+      "energy_change_ev": 2.5460552010692084e-05,
+      "strength_change": -2.2035709402526416e-06,
+      "overlap": 0.9999998195624726,
+      "margin": 0.9999839410225779
+    },
+    {
+      "case": "pbe0_avtz",
+      "target": 2,
+      "window_ev": 100.0,
+      "nvirtual": 227,
+      "resolved": true,
+      "accepted": true,
+      "energy_change_ev": 9.32515329576944e-06,
+      "strength_change": 3.4256868886375913e-07,
+      "overlap": 0.999999968232622,
+      "margin": 0.9999975665495081
+    },
+    {
+      "case": "pbe0_avtz",
+      "target": 5,
+      "window_ev": 50.0,
+      "nvirtual": 151,
+      "resolved": true,
+      "accepted": true,
+      "energy_change_ev": 0.00019128432365889125,
+      "strength_change": -2.4319444596139494e-05,
+      "overlap": 0.9999975173675552,
+      "margin": 0.9989349103609779
+    },
+    {
+      "case": "pbe0_avtz",
+      "target": 5,
+      "window_ev": 100.0,
+      "nvirtual": 227,
+      "resolved": true,
+      "accepted": true,
+      "energy_change_ev": 6.380046234877312e-05,
+      "strength_change": 8.201875943650294e-06,
+      "overlap": 0.9999995573333557,
+      "margin": 0.9995062114979946
+    }
+  ],
+  "basis_checks": [
+    {
+      "target": 0,
+      "transition_density_overlap": 0.9976647521618587,
+      "margin": 0.9541012714527873,
+      "energy_change_ev": -0.022710358961703037,
+      "strength_change": 4.319692876891151e-05
+    },
+    {
+      "target": 1,
+      "transition_density_overlap": 0.9587459360184873,
+      "margin": 0.7159360498411234,
+      "energy_change_ev": -0.1048904239402777,
+      "strength_change": -0.05084333339721081
+    },
+    {
+      "target": 2,
+      "transition_density_overlap": 0.9943571432642493,
+      "margin": 0.9483113504875984,
+      "energy_change_ev": -0.060368219525557265,
+      "strength_change": -0.0025603933188288464
+    },
+    {
+      "target": 3,
+      "resolved": false
+    },
+    {
+      "target": 5,
+      "transition_density_overlap": 0.9943620918835246,
+      "margin": 0.9337456611683687,
+      "energy_change_ev": -0.03094370962472759,
+      "strength_change": -0.005537177430741627
+    }
+  ],
+  "max_residual_hartree": 7.848588985105672e-12,
+  "primary_experimental_reference": null,
+  "experimental_band_comparison": {},
+  "note": "High-level correlated vertical-energy references. Fixed lambda=.9; no refit. Intensities are LR-CCSD or LR-CC3 theoretical references; no experimental band maximum is treated as vertical energy."
+}

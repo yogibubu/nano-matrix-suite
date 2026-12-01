@@ -1,0 +1,205 @@
+{
+  "schema": "matrix.lock.final_molecular_closure.v1",
+  "molecule": "2-methylfuran",
+  "status": "qualified_exploratory_model",
+  "fit_success": true,
+  "stationarity": {
+    "criterion": "bounded_whitened_gauss_newton",
+    "classification": "converged",
+    "converged": true,
+    "joint_tolerance": 0.1,
+    "line_tolerance_sigma": 0.01,
+    "joint_correction_norm": 0.0012396117730782527,
+    "maximum_data_correction_sigma": 0.0006760770273800341,
+    "predicted_chi_square_reduction": 1.5366385923698545e-06,
+    "rank": 7,
+    "parameter_count": 7,
+    "data_count": 34,
+    "augmented_row_count": 41,
+    "bounds_applied": true,
+    "linear_solver_success": true,
+    "parameter_step": [
+      5.833628082320532e-10,
+      2.629603476177549e-11,
+      1.4693104802458868e-10,
+      0.0,
+      9.97123900075064e-08,
+      5.479754556346736e-08,
+      -0.00017643456220191244
+    ],
+    "column_norms": [
+      1227832.9094533864,
+      1265608.6049644668,
+      1209573.235686768,
+      112332.40499929531,
+      18602.22246483318,
+      84239.34508964731,
+      16.522354347491408
+    ],
+    "singular_values_equilibrated": [
+      1.9738729279563607,
+      1.280287622496218,
+      1.0920458518460965,
+      0.38115712551552694,
+      0.3468016200739376,
+      0.08107274375755992,
+      0.0004665106097570744
+    ],
+    "scope": "local linearized stationarity, not model adequacy or a global minimum"
+  },
+  "QM": {
+    "training": {
+      "count": 34,
+      "rms_MHz": 283.0253374500335,
+      "maximum_MHz": 1021.0916876042556
+    },
+    "validation": {
+      "count": 19,
+      "rms_MHz": 249.21049825557972,
+      "maximum_MHz": 977.6282093502505
+    }
+  },
+  "fitted": {
+    "training": {
+      "count": 34,
+      "rms_MHz": 3.910540694832061,
+      "maximum_MHz": 9.045558957426692
+    },
+    "validation": {
+      "count": 19,
+      "rms_MHz": 3.361431259977742,
+      "maximum_MHz": 6.7747863883978425
+    }
+  },
+  "full_reference": {
+    "training": {
+      "count": 34,
+      "rms_MHz": 3.9105406940168947,
+      "maximum_MHz": 9.045558932280983
+    },
+    "validation": {
+      "count": 19,
+      "rms_MHz": 3.3614312615510062,
+      "maximum_MHz": 6.774786422856778
+    }
+  },
+  "improves_training_and_unseen_lines": true,
+  "measurement_accuracy_reproduced": false,
+  "numerical_qualified": true,
+  "maximum_joint_refinement_MHz": 1.0617077350616455e-07,
+  "numerical_budget_MHz": 0.01,
+  "maximum_legacy_9_state_difference_MHz": 40.15150827355683,
+  "legacy_9_state_contraction_adopted": false,
+  "restart_replay_maximum_MHz": 0.0,
+  "fit_seconds": 2.534111041110009,
+  "fit_evaluations": 7,
+  "preliminary_resume_evaluations": 3,
+  "maximum_total_fit_evaluations": 30,
+  "parameters": [
+    {
+      "name": "A_qm_scale",
+      "unit": "MHz",
+      "QM_initial": 8871.678,
+      "fitted": 8790.701388131754,
+      "fitted_scale": 0.9908724581901817,
+      "QM_displacement_sigma": -0.3042513936606114,
+      "active_bound": false,
+      "qm_variance_fraction": 0.03539597948213923
+    },
+    {
+      "name": "B_qm_scale",
+      "unit": "MHz",
+      "QM_initial": 3548.74,
+      "fitted": 3542.815780559335,
+      "fitted_scale": 0.9983306132766377,
+      "QM_displacement_sigma": -0.055646224112075135,
+      "active_bound": false,
+      "qm_variance_fraction": 4.0621792963079425e-05
+    },
+    {
+      "name": "C_qm_scale",
+      "unit": "MHz",
+      "QM_initial": 2575.2,
+      "fitted": 2565.375082433767,
+      "fitted_scale": 0.9961847943591827,
+      "QM_displacement_sigma": -0.1271735213605759,
+      "active_bound": false,
+      "qm_variance_fraction": 0.0014387081016313692
+    },
+    {
+      "name": "F_qm_scale",
+      "unit": "MHz",
+      "QM_initial": 170257.0,
+      "fitted": 136205.6,
+      "fitted_scale": 0.8,
+      "QM_displacement_sigma": -3.999999999999999,
+      "active_bound": true,
+      "qm_variance_fraction": null
+    },
+    {
+      "name": "rho_a_qm_scale",
+      "unit": "dimensionless",
+      "QM_initial": 0.054732261855293896,
+      "fitted": 0.0552266303520336,
+      "fitted_scale": 1.0090324879692851,
+      "QM_displacement_sigma": 0.0903248796928513,
+      "active_bound": false,
+      "qm_variance_fraction": 0.0050509247926725075
+    },
+    {
+      "name": "V3_qm_scale",
+      "unit": "cm-1",
+      "QM_initial": 376.12,
+      "fitted": 321.64796192948893,
+      "fitted_scale": 0.8551737794573246,
+      "QM_displacement_sigma": -0.7241311027133768,
+      "active_bound": false,
+      "qm_variance_fraction": 0.04683924803953564
+    },
+    {
+      "name": "V6_qm_scale",
+      "unit": "cm-1",
+      "QM_initial": -1.49,
+      "fitted": -5.967725166862969,
+      "fitted_scale": 4.00518467574696,
+      "QM_displacement_sigma": 15.025923378734797,
+      "active_bound": false,
+      "qm_variance_fraction": 0.5080086952192666
+    }
+  ],
+  "active_bound_parameters": [
+    "F_qm_scale"
+  ],
+  "free_covariance_parameter_names": [
+    "A_qm_scale",
+    "B_qm_scale",
+    "C_qm_scale",
+    "rho_a_qm_scale",
+    "V3_qm_scale",
+    "V6_qm_scale"
+  ],
+  "data_rank": 7,
+  "augmented_rank": 7,
+  "QM_information_rows": 7,
+  "duplicated_variable_priors_removed": true,
+  "experimental_intensities_available": false,
+  "new_QM_jobs": 0,
+  "geometry_scope": "published QM inertia constants and internal-axis direction; no new Cartesian geometry reconstruction",
+  "uncertainty_scope": "parameters at active bounds fixed; local free-direction covariance; QC model discrepancy uncalibrated",
+  "scope": "bounded one-top QM-seeded frequency refinement; not BELGI equivalence, independent model-error calibration, or experimental intensity validation",
+  "input_sha256": {
+    "examples/lock/qm_seeded_refinement/qm_seed.json": "c4bd5e9c276ec05e1cdd726a938d208869a1c224d4229ceb58c6a92236f260a7",
+    "examples/lock/qm_seeded_refinement/qm_predicates_seed.json": "3a48359716a6a109f137e02204cd3326236fc12e0096e1c7b0542b403003a095",
+    "examples/lock/qm_seeded_refinement/qm_predicate_observations.json": "b18983d96023faefeea4fc49969033e18466c69a39cf1d63a0d7b441c3233617"
+  },
+  "starting_checkpoint_sha256": "4202171c67d0122754c7676b310f15f9665a695ca803b2af55b776f26f189688",
+  "config_sha256": "ba38086ceb7d7c3621e4239dd69dbe6f2a691fcd1ae080170df895e19a595f93",
+  "minimum_tracking_overlap": 0.9999999998003539,
+  "validation_roles_sha256": "38ef71249fb1a121302ed9aa17d8d21e780abb4e85bcb7fc747d6421713b0de4",
+  "conditional_validation_interval_coverage": {
+    "covered": 0,
+    "count": 19,
+    "model_discrepancy_calibrated": false,
+    "interpretation": "conditional local parameter intervals do not cover missing physical-model error"
+  }
+}

@@ -1,0 +1,553 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.trinity.esalc_vibronic_request.v1",
+  "title": "Native ESALC/GF two-state harmonic FC/HT request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "initial",
+    "final",
+    "electronic_gap_cm",
+    "transition_dipole_au"
+  ],
+  "anyOf": [
+    {
+      "required": [
+        "ti"
+      ]
+    },
+    {
+      "required": [
+        "td"
+      ]
+    }
+  ],
+  "properties": {
+    "schema": {
+      "const": "matrix.trinity.esalc_vibronic_request.v1"
+    },
+    "initial": {
+      "type": "object",
+      "required": [
+        "reference_esalc",
+        "coordinate_identity"
+      ],
+      "properties": {
+        "force_constants_hartree": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "number"
+            }
+          }
+        },
+        "metric_inverse_amu": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "number"
+            }
+          }
+        },
+        "reference_esalc": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "number"
+          }
+        },
+        "coordinate_identity": {
+          "type": "string",
+          "minLength": 1
+        },
+        "gradient_hartree": {
+          "anyOf": [
+            {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "number"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "final": {
+      "type": "object",
+      "required": [
+        "reference_esalc",
+        "coordinate_identity"
+      ],
+      "properties": {
+        "force_constants_hartree": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "number"
+            }
+          }
+        },
+        "metric_inverse_amu": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "number"
+            }
+          }
+        },
+        "reference_esalc": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "number"
+          }
+        },
+        "coordinate_identity": {
+          "type": "string",
+          "minLength": 1
+        },
+        "gradient_hartree": {
+          "anyOf": [
+            {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "number"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "electronic_gap_cm": {
+      "type": "number"
+    },
+    "transition_dipole_au": {
+      "anyOf": [
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "number"
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "real",
+            "imag"
+          ],
+          "properties": {
+            "real": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "number"
+              }
+            },
+            "imag": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "number"
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "transition_gradient_esalc_au": {
+      "anyOf": [
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "number"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "real",
+            "imag"
+          ],
+          "properties": {
+            "real": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "number"
+                }
+              }
+            },
+            "imag": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "transition_reference_esalc": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "number"
+      }
+    },
+    "temperature_K": {
+      "type": "number",
+      "minimum": 0
+    },
+    "kind": {
+      "enum": [
+        "absorption",
+        "emission"
+      ]
+    },
+    "operator": {
+      "enum": [
+        "FC",
+        "HT",
+        "FCHT"
+      ]
+    },
+    "ti": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "maximum_initial_quanta": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maximum_final_quanta": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maximum_class": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maximum_states": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maximum_transitions": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maximum_integrals": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "minimum_strength_au2": {
+          "type": "number",
+          "minimum": 0
+        },
+        "target_fraction": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "workers": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 0
+        },
+        "selection": {
+          "enum": [
+            "enumerate",
+            "adaptive"
+          ],
+          "default": "enumerate"
+        },
+        "selection_batch_size": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "selection_maximum_per_mode_quanta": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "line_format": {
+          "enum": [
+            "records",
+            "columns"
+          ],
+          "default": "records"
+        },
+        "checkpoint_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "resume": {
+          "type": "boolean",
+          "default": false
+        },
+        "checkpoint_interval_batches": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 10
+        },
+        "checkpoint_interval_seconds": {
+          "type": "number",
+          "minimum": 0,
+          "default": 60
+        }
+      }
+    },
+    "td": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "time_step_fs": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "time_points": {
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 131073
+        },
+        "gaussian_sigma_cm": {
+          "type": "number",
+          "minimum": 0
+        },
+        "lorentz_hwhm_cm": {
+          "type": "number",
+          "minimum": 0
+        },
+        "tail_tolerance": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 1
+        },
+        "chunk_size": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "memory_budget_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "workers": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 0
+        },
+        "fft_workers": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 0
+        }
+      }
+    },
+    "pes_model": {
+      "enum": [
+        "local",
+        "AH",
+        "AS",
+        "ASF",
+        "VH",
+        "VG",
+        "VGF",
+        "gVH"
+      ],
+      "default": "local"
+    },
+    "reference_state": {
+      "enum": [
+        "initial",
+        "final"
+      ],
+      "default": "initial"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "reference_state": {
+            "const": "initial"
+          }
+        }
+      },
+      "then": {
+        "allOf": [
+          {
+            "properties": {
+              "initial": {
+                "required": [
+                  "force_constants_hartree",
+                  "metric_inverse_amu"
+                ]
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "pes_model": {
+                  "enum": [
+                    "AS",
+                    "VG"
+                  ]
+                }
+              },
+              "required": [
+                "pes_model"
+              ]
+            },
+            "else": {
+              "properties": {
+                "final": {
+                  "required": [
+                    "force_constants_hartree"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "pes_model": {
+                  "enum": [
+                    "local",
+                    "gVH",
+                    "AH"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "final": {
+                  "required": [
+                    "metric_inverse_amu"
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "reference_state": {
+            "const": "final"
+          }
+        },
+        "required": [
+          "reference_state"
+        ]
+      },
+      "then": {
+        "allOf": [
+          {
+            "properties": {
+              "final": {
+                "required": [
+                  "force_constants_hartree",
+                  "metric_inverse_amu"
+                ]
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "pes_model": {
+                  "enum": [
+                    "AS",
+                    "VG"
+                  ]
+                }
+              },
+              "required": [
+                "pes_model"
+              ]
+            },
+            "else": {
+              "properties": {
+                "initial": {
+                  "required": [
+                    "force_constants_hartree"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "pes_model": {
+                  "enum": [
+                    "local",
+                    "gVH",
+                    "AH"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "initial": {
+                  "required": [
+                    "metric_inverse_amu"
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

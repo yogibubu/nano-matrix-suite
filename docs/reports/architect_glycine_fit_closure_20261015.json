@@ -1,0 +1,149 @@
+{
+  "schema": "matrix.architect.fit_closure.v1",
+  "fit_sha256": "eb7d9500a4cf4e143289284b1827c54b2955f89fbb612ca62c100b0fd26565a4",
+  "status": "REJECTED_FOR_VIBRATIONAL_USE",
+  "physical_correction_terms": 1070,
+  "selected_free_coefficients": 622,
+  "comparison_with_quartic": "not used as acceptance criterion",
+  "new_QM_jobs": 0,
+  "training": {
+    "points": 169,
+    "maximum_energy_cm-1": 0.8404076057162094,
+    "maximum_gradient_hartree_angstrom": 0.00820001186037107
+  },
+  "selection_validation": {
+    "points": 47,
+    "maximum_energy_cm-1": 2.458530666629189,
+    "maximum_gradient_hartree_angstrom": 0.01369545043246407
+  },
+  "thresholds": {
+    "energy_cm-1": 1.0,
+    "gradient_hartree_angstrom": 0.0005,
+    "origin": "declared development thresholds; not changed for closure"
+  },
+  "certification_blockers": [
+    "E/G selection-validation thresholds exceeded",
+    "reused development points do not provide blind certification",
+    "Nonphysical negative fundamental transitions persist at dimensionless steps 0.16 and 0.08"
+  ],
+  "production_design_disagreement": {
+    "energy_hartree": 4.996003610813204e-16,
+    "gradient_hartree_angstrom": 1.2247147740396258e-15
+  },
+  "analytic_hessian_direction_check_max": 2.4995578468134383e-08,
+  "reference_gradient_max_hartree_bohr": 6.93774776169831e-09,
+  "reference_hessian_relative_error": 1.676403279754193e-05,
+  "spectrum": {
+    "harmonic_cm-1": [
+      64.54727999600064,
+      236.36152206926903,
+      261.90246464611226,
+      464.1874334440577,
+      511.195706577998,
+      637.5740404641573,
+      677.0785749824573,
+      836.0398058692595,
+      931.2130612119463,
+      965.1895555085302,
+      1147.379058392866,
+      1183.2245883860746,
+      1195.9147959082075,
+      1330.314239232416,
+      1405.4402083181687,
+      1421.4106714158384,
+      1486.0513348889392,
+      1715.8086240634732,
+      1849.5441219444522,
+      3061.7854137854993,
+      3098.671356428197,
+      3473.7735116697704,
+      3550.229450684166,
+      3680.325333810215
+    ],
+    "fundamentals_cm-1": [
+      69.25415568921017,
+      -2598.464899380371,
+      -5964.750007666182,
+      -60789.39636452735,
+      -33552.06730040314,
+      -99384.09257947083,
+      -387731.22528055316,
+      -32777.65150079681,
+      -42129.87185490236,
+      -16436.656244989572,
+      -16969.171632638143,
+      -62285.793671638705,
+      -89627.5212405572,
+      -122869.72129875259,
+      -42205.78607102641,
+      -101096.70842166292,
+      56347.22131537946,
+      -53854.72282470908,
+      -24008.222686800174,
+      -51184.39430258423,
+      -81570.33856115403,
+      -5424.214559249114,
+      -5770.711872376065,
+      -11127.077810837975
+    ],
+    "scope": "SAM frequency diagnostic; mode 1 excluded from anharmonic potential terms, not a full coupled LAM/SAM spectrum",
+    "intensities": "not computed; a PES alone does not define dipole derivatives",
+    "step_dimensionless": 0.16,
+    "hessians": "analytic bonded native functions plus analytic electrostatic/vdW; symmetrized before use",
+    "frequency_fitting": false
+  },
+  "elapsed_seconds": 10.566037893295288,
+  "step_check": {
+    "second_step": 0.08,
+    "fundamentals_cm-1": [
+      69.25415568926837,
+      -2497.8746347145643,
+      -5966.231356079195,
+      -60695.51448575588,
+      -33452.66645689524,
+      -99735.84673880134,
+      -387845.23095654085,
+      -32772.632854368916,
+      -42230.00214700925,
+      -16223.795399217226,
+      -17416.25854733042,
+      -62245.147589100816,
+      -89846.30535842007,
+      -122881.90340958303,
+      -42201.07813836628,
+      -101243.86954517558,
+      56452.46558307024,
+      -53709.66820607189,
+      -24004.346784338617,
+      -52795.071586315345,
+      -80318.13085931691,
+      -5302.312801305525,
+      -5656.180292904726,
+      -11216.330690049042
+    ],
+    "displaced_hessian_checks": [
+      {
+        "mode": 7,
+        "max_absolute": 2.18203988211485e-09,
+        "relative_norm": 2.5156070376658797e-09
+      },
+      {
+        "mode": 14,
+        "max_absolute": 4.741215198222903e-10,
+        "relative_norm": 3.720479768976034e-10
+      }
+    ]
+  },
+  "scope": "Closure of this frozen primitive ZAFF3 E/G-only candidate, not rejection of primitive-coordinate fitting",
+  "population_source": "Frozen PCS2 diagnostic",
+  "archive": "benchmarks/architect_glycine_fit/eg_only_20261015",
+  "input_hashes": {
+    "zaff2_reference.pkl": "6fe4ae348ed4a068f74107f9f3befa82ea7085a1099447837a60fd29f6fc3656",
+    "glycine.xyzin": "75874f1afdb854006e5d4876a3a16a21c5ef910bab41136e679246b94bf4b92a",
+    "gly_eg_joint1024_frozen.npz": "eb7d9500a4cf4e143289284b1827c54b2955f89fbb612ca62c100b0fd26565a4",
+    "frozen_fit_stencil.npz": "b210bd10ec02158dc3a43f845239ee95b1225f8f8580f3a3b88486a8157ffddc",
+    "frozen_fit_stencil_h008.npz": "84163fe1fd3cdb88c675c1a84adff0f1e08a5067ca07b8cf8d39c1b8075e2224",
+    "certify_and_spectrum.py": "4901d6c5f805b6155de33df0ebe79fedb3d20633a101818c6264377979f87a17",
+    "gly_basis_hessian.py": "8b5b0e50f264449caba6361e780ea595d6cd398356bf3034fddb8f022711db11"
+  }
+}

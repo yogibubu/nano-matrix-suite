@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.ram36_fit_result.v1",
+  "type": "object",
+  "required": ["schema", "parameter_names", "parameters", "rank", "history", "training_rms_MHz", "validation_rms_MHz"],
+  "properties": {
+    "schema": {"const": "matrix.lock.ram36_fit_result.v1"},
+    "fit_fingerprint": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "parameter_names": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "parameters": {"type": "object", "additionalProperties": {"type": "number"}},
+    "rank": {"type": "integer", "minimum": 1},
+    "data_only_rank": {"type": "integer", "minimum": 0},
+    "prior_chi_square": {"type": "number", "minimum": 0},
+    "prior_parameter_names": {"type": "array", "items": {"type": "string"}},
+    "history": {"type": "array"},
+    "training_rms_MHz": {"type": "number", "minimum": 0},
+    "validation_rms_MHz": {"type": ["number", "null"], "minimum": 0}
+  }
+}

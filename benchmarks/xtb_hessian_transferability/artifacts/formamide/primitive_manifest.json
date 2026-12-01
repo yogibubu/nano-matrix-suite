@@ -1,0 +1,139 @@
+{
+  "schema": "matrix.smith.xtb_primitive_manifest.v1",
+  "indexing": "one_based",
+  "atoms": [
+    "C",
+    "O",
+    "N",
+    "H",
+    "H",
+    "H"
+  ],
+  "topology_sha256": "ad0ed09ec72d22624ed92b9da8b8ae8880a3544cd0426b5056a0fea56e852c52",
+  "rings": [],
+  "coordinates": {
+    "R": [
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        3,
+        6
+      ]
+    ],
+    "A": [
+      [
+        2,
+        1,
+        3
+      ],
+      [
+        2,
+        1,
+        4
+      ],
+      [
+        3,
+        1,
+        4
+      ],
+      [
+        1,
+        3,
+        5
+      ],
+      [
+        1,
+        3,
+        6
+      ],
+      [
+        5,
+        3,
+        6
+      ]
+    ],
+    "SOOP": [
+      {
+        "center": 1,
+        "moving": 2,
+        "plane": [
+          1,
+          3,
+          4
+        ],
+        "definition": "moving atom out of plane of center and the other two neighbours"
+      },
+      {
+        "center": 1,
+        "moving": 3,
+        "plane": [
+          1,
+          2,
+          4
+        ],
+        "definition": "moving atom out of plane of center and the other two neighbours"
+      },
+      {
+        "center": 1,
+        "moving": 4,
+        "plane": [
+          1,
+          2,
+          3
+        ],
+        "definition": "moving atom out of plane of center and the other two neighbours"
+      },
+      {
+        "center": 3,
+        "moving": 1,
+        "plane": [
+          3,
+          5,
+          6
+        ],
+        "definition": "moving atom out of plane of center and the other two neighbours"
+      },
+      {
+        "center": 3,
+        "moving": 5,
+        "plane": [
+          3,
+          1,
+          6
+        ],
+        "definition": "moving atom out of plane of center and the other two neighbours"
+      },
+      {
+        "center": 3,
+        "moving": 6,
+        "plane": [
+          3,
+          1,
+          5
+        ],
+        "definition": "moving atom out of plane of center and the other two neighbours"
+      }
+    ]
+  },
+  "counts": {
+    "R": 5,
+    "A": 6,
+    "SOOP": 6,
+    "total": 17
+  },
+  "policy": "complete frozen R/A/SOOP pool; SOOP is the only out-of-plane primitive"
+}

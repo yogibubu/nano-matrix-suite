@@ -1,0 +1,382 @@
+{
+  "schema": "matrix.gfn2_zaff_frequency_validation.v1",
+  "source_fit_report": "docs/reports/gfn2_zaff_frequency_fit_20261004.json",
+  "validation_policy": "all frequency cases held out; parameters trained on 17 training molecules; mass-weighted spectra at identical MP2 optimized geometries; discarded 5/6 external modes according to record rank",
+  "ridge": {
+    "force_constant": 0.03,
+    "equilibrium_coordinate": 0.3
+  },
+  "summary": {
+    "validation": {
+      "GFN2": {
+        "mae_cm-1": 65.74583280416061,
+        "rmse_cm-1": 90.09207941830319,
+        "max_abs_cm-1": 203.5370552179373
+      },
+      "GFN2_plus_fitted_ZAFF_residual": {
+        "mae_cm-1": 38.5731788650041,
+        "rmse_cm-1": 47.70999146028549,
+        "max_abs_cm-1": 103.82797216315348
+      }
+    },
+    "external_validation": {
+      "GFN2": {
+        "mae_cm-1": 57.75661564406614,
+        "rmse_cm-1": 82.13994241954668,
+        "max_abs_cm-1": 173.83647713467326
+      },
+      "GFN2_plus_fitted_ZAFF_residual": {
+        "mae_cm-1": 38.933475913250625,
+        "rmse_cm-1": 45.1642156142907,
+        "max_abs_cm-1": 92.30540751393426
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "trans-acrolein",
+      "split": "validation",
+      "modes": 18,
+      "GFN2": {
+        "mae_cm-1": 72.26337611659525,
+        "rmse_cm-1": 93.860036707843,
+        "max_abs_cm-1": 201.20509318048653
+      },
+      "GFN2_plus_fitted_ZAFF_residual": {
+        "mae_cm-1": 30.823859478629977,
+        "rmse_cm-1": 39.63517494155229,
+        "max_abs_cm-1": 81.50140398653275
+      },
+      "negative_vibrational_modes_after_correction": 0,
+      "reference_record": "data/lcb26/harmonic/MP2_def2-TZVP/trans-acrolein.json",
+      "reference_record_sha256": "ec3c7f0897b6662c3e4f35577d5ad1d33fb098d907cd54238df3c469d2f37ef7",
+      "source_case_sha256": "ec3c7f0897b6662c3e4f35577d5ad1d33fb098d907cd54238df3c469d2f37ef7",
+      "discarded_external_modes": 6
+    },
+    {
+      "id": "butadiene",
+      "split": "validation",
+      "modes": 24,
+      "GFN2": {
+        "mae_cm-1": 62.42063811990395,
+        "rmse_cm-1": 91.46137318424248,
+        "max_abs_cm-1": 204.93457692547827
+      },
+      "GFN2_plus_fitted_ZAFF_residual": {
+        "mae_cm-1": 39.856285679697315,
+        "rmse_cm-1": 46.326752018010076,
+        "max_abs_cm-1": 80.85615974991742
+      },
+      "negative_vibrational_modes_after_correction": 0,
+      "reference_record": "data/lcb26/harmonic/MP2_def2-TZVP/butadiene.json",
+      "reference_record_sha256": "493e2d4b47c59e8dbc464abe19b5f3a7c312fc0ea42d7040e7bd0e4f03decc11",
+      "source_case_sha256": "493e2d4b47c59e8dbc464abe19b5f3a7c312fc0ea42d7040e7bd0e4f03decc11",
+      "discarded_external_modes": 6
+    },
+    {
+      "id": "imidazole",
+      "split": "validation",
+      "modes": 21,
+      "GFN2": {
+        "mae_cm-1": 75.59513016252029,
+        "rmse_cm-1": 97.2092287559107,
+        "max_abs_cm-1": 198.51074732308234
+      },
+      "GFN2_plus_fitted_ZAFF_residual": {
+        "mae_cm-1": 34.82932422664668,
+        "rmse_cm-1": 46.995532912023485,
+        "max_abs_cm-1": 139.0845916410383
+      },
+      "negative_vibrational_modes_after_correction": 0,
+      "reference_record": "data/lcb26/harmonic/MP2_def2-TZVP/imidazole.json",
+      "reference_record_sha256": "cc5ebf1b18b20f5caa878c581002c8e454fa54faef3807eb011e831fbc3cbebb",
+      "source_case_sha256": "cc5ebf1b18b20f5caa878c581002c8e454fa54faef3807eb011e831fbc3cbebb",
+      "discarded_external_modes": 6
+    },
+    {
+      "id": "pyridine",
+      "split": "validation",
+      "modes": 27,
+      "GFN2": {
+        "mae_cm-1": 67.92972357036317,
+        "rmse_cm-1": 92.79307829933408,
+        "max_abs_cm-1": 178.1652428825937
+      },
+      "GFN2_plus_fitted_ZAFF_residual": {
+        "mae_cm-1": 36.9097698452661,
+        "rmse_cm-1": 45.82111615904712,
+        "max_abs_cm-1": 93.66359833325942
+      },
+      "negative_vibrational_modes_after_correction": 0,
+      "reference_record": "data/lcb26/harmonic/MP2_def2-TZVP/pyridine.json",
+      "reference_record_sha256": "2b2deceffc806165aa7973d8ffef3369ed483a2b6887c3bce6d7ecad85f2cdd3",
+      "source_case_sha256": "2b2deceffc806165aa7973d8ffef3369ed483a2b6887c3bce6d7ecad85f2cdd3",
+      "discarded_external_modes": 6
+    },
+    {
+      "id": "uracil",
+      "split": "validation",
+      "modes": 30,
+      "GFN2": {
+        "mae_cm-1": 66.59862591199429,
+        "rmse_cm-1": 86.50130616458192,
+        "max_abs_cm-1": 180.1395298930015
+      },
+      "GFN2_plus_fitted_ZAFF_residual": {
+        "mae_cm-1": 31.379809076204324,
+        "rmse_cm-1": 42.00421242335102,
+        "max_abs_cm-1": 111.04156562631772
+      },
+      "negative_vibrational_modes_after_correction": 0,
+      "reference_record": "data/lcb26/harmonic/MP2_def2-TZVP/uracil.json",
+      "reference_record_sha256": "b01cc807e20cd80792d43accd4929cecfabcc83149d3cb11f5364a68a355c16e",
+      "source_case_sha256": "b01cc807e20cd80792d43accd4929cecfabcc83149d3cb11f5364a68a355c16e",
+      "discarded_external_modes": 6
+    },
+    {
+      "id": "phenol",
+      "split": "validation",
+      "modes": 33,
+      "GFN2": {
+        "mae_cm-1": 67.64601356944443,
+        "rmse_cm-1": 97.22486359840981,
+        "max_abs_cm-1": 306.53578467265515
+      },
+      "GFN2_plus_fitted_ZAFF_residual": {
+        "mae_cm-1": 36.251906943324535,
+        "rmse_cm-1": 45.239445835445444,
+        "max_abs_cm-1": 86.26706589896708
+      },
+      "negative_vibrational_modes_after_correction": 0,
+      "reference_record": "data/lcb26/harmonic/MP2_def2-TZVP/phenol.json",
+      "reference_record_sha256": "fc7b064bfa13171d4c002a3717930ace5370db692cc4a5a2a2ac666f75c5adb9",
+      "source_case_sha256": "fc7b064bfa13171d4c002a3717930ace5370db692cc4a5a2a2ac666f75c5adb9",
+      "discarded_external_modes": 6
+    },
+    {
+      "id": "isobutane",
+      "split": "validation",
+      "modes": 36,
+      "GFN2": {
+        "mae_cm-1": 47.76732217830291,
+        "rmse_cm-1": 71.59466921780032,
+        "max_abs_cm-1": 155.26841164826374
+      },
+      "GFN2_plus_fitted_ZAFF_residual": {
+        "mae_cm-1": 59.9612968052598,
+        "rmse_cm-1": 67.947705932569,
+        "max_abs_cm-1": 134.38141990604163
+      },
+      "negative_vibrational_modes_after_correction": 0,
+      "reference_record": "data/lcb26/harmonic/MP2_def2-TZVP/isobutane.json",
+      "reference_record_sha256": "d2a95f2c1e3259f758437d27f2ea533e3b40ad7f35a2068a583f10cb0652df6b",
+      "source_case_sha256": "d2a95f2c1e3259f758437d27f2ea533e3b40ad7f35a2068a583f10cb0652df6b",
+      "discarded_external_modes": 6
+    },
+    {
+      "id": "naphthalene",
+      "split": "external_validation",
+      "modes": 48,
+      "GFN2": {
+        "mae_cm-1": 57.75661564406614,
+        "rmse_cm-1": 82.13994241954668,
+        "max_abs_cm-1": 173.83647713467326
+      },
+      "GFN2_plus_fitted_ZAFF_residual": {
+        "mae_cm-1": 38.933475913250625,
+        "rmse_cm-1": 45.1642156142907,
+        "max_abs_cm-1": 92.30540751393426
+      },
+      "negative_vibrational_modes_after_correction": 0,
+      "reference_record": "data/lcb26/harmonic/MP2_def2-TZVP/naphtalene.json",
+      "reference_record_sha256": "a47c48e87c8e66d0bfb3755dbd6383bfd540d7dc53fc6a043966ce887855c549",
+      "source_case_sha256": "a47c48e87c8e66d0bfb3755dbd6383bfd540d7dc53fc6a043966ce887855c549",
+      "discarded_external_modes": 6
+    }
+  ],
+  "source_fit_sha256": "b218c6b05fdbdfe2141ba35135c74a9db3bbcf87337f9ca00e5b444f3106c2ed",
+  "source_fit_data_sha256": "11b03166ba571d8eeaca2f85314179ffecb188469d8cb5e981692b5fae3d2c0c",
+  "spectrum_definition": {
+    "mass_weighting": "H_ij/sqrt(m_i*m_j), masses in amu, H in hartree/bohr^2",
+    "conversion_cm-1_per_sqrt_eigenvalue": 5140.487143715828,
+    "external_modes": "discard smallest absolute mass-weighted eigenvalues using certified rank from each LCB26 harmonic record",
+    "mode_comparison": "sort signed frequencies independently and compare rank-wise; imaginary modes represented by negative signed square roots",
+    "reference_record_check": "recomputed MP2 Hessian frequencies match each stored vibrational spectrum within 0.01 cm-1"
+  },
+  "synthon_prototype_kernel": {
+    "selected_kernel": {
+      "length_scale": 2.0,
+      "ridge": 0.01,
+      "mean_hessian_relative_frobenius_error": 0.40964259905747763,
+      "mean_gradient_rms_hartree_per_bohr": 0.00793965766891091
+    },
+    "heldout_summary": {
+      "validation": {
+        "GFN2": {
+          "mae_cm-1": 65.74583280416061,
+          "rmse_cm-1": 90.09207941830319
+        },
+        "corrected": {
+          "mae_cm-1": 43.797879620847375,
+          "rmse_cm-1": 56.219917343904
+        }
+      },
+      "external_validation": {
+        "GFN2": {
+          "mae_cm-1": 57.75661564406614,
+          "rmse_cm-1": 82.13994241954668
+        },
+        "corrected": {
+          "mae_cm-1": 48.59288962782576,
+          "rmse_cm-1": 57.100507360976636
+        }
+      }
+    },
+    "cases": [
+      {
+        "id": "trans-acrolein",
+        "split": "validation",
+        "GFN2": {
+          "mae_cm-1": 72.26337611659525,
+          "rmse_cm-1": 93.860036707843
+        },
+        "corrected": {
+          "mae_cm-1": 48.39742289017306,
+          "rmse_cm-1": 80.94872392776207
+        }
+      },
+      {
+        "id": "butadiene",
+        "split": "validation",
+        "GFN2": {
+          "mae_cm-1": 62.42063811990395,
+          "rmse_cm-1": 91.46137318424248
+        },
+        "corrected": {
+          "mae_cm-1": 42.28967600801617,
+          "rmse_cm-1": 47.18293886191173
+        }
+      },
+      {
+        "id": "imidazole",
+        "split": "validation",
+        "GFN2": {
+          "mae_cm-1": 75.59513016252029,
+          "rmse_cm-1": 97.2092287559107
+        },
+        "corrected": {
+          "mae_cm-1": 39.09044897562298,
+          "rmse_cm-1": 53.183418563562775
+        }
+      },
+      {
+        "id": "pyridine",
+        "split": "validation",
+        "GFN2": {
+          "mae_cm-1": 67.92972357036317,
+          "rmse_cm-1": 92.79307829933408
+        },
+        "corrected": {
+          "mae_cm-1": 43.122702539308676,
+          "rmse_cm-1": 49.836623555576715
+        }
+      },
+      {
+        "id": "uracil",
+        "split": "validation",
+        "GFN2": {
+          "mae_cm-1": 66.59862591199429,
+          "rmse_cm-1": 86.50130616458192
+        },
+        "corrected": {
+          "mae_cm-1": 27.130958927055058,
+          "rmse_cm-1": 35.33672702975412
+        }
+      },
+      {
+        "id": "phenol",
+        "split": "validation",
+        "GFN2": {
+          "mae_cm-1": 67.64601356944443,
+          "rmse_cm-1": 97.22486359840981
+        },
+        "corrected": {
+          "mae_cm-1": 44.26939578251294,
+          "rmse_cm-1": 56.17267191087574
+        }
+      },
+      {
+        "id": "isobutane",
+        "split": "validation",
+        "GFN2": {
+          "mae_cm-1": 47.76732217830291,
+          "rmse_cm-1": 71.59466921780032
+        },
+        "corrected": {
+          "mae_cm-1": 62.28455222324279,
+          "rmse_cm-1": 70.87831755788483
+        }
+      },
+      {
+        "id": "naphthalene",
+        "split": "external_validation",
+        "GFN2": {
+          "mae_cm-1": 57.75661564406614,
+          "rmse_cm-1": 82.13994241954668
+        },
+        "corrected": {
+          "mae_cm-1": 48.59288962782576,
+          "rmse_cm-1": 57.100507360976636
+        }
+      }
+    ]
+  },
+  "training_size_comparison": {
+    "same_heldout_molecules": [
+      "trans-acrolein",
+      "butadiene",
+      "imidazole",
+      "pyridine",
+      "uracil",
+      "phenol",
+      "isobutane",
+      "naphthalene"
+    ],
+    "old_training_molecules": 11,
+    "expanded_training_molecules": 17,
+    "model_selection": "each training size selected synthon ridge/kernel hyperparameters using training-only leave-one-molecule-out Hessian error",
+    "frequency_metrics_cm-1": {
+      "synthon_bond_order_interpolation": {
+        "old_11_train": {
+          "validation_mae": 40.46565528035888,
+          "validation_rmse": 49.30071127229961,
+          "naphthalene_mae": 38.36988524191765,
+          "naphthalene_rmse": 45.91061934581986
+        },
+        "expanded_17_train": {
+          "validation_mae": 38.5731788650041,
+          "validation_rmse": 47.70999146028549,
+          "naphthalene_mae": 38.933475913250625,
+          "naphthalene_rmse": 45.1642156142907
+        }
+      },
+      "synthon_prototype_kernel_interpolation": {
+        "old_11_train": {
+          "validation_mae": 38.41670954222165,
+          "validation_rmse": 46.03595471590446,
+          "naphthalene_mae": 40.29414663950564,
+          "naphthalene_rmse": 47.859205458101066
+        },
+        "expanded_17_train": {
+          "validation_mae": 43.797879620847375,
+          "validation_rmse": 56.219917343904,
+          "naphthalene_mae": 48.59288962782576,
+          "naphthalene_rmse": 57.100507360976636
+        }
+      }
+    },
+    "interpretation": "Adding six training molecules modestly improved the smooth synthon/bond-order regression on the 7 validation molecules and naphthalene RMSE, while the prototype kernel got worse on held-out spectra despite a lower training-LOO Hessian error. A larger library can help but does not guarantee better frequency transfer.",
+    "old_fit_report_sha256": "1bf4cbcd23d756fdeb4ab08e77ba4ffa461e4df9b384fdc1730b5f5270b4684f",
+    "expanded_fit_report_sha256": "b218c6b05fdbdfe2141ba35135c74a9db3bbcf87337f9ca00e5b444f3106c2ed"
+  }
+}

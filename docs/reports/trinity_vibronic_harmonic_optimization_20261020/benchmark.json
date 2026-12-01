@@ -1,0 +1,168 @@
+{
+  "scope": "synthetic same-model comparison against archived Python implementation, NOT l718 or FCclasses performance",
+  "environment": {
+    "python": "3.13.11",
+    "machine": "arm64",
+    "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+    "logical_cpus": 12,
+    "numpy": "2.3.5",
+    "scipy": "1.18.0",
+    "numba": "0.62.1"
+  },
+  "timing": "median of three runs after warmup",
+  "first_TI_call_s": 0.07009429205209017,
+  "calculations": [
+    {
+      "method": "TI",
+      "modes": 8,
+      "workers": 1,
+      "transitions": 2605,
+      "baseline_s": 0.0572545409668237,
+      "optimized_s": 0.02073637512512505,
+      "speedup": 2.7610679601109127,
+      "maximum_line_strength_error_au2": 1.3877787807814457e-17
+    },
+    {
+      "method": "TI",
+      "modes": 8,
+      "workers": 4,
+      "transitions": 2605,
+      "baseline_s": 0.0572545409668237,
+      "optimized_s": 0.019986999919638038,
+      "speedup": 2.8645890427291585,
+      "maximum_line_strength_error_au2": 1.3877787807814457e-17
+    },
+    {
+      "method": "TI",
+      "modes": 12,
+      "workers": 1,
+      "transitions": 9171,
+      "baseline_s": 0.18187829200178385,
+      "optimized_s": 0.07584962504915893,
+      "speedup": 2.3978799088842777,
+      "maximum_line_strength_error_au2": 2.6020852139652106e-18
+    },
+    {
+      "method": "TI",
+      "modes": 12,
+      "workers": 4,
+      "transitions": 9171,
+      "baseline_s": 0.18187829200178385,
+      "optimized_s": 0.07230433286167681,
+      "speedup": 2.5154549499783037,
+      "maximum_line_strength_error_au2": 2.6020852139652106e-18
+    },
+    {
+      "method": "TD",
+      "modes": 20,
+      "temperature_K": 0.0,
+      "workers": 1,
+      "baseline_s": 0.09088687505573034,
+      "optimized_s": 0.06339216697961092,
+      "speedup": 1.4337240606550437,
+      "maximum_correlation_error_au2": 6.206335383118183e-16,
+      "maximum_density_error": 1.0842021724855044e-19
+    },
+    {
+      "method": "TD",
+      "modes": 20,
+      "temperature_K": 0.0,
+      "workers": 4,
+      "baseline_s": 0.09088687505573034,
+      "optimized_s": 0.0651592081412673,
+      "speedup": 1.3948431487792887,
+      "maximum_correlation_error_au2": 6.206335383118183e-16,
+      "maximum_density_error": 1.0842021724855044e-19
+    },
+    {
+      "method": "TD",
+      "modes": 20,
+      "temperature_K": 300.0,
+      "workers": 1,
+      "baseline_s": 0.2511449169833213,
+      "optimized_s": 0.2381488331593573,
+      "speedup": 1.0545712681080728,
+      "maximum_correlation_error_au2": 2.237726045655905e-16,
+      "maximum_density_error": 2.168404344971009e-19
+    },
+    {
+      "method": "TD",
+      "modes": 20,
+      "temperature_K": 300.0,
+      "workers": 4,
+      "baseline_s": 0.2511449169833213,
+      "optimized_s": 0.2342366660013795,
+      "speedup": 1.072184475942986,
+      "maximum_correlation_error_au2": 2.237726045655905e-16,
+      "maximum_density_error": 2.168404344971009e-19
+    },
+    {
+      "method": "TD",
+      "modes": 40,
+      "temperature_K": 0.0,
+      "workers": 1,
+      "baseline_s": 0.5331995410379022,
+      "optimized_s": 0.2768207499757409,
+      "speedup": 1.9261545281003285,
+      "maximum_correlation_error_au2": 1.355199909595506e-15,
+      "maximum_density_error": 8.131516293641283e-20
+    },
+    {
+      "method": "TD",
+      "modes": 40,
+      "temperature_K": 0.0,
+      "workers": 4,
+      "baseline_s": 0.5331995410379022,
+      "optimized_s": 0.28682112507522106,
+      "speedup": 1.8589967558981806,
+      "maximum_correlation_error_au2": 1.355199909595506e-15,
+      "maximum_density_error": 8.131516293641283e-20
+    },
+    {
+      "method": "TD",
+      "modes": 40,
+      "temperature_K": 300.0,
+      "workers": 1,
+      "baseline_s": 1.4400941662024707,
+      "optimized_s": 1.3467567500192672,
+      "speedup": 1.0693053264309744,
+      "maximum_correlation_error_au2": 1.3877787807814457e-16,
+      "maximum_density_error": 2.710505431213761e-20
+    },
+    {
+      "method": "TD",
+      "modes": 40,
+      "temperature_K": 300.0,
+      "workers": 4,
+      "baseline_s": 1.4400941662024707,
+      "optimized_s": 0.5512976669706404,
+      "speedup": 2.612189843130904,
+      "maximum_correlation_error_au2": 1.3877787807814457e-16,
+      "maximum_density_error": 2.710505431213761e-20
+    }
+  ],
+  "FFT": [
+    {
+      "length": 131072,
+      "components": 3,
+      "workers": 1,
+      "baseline_s": 0.004864457994699478,
+      "optimized_s": 0.002021749969571829,
+      "speedup": 2.4060630977675665,
+      "maximum_error": 9.094947017729282e-13
+    },
+    {
+      "length": 131072,
+      "components": 3,
+      "workers": 3,
+      "baseline_s": 0.004864457994699478,
+      "optimized_s": 0.0012364170979708433,
+      "speedup": 3.9343179600822618,
+      "maximum_error": 9.094947017729282e-13
+    }
+  ],
+  "baseline_sha256": {
+    "ti": "de367634815a7b89522f7840d7405587ae21333606e9c79bb4c92ab411ae52d0",
+    "td": "9f60227374f790f963951c96b86a43349aa299ab22711a74a74dc1ed5a5a334c"
+  }
+}

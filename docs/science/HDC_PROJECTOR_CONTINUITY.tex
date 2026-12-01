@@ -1,0 +1,114 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\title{Pair-composed HDC functions: local regularity, multiplet observables, and a global obstruction}
+\author{Working derivation}
+\date{21 October 2026}
+\begin{document}
+\maketitle
+\section{Scope}
+We study a finite composition of analytic two-state rotations, without a
+converged mechanical eigenproblem. Supplied scalar HDC energies are unchanged.
+The experimental residual regularization below establishes a local result.
+An explicit nondegenerate counterexample rules out global continuity of the
+present complete composition. It is therefore retained as a research option,
+not promoted to a production solution.
+
+\section{A regular residual rotation}
+For the current residual matrix let $d=C_{bb}-C_{aa}$, $z=C_{ba}$,
+$g=|z|$, and let $\ell\geq0$ be the largest eigenvalue of the two-state
+environment Gram matrix. Put
+\[
+ r=\sqrt{d^2+4g^2},\qquad
+ \eta=1-\frac{r}{\sqrt{r^2+4\ell}},\qquad \mu=\eta\ell.
+\]
+At $\ell=r=0$ use the isolated-pair branch. For positive $t$ define
+\[
+ a(t)=\frac{\operatorname{atan2}(2\sqrt{g^2+t},d)}{2\sqrt{g^2+t}},
+ \qquad a_R=\tfrac13a(\mu)-2a(\mu/2)+\tfrac83a(\mu/4).
+\]
+These universal weights sum to one and cancel the first two powers of $\mu$:
+$\frac13-1+\frac23=0$ and $\frac13-\frac12+\frac16=0$.
+Consequently $a_R=a(0)+O(\mu^3)$ wherever $a$ is analytic at zero.
+With $\sinc x=\sin x/x$, including its value one at zero, set
+\[
+ \theta=g a_R,\quad c=\cos\theta,\quad
+ w=z a_R\sinc\theta,\qquad
+ R=\begin{pmatrix}c&w^*\\-w&c\end{pmatrix}.
+\]
+Since $|w|^2=\sin^2\theta$, $R$ is exactly unitary.
+The formula uses neither $\arg z$ nor division by $g$ when $\mu>0$.
+At $d=z=0$ with $\ell>0$, $\mu=\ell$ and each $a(t)$ is finite;
+thus $R\to I$ independently of the phase and direction of approach.
+This proves continuity at that embedded pair origin. For $\mu=0$ and a
+nondegenerate pair the exact analytic pair rotation is recovered.
+It does not establish continuity of every preceding stage of the composition.
+
+\section{Observables and actual degenerate multiplets}
+For an orthonormal frame $U$ and a declared column group $I$, define
+$P_I=U_IU_I^\dagger$. These projectors are Hermitian and idempotent;
+disjoint groups are orthogonal, and a complete partition sums to the identity.
+Represent initial populations and coherences by a factor $F$:
+\[
+ \rho=U_I FF^\dagger U_I^\dagger,\qquad
+ S_{JI}(O)=\Tr(P_J O\rho O^\dagger)
+          =\|U_J^\dagger O U_I F\|_F^2\geq0.
+\]
+Here $F=I$ means a sum over initial states; $F=I/\sqrt{|I|}$ means
+their uniform average. Property tensor components are retained separately.
+Under $U_I\mapsto U_I W$, $U_J\mapsto U_J Z$, and
+$F\mapsto W^\dagger F$, with unitary $W,Z$, both the physical density
+and the strength are invariant. A complete final partition obeys
+\[
+ \sum_J S_{JI}(O)=\Tr(O\rho O^\dagger).
+\]
+For positive densities and fixed $O$, an explicit continuity bound is
+\[
+ |S-\widetilde S|\leq\|O\|_2^2
+ \left[\Tr(\rho)\|P_J-\widetilde P_J\|_2
+       +\|\rho-\widetilde\rho\|_1\right].
+\]
+Continuous projectors and densities therefore give continuous probabilities.
+At a true isolated degenerate multiplet its full projector is the appropriate
+observable; the Hamiltonian alone selects no unique internal frame.
+This observation cannot repair a discontinuous approximation at a
+nondegenerate physical level.
+
+\section{A nondegenerate global counterexample}
+Keep a fixed order, support, and number of gates, and consider
+\[
+ D=\operatorname{diag}(4,3,2,1),\qquad
+ V(t;\mathbf w)=t\begin{pmatrix}
+ 0&w_1&w_2&w_3\\w_1&0&0&0\\w_2&0&0&0\\w_3&0&0&0
+ \end{pmatrix},
+\]
+for $\mathbf w=(1,1,1),(1,2,3),(3,2,1)$ and $t\to0^+$.
+Every ray approaches the same diagonal matrix with minimum spectral gap one.
+At $t=10^{-9}$ the maximum between-ray projector span is
+$0.0142997530$ for the regularized composition, compared with
+$4.21637\times10^{-9}$ for the independent physical reference.
+The former tends to a nonzero value as $t$ decreases.
+
+The first collective stage supplies the obstruction. For a reversed finite
+gap, indirect coupling $\bar z=O(t^2)$, environment $\ell=O(t^2)$,
+and exposure $\eta=O(t^2)$ give
+$G^2=|\bar z|^2+\eta\ell=O(t^4)$.
+The ratio $|\bar z|/G$ can then have a finite direction-dependent limit.
+Several resulting rotations are not undone by the fixed residual sequence.
+This is a failure of limiting projectors, not a phase choice or a genuine
+degeneracy. A global result requires a different collective branch construction.
+
+\section{Recorded numerical checks}
+The embedded-origin projector error falls to $3.15\times10^{-9}$ at step
+$10^{-9}$. Multiplet covariance, explicit trace, partition sum, and uniform
+averaging identities agree within $2.8\times10^{-16}$.
+On the fixed four-state loop the maximum normalized line-probability error
+is $0.213208$ percentage points for the existing feedback default and
+$0.215645$ for the experimental regularization. These are model checks,
+not accuracy bounds. The independent eigensolver is used only for verification.
+Reproducible inputs, code hashes, and results are recorded in
+\texttt{hdc\_projector\_continuity\_evidence.json}; the verification program is
+\texttt{scripts/verify\_hdc\_projector\_continuity.py}.
+\end{document}

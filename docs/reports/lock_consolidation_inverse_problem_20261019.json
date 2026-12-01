@@ -1,0 +1,302 @@
+{
+  "schema": "matrix.lock.automatic_physical_workflow_qualification.v1",
+  "point1": {
+    "fitted_values": [
+      0.004000000000000005,
+      1.0200000000320855
+    ],
+    "producer_evaluations": 8,
+    "numerical_reference_evaluations": 25,
+    "derivative_check": {
+      "method": "analytic Cartesian, kinetic and moving-subspace product rule; independent bounded-difference check",
+      "qualified": true,
+      "maximum_relative_change": 1.050400938730559e-05,
+      "reference_step_multipliers": [
+        0.5,
+        0.5
+      ]
+    },
+    "restart_assignments_verified": true,
+    "metric_scaling_verified": true,
+    "smith_sparse_AD2_verified": true,
+    "all_operator_families_normalized_errors": [
+      {
+        "J": 0,
+        "relative_errors": [
+          3.5476220690444134e-08,
+          1.3507025830983e-08
+        ]
+      },
+      {
+        "J": 1,
+        "relative_errors": [
+          1.031283521528172e-11,
+          3.9823728786172e-12
+        ]
+      },
+      {
+        "J": 2,
+        "relative_errors": [
+          7.974849828503696e-12,
+          2.4617613862753734e-12
+        ]
+      }
+    ],
+    "operator_check_normalization": "Frobenius error / max(1 MHz, Frobenius derivative norm)"
+  },
+  "point2": {
+    "serialized_producer_roundtrip": true,
+    "trinity_qff_units_and_factorials": true,
+    "configured_cli_fit_verified": true,
+    "qff_isotope_potential_invariant": true
+  },
+  "point3": {
+    "schema": "matrix.lock.lam_accuracy.v1",
+    "converged": true,
+    "refined": false,
+    "history": [
+      {
+        "schema": "matrix.lock.lam_basis_qualification.v1",
+        "converged": true,
+        "refined": false,
+        "history": [
+          {
+            "round": 0,
+            "axis": "grid",
+            "status": "passed",
+            "frequency_changes_MHz": [
+              0.0,
+              2.2737367544323206e-13
+            ],
+            "maximum_frequency_change_MHz": 2.2737367544323206e-13,
+            "maximum_scaled_jacobian_change_MHz": 0.0,
+            "intensity_error_ratio": 0.0,
+            "intensity_jacobian_error_ratio": 0.0
+          },
+          {
+            "round": 0,
+            "axis": "fourier_cutoffs",
+            "status": "full_represented_space"
+          },
+          {
+            "round": 0,
+            "axis": "lam_states",
+            "status": "passed",
+            "frequency_changes_MHz": [
+              0.0,
+              0.0
+            ],
+            "maximum_frequency_change_MHz": 0.0,
+            "maximum_scaled_jacobian_change_MHz": 0.0,
+            "intensity_error_ratio": 0.0,
+            "intensity_jacobian_error_ratio": 0.0
+          },
+          {
+            "round": 0,
+            "axis": "k_contraction",
+            "status": "full_represented_space"
+          },
+          {
+            "round": 0,
+            "axis": "roots",
+            "status": "full_represented_space"
+          },
+          {
+            "round": 0,
+            "axis": "response_states",
+            "status": "full_represented_space"
+          }
+        ],
+        "frequency_tolerance_MHz": 1.6666666666666667e-05,
+        "jacobian_tolerance_MHz": 1.6666666666666667e-05,
+        "observation_count": 2,
+        "intensity_checked": false,
+        "scope": "numerical convergence of represented surfaces; no QC model-accuracy claim"
+      }
+    ],
+    "independent_L1_estimate_MHz": [
+      0.0,
+      2.2737367544323206e-13
+    ],
+    "joint_frequency_change_MHz": [
+      2.2737367544323206e-13,
+      0.0
+    ],
+    "line_budget_MHz": [
+      0.0001,
+      0.0001
+    ],
+    "joint_passed": true,
+    "grid_metric": "interpolated represented surface",
+    "scope": "independent and simultaneous numerical refinements; no rigorous error bound or QC accuracy claim",
+    "structural_controller_restart_verified": true,
+    "primitive_boundary_checks": [
+      {
+        "periodic": [
+          false
+        ],
+        "dense_action_error_MHz": 0.0,
+        "directional_error_MHz": 2.0372681319713593e-09
+      },
+      {
+        "periodic": [
+          true,
+          false
+        ],
+        "dense_action_error_MHz": 1.4210854715202004e-14,
+        "directional_error_MHz": 6.994440582275274e-10
+      },
+      {
+        "periodic": [
+          false,
+          false
+        ],
+        "dense_action_error_MHz": 0.0,
+        "directional_error_MHz": 1.6492549548274837e-09
+      }
+    ]
+  },
+  "point4": {
+    "complete": true,
+    "profiles": [
+      {
+        "parameter": "barrier",
+        "grid": [
+          1.0190393680181447,
+          1.0196797893607719,
+          1.0200000000320855,
+          1.020320210703399,
+          1.0209606320460263
+        ],
+        "delta_chi_square": [
+          8.995155455117974,
+          0.9998207486668094,
+          0.0,
+          1.000178634839257,
+          9.00484823720542
+        ],
+        "complete": true,
+        "interval_68": [
+          1.0196797750028515,
+          1.0203201535128334
+        ],
+        "interval_95": [
+          1.0194521759166617,
+          1.0205475300759397
+        ],
+        "bracketed_68": true,
+        "bracketed_95": true
+      }
+    ],
+    "parametric_samples": 4,
+    "parametric_summary": {
+      "percentiles_2_5_50_97_5": [
+        [
+          0.004000001962888598,
+          1.0199734721388989
+        ],
+        [
+          0.004000002450376625,
+          1.0201908889883307
+        ],
+        [
+          0.004000003049662764,
+          1.020711446028339
+        ]
+      ],
+      "covariance": [
+        [
+          2.3258933035176285e-19,
+          1.5502530611632467e-13
+        ],
+        [
+          1.5502530611632467e-13,
+          1.1444507201371049e-07
+        ]
+      ]
+    },
+    "nonlinear_prediction_intervals": {
+      "rows": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "percentiles_2_5_50_97_5_MHz": [
+        [
+          43067.88458062373,
+          95784.37976729003,
+          100350.76850435486,
+          8577998.90102514,
+          8580332.36479277,
+          8774524.129671631,
+          34610596.92528138
+        ],
+        [
+          43067.8845982622,
+          95784.3816726187,
+          100350.77021851987,
+          8577998.944983482,
+          8580332.411055295,
+          8774524.175297525,
+          34610596.937442616
+        ],
+        [
+          43067.88465291887,
+          95784.38251184745,
+          100350.77097996071,
+          8577999.059561525,
+          8580332.531156136,
+          8774524.294084452,
+          34610596.99915883
+        ]
+      ],
+      "scope": "uncertainty of physical predictions conditional on the model and fixed QM prior; no new observation noise"
+    },
+    "jackknife_blocks": 2,
+    "block_bootstrap_samples": 2,
+    "seed": 1729
+  },
+  "point5": {
+    "schema": "matrix.lock.qc_pes_refinement.v1",
+    "verified": true,
+    "cycle_contract_sha256": "bd7215dadcca8f0bbbe60705043275807c6ffbb19a63b136abf1119ca5ddf3bd",
+    "qc_results_sha256": "cb25142d9ac8cdc46bb4e16e05005a23dc9e10ab0a022df3eabfadbe6a2c456a",
+    "refinement_id": "c9e652fc97b3d767cf1f7d06fc2b1001c03b3b0b3c07cb42e9a30708f808b5da",
+    "qm_source_id": "QM_PES",
+    "parameter_names": [
+      "bond",
+      "curvature"
+    ],
+    "qm_prior_values": {
+      "bond": 0.001,
+      "curvature": 10000000.0
+    },
+    "updated_values": {
+      "bond": 0.001,
+      "curvature": 11999999.99609048
+    },
+    "updated_qm_covariance": [
+      [
+        0.0001,
+        0.0
+      ],
+      [
+        0.0,
+        1953.0960614288933
+      ]
+    ],
+    "qc_chi_square_before": 2048030340.7339234,
+    "qc_chi_square_after": 8.196575449055406e-09,
+    "total_objective_after": 3.999999992558492,
+    "maximum_affine_verification_error_MHz": 0.0,
+    "information_treatment": "QC updates original QM information only. Replace that prior block in a spectral refit; never recycle a spectral posterior as independent QM information.",
+    "interrupted_preparation_restored": true,
+    "qc_prior_replacement_verified": true
+  },
+  "scope": "Numerical/synthetic integration qualification. No GDV electronic calculation or new experimental molecular benchmark.",
+  "qualification_source_sha256": "23763cbe0afaa954dd49679eeed96351a7a928038cc53cacece06181f228e16b"
+}

@@ -1,0 +1,122 @@
+{
+  "system": "pyrrole",
+  "geometry": "pyrrole.xyz",
+  "production_commit": "c609f5455",
+  "quest_repository": "https://github.com/pfloos/QUESTDB",
+  "quest_commit": "460482bcc6231dab41fe32188dc43959a7c2bdaa",
+  "license": "CC BY-SA 4.0",
+  "cases": [
+    {
+      "method": "PBE0",
+      "basis": "aug-cc-pVDZ"
+    },
+    {
+      "method": "PBE0",
+      "basis": "aug-cc-pVTZ"
+    }
+  ],
+  "response_scale": 0.9,
+  "radial_model": "original exponent-two Ohno J and K",
+  "targets": [
+    {
+      "metadata_index": 0,
+      "state": "^1A_2",
+      "family": "rydberg",
+      "type": "p3s",
+      "ordinal_in_family": 1,
+      "tbe_ev": 5.252,
+      "reference_strength": null,
+      "reference_intensity_level": null,
+      "reference_method": "CC4/AVDZ + [CCSDT/AVTZ - CCSDT/AVDZ]"
+    },
+    {
+      "metadata_index": 1,
+      "state": "^1B_1",
+      "family": "rydberg",
+      "type": "n.d.",
+      "ordinal_in_family": 1,
+      "tbe_ev": 5.99,
+      "reference_strength": 0.015,
+      "reference_intensity_level": "f [LR-CC3/AVTZ]",
+      "reference_method": "CC4/AVDZ + [CCSDT/AVTZ - CCSDT/AVDZ]"
+    },
+    {
+      "metadata_index": 2,
+      "state": "^1A_2",
+      "family": "rydberg",
+      "type": "p3p",
+      "ordinal_in_family": 2,
+      "tbe_ev": 6.027,
+      "reference_strength": null,
+      "reference_intensity_level": null,
+      "reference_method": "CC4/AVDZ + [CCSDT/AVTZ - CCSDT/AVDZ]"
+    },
+    {
+      "metadata_index": 3,
+      "state": "^1B_1",
+      "family": "rydberg",
+      "type": "n.d.",
+      "ordinal_in_family": 2,
+      "tbe_ev": 6.111,
+      "reference_strength": 0.02,
+      "reference_intensity_level": "f [LR-CC3/AVTZ]",
+      "reference_method": "CC4/AVDZ + [CCSDT/AVTZ - CCSDT/AVDZ]"
+    },
+    {
+      "metadata_index": 4,
+      "state": "^1B_2",
+      "family": "ppi",
+      "type": "ppi",
+      "ordinal_in_family": 1,
+      "tbe_ev": 6.247,
+      "reference_strength": 0.164,
+      "reference_intensity_level": "f [LR-CC3/AVTZ]",
+      "reference_method": "CC4/AVDZ + [CCSDT/AVTZ - CCSDT/AVDZ]"
+    },
+    {
+      "metadata_index": 5,
+      "state": "^1A_1",
+      "family": "ppi",
+      "type": "ppi",
+      "ordinal_in_family": 1,
+      "tbe_ev": 6.276,
+      "reference_strength": 0.001,
+      "reference_intensity_level": "f [LR-CC3/AVTZ]",
+      "reference_method": "CC4/AVDZ + [CCSDT/AVTZ - CCSDT/AVDZ]"
+    },
+    {
+      "metadata_index": 6,
+      "state": "^1B_2",
+      "family": "rydberg",
+      "type": "p3p",
+      "ordinal_in_family": 1,
+      "tbe_ev": 6.832,
+      "reference_strength": 0.003,
+      "reference_intensity_level": "f [LR-CC3/AVTZ]",
+      "reference_method": "CC4/AVDZ + [CCSDT/AVTZ - CCSDT/AVDZ]"
+    }
+  ],
+  "reference_intensity_level": "LR-CCSD/aug-cc-pVTZ; diagnostic comparison, not exact intensities",
+  "windows_ev": [
+    50.0,
+    100.0
+  ],
+  "roots": 24,
+  "eigen_residual_hartree": 1e-09,
+  "convergence": {
+    "energy_ev": 0.01,
+    "strength_absolute": 0.0001,
+    "strength_relative": 0.01,
+    "overlap": 0.9,
+    "margin": 0.1,
+    "reference": "full supplied virtual space"
+  },
+  "assignment": "Strict C2v irrep equality at the supplied yz-plane geometry (C2 along z); fixed character/family ordinal and overlap tracking, never closest reference energy.",
+  "scope": "Requested pyridine/pyrrole diagnostic with frozen parameters; emphasize maximum absolute errors and state coverage, not only MAE. Pyrrole entered prior imported-reference exploration and is not an independent holdout.",
+  "input_sha256": {
+    "Pyrrole.json": "08f0b6b71355f033585a53c2850888458ab1bd34695398d987219bc420ab2f71",
+    "pyrrole.xyz": "3b1951001fac6b3ef9be34185af14cf51226f802d18200684c220187eaeec31c",
+    "QUEST_LICENSE": "23ee78c8bae49cf08ea2f0c84945c66b987ebe4520881fb51b3dad4fb43d07c2"
+  },
+  "prior_imported_exploration": true
+}

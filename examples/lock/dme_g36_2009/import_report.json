@@ -1,0 +1,58 @@
+{
+  "schema": "matrix.lock.dme_g36_observations.v1",
+  "source": {
+    "dataset": "J/A+A/504/635/tablea1",
+    "dataset_doi": "10.26093/cds/vizier.35040635",
+    "article_doi": "10.1051/0004-6361/200912409",
+    "response_sha256": "7adda639fe3dafc1022371097be8374a0efc692b75b86f0751aff1a5a949f6d2",
+    "table_sha256": "d6ce241798053d7d0f5cd752382071e262d1f6b9f331ff9bbcd0b3f15641ccea",
+    "record_kind": "observed assigned transition components"
+  },
+  "component_count": 6830,
+  "feature_count": 2941,
+  "maximum_J": 70,
+  "species_counts": {
+    "AA": 1666,
+    "AE": 1639,
+    "EA": 1713,
+    "EE": 1812
+  },
+  "split_counts": {
+    "test": 1059,
+    "training": 4749,
+    "validation": 1022
+  },
+  "split_policy": "SHA-256 of the six rotational quantum numbers; all torsional components share a role",
+  "published_ERHAM": {
+    "rms_MHz": 0.7136391312584046,
+    "weighted_rms": 5.8349233765134105,
+    "coverage": {
+      "within_1_sigma": 0.41595900439238653,
+      "within_2_sigma": 0.5922401171303074,
+      "within_3_sigma": 0.6837481698389458
+    },
+    "split_metrics": {
+      "training": {
+        "count": 4749,
+        "published_ERHAM_rms_MHz": 0.7032874655590456
+      },
+      "validation": {
+        "count": 1022,
+        "published_ERHAM_rms_MHz": 0.7633628120224779
+      },
+      "test": {
+        "count": 1059,
+        "published_ERHAM_rms_MHz": 0.7100565073471704
+      }
+    },
+    "scope": "published all-data ERHAM residuals; the frozen split is prospective LOCK validation"
+  },
+  "checks": {
+    "published_component_count": true,
+    "published_J_limit": true,
+    "all_G36_species": true,
+    "positive_uncertainties": true,
+    "disjoint_nonempty_split": true
+  },
+  "passed": true
+}

@@ -1,0 +1,842 @@
+{
+  "schema": "matrix.lock.vscf_tensor_qm_example.v1",
+  "selection": {
+    "schema": "matrix.lock.adaptive_nmode_couplings.v1",
+    "qualified": true,
+    "selected_blocks": [
+      "active-transverse"
+    ],
+    "omitted_blocks": [
+      "tiny"
+    ],
+    "mandatory_blocks": [],
+    "frequency_budget_MHz": [
+      0.01,
+      0.01,
+      0.01
+    ],
+    "coupled_mode_indices": [
+      0
+    ],
+    "evaluated_models": [
+      {
+        "blocks": [],
+        "maximum_error_ratio": 147829.44311799947,
+        "seconds": 0.027759874938055873,
+        "declared_cost": 0
+      },
+      {
+        "blocks": [
+          "active-transverse"
+        ],
+        "maximum_error_ratio": 0.00014863908290863037,
+        "seconds": 0.03815620904788375,
+        "declared_cost": 1.0
+      },
+      {
+        "blocks": [
+          "active-transverse",
+          "tiny"
+        ],
+        "maximum_error_ratio": 5.587935447692871e-07,
+        "seconds": 0.18061325000599027,
+        "declared_cost": 2.0
+      },
+      {
+        "blocks": [
+          "tiny"
+        ],
+        "maximum_error_ratio": 147829.442970315,
+        "seconds": 0.029019832843914628,
+        "declared_cost": 1.0
+      }
+    ],
+    "selection_rule": "largest full-reference frequency-error reduction per declared added cost; deterministic name tie break",
+    "maximum_error_ratio": 0.00014863908290863037,
+    "selected_minus_full_MHz": [
+      2.3283064365386963e-10,
+      -1.46450474858284e-06,
+      -1.4817342162132263e-06
+    ],
+    "evaluation_count": 4,
+    "maximum_evaluations": 64,
+    "history": [
+      {
+        "selected_blocks": [
+          "active-transverse"
+        ],
+        "maximum_error_ratio": 0.00014863908290863037,
+        "measured_evaluation_seconds": 0.03815620904788375,
+        "score": 147829.4429693604
+      }
+    ],
+    "full_frequencies_MHz": [
+      1501.249961179914,
+      889422.9172498223,
+      1536911.3153744226
+    ],
+    "selected_frequencies_MHz": [
+      1501.2499611801468,
+      889422.9172483578,
+      1536911.3153729409
+    ],
+    "basis_convergence_certified": true,
+    "numerical_policy": {
+      "maximum_vscf_quanta": 10,
+      "native": {
+        "axes": [
+          "lam_states"
+        ]
+      }
+    },
+    "numerical_checks": [
+      {
+        "blocks": [
+          "active-transverse",
+          "tiny"
+        ],
+        "converged": true,
+        "envelope_MHz": [
+          2.3283064365386963e-10,
+          2.7939677238464355e-09,
+          1.862645149230957e-09
+        ],
+        "history": [
+          {
+            "maximum_quanta": 4,
+            "native": {
+              "schema": "matrix.lock.lam_accuracy.v1",
+              "converged": true,
+              "refined": false,
+              "history": [
+                {
+                  "schema": "matrix.lock.lam_basis_qualification.v1",
+                  "converged": true,
+                  "numerical_budget": {
+                    "enabled": false,
+                    "complete": true,
+                    "axes": [
+                      "lam_states"
+                    ],
+                    "summed_absolute_changes_MHz": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "frequency_budget_MHz": null,
+                    "maximum_budget_ratio": null,
+                    "interpretation": "independent refinement differences, not a rigorous truncation bound"
+                  },
+                  "refined": false,
+                  "history": [
+                    {
+                      "round": 0,
+                      "axis": "lam_states",
+                      "status": "full_represented_space"
+                    }
+                  ],
+                  "frequency_tolerance_MHz": 0.000625,
+                  "jacobian_tolerance_MHz": 0.000625,
+                  "observation_count": 3,
+                  "intensity_checked": true,
+                  "scope": "numerical convergence of represented surfaces; no QC model-accuracy claim"
+                }
+              ],
+              "independent_L1_estimate_MHz": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "joint_frequency_change_MHz": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "line_budget_MHz": [
+                0.000625,
+                0.000625,
+                0.000625
+              ],
+              "joint_passed": true,
+              "grid_metric": "interpolated represented surface",
+              "scope": "independent and simultaneous numerical refinements; no rigorous error bound or QC accuracy claim"
+            },
+            "vscf_probe_quanta": 6,
+            "vscf_frequency_change_MHz": [
+              2.3283064365386963e-10,
+              2.7939677238464355e-09,
+              1.862645149230957e-09
+            ],
+            "native_envelope_MHz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "envelope_MHz": [
+              2.3283064365386963e-10,
+              2.7939677238464355e-09,
+              1.862645149230957e-09
+            ]
+          }
+        ],
+        "line_budget_MHz": [
+          0.00125,
+          0.00125,
+          0.00125
+        ],
+        "scope": "tested VSCF enlargement and requested native axes; convergence estimates, not rigorous bounds",
+        "reason": "passed"
+      },
+      {
+        "blocks": [],
+        "converged": true,
+        "envelope_MHz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "history": [
+          {
+            "maximum_quanta": 4,
+            "native": {
+              "schema": "matrix.lock.lam_accuracy.v1",
+              "converged": true,
+              "refined": false,
+              "history": [
+                {
+                  "schema": "matrix.lock.lam_basis_qualification.v1",
+                  "converged": true,
+                  "numerical_budget": {
+                    "enabled": false,
+                    "complete": true,
+                    "axes": [
+                      "lam_states"
+                    ],
+                    "summed_absolute_changes_MHz": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "frequency_budget_MHz": null,
+                    "maximum_budget_ratio": null,
+                    "interpretation": "independent refinement differences, not a rigorous truncation bound"
+                  },
+                  "refined": false,
+                  "history": [
+                    {
+                      "round": 0,
+                      "axis": "lam_states",
+                      "status": "full_represented_space"
+                    }
+                  ],
+                  "frequency_tolerance_MHz": 0.000625,
+                  "jacobian_tolerance_MHz": 0.000625,
+                  "observation_count": 3,
+                  "intensity_checked": true,
+                  "scope": "numerical convergence of represented surfaces; no QC model-accuracy claim"
+                }
+              ],
+              "independent_L1_estimate_MHz": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "joint_frequency_change_MHz": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "line_budget_MHz": [
+                0.000625,
+                0.000625,
+                0.000625
+              ],
+              "joint_passed": true,
+              "grid_metric": "interpolated represented surface",
+              "scope": "independent and simultaneous numerical refinements; no rigorous error bound or QC accuracy claim"
+            },
+            "vscf_probe_quanta": 6,
+            "vscf_frequency_change_MHz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "native_envelope_MHz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "envelope_MHz": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "line_budget_MHz": [
+          0.00125,
+          0.00125,
+          0.00125
+        ],
+        "scope": "tested VSCF enlargement and requested native axes; convergence estimates, not rigorous bounds",
+        "reason": "passed"
+      },
+      {
+        "blocks": [
+          "active-transverse"
+        ],
+        "converged": true,
+        "envelope_MHz": [
+          4.656612873077393e-10,
+          1.3969838619232178e-09,
+          2.7939677238464355e-09
+        ],
+        "history": [
+          {
+            "maximum_quanta": 4,
+            "native": {
+              "schema": "matrix.lock.lam_accuracy.v1",
+              "converged": true,
+              "refined": false,
+              "history": [
+                {
+                  "schema": "matrix.lock.lam_basis_qualification.v1",
+                  "converged": true,
+                  "numerical_budget": {
+                    "enabled": false,
+                    "complete": true,
+                    "axes": [
+                      "lam_states"
+                    ],
+                    "summed_absolute_changes_MHz": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "frequency_budget_MHz": null,
+                    "maximum_budget_ratio": null,
+                    "interpretation": "independent refinement differences, not a rigorous truncation bound"
+                  },
+                  "refined": false,
+                  "history": [
+                    {
+                      "round": 0,
+                      "axis": "lam_states",
+                      "status": "full_represented_space"
+                    }
+                  ],
+                  "frequency_tolerance_MHz": 0.000625,
+                  "jacobian_tolerance_MHz": 0.000625,
+                  "observation_count": 3,
+                  "intensity_checked": true,
+                  "scope": "numerical convergence of represented surfaces; no QC model-accuracy claim"
+                }
+              ],
+              "independent_L1_estimate_MHz": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "joint_frequency_change_MHz": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "line_budget_MHz": [
+                0.000625,
+                0.000625,
+                0.000625
+              ],
+              "joint_passed": true,
+              "grid_metric": "interpolated represented surface",
+              "scope": "independent and simultaneous numerical refinements; no rigorous error bound or QC accuracy claim"
+            },
+            "vscf_probe_quanta": 6,
+            "vscf_frequency_change_MHz": [
+              4.656612873077393e-10,
+              1.3969838619232178e-09,
+              2.7939677238464355e-09
+            ],
+            "native_envelope_MHz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "envelope_MHz": [
+              4.656612873077393e-10,
+              1.3969838619232178e-09,
+              2.7939677238464355e-09
+            ]
+          }
+        ],
+        "line_budget_MHz": [
+          0.00125,
+          0.00125,
+          0.00125
+        ],
+        "scope": "tested VSCF enlargement and requested native axes; convergence estimates, not rigorous bounds",
+        "reason": "passed"
+      },
+      {
+        "blocks": [
+          "tiny"
+        ],
+        "converged": true,
+        "envelope_MHz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "history": [
+          {
+            "maximum_quanta": 4,
+            "native": {
+              "schema": "matrix.lock.lam_accuracy.v1",
+              "converged": true,
+              "refined": false,
+              "history": [
+                {
+                  "schema": "matrix.lock.lam_basis_qualification.v1",
+                  "converged": true,
+                  "numerical_budget": {
+                    "enabled": false,
+                    "complete": true,
+                    "axes": [
+                      "lam_states"
+                    ],
+                    "summed_absolute_changes_MHz": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "frequency_budget_MHz": null,
+                    "maximum_budget_ratio": null,
+                    "interpretation": "independent refinement differences, not a rigorous truncation bound"
+                  },
+                  "refined": false,
+                  "history": [
+                    {
+                      "round": 0,
+                      "axis": "lam_states",
+                      "status": "full_represented_space"
+                    }
+                  ],
+                  "frequency_tolerance_MHz": 0.000625,
+                  "jacobian_tolerance_MHz": 0.000625,
+                  "observation_count": 3,
+                  "intensity_checked": true,
+                  "scope": "numerical convergence of represented surfaces; no QC model-accuracy claim"
+                }
+              ],
+              "independent_L1_estimate_MHz": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "joint_frequency_change_MHz": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "line_budget_MHz": [
+                0.000625,
+                0.000625,
+                0.000625
+              ],
+              "joint_passed": true,
+              "grid_metric": "interpolated represented surface",
+              "scope": "independent and simultaneous numerical refinements; no rigorous error bound or QC accuracy claim"
+            },
+            "vscf_probe_quanta": 6,
+            "vscf_frequency_change_MHz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "native_envelope_MHz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "envelope_MHz": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "line_budget_MHz": [
+          0.00125,
+          0.00125,
+          0.00125
+        ],
+        "scope": "tested VSCF enlargement and requested native axes; convergence estimates, not rigorous bounds",
+        "reason": "passed"
+      }
+    ],
+    "numerical_envelope_MHz": [
+      6.984919309616089e-10,
+      4.190951585769653e-09,
+      4.6566128730773926e-09
+    ],
+    "combined_error_estimate_MHz": [
+      9.313225746154785e-10,
+      1.4686957001686096e-06,
+      1.4863908290863037e-06
+    ],
+    "experimental_data_used_for_selection": false,
+    "scope": "spectral compression of supplied n-mode blocks; numerical qualification only on requested axes; no missing-surface or predictive-accuracy claim"
+  },
+  "uncertainty": {
+    "schema": "matrix.lock.nmode_qm_uncertainty.v1",
+    "qualified": true,
+    "method": "local delta method; symmetric h and h/2 response of the complete VSCF/native pipeline",
+    "parameter_registry": [
+      {
+        "name": "A reference",
+        "units": "MHz",
+        "step": 0.01,
+        "targets": [
+          {
+            "path": [
+              "specification",
+              "tensor_surfaces",
+              "R_MHz",
+              "coefficients",
+              0,
+              0,
+              0,
+              0
+            ],
+            "factor": 1.0,
+            "reference_value": 1000.0
+          },
+          {
+            "path": [
+              "specification",
+              "tensor_surfaces",
+              "R_MHz",
+              "coefficients",
+              1,
+              0,
+              0,
+              0
+            ],
+            "factor": 1.0,
+            "reference_value": 1000.0
+          },
+          {
+            "path": [
+              "specification",
+              "tensor_surfaces",
+              "R_MHz",
+              "coefficients",
+              2,
+              0,
+              0,
+              0
+            ],
+            "factor": 1.0,
+            "reference_value": 1000.0
+          },
+          {
+            "path": [
+              "specification",
+              "tensor_surfaces",
+              "R_MHz",
+              "coefficients",
+              3,
+              0,
+              0,
+              0
+            ],
+            "factor": 1.0,
+            "reference_value": 1000.0
+          },
+          {
+            "path": [
+              "specification",
+              "tensor_surfaces",
+              "R_MHz",
+              "coefficients",
+              4,
+              0,
+              0,
+              0
+            ],
+            "factor": 1.0,
+            "reference_value": 1000.0
+          }
+        ]
+      },
+      {
+        "name": "B reference",
+        "units": "MHz",
+        "step": 0.01,
+        "targets": [
+          {
+            "path": [
+              "specification",
+              "tensor_surfaces",
+              "R_MHz",
+              "coefficients",
+              0,
+              0,
+              1,
+              1
+            ],
+            "factor": 1.0,
+            "reference_value": 700.0
+          },
+          {
+            "path": [
+              "specification",
+              "tensor_surfaces",
+              "R_MHz",
+              "coefficients",
+              1,
+              0,
+              1,
+              1
+            ],
+            "factor": 1.0,
+            "reference_value": 700.0
+          },
+          {
+            "path": [
+              "specification",
+              "tensor_surfaces",
+              "R_MHz",
+              "coefficients",
+              2,
+              0,
+              1,
+              1
+            ],
+            "factor": 1.0,
+            "reference_value": 700.0
+          },
+          {
+            "path": [
+              "specification",
+              "tensor_surfaces",
+              "R_MHz",
+              "coefficients",
+              3,
+              0,
+              1,
+              1
+            ],
+            "factor": 1.0,
+            "reference_value": 700.0
+          },
+          {
+            "path": [
+              "specification",
+              "tensor_surfaces",
+              "R_MHz",
+              "coefficients",
+              4,
+              0,
+              1,
+              1
+            ],
+            "factor": 1.0,
+            "reference_value": 700.0
+          }
+        ]
+      }
+    ],
+    "parameter_covariance": [
+      [
+        4.0,
+        -1.2
+      ],
+      [
+        -1.2,
+        1.0
+      ]
+    ],
+    "output_names": [
+      "R offset 0",
+      "R offset 1"
+    ],
+    "contracted_values": [
+      0.0,
+      0.0
+    ],
+    "contracted_covariance": [
+      [
+        3.9999999999017746,
+        -1.1999999999841748
+      ],
+      [
+        -1.1999999999841748,
+        0.999999999998181
+      ]
+    ],
+    "frequencies_MHz": [
+      1501.249961179914,
+      889422.9172498223,
+      1536911.3153744226
+    ],
+    "frequency_covariance_MHz2": [
+      [
+        3.9999997094273634,
+        -1.1999999556690577,
+        -1.2000012595206009
+      ],
+      [
+        -1.1999999556690577,
+        0.9999994523824511,
+        1.0000001415610342
+      ],
+      [
+        -1.2000012595206009,
+        1.0000001415610342,
+        1.000000830740181
+      ]
+    ],
+    "contracted_frequency_cross_covariance": [
+      [
+        3.9999998546645656,
+        -1.2000000290425306,
+        -1.200001332894135
+      ],
+      [
+        -1.1999999266106898,
+        0.9999997261902536,
+        1.0000004153689588
+      ]
+    ],
+    "joint_covariance": [
+      [
+        3.9999999999017746,
+        -1.1999999999841748,
+        3.9999998546645656,
+        -1.2000000290425306,
+        -1.200001332894135
+      ],
+      [
+        -1.1999999999841748,
+        0.999999999998181,
+        -1.1999999266106898,
+        0.9999997261902536,
+        1.0000004153689588
+      ],
+      [
+        3.9999998546645656,
+        -1.1999999266106898,
+        3.9999997094273634,
+        -1.1999999556690577,
+        -1.2000012595206009
+      ],
+      [
+        -1.2000000290425306,
+        0.9999997261902536,
+        -1.1999999556690577,
+        0.9999994523824511,
+        1.0000001415610342
+      ],
+      [
+        -1.200001332894135,
+        1.0000004153689588,
+        -1.2000012595206009,
+        1.0000001415610342,
+        1.000000830740181
+      ]
+    ],
+    "jacobian": [
+      [
+        0.9999999999877218,
+        0.0
+      ],
+      [
+        0.0,
+        0.9999999999990905
+      ],
+      [
+        0.9999999776482582,
+        4.6566128730773926e-08
+      ],
+      [
+        -1.3969838619232178e-07,
+        0.9999995585530996
+      ],
+      [
+        -3.259629011154175e-07,
+        1.000000024214387
+      ]
+    ],
+    "derivative_step_comparison": [
+      [
+        5.684341886080802e-14,
+        0.0
+      ],
+      [
+        0.0,
+        5.684341886080802e-14
+      ],
+      [
+        2.3283064365386963e-10,
+        2.3283064365386963e-10
+      ],
+      [
+        1.1641532182693481e-09,
+        3.259629011154175e-09
+      ],
+      [
+        3.4924596548080444e-09,
+        1.1641532182693481e-09
+      ]
+    ],
+    "derivative_step_tolerance": [
+      [
+        1.999999999987722e-05,
+        1e-05
+      ],
+      [
+        1e-05,
+        1.9999999999990905e-05
+      ],
+      [
+        1.9999999776482583e-05,
+        1.0000000465661288e-05
+      ],
+      [
+        1.0000001396983863e-05,
+        1.9999995585530998e-05
+      ],
+      [
+        1.0000003259629013e-05,
+        2.000000024214387e-05
+      ]
+    ],
+    "predicates": [
+      {
+        "path": "R.offset.0.0",
+        "value": 0.0,
+        "sigma": 1.9999999999754436
+      },
+      {
+        "path": "R.offset.1.1",
+        "value": 0.0,
+        "sigma": 0.9999999999990905
+      }
+    ],
+    "predicate_covariance": [
+      [
+        3.9999999999017746,
+        -1.1999999999841748
+      ],
+      [
+        -1.1999999999841748,
+        0.999999999998181
+      ]
+    ],
+    "evaluation_count": 9,
+    "scope": "conditional on supplied QC covariance and local linear response; no numerical convergence, nonlinear uncertainty or missing-physics claim"
+  },
+  "correlated_predicates_accepted_by_native_fit": true,
+  "scope": "analytic supplied fields; represented-grid/LAM and transverse VSCF checks; no molecular prediction accuracy claim"
+}

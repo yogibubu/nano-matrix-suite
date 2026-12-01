@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools==84.0.0", "wheel==0.48.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "matrix-sentinel"
+version = "0.1.0rc8"
+description = "MATRIX sequential, genetic, Monte Carlo, and Wang-Landau exploration"
+requires-python = ">=3.11"
+dependencies = [
+  "matrix-chem==0.1.0rc8",
+  "matrix-core==0.1.0rc8",
+  "matrix-cypher==0.1.0rc8",
+  "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+cpu = ["numba>=0.62,<0.63"]
+gpu = ["torch>=2.0"]
+refinement = ["matrix-xtb==0.1.0rc8"]
+zaff = ["matrix-zaff==0.1.0rc8"]
+
+[project.scripts]
+matrix-sentinel = "matrix_sentinel.cli:main"
+matrix-sentinel-refine = "matrix_sentinel.refine_cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+extend = "../../pyproject.toml"
+
+[tool.ruff.lint]
+extend-select = ["F"]

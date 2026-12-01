@@ -1,0 +1,104 @@
+{
+  "schema": "matrix.lock.qm_seed.v1",
+  "method": "B3LYP/aug-cc-pVTZ",
+  "provenance": {
+    "doi": "10.3390/molecules27113591",
+    "article_pdf_sha256": "cc31d976106c7658a804b4dba077deb0c299a68f8d3f447ead6d0ad49fcb6792",
+    "table": "Table 1 and Table 3"
+  },
+  "parameters": [
+    {
+      "name": "A_qm_scale",
+      "path": "R.0.0.scale",
+      "value": 1.0,
+      "sigma": 0.03,
+      "scale": 0.01,
+      "lower": 0.8,
+      "upper": 1.2
+    },
+    {
+      "name": "B_qm_scale",
+      "path": "R.1.1.scale",
+      "value": 1.0,
+      "sigma": 0.03,
+      "scale": 0.01,
+      "lower": 0.8,
+      "upper": 1.2
+    },
+    {
+      "name": "C_qm_scale",
+      "path": "R.2.2.scale",
+      "value": 1.0,
+      "sigma": 0.03,
+      "scale": 0.01,
+      "lower": 0.8,
+      "upper": 1.2
+    },
+    {
+      "name": "F_qm_scale",
+      "path": "F.0.0.scale",
+      "value": 1.0,
+      "sigma": 0.05,
+      "scale": 0.03,
+      "lower": 0.8,
+      "upper": 1.2
+    },
+    {
+      "name": "rho_a_qm_scale",
+      "path": "rho.0.0.scale",
+      "value": 1.0,
+      "sigma": 0.1,
+      "scale": 0.05,
+      "lower": 0.5,
+      "upper": 1.5
+    },
+    {
+      "name": "V3_qm_scale",
+      "path": "potential.cos.3",
+      "value": 1.0,
+      "sigma": 0.15,
+      "scale": 0.05,
+      "lower": 0.5,
+      "upper": 1.5,
+      "multiplier": -5637896.965148,
+      "use_as_prior": false
+    },
+    {
+      "name": "V6_qm_scale",
+      "path": "potential.cos.6",
+      "value": 1.0,
+      "sigma": 6.0,
+      "scale": 1.0,
+      "lower": -10.0,
+      "upper": 10.0,
+      "multiplier": 22334.538121,
+      "use_as_prior": false
+    }
+  ],
+  "predicates": [
+    {
+      "name": "QM rotational tensor",
+      "path_pattern": "R.*.*.scale",
+      "sigma": 0.03,
+      "source": "equilibrium QM inertia tensor"
+    },
+    {
+      "name": "QM torsional kinetic metric",
+      "path_pattern": "F.*.*.scale",
+      "sigma": 0.05,
+      "source": "relaxed QM torsional scan"
+    },
+    {
+      "name": "QM rho coupling",
+      "path_pattern": "rho.*.*.scale",
+      "sigma": 0.1,
+      "source": "QM internal-axis analysis"
+    },
+    {
+      "name": "QM torsional surface",
+      "path_pattern": "potential.cos.*",
+      "sigma": 0.2,
+      "source": "QM Fourier surface"
+    }
+  ]
+}

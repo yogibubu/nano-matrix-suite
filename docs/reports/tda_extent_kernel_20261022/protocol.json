@@ -1,0 +1,32 @@
+{
+  "created_utc": "2026-10-22T14:12:21.837737+00:00",
+  "systems": [
+    "pyridine",
+    "pyrrole",
+    "imidazole",
+    "cytosine",
+    "thymine",
+    "uracil"
+  ],
+  "betas": [
+    0.0,
+    0.25,
+    0.5,
+    1.0
+  ],
+  "response_exchange": 0.225,
+  "formula": "K_new=(I_occ tensor F) K_original (I_occ tensor F), F=f(Qv), f(q)=[1+beta*max(q/q0-1,0)]^(-1/4)",
+  "Q": "C_virtual.T @ <(r-R0)^2>_AO @ C_virtual",
+  "R0": "mean occupied orbital centroid (ground-state electronic center)",
+  "q0": "largest eigenvalue of the occupied centered r^2 matrix",
+  "coulomb": "unchanged original Ohno",
+  "fock_and_gaps": "unchanged",
+  "scope": "Experimental extent-dependent two-electron K contraction on existing PBE0/AVTZ references. No fit; beta is not the coefficient of the posteriori model. No nuclear derivatives or geometry changes. No backend ERIs.",
+  "roots": 24,
+  "max_residual_hartree": 1e-09,
+  "assignment": "Both fixed original assignments tracked by wavefunction overlap and independent fixed-family/irrep reassignment recorded; never closest reference energy.",
+  "tail_amendment": {
+    "created_utc": "2026-10-22T14:13:45.763593+00:00",
+    "reason": "Each K matrix element has two virtual vertices: exponent -1/4 per vertex gives diagonal attraction proportional to 1/sigma at large extent. The initial half-power control would yield 1/sigma^2. Amended from dimensional asymptotics before inspecting outcome energies; initial control archived separately."
+  }
+}

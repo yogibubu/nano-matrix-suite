@@ -1,0 +1,220 @@
+{
+  "schema": "matrix.architect.b3lyp_mp2_hessian_corpus_fit.v1",
+  "status": "COMPLETED",
+  "protocol": {
+    "id": "b3lyp-mp2-primitive-hessian-scaling.v1",
+    "sha256": "1a44331b028c0afe5debc6e3cc55b8d67f8a11a9623075690317fc1edc370936"
+  },
+  "low_level": "B3LYP/6-31+G* analytic Hessian at its optimized minimum",
+  "reference": "MP2/def2-TZVP analytic Hessian at its optimized minimum",
+  "selection": {
+    "factor_count": 5,
+    "labels": [
+      "family:R",
+      "family:A",
+      "family:L",
+      "family:SOOP",
+      "family:D"
+    ],
+    "log_factor_coefficients": [
+      0.017958292850968324,
+      -0.015590023221417745,
+      -0.05114754579204372,
+      -0.020458102754594306,
+      -0.01997030362097331
+    ],
+    "scale_factors": [
+      1.018120512600327,
+      0.9845308721215118,
+      0.9501384712564819,
+      0.9797497444300922,
+      0.9802277820902898
+    ],
+    "plateau_detected": true,
+    "rule": "retain the five primitive-family factors; add one hydrogen role only if it lowers whole-molecule validation RMS",
+    "selected_hydrogen_role": null
+  },
+  "raw_metrics": {
+    "train": {
+      "molecule_count": 13,
+      "mode_count": 187,
+      "frequency_rms_error_cm-1": 28.66394694893224,
+      "mean_assigned_mode_overlap": 0.9565481231434795,
+      "minimum_assigned_mode_overlap": 0.5233704118349932
+    },
+    "validation": {
+      "molecule_count": 7,
+      "mode_count": 189,
+      "frequency_rms_error_cm-1": 19.83077189664138,
+      "mean_assigned_mode_overlap": 0.968666515090765,
+      "minimum_assigned_mode_overlap": 0.6522435739166179
+    },
+    "external_validation": {
+      "molecule_count": 1,
+      "mode_count": 44,
+      "frequency_rms_error_cm-1": 26.816503451629774,
+      "mean_assigned_mode_overlap": 0.9217439555311867,
+      "minimum_assigned_mode_overlap": 0.6819794990207905
+    }
+  },
+  "metrics": {
+    "train": {
+      "molecule_count": 13,
+      "mode_count": 187,
+      "frequency_rms_error_cm-1": 23.593867339334633,
+      "mean_assigned_mode_overlap": 0.9541596830027617,
+      "minimum_assigned_mode_overlap": 0.5231099675132072
+    },
+    "validation": {
+      "molecule_count": 7,
+      "mode_count": 189,
+      "frequency_rms_error_cm-1": 16.417983091410616,
+      "mean_assigned_mode_overlap": 0.9727553762105524,
+      "minimum_assigned_mode_overlap": 0.6787067757998473
+    },
+    "external_validation": {
+      "molecule_count": 1,
+      "mode_count": 44,
+      "frequency_rms_error_cm-1": 27.29865130859853,
+      "mean_assigned_mode_overlap": 0.9216361047897224,
+      "minimum_assigned_mode_overlap": 0.6570266801717065
+    }
+  },
+  "hydrogen_role_audit": {
+    "candidates": [
+      {
+        "label": "hydrogen:XH",
+        "labels": [
+          "family:R",
+          "family:A",
+          "family:L",
+          "family:SOOP",
+          "family:D",
+          "hydrogen:XH"
+        ],
+        "log_factor_coefficients": [
+          0.010605483938450504,
+          -0.015590023221417745,
+          -0.05114754579204372,
+          -0.020458102754594306,
+          -0.01997030362097331,
+          0.009894379436903284
+        ],
+        "metrics": {
+          "train": {
+            "molecule_count": 13,
+            "mode_count": 187,
+            "frequency_rms_error_cm-1": 23.24037922012372,
+            "mean_assigned_mode_overlap": 0.9543071675324974,
+            "minimum_assigned_mode_overlap": 0.5230877481022473
+          },
+          "validation": {
+            "molecule_count": 7,
+            "mode_count": 189,
+            "frequency_rms_error_cm-1": 16.83115589005196,
+            "mean_assigned_mode_overlap": 0.971875478912382,
+            "minimum_assigned_mode_overlap": 0.6398327965639635
+          },
+          "external_validation": {
+            "molecule_count": 1,
+            "mode_count": 44,
+            "frequency_rms_error_cm-1": 28.39476428199655,
+            "mean_assigned_mode_overlap": 0.9222947207172076,
+            "minimum_assigned_mode_overlap": 0.6664334965035412
+          }
+        }
+      },
+      {
+        "label": "hydrogen:HXH",
+        "labels": [
+          "family:R",
+          "family:A",
+          "family:L",
+          "family:SOOP",
+          "family:D",
+          "hydrogen:HXH"
+        ],
+        "log_factor_coefficients": [
+          0.017958292850968324,
+          -0.007237561745689314,
+          -0.05114754579204372,
+          -0.020458102754594306,
+          -0.01997030362097331,
+          -0.01923397651982765
+        ],
+        "metrics": {
+          "train": {
+            "molecule_count": 13,
+            "mode_count": 187,
+            "frequency_rms_error_cm-1": 23.600166889621697,
+            "mean_assigned_mode_overlap": 0.9546632037930478,
+            "minimum_assigned_mode_overlap": 0.5233863476404192
+          },
+          "validation": {
+            "molecule_count": 7,
+            "mode_count": 189,
+            "frequency_rms_error_cm-1": 16.507825859731568,
+            "mean_assigned_mode_overlap": 0.9718149102647827,
+            "minimum_assigned_mode_overlap": 0.634424558178883
+          },
+          "external_validation": {
+            "molecule_count": 1,
+            "mode_count": 44,
+            "frequency_rms_error_cm-1": 26.65199968364082,
+            "mean_assigned_mode_overlap": 0.9225993340821397,
+            "minimum_assigned_mode_overlap": 0.6675835205757988
+          }
+        }
+      },
+      {
+        "label": "hydrogen:SOOP_H",
+        "labels": [
+          "family:R",
+          "family:A",
+          "family:L",
+          "family:SOOP",
+          "family:D",
+          "hydrogen:SOOP_H"
+        ],
+        "log_factor_coefficients": [
+          0.017958292850968324,
+          -0.015590023221417745,
+          -0.05114754579204372,
+          -0.04495959876374807,
+          -0.01997030362097331,
+          0.05009764347262356
+        ],
+        "metrics": {
+          "train": {
+            "molecule_count": 13,
+            "mode_count": 187,
+            "frequency_rms_error_cm-1": 23.80879123221549,
+            "mean_assigned_mode_overlap": 0.9545487374791776,
+            "minimum_assigned_mode_overlap": 0.5231099675132072
+          },
+          "validation": {
+            "molecule_count": 7,
+            "mode_count": 189,
+            "frequency_rms_error_cm-1": 16.55987317049369,
+            "mean_assigned_mode_overlap": 0.9729362639606722,
+            "minimum_assigned_mode_overlap": 0.6787067757998381
+          },
+          "external_validation": {
+            "molecule_count": 1,
+            "mode_count": 44,
+            "frequency_rms_error_cm-1": 27.78666492834293,
+            "mean_assigned_mode_overlap": 0.9211846904150154,
+            "minimum_assigned_mode_overlap": 0.6570266801717017
+          }
+        }
+      }
+    ],
+    "selected": null,
+    "decision": "none improves validation RMS"
+  },
+  "model": {
+    "a_priori_application": "apply the five frozen primitive-family factors to a new B3LYP/6-31+G* Hessian without an MP2 calculation",
+    "off_diagonal_policy": "geometric mean of the two diagonal primitive factors",
+    "target": "harmonic MP2/def2-TZVP frequencies and modes; never experimental fundamentals"
+  }
+}

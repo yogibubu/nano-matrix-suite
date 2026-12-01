@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+reference_scripts=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+exec "$reference_scripts/reference-python" -m matrix_cli "$@"

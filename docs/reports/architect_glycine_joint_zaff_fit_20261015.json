@@ -1,0 +1,52 @@
+{
+  "status": "OFF_PATH_VALIDATION_FAILED_NOT_CERTIFIED",
+  "training_scan_points": 24,
+  "independent_scan_points": 12,
+  "local_energy_gradient_points": 107,
+  "selected_by": "minimum training leave-one-out scan error; no independent energies used for coefficient/order selection",
+  "fourier_order": 5,
+  "scan_max_training_cm1": 0.18833087900776957,
+  "scan_max_independent_cm1": 1.3903260427011397,
+  "local_max_training_energy_cm1": 0.381777877350094,
+  "local_max_training_gradient_hartree_per_angstrom": 0.0002641289208594317,
+  "training_scan_loo_cm1": 2.71372053636798,
+  "reference_gradient_change_max_hartree_per_angstrom": 3.571934414914324e-13,
+  "reference_hessian_change_max_hartree_per_angstrom2": 7.640069132897054e-09,
+  "analytic_gradient_fd_error_hartree_per_angstrom": 3.048200303279458e-10,
+  "hydrogen_dissociation_correction_energy_hartree": 0.0,
+  "hydrogen_dissociation_correction_gradient_hartree_per_angstrom": 0.0,
+  "replacement_terms": 243,
+  "anharmonic_terms": 148,
+  "energy_input_correction": "Removed duplicate addition of D3BJ dispersion; Gaussian total SCF/FCHK energy already includes it. Prior scan barriers and fits based on SCF+D3BJ are superseded.",
+  "precision": "17 of 36 energies recovered from FCHK. Other retained log energies are diagnostic only; full precision recovery still required for final certification.",
+  "remaining": [
+    "reconcile all exploratory energy/gradient targets with the pinned v2 stationary-reference convention",
+    "recover full-precision E/G for all 36 scan points (19 energies still log-only)",
+    "resolve off-path energy/gradient residuals under constrained fitting",
+    "select and reduce terms under fixed separate E/G/H tolerances",
+    "freeze model and perform final independent certification with recorded data reuse",
+    "harmonic/anharmonic calculation with the serialized production field"
+  ],
+  "off_path_validation": [
+    {
+      "point": "20261014-180212-gdv32-pair_03_12_mp",
+      "energy_error_cm1": -2.7711761491324736,
+      "gradient_max_error_hartree_per_angstrom": 0.0010333708221419644
+    },
+    {
+      "point": "20261014-180212-gdv32-pair_07_08_mp",
+      "energy_error_cm1": -1.2194368901623853,
+      "gradient_max_error_hartree_per_angstrom": 0.0012804609572797656
+    },
+    {
+      "point": "20261014-180212-gdv32-pair_07_20_mp",
+      "energy_error_cm1": -4.254261023780203,
+      "gradient_max_error_hartree_per_angstrom": 0.0013109706694678439
+    }
+  ],
+  "off_path_max_energy_error_cm1": 4.254261023780203,
+  "off_path_max_gradient_error_hartree_per_angstrom": 0.0013109706694678439,
+  "validation_partition_note": "The 12 scan and 3 off-path points are development validation after inspection; they are not a blind final certification set.",
+  "stationary_energy_convention_audit": "Exploratory scripts require reconciliation against approved v2 linear energy shift -g_ref dot (x-x_ref), accompanying gradient subtraction. Current numerical residuals remain diagnostic until this audit is complete.",
+  "general_fit_procedure": "docs/architecture/ARCHITECT_ZAFF_FIT_AND_CERTIFICATION.md"
+}

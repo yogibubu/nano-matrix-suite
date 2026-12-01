@@ -1,0 +1,25 @@
+{
+  "schema": "matrix.lock.validation.v1",
+  "date": "2026-10-15",
+  "reference": {
+    "doi": "10.5281/zenodo.23365308",
+    "artifact": "PAM_WMS_Complete.tar.gz",
+    "paper": "A General Framework for Torsion-Rotation Coupling and Molecular Tunneling in Rotational Spectra"
+  },
+  "comparison": {
+    "quantity": "first 20 relative eigenvalues for J=0 and J=1",
+    "units": "MHz",
+    "reference_solver": "archived paper PAM/WMS engine",
+    "candidate_solver": "native MATRIX LOCK DVR-contracted Hamiltonian",
+    "models": {
+      "methyl/P": {"J0_max_abs_error": 4.6566128730773926e-7, "J1_max_abs_error": 7.35744833946228e-7},
+      "vspf/P": {"J0_max_abs_error": 9.778887033462524e-8, "J1_max_abs_error": 1.2433156371116638e-7},
+      "methyl/P+F_r": {"J0_max_abs_error": 3.0547380447387695e-7, "J1_max_abs_error": 5.960464477539062e-7},
+      "vspf/P+F_r": {"J0_max_abs_error": 1.2945383787155151e-7, "J1_max_abs_error": 1.0454095900058746e-7},
+      "methyl/P+F_rel": {"J0_max_abs_error": 6.332993507385254e-7, "J1_max_abs_error": 5.21540641784668e-7},
+      "vspf/P+F_rel": {"J0_max_abs_error": 1.0570511221885681e-7, "J1_max_abs_error": 1.0943040251731873e-7}
+    },
+    "overall_max_abs_error_MHz": 7.35744833946228e-7,
+    "status": "pass"
+  }
+}

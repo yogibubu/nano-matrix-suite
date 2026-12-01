@@ -1,0 +1,229 @@
+{
+  "acceptance_diagnostics": {
+    "cm5_charge_residual_e": 0.0,
+    "geometry_hash_matches_r0": true,
+    "mayer_finite": true,
+    "raw_cm5_finite": true
+  },
+  "atoms": [
+    "H",
+    "C",
+    "N"
+  ],
+  "backend": "PySCF",
+  "charge_sum_cm5_e": 0.0,
+  "charge_sum_hirshfeld_e": 2.7755575615628914e-17,
+  "cm5_baseline_status": "DEFERRED_TO_ARCHITECT_FIELD_BUILD",
+  "cm5_charges_e": [
+    0.20060144015130071,
+    0.13238669339406883,
+    -0.33298813354536955
+  ],
+  "cm5_provenance": {
+    "baseline": "ARCHITECT_DERIVED_AT_FIELD_BUILD",
+    "kind": "RAW_ISOLATED_MONOMER_CM5"
+  },
+  "cm5_raw_e": [
+    0.20060144015130071,
+    0.13238669339406883,
+    -0.33298813354536955
+  ],
+  "converged": true,
+  "coordinates_angstrom": [
+    [
+      -1.623886,
+      0.0,
+      0.0
+    ],
+    [
+      -0.558186,
+      0.0,
+      0.0
+    ],
+    [
+      0.595214,
+      0.0,
+      0.0
+    ]
+  ],
+  "electron_count": 14,
+  "electronic_level": {
+    "accuracy_level": "L0",
+    "basis": "def2-TZVP",
+    "basis_convergence_contract": "SINGLE_L0_REFERENCE_NOT_FOR_SYSTEMATIC_EXTRAPOLATION",
+    "basis_domain": "H-Rn",
+    "density_contract": "PBE0_KOHN_SHAM_DENSITY",
+    "environment": "GAS_PHASE",
+    "extrapolation_role": "REFERENCE_ONLY",
+    "fallback": "ORACLE_ELECTRONEGATIVITY_PAULING",
+    "geometry": "FIXED_ORACLE_REFERENCE",
+    "hamiltonian": "NONRELATIVISTIC",
+    "hirshfeld_quadrature": "NUMERICAL_FOR_BOTH_PBE0_AND_MP2",
+    "integration_grid": "ULTRAFINE_OR_BACKEND_EQUIVALENT",
+    "method": "PBE0",
+    "natural_orbital_contract": "ONE_RDM_NATURAL_ORBITALS_PNO_REQUIRES_PAIR_CONSTRUCTION",
+    "pair_correlation_artifacts": [],
+    "pl1_compatibility": "NOT_APPLICABLE_L0",
+    "population_analyzer": "APOC",
+    "pseudopotential": "NONE_ALL_ELECTRON",
+    "relativistic_scope": "NOT_APPLICABLE",
+    "required_electronic_state": [
+      "AO_OVERLAP",
+      "AO_DENSITY",
+      "MO_COEFFICIENTS",
+      "MO_OCCUPATIONS",
+      "OCCUPIED_VIRTUAL_PARTITION",
+      "ONE_PARTICLE_DENSITY",
+      "NATURAL_ORBITALS",
+      "NATURAL_OCCUPATIONS"
+    ],
+    "required_observables": [
+      "CM5_CHARGES",
+      "MAYER_BOND_ORDERS"
+    ],
+    "scf": "TIGHT",
+    "schema": "matrix.qm.population_request.v1",
+    "spin_orbit_policy": "ENCODED_IN_DEF2_ECP_AVERAGE_NOT_EXPLICIT",
+    "task": "single_point_population"
+  },
+  "energy_hartree": -93.3452609663808,
+  "geometry_comment": "",
+  "geometry_level": "LCB26 rigid",
+  "geometry_sha256": "28e22e79c2f732d59d8174ad73a10dff1d50b1f2164364b4dd9e4700f771fa69",
+  "geometry_source": "LCB26",
+  "hirshfeld_charges_e": [
+    0.1406458261161688,
+    0.06441025101760219,
+    -0.20505607713377097
+  ],
+  "identifier": "LCB26:PCS2:hydrogen_cyanide",
+  "intrinsic_no_hbond": true,
+  "mayer_bond_components": [
+    {
+      "atoms": [
+        1,
+        2
+      ],
+      "pi": 0.0,
+      "pi_pi": 0.0,
+      "sigma": 0.9360230829170126,
+      "total": 0.9360230829170126
+    },
+    {
+      "atoms": [
+        2,
+        3
+      ],
+      "pi": 1.0,
+      "pi_pi": 1.0672417941858967,
+      "sigma": 1.0,
+      "total": 3.0672417941858967
+    }
+  ],
+  "mayer_bond_orders": [
+    [
+      0.0,
+      0.9360230829170126,
+      0.020223554743109058
+    ],
+    [
+      0.9360230829170126,
+      0.0,
+      3.0672417941858967
+    ],
+    [
+      0.020223554743109058,
+      3.0672417941858967,
+      0.0
+    ]
+  ],
+  "mayer_provenance": {
+    "component_semantics": "DERIVED_SIGMA_PI_PI_PI_NOT_DIRECT_QM_COMPONENTS",
+    "component_source": "ORACLE_SYNTHON_DECOMPOSITION_OF_MAYER_TOTAL",
+    "kind": "RAW_COMPLETE_MAYER_MATRIX",
+    "total_source": "QM_APOC_MAYER_MATRIX"
+  },
+  "molecular_charge": 0,
+  "multiplicity": 1,
+  "oracle_audit": {
+    "atom_count": 3,
+    "bond_count": 2,
+    "point_group": "Cinfv",
+    "primitive_b_matrix_rank": 4,
+    "primitive_b_matrix_sha256": "998fc3f578e5681e026a2388594492fc2679702f5324d780f21207e40e4b562a",
+    "primitive_count": 4,
+    "ring_count": 0,
+    "schema": "matrix.oracle.analysis.v2",
+    "status": "PASS",
+    "topology_sha256": "51effe5872559e0aab03f960e12e2b3377a02be615b5c2aa8d3a5be28fd90dd4"
+  },
+  "promotion_status": "ELECTRONICALLY_ENRICHED_PROVISIONAL",
+  "protocol_schema": "matrix.architect.zaff_force_field_protocol.v1",
+  "protocol_stage": "LCB26_ELECTRONIC_ENRICHMENT_L0",
+  "r0_geometry_hash": "28e22e79c2f732d59d8174ad73a10dff1d50b1f2164364b4dd9e4700f771fa69",
+  "response_model": "H_BOND_AND_X_BOND_DEPURATION_APPLIED_AT_USE_TIME",
+  "schema": "matrix.lcb26.electronic_enrichment.v1",
+  "skipped_stages": [
+    "PRIMITIVE_B_CONTRACT_UNAVAILABLE_IN_BATCH_RUNNER",
+    "OVERLAP_ATTACHMENT_PROMOTION_PENDING",
+    "E_G_H_ACCEPTANCE_PENDING"
+  ],
+  "source_dataset": "PCS2",
+  "source_geometry": "geometries/PCS2/hydrogen_cyanide.xyz",
+  "source_library": "LCB26",
+  "spin_population_status": "NOT_REQUIRED_CLOSED_SHELL",
+  "synthon_descriptors": [
+    {
+      "atom": 1,
+      "atomic_number": 1,
+      "canonical_signature": [
+        1,
+        false,
+        1,
+        1
+      ],
+      "cm5_charge_e": 0.20060144015130071,
+      "covalency": 0.4724507659142666,
+      "pi_index": 0.0,
+      "pi_pi_index": 0.0,
+      "sigma_index": 0.9360230829170126,
+      "zeff": 0.8523035963121224,
+      "zeff_normalized": 0.0640551993294768
+    },
+    {
+      "atom": 2,
+      "atomic_number": 6,
+      "canonical_signature": [
+        6,
+        false,
+        2,
+        2
+      ],
+      "cm5_charge_e": 0.13238669339406883,
+      "covalency": 0.48848028595340925,
+      "pi_index": 1.0,
+      "pi_pi_index": 1.0672417941858967,
+      "sigma_index": 1.9360230829170126,
+      "zeff": 5.847835477018991,
+      "zeff_normalized": 0.06324281400345297
+    },
+    {
+      "atom": 3,
+      "atomic_number": 7,
+      "canonical_signature": [
+        7,
+        false,
+        2,
+        1
+      ],
+      "cm5_charge_e": -0.33298813354536955,
+      "covalency": 0.5045098059925519,
+      "pi_index": 1.0,
+      "pi_pi_index": 1.0672417941858967,
+      "sigma_index": 1.0,
+      "zeff": 6.889285701083944,
+      "zeff_normalized": 0.07077921837889889
+    }
+  ],
+  "synthon_hash": "d9115eb90289d5f995ed9b37fe1d7d8d7fe12b983e05912ba7edeaf7eabb412e"
+}

@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.morpheus_handoff_request.v1.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "isotopologues"],
+  "properties": {
+    "schema": {"const": "matrix.lock.morpheus_handoff_request.v1"},
+    "joint_fit_result": {"type": "string"},
+    "correction_covariance_MHz2": {"type": "array", "items": {"type": "array", "items": {"type": "number"}}},
+    "isotopologues": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label", "substitutions", "vibrational_correction"],
+        "properties": {
+          "label": {"type": "string", "minLength": 1},
+          "system": {"type": "string"},
+          "fit_result": {"type": "string", "minLength": 1},
+          "substitutions": {"oneOf": [{"type": "object"}, {"type": "array"}, {"type": "string"}]},
+          "sigma_MHz": {"$ref": "#/$defs/axes"},
+          "vibrational_correction": {"$ref": "#/$defs/correction"},
+          "electronic_correction": {"$ref": "#/$defs/correction"}
+        }
+      }
+    }
+  },
+  "allOf": [{"if": {"required": ["joint_fit_result"]}, "then": {"properties": {"isotopologues": {"items": {"required": ["system"]}}}}, "else": {"properties": {"isotopologues": {"items": {"required": ["fit_result"]}}}}}],
+  "$defs": {
+    "axes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["A_MHz", "B_MHz", "C_MHz"],
+      "properties": {
+        "A_MHz": {"type": "number", "exclusiveMinimum": 0},
+        "B_MHz": {"type": "number", "exclusiveMinimum": 0},
+        "C_MHz": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "correction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["delta_A_MHz", "delta_B_MHz", "delta_C_MHz", "source", "convention"],
+      "properties": {
+        "delta_A_MHz": {"type": "number"},
+        "delta_B_MHz": {"type": "number"},
+        "delta_C_MHz": {"type": "number"},
+        "source": {"type": "string", "minLength": 1},
+        "convention": {"enum": ["add", "subtract"]}
+      }
+    }
+  }
+}

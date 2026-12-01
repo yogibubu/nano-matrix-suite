@@ -1,0 +1,33 @@
+{
+  "schema": "matrix.lock.lam_rotation_surface.v2",
+  "container": "numpy-npz",
+  "coordinate_limit": 2,
+  "axis_convention": "body-fixed a,b,c",
+  "fields": {
+    "schema": {"required": true, "dtype": "unicode-scalar"},
+    "dimension": {"required": true, "dtype": "integer-scalar", "allowed": [1, 2]},
+    "q1": {"required": true, "dtype": "float", "shape": ["n1"], "units": "coordinate-defined"},
+    "q2": {"required_when": "dimension == 2", "dtype": "float", "shape": ["n2"], "units": "coordinate-defined"},
+    "periodic": {"required": true, "dtype": "bool", "shape": ["dimension"]},
+    "labels": {"required": true, "dtype": "unicode", "shape": ["dimension"]},
+    "potential_MHz": {"required": true, "dtype": "float", "shape": ["n1", "n2?"], "units": "MHz"},
+    "F_MHz": {"required": true, "dtype": "float", "shape": ["n1", "n2?", "dimension", "dimension"], "units": "MHz"},
+    "rho": {"required": true, "dtype": "float", "shape": ["n1", "n2?", 3, "dimension"], "units": "coordinate momentum coupling"},
+    "R_MHz": {"required": true, "dtype": "float", "shape": ["n1", "n2?", 3, 3], "units": "MHz"},
+    "torsional_symmetry_order": {"required": true, "dtype": "integer-scalar", "minimum": 1},
+    "nuclear_spin_weights": {"required": true, "dtype": "float", "shape": ["torsional_symmetry_order or 0"]},
+    "dipole_au": {"required": false, "dtype": "float", "shape": ["n1", "n2?", 3], "units": "atomic-unit"},
+    "quartic_distortion_MHz": {"required": false, "dtype": "float", "shape": ["n1", "n2?", 5], "units": "MHz", "order": ["DJ", "DJK", "DK", "delta1", "delta2"]},
+    "sextic_distortion_MHz": {"required": false, "dtype": "float", "shape": ["n1", "n2?", 7], "units": "MHz", "order": ["HJ", "HJK", "HKJ", "HK", "h1", "h2", "h3"]},
+    "distortion_reduction": {"required": true, "dtype": "unicode-scalar", "allowed": ["A", "S"]},
+    "geometric_potential_MHz": {"required": false, "dtype": "float", "shape": ["n1", "n2?"], "units": "MHz"},
+    "metadata_json": {"required": true, "dtype": "unicode-scalar", "encoding": "JSON object"}
+  },
+  "invariants": [
+    "coordinate grids are strictly increasing and uniform",
+    "F_MHz and R_MHz are pointwise symmetric positive definite",
+    "the first grid is periodic and divisible by torsional_symmetry_order when that order exceeds one",
+    "all numeric fields are finite"
+  ],
+  "reader_compatibility": ["matrix.lock.lam_rotation_surface.v1"]
+}

@@ -1,0 +1,70 @@
+{
+  "schema": "matrix.performance.oracle_smith_keymaker.baselines.v1",
+  "benchmark_schema": "matrix.performance.oracle_smith_keymaker.v1",
+  "collected_at": "2026-08-25",
+  "comparison_policy": {
+    "scientific_gates_are_mandatory": true,
+    "timings_are_compared_only_within_the_same_machine_profile": true,
+    "wall_time_thresholds_are_not_shared_between_hosts": true,
+    "minimum_repeats": 3
+  },
+  "hosts": {
+    "LAPTOP": {
+      "status": "MEASURED",
+      "revision": "a7e130c16e340965ae993d2c0a48e50dffff0cd4+tracked-changes",
+      "profile": {
+        "host": "laptop.example.invalid",
+        "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+        "machine": "arm64",
+        "processor": "arm",
+        "logical_cpu_count": 12,
+        "python": "3.13.11"
+      },
+      "repeats": 3,
+      "median_seconds": {
+        "minimum_oracle_smith_gaussian": 0.12600208295043558,
+        "transition_state_oracle_smith": 0.022671833052299917,
+        "salc_projector": 0.36981804203242064,
+        "keymaker_fresh_import": 0.036006915965117514
+      }
+    },
+    "MAC-STUDIO": {
+      "status": "MEASURED",
+      "revision": "a7e130c16e340965ae993d2c0a48e50dffff0cd4",
+      "profile": {
+        "host": "mac-studio.example.invalid",
+        "platform": "macOS-26.5.2-arm64-arm-64bit",
+        "machine": "arm64",
+        "processor": "arm",
+        "logical_cpu_count": 32,
+        "python": "3.12.13"
+      },
+      "repeats": 3,
+      "median_seconds": {
+        "minimum_oracle_smith_gaussian": 0.13077808264642954,
+        "transition_state_oracle_smith": 0.022790666669607162,
+        "salc_projector": 0.39900841703638434,
+        "keymaker_fresh_import": 0.055590166710317135
+      }
+    },
+    "ORACLE": {
+      "status": "MEASURED",
+      "revision": "24938233c3c8ce17fbc36a672812e1fd6e20dabc",
+      "profile": {
+        "host": "oracle.example.invalid",
+        "platform": "Linux-4.18.0-553.69.1.el8_10.x86_64-x86_64-with-glibc2.28",
+        "machine": "x86_64",
+        "processor": "x86_64",
+        "logical_cpu_count": 128,
+        "python": "3.11.15"
+      },
+      "repeats": 3,
+      "median_seconds": {
+        "minimum_oracle_smith_gaussian": 0.4841145509853959,
+        "transition_state_oracle_smith": 0.04555960209108889,
+        "salc_projector": 0.7837683639954776,
+        "keymaker_fresh_import": 1.2036028360016644
+      }
+    }
+  }
+}

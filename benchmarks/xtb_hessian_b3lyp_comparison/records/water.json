@@ -1,0 +1,218 @@
+{
+  "schema": "matrix.lcb26.harmonic_record.v1",
+  "identifier": "LCB26:PCS2:water:B3LYP-6-31+Gstar-harmonic",
+  "parent_identifier": "LCB26:PCS2:water",
+  "purpose": "independent LINK-XTB harmonic-Hessian scaling comparison",
+  "target_quantity": "B3LYP/6-31+G* harmonic force field; not experimental fundamentals",
+  "electronic_structure": {
+    "method": "B3LYP",
+    "basis": "6-31+G*",
+    "environment": "gas phase",
+    "optimization": "analytic gradient",
+    "hessian": "analytic Cartesian",
+    "charge": 0,
+    "multiplicity": 1
+  },
+  "atoms": [
+    "H",
+    "O",
+    "H"
+  ],
+  "atom_map": {
+    "lcb26_to_b3lyp_one_based": [
+      1,
+      2,
+      3
+    ],
+    "status": "CERTIFIED_IDENTITY",
+    "evidence": "authorized KeyMaker calculation preserved the frozen corpus atom order"
+  },
+  "frame": {
+    "stored_frame": "LCB26 parent Cartesian axes",
+    "source_frame": "GDV final Cartesian axes",
+    "row_vector_rotation_source_to_stored": [
+      [
+        1.0,
+        6.992064526771272e-18,
+        0.0
+      ],
+      [
+        6.99206452677127e-18,
+        -1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    ],
+    "source_centroid_angstrom": [
+      0.0,
+      0.3254349632895453,
+      0.0
+    ],
+    "stored_reference_centroid_angstrom": [
+      0.0,
+      -0.32542333333333334,
+      0.0
+    ],
+    "proper_rotation_determinant": 1.0,
+    "b3lyp_to_parent_rmsd_angstrom": 0.011445878162617442
+  },
+  "optimized_coordinates_angstrom_in_lcb26_frame": [
+    [
+      0.77103716387523,
+      -0.5209930249270506,
+      0.0
+    ],
+    [
+      -2.7348718062080558e-18,
+      0.06571604985410118,
+      0.0
+    ],
+    [
+      -0.77103716387523,
+      -0.5209930249270506,
+      0.0
+    ]
+  ],
+  "masses_amu": [
+    1.00783,
+    15.99491,
+    1.00783
+  ],
+  "cartesian_hessian": {
+    "units": "hartree/bohr^2",
+    "dimension": 9,
+    "values": [
+      [
+        0.361531,
+        -0.221833,
+        0.0,
+        -0.333458,
+        0.189939,
+        0.0,
+        -0.0280722,
+        0.0318943,
+        0.0
+      ],
+      [
+        -0.221833,
+        0.206853,
+        0.0,
+        0.253728,
+        -0.220671,
+        0.0,
+        -0.0318943,
+        0.0138183,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        -4.7167e-06,
+        0.0,
+        0.0,
+        -2.09569e-05,
+        0.0,
+        0.0,
+        2.56736e-05
+      ],
+      [
+        -0.333458,
+        0.253728,
+        0.0,
+        0.666917,
+        1.5772349556264299e-18,
+        0.0,
+        -0.333458,
+        -0.253728,
+        0.0
+      ],
+      [
+        0.189939,
+        -0.220671,
+        0.0,
+        1.5772349556264299e-18,
+        0.441342,
+        0.0,
+        -0.189939,
+        -0.220671,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        -2.09569e-05,
+        0.0,
+        0.0,
+        4.19137e-05,
+        0.0,
+        0.0,
+        -2.09569e-05
+      ],
+      [
+        -0.0280722,
+        -0.0318943,
+        0.0,
+        -0.333458,
+        -0.189939,
+        0.0,
+        0.361531,
+        0.221833,
+        0.0
+      ],
+      [
+        0.0318943,
+        0.0138183,
+        0.0,
+        -0.253728,
+        -0.220671,
+        0.0,
+        0.221833,
+        0.206853,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        2.56736e-05,
+        0.0,
+        0.0,
+        -2.09569e-05,
+        0.0,
+        0.0,
+        -4.7167e-06
+      ]
+    ]
+  },
+  "harmonic_frequencies_cm-1": [
+    1663.1341,
+    3736.8635,
+    3860.9052
+  ],
+  "harmonic_validation": {
+    "recomputed_max_abs_error_cm-1": 0.008504329092374974,
+    "recomputed_tolerance_cm-1": 0.02,
+    "hessian_serialization": "Gaussian-family printed Cartesian force constants",
+    "external_rank": 6,
+    "negative_modes_below_minus_10_cm-1": 0,
+    "lowest_mode_cm-1": 1663.1341,
+    "low_mode_policy": "retain in record; exclude explicitly from ordinary-mode fitting"
+  },
+  "provenance": {
+    "entrypoint": "KEYMAKER",
+    "keymaker_protocol_id": "lcb26-b3lyp-harmonic.v1",
+    "keymaker_protocol_sha256": "bebf8c1d04a8aed97fa52a3a700dcc3ade372db9c824ea960f919e6c067781fb",
+    "authorization_bundle_sha256": "6dafd1d77569474642251bb707ea0afe95d53b0670c6c93dc0c26cde9359c3ee",
+    "request_sha256": "52c91fbbe451a07dc9964b120c83144623dea81d9d5e72a03bf39969d492cae5",
+    "optimization_input_sha256": "9b89b68a8a3408ddb7df79d1afbe4c014ebbd00c93c670f8e7ac97d73fa75344",
+    "hessian_source_sha256": "a79480fcc28dae6b401bef29fcf1ca4b16b9ec4d012051edeac347c8213aaf60",
+    "lcb26_geometry_sha256": "c24a0e8663f9d6190f0658d903b1ad32e0e3b6a1685059c709c92779cea29005",
+    "route": "#p B3LYP/6-31+G* Freq Int=UltraFine SCF=XQC",
+    "execution_target": "MAC-STUDIO",
+    "threads": 2,
+    "memory_gb": 8
+  }
+}

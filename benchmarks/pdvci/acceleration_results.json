@@ -1,0 +1,157 @@
+{
+  "python": "3.13.11",
+  "numpy": "2.5.4",
+  "numba": "0.68.0",
+  "cpu": "arm64",
+  "blas_threads": 1,
+  "results": [
+    {
+      "modes": 3,
+      "DVR": false,
+      "dimension": 64,
+      "measurements": [
+        {
+          "method": "scalar",
+          "workers": null,
+          "median_seconds": 0.07108179200440645,
+          "first_call_seconds": 0.07339083310216665,
+          "tracked_peak_bytes": 727573,
+          "selected": 45,
+          "energy_difference_cm": 0.0,
+          "strength_difference": 0.0
+        },
+        {
+          "method": "native_serial",
+          "workers": 1,
+          "median_seconds": 0.018325959099456668,
+          "first_call_seconds": 0.02262124978005886,
+          "tracked_peak_bytes": 597717,
+          "selected": 45,
+          "energy_difference_cm": 4.547473508864641e-13,
+          "strength_difference": 3.164135620181696e-14
+        },
+        {
+          "method": "native_parallel",
+          "workers": 4,
+          "median_seconds": 0.018453999888151884,
+          "first_call_seconds": 0.02826295793056488,
+          "tracked_peak_bytes": 599059,
+          "selected": 45,
+          "energy_difference_cm": 4.547473508864641e-13,
+          "strength_difference": 3.164135620181696e-14
+        }
+      ]
+    },
+    {
+      "modes": 4,
+      "DVR": true,
+      "dimension": 256,
+      "measurements": [
+        {
+          "method": "scalar",
+          "workers": null,
+          "median_seconds": 0.5339922499842942,
+          "first_call_seconds": 0.5342298329342157,
+          "tracked_peak_bytes": 4389885,
+          "selected": 63,
+          "energy_difference_cm": 0.0,
+          "strength_difference": 0.0
+        },
+        {
+          "method": "native_serial",
+          "workers": 1,
+          "median_seconds": 0.06860116706229746,
+          "first_call_seconds": 0.06863724999129772,
+          "tracked_peak_bytes": 2952223,
+          "selected": 63,
+          "energy_difference_cm": 3.637978807091713e-12,
+          "strength_difference": 3.1086244689504383e-15
+        },
+        {
+          "method": "native_parallel",
+          "workers": 4,
+          "median_seconds": 0.06829424994066358,
+          "first_call_seconds": 0.06872295797802508,
+          "tracked_peak_bytes": 2951511,
+          "selected": 63,
+          "energy_difference_cm": 3.637978807091713e-12,
+          "strength_difference": 3.1086244689504383e-15
+        }
+      ]
+    },
+    {
+      "modes": 5,
+      "DVR": false,
+      "dimension": 1024,
+      "measurements": [
+        {
+          "method": "scalar",
+          "workers": null,
+          "median_seconds": 4.088644833071157,
+          "first_call_seconds": 4.046559874899685,
+          "tracked_peak_bytes": 23314142,
+          "selected": 87,
+          "energy_difference_cm": 0.0,
+          "strength_difference": 0.0
+        },
+        {
+          "method": "native_serial",
+          "workers": 1,
+          "median_seconds": 0.29770237510092556,
+          "first_call_seconds": 0.29779133293777704,
+          "tracked_peak_bytes": 15074502,
+          "selected": 87,
+          "energy_difference_cm": 5.4569682106375694e-12,
+          "strength_difference": 6.039613253960852e-14
+        },
+        {
+          "method": "native_parallel",
+          "workers": 4,
+          "median_seconds": 0.2938753329217434,
+          "first_call_seconds": 0.29785320814698935,
+          "tracked_peak_bytes": 15074437,
+          "selected": 87,
+          "energy_difference_cm": 5.4569682106375694e-12,
+          "strength_difference": 6.039613253960852e-14
+        }
+      ]
+    },
+    {
+      "modes": 5,
+      "DVR": true,
+      "dimension": 1024,
+      "measurements": [
+        {
+          "method": "scalar",
+          "workers": null,
+          "median_seconds": 3.5649900001008064,
+          "first_call_seconds": 3.9088727079797536,
+          "tracked_peak_bytes": 23909854,
+          "selected": 85,
+          "energy_difference_cm": 0.0,
+          "strength_difference": 0.0
+        },
+        {
+          "method": "native_serial",
+          "workers": 1,
+          "median_seconds": 0.34798299986869097,
+          "first_call_seconds": 0.3532975420821458,
+          "tracked_peak_bytes": 14986104,
+          "selected": 85,
+          "energy_difference_cm": 2.7284841053187847e-12,
+          "strength_difference": 5.655198531684391e-15
+        },
+        {
+          "method": "native_parallel",
+          "workers": 4,
+          "median_seconds": 0.34099291707389057,
+          "first_call_seconds": 0.35409849998541176,
+          "tracked_peak_bytes": 14985510,
+          "selected": 85,
+          "energy_difference_cm": 2.7284841053187847e-12,
+          "strength_difference": 5.655198531684391e-15
+        }
+      ]
+    }
+  ]
+}

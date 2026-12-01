@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.belgi_refit_report.v1",
+  "type": "object",
+  "required": [
+    "schema",
+    "molecule",
+    "source",
+    "configuration",
+    "fit",
+    "fitted_ram_parameters_cm-1",
+    "validation",
+    "acceptance"
+  ],
+  "properties": {
+    "schema": {"const": "matrix.lock.belgi_refit_report.v1"},
+    "molecule": {"type": "string"},
+    "source": {"type": "object"},
+    "configuration": {"type": "object"},
+    "fit": {"type": "object"},
+    "fitted_ram_parameters_cm-1": {"type": "object"},
+    "validation": {
+      "type": "object",
+      "required": ["line_count", "state_count", "rms_MHz", "maximum_absolute_MHz"]
+    },
+    "acceptance": {
+      "type": "object",
+      "required": [
+        "full_numerical_rank",
+        "training_rms_below_10_kHz",
+        "validation_better_than_published_fit",
+        "optimizer_converged"
+      ]
+    }
+  }
+}

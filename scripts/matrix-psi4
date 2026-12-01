@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Stable MATRIX launcher for an isolated Psi4 installation.  The optional
+# Intel runtime paths keep the legacy MRCC binary on oracle usable without
+# changing the global library search path for unrelated programs.
+
+psi4_executable="${MATRIX_PSI4_REAL_EXE:-}"
+if [ -z "$psi4_executable" ]; then
+    for candidate in \
+        "$HOME/.local/share/micromamba/envs/psi4/bin/psi4" \
+        "/opt/homebrew/Caskroom/miniforge/base/envs/psi4/bin/psi4" \
+        "$HOME/miniforge3/envs/psi4/bin/psi4" \
+        "$HOME/miniconda3/envs/psi4/bin/psi4"
+    do
+        if [ -x "$candidate" ]; then
+            psi4_executable="$candidate"
+            break
+        fi
+    done
+fi
+
+if [ -z "$psi4_executable" ] || [ ! -x "$psi4_executable" ]; then
+    printf '%s\n' \
+        "matrix-psi4: no Psi4 installation found." \
+        "Set MATRIX_PSI4_REAL_EXE to the Psi4 executable." >&2
+    exit 127
+fi
+
+intel_root="/opt/intel/intel_2019/compilers_and_libraries_2019.1.144/linux"
+if [ -d "$intel_root/mkl/lib/intel64_lin" ]; then
+    runtime_paths=(
+        "$intel_root/mkl/lib/intel64_lin"
+        "$intel_root/compiler/lib/intel64_lin"
+    )
+    for runtime_path in "${runtime_paths[@]}"; do
+        case ":${LD_LIBRARY_PATH:-}:" in
+            *":$runtime_path:"*) ;;
+            *) export LD_LIBRARY_PATH="$runtime_path${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" ;;
+        esac
+    done
+fi
+
+if [ -z "${PSI_SCRATCH:-}" ]; then
+    if [ -d "/local/scratch/${USER:-}" ]; then
+        export PSI_SCRATCH="/local/scratch/${USER}/psi4"
+    else
+        export PSI_SCRATCH="${TMPDIR:-/tmp}/matrix-psi4-${USER:-user}"
+    fi
+fi
+mkdir -p "$PSI_SCRATCH"
+
+exec "$psi4_executable" "$@"

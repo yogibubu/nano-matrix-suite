@@ -1,0 +1,89 @@
+{
+  "schema": "matrix.lock_morpheus.correlated_validation.v1",
+  "case": "H2O parent plus two singly deuterated isotopologues",
+  "source_geometry": "packages/matrix-morpheus/examples/semiexp/water/parent.xyz",
+  "source_constants": "packages/matrix-morpheus/examples/semiexp/water/isotopologues.toml",
+  "spectral_data_qualification": "Assigned rigid-rotor transitions generated from the distributed real-molecule water constants with deterministic sub-uncertainty perturbations; this validates the numerical workflow and is not an experimental water determination.",
+  "workflow": "three native LOCK spectral fits -> typed covariance handoff -> MORPHEUS GLS",
+  "lock_fits": [
+    {
+      "label": "parent",
+      "status": "converged",
+      "line_count": 6,
+      "rank": 3,
+      "rms_residual_MHz": 0.0025423263697145976,
+      "fitted_constants_MHz": {
+        "A_MHz": 822180.1884820261,
+        "B_MHz": 437776.59306083154,
+        "C_MHz": 285669.51456990856
+      }
+    },
+    {
+      "label": "D1",
+      "status": "converged",
+      "line_count": 6,
+      "rank": 3,
+      "rms_residual_MHz": 0.0023466380156574548,
+      "fitted_constants_MHz": {
+        "A_MHz": 694359.8810183342,
+        "B_MHz": 273873.31014765677,
+        "C_MHz": 196405.8242196297
+      }
+    },
+    {
+      "label": "D2",
+      "status": "converged",
+      "line_count": 6,
+      "rank": 3,
+      "rms_residual_MHz": 0.0026199383805612275,
+      "fitted_constants_MHz": {
+        "A_MHz": 694235.6879770252,
+        "B_MHz": 273922.3016542173,
+        "C_MHz": 196421.08074968538
+      }
+    }
+  ],
+  "morpheus_fits": {
+    "correlated": {
+      "convergence": "rms_tolerance",
+      "rank": 2,
+      "condition_number": 6.519916127669242,
+      "weighted_rms": 0.0938160950134088,
+      "reduced_chi_square": 0.013202189525347421,
+      "rotational_rms_MHz": 0.0006406099434880922,
+      "active_parameter_sigma": [
+        7.82358520188e-09,
+        1.1898742315e-08
+      ],
+      "xyzin_covariance_persisted": true,
+      "covariance_diagnostic_rows": 3,
+      "scientific_plot_written": true
+    },
+    "diagonal": {
+      "convergence": "rms_tolerance",
+      "rank": 2,
+      "condition_number": 5.163537402694156,
+      "weighted_rms": 0.08150988712105761,
+      "reduced_chi_square": 0.009965792547731332,
+      "rotational_rms_MHz": 0.0006406099434880922,
+      "active_parameter_sigma": [
+        8.10135455401e-09,
+        1.05613377348e-08
+      ],
+      "xyzin_covariance_persisted": false,
+      "covariance_diagnostic_rows": 3,
+      "scientific_plot_written": true
+    }
+  },
+  "checks": {
+    "three_native_lock_fits_converged": true,
+    "eighteen_assigned_lines_fitted": true,
+    "full_lock_covariance_handed_off": true,
+    "both_morpheus_fits_converged": true,
+    "covariance_persisted": true,
+    "three_isotopologue_diagnostics": true,
+    "uncertainty_responds_to_correlation": true,
+    "scientific_plot_written": true
+  },
+  "status": "pass"
+}

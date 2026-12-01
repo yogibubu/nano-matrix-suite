@@ -1,0 +1,3141 @@
+{
+  "schema": "matrix.gfn2_zaff_atom_type_transferability.v1",
+  "question": "Can GFN2-XTB residual ZAFF parameters be shared by element/primitive type, or do they need to be molecule-specific?",
+  "data": {
+    "source_report": "docs/reports/localized_gfn2_lcb26_bond_fit_data_20261003.json",
+    "source_sha256": "b69b4c35b75a9c92cb5425ec80660a310615f427d933a7f2e16019962486517b",
+    "source_method": "9af8fe5c5c14f532be5e178cafba70dd7d63c3335b910e0efc6723b4f44d5771",
+    "reference": "LCB26 MP2/def2-TZVP analytic Cartesian Hessians at MP2 geometries",
+    "baseline": "resident MATRIX GFN2 Cartesian gradient and analytic Hessian stored in bond-fit records at those same geometries",
+    "geometry_count": 19,
+    "splits": {
+      "train": [
+        "water",
+        "ammonia",
+        "methane",
+        "acetylene",
+        "ethene",
+        "ethane",
+        "formaldehyde",
+        "formamide",
+        "acetic_acid",
+        "furan",
+        "benzene"
+      ],
+      "validation": [
+        "trans-acrolein",
+        "butadiene",
+        "imidazole",
+        "pyridine",
+        "uracil",
+        "phenol",
+        "isobutane"
+      ],
+      "external_validation": [
+        "naphthalene"
+      ]
+    },
+    "units": {
+      "gradient": "hartree/bohr",
+      "hessian": "hartree/bohr^2",
+      "stretch_q0": "angstrom",
+      "bend_q0": "radian"
+    }
+  },
+  "fit_method": {
+    "per_molecule_parameters": "fit local primitive gradient p and diagonal curvature Kii directly to each molecule's Cartesian QM-minus-GFN2 gradient/Hessian; equilibrium primitive positions inferred as q0=q-p/Kii where Kii is well-conditioned",
+    "primitive_type_pooling": "first average each molecule's parameters within each type, then take the unweighted mean across molecules; type = family + element signature + coarse single/multiple/triple bond-order category for stretches and central/end elements plus adjacent-order categories for bends",
+    "atom_type_model": "one shared additive parameter per element H/C/N/O; bond k and q0 are sums of endpoint parameters, bend k and q0 come from the central element",
+    "synthon_bond_order_model": "fit each molecule's local primitive gradient and diagonal curvature first, then regress those molecule-specific parameters against smooth local descriptors. Stretch descriptors combine endpoint atomic synthons (mean and absolute difference), endpoint elements, and continuous Pauling bond order. Bend descriptors combine central and endpoint synthons with both adjacent Pauling bond orders paired to their own endpoint; symmetric interaction features preserve invariance to exchanging angle endpoints. Each molecule has equal total fit weight.",
+    "synthon_ridge_selection": "choose separate force-constant and equilibrium-coordinate ridge strengths from a fixed grid using training-only leave-one-molecule-out mean Hessian error; apply both unchanged to validation and external cases",
+    "synthon_prototype_kernel": "Gaussian kernel interpolation using molecule-fitted stretch/bend parameters as prototypes; standardization, length scale, and ridge strength are determined on training molecules only",
+    "bond_order_source": "the Pauling bond orders already stored with the LCB26 GFN2 bond-fit records",
+    "prediction": "construct the Cartesian gradient and Hessian from the shared diagonal primitive model, including the coordinate second-derivative term; no molecule-specific refit on validation cases",
+    "limitations": [
+      "the shared models omit cross-primitive couplings",
+      "the in-sample molecule-specific diagonal fits also omit cross-primitive couplings",
+      "this screening compares harmonic local parameters and does not yet refit a finite-displacement ZAFF model"
+    ]
+  },
+  "molecule_specific_diagonal_fit": {
+    "summary": {
+      "count": 19,
+      "mean_gradient_rms_hartree_per_bohr": 3.917661071407593e-05,
+      "mean_gradient_max_hartree_per_bohr": 9.610305215994287e-05,
+      "mean_hessian_rms_hartree_per_bohr2": 0.003789356066260545,
+      "mean_hessian_relative_frobenius_error": 0.28258615098430434,
+      "mean_hessian_target_rms_hartree_per_bohr2": 0.013674856436269187,
+      "median_gradient_rms_hartree_per_bohr": 2.3358340117113315e-05,
+      "median_gradient_max_hartree_per_bohr": 6.088550606544833e-05,
+      "median_hessian_rms_hartree_per_bohr2": 0.004046154925423069,
+      "median_hessian_relative_frobenius_error": 0.2618324476212279,
+      "median_hessian_target_rms_hartree_per_bohr2": 0.013019977469895033
+    },
+    "cases": [
+      {
+        "id": "water",
+        "gradient_rms_hartree_per_bohr": 2.3358340117113315e-05,
+        "gradient_max_hartree_per_bohr": 3.8406891667557876e-05,
+        "hessian_rms_hartree_per_bohr2": 0.006244427897783292,
+        "hessian_relative_frobenius_error": 0.25070791574801593,
+        "hessian_target_rms_hartree_per_bohr2": 0.024907182843239402
+      },
+      {
+        "id": "ammonia",
+        "gradient_rms_hartree_per_bohr": 1.044719221083998e-06,
+        "gradient_max_hartree_per_bohr": 2.093180645118759e-06,
+        "hessian_rms_hartree_per_bohr2": 0.00436295275975617,
+        "hessian_relative_frobenius_error": 0.31940503666755465,
+        "hessian_target_rms_hartree_per_bohr2": 0.013659624172731028
+      },
+      {
+        "id": "methane",
+        "gradient_rms_hartree_per_bohr": 2.8064696002037776e-07,
+        "gradient_max_hartree_per_bohr": 4.454718294682504e-07,
+        "hessian_rms_hartree_per_bohr2": 0.0041016049720179765,
+        "hessian_relative_frobenius_error": 0.25452678317175614,
+        "hessian_target_rms_hartree_per_bohr2": 0.01611463014189037
+      },
+      {
+        "id": "acetylene",
+        "gradient_rms_hartree_per_bohr": 0.0001546636823495177,
+        "gradient_max_hartree_per_bohr": 0.00036433917616499577,
+        "hessian_rms_hartree_per_bohr2": 0.004180347658385726,
+        "hessian_relative_frobenius_error": 0.2618324476212279,
+        "hessian_target_rms_hartree_per_bohr2": 0.015965735707566316
+      },
+      {
+        "id": "ethene",
+        "gradient_rms_hartree_per_bohr": 3.241219261936142e-05,
+        "gradient_max_hartree_per_bohr": 8.23515453801122e-05,
+        "hessian_rms_hartree_per_bohr2": 0.0028425747815830813,
+        "hessian_relative_frobenius_error": 0.21182966179892787,
+        "hessian_target_rms_hartree_per_bohr2": 0.013419153660743218
+      },
+      {
+        "id": "ethane",
+        "gradient_rms_hartree_per_bohr": 6.882530144820853e-06,
+        "gradient_max_hartree_per_bohr": 1.307024511873563e-05,
+        "hessian_rms_hartree_per_bohr2": 0.002813757388464077,
+        "hessian_relative_frobenius_error": 0.2863534992645527,
+        "hessian_target_rms_hartree_per_bohr2": 0.00982616729214312
+      },
+      {
+        "id": "formaldehyde",
+        "gradient_rms_hartree_per_bohr": 0.0001656804384467909,
+        "gradient_max_hartree_per_bohr": 0.0002678025579457067,
+        "hessian_rms_hartree_per_bohr2": 0.004046154925423069,
+        "hessian_relative_frobenius_error": 0.2224109518346185,
+        "hessian_target_rms_hartree_per_bohr2": 0.01819224679381674
+      },
+      {
+        "id": "formamide",
+        "gradient_rms_hartree_per_bohr": 6.113685054968992e-05,
+        "gradient_max_hartree_per_bohr": 0.000143057280212811,
+        "hessian_rms_hartree_per_bohr2": 0.004079137507870295,
+        "hessian_relative_frobenius_error": 0.21860888068089218,
+        "hessian_target_rms_hartree_per_bohr2": 0.01865952332387034
+      },
+      {
+        "id": "acetic_acid",
+        "gradient_rms_hartree_per_bohr": 8.296051965421978e-05,
+        "gradient_max_hartree_per_bohr": 0.00021811578982450404,
+        "hessian_rms_hartree_per_bohr2": 0.0037449913564571056,
+        "hessian_relative_frobenius_error": 0.2891292872411715,
+        "hessian_target_rms_hartree_per_bohr2": 0.012952653092293948
+      },
+      {
+        "id": "furan",
+        "gradient_rms_hartree_per_bohr": 2.931187558965358e-05,
+        "gradient_max_hartree_per_bohr": 7.025259051597794e-05,
+        "hessian_rms_hartree_per_bohr2": 0.00384438753739367,
+        "hessian_relative_frobenius_error": 0.32300312332130904,
+        "hessian_target_rms_hartree_per_bohr2": 0.01190201350953949
+      },
+      {
+        "id": "benzene",
+        "gradient_rms_hartree_per_bohr": 4.229963618113861e-06,
+        "gradient_max_hartree_per_bohr": 1.120618668274103e-05,
+        "hessian_rms_hartree_per_bohr2": 0.004336224041908837,
+        "hessian_relative_frobenius_error": 0.3391882362159968,
+        "hessian_target_rms_hartree_per_bohr2": 0.012784122734573576
+      },
+      {
+        "id": "trans-acrolein",
+        "gradient_rms_hartree_per_bohr": 5.567559597454051e-05,
+        "gradient_max_hartree_per_bohr": 0.0002073895967446642,
+        "hessian_rms_hartree_per_bohr2": 0.0029838280216181656,
+        "hessian_relative_frobenius_error": 0.23180096477809092,
+        "hessian_target_rms_hartree_per_bohr2": 0.012872371020865515
+      },
+      {
+        "id": "butadiene",
+        "gradient_rms_hartree_per_bohr": 1.707182724999681e-05,
+        "gradient_max_hartree_per_bohr": 4.993967070383908e-05,
+        "hessian_rms_hartree_per_bohr2": 0.002634345007066114,
+        "hessian_relative_frobenius_error": 0.2413966662645249,
+        "hessian_target_rms_hartree_per_bohr2": 0.010912930355796099
+      },
+      {
+        "id": "imidazole",
+        "gradient_rms_hartree_per_bohr": 3.589821841740278e-05,
+        "gradient_max_hartree_per_bohr": 0.00011683124910085232,
+        "hessian_rms_hartree_per_bohr2": 0.004425491580306437,
+        "hessian_relative_frobenius_error": 0.32818018565689516,
+        "hessian_target_rms_hartree_per_bohr2": 0.013484944471733543
+      },
+      {
+        "id": "pyridine",
+        "gradient_rms_hartree_per_bohr": 2.4461896222487972e-05,
+        "gradient_max_hartree_per_bohr": 6.6700900293995e-05,
+        "hessian_rms_hartree_per_bohr2": 0.004962324265612808,
+        "hessian_relative_frobenius_error": 0.3811315554951428,
+        "hessian_target_rms_hartree_per_bohr2": 0.013019977469895033
+      },
+      {
+        "id": "uracil",
+        "gradient_rms_hartree_per_bohr": 1.839176811876379e-05,
+        "gradient_max_hartree_per_bohr": 6.088550606544833e-05,
+        "hessian_rms_hartree_per_bohr2": 0.0031979502567718475,
+        "hessian_relative_frobenius_error": 0.23815173047333316,
+        "hessian_target_rms_hartree_per_bohr2": 0.013428204995260092
+      },
+      {
+        "id": "phenol",
+        "gradient_rms_hartree_per_bohr": 1.2643891717967382e-05,
+        "gradient_max_hartree_per_bohr": 5.899887883627306e-05,
+        "hessian_rms_hartree_per_bohr2": 0.004100193368404262,
+        "hessian_relative_frobenius_error": 0.36176157521224495,
+        "hessian_target_rms_hartree_per_bohr2": 0.011333965930457606
+      },
+      {
+        "id": "isobutane",
+        "gradient_rms_hartree_per_bohr": 1.3329996191392458e-05,
+        "gradient_max_hartree_per_bohr": 4.0644942081871985e-05,
+        "hessian_rms_hartree_per_bohr2": 0.0018367847791300371,
+        "hessian_relative_frobenius_error": 0.2618051866462293,
+        "hessian_target_rms_hartree_per_bohr2": 0.0070158456471377615
+      },
+      {
+        "id": "naphthalene",
+        "gradient_rms_hartree_per_bohr": 4.920650404505186e-06,
+        "gradient_max_hartree_per_bohr": 1.3426331224241153e-05,
+        "hessian_rms_hartree_per_bohr2": 0.0032602871529973836,
+        "hessian_relative_frobenius_error": 0.3479131806092986,
+        "hessian_target_rms_hartree_per_bohr2": 0.009370979125561323
+      }
+    ]
+  },
+  "molecule_specific_full_primitive_projection": {
+    "summary": {
+      "count": 19,
+      "mean_gradient_rms_hartree_per_bohr": 9.099912354559563e-10,
+      "mean_gradient_max_hartree_per_bohr": 2.101375388313874e-09,
+      "mean_hessian_rms_hartree_per_bohr2": 0.00011573911734661489,
+      "mean_hessian_relative_frobenius_error": 0.011211013784801035,
+      "mean_hessian_target_rms_hartree_per_bohr2": 0.013674856436269187,
+      "median_gradient_rms_hartree_per_bohr": 1.1696731857653334e-14,
+      "median_gradient_max_hartree_per_bohr": 3.160178282252124e-14,
+      "median_hessian_rms_hartree_per_bohr2": 5.96394592919919e-06,
+      "median_hessian_relative_frobenius_error": 0.0004621408878942637,
+      "median_hessian_target_rms_hartree_per_bohr2": 0.013019977469895033
+    },
+    "cases": [
+      {
+        "id": "water",
+        "gradient_rms_hartree_per_bohr": 9.542323678331206e-18,
+        "gradient_max_hartree_per_bohr": 2.211772431870429e-17,
+        "hessian_rms_hartree_per_bohr2": 1.6478847202415275e-07,
+        "hessian_relative_frobenius_error": 6.616102393486124e-06,
+        "hessian_target_rms_hartree_per_bohr2": 0.024907182843239402
+      },
+      {
+        "id": "ammonia",
+        "gradient_rms_hartree_per_bohr": 1.1696731857653334e-14,
+        "gradient_max_hartree_per_bohr": 3.160178282252124e-14,
+        "hessian_rms_hartree_per_bohr2": 1.563118026522618e-05,
+        "hessian_relative_frobenius_error": 0.0011443345781380287,
+        "hessian_target_rms_hartree_per_bohr2": 0.013659624172731028
+      },
+      {
+        "id": "methane",
+        "gradient_rms_hartree_per_bohr": 4.414872133181005e-17,
+        "gradient_max_hartree_per_bohr": 8.066464163292153e-17,
+        "hessian_rms_hartree_per_bohr2": 1.0388575116008253e-06,
+        "hessian_relative_frobenius_error": 6.446673007407661e-05,
+        "hessian_target_rms_hartree_per_bohr2": 0.01611463014189037
+      },
+      {
+        "id": "acetylene",
+        "gradient_rms_hartree_per_bohr": 5.653361241242396e-17,
+        "gradient_max_hartree_per_bohr": 9.71445146547012e-17,
+        "hessian_rms_hartree_per_bohr2": 5.159001793319376e-07,
+        "hessian_relative_frobenius_error": 3.2312960002679204e-05,
+        "hessian_target_rms_hartree_per_bohr2": 0.015965735707566316
+      },
+      {
+        "id": "ethene",
+        "gradient_rms_hartree_per_bohr": 1.1289977468595819e-17,
+        "gradient_max_hartree_per_bohr": 2.012154942128976e-17,
+        "hessian_rms_hartree_per_bohr2": 2.2131800693591727e-06,
+        "hessian_relative_frobenius_error": 0.00016492694884578848,
+        "hessian_target_rms_hartree_per_bohr2": 0.013419153660743218
+      },
+      {
+        "id": "ethane",
+        "gradient_rms_hartree_per_bohr": 4.310144637568053e-15,
+        "gradient_max_hartree_per_bohr": 6.9741846846216315e-15,
+        "hessian_rms_hartree_per_bohr2": 4.5410736769885944e-06,
+        "hessian_relative_frobenius_error": 0.0004621408878942637,
+        "hessian_target_rms_hartree_per_bohr2": 0.00982616729214312
+      },
+      {
+        "id": "formaldehyde",
+        "gradient_rms_hartree_per_bohr": 3.603507402578163e-17,
+        "gradient_max_hartree_per_bohr": 9.377496468574109e-17,
+        "hessian_rms_hartree_per_bohr2": 7.393061663542467e-05,
+        "hessian_relative_frobenius_error": 0.00406385299591211,
+        "hessian_target_rms_hartree_per_bohr2": 0.01819224679381674
+      },
+      {
+        "id": "formamide",
+        "gradient_rms_hartree_per_bohr": 7.716369188051141e-10,
+        "gradient_max_hartree_per_bohr": 1.6769360865198646e-09,
+        "hessian_rms_hartree_per_bohr2": 2.165543298599958e-05,
+        "hessian_relative_frobenius_error": 0.0011605566021237368,
+        "hessian_target_rms_hartree_per_bohr2": 0.01865952332387034
+      },
+      {
+        "id": "acetic_acid",
+        "gradient_rms_hartree_per_bohr": 5.773449380268001e-09,
+        "gradient_max_hartree_per_bohr": 1.388701660522823e-08,
+        "hessian_rms_hartree_per_bohr2": 0.0004974167857525764,
+        "hessian_relative_frobenius_error": 0.03840269496976719,
+        "hessian_target_rms_hartree_per_bohr2": 0.012952653092293948
+      },
+      {
+        "id": "furan",
+        "gradient_rms_hartree_per_bohr": 1.9172692916074178e-11,
+        "gradient_max_hartree_per_bohr": 3.954941105513421e-11,
+        "hessian_rms_hartree_per_bohr2": 4.177295350054703e-06,
+        "hessian_relative_frobenius_error": 0.00035097383704921795,
+        "hessian_target_rms_hartree_per_bohr2": 0.01190201350953949
+      },
+      {
+        "id": "benzene",
+        "gradient_rms_hartree_per_bohr": 1.6206208773749068e-17,
+        "gradient_max_hartree_per_bohr": 4.0338957673706274e-17,
+        "hessian_rms_hartree_per_bohr2": 7.636657139141728e-08,
+        "hessian_relative_frobenius_error": 5.973548046819855e-06,
+        "hessian_target_rms_hartree_per_bohr2": 0.012784122734573576
+      },
+      {
+        "id": "trans-acrolein",
+        "gradient_rms_hartree_per_bohr": 7.642634418787139e-10,
+        "gradient_max_hartree_per_bohr": 1.853618345620811e-09,
+        "hessian_rms_hartree_per_bohr2": 1.3821668130672792e-05,
+        "hessian_relative_frobenius_error": 0.0010737468729163037,
+        "hessian_target_rms_hartree_per_bohr2": 0.012872371020865515
+      },
+      {
+        "id": "butadiene",
+        "gradient_rms_hartree_per_bohr": 5.623844149495196e-11,
+        "gradient_max_hartree_per_bohr": 1.3452076778885935e-10,
+        "hessian_rms_hartree_per_bohr2": 8.445503326923171e-06,
+        "hessian_relative_frobenius_error": 0.0007738987651870773,
+        "hessian_target_rms_hartree_per_bohr2": 0.010912930355796099
+      },
+      {
+        "id": "imidazole",
+        "gradient_rms_hartree_per_bohr": 3.3311567956004696e-09,
+        "gradient_max_hartree_per_bohr": 7.548330720674387e-09,
+        "hessian_rms_hartree_per_bohr2": 8.070505726493344e-06,
+        "hessian_relative_frobenius_error": 0.0005984826814385722,
+        "hessian_target_rms_hartree_per_bohr2": 0.013484944471733543
+      },
+      {
+        "id": "pyridine",
+        "gradient_rms_hartree_per_bohr": 1.4325665059117336e-17,
+        "gradient_max_hartree_per_bohr": 3.903127820947816e-17,
+        "hessian_rms_hartree_per_bohr2": 7.149455237674225e-06,
+        "hessian_relative_frobenius_error": 0.0005491142557047654,
+        "hessian_target_rms_hartree_per_bohr2": 0.013019977469895033
+      },
+      {
+        "id": "uracil",
+        "gradient_rms_hartree_per_bohr": 1.8172542029055102e-09,
+        "gradient_max_hartree_per_bohr": 3.8234151975100744e-09,
+        "hessian_rms_hartree_per_bohr2": 5.96394592919919e-06,
+        "hessian_relative_frobenius_error": 0.0004441357524184619,
+        "hessian_target_rms_hartree_per_bohr2": 0.013428204995260092
+      },
+      {
+        "id": "phenol",
+        "gradient_rms_hartree_per_bohr": 4.75585057927961e-09,
+        "gradient_max_hartree_per_bohr": 1.0960581849680379e-08,
+        "hessian_rms_hartree_per_bohr2": 1.5018217920961925e-06,
+        "hessian_relative_frobenius_error": 0.0001325062913821161,
+        "hessian_target_rms_hartree_per_bohr2": 0.011333965930457606
+      },
+      {
+        "id": "isobutane",
+        "gradient_rms_hartree_per_bohr": 7.947339542348326e-13,
+        "gradient_max_hartree_per_bohr": 2.1241480796518886e-12,
+        "hessian_rms_hartree_per_bohr2": 4.829225016974512e-07,
+        "hessian_relative_frobenius_error": 6.883311378072692e-05,
+        "hessian_target_rms_hartree_per_bohr2": 0.0070158456471377615
+      },
+      {
+        "id": "naphthalene",
+        "gradient_rms_hartree_per_bohr": 9.160241532224097e-17,
+        "gradient_max_hartree_per_bohr": 2.766450738984107e-16,
+        "hessian_rms_hartree_per_bohr2": 0.001532245929470949,
+        "hessian_relative_frobenius_error": 0.16350969401814422,
+        "hessian_target_rms_hartree_per_bohr2": 0.009370979125561323
+      }
+    ],
+    "interpretation": "per-molecule minimum-norm full primitive Hessian; diagnostic upper bound, sensitive to redundant-chart conditioning"
+  },
+  "heldout_validation": {
+    "local_primitive_type": {
+      "validation_policy": "leave_one_molecule_out",
+      "summary": {
+        "count": 7,
+        "mean_gradient_rms_hartree_per_bohr": 0.005519844037163165,
+        "mean_gradient_max_hartree_per_bohr": 0.016205152220607606,
+        "mean_hessian_rms_hartree_per_bohr2": 0.0055491939524405145,
+        "mean_hessian_relative_frobenius_error": 0.47399828596345683,
+        "mean_hessian_target_rms_hartree_per_bohr2": 0.011724034270163664,
+        "median_gradient_rms_hartree_per_bohr": 0.005020213337756895,
+        "median_gradient_max_hartree_per_bohr": 0.0176621904473711,
+        "median_hessian_rms_hartree_per_bohr2": 0.005240533460801974,
+        "median_hessian_relative_frobenius_error": 0.4815075130740688,
+        "median_hessian_target_rms_hartree_per_bohr2": 0.012872371020865515
+      },
+      "cases": [
+        {
+          "id": "trans-acrolein",
+          "gradient_rms_hartree_per_bohr": 0.005020213337756895,
+          "gradient_max_hartree_per_bohr": 0.014350701573157819,
+          "hessian_rms_hartree_per_bohr2": 0.005240533460801974,
+          "hessian_relative_frobenius_error": 0.4071148549328879,
+          "hessian_target_rms_hartree_per_bohr2": 0.012872371020865515,
+          "unknown_primitive_type_count": 6,
+          "unknown_primitive_types": [
+            "BEND:C:C-C:multiple-single",
+            "OUT_OF_PLANE:C-C-C-H-H-H-H-O",
+            "TORSION:C-C-C-H",
+            "TORSION:C-C-C-O"
+          ]
+        },
+        {
+          "id": "butadiene",
+          "gradient_rms_hartree_per_bohr": 0.002802432251085807,
+          "gradient_max_hartree_per_bohr": 0.00649729707153314,
+          "hessian_rms_hartree_per_bohr2": 0.0039940342750921795,
+          "hessian_relative_frobenius_error": 0.36599099828130577,
+          "hessian_target_rms_hartree_per_bohr2": 0.010912930355796099,
+          "unknown_primitive_type_count": 9,
+          "unknown_primitive_types": [
+            "BEND:C:C-C:multiple-single",
+            "OUT_OF_PLANE:C-C-C-C-H-H-H-H-H-H",
+            "TORSION:C-C-C-C",
+            "TORSION:C-C-C-H"
+          ]
+        },
+        {
+          "id": "imidazole",
+          "gradient_rms_hartree_per_bohr": 0.005941400782041901,
+          "gradient_max_hartree_per_bohr": 0.021183724550451453,
+          "hessian_rms_hartree_per_bohr2": 0.006493102076526333,
+          "hessian_relative_frobenius_error": 0.4815075130740688,
+          "hessian_target_rms_hartree_per_bohr2": 0.013484944471733543,
+          "unknown_primitive_type_count": 11,
+          "unknown_primitive_types": [
+            "CYCLIC_BEND:C-C-N",
+            "CYCLIC_BEND:C-N-N",
+            "OUT_OF_PLANE:C-C-C-H-H-H-H-N-N",
+            "RING_PUCKER_COMPONENT:C-C-C-H-H-H-H-N-N"
+          ]
+        },
+        {
+          "id": "pyridine",
+          "gradient_rms_hartree_per_bohr": 0.009217876567674125,
+          "gradient_max_hartree_per_bohr": 0.02372007143998157,
+          "hessian_rms_hartree_per_bohr2": 0.006921021661771416,
+          "hessian_relative_frobenius_error": 0.5315694038468419,
+          "hessian_target_rms_hartree_per_bohr2": 0.013019977469895033,
+          "unknown_primitive_type_count": 10,
+          "unknown_primitive_types": [
+            "CYCLIC_BEND:C-C-N",
+            "OUT_OF_PLANE:C-C-C-C-C-H-H-H-H-H-N",
+            "RING_PUCKER_COMPONENT:C-C-C-C-C-H-H-H-H-H-N"
+          ]
+        },
+        {
+          "id": "uracil",
+          "gradient_rms_hartree_per_bohr": 0.008388267953243284,
+          "gradient_max_hartree_per_bohr": 0.023119409698761827,
+          "hessian_rms_hartree_per_bohr2": 0.0075632917246389025,
+          "hessian_relative_frobenius_error": 0.5632392212740724,
+          "hessian_target_rms_hartree_per_bohr2": 0.013428204995260092,
+          "unknown_primitive_type_count": 20,
+          "unknown_primitive_types": [
+            "BEND:C:N-O:multiple-single",
+            "BEND:N:C-H:single-single",
+            "CYCLIC_BEND:C-C-N",
+            "CYCLIC_BEND:C-N-N",
+            "OUT_OF_PLANE:C-C-C-C-H-H-H-H-N-N-O-O",
+            "RING_PUCKER_COMPONENT:C-C-C-C-H-H-H-H-N-N-O-O",
+            "STRETCH:C-N:single"
+          ]
+        },
+        {
+          "id": "phenol",
+          "gradient_rms_hartree_per_bohr": 0.0034148901823970504,
+          "gradient_max_hartree_per_bohr": 0.0176621904473711,
+          "hessian_rms_hartree_per_bohr2": 0.0048218273114618,
+          "hessian_relative_frobenius_error": 0.42543160452813517,
+          "hessian_target_rms_hartree_per_bohr2": 0.011333965930457606,
+          "unknown_primitive_type_count": 9,
+          "unknown_primitive_types": [
+            "OUT_OF_PLANE:C-C-C-C-C-C-H-H-H-H-H-H-O",
+            "RING_PUCKER_COMPONENT:C-C-C-C-C-C-H-H-H-H-H-H-O"
+          ]
+        },
+        {
+          "id": "isobutane",
+          "gradient_rms_hartree_per_bohr": 0.003853827185943088,
+          "gradient_max_hartree_per_bohr": 0.00690267076299631,
+          "hessian_rms_hartree_per_bohr2": 0.003810547156790996,
+          "hessian_relative_frobenius_error": 0.543134405806886,
+          "hessian_target_rms_hartree_per_bohr2": 0.0070158456471377615,
+          "unknown_primitive_type_count": 6,
+          "unknown_primitive_types": [
+            "BEND:C:C-C:single-single",
+            "TORSION:C-C-C-H"
+          ]
+        }
+      ]
+    },
+    "bond_or_angle_element_type": {
+      "validation_policy": "leave_one_molecule_out",
+      "summary": {
+        "count": 7,
+        "mean_gradient_rms_hartree_per_bohr": 0.005444987111878011,
+        "mean_gradient_max_hartree_per_bohr": 0.01717584261358242,
+        "mean_hessian_rms_hartree_per_bohr2": 0.006125886933600226,
+        "mean_hessian_relative_frobenius_error": 0.5471977269942838,
+        "mean_hessian_target_rms_hartree_per_bohr2": 0.011724034270163664,
+        "median_gradient_rms_hartree_per_bohr": 0.006008549625653122,
+        "median_gradient_max_hartree_per_bohr": 0.019179347027574484,
+        "median_hessian_rms_hartree_per_bohr2": 0.006625209878328683,
+        "median_hessian_relative_frobenius_error": 0.5027473755601701,
+        "median_hessian_target_rms_hartree_per_bohr2": 0.012872371020865515
+      },
+      "cases": [
+        {
+          "id": "trans-acrolein",
+          "gradient_rms_hartree_per_bohr": 0.0060815368946010705,
+          "gradient_max_hartree_per_bohr": 0.017643201669482224,
+          "hessian_rms_hartree_per_bohr2": 0.005100195531205163,
+          "hessian_relative_frobenius_error": 0.39621259540592674,
+          "hessian_target_rms_hartree_per_bohr2": 0.012872371020865515,
+          "unknown_primitive_type_count": 5,
+          "unknown_primitive_types": [
+            "OUT_OF_PLANE:C:C:C:H:H:H:H:O",
+            "TORSION:C:C:C:H",
+            "TORSION:C:C:C:O"
+          ]
+        },
+        {
+          "id": "butadiene",
+          "gradient_rms_hartree_per_bohr": 0.0054627522185585,
+          "gradient_max_hartree_per_bohr": 0.01607546289879453,
+          "hessian_rms_hartree_per_bohr2": 0.004476699899849017,
+          "hessian_relative_frobenius_error": 0.4102197809290832,
+          "hessian_target_rms_hartree_per_bohr2": 0.010912930355796099,
+          "unknown_primitive_type_count": 7,
+          "unknown_primitive_types": [
+            "OUT_OF_PLANE:C:C:C:C:H:H:H:H:H:H",
+            "TORSION:C:C:C:C",
+            "TORSION:C:C:C:H"
+          ]
+        },
+        {
+          "id": "imidazole",
+          "gradient_rms_hartree_per_bohr": 0.00548323514202014,
+          "gradient_max_hartree_per_bohr": 0.020980260661302763,
+          "hessian_rms_hartree_per_bohr2": 0.006638627983233288,
+          "hessian_relative_frobenius_error": 0.4922992450691097,
+          "hessian_target_rms_hartree_per_bohr2": 0.013484944471733543,
+          "unknown_primitive_type_count": 11,
+          "unknown_primitive_types": [
+            "CYCLIC_BEND:C:C:N",
+            "CYCLIC_BEND:C:N:N",
+            "OUT_OF_PLANE:C:C:C:H:H:H:H:N:N",
+            "RING_PUCKER_COMPONENT:C:C:C:H:H:H:H:N:N"
+          ]
+        },
+        {
+          "id": "pyridine",
+          "gradient_rms_hartree_per_bohr": 0.006798809379237676,
+          "gradient_max_hartree_per_bohr": 0.0228162887446409,
+          "hessian_rms_hartree_per_bohr2": 0.007069762111929009,
+          "hessian_relative_frobenius_error": 0.5429934213231788,
+          "hessian_target_rms_hartree_per_bohr2": 0.013019977469895033,
+          "unknown_primitive_type_count": 10,
+          "unknown_primitive_types": [
+            "CYCLIC_BEND:C:C:N",
+            "OUT_OF_PLANE:C:C:C:C:C:H:H:H:H:H:N",
+            "RING_PUCKER_COMPONENT:C:C:C:C:C:H:H:H:H:H:N"
+          ]
+        },
+        {
+          "id": "uracil",
+          "gradient_rms_hartree_per_bohr": 0.006008549625653122,
+          "gradient_max_hartree_per_bohr": 0.019295312618495715,
+          "hessian_rms_hartree_per_bohr2": 0.007272591504430477,
+          "hessian_relative_frobenius_error": 0.5415907418003796,
+          "hessian_target_rms_hartree_per_bohr2": 0.013428204995260092,
+          "unknown_primitive_type_count": 14,
+          "unknown_primitive_types": [
+            "CYCLIC_BEND:C:C:N",
+            "CYCLIC_BEND:C:N:N",
+            "OUT_OF_PLANE:C:C:C:C:H:H:H:H:N:N:O:O",
+            "RING_PUCKER_COMPONENT:C:C:C:C:H:H:H:H:N:N:O:O"
+          ]
+        },
+        {
+          "id": "phenol",
+          "gradient_rms_hartree_per_bohr": 0.006474466685888564,
+          "gradient_max_hartree_per_bohr": 0.019179347027574484,
+          "hessian_rms_hartree_per_bohr2": 0.005698121626225945,
+          "hessian_relative_frobenius_error": 0.5027473755601701,
+          "hessian_target_rms_hartree_per_bohr2": 0.011333965930457606,
+          "unknown_primitive_type_count": 9,
+          "unknown_primitive_types": [
+            "OUT_OF_PLANE:C:C:C:C:C:C:H:H:H:H:H:H:O",
+            "RING_PUCKER_COMPONENT:C:C:C:C:C:C:H:H:H:H:H:H:O"
+          ]
+        },
+        {
+          "id": "isobutane",
+          "gradient_rms_hartree_per_bohr": 0.001805559837187005,
+          "gradient_max_hartree_per_bohr": 0.004241024674786331,
+          "hessian_rms_hartree_per_bohr2": 0.006625209878328683,
+          "hessian_relative_frobenius_error": 0.9443209288721388,
+          "hessian_target_rms_hartree_per_bohr2": 0.0070158456471377615,
+          "unknown_primitive_type_count": 3,
+          "unknown_primitive_types": [
+            "TORSION:C:C:C:H"
+          ]
+        }
+      ]
+    },
+    "element_additive_combination": {
+      "validation_policy": "leave_one_molecule_out",
+      "summary": {
+        "count": 7,
+        "mean_gradient_rms_hartree_per_bohr": 0.018579734788080147,
+        "mean_gradient_max_hartree_per_bohr": 0.059627201856756525,
+        "mean_hessian_rms_hartree_per_bohr2": 0.00917912256477527,
+        "mean_hessian_relative_frobenius_error": 0.7613818027685674,
+        "mean_hessian_target_rms_hartree_per_bohr2": 0.011724034270163664,
+        "median_gradient_rms_hartree_per_bohr": 0.013765674310978415,
+        "median_gradient_max_hartree_per_bohr": 0.04157473998687293,
+        "median_hessian_rms_hartree_per_bohr2": 0.009987858500872748,
+        "median_hessian_relative_frobenius_error": 0.7886661264005129,
+        "median_hessian_target_rms_hartree_per_bohr2": 0.012872371020865515
+      },
+      "cases": [
+        {
+          "id": "trans-acrolein",
+          "gradient_rms_hartree_per_bohr": 0.025474068990522954,
+          "gradient_max_hartree_per_bohr": 0.0831888700990114,
+          "hessian_rms_hartree_per_bohr2": 0.010789791049588063,
+          "hessian_relative_frobenius_error": 0.8382131801591419,
+          "hessian_target_rms_hartree_per_bohr2": 0.012872371020865515,
+          "unknown_primitive_type_count": 5,
+          "unknown_primitive_types": [
+            "OUT_OF_PLANE:C:C:C:H:H:H:H:O",
+            "TORSION:C:C:C:H",
+            "TORSION:C:C:C:O"
+          ]
+        },
+        {
+          "id": "butadiene",
+          "gradient_rms_hartree_per_bohr": 0.012038017057188816,
+          "gradient_max_hartree_per_bohr": 0.03384399068767356,
+          "hessian_rms_hartree_per_bohr2": 0.006862666903332744,
+          "hessian_relative_frobenius_error": 0.6288564738881368,
+          "hessian_target_rms_hartree_per_bohr2": 0.010912930355796099,
+          "unknown_primitive_type_count": 7,
+          "unknown_primitive_types": [
+            "OUT_OF_PLANE:C:C:C:C:H:H:H:H:H:H",
+            "TORSION:C:C:C:C",
+            "TORSION:C:C:C:H"
+          ]
+        },
+        {
+          "id": "imidazole",
+          "gradient_rms_hartree_per_bohr": 0.012999367094816684,
+          "gradient_max_hartree_per_bohr": 0.03026143509386108,
+          "hessian_rms_hartree_per_bohr2": 0.009987858500872748,
+          "hessian_relative_frobenius_error": 0.7406673807080771,
+          "hessian_target_rms_hartree_per_bohr2": 0.013484944471733543,
+          "unknown_primitive_type_count": 11,
+          "unknown_primitive_types": [
+            "CYCLIC_BEND:C:C:N",
+            "CYCLIC_BEND:C:N:N",
+            "OUT_OF_PLANE:C:C:C:H:H:H:H:N:N",
+            "RING_PUCKER_COMPONENT:C:C:C:H:H:H:H:N:N"
+          ]
+        },
+        {
+          "id": "pyridine",
+          "gradient_rms_hartree_per_bohr": 0.013765674310978415,
+          "gradient_max_hartree_per_bohr": 0.03706707761098318,
+          "hessian_rms_hartree_per_bohr2": 0.010721110302254894,
+          "hessian_relative_frobenius_error": 0.8234353958787094,
+          "hessian_target_rms_hartree_per_bohr2": 0.013019977469895033,
+          "unknown_primitive_type_count": 14,
+          "unknown_primitive_types": [
+            "CYCLIC_BEND:C:C:C",
+            "CYCLIC_BEND:C:C:N",
+            "OUT_OF_PLANE:C:C:C:C:C:H:H:H:H:H:N",
+            "RING_PUCKER_COMPONENT:C:C:C:C:C:H:H:H:H:H:N",
+            "RING_PUCKER_COMPONENT:C:C:C:C:H:H:H:H"
+          ]
+        },
+        {
+          "id": "uracil",
+          "gradient_rms_hartree_per_bohr": 0.02789577213433944,
+          "gradient_max_hartree_per_bohr": 0.07689160093170519,
+          "hessian_rms_hartree_per_bohr2": 0.013320555248991516,
+          "hessian_relative_frobenius_error": 0.9919833107770863,
+          "hessian_target_rms_hartree_per_bohr2": 0.013428204995260092,
+          "unknown_primitive_type_count": 15,
+          "unknown_primitive_types": [
+            "CYCLIC_BEND:C:C:C",
+            "CYCLIC_BEND:C:C:N",
+            "CYCLIC_BEND:C:N:N",
+            "OUT_OF_PLANE:C:C:C:C:H:H:H:H:N:N:O:O",
+            "RING_PUCKER_COMPONENT:C:C:C:C:H:H:H:H:N:N:O:O"
+          ]
+        },
+        {
+          "id": "phenol",
+          "gradient_rms_hartree_per_bohr": 0.024348027563995737,
+          "gradient_max_hartree_per_bohr": 0.11456269858718834,
+          "hessian_rms_hartree_per_bohr2": 0.008938715007129389,
+          "hessian_relative_frobenius_error": 0.7886661264005129,
+          "hessian_target_rms_hartree_per_bohr2": 0.011333965930457606,
+          "unknown_primitive_type_count": 16,
+          "unknown_primitive_types": [
+            "CYCLIC_BEND:C:C:C",
+            "OUT_OF_PLANE:C:C:C:C:C:C:H:H:H:H:H:H:O",
+            "RING_PUCKER_COMPONENT:C:C:C:C:C:C:H:H:H:H:H:H:O",
+            "TORSION:C:C:H:O"
+          ]
+        },
+        {
+          "id": "isobutane",
+          "gradient_rms_hartree_per_bohr": 0.013537216364718984,
+          "gradient_max_hartree_per_bohr": 0.04157473998687293,
+          "hessian_rms_hartree_per_bohr2": 0.0036331609412575275,
+          "hessian_relative_frobenius_error": 0.5178507515683073,
+          "hessian_target_rms_hartree_per_bohr2": 0.0070158456471377615,
+          "unknown_primitive_type_count": 3,
+          "unknown_primitive_types": [
+            "TORSION:C:C:C:H"
+          ]
+        }
+      ]
+    },
+    "synthon_bond_order_interpolation": {
+      "validation_policy": "leave_one_molecule_out",
+      "parameter_count": 142,
+      "summary": {
+        "count": 7,
+        "mean_gradient_rms_hartree_per_bohr": 0.007890149657703857,
+        "mean_gradient_max_hartree_per_bohr": 0.024862067158701134,
+        "mean_hessian_rms_hartree_per_bohr2": 0.005116697111854038,
+        "mean_hessian_relative_frobenius_error": 0.43899355678585567,
+        "mean_hessian_target_rms_hartree_per_bohr2": 0.011724034270163664,
+        "median_gradient_rms_hartree_per_bohr": 0.007708368102381312,
+        "median_gradient_max_hartree_per_bohr": 0.02753759187726476,
+        "median_hessian_rms_hartree_per_bohr2": 0.0056113182022776405,
+        "median_hessian_relative_frobenius_error": 0.46229336944843924,
+        "median_hessian_target_rms_hartree_per_bohr2": 0.012872371020865515
+      },
+      "cases": [
+        {
+          "id": "trans-acrolein",
+          "gradient_rms_hartree_per_bohr": 0.009237222263563017,
+          "gradient_max_hartree_per_bohr": 0.028591333457558245,
+          "hessian_rms_hartree_per_bohr2": 0.004135902589194629,
+          "hessian_relative_frobenius_error": 0.3213007597815914,
+          "hessian_target_rms_hartree_per_bohr2": 0.012872371020865515,
+          "unmodeled_primitive_count": 5,
+          "unmodeled_primitive_types": [
+            "OUT_OF_PLANE:C-C-C-H-H-H-H-O",
+            "TORSION:C-C-C-H",
+            "TORSION:C-C-C-O"
+          ]
+        },
+        {
+          "id": "butadiene",
+          "gradient_rms_hartree_per_bohr": 0.00905257879688189,
+          "gradient_max_hartree_per_bohr": 0.02784435977492906,
+          "hessian_rms_hartree_per_bohr2": 0.0036537136920857293,
+          "hessian_relative_frobenius_error": 0.334805920404794,
+          "hessian_target_rms_hartree_per_bohr2": 0.010912930355796099,
+          "unmodeled_primitive_count": 7,
+          "unmodeled_primitive_types": [
+            "OUT_OF_PLANE:C-C-C-C-H-H-H-H-H-H",
+            "TORSION:C-C-C-C",
+            "TORSION:C-C-C-H"
+          ]
+        },
+        {
+          "id": "imidazole",
+          "gradient_rms_hartree_per_bohr": 0.0074187465382715145,
+          "gradient_max_hartree_per_bohr": 0.026230801707842928,
+          "hessian_rms_hartree_per_bohr2": 0.0061290400985624695,
+          "hessian_relative_frobenius_error": 0.45450985070126554,
+          "hessian_target_rms_hartree_per_bohr2": 0.013484944471733543,
+          "unmodeled_primitive_count": 11,
+          "unmodeled_primitive_types": [
+            "CYCLIC_BEND:C-C-N",
+            "CYCLIC_BEND:C-N-N",
+            "OUT_OF_PLANE:C-C-C-H-H-H-H-N-N",
+            "RING_PUCKER_COMPONENT:C-C-C-H-H-H-H-N-N"
+          ]
+        },
+        {
+          "id": "pyridine",
+          "gradient_rms_hartree_per_bohr": 0.00558274623522946,
+          "gradient_max_hartree_per_bohr": 0.022936301153379184,
+          "hessian_rms_hartree_per_bohr2": 0.006567347231457329,
+          "hessian_relative_frobenius_error": 0.5044054221017231,
+          "hessian_target_rms_hartree_per_bohr2": 0.013019977469895033,
+          "unmodeled_primitive_count": 14,
+          "unmodeled_primitive_types": [
+            "CYCLIC_BEND:C-C-C",
+            "CYCLIC_BEND:C-C-N",
+            "OUT_OF_PLANE:C-C-C-C-C-H-H-H-H-H-N",
+            "RING_PUCKER_COMPONENT:C-C-C-C-C-H-H-H-H-H-N",
+            "RING_PUCKER_COMPONENT:C-C-C-C-H-H-H-H"
+          ]
+        },
+        {
+          "id": "uracil",
+          "gradient_rms_hartree_per_bohr": 0.012718498478328451,
+          "gradient_max_hartree_per_bohr": 0.03273400087210408,
+          "hessian_rms_hartree_per_bohr2": 0.0062077701329031525,
+          "hessian_relative_frobenius_error": 0.46229336944843924,
+          "hessian_target_rms_hartree_per_bohr2": 0.013428204995260092,
+          "unmodeled_primitive_count": 15,
+          "unmodeled_primitive_types": [
+            "CYCLIC_BEND:C-C-C",
+            "CYCLIC_BEND:C-C-N",
+            "CYCLIC_BEND:C-N-N",
+            "OUT_OF_PLANE:C-C-C-C-H-H-H-H-N-N-O-O",
+            "RING_PUCKER_COMPONENT:C-C-C-C-H-H-H-H-N-N-O-O"
+          ]
+        },
+        {
+          "id": "phenol",
+          "gradient_rms_hartree_per_bohr": 0.007708368102381312,
+          "gradient_max_hartree_per_bohr": 0.02753759187726476,
+          "hessian_rms_hartree_per_bohr2": 0.0056113182022776405,
+          "hessian_relative_frobenius_error": 0.49508867740623996,
+          "hessian_target_rms_hartree_per_bohr2": 0.011333965930457606,
+          "unmodeled_primitive_count": 16,
+          "unmodeled_primitive_types": [
+            "CYCLIC_BEND:C-C-C",
+            "OUT_OF_PLANE:C-C-C-C-C-C-H-H-H-H-H-H-O",
+            "RING_PUCKER_COMPONENT:C-C-C-C-C-C-H-H-H-H-H-H-O",
+            "TORSION:C-C-H-O"
+          ]
+        },
+        {
+          "id": "isobutane",
+          "gradient_rms_hartree_per_bohr": 0.003512887189271357,
+          "gradient_max_hartree_per_bohr": 0.00816008126782966,
+          "hessian_rms_hartree_per_bohr2": 0.003511787836497317,
+          "hessian_relative_frobenius_error": 0.5005508976569365,
+          "hessian_target_rms_hartree_per_bohr2": 0.0070158456471377615,
+          "unmodeled_primitive_count": 3,
+          "unmodeled_primitive_types": [
+            "TORSION:C-C-C-H"
+          ]
+        }
+      ]
+    },
+    "synthon_prototype_kernel_interpolation": {
+      "validation_policy": "leave_one_molecule_out",
+      "selected_kernel": {
+        "length_scale": 4.0,
+        "ridge": 0.1
+      },
+      "summary": {
+        "count": 7,
+        "mean_gradient_rms_hartree_per_bohr": 0.00979403069079828,
+        "mean_gradient_max_hartree_per_bohr": 0.030012066390162555,
+        "mean_hessian_rms_hartree_per_bohr2": 0.005313131627640165,
+        "mean_hessian_relative_frobenius_error": 0.4697924625616393,
+        "mean_hessian_target_rms_hartree_per_bohr2": 0.011724034270163664,
+        "median_gradient_rms_hartree_per_bohr": 0.010228338379374823,
+        "median_gradient_max_hartree_per_bohr": 0.03041412359599776,
+        "median_hessian_rms_hartree_per_bohr2": 0.0057677224267599645,
+        "median_hessian_relative_frobenius_error": 0.4611707706426939,
+        "median_hessian_target_rms_hartree_per_bohr2": 0.012872371020865515
+      },
+      "cases": [
+        {
+          "id": "trans-acrolein",
+          "gradient_rms_hartree_per_bohr": 0.009972885303153465,
+          "gradient_max_hartree_per_bohr": 0.03041412359599776,
+          "hessian_rms_hartree_per_bohr2": 0.004163207170951044,
+          "hessian_relative_frobenius_error": 0.32342193712430123,
+          "hessian_target_rms_hartree_per_bohr2": 0.012872371020865515
+        },
+        {
+          "id": "butadiene",
+          "gradient_rms_hartree_per_bohr": 0.00963320610559833,
+          "gradient_max_hartree_per_bohr": 0.025699755957386633,
+          "hessian_rms_hartree_per_bohr2": 0.0036971778952945033,
+          "hessian_relative_frobenius_error": 0.3387887372827272,
+          "hessian_target_rms_hartree_per_bohr2": 0.010912930355796099
+        },
+        {
+          "id": "imidazole",
+          "gradient_rms_hartree_per_bohr": 0.012714055685174646,
+          "gradient_max_hartree_per_bohr": 0.04096466318265904,
+          "hessian_rms_hartree_per_bohr2": 0.006218862234103294,
+          "hessian_relative_frobenius_error": 0.4611707706426939,
+          "hessian_target_rms_hartree_per_bohr2": 0.013484944471733543
+        },
+        {
+          "id": "pyridine",
+          "gradient_rms_hartree_per_bohr": 0.010932945313534769,
+          "gradient_max_hartree_per_bohr": 0.03984646132429071,
+          "hessian_rms_hartree_per_bohr2": 0.006317923398516272,
+          "hessian_relative_frobenius_error": 0.485248412535633,
+          "hessian_target_rms_hartree_per_bohr2": 0.013019977469895033
+        },
+        {
+          "id": "uracil",
+          "gradient_rms_hartree_per_bohr": 0.010228338379374823,
+          "gradient_max_hartree_per_bohr": 0.03166201107540287,
+          "hessian_rms_hartree_per_bohr2": 0.0057677224267599645,
+          "hessian_relative_frobenius_error": 0.4295229651912421,
+          "hessian_target_rms_hartree_per_bohr2": 0.013428204995260092
+        },
+        {
+          "id": "phenol",
+          "gradient_rms_hartree_per_bohr": 0.0102423464199846,
+          "gradient_max_hartree_per_bohr": 0.024805130532813493,
+          "hessian_rms_hartree_per_bohr2": 0.005917367686158586,
+          "hessian_relative_frobenius_error": 0.5220915364018279,
+          "hessian_target_rms_hartree_per_bohr2": 0.011333965930457606
+        },
+        {
+          "id": "isobutane",
+          "gradient_rms_hartree_per_bohr": 0.004834437628767328,
+          "gradient_max_hartree_per_bohr": 0.016692319062587387,
+          "hessian_rms_hartree_per_bohr2": 0.005109660581697488,
+          "hessian_relative_frobenius_error": 0.7283028787530502,
+          "hessian_target_rms_hartree_per_bohr2": 0.0070158456471377615
+        }
+      ]
+    }
+  },
+  "external_validation": {
+    "local_primitive_type": {
+      "validation_policy": "leave_one_molecule_out",
+      "summary": {
+        "count": 1,
+        "mean_gradient_rms_hartree_per_bohr": 0.0056536179657210575,
+        "mean_gradient_max_hartree_per_bohr": 0.028224452709841672,
+        "mean_hessian_rms_hartree_per_bohr2": 0.004172267364478781,
+        "mean_hessian_relative_frobenius_error": 0.4452328095682169,
+        "mean_hessian_target_rms_hartree_per_bohr2": 0.009370979125561323,
+        "median_gradient_rms_hartree_per_bohr": 0.0056536179657210575,
+        "median_gradient_max_hartree_per_bohr": 0.028224452709841672,
+        "median_hessian_rms_hartree_per_bohr2": 0.004172267364478781,
+        "median_hessian_relative_frobenius_error": 0.4452328095682169,
+        "median_hessian_target_rms_hartree_per_bohr2": 0.009370979125561323
+      },
+      "cases": [
+        {
+          "id": "naphthalene",
+          "gradient_rms_hartree_per_bohr": 0.0056536179657210575,
+          "gradient_max_hartree_per_bohr": 0.028224452709841672,
+          "hessian_rms_hartree_per_bohr2": 0.004172267364478781,
+          "hessian_relative_frobenius_error": 0.4452328095682169,
+          "hessian_target_rms_hartree_per_bohr2": 0.009370979125561323,
+          "unknown_primitive_type_count": 15,
+          "unknown_primitive_types": [
+            "BUTTERFLY:C-C-C-C-C-C-C-C-C-C-H-H-H-H-H-H-H-H",
+            "OUT_OF_PLANE:C-C-C-C-C-C-C-C-C-C-H-H-H-H-H-H-H-H",
+            "RING_PUCKER_COMPONENT:C-C-C-C-C-C-C-C-C-C-H-H-H-H-H-H-H-H"
+          ]
+        }
+      ]
+    },
+    "bond_or_angle_element_type": {
+      "validation_policy": "leave_one_molecule_out",
+      "summary": {
+        "count": 1,
+        "mean_gradient_rms_hartree_per_bohr": 0.005544212692548922,
+        "mean_gradient_max_hartree_per_bohr": 0.016798760844291275,
+        "mean_hessian_rms_hartree_per_bohr2": 0.004822472581363944,
+        "mean_hessian_relative_frobenius_error": 0.5146177914546446,
+        "mean_hessian_target_rms_hartree_per_bohr2": 0.009370979125561323,
+        "median_gradient_rms_hartree_per_bohr": 0.005544212692548922,
+        "median_gradient_max_hartree_per_bohr": 0.016798760844291275,
+        "median_hessian_rms_hartree_per_bohr2": 0.004822472581363944,
+        "median_hessian_relative_frobenius_error": 0.5146177914546446,
+        "median_hessian_target_rms_hartree_per_bohr2": 0.009370979125561323
+      },
+      "cases": [
+        {
+          "id": "naphthalene",
+          "gradient_rms_hartree_per_bohr": 0.005544212692548922,
+          "gradient_max_hartree_per_bohr": 0.016798760844291275,
+          "hessian_rms_hartree_per_bohr2": 0.004822472581363944,
+          "hessian_relative_frobenius_error": 0.5146177914546446,
+          "hessian_target_rms_hartree_per_bohr2": 0.009370979125561323,
+          "unknown_primitive_type_count": 15,
+          "unknown_primitive_types": [
+            "BUTTERFLY:C:C:C:C:C:C:C:C:C:C:H:H:H:H:H:H:H:H",
+            "OUT_OF_PLANE:C:C:C:C:C:C:C:C:C:C:H:H:H:H:H:H:H:H",
+            "RING_PUCKER_COMPONENT:C:C:C:C:C:C:C:C:C:C:H:H:H:H:H:H:H:H"
+          ]
+        }
+      ]
+    },
+    "element_additive_combination": {
+      "validation_policy": "leave_one_molecule_out",
+      "summary": {
+        "count": 1,
+        "mean_gradient_rms_hartree_per_bohr": 0.0127091660216234,
+        "mean_gradient_max_hartree_per_bohr": 0.03128628084534956,
+        "mean_hessian_rms_hartree_per_bohr2": 0.006906707329853128,
+        "mean_hessian_relative_frobenius_error": 0.7370315563945314,
+        "mean_hessian_target_rms_hartree_per_bohr2": 0.009370979125561323,
+        "median_gradient_rms_hartree_per_bohr": 0.0127091660216234,
+        "median_gradient_max_hartree_per_bohr": 0.03128628084534956,
+        "median_hessian_rms_hartree_per_bohr2": 0.006906707329853128,
+        "median_hessian_relative_frobenius_error": 0.7370315563945314,
+        "median_hessian_target_rms_hartree_per_bohr2": 0.009370979125561323
+      },
+      "cases": [
+        {
+          "id": "naphthalene",
+          "gradient_rms_hartree_per_bohr": 0.0127091660216234,
+          "gradient_max_hartree_per_bohr": 0.03128628084534956,
+          "hessian_rms_hartree_per_bohr2": 0.006906707329853128,
+          "hessian_relative_frobenius_error": 0.7370315563945314,
+          "hessian_target_rms_hartree_per_bohr2": 0.009370979125561323,
+          "unknown_primitive_type_count": 27,
+          "unknown_primitive_types": [
+            "BUTTERFLY:C:C:C:C:C:C:C:C:C:C:H:H:H:H:H:H:H:H",
+            "CYCLIC_BEND:C:C:C",
+            "OUT_OF_PLANE:C:C:C:C:C:C:C:C:C:C:H:H:H:H:H:H:H:H",
+            "RING_PUCKER_COMPONENT:C:C:C:C:C:C:C:C:C:C:H:H:H:H:H:H:H:H"
+          ]
+        }
+      ]
+    },
+    "synthon_bond_order_interpolation": {
+      "validation_policy": "leave_one_molecule_out",
+      "parameter_count": 142,
+      "summary": {
+        "count": 1,
+        "mean_gradient_rms_hartree_per_bohr": 0.004665104034553402,
+        "mean_gradient_max_hartree_per_bohr": 0.01181627238293807,
+        "mean_hessian_rms_hartree_per_bohr2": 0.005081168568530951,
+        "mean_hessian_relative_frobenius_error": 0.5422238701472497,
+        "mean_hessian_target_rms_hartree_per_bohr2": 0.009370979125561323,
+        "median_gradient_rms_hartree_per_bohr": 0.004665104034553402,
+        "median_gradient_max_hartree_per_bohr": 0.01181627238293807,
+        "median_hessian_rms_hartree_per_bohr2": 0.005081168568530951,
+        "median_hessian_relative_frobenius_error": 0.5422238701472497,
+        "median_hessian_target_rms_hartree_per_bohr2": 0.009370979125561323
+      },
+      "cases": [
+        {
+          "id": "naphthalene",
+          "gradient_rms_hartree_per_bohr": 0.004665104034553402,
+          "gradient_max_hartree_per_bohr": 0.01181627238293807,
+          "hessian_rms_hartree_per_bohr2": 0.005081168568530951,
+          "hessian_relative_frobenius_error": 0.5422238701472497,
+          "hessian_target_rms_hartree_per_bohr2": 0.009370979125561323,
+          "unmodeled_primitive_count": 27,
+          "unmodeled_primitive_types": [
+            "BUTTERFLY:C-C-C-C-C-C-C-C-C-C-H-H-H-H-H-H-H-H",
+            "CYCLIC_BEND:C-C-C",
+            "OUT_OF_PLANE:C-C-C-C-C-C-C-C-C-C-H-H-H-H-H-H-H-H",
+            "RING_PUCKER_COMPONENT:C-C-C-C-C-C-C-C-C-C-H-H-H-H-H-H-H-H"
+          ]
+        }
+      ]
+    },
+    "synthon_prototype_kernel_interpolation": {
+      "validation_policy": "leave_one_molecule_out",
+      "selected_kernel": {
+        "length_scale": 4.0,
+        "ridge": 0.1
+      },
+      "summary": {
+        "count": 1,
+        "mean_gradient_rms_hartree_per_bohr": 0.008656166227628402,
+        "mean_gradient_max_hartree_per_bohr": 0.02075933767460756,
+        "mean_hessian_rms_hartree_per_bohr2": 0.0052382457598207565,
+        "mean_hessian_relative_frobenius_error": 0.5589859596989535,
+        "mean_hessian_target_rms_hartree_per_bohr2": 0.009370979125561323,
+        "median_gradient_rms_hartree_per_bohr": 0.008656166227628402,
+        "median_gradient_max_hartree_per_bohr": 0.02075933767460756,
+        "median_hessian_rms_hartree_per_bohr2": 0.0052382457598207565,
+        "median_hessian_relative_frobenius_error": 0.5589859596989535,
+        "median_hessian_target_rms_hartree_per_bohr2": 0.009370979125561323
+      },
+      "cases": [
+        {
+          "id": "naphthalene",
+          "gradient_rms_hartree_per_bohr": 0.008656166227628402,
+          "gradient_max_hartree_per_bohr": 0.02075933767460756,
+          "hessian_rms_hartree_per_bohr2": 0.0052382457598207565,
+          "hessian_relative_frobenius_error": 0.5589859596989535,
+          "hessian_target_rms_hartree_per_bohr2": 0.009370979125561323
+        }
+      ]
+    }
+  },
+  "synthon_bond_order_interpolation_parameters": {
+    "STRETCH": {
+      "features": [
+        "endpoint_element_counts_H_C_N_O",
+        "endpoint_element_counts_times_BO_minus_1",
+        "endpoint_synthon_mean_charge_covalency_delocalization_strain_sigma_pi",
+        "endpoint_synthon_absolute_difference_charge_covalency_delocalization_strain_sigma_pi",
+        "endpoint_synthon_mean_times_BO_minus_1"
+      ],
+      "force_constant_coefficients": [
+        0.16040796305913202,
+        0.05772011848005669,
+        0.00539402175532448,
+        0.13162860314690242,
+        0.3029756809507059,
+        -0.008997397979771792,
+        0.18376631407656588,
+        0.002991652637737307,
+        0.0644855296349699,
+        0.001093840157150202,
+        0.006981213154991044,
+        -0.170372688004131,
+        -0.001396662006592733,
+        0.043607449562669424,
+        0.0008444164132236782,
+        -0.7241421925125527,
+        0.00901810503668789,
+        0.012199810334414099,
+        -0.009558867934390007,
+        -0.019811977662287004,
+        0.0011724936930465268,
+        -0.016852282605428395,
+        -0.014717100088633101,
+        -0.4130818129149171,
+        0.010270208464670803,
+        -0.019896033889104252
+      ],
+      "equilibrium_coordinate_coefficients": [
+        0.26467574038625297,
+        0.7849537315055616,
+        0.7479184089813118,
+        0.7598534767432016,
+        -0.13704286150174833,
+        -0.03434188012165267,
+        0.26401554528342064,
+        0.07758378311617088,
+        0.1566566746779444,
+        0.0013738258853062497,
+        -0.0007749430757253942,
+        -0.6478280262419439,
+        0.0012767243632690608,
+        0.04561865799984308,
+        0.0061343281629350445,
+        3.3657529534593063,
+        0.006987190412489532,
+        0.27218339303736805,
+        0.013345328908690817,
+        -0.013345897164883068,
+        -0.4031622855322593,
+        -0.09055147525904254,
+        -0.06454077465320138,
+        -1.2485477815759056,
+        0.02618152056065912,
+        -0.11956918780268762
+      ],
+      "parameter_count": 52,
+      "training_observation_count": 60,
+      "training_molecule_count": 11,
+      "ridge_strength": 0.1,
+      "equilibrium_coordinate_ridge_strength": 0.3
+    },
+    "BEND": {
+      "features": [
+        "central_element_one_hot_H_C_N_O",
+        "central_element_times_mean_adjacent_BO_minus_1",
+        "central_atom_synthon_charge_covalency_delocalization_strain_sigma_pi",
+        "endpoint_synthon_mean_charge_covalency_delocalization_strain_sigma_pi",
+        "endpoint_synthon_absolute_difference_charge_covalency_delocalization_strain_sigma_pi",
+        "absolute_difference_between_the_two_adjacent_bond_orders",
+        "central_synthon_times_mean_adjacent_BO_minus_1",
+        "endpoint_synthons_paired_with_their_own_adjacent_BO_minus_1",
+        "endpoint_synthon_and_BO_contrast_invariant_to_endpoint_exchange"
+      ],
+      "force_constant_coefficients": [
+        1.9722543109704915e-15,
+        0.01809975211010942,
+        0.013134728967265336,
+        -0.0009043656457781032,
+        3.469446951953614e-18,
+        0.012263125511003073,
+        0.09289662395330452,
+        -0.06762436529845607,
+        -0.0021403158537666883,
+        -0.00034132616296721755,
+        -0.0018589049734186905,
+        -0.0002994574893495928,
+        0.00015726033293415062,
+        -0.0044284471527143345,
+        -0.010314417224859736,
+        -0.0001893958406448025,
+        0.000891991980769209,
+        -0.01610571081106606,
+        -0.0003129072881136819,
+        0.014192308380131063,
+        0.014103590281603323,
+        0.40333567877173304,
+        -0.002903229555360955,
+        0.002307003002964929,
+        -7.29247372546992e-05,
+        -0.0011216127186841913,
+        -0.006810009880333026,
+        0.04790565666631548,
+        0.033166671110412396,
+        0.005946998784942217,
+        0.12280317158199969,
+        0.005677015355674475,
+        0.014910279766555058,
+        -0.08442496264213369,
+        0.03387405741707145,
+        0.00607954326856508,
+        -0.19139711719099128,
+        -0.0024942807512686347,
+        0.009714746185185903,
+        0.02464759828930666,
+        0.22496521133234476,
+        -0.035901671865869775,
+        -0.08202847851009273,
+        -0.010242020484092342,
+        -0.030973383352523975
+      ],
+      "equilibrium_coordinate_coefficients": [
+        1.2996547547488228e-15,
+        3.13210950451402,
+        1.9700843029627642,
+        3.6116333866557215,
+        1.1934897514720433e-15,
+        -0.4331774476302045,
+        1.798504745309409,
+        2.4091386699523096,
+        0.2197919140283091,
+        0.00021594290646463835,
+        0.03837963352369598,
+        0.13663713190358442,
+        -0.00953324705337503,
+        0.2389983803144942,
+        -0.11944920914213136,
+        0.00022377411587457062,
+        -0.01083340612296521,
+        -0.8540183258835132,
+        -0.024286629046411597,
+        -0.11279773138852855,
+        -0.572420088808897,
+        -4.407889306219391,
+        -0.03795276838606245,
+        -0.5164134149609696,
+        -0.052913230343662715,
+        -0.07033726119628758,
+        -0.02816336304449317,
+        1.743150784986614,
+        -0.5386935568447371,
+        0.02836203470515458,
+        -2.9325417821759836,
+        -0.0915196857180639,
+        -0.04337785026689331,
+        0.06704140653657671,
+        -0.5160073475652627,
+        0.042786964855391574,
+        6.814889293980732,
+        0.03415506674054836,
+        0.3173641461968117,
+        -0.648699558163213,
+        2.4919322723775785,
+        0.42461438900474247,
+        1.850253466059241,
+        0.05014377792589042,
+        0.23868764604914705
+      ],
+      "parameter_count": 90,
+      "training_observation_count": 67,
+      "training_molecule_count": 10,
+      "ridge_strength": 0.1,
+      "equilibrium_coordinate_ridge_strength": 0.3
+    }
+  },
+  "synthon_ridge_selection": {
+    "selected_force_constant_ridge": 0.1,
+    "selected_equilibrium_coordinate_ridge": 0.3,
+    "training_loo_grid": [
+      {
+        "force_constant_ridge": 0.01,
+        "equilibrium_coordinate_ridge": 0.01,
+        "mean_hessian_relative_frobenius_error": 0.6494260306935351,
+        "mean_gradient_rms_hartree_per_bohr": 0.02248403071450288
+      },
+      {
+        "force_constant_ridge": 0.01,
+        "equilibrium_coordinate_ridge": 0.03,
+        "mean_hessian_relative_frobenius_error": 0.6141661209601358,
+        "mean_gradient_rms_hartree_per_bohr": 0.017493360107012294
+      },
+      {
+        "force_constant_ridge": 0.01,
+        "equilibrium_coordinate_ridge": 0.1,
+        "mean_hessian_relative_frobenius_error": 0.559806256605287,
+        "mean_gradient_rms_hartree_per_bohr": 0.012375732790114615
+      },
+      {
+        "force_constant_ridge": 0.01,
+        "equilibrium_coordinate_ridge": 0.3,
+        "mean_hessian_relative_frobenius_error": 0.5369463182724711,
+        "mean_gradient_rms_hartree_per_bohr": 0.009925289161667218
+      },
+      {
+        "force_constant_ridge": 0.01,
+        "equilibrium_coordinate_ridge": 1.0,
+        "mean_hessian_relative_frobenius_error": 0.5400804777067659,
+        "mean_gradient_rms_hartree_per_bohr": 0.009396207032333475
+      },
+      {
+        "force_constant_ridge": 0.01,
+        "equilibrium_coordinate_ridge": 3.0,
+        "mean_hessian_relative_frobenius_error": 0.5443852837268478,
+        "mean_gradient_rms_hartree_per_bohr": 0.010068631063196408
+      },
+      {
+        "force_constant_ridge": 0.01,
+        "equilibrium_coordinate_ridge": 10.0,
+        "mean_hessian_relative_frobenius_error": 0.549979251274189,
+        "mean_gradient_rms_hartree_per_bohr": 0.010658492877337052
+      },
+      {
+        "force_constant_ridge": 0.03,
+        "equilibrium_coordinate_ridge": 0.01,
+        "mean_hessian_relative_frobenius_error": 0.589004418799786,
+        "mean_gradient_rms_hartree_per_bohr": 0.01904270042718053
+      },
+      {
+        "force_constant_ridge": 0.03,
+        "equilibrium_coordinate_ridge": 0.03,
+        "mean_hessian_relative_frobenius_error": 0.5577648609880158,
+        "mean_gradient_rms_hartree_per_bohr": 0.014981633069425382
+      },
+      {
+        "force_constant_ridge": 0.03,
+        "equilibrium_coordinate_ridge": 0.1,
+        "mean_hessian_relative_frobenius_error": 0.5162892391879378,
+        "mean_gradient_rms_hartree_per_bohr": 0.010525727369534112
+      },
+      {
+        "force_constant_ridge": 0.03,
+        "equilibrium_coordinate_ridge": 0.3,
+        "mean_hessian_relative_frobenius_error": 0.5011041748395763,
+        "mean_gradient_rms_hartree_per_bohr": 0.00850688313762162
+      },
+      {
+        "force_constant_ridge": 0.03,
+        "equilibrium_coordinate_ridge": 1.0,
+        "mean_hessian_relative_frobenius_error": 0.5050741398219704,
+        "mean_gradient_rms_hartree_per_bohr": 0.00809376416314183
+      },
+      {
+        "force_constant_ridge": 0.03,
+        "equilibrium_coordinate_ridge": 3.0,
+        "mean_hessian_relative_frobenius_error": 0.5092345252487049,
+        "mean_gradient_rms_hartree_per_bohr": 0.008736080155910188
+      },
+      {
+        "force_constant_ridge": 0.03,
+        "equilibrium_coordinate_ridge": 10.0,
+        "mean_hessian_relative_frobenius_error": 0.5145847170486423,
+        "mean_gradient_rms_hartree_per_bohr": 0.0094166652108703
+      },
+      {
+        "force_constant_ridge": 0.1,
+        "equilibrium_coordinate_ridge": 0.01,
+        "mean_hessian_relative_frobenius_error": 0.5471726559128673,
+        "mean_gradient_rms_hartree_per_bohr": 0.015945622509582234
+      },
+      {
+        "force_constant_ridge": 0.1,
+        "equilibrium_coordinate_ridge": 0.03,
+        "mean_hessian_relative_frobenius_error": 0.5254816257707379,
+        "mean_gradient_rms_hartree_per_bohr": 0.013006744057092052
+      },
+      {
+        "force_constant_ridge": 0.1,
+        "equilibrium_coordinate_ridge": 0.1,
+        "mean_hessian_relative_frobenius_error": 0.49965767407593714,
+        "mean_gradient_rms_hartree_per_bohr": 0.009796567859666223
+      },
+      {
+        "force_constant_ridge": 0.1,
+        "equilibrium_coordinate_ridge": 0.3,
+        "mean_hessian_relative_frobenius_error": 0.490913951977444,
+        "mean_gradient_rms_hartree_per_bohr": 0.008174973856681887
+      },
+      {
+        "force_constant_ridge": 0.1,
+        "equilibrium_coordinate_ridge": 1.0,
+        "mean_hessian_relative_frobenius_error": 0.4926910854746126,
+        "mean_gradient_rms_hartree_per_bohr": 0.00749438553343822
+      },
+      {
+        "force_constant_ridge": 0.1,
+        "equilibrium_coordinate_ridge": 3.0,
+        "mean_hessian_relative_frobenius_error": 0.49441872824979377,
+        "mean_gradient_rms_hartree_per_bohr": 0.007539244215611502
+      },
+      {
+        "force_constant_ridge": 0.1,
+        "equilibrium_coordinate_ridge": 10.0,
+        "mean_hessian_relative_frobenius_error": 0.49830340841640086,
+        "mean_gradient_rms_hartree_per_bohr": 0.008221290901569405
+      },
+      {
+        "force_constant_ridge": 0.3,
+        "equilibrium_coordinate_ridge": 0.01,
+        "mean_hessian_relative_frobenius_error": 0.5373352618004511,
+        "mean_gradient_rms_hartree_per_bohr": 0.014471738283290552
+      },
+      {
+        "force_constant_ridge": 0.3,
+        "equilibrium_coordinate_ridge": 0.03,
+        "mean_hessian_relative_frobenius_error": 0.525350026853927,
+        "mean_gradient_rms_hartree_per_bohr": 0.011876114792458104
+      },
+      {
+        "force_constant_ridge": 0.3,
+        "equilibrium_coordinate_ridge": 0.1,
+        "mean_hessian_relative_frobenius_error": 0.5077620246861402,
+        "mean_gradient_rms_hartree_per_bohr": 0.009278487066656
+      },
+      {
+        "force_constant_ridge": 0.3,
+        "equilibrium_coordinate_ridge": 0.3,
+        "mean_hessian_relative_frobenius_error": 0.49921876059007614,
+        "mean_gradient_rms_hartree_per_bohr": 0.008038510631630198
+      },
+      {
+        "force_constant_ridge": 0.3,
+        "equilibrium_coordinate_ridge": 1.0,
+        "mean_hessian_relative_frobenius_error": 0.49612761967580427,
+        "mean_gradient_rms_hartree_per_bohr": 0.0074049362279699806
+      },
+      {
+        "force_constant_ridge": 0.3,
+        "equilibrium_coordinate_ridge": 3.0,
+        "mean_hessian_relative_frobenius_error": 0.49437418738462374,
+        "mean_gradient_rms_hartree_per_bohr": 0.007138389099309084
+      },
+      {
+        "force_constant_ridge": 0.3,
+        "equilibrium_coordinate_ridge": 10.0,
+        "mean_hessian_relative_frobenius_error": 0.4963944181653725,
+        "mean_gradient_rms_hartree_per_bohr": 0.0076166488999079305
+      },
+      {
+        "force_constant_ridge": 1.0,
+        "equilibrium_coordinate_ridge": 0.01,
+        "mean_hessian_relative_frobenius_error": 0.530009929228025,
+        "mean_gradient_rms_hartree_per_bohr": 0.013026480187453464
+      },
+      {
+        "force_constant_ridge": 1.0,
+        "equilibrium_coordinate_ridge": 0.03,
+        "mean_hessian_relative_frobenius_error": 0.527677818870698,
+        "mean_gradient_rms_hartree_per_bohr": 0.01074561526679285
+      },
+      {
+        "force_constant_ridge": 1.0,
+        "equilibrium_coordinate_ridge": 0.1,
+        "mean_hessian_relative_frobenius_error": 0.5159971783306797,
+        "mean_gradient_rms_hartree_per_bohr": 0.008563279777829459
+      },
+      {
+        "force_constant_ridge": 1.0,
+        "equilibrium_coordinate_ridge": 0.3,
+        "mean_hessian_relative_frobenius_error": 0.5061185935618195,
+        "mean_gradient_rms_hartree_per_bohr": 0.007599182142299953
+      },
+      {
+        "force_constant_ridge": 1.0,
+        "equilibrium_coordinate_ridge": 1.0,
+        "mean_hessian_relative_frobenius_error": 0.4983658067977083,
+        "mean_gradient_rms_hartree_per_bohr": 0.007085606199141097
+      },
+      {
+        "force_constant_ridge": 1.0,
+        "equilibrium_coordinate_ridge": 3.0,
+        "mean_hessian_relative_frobenius_error": 0.49350643483294265,
+        "mean_gradient_rms_hartree_per_bohr": 0.006930150109104797
+      },
+      {
+        "force_constant_ridge": 1.0,
+        "equilibrium_coordinate_ridge": 10.0,
+        "mean_hessian_relative_frobenius_error": 0.49369494193863395,
+        "mean_gradient_rms_hartree_per_bohr": 0.007395838595953402
+      },
+      {
+        "force_constant_ridge": 3.0,
+        "equilibrium_coordinate_ridge": 0.01,
+        "mean_hessian_relative_frobenius_error": 0.522047923358774,
+        "mean_gradient_rms_hartree_per_bohr": 0.011872553539772351
+      },
+      {
+        "force_constant_ridge": 3.0,
+        "equilibrium_coordinate_ridge": 0.03,
+        "mean_hessian_relative_frobenius_error": 0.5271322694032065,
+        "mean_gradient_rms_hartree_per_bohr": 0.009718202619370862
+      },
+      {
+        "force_constant_ridge": 3.0,
+        "equilibrium_coordinate_ridge": 0.1,
+        "mean_hessian_relative_frobenius_error": 0.5199614453629228,
+        "mean_gradient_rms_hartree_per_bohr": 0.007810072820383831
+      },
+      {
+        "force_constant_ridge": 3.0,
+        "equilibrium_coordinate_ridge": 0.3,
+        "mean_hessian_relative_frobenius_error": 0.5099553800557516,
+        "mean_gradient_rms_hartree_per_bohr": 0.007024838354272397
+      },
+      {
+        "force_constant_ridge": 3.0,
+        "equilibrium_coordinate_ridge": 1.0,
+        "mean_hessian_relative_frobenius_error": 0.5004344735023744,
+        "mean_gradient_rms_hartree_per_bohr": 0.006717378139733784
+      },
+      {
+        "force_constant_ridge": 3.0,
+        "equilibrium_coordinate_ridge": 3.0,
+        "mean_hessian_relative_frobenius_error": 0.49428361529994513,
+        "mean_gradient_rms_hartree_per_bohr": 0.006962867138195141
+      },
+      {
+        "force_constant_ridge": 3.0,
+        "equilibrium_coordinate_ridge": 10.0,
+        "mean_hessian_relative_frobenius_error": 0.49321973747189407,
+        "mean_gradient_rms_hartree_per_bohr": 0.007470505482975623
+      },
+      {
+        "force_constant_ridge": 10.0,
+        "equilibrium_coordinate_ridge": 0.01,
+        "mean_hessian_relative_frobenius_error": 0.5226994202853468,
+        "mean_gradient_rms_hartree_per_bohr": 0.011084259594024861
+      },
+      {
+        "force_constant_ridge": 10.0,
+        "equilibrium_coordinate_ridge": 0.03,
+        "mean_hessian_relative_frobenius_error": 0.5328586829973943,
+        "mean_gradient_rms_hartree_per_bohr": 0.009011581698706578
+      },
+      {
+        "force_constant_ridge": 10.0,
+        "equilibrium_coordinate_ridge": 0.1,
+        "mean_hessian_relative_frobenius_error": 0.5299496696048117,
+        "mean_gradient_rms_hartree_per_bohr": 0.007044537469529868
+      },
+      {
+        "force_constant_ridge": 10.0,
+        "equilibrium_coordinate_ridge": 0.3,
+        "mean_hessian_relative_frobenius_error": 0.5216929443723238,
+        "mean_gradient_rms_hartree_per_bohr": 0.00656119370497751
+      },
+      {
+        "force_constant_ridge": 10.0,
+        "equilibrium_coordinate_ridge": 1.0,
+        "mean_hessian_relative_frobenius_error": 0.5129761179204914,
+        "mean_gradient_rms_hartree_per_bohr": 0.006673122163571014
+      },
+      {
+        "force_constant_ridge": 10.0,
+        "equilibrium_coordinate_ridge": 3.0,
+        "mean_hessian_relative_frobenius_error": 0.5066897234977158,
+        "mean_gradient_rms_hartree_per_bohr": 0.0069715070545671755
+      },
+      {
+        "force_constant_ridge": 10.0,
+        "equilibrium_coordinate_ridge": 10.0,
+        "mean_hessian_relative_frobenius_error": 0.5043033750334519,
+        "mean_gradient_rms_hartree_per_bohr": 0.007453051142129679
+      }
+    ]
+  },
+  "synthon_prototype_kernel_selection": {
+    "length_scale": 4.0,
+    "ridge": 0.1,
+    "mean_hessian_relative_frobenius_error": 0.45007591335927094,
+    "mean_gradient_rms_hartree_per_bohr": 0.00938130133381036
+  },
+  "synthon_prototype_kernel_training_grid": [
+    {
+      "length_scale": 0.5,
+      "ridge": 0.01,
+      "mean_hessian_relative_frobenius_error": 0.49185114668439506,
+      "mean_gradient_rms_hartree_per_bohr": 0.008707568323131595
+    },
+    {
+      "length_scale": 0.5,
+      "ridge": 0.1,
+      "mean_hessian_relative_frobenius_error": 0.47897866246831383,
+      "mean_gradient_rms_hartree_per_bohr": 0.009460633577829112
+    },
+    {
+      "length_scale": 0.5,
+      "ridge": 1.0,
+      "mean_hessian_relative_frobenius_error": 0.4806793816268176,
+      "mean_gradient_rms_hartree_per_bohr": 0.011183167682186683
+    },
+    {
+      "length_scale": 0.5,
+      "ridge": 10.0,
+      "mean_hessian_relative_frobenius_error": 0.4925400884024922,
+      "mean_gradient_rms_hartree_per_bohr": 0.012008286858536653
+    },
+    {
+      "length_scale": 1.0,
+      "ridge": 0.01,
+      "mean_hessian_relative_frobenius_error": 0.49588330645238904,
+      "mean_gradient_rms_hartree_per_bohr": 0.007594670261771014
+    },
+    {
+      "length_scale": 1.0,
+      "ridge": 0.1,
+      "mean_hessian_relative_frobenius_error": 0.4731647510020141,
+      "mean_gradient_rms_hartree_per_bohr": 0.008364748898392546
+    },
+    {
+      "length_scale": 1.0,
+      "ridge": 1.0,
+      "mean_hessian_relative_frobenius_error": 0.4695336452997363,
+      "mean_gradient_rms_hartree_per_bohr": 0.010482415347275975
+    },
+    {
+      "length_scale": 1.0,
+      "ridge": 10.0,
+      "mean_hessian_relative_frobenius_error": 0.48868887997514626,
+      "mean_gradient_rms_hartree_per_bohr": 0.011893051555300231
+    },
+    {
+      "length_scale": 2.0,
+      "ridge": 0.01,
+      "mean_hessian_relative_frobenius_error": 0.4594729114905609,
+      "mean_gradient_rms_hartree_per_bohr": 0.007640839042435346
+    },
+    {
+      "length_scale": 2.0,
+      "ridge": 0.1,
+      "mean_hessian_relative_frobenius_error": 0.45600494692368837,
+      "mean_gradient_rms_hartree_per_bohr": 0.008599888896869178
+    },
+    {
+      "length_scale": 2.0,
+      "ridge": 1.0,
+      "mean_hessian_relative_frobenius_error": 0.4676475416244816,
+      "mean_gradient_rms_hartree_per_bohr": 0.010877280740101533
+    },
+    {
+      "length_scale": 2.0,
+      "ridge": 10.0,
+      "mean_hessian_relative_frobenius_error": 0.4898675274332747,
+      "mean_gradient_rms_hartree_per_bohr": 0.012035845015673676
+    },
+    {
+      "length_scale": 4.0,
+      "ridge": 0.01,
+      "mean_hessian_relative_frobenius_error": 0.4666459558167167,
+      "mean_gradient_rms_hartree_per_bohr": 0.007792228913789928
+    },
+    {
+      "length_scale": 4.0,
+      "ridge": 0.1,
+      "mean_hessian_relative_frobenius_error": 0.45007591335927094,
+      "mean_gradient_rms_hartree_per_bohr": 0.00938130133381036
+    },
+    {
+      "length_scale": 4.0,
+      "ridge": 1.0,
+      "mean_hessian_relative_frobenius_error": 0.4793373589432486,
+      "mean_gradient_rms_hartree_per_bohr": 0.011474621993258311
+    },
+    {
+      "length_scale": 4.0,
+      "ridge": 10.0,
+      "mean_hessian_relative_frobenius_error": 0.49353663531234077,
+      "mean_gradient_rms_hartree_per_bohr": 0.012107877390025234
+    }
+  ],
+  "training_leave_one_molecule_out": {
+    "local_primitive_type": {
+      "summary": {
+        "count": 11,
+        "mean_gradient_rms_hartree_per_bohr": 0.00478611134060672,
+        "mean_gradient_max_hartree_per_bohr": 0.01262981470794098,
+        "mean_hessian_rms_hartree_per_bohr2": 0.006692755405402948,
+        "mean_hessian_relative_frobenius_error": 0.45627560915941034,
+        "mean_hessian_target_rms_hartree_per_bohr2": 0.015307550297491595,
+        "median_gradient_rms_hartree_per_bohr": 0.004681451657572213,
+        "median_gradient_max_hartree_per_bohr": 0.008210131781741603,
+        "median_hessian_rms_hartree_per_bohr2": 0.006845027158987431,
+        "median_hessian_relative_frobenius_error": 0.5189501115131508,
+        "median_hessian_target_rms_hartree_per_bohr2": 0.013659624172731028
+      }
+    },
+    "bond_or_angle_element_type": {
+      "summary": {
+        "count": 11,
+        "mean_gradient_rms_hartree_per_bohr": 0.004857107612184659,
+        "mean_gradient_max_hartree_per_bohr": 0.01357746025193591,
+        "mean_hessian_rms_hartree_per_bohr2": 0.007487289667424373,
+        "mean_hessian_relative_frobenius_error": 0.520693736305605,
+        "mean_hessian_target_rms_hartree_per_bohr2": 0.015307550297491595,
+        "median_gradient_rms_hartree_per_bohr": 0.004695750906995682,
+        "median_gradient_max_hartree_per_bohr": 0.013621571158233751,
+        "median_hessian_rms_hartree_per_bohr2": 0.0076208964306701665,
+        "median_hessian_relative_frobenius_error": 0.5136486387643225,
+        "median_hessian_target_rms_hartree_per_bohr2": 0.013659624172731028
+      }
+    },
+    "element_additive_combination": {
+      "summary": {
+        "count": 11,
+        "mean_gradient_rms_hartree_per_bohr": 0.025083607489843687,
+        "mean_gradient_max_hartree_per_bohr": 0.06430791790077711,
+        "mean_hessian_rms_hartree_per_bohr2": 0.014571919348097153,
+        "mean_hessian_relative_frobenius_error": 0.8564722200865894,
+        "mean_hessian_target_rms_hartree_per_bohr2": 0.015307550297491595,
+        "median_gradient_rms_hartree_per_bohr": 0.0185396838833939,
+        "median_gradient_max_hartree_per_bohr": 0.04534087814619066,
+        "median_hessian_rms_hartree_per_bohr2": 0.011275106898764748,
+        "median_hessian_relative_frobenius_error": 0.7144470115905932,
+        "median_hessian_target_rms_hartree_per_bohr2": 0.013659624172731028
+      }
+    },
+    "synthon_bond_order_interpolation": {
+      "summary": {
+        "count": 11,
+        "mean_gradient_rms_hartree_per_bohr": 0.008174973856681887,
+        "mean_gradient_max_hartree_per_bohr": 0.021451197447802463,
+        "mean_hessian_rms_hartree_per_bohr2": 0.007368620426736339,
+        "mean_hessian_relative_frobenius_error": 0.490913951977444,
+        "mean_hessian_target_rms_hartree_per_bohr2": 0.015307550297491595,
+        "median_gradient_rms_hartree_per_bohr": 0.008874407680078227,
+        "median_gradient_max_hartree_per_bohr": 0.02443057941815112,
+        "median_hessian_rms_hartree_per_bohr2": 0.007228634478212503,
+        "median_hessian_relative_frobenius_error": 0.4715212111105912,
+        "median_hessian_target_rms_hartree_per_bohr2": 0.013659624172731028
+      }
+    },
+    "synthon_prototype_kernel_interpolation": {
+      "summary": {
+        "count": 11,
+        "mean_gradient_rms_hartree_per_bohr": 0.00938130133381036,
+        "mean_gradient_max_hartree_per_bohr": 0.025268768593809564,
+        "mean_hessian_rms_hartree_per_bohr2": 0.006729241058213553,
+        "mean_hessian_relative_frobenius_error": 0.45007591335927094,
+        "mean_hessian_target_rms_hartree_per_bohr2": 0.015307550297491595,
+        "median_gradient_rms_hartree_per_bohr": 0.010363789916290013,
+        "median_gradient_max_hartree_per_bohr": 0.02532815466205425,
+        "median_hessian_rms_hartree_per_bohr2": 0.006343835338280905,
+        "median_hessian_relative_frobenius_error": 0.43940005904370105,
+        "median_hessian_target_rms_hartree_per_bohr2": 0.013659624172731028
+      }
+    }
+  },
+  "molecule_specific_parameter_dispersion": {
+    "primitive_type": {
+      "BEND:C:C-C:multiple-single": {
+        "primitive_count": 3,
+        "molecule_count": 2,
+        "molecules": [
+          "butadiene",
+          "trans-acrolein"
+        ],
+        "k_mean_hartree_per_bohr2": 0.06509326391617004,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.016985740771890606,
+        "q0_mean_native_units": 2.2548005008758123,
+        "q0_sd_between_molecules_native_units": 0.1653641651531029
+      },
+      "BEND:C:C-C:single-single": {
+        "primitive_count": 3,
+        "molecule_count": 1,
+        "molecules": [
+          "isobutane"
+        ],
+        "k_mean_hartree_per_bohr2": 0.061587442164000826,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": 1.6851583205562066,
+        "q0_sd_between_molecules_native_units": 0.0
+      },
+      "BEND:C:C-H:multiple-single": {
+        "primitive_count": 67,
+        "molecule_count": 10,
+        "molecules": [
+          "benzene",
+          "butadiene",
+          "ethene",
+          "furan",
+          "imidazole",
+          "naphthalene",
+          "phenol",
+          "pyridine",
+          "trans-acrolein",
+          "uracil"
+        ],
+        "k_mean_hartree_per_bohr2": 0.015251220680708184,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.007923828978101788,
+        "q0_mean_native_units": 2.8303285724834977,
+        "q0_sd_between_molecules_native_units": 0.669144605969729
+      },
+      "BEND:C:C-H:single-single": {
+        "primitive_count": 28,
+        "molecule_count": 7,
+        "molecules": [
+          "acetic_acid",
+          "butadiene",
+          "ethane",
+          "furan",
+          "isobutane",
+          "trans-acrolein",
+          "uracil"
+        ],
+        "k_mean_hartree_per_bohr2": 0.018254527157544772,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.006956696792883594,
+        "q0_mean_native_units": 2.4092324429964758,
+        "q0_sd_between_molecules_native_units": 0.6412906149082986
+      },
+      "BEND:C:C-O:multiple-single": {
+        "primitive_count": 5,
+        "molecule_count": 4,
+        "molecules": [
+          "acetic_acid",
+          "phenol",
+          "trans-acrolein",
+          "uracil"
+        ],
+        "k_mean_hartree_per_bohr2": 0.04840786032346675,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.02060333803044638,
+        "q0_mean_native_units": 2.8971858189136324,
+        "q0_sd_between_molecules_native_units": 0.6047095820917149
+      },
+      "BEND:C:C-O:single-single": {
+        "primitive_count": 1,
+        "molecule_count": 1,
+        "molecules": [
+          "acetic_acid"
+        ],
+        "k_mean_hartree_per_bohr2": 0.01473714029774204,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": 3.0905924790369506,
+        "q0_sd_between_molecules_native_units": 0.0
+      },
+      "BEND:C:H-H:single-single": {
+        "primitive_count": 30,
+        "molecule_count": 8,
+        "molecules": [
+          "acetic_acid",
+          "butadiene",
+          "ethane",
+          "ethene",
+          "formaldehyde",
+          "isobutane",
+          "methane",
+          "trans-acrolein"
+        ],
+        "k_mean_hartree_per_bohr2": 0.009275729808500556,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0043831258043445,
+        "q0_mean_native_units": 3.0409934914270056,
+        "q0_sd_between_molecules_native_units": 1.3262513309575574
+      },
+      "BEND:C:H-N:multiple-single": {
+        "primitive_count": 8,
+        "molecule_count": 4,
+        "molecules": [
+          "formamide",
+          "imidazole",
+          "pyridine",
+          "uracil"
+        ],
+        "k_mean_hartree_per_bohr2": 0.025242747982683285,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.010078764453038219,
+        "q0_mean_native_units": 2.827028088657434,
+        "q0_sd_between_molecules_native_units": 0.4029000594616402
+      },
+      "BEND:C:H-O:multiple-single": {
+        "primitive_count": 4,
+        "molecule_count": 3,
+        "molecules": [
+          "formaldehyde",
+          "formamide",
+          "trans-acrolein"
+        ],
+        "k_mean_hartree_per_bohr2": 0.02833995229955541,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.017370194479463575,
+        "q0_mean_native_units": 3.061113240533711,
+        "q0_sd_between_molecules_native_units": 0.680698156654096
+      },
+      "BEND:C:H-O:single-single": {
+        "primitive_count": 2,
+        "molecule_count": 1,
+        "molecules": [
+          "furan"
+        ],
+        "k_mean_hartree_per_bohr2": 0.0321338630464895,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": 2.1907333372706264,
+        "q0_sd_between_molecules_native_units": 0.0
+      },
+      "BEND:C:N-O:multiple-multiple": {
+        "primitive_count": 2,
+        "molecule_count": 2,
+        "molecules": [
+          "formamide",
+          "uracil"
+        ],
+        "k_mean_hartree_per_bohr2": 0.10207002590367792,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.03201056702594798,
+        "q0_mean_native_units": 2.501570610241771,
+        "q0_sd_between_molecules_native_units": 0.15887177102599892
+      },
+      "BEND:C:N-O:multiple-single": {
+        "primitive_count": 2,
+        "molecule_count": 1,
+        "molecules": [
+          "uracil"
+        ],
+        "k_mean_hartree_per_bohr2": 0.0724637084465506,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": 2.552354492780773,
+        "q0_sd_between_molecules_native_units": 0.0
+      },
+      "BEND:C:O-O:multiple-single": {
+        "primitive_count": 1,
+        "molecule_count": 1,
+        "molecules": [
+          "acetic_acid"
+        ],
+        "k_mean_hartree_per_bohr2": 0.11650193736408318,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": 2.3494304508918518,
+        "q0_sd_between_molecules_native_units": 0.0
+      },
+      "BEND:N:C-H:multiple-single": {
+        "primitive_count": 6,
+        "molecule_count": 3,
+        "molecules": [
+          "formamide",
+          "imidazole",
+          "uracil"
+        ],
+        "k_mean_hartree_per_bohr2": 0.027480027432087755,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.006462806369051041,
+        "q0_mean_native_units": 2.097047382174567,
+        "q0_sd_between_molecules_native_units": 0.1888261702084875
+      },
+      "BEND:N:C-H:single-single": {
+        "primitive_count": 2,
+        "molecule_count": 1,
+        "molecules": [
+          "uracil"
+        ],
+        "k_mean_hartree_per_bohr2": 0.011765825839270647,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": 1.9155316176753192,
+        "q0_sd_between_molecules_native_units": 0.0
+      },
+      "BEND:N:H-H:single-single": {
+        "primitive_count": 4,
+        "molecule_count": 2,
+        "molecules": [
+          "ammonia",
+          "formamide"
+        ],
+        "k_mean_hartree_per_bohr2": 0.02164374986891177,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.009546713920216882,
+        "q0_mean_native_units": 1.8387120278184503,
+        "q0_sd_between_molecules_native_units": 0.2347709050022367
+      },
+      "BEND:O:C-H:single-single": {
+        "primitive_count": 2,
+        "molecule_count": 2,
+        "molecules": [
+          "acetic_acid",
+          "phenol"
+        ],
+        "k_mean_hartree_per_bohr2": -0.005126212913413574,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.005142392784774731,
+        "q0_mean_native_units": 3.668446538441626,
+        "q0_sd_between_molecules_native_units": 0.753312448658298
+      },
+      "BEND:O:H-H:single-single": {
+        "primitive_count": 1,
+        "molecule_count": 1,
+        "molecules": [
+          "water"
+        ],
+        "k_mean_hartree_per_bohr2": -0.004000228149834035,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": 3.372629997229402,
+        "q0_sd_between_molecules_native_units": 0.0
+      },
+      "BUTTERFLY:C-C-C-C-C-C-C-C-C-C-H-H-H-H-H-H-H-H": {
+        "primitive_count": 1,
+        "molecule_count": 1,
+        "molecules": [
+          "naphthalene"
+        ],
+        "k_mean_hartree_per_bohr2": -0.052299325684471924,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": 0.011965586099394453,
+        "q0_sd_between_molecules_native_units": 0.0
+      },
+      "CYCLIC_BEND:C-C-C": {
+        "primitive_count": 30,
+        "molecule_count": 6,
+        "molecules": [
+          "benzene",
+          "furan",
+          "naphthalene",
+          "phenol",
+          "pyridine",
+          "uracil"
+        ],
+        "k_mean_hartree_per_bohr2": 0.052484052686886114,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.03197636188859712,
+        "q0_mean_native_units": 1.5270766057929874,
+        "q0_sd_between_molecules_native_units": 0.7247110187740732
+      },
+      "CYCLIC_BEND:C-C-N": {
+        "primitive_count": 11,
+        "molecule_count": 3,
+        "molecules": [
+          "imidazole",
+          "pyridine",
+          "uracil"
+        ],
+        "k_mean_hartree_per_bohr2": 0.05316200299761555,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.025020004068627373,
+        "q0_mean_native_units": 1.653826966772133,
+        "q0_sd_between_molecules_native_units": 1.0719914736021268
+      },
+      "CYCLIC_BEND:C-C-O": {
+        "primitive_count": 3,
+        "molecule_count": 1,
+        "molecules": [
+          "furan"
+        ],
+        "k_mean_hartree_per_bohr2": 0.0601784773769205,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": 4.073162432663722,
+        "q0_sd_between_molecules_native_units": 0.0
+      },
+      "CYCLIC_BEND:C-N-N": {
+        "primitive_count": 2,
+        "molecule_count": 2,
+        "molecules": [
+          "imidazole",
+          "uracil"
+        ],
+        "k_mean_hartree_per_bohr2": 0.0559934478242639,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.05989846816571792,
+        "q0_mean_native_units": 2.570933812317321,
+        "q0_sd_between_molecules_native_units": 0.3365266504875264
+      },
+      "LINEAR_BEND:C-C-H": {
+        "primitive_count": 4,
+        "molecule_count": 1,
+        "molecules": [
+          "acetylene"
+        ],
+        "k_mean_hartree_per_bohr2": 0.010076075862292729,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": 9.18395696178375e-16,
+        "q0_sd_between_molecules_native_units": 0.0
+      },
+      "OUT_OF_PLANE:C-C-C-C-C-C-C-C-C-C-H-H-H-H-H-H-H-H": {
+        "primitive_count": 8,
+        "molecule_count": 1,
+        "molecules": [
+          "naphthalene"
+        ],
+        "k_mean_hartree_per_bohr2": -0.011071356610617072,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": 0.15416550416822422,
+        "q0_sd_between_molecules_native_units": 0.0
+      },
+      "OUT_OF_PLANE:C-C-C-C-C-C-H-H-H-H-H-H": {
+        "primitive_count": 6,
+        "molecule_count": 1,
+        "molecules": [
+          "benzene"
+        ],
+        "k_mean_hartree_per_bohr2": -0.048512995793567416,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": 1.4535011430981284e-15,
+        "q0_sd_between_molecules_native_units": 0.0
+      },
+      "OUT_OF_PLANE:C-C-C-C-C-C-H-H-H-H-H-H-O": {
+        "primitive_count": 6,
+        "molecule_count": 1,
+        "molecules": [
+          "phenol"
+        ],
+        "k_mean_hartree_per_bohr2": -0.028328228070598857,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": 7.667007678023057e-16,
+        "q0_sd_between_molecules_native_units": 0.0
+      },
+      "OUT_OF_PLANE:C-C-C-C-C-H-H-H-H-H-N": {
+        "primitive_count": 5,
+        "molecule_count": 1,
+        "molecules": [
+          "pyridine"
+        ],
+        "k_mean_hartree_per_bohr2": -0.031866951999093805,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": 8.670514346027495e-15,
+        "q0_sd_between_molecules_native_units": 0.0
+      },
+      "OUT_OF_PLANE:C-C-C-C-H-H-H-H-H-H": {
+        "primitive_count": 4,
+        "molecule_count": 1,
+        "molecules": [
+          "butadiene"
+        ],
+        "k_mean_hartree_per_bohr2": 0.0006884497025684245,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": 1.922698633661975e-14,
+        "q0_sd_between_molecules_native_units": 0.0
+      },
+      "OUT_OF_PLANE:C-C-C-C-H-H-H-H-N-N-O-O": {
+        "primitive_count": 6,
+        "molecule_count": 1,
+        "molecules": [
+          "uracil"
+        ],
+        "k_mean_hartree_per_bohr2": -0.0185423971429964,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": -6.899826846927069e-14,
+        "q0_sd_between_molecules_native_units": 0.0
+      },
+      "OUT_OF_PLANE:C-C-C-C-H-H-H-H-O": {
+        "primitive_count": 4,
+        "molecule_count": 1,
+        "molecules": [
+          "furan"
+        ],
+        "k_mean_hartree_per_bohr2": -0.043223892928993264,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": 1.5299114142575302e-16,
+        "q0_sd_between_molecules_native_units": 0.0
+      },
+      "OUT_OF_PLANE:C-C-C-H-H-H-H-N-N": {
+        "primitive_count": 4,
+        "molecule_count": 1,
+        "molecules": [
+          "imidazole"
+        ],
+        "k_mean_hartree_per_bohr2": -0.049470439952429474,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": -4.464228154407833e-15,
+        "q0_sd_between_molecules_native_units": 0.0
+      },
+      "OUT_OF_PLANE:C-C-C-H-H-H-H-O": {
+        "primitive_count": 3,
+        "molecule_count": 1,
+        "molecules": [
+          "trans-acrolein"
+        ],
+        "k_mean_hartree_per_bohr2": 0.006125733679881229,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": 5.372850001244625e-15,
+        "q0_sd_between_molecules_native_units": 0.0
+      },
+      "OUT_OF_PLANE:C-C-H-H-H-H": {
+        "primitive_count": 2,
+        "molecule_count": 1,
+        "molecules": [
+          "ethene"
+        ],
+        "k_mean_hartree_per_bohr2": -0.011321136799496251,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": 1.2866012877759949e-14,
+        "q0_sd_between_molecules_native_units": 0.0
+      },
+      "OUT_OF_PLANE:C-C-H-H-H-H-O-O": {
+        "primitive_count": 1,
+        "molecule_count": 1,
+        "molecules": [
+          "acetic_acid"
+        ],
+        "k_mean_hartree_per_bohr2": -0.005780247494596198,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": 9.805257626824328e-15,
+        "q0_sd_between_molecules_native_units": 0.0
+      },
+      "OUT_OF_PLANE:C-H-H-H-N-O": {
+        "primitive_count": 2,
+        "molecule_count": 1,
+        "molecules": [
+          "formamide"
+        ],
+        "k_mean_hartree_per_bohr2": -0.003518614207243904,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": 7.385763225598833e-15,
+        "q0_sd_between_molecules_native_units": 0.0
+      },
+      "OUT_OF_PLANE:C-H-H-O": {
+        "primitive_count": 1,
+        "molecule_count": 1,
+        "molecules": [
+          "formaldehyde"
+        ],
+        "k_mean_hartree_per_bohr2": -0.018013493588903792,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": -2.9650526926344576e-15,
+        "q0_sd_between_molecules_native_units": 0.0
+      },
+      "OUT_OF_PLANE:H-H-H-N": {
+        "primitive_count": 1,
+        "molecule_count": 1,
+        "molecules": [
+          "ammonia"
+        ],
+        "k_mean_hartree_per_bohr2": -0.14517712309779998,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": -0.44998297599592496,
+        "q0_sd_between_molecules_native_units": 0.0
+      },
+      "RING_PUCKER_COMPONENT:C-C-C-C-C-C-C-C-C-C-H-H-H-H-H-H-H-H": {
+        "primitive_count": 6,
+        "molecule_count": 1,
+        "molecules": [
+          "naphthalene"
+        ],
+        "k_mean_hartree_per_bohr2": -0.08426258277254266,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": -2.1526678283673162e-08,
+        "q0_sd_between_molecules_native_units": 0.0
+      },
+      "RING_PUCKER_COMPONENT:C-C-C-C-C-C-H-H-H-H-H-H": {
+        "primitive_count": 2,
+        "molecule_count": 1,
+        "molecules": [
+          "benzene"
+        ],
+        "k_mean_hartree_per_bohr2": 0.05998798337929471,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": 2.662332964030875e-15,
+        "q0_sd_between_molecules_native_units": 0.0
+      },
+      "RING_PUCKER_COMPONENT:C-C-C-C-C-C-H-H-H-H-H-H-O": {
+        "primitive_count": 3,
+        "molecule_count": 1,
+        "molecules": [
+          "phenol"
+        ],
+        "k_mean_hartree_per_bohr2": 0.028657035989890306,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": -1.1068165062091631e-14,
+        "q0_sd_between_molecules_native_units": 0.0
+      },
+      "RING_PUCKER_COMPONENT:C-C-C-C-C-H-H-H-H-H-N": {
+        "primitive_count": 2,
+        "molecule_count": 1,
+        "molecules": [
+          "pyridine"
+        ],
+        "k_mean_hartree_per_bohr2": 0.03770806830444631,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": 2.240160041600026e-15,
+        "q0_sd_between_molecules_native_units": 0.0
+      },
+      "RING_PUCKER_COMPONENT:C-C-C-C-H-H-H-H": {
+        "primitive_count": 3,
+        "molecule_count": 3,
+        "molecules": [
+          "benzene",
+          "furan",
+          "pyridine"
+        ],
+        "k_mean_hartree_per_bohr2": 0.032949033239275644,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.023540707010457698,
+        "q0_mean_native_units": -1.22192987773247e-14,
+        "q0_sd_between_molecules_native_units": 2.141013025189516e-14
+      },
+      "RING_PUCKER_COMPONENT:C-C-C-C-H-H-H-H-N-N-O-O": {
+        "primitive_count": 3,
+        "molecule_count": 1,
+        "molecules": [
+          "uracil"
+        ],
+        "k_mean_hartree_per_bohr2": 0.018503897309338328,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": 7.055878580786714e-15,
+        "q0_sd_between_molecules_native_units": 0.0
+      },
+      "RING_PUCKER_COMPONENT:C-C-C-C-H-H-H-H-O": {
+        "primitive_count": 1,
+        "molecule_count": 1,
+        "molecules": [
+          "furan"
+        ],
+        "k_mean_hartree_per_bohr2": 0.011127220948329799,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": 5.225884367440796e-14,
+        "q0_sd_between_molecules_native_units": 0.0
+      },
+      "RING_PUCKER_COMPONENT:C-C-C-H-H-H-H-N-N": {
+        "primitive_count": 2,
+        "molecule_count": 1,
+        "molecules": [
+          "imidazole"
+        ],
+        "k_mean_hartree_per_bohr2": 0.030651910632208505,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": 2.117487832704137e-14,
+        "q0_sd_between_molecules_native_units": 0.0
+      },
+      "STRETCH:C-C:multiple": {
+        "primitive_count": 34,
+        "molecule_count": 10,
+        "molecules": [
+          "benzene",
+          "butadiene",
+          "ethene",
+          "furan",
+          "imidazole",
+          "naphthalene",
+          "phenol",
+          "pyridine",
+          "trans-acrolein",
+          "uracil"
+        ],
+        "k_mean_hartree_per_bohr2": 0.10525010317074064,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.04038690881624993,
+        "q0_mean_native_units": 1.5353944487310343,
+        "q0_sd_between_molecules_native_units": 0.0983940539396867
+      },
+      "STRETCH:C-C:single": {
+        "primitive_count": 10,
+        "molecule_count": 8,
+        "molecules": [
+          "acetic_acid",
+          "butadiene",
+          "ethane",
+          "furan",
+          "isobutane",
+          "naphthalene",
+          "trans-acrolein",
+          "uracil"
+        ],
+        "k_mean_hartree_per_bohr2": 0.06869284445853988,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0539870084753935,
+        "q0_mean_native_units": 1.346328608764795,
+        "q0_sd_between_molecules_native_units": 0.3523455512618277
+      },
+      "STRETCH:C-C:triple": {
+        "primitive_count": 1,
+        "molecule_count": 1,
+        "molecules": [
+          "acetylene"
+        ],
+        "k_mean_hartree_per_bohr2": -0.09513729052061402,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": 0.43538181875664594,
+        "q0_sd_between_molecules_native_units": 0.0
+      },
+      "STRETCH:C-H:single": {
+        "primitive_count": 75,
+        "molecule_count": 17,
+        "molecules": [
+          "acetic_acid",
+          "acetylene",
+          "benzene",
+          "butadiene",
+          "ethane",
+          "ethene",
+          "formaldehyde",
+          "formamide",
+          "furan",
+          "imidazole",
+          "isobutane",
+          "methane",
+          "naphthalene",
+          "phenol",
+          "pyridine",
+          "trans-acrolein",
+          "uracil"
+        ],
+        "k_mean_hartree_per_bohr2": 0.1710513205722577,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.02655072558740088,
+        "q0_mean_native_units": 1.122645867936772,
+        "q0_sd_between_molecules_native_units": 0.011279283386583985
+      },
+      "STRETCH:C-N:multiple": {
+        "primitive_count": 9,
+        "molecule_count": 4,
+        "molecules": [
+          "formamide",
+          "imidazole",
+          "pyridine",
+          "uracil"
+        ],
+        "k_mean_hartree_per_bohr2": 0.126696420568628,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.03108300412402047,
+        "q0_mean_native_units": 1.5891227191412263,
+        "q0_sd_between_molecules_native_units": 0.12934756199878955
+      },
+      "STRETCH:C-N:single": {
+        "primitive_count": 2,
+        "molecule_count": 1,
+        "molecules": [
+          "uracil"
+        ],
+        "k_mean_hartree_per_bohr2": 0.11428143654738908,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": 1.4478342905379153,
+        "q0_sd_between_molecules_native_units": 0.0
+      },
+      "STRETCH:C-O:multiple": {
+        "primitive_count": 6,
+        "molecule_count": 5,
+        "molecules": [
+          "acetic_acid",
+          "formaldehyde",
+          "formamide",
+          "trans-acrolein",
+          "uracil"
+        ],
+        "k_mean_hartree_per_bohr2": 0.1515759711213343,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.019960346850288854,
+        "q0_mean_native_units": 1.4628405290496764,
+        "q0_sd_between_molecules_native_units": 0.046931575040766386
+      },
+      "STRETCH:C-O:single": {
+        "primitive_count": 4,
+        "molecule_count": 3,
+        "molecules": [
+          "acetic_acid",
+          "furan",
+          "phenol"
+        ],
+        "k_mean_hartree_per_bohr2": 0.11794858378327795,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.022589612299390317,
+        "q0_mean_native_units": 1.5614725087217345,
+        "q0_sd_between_molecules_native_units": 0.1863711599803407
+      },
+      "STRETCH:H-N:single": {
+        "primitive_count": 8,
+        "molecule_count": 4,
+        "molecules": [
+          "ammonia",
+          "formamide",
+          "imidazole",
+          "uracil"
+        ],
+        "k_mean_hartree_per_bohr2": 0.18232960341038895,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.02535013866598757,
+        "q0_mean_native_units": 1.0102646874290573,
+        "q0_sd_between_molecules_native_units": 0.003821195190474399
+      },
+      "STRETCH:H-O:single": {
+        "primitive_count": 4,
+        "molecule_count": 3,
+        "molecules": [
+          "acetic_acid",
+          "phenol",
+          "water"
+        ],
+        "k_mean_hartree_per_bohr2": 0.28548188114998246,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.011839547982611677,
+        "q0_mean_native_units": 0.9765438519392884,
+        "q0_sd_between_molecules_native_units": 0.005594386047122509
+      },
+      "TORSION:C-C-C-C": {
+        "primitive_count": 1,
+        "molecule_count": 1,
+        "molecules": [
+          "butadiene"
+        ],
+        "k_mean_hartree_per_bohr2": 0.0020047842979206945,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": -2.484187413497168e-14,
+        "q0_sd_between_molecules_native_units": 0.0
+      },
+      "TORSION:C-C-C-H": {
+        "primitive_count": 6,
+        "molecule_count": 3,
+        "molecules": [
+          "butadiene",
+          "isobutane",
+          "trans-acrolein"
+        ],
+        "k_mean_hartree_per_bohr2": -0.003277953688904444,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0074739249403822025,
+        "q0_mean_native_units": 0.23226936382034938,
+        "q0_sd_between_molecules_native_units": 0.40230233917853025
+      },
+      "TORSION:C-C-C-O": {
+        "primitive_count": 1,
+        "molecule_count": 1,
+        "molecules": [
+          "trans-acrolein"
+        ],
+        "k_mean_hartree_per_bohr2": 0.0001316441749126508,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": 5.968582995482002e-13,
+        "q0_sd_between_molecules_native_units": 0.0
+      },
+      "TORSION:C-C-H-H": {
+        "primitive_count": 2,
+        "molecule_count": 2,
+        "molecules": [
+          "ethane",
+          "ethene"
+        ],
+        "k_mean_hartree_per_bohr2": 0.002909474590052783,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.003564934701670922,
+        "q0_mean_native_units": -1.1442015277164188,
+        "q0_sd_between_molecules_native_units": 1.6181453185845855
+      },
+      "TORSION:C-C-H-O": {
+        "primitive_count": 2,
+        "molecule_count": 2,
+        "molecules": [
+          "acetic_acid",
+          "phenol"
+        ],
+        "k_mean_hartree_per_bohr2": 0.001806334968518055,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0016522848991700177,
+        "q0_mean_native_units": -9.90730180460172e-14,
+        "q0_sd_between_molecules_native_units": 7.424386097428981e-14
+      },
+      "TORSION:C-H-N-O": {
+        "primitive_count": 1,
+        "molecule_count": 1,
+        "molecules": [
+          "formamide"
+        ],
+        "k_mean_hartree_per_bohr2": 0.0007779377126674222,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": -1.74797292182187e-13,
+        "q0_sd_between_molecules_native_units": 0.0
+      },
+      "TORSION:C-H-O-O": {
+        "primitive_count": 1,
+        "molecule_count": 1,
+        "molecules": [
+          "acetic_acid"
+        ],
+        "k_mean_hartree_per_bohr2": 0.0011134948747817017,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": 9.265960824816013e-15,
+        "q0_sd_between_molecules_native_units": 0.0
+      }
+    },
+    "bond_or_angle_element_type": {
+      "BEND:C": {
+        "primitive_count": 156,
+        "molecule_count": 16,
+        "molecules": [
+          "acetic_acid",
+          "benzene",
+          "butadiene",
+          "ethane",
+          "ethene",
+          "formaldehyde",
+          "formamide",
+          "furan",
+          "imidazole",
+          "isobutane",
+          "methane",
+          "naphthalene",
+          "phenol",
+          "pyridine",
+          "trans-acrolein",
+          "uracil"
+        ],
+        "k_mean_hartree_per_bohr2": 0.023284535945390462,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0135532475939746,
+        "q0_mean_native_units": 2.756813156466558,
+        "q0_sd_between_molecules_native_units": 0.6505135787990202
+      },
+      "BEND:N": {
+        "primitive_count": 12,
+        "molecule_count": 4,
+        "molecules": [
+          "ammonia",
+          "formamide",
+          "imidazole",
+          "uracil"
+        ],
+        "k_mean_hartree_per_bohr2": 0.021908283695653716,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.00728289246301582,
+        "q0_mean_native_units": 1.982760840402279,
+        "q0_sd_between_molecules_native_units": 0.26263745572717434
+      },
+      "BEND:O": {
+        "primitive_count": 3,
+        "molecule_count": 3,
+        "molecules": [
+          "acetic_acid",
+          "phenol",
+          "water"
+        ],
+        "k_mean_hartree_per_bohr2": -0.004750884658887061,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0036938754272971045,
+        "q0_mean_native_units": 3.5698410247042176,
+        "q0_sd_between_molecules_native_units": 0.5593826638983682
+      },
+      "BUTTERFLY:C:C:C:C:C:C:C:C:C:C:H:H:H:H:H:H:H:H": {
+        "primitive_count": 1,
+        "molecule_count": 1,
+        "molecules": [
+          "naphthalene"
+        ],
+        "k_mean_hartree_per_bohr2": -0.052299325684471924,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": 0.011965586099394453,
+        "q0_sd_between_molecules_native_units": 0.0
+      },
+      "CYCLIC_BEND:C:C:C": {
+        "primitive_count": 30,
+        "molecule_count": 6,
+        "molecules": [
+          "benzene",
+          "furan",
+          "naphthalene",
+          "phenol",
+          "pyridine",
+          "uracil"
+        ],
+        "k_mean_hartree_per_bohr2": 0.052484052686886114,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.03197636188859712,
+        "q0_mean_native_units": 1.5270766057929874,
+        "q0_sd_between_molecules_native_units": 0.7247110187740732
+      },
+      "CYCLIC_BEND:C:C:N": {
+        "primitive_count": 11,
+        "molecule_count": 3,
+        "molecules": [
+          "imidazole",
+          "pyridine",
+          "uracil"
+        ],
+        "k_mean_hartree_per_bohr2": 0.05316200299761555,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.025020004068627373,
+        "q0_mean_native_units": 1.653826966772133,
+        "q0_sd_between_molecules_native_units": 1.0719914736021268
+      },
+      "CYCLIC_BEND:C:C:O": {
+        "primitive_count": 3,
+        "molecule_count": 1,
+        "molecules": [
+          "furan"
+        ],
+        "k_mean_hartree_per_bohr2": 0.0601784773769205,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": 4.073162432663722,
+        "q0_sd_between_molecules_native_units": 0.0
+      },
+      "CYCLIC_BEND:C:N:N": {
+        "primitive_count": 2,
+        "molecule_count": 2,
+        "molecules": [
+          "imidazole",
+          "uracil"
+        ],
+        "k_mean_hartree_per_bohr2": 0.0559934478242639,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.05989846816571792,
+        "q0_mean_native_units": 2.570933812317321,
+        "q0_sd_between_molecules_native_units": 0.3365266504875264
+      },
+      "LINEAR_BEND:C:C:H": {
+        "primitive_count": 4,
+        "molecule_count": 1,
+        "molecules": [
+          "acetylene"
+        ],
+        "k_mean_hartree_per_bohr2": 0.010076075862292729,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": 9.18395696178375e-16,
+        "q0_sd_between_molecules_native_units": 0.0
+      },
+      "OUT_OF_PLANE:C:C:C:C:C:C:C:C:C:C:H:H:H:H:H:H:H:H": {
+        "primitive_count": 8,
+        "molecule_count": 1,
+        "molecules": [
+          "naphthalene"
+        ],
+        "k_mean_hartree_per_bohr2": -0.011071356610617072,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": 0.15416550416822422,
+        "q0_sd_between_molecules_native_units": 0.0
+      },
+      "OUT_OF_PLANE:C:C:C:C:C:C:H:H:H:H:H:H": {
+        "primitive_count": 6,
+        "molecule_count": 1,
+        "molecules": [
+          "benzene"
+        ],
+        "k_mean_hartree_per_bohr2": -0.048512995793567416,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": 1.4535011430981284e-15,
+        "q0_sd_between_molecules_native_units": 0.0
+      },
+      "OUT_OF_PLANE:C:C:C:C:C:C:H:H:H:H:H:H:O": {
+        "primitive_count": 6,
+        "molecule_count": 1,
+        "molecules": [
+          "phenol"
+        ],
+        "k_mean_hartree_per_bohr2": -0.028328228070598857,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": 7.667007678023057e-16,
+        "q0_sd_between_molecules_native_units": 0.0
+      },
+      "OUT_OF_PLANE:C:C:C:C:C:H:H:H:H:H:N": {
+        "primitive_count": 5,
+        "molecule_count": 1,
+        "molecules": [
+          "pyridine"
+        ],
+        "k_mean_hartree_per_bohr2": -0.031866951999093805,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": 8.670514346027495e-15,
+        "q0_sd_between_molecules_native_units": 0.0
+      },
+      "OUT_OF_PLANE:C:C:C:C:H:H:H:H:H:H": {
+        "primitive_count": 4,
+        "molecule_count": 1,
+        "molecules": [
+          "butadiene"
+        ],
+        "k_mean_hartree_per_bohr2": 0.0006884497025684245,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": 1.922698633661975e-14,
+        "q0_sd_between_molecules_native_units": 0.0
+      },
+      "OUT_OF_PLANE:C:C:C:C:H:H:H:H:N:N:O:O": {
+        "primitive_count": 6,
+        "molecule_count": 1,
+        "molecules": [
+          "uracil"
+        ],
+        "k_mean_hartree_per_bohr2": -0.0185423971429964,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": -6.899826846927069e-14,
+        "q0_sd_between_molecules_native_units": 0.0
+      },
+      "OUT_OF_PLANE:C:C:C:C:H:H:H:H:O": {
+        "primitive_count": 4,
+        "molecule_count": 1,
+        "molecules": [
+          "furan"
+        ],
+        "k_mean_hartree_per_bohr2": -0.043223892928993264,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": 1.5299114142575302e-16,
+        "q0_sd_between_molecules_native_units": 0.0
+      },
+      "OUT_OF_PLANE:C:C:C:H:H:H:H:N:N": {
+        "primitive_count": 4,
+        "molecule_count": 1,
+        "molecules": [
+          "imidazole"
+        ],
+        "k_mean_hartree_per_bohr2": -0.049470439952429474,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": -4.464228154407833e-15,
+        "q0_sd_between_molecules_native_units": 0.0
+      },
+      "OUT_OF_PLANE:C:C:C:H:H:H:H:O": {
+        "primitive_count": 3,
+        "molecule_count": 1,
+        "molecules": [
+          "trans-acrolein"
+        ],
+        "k_mean_hartree_per_bohr2": 0.006125733679881229,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": 5.372850001244625e-15,
+        "q0_sd_between_molecules_native_units": 0.0
+      },
+      "OUT_OF_PLANE:C:C:H:H:H:H": {
+        "primitive_count": 2,
+        "molecule_count": 1,
+        "molecules": [
+          "ethene"
+        ],
+        "k_mean_hartree_per_bohr2": -0.011321136799496251,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": 1.2866012877759949e-14,
+        "q0_sd_between_molecules_native_units": 0.0
+      },
+      "OUT_OF_PLANE:C:C:H:H:H:H:O:O": {
+        "primitive_count": 1,
+        "molecule_count": 1,
+        "molecules": [
+          "acetic_acid"
+        ],
+        "k_mean_hartree_per_bohr2": -0.005780247494596198,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": 9.805257626824328e-15,
+        "q0_sd_between_molecules_native_units": 0.0
+      },
+      "OUT_OF_PLANE:C:H:H:H:N:O": {
+        "primitive_count": 2,
+        "molecule_count": 1,
+        "molecules": [
+          "formamide"
+        ],
+        "k_mean_hartree_per_bohr2": -0.003518614207243904,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": 7.385763225598833e-15,
+        "q0_sd_between_molecules_native_units": 0.0
+      },
+      "OUT_OF_PLANE:C:H:H:O": {
+        "primitive_count": 1,
+        "molecule_count": 1,
+        "molecules": [
+          "formaldehyde"
+        ],
+        "k_mean_hartree_per_bohr2": -0.018013493588903792,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": -2.9650526926344576e-15,
+        "q0_sd_between_molecules_native_units": 0.0
+      },
+      "OUT_OF_PLANE:H:H:H:N": {
+        "primitive_count": 1,
+        "molecule_count": 1,
+        "molecules": [
+          "ammonia"
+        ],
+        "k_mean_hartree_per_bohr2": -0.14517712309779998,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": -0.44998297599592496,
+        "q0_sd_between_molecules_native_units": 0.0
+      },
+      "RING_PUCKER_COMPONENT:C:C:C:C:C:C:C:C:C:C:H:H:H:H:H:H:H:H": {
+        "primitive_count": 6,
+        "molecule_count": 1,
+        "molecules": [
+          "naphthalene"
+        ],
+        "k_mean_hartree_per_bohr2": -0.08426258277254266,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": -2.1526678283673162e-08,
+        "q0_sd_between_molecules_native_units": 0.0
+      },
+      "RING_PUCKER_COMPONENT:C:C:C:C:C:C:H:H:H:H:H:H": {
+        "primitive_count": 2,
+        "molecule_count": 1,
+        "molecules": [
+          "benzene"
+        ],
+        "k_mean_hartree_per_bohr2": 0.05998798337929471,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": 2.662332964030875e-15,
+        "q0_sd_between_molecules_native_units": 0.0
+      },
+      "RING_PUCKER_COMPONENT:C:C:C:C:C:C:H:H:H:H:H:H:O": {
+        "primitive_count": 3,
+        "molecule_count": 1,
+        "molecules": [
+          "phenol"
+        ],
+        "k_mean_hartree_per_bohr2": 0.028657035989890306,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": -1.1068165062091631e-14,
+        "q0_sd_between_molecules_native_units": 0.0
+      },
+      "RING_PUCKER_COMPONENT:C:C:C:C:C:H:H:H:H:H:N": {
+        "primitive_count": 2,
+        "molecule_count": 1,
+        "molecules": [
+          "pyridine"
+        ],
+        "k_mean_hartree_per_bohr2": 0.03770806830444631,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": 2.240160041600026e-15,
+        "q0_sd_between_molecules_native_units": 0.0
+      },
+      "RING_PUCKER_COMPONENT:C:C:C:C:H:H:H:H": {
+        "primitive_count": 3,
+        "molecule_count": 3,
+        "molecules": [
+          "benzene",
+          "furan",
+          "pyridine"
+        ],
+        "k_mean_hartree_per_bohr2": 0.032949033239275644,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.023540707010457698,
+        "q0_mean_native_units": -1.22192987773247e-14,
+        "q0_sd_between_molecules_native_units": 2.141013025189516e-14
+      },
+      "RING_PUCKER_COMPONENT:C:C:C:C:H:H:H:H:N:N:O:O": {
+        "primitive_count": 3,
+        "molecule_count": 1,
+        "molecules": [
+          "uracil"
+        ],
+        "k_mean_hartree_per_bohr2": 0.018503897309338328,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": 7.055878580786714e-15,
+        "q0_sd_between_molecules_native_units": 0.0
+      },
+      "RING_PUCKER_COMPONENT:C:C:C:C:H:H:H:H:O": {
+        "primitive_count": 1,
+        "molecule_count": 1,
+        "molecules": [
+          "furan"
+        ],
+        "k_mean_hartree_per_bohr2": 0.011127220948329799,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": 5.225884367440796e-14,
+        "q0_sd_between_molecules_native_units": 0.0
+      },
+      "RING_PUCKER_COMPONENT:C:C:C:H:H:H:H:N:N": {
+        "primitive_count": 2,
+        "molecule_count": 1,
+        "molecules": [
+          "imidazole"
+        ],
+        "k_mean_hartree_per_bohr2": 0.030651910632208505,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": 2.117487832704137e-14,
+        "q0_sd_between_molecules_native_units": 0.0
+      },
+      "STRETCH:C:C": {
+        "primitive_count": 45,
+        "molecule_count": 14,
+        "molecules": [
+          "acetic_acid",
+          "acetylene",
+          "benzene",
+          "butadiene",
+          "ethane",
+          "ethene",
+          "furan",
+          "imidazole",
+          "isobutane",
+          "naphthalene",
+          "phenol",
+          "pyridine",
+          "trans-acrolein",
+          "uracil"
+        ],
+        "k_mean_hartree_per_bohr2": 0.07601731618363683,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.07244908608455615,
+        "q0_mean_native_units": 1.3745511893389555,
+        "q0_sd_between_molecules_native_units": 0.3782018010298542
+      },
+      "STRETCH:C:H": {
+        "primitive_count": 75,
+        "molecule_count": 17,
+        "molecules": [
+          "acetic_acid",
+          "acetylene",
+          "benzene",
+          "butadiene",
+          "ethane",
+          "ethene",
+          "formaldehyde",
+          "formamide",
+          "furan",
+          "imidazole",
+          "isobutane",
+          "methane",
+          "naphthalene",
+          "phenol",
+          "pyridine",
+          "trans-acrolein",
+          "uracil"
+        ],
+        "k_mean_hartree_per_bohr2": 0.1710513205722577,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.02655072558740088,
+        "q0_mean_native_units": 1.122645867936772,
+        "q0_sd_between_molecules_native_units": 0.011279283386583985
+      },
+      "STRETCH:C:N": {
+        "primitive_count": 11,
+        "molecule_count": 4,
+        "molecules": [
+          "formamide",
+          "imidazole",
+          "pyridine",
+          "uracil"
+        ],
+        "k_mean_hartree_per_bohr2": 0.12458650356411474,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.030965169333034056,
+        "q0_mean_native_units": 1.5884225803851935,
+        "q0_sd_between_molecules_native_units": 0.13033067855753827
+      },
+      "STRETCH:C:O": {
+        "primitive_count": 10,
+        "molecule_count": 7,
+        "molecules": [
+          "acetic_acid",
+          "formaldehyde",
+          "formamide",
+          "furan",
+          "phenol",
+          "trans-acrolein",
+          "uracil"
+        ],
+        "k_mean_hartree_per_bohr2": 0.13957249123669693,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.027736734815116505,
+        "q0_mean_native_units": 1.5065459537585824,
+        "q0_sd_between_molecules_native_units": 0.12457081290088304
+      },
+      "STRETCH:H:N": {
+        "primitive_count": 8,
+        "molecule_count": 4,
+        "molecules": [
+          "ammonia",
+          "formamide",
+          "imidazole",
+          "uracil"
+        ],
+        "k_mean_hartree_per_bohr2": 0.18232960341038895,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.02535013866598757,
+        "q0_mean_native_units": 1.0102646874290573,
+        "q0_sd_between_molecules_native_units": 0.003821195190474399
+      },
+      "STRETCH:H:O": {
+        "primitive_count": 4,
+        "molecule_count": 3,
+        "molecules": [
+          "acetic_acid",
+          "phenol",
+          "water"
+        ],
+        "k_mean_hartree_per_bohr2": 0.28548188114998246,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.011839547982611677,
+        "q0_mean_native_units": 0.9765438519392884,
+        "q0_sd_between_molecules_native_units": 0.005594386047122509
+      },
+      "TORSION:C:C:C:C": {
+        "primitive_count": 1,
+        "molecule_count": 1,
+        "molecules": [
+          "butadiene"
+        ],
+        "k_mean_hartree_per_bohr2": 0.0020047842979206945,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": -2.484187413497168e-14,
+        "q0_sd_between_molecules_native_units": 0.0
+      },
+      "TORSION:C:C:C:H": {
+        "primitive_count": 6,
+        "molecule_count": 3,
+        "molecules": [
+          "butadiene",
+          "isobutane",
+          "trans-acrolein"
+        ],
+        "k_mean_hartree_per_bohr2": -0.003277953688904444,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0074739249403822025,
+        "q0_mean_native_units": 0.23226936382034938,
+        "q0_sd_between_molecules_native_units": 0.40230233917853025
+      },
+      "TORSION:C:C:C:O": {
+        "primitive_count": 1,
+        "molecule_count": 1,
+        "molecules": [
+          "trans-acrolein"
+        ],
+        "k_mean_hartree_per_bohr2": 0.0001316441749126508,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": 5.968582995482002e-13,
+        "q0_sd_between_molecules_native_units": 0.0
+      },
+      "TORSION:C:C:H:H": {
+        "primitive_count": 2,
+        "molecule_count": 2,
+        "molecules": [
+          "ethane",
+          "ethene"
+        ],
+        "k_mean_hartree_per_bohr2": 0.002909474590052783,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.003564934701670922,
+        "q0_mean_native_units": -1.1442015277164188,
+        "q0_sd_between_molecules_native_units": 1.6181453185845855
+      },
+      "TORSION:C:C:H:O": {
+        "primitive_count": 2,
+        "molecule_count": 2,
+        "molecules": [
+          "acetic_acid",
+          "phenol"
+        ],
+        "k_mean_hartree_per_bohr2": 0.001806334968518055,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0016522848991700177,
+        "q0_mean_native_units": -9.90730180460172e-14,
+        "q0_sd_between_molecules_native_units": 7.424386097428981e-14
+      },
+      "TORSION:C:H:N:O": {
+        "primitive_count": 1,
+        "molecule_count": 1,
+        "molecules": [
+          "formamide"
+        ],
+        "k_mean_hartree_per_bohr2": 0.0007779377126674222,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": -1.74797292182187e-13,
+        "q0_sd_between_molecules_native_units": 0.0
+      },
+      "TORSION:C:H:O:O": {
+        "primitive_count": 1,
+        "molecule_count": 1,
+        "molecules": [
+          "acetic_acid"
+        ],
+        "k_mean_hartree_per_bohr2": 0.0011134948747817017,
+        "k_sd_between_molecules_hartree_per_bohr2": 0.0,
+        "q0_mean_native_units": 9.265960824816013e-15,
+        "q0_sd_between_molecules_native_units": 0.0
+      }
+    }
+  },
+  "scope_note": "The external LCB26 saccharin case is excluded because the stored fit-data campaign restricted the fitted residual set to H/C/N/O; naphthalene is the one available external H/C/N/O harmonic case."
+}

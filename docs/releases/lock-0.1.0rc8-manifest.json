@@ -1,0 +1,1024 @@
+{
+  "schema": "matrix.lock.release_candidate.v1",
+  "release_candidate": "LOCK 0.1.0rc8",
+  "release_date": "2026-10-16",
+  "source_branch": "feature/lock-rovib-v01",
+  "artifact_tree_sha256": "77c8d6fe5136e312dac8523885e88294de29c795c9385df35ee496feca6ca877",
+  "qualification": {
+    "belgi_2mf": {
+      "line_count": 17894,
+      "maximum_J": 70,
+      "LOCK_minus_BELGI_rms_MHz": 0.00046756085113383946,
+      "published_frequency_resolution_MHz": 0.0005,
+      "rank": 21,
+      "parameter_count": 21
+    },
+    "ch3sh_ram36": {
+      "frequency_count": 23310,
+      "component_count": 27279,
+      "maximum_J": 61,
+      "validation_rms_MHz": 0.11663501644456266,
+      "rank": 124,
+      "parameter_count": 124
+    },
+    "gates": {
+      "belgi_complete_line_count": true,
+      "belgi_reaches_J70": true,
+      "belgi_full_rank": true,
+      "belgi_within_printed_resolution": true,
+      "ch3sh_complete_frequency_count": true,
+      "ch3sh_full_rank": true,
+      "ch3sh_holdout_below_0_35_MHz": true,
+      "scientific_suite_v4": true
+    },
+    "passed": true
+  },
+  "build_contract": {
+    "package": "matrix-rovib==0.1.0rc8",
+    "python": ">=3.11",
+    "native_extension": "matrix_rovib._lock_native",
+    "compiler_language": "C++17",
+    "wheel_must_contain_native_extension": true,
+    "ci_operating_systems": [
+      "ubuntu-latest",
+      "macos-14"
+    ]
+  },
+  "artifacts": [
+    {
+      "path": ".github/workflows/lock.yml",
+      "bytes": 10829,
+      "sha256": "332a46aa2b87ce4985a95606fe3d7a87a268e44bc9b4277d68debf0ae872500b"
+    },
+    {
+      "path": "docs/manuals/LOCK_USER_GUIDE.md",
+      "bytes": 75311,
+      "sha256": "fdc7c4daabc2125fc34dbd45ddfa38657a5b30edaf537128740f2f7fbce9a83a"
+    },
+    {
+      "path": "docs/papers/lock_jcp/lock_jcp_draft.tex",
+      "bytes": 106419,
+      "sha256": "a8d042035fed4c21626d19745f50abf9d93c38d270177f24ff05ab9294e0c784"
+    },
+    {
+      "path": "docs/papers/lock_jcp/lock_jcp_supporting_information.tex",
+      "bytes": 33613,
+      "sha256": "dd3bbc6729c5ddbc8e8635a7b669ba71ebbcbc2f475fe5f3ce11dc386d09d9a1"
+    },
+    {
+      "path": "docs/reports/LOCK_RELEASE_CANDIDATE_20261016.md",
+      "bytes": 4116,
+      "sha256": "b66138999708e76dcdacdec3830ace285a788ddbd9de1e9d7f2ad374760dfdfe"
+    },
+    {
+      "path": "docs/reports/lock_belgi_2mf_unregularized_convergence_20261016.checkpoint.json",
+      "bytes": 4456,
+      "sha256": "b3fb2b6ef869560a1b20a3affbcdc6f056f25de473fc22746b6b83981a0680ba"
+    },
+    {
+      "path": "docs/reports/lock_belgi_2mf_unregularized_convergence_20261016.json.gz",
+      "bytes": 942926,
+      "sha256": "115b9d104c7a187d9b8d1c52ea55d96b6e37f6efdecb6037c2b2cafe9c7a7f17"
+    },
+    {
+      "path": "docs/reports/lock_confined_metric_benchmark_linux_20261018.json",
+      "bytes": 593,
+      "sha256": "0b4dee860596c35e48b89d0f3fcabbd1b437a328f4e8147ff6e6b606fb629649"
+    },
+    {
+      "path": "docs/reports/lock_confined_metric_benchmark_macos_20261018.json",
+      "bytes": 594,
+      "sha256": "b49c0a7763514c9a33c1e5e4c966fdcc3e4cb534689f42179ad1082410e0ff41"
+    },
+    {
+      "path": "docs/reports/lock_cross_internal_rotor_20261015.json",
+      "bytes": 4227,
+      "sha256": "5c6a1346c0b5244494a721830398ded11943c1c07a1586bedfb0ae20ca20fbba"
+    },
+    {
+      "path": "docs/reports/lock_cross_rigid_20261015.json",
+      "bytes": 1329,
+      "sha256": "e6ed25c98e467b0035879f4388911e180f544d3e13cba22813d260152f78fe58"
+    },
+    {
+      "path": "docs/reports/lock_fad_multidimensional_qualification_20261018.json",
+      "bytes": 1938,
+      "sha256": "2338f5540d16762dc9b7188c132236bdda6b8c9bae37e2b30c0ff1aa20b91736"
+    },
+    {
+      "path": "docs/reports/lock_literature_regimes_20261015.json",
+      "bytes": 4853,
+      "sha256": "c60a6d862297a452d7778624cc10ab3b28175216bc1d1ff42f9a04614311f809"
+    },
+    {
+      "path": "docs/reports/lock_multi_lam_response_20261018.json",
+      "bytes": 1552,
+      "sha256": "61d63999e2b822e6fb4488fd6b850ead6c8a2bd711c5afa18e4db5148b7f6920"
+    },
+    {
+      "path": "docs/reports/lock_predictive_uncertainty_qualification_20261018.json",
+      "bytes": 1570,
+      "sha256": "af31f01e01de937adae8457c5cab7a875002ef29eb50b7cfe006c707d1fc33bd"
+    },
+    {
+      "path": "docs/reports/lock_reference_scope_qualification_20261018.json",
+      "bytes": 8783,
+      "sha256": "86bea09455481349bdbcb51519e29237f20e89a359584cd55c7deb437fdaa133"
+    },
+    {
+      "path": "docs/reports/lock_scientific_qualification_suite4_20261016.json",
+      "bytes": 7582,
+      "sha256": "af293c040c499df26c212e1e298a14373e8695f8abe8f1b97c2571041127fa4c"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.acetone_qm_blind_validation.v1.json",
+      "bytes": 670,
+      "sha256": "3a88bcf85e136ec55352f8c1741787856b70058e89d4bc8033f8e95829b71434"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.artifact_chain.v1.json",
+      "bytes": 1150,
+      "sha256": "819b530e2683a479a93229cc4425923ac1a88879beb30a436acc9b397a719971"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.artifacts.v1.json",
+      "bytes": 5373,
+      "sha256": "3894e3efbeb672c137e4aed01c228d8bbccf791c1d62fc9c1a024a58bbf29e87"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.belgi_refit_report.v1.json",
+      "bytes": 935,
+      "sha256": "828fdbfb6ffd348c05d0793aad05c93ae42f1d01d9bcc60318d2929704cd7703"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.belgi_reproduction_report.v1.json",
+      "bytes": 875,
+      "sha256": "49e64d9bc8042e527165155264fd59be9666d349f4e682358c353e98cd0038c3"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.benchmark_suite.v1.json",
+      "bytes": 666,
+      "sha256": "f6750f54f5f529935e0a444c656e6673d58da216fe6a3b15948be7b9702f5f94"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.body_frame_transport.v1.json",
+      "bytes": 884,
+      "sha256": "b641ba382a22a14230e2e745c05ea35c2ffd52a40e833b57e270fef7e86266bb"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.calpgm_aggregate_map.v1.json",
+      "bytes": 1462,
+      "sha256": "71980da93c08d1bc7c91bb0e1d9eeef171e7b85e294a46d745a0e229594c756c"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.calpgm_fit_result.v1.json",
+      "bytes": 673,
+      "sha256": "b78e88e851b1996508b142c7ecad57304183ef095d47e559d1fa830b3467c848"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.calpgm_general_qualification.v1.json",
+      "bytes": 2584,
+      "sha256": "e88be59594d20b2a2041c809a316ade1fdf12c30f3c1cb8ff2742bb2e98b885c"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.calpgm_model.v1.json",
+      "bytes": 513,
+      "sha256": "8f85f5dc05bec5d7bcc69fbfceef240b7f0a7e8714d8b432b11f483905096a0c"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.calpgm_native_catalog.v1.json",
+      "bytes": 1460,
+      "sha256": "a57574daaa51e441f018f16169d5e1630495bf2e7cec686f58dfd2ac86a24423"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.calpgm_native_fit.v1.json",
+      "bytes": 3216,
+      "sha256": "e680a2e848e3e0ffd24a6d15f7271408d568582bff6226e03fb6d3058fee7f47"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.calpgm_native_fit_checkpoint.v1.json",
+      "bytes": 554,
+      "sha256": "0fd915266d5b06480ae3498df9deca804172a1cd03aecb216fecab7b0b273541"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.calpgm_native_fit_result.v1.json",
+      "bytes": 2383,
+      "sha256": "127eb1ac418e84731f8b3e4c10984b355f3149b97003afecda8f896162a2e087"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.calpgm_native_result.v1.json",
+      "bytes": 1669,
+      "sha256": "cc1a79f853ff722d14f01f9dcd4ce32630723a6139a6da1c77ed00bf83afe387"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.calpgm_operator_inventory.v1.json",
+      "bytes": 1539,
+      "sha256": "468e785411c63aa19c60615f8264f751d085ff599c378fc74973693404643be7"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.calpgm_runtime_benchmark.v1.json",
+      "bytes": 876,
+      "sha256": "ee9f6e10028be2dc611b996de949bf437da1aa0f0c46dea7f7ffdb80f4108406"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.ch3sh_ram36_2019_import.v1.json",
+      "bytes": 672,
+      "sha256": "80a15eccbbffc6903fc82da4205aaf2391d2c849659e8afa6f953a6bf5b621f3"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.ch3sh_ram36_fixed_parameter.v1.json",
+      "bytes": 668,
+      "sha256": "701d37e7c7bb0db0c9a7b63da448a1c73e8ac5838aa58330efd61c2b2ad42b3b"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.ch3sh_ram36_parameters.v1.json",
+      "bytes": 676,
+      "sha256": "4259964ec994b86aade0bd4f3767b6a416f73764c13aa5466713953e7daec8b2"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.ch3sh_ram36_performance.v1.json",
+      "bytes": 550,
+      "sha256": "1b31ab4ccfec0ede9aa0872104355e84b461145a3207195e4230e951b2735dda"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.ch3sh_ram36_published_refit.v1.json",
+      "bytes": 775,
+      "sha256": "1208eaf2e7e668bd3ba1dfc114a92f84f458534ed6e7731314ed54b3efa043a2"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.contracted_rovib_model.v1.json",
+      "bytes": 2100,
+      "sha256": "6edb15ea4ef388447e98f52cef18931d6a2d6e8326d07ea466f1093d88b1223c"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.contracted_rovib_result.v1.json",
+      "bytes": 849,
+      "sha256": "4c22b62a9158467ddaa88f5db476861af66c408d22b736e529fdfaf84e635b44"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.deterministic_checkpoint.v1.json",
+      "bytes": 685,
+      "sha256": "b2583fd3824029fa4580d62e816134eb40a64ba7c7acf215349b0da4a517eebf"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.dme_cdms_catalog_audit.v1.json",
+      "bytes": 1419,
+      "sha256": "4dfe712b7c088788c362ee1b82295d2aaafdfc62a87d8fd07a774b0519b111a0"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.dme_g36_observations.v1.json",
+      "bytes": 1312,
+      "sha256": "0d5a264fe69c9ad82972e9d976e31430e11ad326ade466c01e33528eec5a1bac"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.effective_fit.v1.json",
+      "bytes": 1959,
+      "sha256": "229bb555628acf85fdf24c2b3950d9590f8da926fbce281356e27f34c55533cc"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.effective_fit_result.v1.json",
+      "bytes": 956,
+      "sha256": "70936261159ab56d9e57f3aa88e75f58300e3b8e0078b41d1c6e21891125502e"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.external_calpgm_sources.v1.json",
+      "bytes": 973,
+      "sha256": "eca2f98f80f72a620c148c2d46509b7bff7a8666a55531344f3292dfe6d9f38e"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.external_field_model.v1.json",
+      "bytes": 1287,
+      "sha256": "648b1362fd7a4f2420346f5acbde3825f74b79c9a898d1a130ce186b2f70385a"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.external_field_result.v1.json",
+      "bytes": 941,
+      "sha256": "023e1861024194e97e29ef8bb2335b3c4cab8bb272887bec566390962e0eb680"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.fit_validation_suite.v1.json",
+      "bytes": 665,
+      "sha256": "c4827954a4777bf2510b037dc7539ed78932cfefa6bf575ba126e05a22bbcff5"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.global_spectral_fit.v1.json",
+      "bytes": 1635,
+      "sha256": "b827b24697176850cb15dca4a065121b58bd62631cfab8cac234687f546db36c"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.global_spectral_fit_result.v1.json",
+      "bytes": 747,
+      "sha256": "e4dc300f862325afd59f1c04a3025e2647e08a4e2a79e23ac494c0a33085604b"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.lam_rotation_result.v1.json",
+      "bytes": 2382,
+      "sha256": "9ea9280069b81d07d4beac34070659a332a1cfc8eef2f73f4b006345980855bf"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.lam_rotation_surface.v2.json",
+      "bytes": 2413,
+      "sha256": "cd3fb5f8218747d86ff5ee8e89407cdb6b891a2fad614a606d184d859e2c914b"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.lam_rotation_surface.v3.json",
+      "bytes": 2917,
+      "sha256": "7b15d44c02baeb840d2f6ec037897c740b68479db5814b356be3b3bdd059fb5f"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.lam_rotation_surface.v4.json",
+      "bytes": 5039,
+      "sha256": "14a6c20fc48701728b78748fa2df0850b77ced02b42f4d75457338f2618a472b"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.lam_rotation_surface.v5.json",
+      "bytes": 6298,
+      "sha256": "4c11e3825e6eb46e2611874f9880c68248ab91f0e42436b459c1dc526bc8cf8e"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.lam_spectral_fit.v1.json",
+      "bytes": 5240,
+      "sha256": "29776bda69cc12d824d4bec013635b630d50b43f328757fb8eb53c166f45b989"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.lam_spectral_fit_result.v1.json",
+      "bytes": 1794,
+      "sha256": "d4032d403284f74398c8a7c59a9b4b959fece4b0863da0ec015636a3e1ed350a"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.lines.v1.json",
+      "bytes": 1444,
+      "sha256": "2e09a269340cb638369ffd8ddf5703feaa7fb8ee7b39139281278ec437e971f0"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.literature_validation.v1.json",
+      "bytes": 2899,
+      "sha256": "ecdbd1c56429c3a05e0f405cef0b320c702e270fbacabfdc5f3124d231cbb9bf"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.literature_validation_result.v1.json",
+      "bytes": 1973,
+      "sha256": "ebda207fe03d2101ce6ce06f21b1442c526bf6288282e2022deeef535d2cbe36"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.malonaldehyde_end_to_end.v1.json",
+      "bytes": 691,
+      "sha256": "b11096b4018d22be3a591ddeb11e3324b98376588b5658ccedcb39d257e26322"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.methylamine_jpl_intake.v1.json",
+      "bytes": 1287,
+      "sha256": "a3a114cfc84e4fbda62e39a3e467190bace817d8a38ccadb2c65fe068c21ffac"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.model_selection.v1.json",
+      "bytes": 577,
+      "sha256": "fad0af72aa1f671265d5890ffb14e703ee7cf74251ae9ad01db687d23dd66ea8"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.molecular_symmetry_group.v1.json",
+      "bytes": 1734,
+      "sha256": "7758734575d302e2686d5d6753620f4986d1e2c261c8d0f10a8ce0fc8fb0c791"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.morpheus_handoff.v1.json",
+      "bytes": 1395,
+      "sha256": "05f8890fe3f760600181d2e0f3e046d30e76e20c5b3ce3c74f98d67ca66a0ce1"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.morpheus_handoff_request.v1.json",
+      "bytes": 1787,
+      "sha256": "9fbcaa903a7e2106e16df9b42bfc38caf6a7a8da12826d1822ffe33801eee5c4"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.multi_lam_spin_qualification.v1.json",
+      "bytes": 806,
+      "sha256": "a622b35050ccbc959b9cb84bf571d03f11708d3c86e8e9c6b64f070aab96a860"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.native_parity.v1.json",
+      "bytes": 690,
+      "sha256": "0dcf02ec6c48c0f9011baefbf9a088757e501869ccea9afd004b7f5f149b129f"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.noncollinear_field_result.v1.json",
+      "bytes": 738,
+      "sha256": "5b451e2bb4cbacedeada5f1a82952d08d28b4624485aa28711aa10fb95ba2cea"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.operator_manifest.v1.json",
+      "bytes": 5387,
+      "sha256": "e412dc3c059c58814b257f1bff5f088341f410b6f2fba93cafdbf8253150e521"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.operator_manifest_audit.v1.json",
+      "bytes": 1941,
+      "sha256": "c7e6cc50c64e479fd274c67fe958943605eb9838f2b7d23d5131566e1a97b1c0"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.performance_profile.v1.json",
+      "bytes": 734,
+      "sha256": "97f878da76b80d565cb1a64bd9b7c457d222c9328eca651947a7922e2f2fa563"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.predictive_catalog.v1.json",
+      "bytes": 2924,
+      "sha256": "94108ea7c773102205d78790d9fb05abf8588b0d45c7f137c613f419aed394dc"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.production_engine_qualification.v1.json",
+      "bytes": 787,
+      "sha256": "98235fc609c943da833f7958c65c42d986dac55b93c133de325fbf0e97204ad2"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.qm_seed.v1.json",
+      "bytes": 1556,
+      "sha256": "0f6b53f3cbaeeff7e2807c1f5b8e6ebe05d2d3ef3d5b02ca21a4d64e2dc0ce4a"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.qm_seeded_refinement.v1.json",
+      "bytes": 537,
+      "sha256": "1d8ed728eaaf3a1295244e1e290d30cdcd0b74f6e37141c7f6456db968a9df49"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.ram36_fit_checkpoint.v1.json",
+      "bytes": 1240,
+      "sha256": "d10aad969bc86e81a80d9dd1a11f76f94bb883fc7e5ce6176ee24fdbc0a77066"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.ram36_fit_result.v1.json",
+      "bytes": 971,
+      "sha256": "2b03821148fa937ab58a5b195d28d0d0226625eece03cad00f5cf0aa3935c12d"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.ram36_fit_validation.v1.json",
+      "bytes": 582,
+      "sha256": "2db9c92c649c0ddabe883a98e0a5651afff8ddf83d204b4558e32081907c8508"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.ram36_operator_parameter.v1.json",
+      "bytes": 1186,
+      "sha256": "9f7793ae32ff1955a8e71c3d9e1b9d1b7faea5cefff9f9af213bf68cdb53f9ed"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.ram36_operator_registry_validation.v1.json",
+      "bytes": 1070,
+      "sha256": "d06033ee59e510948cef4d15a7098e30bdb846082dcb2043df3e110f1e49e8eb"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.ram36_operator_term.v1.json",
+      "bytes": 917,
+      "sha256": "72d44847ccab92b9456161427a8aac106603d85b6ffa8e03aab0db9e51346004"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.ram_k_differential_audit.v1.json",
+      "bytes": 911,
+      "sha256": "a216a76d6ec271768b3d4d94a73f3d7187751e80de746747eb7efb575f9db341"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.ram_k_fit_checkpoint.v1.json",
+      "bytes": 1021,
+      "sha256": "c4936ee2992a6e02c896fc2c89e0c2dff324a82748ecda9825d923080a0304bf"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.ram_k_global_fit.v1.json",
+      "bytes": 844,
+      "sha256": "46cb27ee6798349ff9271ac4d210e46c6194d1348edf5bce5dae1741edd95fe9"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.ram_k_high_j_diagnostic.v1.json",
+      "bytes": 513,
+      "sha256": "2c4700d4025fc4ecf12243db3b00ee8edf406ae80c8a990cf3546965a5c9cbe7"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.ram_k_operator_tomography.v1.json",
+      "bytes": 988,
+      "sha256": "949910f848652d911f2df1dea930b49cf5b354cd87cd19262ea707bd36acf266"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.ram_k_performance.v1.json",
+      "bytes": 581,
+      "sha256": "33411971417487550be246c49c251553e9c275980e4828c4cbe81394c39a49bb"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.ram_k_reference_validation.v1.json",
+      "bytes": 815,
+      "sha256": "315a6f0ddcbafbe406a96d9c13959df0000e7944bb4eeec08a65cbd6ae987f06"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.ram_one_top.v1.json",
+      "bytes": 1332,
+      "sha256": "df7d7d8528a389f8fbe65b728c76ee550b492f1d59c0160ed93124bab2ca7afc"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.real_case_profile.v1.json",
+      "bytes": 567,
+      "sha256": "d76439f461c3fb966d579a0be5f5782de74e7ae89eee2dd6cbb273fd447cbcd1"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.reference_scope_qualification.v1.json",
+      "bytes": 1179,
+      "sha256": "ffae4d966889c162a55a5513ca98fc6e3b576c1b5cff299fc82bee68d0f79079"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.release_candidate.v1.json",
+      "bytes": 1828,
+      "sha256": "5cafc29ffaeeae24874eea3367ac23d675c1f48d4155e9848c738a8b56b53001"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.rovibronic_model.v1.json",
+      "bytes": 2283,
+      "sha256": "30f541a9da4ef4fb2eb13c2e035e42fcb554b55c65cac773db0b6ddc59b1ee0c"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.rovibronic_result.v1.json",
+      "bytes": 972,
+      "sha256": "292b02e6f60eb61af1f3d3b55bc8dc7072cebfe889b24ed454ce30e454aff12a"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.scientific_qualification_suite.v3.json",
+      "bytes": 702,
+      "sha256": "b5e0dd73c224fa43892d4e238450d5304ce20bd689accdc81fbf2e76166564ec"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.scientific_qualification_suite.v4.json",
+      "bytes": 1040,
+      "sha256": "2a0cedfb33066a1f5cd4bc620b75a6fad10591a0e0488fa56c2d25b6a647334f"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.spectral_fit.v1.json",
+      "bytes": 3807,
+      "sha256": "a3c859d20b48cf916bff7202e60d1e68554ea99c852ad53b8d964b4a8de95c98"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.spectral_fit_result.v1.json",
+      "bytes": 1161,
+      "sha256": "72558eaacebe6ca4ad35d753a49fe42e78460ff196b0f3530b3ffd341e3b9f92"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.spin_hyperfine.v1.json",
+      "bytes": 2829,
+      "sha256": "9295d5ea922a1237710d4e4f6f80edb0a4dee1b4353d09f645afc66b98ae6e22"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.spin_hyperfine_result.v1.json",
+      "bytes": 4956,
+      "sha256": "2b2ae71aaf077ad49c82b42a7561c2dc18ca15bc99e3f9f4ee031f14b4ecf316"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.unified_result.v1.json",
+      "bytes": 823,
+      "sha256": "ec8d74404b017c165bb20189e9c6fb487f8f3e535654599551a5943cdbe71b35"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.variational_rovibronic.v1.json",
+      "bytes": 543,
+      "sha256": "67106edd15781f5d63a0d8099e58b612e471b96ddef36b8b84a8f49bcbe4940d"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.variational_rovibronic_result.v1.json",
+      "bytes": 1618,
+      "sha256": "fe7a1489f2836cdfaa996ce99da47cef4c7fc11dc827f1d4caf371a8eda84407"
+    },
+    {
+      "path": "docs/schemas/matrix.lock.workflow.v1.json",
+      "bytes": 3304,
+      "sha256": "b2bb4b6d840270a5b3bfc70fc5239341e39f819e50db634132bae3c8a5700f24"
+    },
+    {
+      "path": "examples/lock/belgi_2mf_global/belgi_s1.json",
+      "bytes": 1665,
+      "sha256": "55accaeb3d86c2c9fdd5be92fcb3fae69a82756c1a194bc5264cd004ebdb6e4f"
+    },
+    {
+      "path": "examples/lock/belgi_2mf_global/lines.csv.gz",
+      "bytes": 268873,
+      "sha256": "0ed9ded6ec34f929adcad9a52c5be6e0051121efb9b6597a8be52ed527274421"
+    },
+    {
+      "path": "examples/lock/ch3sh_ram36_2019/fixed_parameter_refined_report.json",
+      "bytes": 4350,
+      "sha256": "f186f60bd18fd5f532e4d0f72ef80a5f2317da7ed8e91f4bb42bce106b46d2f9"
+    },
+    {
+      "path": "examples/lock/ch3sh_ram36_2019/published_refit_report.json",
+      "bytes": 1770281,
+      "sha256": "5af7a3d15ff9f867f3ab14e1e9c95d9c717965282b9ebdae70a853a75f08dccb"
+    },
+    {
+      "path": "examples/lock/ch3sh_ram36_2019/source_manifest.json",
+      "bytes": 1244,
+      "sha256": "7a8b3dc300f8675936aa8f4b162e24c0749eb6fc65276c29ec6823001e625df8"
+    },
+    {
+      "path": "examples/lock/dme_g36_2009/import_report.json",
+      "bytes": 1721,
+      "sha256": "1a2140eb4cbafc55ae91ffd5fa7fdd3ef227d1fa86f483732f403a859d3cc7ea"
+    },
+    {
+      "path": "examples/lock/dme_g36_2009/observations.csv.gz",
+      "bytes": 113965,
+      "sha256": "ef89fd4b06626c137c219fa4c5c89b0ef89ff1622858b0c6b5db938f067a7544"
+    },
+    {
+      "path": "packages/matrix-cli/src/matrix_cli/commands/spectroscopy.py",
+      "bytes": 97167,
+      "sha256": "074af7867a118bf19923d88f4087e4dfe4d5be957208c5d970781c1c7b841a4e"
+    },
+    {
+      "path": "packages/matrix-cli/src/matrix_cli/parsers/spectroscopy.py",
+      "bytes": 52051,
+      "sha256": "ef52cf19c21ce93883d454ce888244c1d289247d5e910bb2c115345ce3871cbe"
+    },
+    {
+      "path": "packages/matrix-gui/src/matrix_gui/actions.py",
+      "bytes": 109096,
+      "sha256": "07d6f608019ea31d7a8152d95552132fc68a87b3cd03bcc5706e58fdc4142ddf"
+    },
+    {
+      "path": "packages/matrix-gui/src/matrix_gui/keymaker_tool_runner.py",
+      "bytes": 25000,
+      "sha256": "31efd9f72d7c1750e35a40240c4ffaef93be3a9eb5fc604ec8082de630e7c0fb"
+    },
+    {
+      "path": "packages/matrix-gui/src/matrix_gui/windows.py",
+      "bytes": 175369,
+      "sha256": "1453153c14ef5954e8281d65bf456a076beaf90ed5db457120b62acbfce67593"
+    },
+    {
+      "path": "packages/matrix-rovib/pyproject.toml",
+      "bytes": 916,
+      "sha256": "747d2cc18ba1a4bc67063a11cfaa47129d17128af8ff01a8792d36f9315a6d8d"
+    },
+    {
+      "path": "packages/matrix-rovib/setup.py",
+      "bytes": 594,
+      "sha256": "b5ba840c6e5bd1f46d00f25af614d3e32d71f1fe938452646379e4b041349141"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/__init__.py",
+      "bytes": 61073,
+      "sha256": "30728033b8725e43e8fffc62da6233d42ecf70a8c5938d6ccb25bc033d43af6c"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/_lock_native.cpp",
+      "bytes": 49264,
+      "sha256": "04f2f5ceb5107d65d10ef3c93cefd3c5cf4d9d8c8c7457c984cee909a3c4995a"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/adaptive_solver.py",
+      "bytes": 18362,
+      "sha256": "c177ee468cc92b17fa054c794672a8f3a416fd9c3abcec5945897e5650c6fa6a"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/api.py",
+      "bytes": 4449,
+      "sha256": "b1ce6177de6e078fc18938acef940b89e0bed31a0871dbd20ea894654272cc43"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/artifact_chain.py",
+      "bytes": 6408,
+      "sha256": "726a42f58f9de91c721344fcd686d301bbde866639ab05679cbbe8c5397a31c3"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/benchmark.py",
+      "bytes": 3593,
+      "sha256": "f3cf6ac23e9c18bcb1d3f26062036c49df4b0b8de8173b0b67a8dfc84e51c199"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/body_frame.py",
+      "bytes": 3639,
+      "sha256": "b738661ea0631f6c43fffb0545a8d0b0aab70c160d36bc0863703092ba93760c"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/calpgm_adapter.py",
+      "bytes": 50558,
+      "sha256": "a13cecd5fbdfd0fc994c1c0d507734292f5bf645ef42bce635689cb2e3efde0c"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/calpgm_coupled.py",
+      "bytes": 54140,
+      "sha256": "60c3b4db169ac6322789dac2702e007d929531bd30bc42ff8d2bb96e33606dfd"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/calpgm_directional.py",
+      "bytes": 29181,
+      "sha256": "a96752a06128d7e62da765d99ecd26a6706c534aaa91ce314d3a0843beb80edd"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/calpgm_native.py",
+      "bytes": 33598,
+      "sha256": "e8a84c2fb4349f04a97071b6b6e3909316a1210740e1a96af55b4f0a138b2628"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/calpgm_project.py",
+      "bytes": 11500,
+      "sha256": "da2c6db5f0374947b31259fa28e6df1ebdb5a6364e66dd191bf97c5fdc309a5c"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/calpgm_runtime.py",
+      "bytes": 62140,
+      "sha256": "df0b6f5acc5c55a2327245797adccf0e3d667aecb2dbc185a36eaae83959f21f"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/checkpoint.py",
+      "bytes": 3419,
+      "sha256": "6dde78280bef84b353e3c567bcba7f49a821d03555a7d65fe78ca3972e14f1c1"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/contracted_rovib.py",
+      "bytes": 13649,
+      "sha256": "64fb397fbbd700137401df05524ba6ffd5c86e47f34612feadf1f1d5dfa2cca6"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/contracts.py",
+      "bytes": 23504,
+      "sha256": "08d0a9c93c6c6700866a15a9fb0aa953127a9a95f7725920ffa44646b19da342"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/conversions.py",
+      "bytes": 2720,
+      "sha256": "4a3a5ee21910a5e2c2fa8e66e5c397b4a82c488ed1cd8c97cbe0ecb355805523"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/coriolis.py",
+      "bytes": 5273,
+      "sha256": "ad2d94a2d82eeef6e6eac31d60476b56f8529f9cb0cad94b34701096345a06cf"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/dos.py",
+      "bytes": 16558,
+      "sha256": "8657d50059eb5423ed2de33bae36726239908df368a053611454695a68a71598"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/effective_fit.py",
+      "bytes": 12504,
+      "sha256": "d1b71ec5dbd4a4fbc572e9a3377df3ab6d248099179eaefc6c9c6a9bcde5bf99"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/external_fields.py",
+      "bytes": 32445,
+      "sha256": "8c0c42b609150dd226a62c85901338eecda39052c6a34d14fd41bfa1a772bb83"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/external_payload.py",
+      "bytes": 7517,
+      "sha256": "570f03ef97f4670361877a0a823d1e9add54280e379cfa54ac97b2104807354d"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/g36_symmetry.py",
+      "bytes": 19786,
+      "sha256": "e67cd09284ed84f2c018230ac1ef614fe0c1718e54f3490b7a39369f8143e72d"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/global_fit.py",
+      "bytes": 17355,
+      "sha256": "416cb2370ea3ee934d10604771d725eb21cb1a7e574b704a041ca2cf6f6df369"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/isotopic_cubic.py",
+      "bytes": 26774,
+      "sha256": "f6222b7ddf9318ee5b39fab5c574b1fc4d21e0ba3b3130fe4ec220b027c2bba0"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/lam_assignment.py",
+      "bytes": 6011,
+      "sha256": "5f93abbc66c7c9c6f6eac22bb29ab243c830a5b45cb047ee567722400fd66efe"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/lam_fit.py",
+      "bytes": 54271,
+      "sha256": "7866752f0d38f4a126e37a5bcbd15fa7035af35e2c3489c61b626a920f1326f4"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/lam_rotation.py",
+      "bytes": 86963,
+      "sha256": "d01f3c200092ff88d76c36f0dac95de6b04001451b920947cca1cd43f18426a6"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/local_channel_dvr.py",
+      "bytes": 36026,
+      "sha256": "cac1944e80653d061520edbf0c567cca7119f4b8d84050a61872c8c5a0490f75"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/local_channel_fit.py",
+      "bytes": 55291,
+      "sha256": "47cb7b41e6e6e0a7a601c7a533d5dc3b3b552b736b6d75883615235eddc265b9"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/lock_contracted.py",
+      "bytes": 4584,
+      "sha256": "43a62ad51f71fe60c2292bd870b159b13e43574ddc14a105d4379fb02747df01"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/lock_handoff.py",
+      "bytes": 13516,
+      "sha256": "c54227561252a4684eaf6e6c8fbc95bebb0126f21dae97469a8c5192cce85109"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/lock_input.py",
+      "bytes": 602,
+      "sha256": "f4149cd76feef8ecdfbabddefca37ee0a3125035b802aa80736281b7798f5fa6"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/lock_workflow.py",
+      "bytes": 9626,
+      "sha256": "8ebfab853d127e4884089d28fecf12ef5e0abffcf39219952000a4c31cdcbf7d"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/model_selection.py",
+      "bytes": 16771,
+      "sha256": "12bee5b35654dd1221d5d976fe2f59b323b4a80c1ec1886aeb57a45097e10070"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/molecular_symmetry.py",
+      "bytes": 15404,
+      "sha256": "cf2eec1a0c0ad9abdfd114f9d86eeda4e6500a5efb87c24dd2a4ae6c6adba9a6"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/morpheus_handoff.py",
+      "bytes": 9408,
+      "sha256": "5e60f66e4e25a3416ce4c68930bfb9da52b66d20dbe16f1929463385d511f675"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/multi_lam.py",
+      "bytes": 20262,
+      "sha256": "e023c693458c6dc4ac81e68b8ffff263b64749a40fc19d32b492706319455745"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/native_rotor.py",
+      "bytes": 19937,
+      "sha256": "46201b3c3c7266d29f0633a1af4e3c0ff5879901eccb6c18652ffc82ee1d0487"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/operator_engine.py",
+      "bytes": 20413,
+      "sha256": "4cc9de0be5fd925cc6a217be02d5ce3ec90b39dac87db97f8d3396d99cccdf1b"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/operator_manifest.py",
+      "bytes": 22564,
+      "sha256": "e115b3356e22dab973b432e74085e7062830bc36f59d5d8436a4946fb1b25601"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/oracle_lock_symmetry.py",
+      "bytes": 20950,
+      "sha256": "53339a3c1f6e9f9b9595f8cef42e60b193e6dddd680a446c6e63f0f78106ead4"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/pi2_rotation.py",
+      "bytes": 5364,
+      "sha256": "ea051a501d721e6f4bd9e961162d58280e1dacea841af5d24e4ff49941216037"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/pi_symmetry.py",
+      "bytes": 10119,
+      "sha256": "90b81dbd7c3436dab4fd1e5df9c937e652491b4da5d7ddf36b076860a7b6375b"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/predictive_catalog.py",
+      "bytes": 10548,
+      "sha256": "b600c62a46de7a01631885be7367a155e1aeaf18576eb5a4aca6502546ed556d"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/profiling.py",
+      "bytes": 3943,
+      "sha256": "e79b609cd2232cb454975c05d0c29a5c5bb0e1a36a38282662fb2758cb271961"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/qcent.py",
+      "bytes": 12651,
+      "sha256": "4f475e39f93f3dd07084ff55d88eeaea851dba1704678ad1c55234f97752086b"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/qm_parameter_graph.py",
+      "bytes": 7833,
+      "sha256": "3015b46e96400ea7fe022c05f1580513e15bc43018b10b7818a1155495e76f39"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/qm_seeded.py",
+      "bytes": 9299,
+      "sha256": "c0ab1fc3ed10330136500b15eb444b0862faa76c86ff4d1e2f662c47fe0acdfb"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/ram.py",
+      "bytes": 45758,
+      "sha256": "d9595fdaa2a3a0430cb676e2ba1c34fa7a68f841e8ea50cedf5f97763374a41a"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/ram36_fit.py",
+      "bytes": 22233,
+      "sha256": "48a62c0b2a498b8865302d22478a8e79f640395af42a2a6bd44915a7d50e5906"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/ram36_operators.py",
+      "bytes": 11367,
+      "sha256": "39b2599a3d3211bdf67250bab6c0fc9b9cf8ffcb9a5839d949ce51ae212dad8e"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/resource_planner.py",
+      "bytes": 6344,
+      "sha256": "09e8ea16ac96ee54e4cfe84ab9c578d020390dd42abc39ad1b04b832e7483e62"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/rotational_pipeline.py",
+      "bytes": 7416,
+      "sha256": "a9cd251b4e2e01d65aa3f1a154005e51b072e30a906270cc506521b1b5521490"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/rotspec.py",
+      "bytes": 5341,
+      "sha256": "f43b26532c92356d36a81e8c6e8e22b8a8903a10ac5274b99e89e9f28828495e"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/rovibrational_symmetry.py",
+      "bytes": 10152,
+      "sha256": "6bef3defd5d0ddb14591ae12b22210c9f88f89abe049221ffd8cf43a5f0a0839"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/rovibronic.py",
+      "bytes": 18805,
+      "sha256": "e66435247f8d9f00ea86a409b1888e23b6891672c65176b557e73d4c384e68bd"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/spectral_fit.py",
+      "bytes": 51931,
+      "sha256": "1ea48bd5a2492fe4cdb9aa75bb9f811bbfabdf9a4d4bf1621c4ed0e2fc234e3d"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/spectral_io.py",
+      "bytes": 12761,
+      "sha256": "e4fea171248baf2aaf4054b11a375e8297a31f26199ee33597cd0ad2d121bc9c"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/spin_hyperfine.py",
+      "bytes": 114762,
+      "sha256": "ba42130ccfde90d93e51db2c3bd2217557620427d3804d0ad0b43cc89aed8bf1"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/staged_project.py",
+      "bytes": 8904,
+      "sha256": "750e698ce7e81d01c0b7884b2adda83d65bbc999d80b03009bfc24c41dc20397"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/studio_contract.py",
+      "bytes": 3775,
+      "sha256": "d758a29fa0ee800c6844b7d29c078a069de4c0ae38b11d8cb7dfb8f73128f7d2"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/summary.py",
+      "bytes": 1898,
+      "sha256": "b3372a8b24d8a35a14be26d5df5369fe17b888903e0b7527aea7a294c25ad58a"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/tunneling_coordinates.py",
+      "bytes": 24281,
+      "sha256": "cfbf4e5a397b49e69548a677b80b14e0b6720c9fd8e8bfe08358a6578ea434cd"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/uncertainty.py",
+      "bytes": 14988,
+      "sha256": "0e2aee46a59b40023a292126f14f025d32232d6d421dd5eba79146e49771fb93"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/unified_lock.py",
+      "bytes": 6005,
+      "sha256": "6b0d854b376cf4d0a80cb1f240aa0b87668e73b3f24a7bb24ce0b4f07ec4e731"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/variational_rovibronic.py",
+      "bytes": 36340,
+      "sha256": "6071408698c8535c084a6147012aa9b0622251278e55a717f68489374fd5112a"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/vendor/__init__.py",
+      "bytes": 57,
+      "sha256": "2a60421910cdce6677abfc15ae3b94372bfc766e660d59ee6c63cf7f24f00ba5"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/vendor/wmsrot_engine.py",
+      "bytes": 141363,
+      "sha256": "32aadb5e16d3fced8fa50bec1feebfd848b741632aff9c7bc91f41e8b8d1c6d7"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/vibin.py",
+      "bytes": 13317,
+      "sha256": "d970689d96ee99887464e0ef1fcb4694cbca9e598855d312689facb9302b63bc"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/vibspec.py",
+      "bytes": 34381,
+      "sha256": "81437f30b0e674ebb3b43a1423dc258bac87e7459bfc643c056f52c272588a0a"
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/wmsrot.py",
+      "bytes": 21478,
+      "sha256": "3bde4b7243c57b25719f4e5cc87f90363c5ab7dd3fdcc32a224f82ccb44f7915"
+    },
+    {
+      "path": "tools/validation/freeze_lock_release_candidate.py",
+      "bytes": 7583,
+      "sha256": "474e8d96609ab3de64d8835387fa5190af623ef71ac34e1cf1e773e2626ed32e"
+    }
+  ]
+}

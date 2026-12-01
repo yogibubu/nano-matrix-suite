@@ -1,0 +1,2364 @@
+{
+  "schema": "matrix.gfn2_zaff_gradient_only_transfer.v1",
+  "source_report": "docs/reports/localized_gfn2_lcb26_bond_fit_data_20261003.json",
+  "source_sha256": "b69b4c35b75a9c92cb5425ec80660a310615f427d933a7f2e16019962486517b",
+  "reference_geometry_assumption": "the LCB26 reference geometry is treated as stationary for the reference QM method; therefore the target correction gradient is -g_GFN2",
+  "data": {
+    "case_count": 334,
+    "train_count": 326,
+    "validation_count": 7,
+    "external_count": 1,
+    "training_sources": {
+      "train_geometry": 315,
+      "train": 11
+    }
+  },
+  "fit": {
+    "individual_molecule_fit": "minimum-norm projection of -g_GFN2 onto analytic bond and angle gradients for each reference geometry; only its primitive gradient parameters are fitted, no curvature or Hessian is inferred",
+    "transfer_model": "fit the Cartesian gradient field directly from all training geometries using local bond/angle gradient contributions; continuous interpolation descriptors include endpoint-element-specific synthons for stretches and element-specific central/endpoint synthons paired with each adjacent bond order for bends",
+    "limitations": [
+      "torsions and other coordinates are outside the bond/angle projection",
+      "gradient-only data cannot determine force constants or equilibrium coordinate displacements uniquely"
+    ]
+  },
+  "ridge_selection": {
+    "method": "5-fold cross-validation grouped by elemental formula within the training set; selected by mean Cartesian gradient RMS",
+    "selected_ridge": 0.003,
+    "grid": [
+      {
+        "ridge": 1e-06,
+        "fold_count": 5,
+        "mean_cartesian_gradient_rms_hartree_per_bohr": 0.00258766574318424,
+        "mean_relative_cartesian_gradient_error": 0.566689096695188
+      },
+      {
+        "ridge": 1e-05,
+        "fold_count": 5,
+        "mean_cartesian_gradient_rms_hartree_per_bohr": 0.0025664576538398792,
+        "mean_relative_cartesian_gradient_error": 0.5608017477056797
+      },
+      {
+        "ridge": 0.0001,
+        "fold_count": 5,
+        "mean_cartesian_gradient_rms_hartree_per_bohr": 0.0025656874906479455,
+        "mean_relative_cartesian_gradient_error": 0.5590717429706581
+      },
+      {
+        "ridge": 0.0003,
+        "fold_count": 5,
+        "mean_cartesian_gradient_rms_hartree_per_bohr": 0.0025597429573416034,
+        "mean_relative_cartesian_gradient_error": 0.5582822511512003
+      },
+      {
+        "ridge": 0.001,
+        "fold_count": 5,
+        "mean_cartesian_gradient_rms_hartree_per_bohr": 0.0025422682823975852,
+        "mean_relative_cartesian_gradient_error": 0.5568150382486788
+      },
+      {
+        "ridge": 0.003,
+        "fold_count": 5,
+        "mean_cartesian_gradient_rms_hartree_per_bohr": 0.0025364288707251594,
+        "mean_relative_cartesian_gradient_error": 0.5594504087703417
+      },
+      {
+        "ridge": 0.01,
+        "fold_count": 5,
+        "mean_cartesian_gradient_rms_hartree_per_bohr": 0.002561118600767611,
+        "mean_relative_cartesian_gradient_error": 0.5688823408770209
+      },
+      {
+        "ridge": 0.1,
+        "fold_count": 5,
+        "mean_cartesian_gradient_rms_hartree_per_bohr": 0.002665948042941329,
+        "mean_relative_cartesian_gradient_error": 0.5909440695052844
+      },
+      {
+        "ridge": 1.0,
+        "fold_count": 5,
+        "mean_cartesian_gradient_rms_hartree_per_bohr": 0.0029960315913195464,
+        "mean_relative_cartesian_gradient_error": 0.6594297251666809
+      },
+      {
+        "ridge": 10.0,
+        "fold_count": 5,
+        "mean_cartesian_gradient_rms_hartree_per_bohr": 0.0035294909453694053,
+        "mean_relative_cartesian_gradient_error": 0.7998123721626763
+      }
+    ]
+  },
+  "uncorrected_gfn2": {
+    "validation": {
+      "summary": {
+        "count": 7,
+        "mean_cartesian_gradient_rms_hartree_per_bohr": 0.00457849563721207,
+        "mean_cartesian_gradient_max_hartree_per_bohr": 0.014171533854630918,
+        "mean_relative_cartesian_gradient_error": 1.0,
+        "median_cartesian_gradient_rms_hartree_per_bohr": 0.004902168032538514,
+        "median_cartesian_gradient_max_hartree_per_bohr": 0.015737684816673286,
+        "median_relative_cartesian_gradient_error": 1.0
+      },
+      "cases": [
+        {
+          "id": "LCB26:harmonic:trans-acrolein",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.006429569110177714,
+          "cartesian_gradient_max_hartree_per_bohr": 0.0166946902728993,
+          "relative_cartesian_gradient_error": 1.0
+        },
+        {
+          "id": "LCB26:harmonic:butadiene",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.004109657343652029,
+          "cartesian_gradient_max_hartree_per_bohr": 0.009840860740488372,
+          "relative_cartesian_gradient_error": 1.0
+        },
+        {
+          "id": "LCB26:harmonic:imidazole",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.006326054244793417,
+          "cartesian_gradient_max_hartree_per_bohr": 0.02352700133181282,
+          "relative_cartesian_gradient_error": 1.0
+        },
+        {
+          "id": "LCB26:harmonic:pyridine",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.004902168032538514,
+          "cartesian_gradient_max_hartree_per_bohr": 0.020351291761952384,
+          "relative_cartesian_gradient_error": 1.0
+        },
+        {
+          "id": "LCB26:harmonic:uracil",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.005163196595036953,
+          "cartesian_gradient_max_hartree_per_bohr": 0.015737684816673286,
+          "relative_cartesian_gradient_error": 1.0
+        },
+        {
+          "id": "LCB26:harmonic:phenol",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.002880664905016743,
+          "cartesian_gradient_max_hartree_per_bohr": 0.008277918999277045,
+          "relative_cartesian_gradient_error": 1.0
+        },
+        {
+          "id": "LCB26:harmonic:isobutane",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.0022381592292691184,
+          "cartesian_gradient_max_hartree_per_bohr": 0.004771289059313219,
+          "relative_cartesian_gradient_error": 1.0
+        }
+      ]
+    },
+    "external_validation": {
+      "summary": {
+        "count": 1,
+        "mean_cartesian_gradient_rms_hartree_per_bohr": 0.0029286490086289515,
+        "mean_cartesian_gradient_max_hartree_per_bohr": 0.006477775151458927,
+        "mean_relative_cartesian_gradient_error": 1.0,
+        "median_cartesian_gradient_rms_hartree_per_bohr": 0.0029286490086289515,
+        "median_cartesian_gradient_max_hartree_per_bohr": 0.006477775151458927,
+        "median_relative_cartesian_gradient_error": 1.0
+      },
+      "cases": [
+        {
+          "id": "LCB26:harmonic:naphthalene",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.0029286490086289515,
+          "cartesian_gradient_max_hartree_per_bohr": 0.006477775151458927,
+          "relative_cartesian_gradient_error": 1.0
+        }
+      ]
+    }
+  },
+  "bond_angle_projection": {
+    "train": {
+      "summary": {
+        "count": 326,
+        "mean_cartesian_gradient_rms_hartree_per_bohr": 4.123314464774672e-05,
+        "mean_cartesian_gradient_max_hartree_per_bohr": 0.00017451696677628253,
+        "mean_relative_cartesian_gradient_error": 0.010149201452858246,
+        "median_cartesian_gradient_rms_hartree_per_bohr": 1.834816601177887e-09,
+        "median_cartesian_gradient_max_hartree_per_bohr": 4.5929730422590576e-09,
+        "median_relative_cartesian_gradient_error": 4.736208813063245e-07
+      },
+      "cases": [
+        {
+          "id": "LCB26:index:Hormones:hormone_androsterone_a1_3_c10_a",
+          "cartesian_gradient_rms_hartree_per_bohr": 4.7924699994767395e-05,
+          "cartesian_gradient_max_hartree_per_bohr": 0.00043537119184839756,
+          "relative_cartesian_gradient_error": 0.016260576838367118
+        },
+        {
+          "id": "LCB26:index:Hormones:hormone_androsterone_a1_3_c10_gm",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.7689115176262848e-05,
+          "cartesian_gradient_max_hartree_per_bohr": 0.0001187526345930095,
+          "relative_cartesian_gradient_error": 0.006002025384674088
+        },
+        {
+          "id": "LCB26:index:Hormones:hormone_androsterone_a1_3_c10_gp",
+          "cartesian_gradient_rms_hartree_per_bohr": 4.69604365564928e-05,
+          "cartesian_gradient_max_hartree_per_bohr": 0.0005000428560531048,
+          "relative_cartesian_gradient_error": 0.015914546614793322
+        },
+        {
+          "id": "LCB26:index:Hormones:hormone_androsterone_a1_4_h5_a",
+          "cartesian_gradient_rms_hartree_per_bohr": 6.099961183054656e-05,
+          "cartesian_gradient_max_hartree_per_bohr": 0.0006765989216784942,
+          "relative_cartesian_gradient_error": 0.022582458613057802
+        },
+        {
+          "id": "LCB26:index:Hormones:hormone_beta_estradiol_cis_a",
+          "cartesian_gradient_rms_hartree_per_bohr": 8.951761055790575e-05,
+          "cartesian_gradient_max_hartree_per_bohr": 0.0007058046026966341,
+          "relative_cartesian_gradient_error": 0.033500003574127656
+        },
+        {
+          "id": "LCB26:index:Hormones:hormone_beta_estradiol_cis_gm",
+          "cartesian_gradient_rms_hartree_per_bohr": 6.922936113803012e-05,
+          "cartesian_gradient_max_hartree_per_bohr": 0.0004884533680378207,
+          "relative_cartesian_gradient_error": 0.026595551988580966
+        },
+        {
+          "id": "LCB26:index:Hormones:hormone_beta_estradiol_cis_gp",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.00011174934155781926,
+          "cartesian_gradient_max_hartree_per_bohr": 0.0009192341963209575,
+          "relative_cartesian_gradient_error": 0.04331409825286492
+        },
+        {
+          "id": "LCB26:index:Hormones:hormone_beta_estradiol_trans_a",
+          "cartesian_gradient_rms_hartree_per_bohr": 8.896315015434234e-05,
+          "cartesian_gradient_max_hartree_per_bohr": 0.0007241388167474951,
+          "relative_cartesian_gradient_error": 0.03321788609075022
+        },
+        {
+          "id": "LCB26:index:Hormones:hormone_beta_estradiol_trans_gm",
+          "cartesian_gradient_rms_hartree_per_bohr": 6.885364555996902e-05,
+          "cartesian_gradient_max_hartree_per_bohr": 0.00047541691619028216,
+          "relative_cartesian_gradient_error": 0.026389526348100552
+        },
+        {
+          "id": "LCB26:index:Hormones:hormone_beta_estradiol_trans_gp",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.000110978377436367,
+          "cartesian_gradient_max_hartree_per_bohr": 0.0009166118362252761,
+          "relative_cartesian_gradient_error": 0.04288302977759127
+        },
+        {
+          "id": "LCB26:index:Hormones:hormone_estriol_cis_a_gp",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.0001310210462192185,
+          "cartesian_gradient_max_hartree_per_bohr": 0.0009467859031350924,
+          "relative_cartesian_gradient_error": 0.046016490783829446
+        },
+        {
+          "id": "LCB26:index:Hormones:hormone_estriol_cis_gm_gp",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.0001010593188392863,
+          "cartesian_gradient_max_hartree_per_bohr": 0.0008396860289424133,
+          "relative_cartesian_gradient_error": 0.03505065972566157
+        },
+        {
+          "id": "LCB26:index:Hormones:hormone_estriol_cis_gp_a",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.0001662782029424093,
+          "cartesian_gradient_max_hartree_per_bohr": 0.0012723047887853826,
+          "relative_cartesian_gradient_error": 0.05826095903151885
+        },
+        {
+          "id": "LCB26:index:Hormones:hormone_estriol_cis_gp_gm",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.00010759397812451596,
+          "cartesian_gradient_max_hartree_per_bohr": 0.0007098558756803062,
+          "relative_cartesian_gradient_error": 0.03671587209302873
+        },
+        {
+          "id": "LCB26:index:Hormones:hormone_estriol_trans_a_gp",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.000131842074033584,
+          "cartesian_gradient_max_hartree_per_bohr": 0.0009400963692871812,
+          "relative_cartesian_gradient_error": 0.04622186083686762
+        },
+        {
+          "id": "LCB26:index:Hormones:hormone_estriol_trans_gm_gp",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.00010160125351134042,
+          "cartesian_gradient_max_hartree_per_bohr": 0.0008574140716275021,
+          "relative_cartesian_gradient_error": 0.03516930922034083
+        },
+        {
+          "id": "LCB26:index:Hormones:hormone_estriol_trans_gp_a",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.00016545212486384397,
+          "cartesian_gradient_max_hartree_per_bohr": 0.0012682489795971487,
+          "relative_cartesian_gradient_error": 0.057804483340445405
+        },
+        {
+          "id": "LCB26:index:Hormones:hormone_estriol_trans_gp_gm",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.0001067536144000999,
+          "cartesian_gradient_max_hartree_per_bohr": 0.0007070144603214792,
+          "relative_cartesian_gradient_error": 0.03635271698349732
+        },
+        {
+          "id": "LCB26:index:Hormones:hormone_estrone_cis",
+          "cartesian_gradient_rms_hartree_per_bohr": 4.955429236859572e-06,
+          "cartesian_gradient_max_hartree_per_bohr": 4.923182179422897e-05,
+          "relative_cartesian_gradient_error": 0.0019232099373616598
+        },
+        {
+          "id": "LCB26:index:Hormones:hormone_estrone_trans",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.6215148746773646e-06,
+          "cartesian_gradient_max_hartree_per_bohr": 1.529369204170128e-05,
+          "relative_cartesian_gradient_error": 0.0006279033374791549
+        },
+        {
+          "id": "LCB26:index:Hormones:hormone_testosterone_t1_h2_minus_a",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.000102227443466548,
+          "cartesian_gradient_max_hartree_per_bohr": 0.0007230872731586828,
+          "relative_cartesian_gradient_error": 0.03661204679097304
+        },
+        {
+          "id": "LCB26:index:Hormones:hormone_testosterone_t1_h2_minus_gm",
+          "cartesian_gradient_rms_hartree_per_bohr": 8.040520985990754e-05,
+          "cartesian_gradient_max_hartree_per_bohr": 0.000459148204709944,
+          "relative_cartesian_gradient_error": 0.02944353913400824
+        },
+        {
+          "id": "LCB26:index:Hormones:hormone_testosterone_t1_h2_minus_gp",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.00011542825306039562,
+          "cartesian_gradient_max_hartree_per_bohr": 0.0009659803354707302,
+          "relative_cartesian_gradient_error": 0.042489709322841414
+        },
+        {
+          "id": "LCB26:index:Hormones:hormone_testosterone_t1_h2_plus_gp",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.00010597289375069308,
+          "cartesian_gradient_max_hartree_per_bohr": 0.001027535434537327,
+          "relative_cartesian_gradient_error": 0.03918876111027645
+        },
+        {
+          "id": "LCB26:index:L1_AMINO_ACIDS:LCB26:L1:aspartic_acid_I",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.00019109956090735476,
+          "cartesian_gradient_max_hartree_per_bohr": 0.0005807836928772058,
+          "relative_cartesian_gradient_error": 0.04492553987757967
+        },
+        {
+          "id": "LCB26:index:L1_AMINO_ACIDS:LCB26:L1:aspartic_acid_II",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.00020418133122443875,
+          "cartesian_gradient_max_hartree_per_bohr": 0.0005181388473117533,
+          "relative_cartesian_gradient_error": 0.046075892210319394
+        },
+        {
+          "id": "LCB26:index:L1_AMINO_ACIDS:LCB26:L1:tyrosine_I",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.00011567365172911069,
+          "cartesian_gradient_max_hartree_per_bohr": 0.00047765926573965756,
+          "relative_cartesian_gradient_error": 0.036716097240136435
+        },
+        {
+          "id": "LCB26:index:L1_AMINO_ACIDS:LCB26:L1:tyrosine_II",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.00010939307572422407,
+          "cartesian_gradient_max_hartree_per_bohr": 0.0004705416568238518,
+          "relative_cartesian_gradient_error": 0.03395568386373752
+        },
+        {
+          "id": "LCB26:index:L1-Aminoacids:alada_C5",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.0001035011023516349,
+          "cartesian_gradient_max_hartree_per_bohr": 0.00035016957382778043,
+          "relative_cartesian_gradient_error": 0.02512403775288426
+        },
+        {
+          "id": "LCB26:index:L1-Aminoacids:alada_C7",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.0001747082765427377,
+          "cartesian_gradient_max_hartree_per_bohr": 0.0006706509403955757,
+          "relative_cartesian_gradient_error": 0.042918634509251825
+        },
+        {
+          "id": "LCB26:index:L1-Aminoacids:glyda_C5",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.0891172044959485e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 2.6533063533827964e-09,
+          "relative_cartesian_gradient_error": 2.4819194216768426e-07
+        },
+        {
+          "id": "LCB26:index:L1-Aminoacids:glyda_C7",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.0001865888377432588,
+          "cartesian_gradient_max_hartree_per_bohr": 0.0007968788780291503,
+          "relative_cartesian_gradient_error": 0.04180621301897577
+        },
+        {
+          "id": "LCB26:index:L1-Aminoacids:tyrosine_DA_C5",
+          "cartesian_gradient_rms_hartree_per_bohr": 9.877358237723008e-05,
+          "cartesian_gradient_max_hartree_per_bohr": 0.0004830166329478294,
+          "relative_cartesian_gradient_error": 0.02190025971405842
+        },
+        {
+          "id": "LCB26:index:L1-Aminoacids:tyrosine_DA_C7",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.0001326406901292257,
+          "cartesian_gradient_max_hartree_per_bohr": 0.0008233015796445843,
+          "relative_cartesian_gradient_error": 0.030477822838904198
+        },
+        {
+          "id": "LCB26:index:L2:LCB26:L2:ac-gly-nh2-c5",
+          "cartesian_gradient_rms_hartree_per_bohr": 9.95325407692821e-10,
+          "cartesian_gradient_max_hartree_per_bohr": 2.6862848626291527e-09,
+          "relative_cartesian_gradient_error": 2.5577139033739443e-07
+        },
+        {
+          "id": "LCB26:index:L2:LCB26:L2:ac-gly-nh2-c7",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.0004814435699722047,
+          "cartesian_gradient_max_hartree_per_bohr": 0.001974796422367214,
+          "relative_cartesian_gradient_error": 0.12378660095068458
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:1-azabicyclo_2.2.2_octane",
+          "cartesian_gradient_rms_hartree_per_bohr": 9.767892658486383e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 2.4152832542030482e-08,
+          "relative_cartesian_gradient_error": 2.0204146262559218e-06
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:1-ethinylcyclobutene",
+          "cartesian_gradient_rms_hartree_per_bohr": 3.1415529748644746e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 8.732685249403238e-09,
+          "relative_cartesian_gradient_error": 9.359398942988245e-07
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:1-ethynylbicyclo_1.1.1_pentane",
+          "cartesian_gradient_rms_hartree_per_bohr": 6.86656644274664e-11,
+          "cartesian_gradient_max_hartree_per_bohr": 3.3281231523429016e-10,
+          "relative_cartesian_gradient_error": 1.7017240947564445e-08
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:1-ethynylprismane",
+          "cartesian_gradient_rms_hartree_per_bohr": 2.870234382567792e-10,
+          "cartesian_gradient_max_hartree_per_bohr": 7.414166424898894e-10,
+          "relative_cartesian_gradient_error": 5.9057817334173e-08
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:1-ethynyltricyclo_2.2.0.0_hexane",
+          "cartesian_gradient_rms_hartree_per_bohr": 9.840545950600463e-10,
+          "cartesian_gradient_max_hartree_per_bohr": 2.6835936797406368e-09,
+          "relative_cartesian_gradient_error": 2.170086627248471e-07
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:1-methylbicyclo_1.1.1_pentane",
+          "cartesian_gradient_rms_hartree_per_bohr": 4.01330530813762e-15,
+          "cartesian_gradient_max_hartree_per_bohr": 1.0429967083521638e-14,
+          "relative_cartesian_gradient_error": 1.1358768198405463e-12
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:1-methylbicyclo_2.1.0_pentane",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.6442585816766566e-06,
+          "cartesian_gradient_max_hartree_per_bohr": 5.917390520892626e-06,
+          "relative_cartesian_gradient_error": 0.0006048996969436686
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:1-methyltricyclo_3.2.0.0_hept-3-ene",
+          "cartesian_gradient_rms_hartree_per_bohr": 2.1200530451432033e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 4.919309888137976e-09,
+          "relative_cartesian_gradient_error": 5.12560534827464e-07
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:1.1.1_propellane",
+          "cartesian_gradient_rms_hartree_per_bohr": 3.001359487780177e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 8.989656381423553e-17,
+          "relative_cartesian_gradient_error": 8.040797525176481e-15
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:1H-1_2_4-triazole",
+          "cartesian_gradient_rms_hartree_per_bohr": 3.332985000501381e-16,
+          "cartesian_gradient_max_hartree_per_bohr": 7.147060721024445e-16,
+          "relative_cartesian_gradient_error": 3.7727076635372103e-14
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:1H-benzimidazole",
+          "cartesian_gradient_rms_hartree_per_bohr": 3.5019337074227628e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 9.12322303337279e-09,
+          "relative_cartesian_gradient_error": 7.591562135893679e-07
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:1H-quinolin-4-one",
+          "cartesian_gradient_rms_hartree_per_bohr": 5.433702040868736e-07,
+          "cartesian_gradient_max_hartree_per_bohr": 1.83209519223973e-06,
+          "relative_cartesian_gradient_error": 7.534035283227188e-05
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:1_1-diethynylcyclopropane",
+          "cartesian_gradient_rms_hartree_per_bohr": 3.524880549432475e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 1.0941280687265149e-16,
+          "relative_cartesian_gradient_error": 8.712679542671855e-15
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:1_1-dimethylcyclopropane",
+          "cartesian_gradient_rms_hartree_per_bohr": 2.5679114100608063e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 7.113412304107544e-17,
+          "relative_cartesian_gradient_error": 1.3706625940643206e-14
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:1_2-cyclobutadiene_anti",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.0014099718875780795,
+          "cartesian_gradient_max_hartree_per_bohr": 0.00470484102749049,
+          "relative_cartesian_gradient_error": 0.308908065051865
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:1_2-cyclobutadiene_syn",
+          "cartesian_gradient_rms_hartree_per_bohr": 2.545472985650241e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 5.4480808066954475e-09,
+          "relative_cartesian_gradient_error": 6.050231150307059e-07
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:1_2-hexadien-4-yne",
+          "cartesian_gradient_rms_hartree_per_bohr": 6.973541778909195e-11,
+          "cartesian_gradient_max_hartree_per_bohr": 1.4952596799622242e-10,
+          "relative_cartesian_gradient_error": 1.7300372603486804e-08
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:1_2_3-butatriene",
+          "cartesian_gradient_rms_hartree_per_bohr": 5.990185585175557e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 1.5014964217689874e-16,
+          "relative_cartesian_gradient_error": 1.3756935505310781e-14
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:1_2_3_5-hexatetraene_cis",
+          "cartesian_gradient_rms_hartree_per_bohr": 3.712244025231055e-10,
+          "cartesian_gradient_max_hartree_per_bohr": 8.250838263480775e-10,
+          "relative_cartesian_gradient_error": 9.5647682850448e-08
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:1_2_3_5-hexatetraene_trans",
+          "cartesian_gradient_rms_hartree_per_bohr": 2.5733441942044316e-10,
+          "cartesian_gradient_max_hartree_per_bohr": 6.324136834871819e-10,
+          "relative_cartesian_gradient_error": 6.832597660425573e-08
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:1_2_4-cyclohexatriene",
+          "cartesian_gradient_rms_hartree_per_bohr": 2.5372320605686552e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 5.496137445767241e-09,
+          "relative_cartesian_gradient_error": 4.6787100256105123e-07
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:1_2_4_5-hexatetraene_cis",
+          "cartesian_gradient_rms_hartree_per_bohr": 8.99314147057569e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 2.2315591215182895e-16,
+          "relative_cartesian_gradient_error": 1.7674209656856454e-14
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:1_2_4_5-hexatetraene_trans",
+          "cartesian_gradient_rms_hartree_per_bohr": 5.8278412299092065e-12,
+          "cartesian_gradient_max_hartree_per_bohr": 1.3633666813778547e-11,
+          "relative_cartesian_gradient_error": 1.0862301557909965e-09
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:1_3-butadiyne",
+          "cartesian_gradient_rms_hartree_per_bohr": 6.521329445406348e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 1.4459371644913173e-16,
+          "relative_cartesian_gradient_error": 1.8592556635063106e-14
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:1_3-dihydro-1_4-benzodiazepin-2-one",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.8369041138371141e-06,
+          "cartesian_gradient_max_hartree_per_bohr": 1.1815365750357472e-05,
+          "relative_cartesian_gradient_error": 0.000296962468164005
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:1_3-dioxolane",
+          "cartesian_gradient_rms_hartree_per_bohr": 4.053163055804395e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 1.116273733300574e-08,
+          "relative_cartesian_gradient_error": 1.288953552952434e-06
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:1_3-hexadiyne",
+          "cartesian_gradient_rms_hartree_per_bohr": 2.6599755984774322e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 8.403928241675074e-09,
+          "relative_cartesian_gradient_error": 1.0545452460100787e-06
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:1_3-oxazolidin-2-one",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.715646399232226e-08,
+          "cartesian_gradient_max_hartree_per_bohr": 4.6903201719652315e-08,
+          "relative_cartesian_gradient_error": 4.93567337755947e-06
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:1_3-oxazolidine",
+          "cartesian_gradient_rms_hartree_per_bohr": 6.75160699049547e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 1.3668638196122351e-08,
+          "relative_cartesian_gradient_error": 7.532646124809463e-07
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:1_3_4-oxadiazole",
+          "cartesian_gradient_rms_hartree_per_bohr": 7.960143774398542e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 2.508287356702495e-16,
+          "relative_cartesian_gradient_error": 7.800346526272859e-15
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:1_3_5-cycloheptatriene",
+          "cartesian_gradient_rms_hartree_per_bohr": 3.5470289318956975e-10,
+          "cartesian_gradient_max_hartree_per_bohr": 9.529807860810674e-10,
+          "relative_cartesian_gradient_error": 9.759563444911752e-08
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:1_3_5-hexatriyne",
+          "cartesian_gradient_rms_hartree_per_bohr": 8.970489380104802e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 2.615825899384041e-16,
+          "relative_cartesian_gradient_error": 1.852921870976491e-14
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:1_4-dioxane",
+          "cartesian_gradient_rms_hartree_per_bohr": 3.226047606425235e-10,
+          "cartesian_gradient_max_hartree_per_bohr": 5.806878216121913e-10,
+          "relative_cartesian_gradient_error": 1.1951070377415066e-07
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:1_4-hexadiyne",
+          "cartesian_gradient_rms_hartree_per_bohr": 3.755496974467926e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 1.0254037861867626e-08,
+          "relative_cartesian_gradient_error": 9.974925255311586e-07
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:1_4-pentadiyne",
+          "cartesian_gradient_rms_hartree_per_bohr": 9.059711169742402e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 3.4802893086866173e-16,
+          "relative_cartesian_gradient_error": 1.9322994808295333e-14
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:1_5-hexadiyne",
+          "cartesian_gradient_rms_hartree_per_bohr": 2.8008164362191223e-12,
+          "cartesian_gradient_max_hartree_per_bohr": 8.303117416709471e-12,
+          "relative_cartesian_gradient_error": 5.943436159116652e-10
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:2-Oxanone",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.1919731756527229e-08,
+          "cartesian_gradient_max_hartree_per_bohr": 2.3697033418054823e-08,
+          "relative_cartesian_gradient_error": 3.8702197723626825e-06
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:2-aminopyridine",
+          "cartesian_gradient_rms_hartree_per_bohr": 3.7984046846555966e-05,
+          "cartesian_gradient_max_hartree_per_bohr": 0.0001534948339408553,
+          "relative_cartesian_gradient_error": 0.010908923795849798
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:2-cyclohexen-1-one",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.4668001134092787e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 3.108592531390203e-09,
+          "relative_cartesian_gradient_error": 4.839778400947323e-07
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:2-ethynyltricyclo_2.2.0.0_hexane",
+          "cartesian_gradient_rms_hartree_per_bohr": 2.9901283822419933e-05,
+          "cartesian_gradient_max_hartree_per_bohr": 0.00014823059873434954,
+          "relative_cartesian_gradient_error": 0.007112110698035277
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:2-hydroxipiridine",
+          "cartesian_gradient_rms_hartree_per_bohr": 4.4735344217875913e-10,
+          "cartesian_gradient_max_hartree_per_bohr": 1.0489650714880228e-09,
+          "relative_cartesian_gradient_error": 1.2368463293376407e-07
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:2-imidazoline",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.8775835769634531e-06,
+          "cartesian_gradient_max_hartree_per_bohr": 7.037732536462252e-06,
+          "relative_cartesian_gradient_error": 0.0001732817040811592
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:2-methyl-1-propene",
+          "cartesian_gradient_rms_hartree_per_bohr": 5.3963039866651496e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 1.9408042759380632e-16,
+          "relative_cartesian_gradient_error": 1.7147383539850927e-14
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:2-nitrophenol",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.0993426353834095e-08,
+          "cartesian_gradient_max_hartree_per_bohr": 2.4788808276887675e-08,
+          "relative_cartesian_gradient_error": 2.2174510673536595e-06
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:2-pyridinone",
+          "cartesian_gradient_rms_hartree_per_bohr": 3.6144202926618687e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 8.2497792588173e-09,
+          "relative_cartesian_gradient_error": 1.1327295978092026e-06
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:2H-Pyran-2-one",
+          "cartesian_gradient_rms_hartree_per_bohr": 7.200889139301196e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 1.466977180464464e-08,
+          "relative_cartesian_gradient_error": 2.038537941703956e-06
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:2_3-dihydro-1H-1_2_4-triazole",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.137291506282456e-08,
+          "cartesian_gradient_max_hartree_per_bohr": 2.8643237903920593e-08,
+          "relative_cartesian_gradient_error": 1.6089419053195464e-06
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:2_3-dihydro-1H-indole",
+          "cartesian_gradient_rms_hartree_per_bohr": 5.006507412511999e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 1.1722843802023514e-08,
+          "relative_cartesian_gradient_error": 1.7031137564348116e-06
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:2_3-dihydro-1H-tetrazole",
+          "cartesian_gradient_rms_hartree_per_bohr": 2.1143399541353323e-08,
+          "cartesian_gradient_max_hartree_per_bohr": 4.110912858317243e-08,
+          "relative_cartesian_gradient_error": 1.6755238274107828e-06
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:2_3-dimethylbutane",
+          "cartesian_gradient_rms_hartree_per_bohr": 7.208416634214913e-05,
+          "cartesian_gradient_max_hartree_per_bohr": 0.00017907398847409898,
+          "relative_cartesian_gradient_error": 0.036629188745732205
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:2_3_4_5-tetrahydro-1H-1-benzazepine",
+          "cartesian_gradient_rms_hartree_per_bohr": 2.169131126484964e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 7.015008509898921e-09,
+          "relative_cartesian_gradient_error": 5.033274535275496e-07
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:2_3_4_5-tetrahydro-1H-3-benzazepine",
+          "cartesian_gradient_rms_hartree_per_bohr": 3.883163143274125e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 1.1742195132565837e-08,
+          "relative_cartesian_gradient_error": 9.336507880281712e-07
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:2_3_4_5_6_7-hexahydro-1H-purine__II_",
+          "cartesian_gradient_rms_hartree_per_bohr": 7.189537017695969e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 1.830451920180505e-08,
+          "relative_cartesian_gradient_error": 9.530945831176346e-07
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:2_3_4_5_6_7-hexahydro-1H-purine__I_",
+          "cartesian_gradient_rms_hartree_per_bohr": 5.3320195136466394e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 1.3562740681406782e-08,
+          "relative_cartesian_gradient_error": 7.31589214842018e-07
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:2_4-hexadiyne",
+          "cartesian_gradient_rms_hartree_per_bohr": 2.030449043159412e-10,
+          "cartesian_gradient_max_hartree_per_bohr": 6.714177561286693e-10,
+          "relative_cartesian_gradient_error": 9.319438120102735e-08
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:2_5H-furanone",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.740324857252112e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 4.465681816738856e-09,
+          "relative_cartesian_gradient_error": 5.690651775214046e-07
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:3-ethenylidenecyclobutene",
+          "cartesian_gradient_rms_hartree_per_bohr": 5.787144370399954e-10,
+          "cartesian_gradient_max_hartree_per_bohr": 1.1039884457997307e-09,
+          "relative_cartesian_gradient_error": 1.225080642903637e-07
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:3-methyl-1_4-pentadiyne",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.00013092371249263658,
+          "cartesian_gradient_max_hartree_per_bohr": 0.00037294472395804005,
+          "relative_cartesian_gradient_error": 0.029702729928161344
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:3-methyl-but-3-en-1-yne",
+          "cartesian_gradient_rms_hartree_per_bohr": 6.579821099524251e-10,
+          "cartesian_gradient_max_hartree_per_bohr": 1.938215342346325e-09,
+          "relative_cartesian_gradient_error": 1.8931043980465507e-07
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:3-methylen-1-penten-4-yne_gauche",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.00024025830733284554,
+          "cartesian_gradient_max_hartree_per_bohr": 0.0008953006846758973,
+          "relative_cartesian_gradient_error": 0.06485394916415803
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:3-methylenecyclobutene",
+          "cartesian_gradient_rms_hartree_per_bohr": 7.721185462960658e-10,
+          "cartesian_gradient_max_hartree_per_bohr": 1.8253836055540096e-09,
+          "relative_cartesian_gradient_error": 1.8130577085243411e-07
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:3E_hexa-1_3-dien-5-yne",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.738062117623248e-10,
+          "cartesian_gradient_max_hartree_per_bohr": 4.4420390803157073e-10,
+          "relative_cartesian_gradient_error": 5.00085352761542e-08
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:3_3-diethynylpenta-1_4-diyne",
+          "cartesian_gradient_rms_hartree_per_bohr": 5.138608554090122e-15,
+          "cartesian_gradient_max_hartree_per_bohr": 8.753414659778969e-15,
+          "relative_cartesian_gradient_error": 1.20137438628344e-12
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:3_3_4_4-tetramethylazetidin-2-one",
+          "cartesian_gradient_rms_hartree_per_bohr": 8.111761918846894e-10,
+          "cartesian_gradient_max_hartree_per_bohr": 2.0971481717001195e-09,
+          "relative_cartesian_gradient_error": 1.1916411987765381e-07
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:3_3p-bicyclopropenyl",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.9302304277589812e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 5.5325227381831065e-17,
+          "relative_cartesian_gradient_error": 5.275354223878007e-15
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:3_4-dimethylenecyclobut-1-ene",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.0014207584454176e-16,
+          "cartesian_gradient_max_hartree_per_bohr": 2.93421584915999e-16,
+          "relative_cartesian_gradient_error": 2.568210865989058e-14
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:3_radialene",
+          "cartesian_gradient_rms_hartree_per_bohr": 7.592586905832116e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 3.3770862888296356e-16,
+          "relative_cartesian_gradient_error": 1.4575547681219165e-14
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:4_5-dihydro-1H-imidazole",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.3180576585794722e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 3.3805615335053343e-09,
+          "relative_cartesian_gradient_error": 4.716320401401556e-07
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:5-ethynylbicyclo_2.1.0_pentane",
+          "cartesian_gradient_rms_hartree_per_bohr": 2.188906732036229e-10,
+          "cartesian_gradient_max_hartree_per_bohr": 7.207107870568774e-10,
+          "relative_cartesian_gradient_error": 5.1168253756006555e-08
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:6_11-dihydro-5H-benzo_b__1_benzazepine",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.8369041138371141e-06,
+          "cartesian_gradient_max_hartree_per_bohr": 1.1815365750357472e-05,
+          "relative_cartesian_gradient_error": 0.000296962468164005
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:MACRO",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.4594418292012045e-08,
+          "cartesian_gradient_max_hartree_per_bohr": 4.057489600209352e-08,
+          "relative_cartesian_gradient_error": 1.6439279908536935e-06
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:MVK",
+          "cartesian_gradient_rms_hartree_per_bohr": 5.497131886439569e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 1.350844180134439e-08,
+          "relative_cartesian_gradient_error": 7.192677470628892e-07
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:_5R_-1-azabicyclo_3.2.0_hept-2-en-7-one",
+          "cartesian_gradient_rms_hartree_per_bohr": 5.694217289448682e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 1.5760440621407495e-08,
+          "relative_cartesian_gradient_error": 6.424928898995117e-07
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:a_CH3",
+          "cartesian_gradient_rms_hartree_per_bohr": 9.311163149973272e-10,
+          "cartesian_gradient_max_hartree_per_bohr": 2.6784026420367812e-09,
+          "relative_cartesian_gradient_error": 8.319765296488164e-08
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:acenaphthene",
+          "cartesian_gradient_rms_hartree_per_bohr": 4.971241823076843e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 1.979636697860332e-16,
+          "relative_cartesian_gradient_error": 1.9419622098816572e-14
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:acenaphthylene",
+          "cartesian_gradient_rms_hartree_per_bohr": 4.7449764265738443e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 2.0773171154656384e-16,
+          "relative_cartesian_gradient_error": 1.3279692959110267e-14
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:acetic_acid",
+          "cartesian_gradient_rms_hartree_per_bohr": 5.23464713598888e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 1.2589958509751087e-08,
+          "relative_cartesian_gradient_error": 1.5438119788206345e-06
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:acetone",
+          "cartesian_gradient_rms_hartree_per_bohr": 2.9302148552295025e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 1.0499141464317523e-16,
+          "relative_cartesian_gradient_error": 8.901475057550462e-15
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:acetylbenzene",
+          "cartesian_gradient_rms_hartree_per_bohr": 8.579018025205961e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 4.0345483843851353e-16,
+          "relative_cartesian_gradient_error": 2.9314653599101335e-14
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:acetylene",
+          "cartesian_gradient_rms_hartree_per_bohr": 7.983415499895895e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 1.659633772130912e-16,
+          "relative_cartesian_gradient_error": 1.2413713251574883e-14
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:adenine",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.6627990916076792e-08,
+          "cartesian_gradient_max_hartree_per_bohr": 3.9314512586619346e-08,
+          "relative_cartesian_gradient_error": 2.514457944045555e-06
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:alanine_I",
+          "cartesian_gradient_rms_hartree_per_bohr": 7.014256896633991e-05,
+          "cartesian_gradient_max_hartree_per_bohr": 0.0002151806622275234,
+          "relative_cartesian_gradient_error": 0.02353958627535913
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:alanine_II",
+          "cartesian_gradient_rms_hartree_per_bohr": 9.825117263968207e-05,
+          "cartesian_gradient_max_hartree_per_bohr": 0.0002790640956964411,
+          "relative_cartesian_gradient_error": 0.029785532675161108
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:allene",
+          "cartesian_gradient_rms_hartree_per_bohr": 7.835385303254865e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 2.289003539472749e-16,
+          "relative_cartesian_gradient_error": 1.3592276122623645e-14
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:aminoacetonitrile",
+          "cartesian_gradient_rms_hartree_per_bohr": 4.3081041717948135e-10,
+          "cartesian_gradient_max_hartree_per_bohr": 1.2333051420398977e-09,
+          "relative_cartesian_gradient_error": 5.057476182893744e-08
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:ammonia",
+          "cartesian_gradient_rms_hartree_per_bohr": 6.101690797343351e-13,
+          "cartesian_gradient_max_hartree_per_bohr": 1.658965933376555e-12,
+          "relative_cartesian_gradient_error": 4.149860618812014e-10
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:anthracene",
+          "cartesian_gradient_rms_hartree_per_bohr": 5.2612192220949976e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 2.0978591382060342e-16,
+          "relative_cartesian_gradient_error": 2.060466992592882e-14
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:azepane",
+          "cartesian_gradient_rms_hartree_per_bohr": 3.554129944280655e-05,
+          "cartesian_gradient_max_hartree_per_bohr": 9.532124184770743e-05,
+          "relative_cartesian_gradient_error": 0.0120841759247588
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:aziridine",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.468967107976792e-10,
+          "cartesian_gradient_max_hartree_per_bohr": 3.6881818232743823e-10,
+          "relative_cartesian_gradient_error": 2.1517018829722584e-08
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:benzaldehyde",
+          "cartesian_gradient_rms_hartree_per_bohr": 6.218688944962314e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 1.4998387215352238e-08,
+          "relative_cartesian_gradient_error": 1.8261002022650138e-06
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:benzene",
+          "cartesian_gradient_rms_hartree_per_bohr": 4.2557025566548157e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 1.6615059114744188e-16,
+          "relative_cartesian_gradient_error": 1.6397849460428844e-14
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:benzo_b__1_5_benzoxazepine",
+          "cartesian_gradient_rms_hartree_per_bohr": 3.620194217681087e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 1.1257230019576063e-08,
+          "relative_cartesian_gradient_error": 5.163598781597095e-07
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:benzocyclopropene",
+          "cartesian_gradient_rms_hartree_per_bohr": 8.678570695082081e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 3.8650536914550753e-16,
+          "relative_cartesian_gradient_error": 1.1224956242291113e-14
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:benzoic_acid",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.4266498981630185e-08,
+          "cartesian_gradient_max_hartree_per_bohr": 3.69176513925068e-08,
+          "relative_cartesian_gradient_error": 4.54789461113377e-06
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:benzonitrile",
+          "cartesian_gradient_rms_hartree_per_bohr": 7.860813791777371e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 1.8907853909002548e-16,
+          "relative_cartesian_gradient_error": 1.294071221192847e-14
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:benzoquinone",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.7251212495509442e-15,
+          "cartesian_gradient_max_hartree_per_bohr": 3.817237992890099e-15,
+          "relative_cartesian_gradient_error": 4.635698352609463e-13
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:benzvalene",
+          "cartesian_gradient_rms_hartree_per_bohr": 3.5105144958521494e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 1.3834224961078252e-16,
+          "relative_cartesian_gradient_error": 9.594286064979986e-15
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:biphenyl",
+          "cartesian_gradient_rms_hartree_per_bohr": 2.5236811125343985e-05,
+          "cartesian_gradient_max_hartree_per_bohr": 5.943991144515806e-05,
+          "relative_cartesian_gradient_error": 0.010453170608586422
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:biphenylene",
+          "cartesian_gradient_rms_hartree_per_bohr": 6.369490861400342e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 2.4686117584473624e-16,
+          "relative_cartesian_gradient_error": 2.349626991656096e-14
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:butadiyne",
+          "cartesian_gradient_rms_hartree_per_bohr": 6.209253473176476e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 1.9182633247685373e-16,
+          "relative_cartesian_gradient_error": 1.7702816247507965e-14
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:carbon_dioxide",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.1025124399228212e-16,
+          "cartesian_gradient_max_hartree_per_bohr": 2.3385862590556575e-16,
+          "relative_cartesian_gradient_error": 6.3393478349930055e-15
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:cis-3-hexene-1_5-diyne",
+          "cartesian_gradient_rms_hartree_per_bohr": 5.016556167010035e-16,
+          "cartesian_gradient_max_hartree_per_bohr": 1.0512424264419451e-15,
+          "relative_cartesian_gradient_error": 1.228520091104082e-13
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:cis-formic_acid",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.8094028298841699e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 3.854769788091961e-09,
+          "relative_cartesian_gradient_error": 2.6837764435256344e-07
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:cis-hexatriene",
+          "cartesian_gradient_rms_hartree_per_bohr": 9.248280522671775e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 3.929224434486309e-16,
+          "relative_cartesian_gradient_error": 2.7949335953010326e-14
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:cis-methyl_formate",
+          "cartesian_gradient_rms_hartree_per_bohr": 6.886772500493584e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 1.541473109667956e-08,
+          "relative_cartesian_gradient_error": 1.525780185921474e-06
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:cis_1-vinylimidazole",
+          "cartesian_gradient_rms_hartree_per_bohr": 2.003100047806043e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 4.898282786758995e-09,
+          "relative_cartesian_gradient_error": 4.513589872261959e-07
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:cis_2-vinyl-1H-imidazole",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.01629162918226e-08,
+          "cartesian_gradient_max_hartree_per_bohr": 2.3214524726578728e-08,
+          "relative_cartesian_gradient_error": 2.3492804395028568e-06
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:cis_4-vinyl-1H-imidazole",
+          "cartesian_gradient_rms_hartree_per_bohr": 3.5024876132819676e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 9.162472357432741e-09,
+          "relative_cartesian_gradient_error": 7.732663014761829e-07
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:cis_5-vinyl-1H-imidazole",
+          "cartesian_gradient_rms_hartree_per_bohr": 3.970626524613148e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 9.02709592904942e-09,
+          "relative_cartesian_gradient_error": 8.769433358388466e-07
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:cis_acrylic_acid",
+          "cartesian_gradient_rms_hartree_per_bohr": 7.51116472716356e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 1.8412839210800447e-08,
+          "relative_cartesian_gradient_error": 1.8651247138658416e-06
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:cubane",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.615100402357697e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 4.2717565595928875e-17,
+          "relative_cartesian_gradient_error": 2.064163305448477e-15
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:cyclobutadiene",
+          "cartesian_gradient_rms_hartree_per_bohr": 4.7411475289368275e-15,
+          "cartesian_gradient_max_hartree_per_bohr": 7.657286263396124e-15,
+          "relative_cartesian_gradient_error": 6.723361896258034e-13
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:cyclobutane",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.9595169409448133e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 3.3914584177128546e-17,
+          "relative_cartesian_gradient_error": 6.796621588842238e-15
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:cyclohepta-1_3_5-triene",
+          "cartesian_gradient_rms_hartree_per_bohr": 3.5474167634435324e-10,
+          "cartesian_gradient_max_hartree_per_bohr": 9.530832113108234e-10,
+          "relative_cartesian_gradient_error": 9.761071374347908e-08
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:cycloheptane",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.7355658605688684e-10,
+          "cartesian_gradient_max_hartree_per_bohr": 4.2761053942533267e-10,
+          "relative_cartesian_gradient_error": 1.0028692680685575e-07
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:cyclohexane",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.9988686917495257e-12,
+          "cartesian_gradient_max_hartree_per_bohr": 5.412757264969259e-12,
+          "relative_cartesian_gradient_error": 1.0454714761885516e-09
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:cyclohexanone_oxide",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.00015120536661231008,
+          "cartesian_gradient_max_hartree_per_bohr": 0.0009235276577391018,
+          "relative_cartesian_gradient_error": 0.02165133072887703
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:cyclohexene",
+          "cartesian_gradient_rms_hartree_per_bohr": 2.6596484510917895e-10,
+          "cartesian_gradient_max_hartree_per_bohr": 6.922332934731351e-10,
+          "relative_cartesian_gradient_error": 8.188770435777853e-08
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:cyclopentadiene",
+          "cartesian_gradient_rms_hartree_per_bohr": 5.871383840646554e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 2.1574938242653468e-16,
+          "relative_cartesian_gradient_error": 1.5749569572760422e-14
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:cyclopentane_c2",
+          "cartesian_gradient_rms_hartree_per_bohr": 6.977448390042933e-11,
+          "cartesian_gradient_max_hartree_per_bohr": 1.699599174505989e-10,
+          "relative_cartesian_gradient_error": 5.0590854574725e-08
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:cyclopentane_cs",
+          "cartesian_gradient_rms_hartree_per_bohr": 6.404059971589654e-11,
+          "cartesian_gradient_max_hartree_per_bohr": 1.745200288536669e-10,
+          "relative_cartesian_gradient_error": 4.6782551126527944e-08
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:cyclopentanone",
+          "cartesian_gradient_rms_hartree_per_bohr": 6.614185343526114e-10,
+          "cartesian_gradient_max_hartree_per_bohr": 1.6381469726718667e-09,
+          "relative_cartesian_gradient_error": 2.6730651093140423e-07
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:cyclopentene",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.766809657861458e-10,
+          "cartesian_gradient_max_hartree_per_bohr": 4.631003836701522e-10,
+          "relative_cartesian_gradient_error": 5.3459566901197234e-08
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:cyclopropane",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.2924077284300698e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 2.686649145114174e-17,
+          "relative_cartesian_gradient_error": 5.324768329071637e-15
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:cyclopropene",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.2878207619277303e-15,
+          "cartesian_gradient_max_hartree_per_bohr": 2.549176147947918e-15,
+          "relative_cartesian_gradient_error": 3.3145562337589406e-13
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:cyclopropenone",
+          "cartesian_gradient_rms_hartree_per_bohr": 9.552346189938389e-14,
+          "cartesian_gradient_max_hartree_per_bohr": 2.2934785848987e-13,
+          "relative_cartesian_gradient_error": 1.2376983433333082e-11
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:cytosine_EA",
+          "cartesian_gradient_rms_hartree_per_bohr": 6.152333527920655e-05,
+          "cartesian_gradient_max_hartree_per_bohr": 0.00024999382546631054,
+          "relative_cartesian_gradient_error": 0.01354576708935649
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:cytosine_EAc",
+          "cartesian_gradient_rms_hartree_per_bohr": 4.360592277856638e-05,
+          "cartesian_gradient_max_hartree_per_bohr": 0.0001666210900832507,
+          "relative_cartesian_gradient_error": 0.009280082728103246
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:cytosine_KA",
+          "cartesian_gradient_rms_hartree_per_bohr": 4.865566396279549e-05,
+          "cartesian_gradient_max_hartree_per_bohr": 0.00020451505977295634,
+          "relative_cartesian_gradient_error": 0.009991460797569024
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:cytosine_KI",
+          "cartesian_gradient_rms_hartree_per_bohr": 5.441006655852427e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 1.2859940732960762e-08,
+          "relative_cartesian_gradient_error": 1.3807438841918167e-06
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:cytosine_KIc",
+          "cartesian_gradient_rms_hartree_per_bohr": 7.251135306498882e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 1.5514570579416506e-08,
+          "relative_cartesian_gradient_error": 1.4427074404433962e-06
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:dewar_benzene",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.6196331790045667e-15,
+          "cartesian_gradient_max_hartree_per_bohr": 3.144186300207963e-15,
+          "relative_cartesian_gradient_error": 3.160447781381987e-13
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:dimethyl",
+          "cartesian_gradient_rms_hartree_per_bohr": 3.4693765937111683e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 8.259247945285875e-09,
+          "relative_cartesian_gradient_error": 3.9522128655335775e-07
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:dimethyl_ether",
+          "cartesian_gradient_rms_hartree_per_bohr": 3.058556397858546e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 5.583641188300348e-17,
+          "relative_cartesian_gradient_error": 2.3578376997168754e-14
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:dimethylamine",
+          "cartesian_gradient_rms_hartree_per_bohr": 9.22006751262623e-05,
+          "cartesian_gradient_max_hartree_per_bohr": 0.00023555408825399202,
+          "relative_cartesian_gradient_error": 0.04874491563103338
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:dioxirane",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.013544115797683e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 1.7687764169993514e-09,
+          "relative_cartesian_gradient_error": 4.1994644272596814e-08
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:divinylacetylene_cis",
+          "cartesian_gradient_rms_hartree_per_bohr": 7.28126172018093e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 2.234626469542749e-16,
+          "relative_cartesian_gradient_error": 1.8163806601924708e-14
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:divinylacetylene_trans",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.8153885679195186e-10,
+          "cartesian_gradient_max_hartree_per_bohr": 4.386956338562481e-10,
+          "relative_cartesian_gradient_error": 4.531037134276148e-08
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:durene",
+          "cartesian_gradient_rms_hartree_per_bohr": 3.4339597227156555e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 1.722293103334217e-16,
+          "relative_cartesian_gradient_error": 3.0228624259228437e-14
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:ethane",
+          "cartesian_gradient_rms_hartree_per_bohr": 8.530414370462587e-15,
+          "cartesian_gradient_max_hartree_per_bohr": 1.3831472046258592e-14,
+          "relative_cartesian_gradient_error": 8.902301716351678e-12
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:ethene",
+          "cartesian_gradient_rms_hartree_per_bohr": 7.210156283449038e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 1.8567369500373954e-16,
+          "relative_cartesian_gradient_error": 1.2902641784208669e-14
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:ethenol",
+          "cartesian_gradient_rms_hartree_per_bohr": 4.227496819340505e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 9.003817924308627e-09,
+          "relative_cartesian_gradient_error": 1.1381063304731442e-06
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:ethylene",
+          "cartesian_gradient_rms_hartree_per_bohr": 5.1412094741953576e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 1.6533689422234568e-16,
+          "relative_cartesian_gradient_error": 9.200242210475847e-15
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:ethyne",
+          "cartesian_gradient_rms_hartree_per_bohr": 4.117972230904176e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 6.245004513516506e-17,
+          "relative_cartesian_gradient_error": 6.403190019742409e-15
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:fluorene",
+          "cartesian_gradient_rms_hartree_per_bohr": 8.768112407495178e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 4.05284267860477e-16,
+          "relative_cartesian_gradient_error": 3.493877872274914e-14
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:formaldehyde",
+          "cartesian_gradient_rms_hartree_per_bohr": 6.619551098031796e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 1.711630272004019e-16,
+          "relative_cartesian_gradient_error": 8.371576294035252e-15
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:formaldehyde_oxide",
+          "cartesian_gradient_rms_hartree_per_bohr": 7.699216449931308e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 1.87055182454543e-08,
+          "relative_cartesian_gradient_error": 5.363455651344724e-07
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:formaldoxime",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.4347930667913171e-08,
+          "cartesian_gradient_max_hartree_per_bohr": 3.41124846646966e-08,
+          "relative_cartesian_gradient_error": 1.574477448627577e-06
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:formamide",
+          "cartesian_gradient_rms_hartree_per_bohr": 7.737124813973563e-10,
+          "cartesian_gradient_max_hartree_per_bohr": 1.67849323849667e-09,
+          "relative_cartesian_gradient_error": 1.4126531502780615e-07
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:fulvene",
+          "cartesian_gradient_rms_hartree_per_bohr": 3.6966514285470954e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 1.0468381320134969e-16,
+          "relative_cartesian_gradient_error": 1.0230378527257505e-14
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:furan",
+          "cartesian_gradient_rms_hartree_per_bohr": 5.7258695774026525e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 1.1822800505094377e-08,
+          "relative_cartesian_gradient_error": 1.1217728585374047e-06
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:glycidol",
+          "cartesian_gradient_rms_hartree_per_bohr": 9.949022569447792e-05,
+          "cartesian_gradient_max_hartree_per_bohr": 0.00022655977279367355,
+          "relative_cartesian_gradient_error": 0.013232143650268135
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:glycine_IIn",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.0001986451822450288,
+          "cartesian_gradient_max_hartree_per_bohr": 0.0006119002086681813,
+          "relative_cartesian_gradient_error": 0.05546481655077998
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:glycine_Ip",
+          "cartesian_gradient_rms_hartree_per_bohr": 7.82358320702319e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 2.1533929566580623e-08,
+          "relative_cartesian_gradient_error": 2.500400668976863e-06
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:glycolaldehyde",
+          "cartesian_gradient_rms_hartree_per_bohr": 5.1226688088829454e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 9.941820163558018e-09,
+          "relative_cartesian_gradient_error": 1.2434448884754976e-06
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:glycolic_acid",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.0212373301039909e-08,
+          "cartesian_gradient_max_hartree_per_bohr": 2.670835182075164e-08,
+          "relative_cartesian_gradient_error": 2.876046003985319e-06
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:glyoxylic_acid",
+          "cartesian_gradient_rms_hartree_per_bohr": 5.901439619695373e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 1.174758403640723e-08,
+          "relative_cartesian_gradient_error": 1.2427298947711856e-06
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:guanine",
+          "cartesian_gradient_rms_hartree_per_bohr": 2.4111663606801778e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 6.3638296399042005e-09,
+          "relative_cartesian_gradient_error": 4.575231001741905e-07
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:guanine_EA-9H",
+          "cartesian_gradient_rms_hartree_per_bohr": 4.765453422008581e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 1.1859545791595427e-08,
+          "relative_cartesian_gradient_error": 7.794671809961589e-07
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:guanine_EAc-9H",
+          "cartesian_gradient_rms_hartree_per_bohr": 4.087030644649773e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 1.0441891945935436e-08,
+          "relative_cartesian_gradient_error": 7.053278814237156e-07
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:guanine_KA-1.7H",
+          "cartesian_gradient_rms_hartree_per_bohr": 3.52387855913746e-10,
+          "cartesian_gradient_max_hartree_per_bohr": 9.094121337059613e-10,
+          "relative_cartesian_gradient_error": 6.257455688884676e-08
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:hexa-1_5-diene-3-yne",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.8153497863914916e-10,
+          "cartesian_gradient_max_hartree_per_bohr": 4.5094028684744547e-10,
+          "relative_cartesian_gradient_error": 4.531333767326185e-08
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:hexapentaene",
+          "cartesian_gradient_rms_hartree_per_bohr": 4.4119669506588643e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 1.2075073345622044e-16,
+          "relative_cartesian_gradient_error": 1.1251588407019735e-14
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:hydrogen_cyanide",
+          "cartesian_gradient_rms_hartree_per_bohr": 2.6865827500686878e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 6.055860579777804e-17,
+          "relative_cartesian_gradient_error": 1.544868298219752e-15
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:hydrogen_isocyanide",
+          "cartesian_gradient_rms_hartree_per_bohr": 5.967254190311533e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 1.2626564984527637e-16,
+          "relative_cartesian_gradient_error": 5.294131615710996e-15
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:hydrogen_peroxide",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.0013191014789781302,
+          "cartesian_gradient_max_hartree_per_bohr": 0.0018573864158154397,
+          "relative_cartesian_gradient_error": 0.12631558345888025
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:hydroxylamine",
+          "cartesian_gradient_rms_hartree_per_bohr": 4.52511879991138e-06,
+          "cartesian_gradient_max_hartree_per_bohr": 1.1101775429159916e-05,
+          "relative_cartesian_gradient_error": 0.0011218021679154859
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:indene",
+          "cartesian_gradient_rms_hartree_per_bohr": 3.0116097853771045e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 7.152137739528403e-09,
+          "relative_cartesian_gradient_error": 1.0525523783899394e-06
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:indole",
+          "cartesian_gradient_rms_hartree_per_bohr": 6.363003572491187e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 1.5868309459401292e-08,
+          "relative_cartesian_gradient_error": 1.9368269048536123e-06
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:isocyanic_acid",
+          "cartesian_gradient_rms_hartree_per_bohr": 2.2204596133333713e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 5.265539303189737e-09,
+          "relative_cartesian_gradient_error": 1.7947558565302795e-07
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:isopentane",
+          "cartesian_gradient_rms_hartree_per_bohr": 6.0507858364730214e-05,
+          "cartesian_gradient_max_hartree_per_bohr": 0.000163146533273947,
+          "relative_cartesian_gradient_error": 0.03294431973532226
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:isoquinoline",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.094801534212791e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 2.6638267598688703e-09,
+          "relative_cartesian_gradient_error": 2.8491659782195466e-07
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:isoxazole",
+          "cartesian_gradient_rms_hartree_per_bohr": 4.138378150691764e-08,
+          "cartesian_gradient_max_hartree_per_bohr": 8.223417894662362e-08,
+          "relative_cartesian_gradient_error": 5.256680175257454e-06
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:ketene",
+          "cartesian_gradient_rms_hartree_per_bohr": 8.208655914011473e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 2.2155753451058048e-16,
+          "relative_cartesian_gradient_error": 7.287937558745432e-15
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:maleic_anhydride",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.569802411921382e-15,
+          "cartesian_gradient_max_hartree_per_bohr": 3.3994074916110506e-15,
+          "relative_cartesian_gradient_error": 4.0609514203901333e-13
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:malonaldehyde",
+          "cartesian_gradient_rms_hartree_per_bohr": 7.358748131922257e-10,
+          "cartesian_gradient_max_hartree_per_bohr": 1.6566237672020062e-09,
+          "relative_cartesian_gradient_error": 1.0243174138008377e-07
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:methane",
+          "cartesian_gradient_rms_hartree_per_bohr": 8.958103683078434e-18,
+          "cartesian_gradient_max_hartree_per_bohr": 1.5612511283791264e-17,
+          "relative_cartesian_gradient_error": 6.0312811425918564e-15
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:methylenecyclopropene",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.7776317114893977e-16,
+          "cartesian_gradient_max_hartree_per_bohr": 3.0964814046186007e-16,
+          "relative_cartesian_gradient_error": 1.7914193879300355e-14
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:methyleneimine",
+          "cartesian_gradient_rms_hartree_per_bohr": 2.49303990617196e-10,
+          "cartesian_gradient_max_hartree_per_bohr": 4.933548435233359e-10,
+          "relative_cartesian_gradient_error": 2.2642962710565005e-08
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:morpholine",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.0847706615339678e-10,
+          "cartesian_gradient_max_hartree_per_bohr": 3.0837701793171024e-10,
+          "relative_cartesian_gradient_error": 4.155247938218421e-08
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:n-hexane",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.1048829520827579e-11,
+          "cartesian_gradient_max_hartree_per_bohr": 2.423328334874575e-11,
+          "relative_cartesian_gradient_error": 5.360941504730227e-09
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:n-pentane",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.6506645956596722e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 4.466912950640278e-17,
+          "relative_cartesian_gradient_error": 8.605019432658898e-15
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:neopentane",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.878850375120666e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 4.90059381963448e-17,
+          "relative_cartesian_gradient_error": 1.1714349708784006e-14
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:nitrobenzene",
+          "cartesian_gradient_rms_hartree_per_bohr": 5.95364360128723e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 2.0130305923354576e-16,
+          "relative_cartesian_gradient_error": 1.2468038632297202e-14
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:nitroxyl",
+          "cartesian_gradient_rms_hartree_per_bohr": 5.373524782863187e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 1.077978402548585e-08,
+          "relative_cartesian_gradient_error": 7.186295551654593e-07
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:norbornadiene",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.086286537006026e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 3.770700842272579e-17,
+          "relative_cartesian_gradient_error": 2.327874575848132e-15
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:norbornane",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.263320723038566e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 3.311763892933221e-17,
+          "relative_cartesian_gradient_error": 6.255554328771077e-15
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:norbornene",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.8602303724716042e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 4.015536759333603e-09,
+          "relative_cartesian_gradient_error": 5.386346004865536e-07
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:norcamphor",
+          "cartesian_gradient_rms_hartree_per_bohr": 6.209854566304039e-10,
+          "cartesian_gradient_max_hartree_per_bohr": 1.4281272805506152e-09,
+          "relative_cartesian_gradient_error": 2.1760665594601382e-07
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:o-benzyne",
+          "cartesian_gradient_rms_hartree_per_bohr": 3.637942310831938e-14,
+          "cartesian_gradient_max_hartree_per_bohr": 8.627191842858206e-14,
+          "relative_cartesian_gradient_error": 3.690319424266883e-12
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:o-xilene",
+          "cartesian_gradient_rms_hartree_per_bohr": 5.933224932531155e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 3.026610251561841e-16,
+          "relative_cartesian_gradient_error": 3.238574440358918e-14
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:oxane",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.686392009133681e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 4.720264267779259e-09,
+          "relative_cartesian_gradient_error": 7.241078928855232e-07
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:oxazole",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.8556341248709467e-08,
+          "cartesian_gradient_max_hartree_per_bohr": 4.6120088029004414e-08,
+          "relative_cartesian_gradient_error": 2.6701194331775717e-06
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:oxetan-2-one",
+          "cartesian_gradient_rms_hartree_per_bohr": 8.755522499464469e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 2.4121126313350616e-08,
+          "relative_cartesian_gradient_error": 1.7927111631866612e-06
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:oxirane",
+          "cartesian_gradient_rms_hartree_per_bohr": 3.9207057702105067e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 8.90502678107391e-17,
+          "relative_cartesian_gradient_error": 4.435150313683667e-15
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:oxolan-2-one",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.43735126062729e-08,
+          "cartesian_gradient_max_hartree_per_bohr": 3.921558587778075e-08,
+          "relative_cartesian_gradient_error": 4.14012405719416e-06
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:oxolane",
+          "cartesian_gradient_rms_hartree_per_bohr": 3.263856611026464e-11,
+          "cartesian_gradient_max_hartree_per_bohr": 5.979410087723902e-11,
+          "relative_cartesian_gradient_error": 1.613853384202382e-08
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:pentalene",
+          "cartesian_gradient_rms_hartree_per_bohr": 2.306926951025321e-10,
+          "cartesian_gradient_max_hartree_per_bohr": 4.708987887125371e-10,
+          "relative_cartesian_gradient_error": 5.728709326958253e-08
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:pentatetraene",
+          "cartesian_gradient_rms_hartree_per_bohr": 6.777381164795222e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 1.9127846251155376e-16,
+          "relative_cartesian_gradient_error": 1.470642696061015e-14
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:peroxyformic_acid",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.624140296747213e-08,
+          "cartesian_gradient_max_hartree_per_bohr": 2.990972904071132e-08,
+          "relative_cartesian_gradient_error": 1.9271737578503283e-06
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:phenalene",
+          "cartesian_gradient_rms_hartree_per_bohr": 7.590746976523178e-10,
+          "cartesian_gradient_max_hartree_per_bohr": 1.7046997953865106e-09,
+          "relative_cartesian_gradient_error": 2.885693810459272e-07
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:phenantrene",
+          "cartesian_gradient_rms_hartree_per_bohr": 8.569174778953287e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 4.122794704526667e-16,
+          "relative_cartesian_gradient_error": 3.5679835836603396e-14
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:phenyl_formate",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.00010195598831279481,
+          "cartesian_gradient_max_hartree_per_bohr": 0.00025207762015978016,
+          "relative_cartesian_gradient_error": 0.021977542707250306
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:phenylacetylene",
+          "cartesian_gradient_rms_hartree_per_bohr": 8.972854969291818e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 3.5596990450119133e-16,
+          "relative_cartesian_gradient_error": 3.065822888012973e-14
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:piperazine",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.814629472526198e-10,
+          "cartesian_gradient_max_hartree_per_bohr": 5.15976542199946e-10,
+          "relative_cartesian_gradient_error": 7.939549326585554e-08
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:piperidine",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.4115857945278354e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 4.0138843066363575e-09,
+          "relative_cartesian_gradient_error": 6.893455887962165e-07
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:pirene",
+          "cartesian_gradient_rms_hartree_per_bohr": 8.464206726918343e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 4.676737064858447e-16,
+          "relative_cartesian_gradient_error": 3.759765625186839e-14
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:prismane",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.8812609072239418e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 4.0223900599212215e-17,
+          "relative_cartesian_gradient_error": 3.3456357454839114e-15
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:propadienone",
+          "cartesian_gradient_rms_hartree_per_bohr": 4.794270244790053e-10,
+          "cartesian_gradient_max_hartree_per_bohr": 1.2816233239607011e-09,
+          "relative_cartesian_gradient_error": 5.07317794150682e-08
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:propanal",
+          "cartesian_gradient_rms_hartree_per_bohr": 8.978795956095915e-11,
+          "cartesian_gradient_max_hartree_per_bohr": 1.9667226430330337e-10,
+          "relative_cartesian_gradient_error": 1.9985814084821374e-08
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:propane",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.872728889857948e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 5.401044625995405e-17,
+          "relative_cartesian_gradient_error": 1.3281465660084335e-14
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:propargylallene_cis",
+          "cartesian_gradient_rms_hartree_per_bohr": 2.4879237605959105e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 4.984922292658456e-09,
+          "relative_cartesian_gradient_error": 4.7560972247249335e-07
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:propargylallene_gauche",
+          "cartesian_gradient_rms_hartree_per_bohr": 9.186029645974024e-05,
+          "cartesian_gradient_max_hartree_per_bohr": 0.0002457542668546568,
+          "relative_cartesian_gradient_error": 0.017867873099356793
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:propene",
+          "cartesian_gradient_rms_hartree_per_bohr": 9.665809895137812e-10,
+          "cartesian_gradient_max_hartree_per_bohr": 2.411055418250624e-09,
+          "relative_cartesian_gradient_error": 2.4941564614288424e-07
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:propyne",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.829077231531759e-10,
+          "cartesian_gradient_max_hartree_per_bohr": 6.018695795576449e-10,
+          "relative_cartesian_gradient_error": 4.394505480074127e-08
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:pyrazine",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.286151307530703e-16,
+          "cartesian_gradient_max_hartree_per_bohr": 3.43700482417957e-16,
+          "relative_cartesian_gradient_error": 2.95148964923538e-14
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:pyrazolidine-3_5-dione",
+          "cartesian_gradient_rms_hartree_per_bohr": 3.279721210872907e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 9.992946097339694e-09,
+          "relative_cartesian_gradient_error": 6.540268180138185e-07
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:pyridazine",
+          "cartesian_gradient_rms_hartree_per_bohr": 5.8408244773121e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 1.7851856427039727e-16,
+          "relative_cartesian_gradient_error": 7.025403856439815e-15
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:pyrimidine",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.2232330880421491e-16,
+          "cartesian_gradient_max_hartree_per_bohr": 3.9916204326895946e-16,
+          "relative_cartesian_gradient_error": 2.2780900522739184e-14
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:pyrrole",
+          "cartesian_gradient_rms_hartree_per_bohr": 8.470331601624455e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 3.234872858685409e-16,
+          "relative_cartesian_gradient_error": 1.9377052746524775e-14
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:pyrrolidine-2_5-dione",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.0683136877987771e-16,
+          "cartesian_gradient_max_hartree_per_bohr": 4.688652397153319e-16,
+          "relative_cartesian_gradient_error": 3.298888505450717e-14
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:pyrrolidine_B1a",
+          "cartesian_gradient_rms_hartree_per_bohr": 4.322233054693618e-10,
+          "cartesian_gradient_max_hartree_per_bohr": 8.730227363511894e-10,
+          "relative_cartesian_gradient_error": 2.0152818408876387e-07
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:pyruvic_acid",
+          "cartesian_gradient_rms_hartree_per_bohr": 4.6869119299227624e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 1.0072928246064941e-08,
+          "relative_cartesian_gradient_error": 1.4230747408063267e-06
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:quinazoline",
+          "cartesian_gradient_rms_hartree_per_bohr": 9.768037345300517e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 2.4078433907858722e-08,
+          "relative_cartesian_gradient_error": 2.0203913321681005e-06
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:quinoline",
+          "cartesian_gradient_rms_hartree_per_bohr": 7.686517445601559e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 1.7827250523017035e-08,
+          "relative_cartesian_gradient_error": 2.0554675903537964e-06
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:s_CH3",
+          "cartesian_gradient_rms_hartree_per_bohr": 2.69550025430924e-06,
+          "cartesian_gradient_max_hartree_per_bohr": 9.765672791718498e-06,
+          "relative_cartesian_gradient_error": 0.000266847262948119
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:spiro_bicyclo_1.1.1_pentane-2_1p-cyclopropane",
+          "cartesian_gradient_rms_hartree_per_bohr": 6.339448434914988e-18,
+          "cartesian_gradient_max_hartree_per_bohr": 1.734723475976807e-17,
+          "relative_cartesian_gradient_error": 1.7089307348942903e-15
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:spiro_cyclopropane-1_3p-tricyclo_2.2.0.0_hexane",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.0631119415458574e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 2.5153490401663703e-17,
+          "relative_cartesian_gradient_error": 2.5922956636766554e-15
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:spiropentadiene",
+          "cartesian_gradient_rms_hartree_per_bohr": 3.5733253637789695e-16,
+          "cartesian_gradient_max_hartree_per_bohr": 9.13331910101789e-16,
+          "relative_cartesian_gradient_error": 4.6434223763198674e-14
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:stirene",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.0240913598715459e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 2.5082912248966527e-09,
+          "relative_cartesian_gradient_error": 3.5035890306053555e-07
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:succinic_anhydride",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.4429151140292648e-16,
+          "cartesian_gradient_max_hartree_per_bohr": 4.175427001885964e-16,
+          "relative_cartesian_gradient_error": 3.622502350810738e-14
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:tetracyclo_4.1.1.0.0_octane",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.8525942580813593e-08,
+          "cartesian_gradient_max_hartree_per_bohr": 4.137426493240875e-08,
+          "relative_cartesian_gradient_error": 4.924811198439841e-06
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:tetracyclo_4.3.0.0.0_nonane",
+          "cartesian_gradient_rms_hartree_per_bohr": 2.9494049486952923e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 7.2089808306891046e-09,
+          "relative_cartesian_gradient_error": 8.314487903102082e-07
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:tetrahedrane",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.665206535928718e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 3.5561831257524545e-17,
+          "relative_cartesian_gradient_error": 2.820238588340678e-15
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:tetralin",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.3428986750880651e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 3.6289249862611834e-09,
+          "relative_cartesian_gradient_error": 7.042725823895279e-07
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:tetrazolidine",
+          "cartesian_gradient_rms_hartree_per_bohr": 7.081525106520352e-10,
+          "cartesian_gradient_max_hartree_per_bohr": 1.7334132217713266e-09,
+          "relative_cartesian_gradient_error": 6.985112698556282e-08
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:thymine",
+          "cartesian_gradient_rms_hartree_per_bohr": 9.126396558720566e-10,
+          "cartesian_gradient_max_hartree_per_bohr": 2.260013290660695e-09,
+          "relative_cartesian_gradient_error": 2.967544930194684e-07
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:toluene",
+          "cartesian_gradient_rms_hartree_per_bohr": 5.000672823730495e-10,
+          "cartesian_gradient_max_hartree_per_bohr": 1.4504782741786787e-09,
+          "relative_cartesian_gradient_error": 2.2619024648621248e-07
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:trans-3-hexene-1_5-diyne",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.2438932575279794e-11,
+          "cartesian_gradient_max_hartree_per_bohr": 3.4404953041524636e-11,
+          "relative_cartesian_gradient_error": 3.257056664201833e-09
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:trans-formic_acid",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.6029024531537463e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 3.2874338705348068e-09,
+          "relative_cartesian_gradient_error": 2.491603459245019e-07
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:trans-glyoxal",
+          "cartesian_gradient_rms_hartree_per_bohr": 5.91815738301918e-11,
+          "cartesian_gradient_max_hartree_per_bohr": 1.2407067387365522e-10,
+          "relative_cartesian_gradient_error": 8.273082436176075e-09
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:trans_2-vinyl-1H-imidazole",
+          "cartesian_gradient_rms_hartree_per_bohr": 6.502513951014351e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 1.5577165573057994e-08,
+          "relative_cartesian_gradient_error": 1.4418274126938454e-06
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:trans_4-vinyl-1H-imidazole",
+          "cartesian_gradient_rms_hartree_per_bohr": 6.349940912618861e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 1.4242748440492989e-08,
+          "relative_cartesian_gradient_error": 1.3998192106634853e-06
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:trans_5-vinyl-1H-imidazole",
+          "cartesian_gradient_rms_hartree_per_bohr": 3.6024373518140594e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 8.201545079796618e-09,
+          "relative_cartesian_gradient_error": 7.82547816015096e-07
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:trans_acrylic_acid",
+          "cartesian_gradient_rms_hartree_per_bohr": 5.904384744409102e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 1.2196063934943402e-08,
+          "relative_cartesian_gradient_error": 1.5547208741157534e-06
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:triafulvalene",
+          "cartesian_gradient_rms_hartree_per_bohr": 4.2795773545013007e-16,
+          "cartesian_gradient_max_hartree_per_bohr": 8.031769693772617e-16,
+          "relative_cartesian_gradient_error": 3.9804641780131713e-14
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:tricyclo_3.2.0.0_heptane",
+          "cartesian_gradient_rms_hartree_per_bohr": 2.4868405004834215e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 6.263189099298128e-09,
+          "relative_cartesian_gradient_error": 8.498964783415613e-07
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:tricyclo_3.2.1.0_oct-6-ene",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.831862776287233e-08,
+          "cartesian_gradient_max_hartree_per_bohr": 5.172687304115758e-08,
+          "relative_cartesian_gradient_error": 4.233044917969125e-06
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:tropolone",
+          "cartesian_gradient_rms_hartree_per_bohr": 4.5382359823296173e-10,
+          "cartesian_gradient_max_hartree_per_bohr": 1.0154600259618118e-09,
+          "relative_cartesian_gradient_error": 1.5245686812508744e-07
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:vinylacetylene",
+          "cartesian_gradient_rms_hartree_per_bohr": 5.658687782798992e-11,
+          "cartesian_gradient_max_hartree_per_bohr": 1.367685470085589e-10,
+          "relative_cartesian_gradient_error": 1.3247157062016078e-08
+        },
+        {
+          "id": "LCB26:index:PCS2:LCB26:PCS2:water",
+          "cartesian_gradient_rms_hartree_per_bohr": 5.913369454288872e-18,
+          "cartesian_gradient_max_hartree_per_bohr": 1.3444106938820255e-17,
+          "relative_cartesian_gradient_error": 2.4284922762068043e-15
+        },
+        {
+          "id": "LCB26:index:PL2:LCB26:PL2:1_3-dihydroxyacetone-c-c",
+          "cartesian_gradient_rms_hartree_per_bohr": 5.0698666236266834e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 1.5221274617755808e-16,
+          "relative_cartesian_gradient_error": 1.7161349254627955e-14
+        },
+        {
+          "id": "LCB26:index:PL2:LCB26:PL2:alpha-2-deoxy-d-ribose-rot00",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.00014066129745254492,
+          "cartesian_gradient_max_hartree_per_bohr": 0.0005530835036836731,
+          "relative_cartesian_gradient_error": 0.03318528687000128
+        },
+        {
+          "id": "LCB26:index:PL2:LCB26:PL2:beta-2-deoxy-d-ribose-conf00",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.00014582389130201958,
+          "cartesian_gradient_max_hartree_per_bohr": 0.0005440472791986652,
+          "relative_cartesian_gradient_error": 0.035136116515557474
+        },
+        {
+          "id": "LCB26:index:PL2:LCB26:PL2:d-ribose-alpha-E",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.00034174770193204346,
+          "cartesian_gradient_max_hartree_per_bohr": 0.00196873577009424,
+          "relative_cartesian_gradient_error": 0.08423989376175427
+        },
+        {
+          "id": "LCB26:index:PL2:LCB26:PL2:d-ribose-beta-A",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.00024703668549112926,
+          "cartesian_gradient_max_hartree_per_bohr": 0.001353148152596294,
+          "relative_cartesian_gradient_error": 0.06013266587555209
+        },
+        {
+          "id": "LCB26:index:PL2:LCB26:PL2:d-xylose-aconf00",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.000378173978227963,
+          "cartesian_gradient_max_hartree_per_bohr": 0.0017006255727620963,
+          "relative_cartesian_gradient_error": 0.0895285750174507
+        },
+        {
+          "id": "LCB26:index:PL2:LCB26:PL2:d-xylose-aconf10",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.00033241408447110427,
+          "cartesian_gradient_max_hartree_per_bohr": 0.0012770782996611944,
+          "relative_cartesian_gradient_error": 0.08054647949349507
+        },
+        {
+          "id": "LCB26:index:PL2:LCB26:PL2:erythrose-alpha-e2-scp-acp-a",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.0003059676830650876,
+          "cartesian_gradient_max_hartree_per_bohr": 0.0015947427538430038,
+          "relative_cartesian_gradient_error": 0.07474593995123463
+        },
+        {
+          "id": "LCB26:index:PL2:LCB26:PL2:erythrose-beta-1e-a-scp-scp",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.00014982027771614362,
+          "cartesian_gradient_max_hartree_per_bohr": 0.0005285358674406201,
+          "relative_cartesian_gradient_error": 0.034362000694610026
+        },
+        {
+          "id": "LCB26:index:PL2:LCB26:PL2:erythrulose-as-scp-s-scp-scp",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.00011965208696940963,
+          "cartesian_gradient_max_hartree_per_bohr": 0.0002898724173727436,
+          "relative_cartesian_gradient_error": 0.03503036907002646
+        },
+        {
+          "id": "LCB26:index:PL2:LCB26:PL2:fructose-conf34",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.00011048718437673419,
+          "cartesian_gradient_max_hartree_per_bohr": 0.0005592858645303739,
+          "relative_cartesian_gradient_error": 0.026411555639322765
+        },
+        {
+          "id": "LCB26:index:PL2:LCB26:PL2:fructose-conf79",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.00015322942451088974,
+          "cartesian_gradient_max_hartree_per_bohr": 0.0007455280460733818,
+          "relative_cartesian_gradient_error": 0.036959622836299146
+        },
+        {
+          "id": "LCB26:index:PL2:LCB26:PL2:glyceraldehyde-c-gm",
+          "cartesian_gradient_rms_hartree_per_bohr": 7.973367839885527e-05,
+          "cartesian_gradient_max_hartree_per_bohr": 0.00020845009547029475,
+          "relative_cartesian_gradient_error": 0.017864234605316345
+        },
+        {
+          "id": "LCB26:index:PL2:LCB26:PL2:glyceraldehyde-c-gp-1",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.00020571016900023287,
+          "cartesian_gradient_max_hartree_per_bohr": 0.0009705339965003312,
+          "relative_cartesian_gradient_error": 0.044352355667751066
+        },
+        {
+          "id": "LCB26:index:PL2:LCB26:PL2:glyceraldehyde-c-gp-2",
+          "cartesian_gradient_rms_hartree_per_bohr": 6.140455906316311e-05,
+          "cartesian_gradient_max_hartree_per_bohr": 0.0002304795775894266,
+          "relative_cartesian_gradient_error": 0.013111584419839733
+        },
+        {
+          "id": "LCB26:index:PL2:LCB26:PL2:glycerol-a1",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.0001894855204616143,
+          "cartesian_gradient_max_hartree_per_bohr": 0.0006305312750705307,
+          "relative_cartesian_gradient_error": 0.04403009815602224
+        },
+        {
+          "id": "LCB26:index:PL2:LCB26:PL2:glycerol-b2",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.00031547245207455294,
+          "cartesian_gradient_max_hartree_per_bohr": 0.0009411118767797876,
+          "relative_cartesian_gradient_error": 0.0827345027384635
+        },
+        {
+          "id": "LCB26:index:PL2:LCB26:PL2:glycerol-b3",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.00022109795078035835,
+          "cartesian_gradient_max_hartree_per_bohr": 0.0007127828649776857,
+          "relative_cartesian_gradient_error": 0.05413945100533248
+        },
+        {
+          "id": "LCB26:index:PL2:LCB26:PL2:glycerol-b7",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.00032853952878908704,
+          "cartesian_gradient_max_hartree_per_bohr": 0.001209651257482805,
+          "relative_cartesian_gradient_error": 0.082822960847583
+        },
+        {
+          "id": "LCB26:index:PL2:LCB26:PL2:glycerol-c5",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.0002504361542079745,
+          "cartesian_gradient_max_hartree_per_bohr": 0.0008380042682158792,
+          "relative_cartesian_gradient_error": 0.06546692958075451
+        },
+        {
+          "id": "LCB26:index:PL2:LCB26:PL2:glycidaldehyde-t",
+          "cartesian_gradient_rms_hartree_per_bohr": 8.032288796599695e-05,
+          "cartesian_gradient_max_hartree_per_bohr": 0.0002687469494490763,
+          "relative_cartesian_gradient_error": 0.00927258936424004
+        },
+        {
+          "id": "LCB26:index:PL2:LCB26:PL2:glycidol-gm-c-inner",
+          "cartesian_gradient_rms_hartree_per_bohr": 9.16320667019623e-05,
+          "cartesian_gradient_max_hartree_per_bohr": 0.00020107736409555538,
+          "relative_cartesian_gradient_error": 0.01188828556269938
+        },
+        {
+          "id": "LCB26:index:PL2:LCB26:PL2:glycidol-gp-t-outer",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.00021906931867671215,
+          "cartesian_gradient_max_hartree_per_bohr": 0.0009420954536682187,
+          "relative_cartesian_gradient_error": 0.028240853264201636
+        },
+        {
+          "id": "LCB26:index:PL2:LCB26:PL2:glycolaldehyde",
+          "cartesian_gradient_rms_hartree_per_bohr": 5.143757691395374e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 9.977389101543943e-09,
+          "relative_cartesian_gradient_error": 1.210418246263502e-06
+        },
+        {
+          "id": "LCB26:index:PL2:LCB26:PL2:glycolic-acid",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.0224612081047462e-08,
+          "cartesian_gradient_max_hartree_per_bohr": 2.6742339100864314e-08,
+          "relative_cartesian_gradient_error": 2.831618921042849e-06
+        },
+        {
+          "id": "LCB26:index:PL2:LCB26:PL2:threose-alpha-e2-a-scm-scp",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.00019561951909996905,
+          "cartesian_gradient_max_hartree_per_bohr": 0.0008742635152803762,
+          "relative_cartesian_gradient_error": 0.045166231973014476
+        },
+        {
+          "id": "LCB26:index:PL2:LCB26:PL2:threose-alpha-e2-a-scp-scp",
+          "cartesian_gradient_rms_hartree_per_bohr": 4.886605331209428e-05,
+          "cartesian_gradient_max_hartree_per_bohr": 0.00017453362972802812,
+          "relative_cartesian_gradient_error": 0.011099430977306054
+        },
+        {
+          "id": "LCB26:index:PL2:LCB26:PL2:threose-beta-1e-a-scm-a",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.00036190127829604406,
+          "cartesian_gradient_max_hartree_per_bohr": 0.001386868716297679,
+          "relative_cartesian_gradient_error": 0.08398897285751832
+        },
+        {
+          "id": "LCB26:harmonic:water",
+          "cartesian_gradient_rms_hartree_per_bohr": 9.733591223485385e-18,
+          "cartesian_gradient_max_hartree_per_bohr": 2.5153490401663703e-17,
+          "relative_cartesian_gradient_error": 3.2157381576499404e-15
+        },
+        {
+          "id": "LCB26:harmonic:ammonia",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.6104714030674543e-14,
+          "cartesian_gradient_max_hartree_per_bohr": 4.383700433902016e-14,
+          "relative_cartesian_gradient_error": 1.9971194800668447e-11
+        },
+        {
+          "id": "LCB26:harmonic:methane",
+          "cartesian_gradient_rms_hartree_per_bohr": 4.417333326053653e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 8.326672684688674e-17,
+          "relative_cartesian_gradient_error": 2.355575886822866e-14
+        },
+        {
+          "id": "LCB26:harmonic:acetylene",
+          "cartesian_gradient_rms_hartree_per_bohr": 6.330909118145476e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 1.0408340855860843e-16,
+          "relative_cartesian_gradient_error": 5.152312299804575e-15
+        },
+        {
+          "id": "LCB26:harmonic:ethene",
+          "cartesian_gradient_rms_hartree_per_bohr": 4.013341313067365e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 8.670786423653874e-17,
+          "relative_cartesian_gradient_error": 7.019848670790075e-15
+        },
+        {
+          "id": "LCB26:harmonic:ethane",
+          "cartesian_gradient_rms_hartree_per_bohr": 4.693011295294628e-13,
+          "cartesian_gradient_max_hartree_per_bohr": 9.385768957219395e-13,
+          "relative_cartesian_gradient_error": 3.6476327554614993e-10
+        },
+        {
+          "id": "LCB26:harmonic:formaldehyde",
+          "cartesian_gradient_rms_hartree_per_bohr": 3.812063762964648e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 8.12489129292895e-17,
+          "relative_cartesian_gradient_error": 3.3877473555121766e-15
+        },
+        {
+          "id": "LCB26:harmonic:formamide",
+          "cartesian_gradient_rms_hartree_per_bohr": 7.716369188883168e-10,
+          "cartesian_gradient_max_hartree_per_bohr": 1.6769360795809707e-09,
+          "relative_cartesian_gradient_error": 1.0782739752249766e-07
+        },
+        {
+          "id": "LCB26:harmonic:acetic_acid",
+          "cartesian_gradient_rms_hartree_per_bohr": 5.773449380333381e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 1.388701661476921e-08,
+          "relative_cartesian_gradient_error": 1.130814354113941e-06
+        },
+        {
+          "id": "LCB26:harmonic:furan",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.9172692913814324e-11,
+          "cartesian_gradient_max_hartree_per_bohr": 3.95494097540916e-11,
+          "relative_cartesian_gradient_error": 4.026543465048749e-09
+        },
+        {
+          "id": "LCB26:harmonic:benzene",
+          "cartesian_gradient_rms_hartree_per_bohr": 4.8711342511732715e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 1.937454226885275e-16,
+          "relative_cartesian_gradient_error": 1.6413848538664765e-14
+        }
+      ]
+    },
+    "validation": {
+      "summary": {
+        "count": 7,
+        "mean_cartesian_gradient_rms_hartree_per_bohr": 1.5362069617827189e-09,
+        "mean_cartesian_gradient_max_hartree_per_bohr": 3.4860828536794426e-09,
+        "mean_relative_cartesian_gradient_error": 3.821234386970544e-07,
+        "median_cartesian_gradient_rms_hartree_per_bohr": 7.642634418496715e-10,
+        "median_cartesian_gradient_max_hartree_per_bohr": 1.8536183352124702e-09,
+        "median_relative_cartesian_gradient_error": 1.188669767371934e-07
+      },
+      "cases": [
+        {
+          "id": "LCB26:harmonic:trans-acrolein",
+          "cartesian_gradient_rms_hartree_per_bohr": 7.642634418496715e-10,
+          "cartesian_gradient_max_hartree_per_bohr": 1.8536183352124702e-09,
+          "relative_cartesian_gradient_error": 1.188669767371934e-07
+        },
+        {
+          "id": "LCB26:harmonic:butadiene",
+          "cartesian_gradient_rms_hartree_per_bohr": 5.6238441559343094e-11,
+          "cartesian_gradient_max_hartree_per_bohr": 1.3452077386039152e-10,
+          "relative_cartesian_gradient_error": 1.3684460006431349e-08
+        },
+        {
+          "id": "LCB26:harmonic:imidazole",
+          "cartesian_gradient_rms_hartree_per_bohr": 3.3311567957459132e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 7.54833070744712e-09,
+          "relative_cartesian_gradient_error": 5.265773366530301e-07
+        },
+        {
+          "id": "LCB26:harmonic:pyridine",
+          "cartesian_gradient_rms_hartree_per_bohr": 7.363310465793894e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 2.647893959308415e-16,
+          "relative_cartesian_gradient_error": 1.502051830316578e-14
+        },
+        {
+          "id": "LCB26:harmonic:uracil",
+          "cartesian_gradient_rms_hartree_per_bohr": 1.817254202976368e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 3.823415193390106e-09,
+          "relative_cartesian_gradient_error": 3.519630077078949e-07
+        },
+        {
+          "id": "LCB26:harmonic:phenol",
+          "cartesian_gradient_rms_hartree_per_bohr": 4.7558505792367335e-09,
+          "cartesian_gradient_max_hartree_per_bohr": 1.0960581857703475e-08,
+          "relative_cartesian_gradient_error": 1.6509558508364898e-06
+        },
+        {
+          "id": "LCB26:harmonic:isobutane",
+          "cartesian_gradient_rms_hartree_per_bohr": 2.8685197477899695e-11,
+          "cartesian_gradient_max_hartree_per_bohr": 8.21128433531413e-11,
+          "relative_cartesian_gradient_error": 1.281642391782241e-08
+        }
+      ]
+    },
+    "external_validation": {
+      "summary": {
+        "count": 1,
+        "mean_cartesian_gradient_rms_hartree_per_bohr": 7.281040327602473e-17,
+        "mean_cartesian_gradient_max_hartree_per_bohr": 2.766450738984107e-16,
+        "mean_relative_cartesian_gradient_error": 2.4861430325551696e-14,
+        "median_cartesian_gradient_rms_hartree_per_bohr": 7.281040327602473e-17,
+        "median_cartesian_gradient_max_hartree_per_bohr": 2.766450738984107e-16,
+        "median_relative_cartesian_gradient_error": 2.4861430325551696e-14
+      },
+      "cases": [
+        {
+          "id": "LCB26:harmonic:naphthalene",
+          "cartesian_gradient_rms_hartree_per_bohr": 7.281040327602473e-17,
+          "cartesian_gradient_max_hartree_per_bohr": 2.766450738984107e-16,
+          "relative_cartesian_gradient_error": 2.4861430325551696e-14
+        }
+      ]
+    }
+  },
+  "shared_primitive_type": {
+    "validation": {
+      "summary": {
+        "count": 7,
+        "mean_cartesian_gradient_rms_hartree_per_bohr": 0.0025450786177741306,
+        "mean_cartesian_gradient_max_hartree_per_bohr": 0.006690338069624153,
+        "mean_relative_cartesian_gradient_error": 0.5982460744169247,
+        "median_cartesian_gradient_rms_hartree_per_bohr": 0.0021846511070063098,
+        "median_cartesian_gradient_max_hartree_per_bohr": 0.006294976368668772,
+        "median_relative_cartesian_gradient_error": 0.5643699574461549
+      },
+      "cases": [
+        {
+          "id": "LCB26:harmonic:trans-acrolein",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.002890402960445366,
+          "cartesian_gradient_max_hartree_per_bohr": 0.0069802319177078,
+          "relative_cartesian_gradient_error": 0.4495484706541207
+        },
+        {
+          "id": "LCB26:harmonic:butadiene",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.001908667424893328,
+          "cartesian_gradient_max_hartree_per_bohr": 0.0038428343600243582,
+          "relative_cartesian_gradient_error": 0.46443468768546986
+        },
+        {
+          "id": "LCB26:harmonic:imidazole",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.0035702349649361282,
+          "cartesian_gradient_max_hartree_per_bohr": 0.008852086703185295,
+          "relative_cartesian_gradient_error": 0.5643699574461549
+        },
+        {
+          "id": "LCB26:harmonic:pyridine",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.00188205472788816,
+          "cartesian_gradient_max_hartree_per_bohr": 0.005513929638475834,
+          "relative_cartesian_gradient_error": 0.383922932750546
+        },
+        {
+          "id": "LCB26:harmonic:uracil",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.003304764637849692,
+          "cartesian_gradient_max_hartree_per_bohr": 0.009066895833752532,
+          "relative_cartesian_gradient_error": 0.6400617479927742
+        },
+        {
+          "id": "LCB26:harmonic:phenol",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.0021846511070063098,
+          "cartesian_gradient_max_hartree_per_bohr": 0.006294976368668772,
+          "relative_cartesian_gradient_error": 0.7583843241196468
+        },
+        {
+          "id": "LCB26:harmonic:isobutane",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.00207477450139993,
+          "cartesian_gradient_max_hartree_per_bohr": 0.006281411665554484,
+          "relative_cartesian_gradient_error": 0.9270004002697599
+        }
+      ]
+    },
+    "external_validation": {
+      "summary": {
+        "count": 1,
+        "mean_cartesian_gradient_rms_hartree_per_bohr": 0.0022946664082631693,
+        "mean_cartesian_gradient_max_hartree_per_bohr": 0.006296619300085316,
+        "mean_relative_cartesian_gradient_error": 0.7835238710757689,
+        "median_cartesian_gradient_rms_hartree_per_bohr": 0.0022946664082631693,
+        "median_cartesian_gradient_max_hartree_per_bohr": 0.006296619300085316,
+        "median_relative_cartesian_gradient_error": 0.7835238710757689
+      },
+      "cases": [
+        {
+          "id": "LCB26:harmonic:naphthalene",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.0022946664082631693,
+          "cartesian_gradient_max_hartree_per_bohr": 0.006296619300085316,
+          "relative_cartesian_gradient_error": 0.7835238710757689
+        }
+      ]
+    }
+  },
+  "continuous_synthon_interpolation": {
+    "ridge": 0.1,
+    "validation": {
+      "summary": {
+        "count": 7,
+        "mean_cartesian_gradient_rms_hartree_per_bohr": 0.002065173498662234,
+        "mean_cartesian_gradient_max_hartree_per_bohr": 0.0057244281953881,
+        "mean_relative_cartesian_gradient_error": 0.4552418620803483,
+        "median_cartesian_gradient_rms_hartree_per_bohr": 0.0017910902882855577,
+        "median_cartesian_gradient_max_hartree_per_bohr": 0.0063108235823979165,
+        "median_relative_cartesian_gradient_error": 0.4172121075467933
+      },
+      "cases": [
+        {
+          "id": "LCB26:harmonic:trans-acrolein",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.0022694017095490505,
+          "cartesian_gradient_max_hartree_per_bohr": 0.0063108235823979165,
+          "relative_cartesian_gradient_error": 0.3529632656030855
+        },
+        {
+          "id": "LCB26:harmonic:butadiene",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.0014755601419055757,
+          "cartesian_gradient_max_hartree_per_bohr": 0.0030555569261385574,
+          "relative_cartesian_gradient_error": 0.35904700039890075
+        },
+        {
+          "id": "LCB26:harmonic:imidazole",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.0034802076574962453,
+          "cartesian_gradient_max_hartree_per_bohr": 0.009441687748008784,
+          "relative_cartesian_gradient_error": 0.5501387630940074
+        },
+        {
+          "id": "LCB26:harmonic:pyridine",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.0012432447152335685,
+          "cartesian_gradient_max_hartree_per_bohr": 0.0027220078045250094,
+          "relative_cartesian_gradient_error": 0.25361119957158484
+        },
+        {
+          "id": "LCB26:harmonic:uracil",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.0032629228490969647,
+          "cartesian_gradient_max_hartree_per_bohr": 0.010197192181908843,
+          "relative_cartesian_gradient_error": 0.631957894501519
+        },
+        {
+          "id": "LCB26:harmonic:phenol",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.0017910902882855577,
+          "cartesian_gradient_max_hartree_per_bohr": 0.006628924598501151,
+          "relative_cartesian_gradient_error": 0.621762803846547
+        },
+        {
+          "id": "LCB26:harmonic:isobutane",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.0009337871290686755,
+          "cartesian_gradient_max_hartree_per_bohr": 0.0017148045262364387,
+          "relative_cartesian_gradient_error": 0.4172121075467933
+        }
+      ]
+    },
+    "external_validation": {
+      "summary": {
+        "count": 1,
+        "mean_cartesian_gradient_rms_hartree_per_bohr": 0.0014021937770258353,
+        "mean_cartesian_gradient_max_hartree_per_bohr": 0.004208589983428227,
+        "mean_relative_cartesian_gradient_error": 0.4787851917025294,
+        "median_cartesian_gradient_rms_hartree_per_bohr": 0.0014021937770258353,
+        "median_cartesian_gradient_max_hartree_per_bohr": 0.004208589983428227,
+        "median_relative_cartesian_gradient_error": 0.4787851917025294
+      },
+      "cases": [
+        {
+          "id": "LCB26:harmonic:naphthalene",
+          "cartesian_gradient_rms_hartree_per_bohr": 0.0014021937770258353,
+          "cartesian_gradient_max_hartree_per_bohr": 0.004208589983428227,
+          "relative_cartesian_gradient_error": 0.4787851917025294
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,213 @@
+{
+  "schema": "matrix.lcb26.amino_acid_library.v1",
+  "default_sidechain_state": "neutral",
+  "backbone_sources": [
+    "LCB26:PCS2:glycine_IIn",
+    "LCB26:PCS2:glycine_Ip",
+    "LCB26:PCS2:alanine_I",
+    "LCB26:PCS2:alanine_II"
+  ],
+  "peptide_linkage_sources": [
+    "LCB26:L2:ac-gly-nh2-c5",
+    "LCB26:L2:ac-gly-nh2-c7"
+  ],
+  "peptide_linkage_template_atom_indices_zero_based": {
+    "N": 6,
+    "CA": 0,
+    "C": 1,
+    "O": 5,
+    "NEXT_N": 2,
+    "PREVIOUS_C": 7
+  },
+  "residues": [
+    {
+      "one_letter": "A",
+      "three_letter": "ALA",
+      "name": "alanine",
+      "sidechain_variants": {"neutral": "C"},
+      "monomer_smiles": "N[C@@H](C)C(=O)O"
+    },
+    {
+      "one_letter": "R",
+      "three_letter": "ARG",
+      "name": "arginine",
+      "sidechain_variants": {
+        "neutral": "CCCNC(=N)N",
+        "cation": "CCCNC(=[NH2+])N"
+      },
+      "monomer_smiles": "N[C@@H](CCCNC(=N)N)C(=O)O"
+    },
+    {
+      "one_letter": "N",
+      "three_letter": "ASN",
+      "name": "asparagine",
+      "sidechain_variants": {"neutral": "CC(=O)N"},
+      "monomer_smiles": "N[C@@H](CC(=O)N)C(=O)O"
+    },
+    {
+      "one_letter": "D",
+      "three_letter": "ASP",
+      "name": "aspartic acid",
+      "sidechain_variants": {
+        "neutral": "CC(=O)O",
+        "anion": "CC(=O)[O-]"
+      },
+      "monomer_smiles": "N[C@@H](CC(=O)O)C(=O)O"
+    },
+    {
+      "one_letter": "C",
+      "three_letter": "CYS",
+      "name": "cysteine",
+      "sidechain_variants": {
+        "neutral": "CS",
+        "anion": "C[S-]"
+      },
+      "monomer_smiles": "N[C@@H](CS)C(=O)O"
+    },
+    {
+      "one_letter": "Q",
+      "three_letter": "GLN",
+      "name": "glutamine",
+      "sidechain_variants": {"neutral": "CCC(=O)N"},
+      "monomer_smiles": "N[C@@H](CCC(=O)N)C(=O)O"
+    },
+    {
+      "one_letter": "E",
+      "three_letter": "GLU",
+      "name": "glutamic acid",
+      "sidechain_variants": {
+        "neutral": "CCC(=O)O",
+        "anion": "CCC(=O)[O-]"
+      },
+      "monomer_smiles": "N[C@@H](CCC(=O)O)C(=O)O"
+    },
+    {
+      "one_letter": "G",
+      "three_letter": "GLY",
+      "name": "glycine",
+      "sidechain_variants": {"neutral": null},
+      "monomer_smiles": "NCC(=O)O"
+    },
+    {
+      "one_letter": "H",
+      "three_letter": "HIS",
+      "name": "histidine",
+      "sidechain_variants": {
+        "neutral": "Cc1ncc[nH]1",
+        "delta": "Cc1[nH]ccn1",
+        "cation": "Cc1[nH]cc[nH+]1"
+      },
+      "monomer_smiles": "N[C@@H](Cc1ncc[nH]1)C(=O)O"
+    },
+    {
+      "one_letter": "I",
+      "three_letter": "ILE",
+      "name": "isoleucine",
+      "sidechain_variants": {"neutral": "[C@H](C)CC"},
+      "monomer_smiles": "N[C@@H]([C@H](C)CC)C(=O)O"
+    },
+    {
+      "one_letter": "L",
+      "three_letter": "LEU",
+      "name": "leucine",
+      "sidechain_variants": {"neutral": "CC(C)C"},
+      "monomer_smiles": "N[C@@H](CC(C)C)C(=O)O"
+    },
+    {
+      "one_letter": "K",
+      "three_letter": "LYS",
+      "name": "lysine",
+      "sidechain_variants": {
+        "neutral": "CCCCN",
+        "cation": "CCCC[NH3+]"
+      },
+      "monomer_smiles": "N[C@@H](CCCCN)C(=O)O"
+    },
+    {
+      "one_letter": "M",
+      "three_letter": "MET",
+      "name": "methionine",
+      "sidechain_variants": {"neutral": "CCSC"},
+      "monomer_smiles": "N[C@@H](CCSC)C(=O)O"
+    },
+    {
+      "one_letter": "F",
+      "three_letter": "PHE",
+      "name": "phenylalanine",
+      "sidechain_variants": {"neutral": "Cc1ccccc1"},
+      "monomer_smiles": "N[C@@H](Cc1ccccc1)C(=O)O"
+    },
+    {
+      "one_letter": "P",
+      "three_letter": "PRO",
+      "name": "proline",
+      "sidechain_variants": {"neutral": "PYRROLIDINE_BACKBONE_RING"},
+      "monomer_smiles": "N1CCC[C@@H]1C(=O)O",
+      "ring_source": "LCB26:PCS2:pyrrolidine_B1a"
+    },
+    {
+      "one_letter": "S",
+      "three_letter": "SER",
+      "name": "serine",
+      "sidechain_variants": {"neutral": "CO"},
+      "monomer_smiles": "N[C@@H](CO)C(=O)O"
+    },
+    {
+      "one_letter": "T",
+      "three_letter": "THR",
+      "name": "threonine",
+      "sidechain_variants": {"neutral": "[C@H](O)C"},
+      "monomer_smiles": "N[C@@H]([C@H](O)C)C(=O)O"
+    },
+    {
+      "one_letter": "W",
+      "three_letter": "TRP",
+      "name": "tryptophan",
+      "sidechain_variants": {"neutral": "Cc1c[nH]c2ccccc12"},
+      "monomer_smiles": "N[C@@H](Cc1c[nH]c2ccccc12)C(=O)O"
+    },
+    {
+      "one_letter": "Y",
+      "three_letter": "TYR",
+      "name": "tyrosine",
+      "sidechain_variants": {
+        "neutral": "Cc1ccc(O)cc1",
+        "anion": "Cc1ccc([O-])cc1"
+      },
+      "monomer_smiles": "N[C@@H](Cc1ccc(O)cc1)C(=O)O"
+    },
+    {
+      "one_letter": "V",
+      "three_letter": "VAL",
+      "name": "valine",
+      "sidechain_variants": {"neutral": "C(C)C"},
+      "monomer_smiles": "N[C@@H](C(C)C)C(=O)O"
+    }
+  ],
+  "termini": {
+    "n": ["amine", "ammonium", "formyl", "acetyl"],
+    "c": ["carboxylic_acid", "carboxylate", "amide", "n_methylamide"]
+  },
+  "backbone_presets_degrees": {
+    "C5": {"phi": -180.0, "psi": 180.0, "omega": 180.0},
+    "C7": {"phi": -80.0, "psi": 80.0, "omega": 180.0},
+    "fully_extended": {"phi": -180.0, "psi": 180.0, "omega": 180.0},
+    "alpha_helix": {"phi": -57.0, "psi": -47.0, "omega": 180.0},
+    "helix_3_10": {"phi": -49.0, "psi": -26.0, "omega": 180.0},
+    "pi_helix": {"phi": -57.0, "psi": -70.0, "omega": 180.0},
+    "beta_parallel": {"phi": -119.0, "psi": 113.0, "omega": 180.0},
+    "beta_antiparallel": {"phi": -139.0, "psi": 135.0, "omega": 180.0},
+    "polyproline_ii": {"phi": -75.0, "psi": 145.0, "omega": 180.0}
+  },
+  "residue_backbone_overrides_degrees": {
+    "C5": {"PRO": {"phi": -75.0}},
+    "C7": {"PRO": {"phi": -75.0}},
+    "fully_extended": {"PRO": {"phi": -75.0}},
+    "alpha_helix": {"PRO": {"phi": -65.0}},
+    "helix_3_10": {"PRO": {"phi": -60.0}},
+    "pi_helix": {"PRO": {"phi": -65.0}},
+    "beta_parallel": {"PRO": {"phi": -75.0}},
+    "beta_antiparallel": {"PRO": {"phi": -75.0}},
+    "polyproline_ii": {"PRO": {"phi": -75.0}}
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.general_lam_operator.v1",
+  "title": "LOCK general multi-LAM operator manifest",
+  "type": "object",
+  "required": ["schema", "parameters_MHz", "terms"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "matrix.lock.general_lam_operator.v1"},
+    "parameters_MHz": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {"type": "number"}
+    },
+    "terms": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "label", "parameter", "harmonics", "functions",
+          "momentum_axes", "rotation_word"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "label": {"type": "string", "minLength": 1},
+          "parameter": {"type": "string", "minLength": 1},
+          "prefactor": {"type": "number"},
+          "harmonics": {"type": "array", "items": {"type": "integer", "minimum": 0}},
+          "functions": {
+            "type": "array",
+            "items": {"enum": ["constant", "cos", "sin", "one_minus_cos"]}
+          },
+          "momentum_axes": {"type": "array", "items": {"type": "integer", "minimum": 0}},
+          "rotation_word": {"type": "array", "items": {"type": "integer", "minimum": 0, "maximum": 2}}
+          ,"symmetry": {"type": "string", "minLength": 1, "default": "totally-symmetric"}
+        }
+      }
+    }
+  }
+}

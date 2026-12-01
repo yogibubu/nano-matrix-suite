@@ -1,0 +1,204 @@
+
+ Working directory              : /tmp/enzo/molpro.nEYCCakiWT/
+ Global scratch directory       : /tmp/enzo/molpro.nEYCCakiWT/
+ Wavefunction directory         : /example/compute-workspace/wfu/
+ Main file repository           : /tmp/enzo/molpro.nEYCCakiWT/
+
+ id        : vbarone
+
+ Nodes        nprocs
+ oracle.example.invalid    1
+ GA implementation: MPI file
+ GA implementation (serial work in mppx): MPI file
+
+ Using customized tuning parameters: mindgm=1; mindgv=20; mindgc=4; mindgr=1; noblas=0; minvec=7
+ default implementation of scratch files=df  
+
+
+ Variables initialized (1064), CPU time= 0.00 sec
+ ***,MATRIX Molpro launcher smoke H2
+ memory,64,m
+ geometry={
+ H 0.00000000 0.00000000 0.00000000
+ H 0.00000000 0.00000000 0.74000000
+ }
+ basis=sto-3g
+ hf
+ Commands initialized (839), CPU time= 0.01 sec, 730 directives.
+ Default parameters read. Elapsed time= 0.06 sec
+
+ Checking input...
+ Passed
+1
+
+
+                                         ***  PROGRAM SYSTEM MOLPRO  ***
+                                       Copyright, TTI GmbH Stuttgart, 2015
+                                  Version 2025.3 linked Tue Aug  5 11:45:09 2025
+
+
+ **********************************************************************************************************************************
+ LABEL *   MATRIX Molpro launcher smoke H2                                                                                                                               
+                                                                                         DATE: 10-Jul-26          TIME: 13:14:28  
+ **********************************************************************************************************************************
+
+ SHA1:             8b4e6ca4f3f93c17213d6e40ebba8bc80473818c
+ **********************************************************************************************************************************
+
+ Memory per process:        64 MW
+ Total memory per node:     64 MW
+
+ GA preallocation disabled
+ GA check disabled
+
+ Variable memory set to 64.0 MW
+
+
+ Geometry recognized as XYZ
+
+ SETTING BASIS          =    STO-3G
+
+
+ Recomputing integrals since basis changed
+
+
+ Using spherical harmonics
+
+ Library entry H      S STO-3G               selected for orbital group  1
+
+
+ PROGRAM * SEWARD (Integral evaluation for generally contracted gaussian basis sets)     Author: Roland Lindh, 1990
+
+ Geometry written to block  1 of record 700
+
+
+ Point group  C2v 
+
+
+
+ ATOMIC COORDINATES
+
+ NR  ATOM    CHARGE       X              Y              Z
+
+   1  H       1.00    0.000000000    0.000000000    0.000000000
+   2  H       1.00    0.000000000    0.000000000    1.398397332
+
+ Bond lengths in Bohr (Angstrom)
+
+ 1-2  1.398397332
+     ( 0.740000000)
+
+ NUCLEAR CHARGE:                    2
+ NUMBER OF PRIMITIVE AOS:           6
+ NUMBER OF SYMMETRY AOS:            6
+ NUMBER OF CONTRACTIONS:            2   (    2A1  +    0B1  +    0B2  +    0A2  )
+ NUMBER OF INNER CORE ORBITALS:     0   (    0A1  +    0B1  +    0B2  +    0A2  )
+ NUMBER OF OUTER CORE ORBITALS:     0   (    0A1  +    0B1  +    0B2  +    0A2  )
+ NUMBER OF VALENCE ORBITALS:        2   (    2A1  +    0B1  +    0B2  +    0A2  )
+
+
+ NUCLEAR REPULSION ENERGY .71510434
+
+ Eigenvalues of metric
+
+         1 0.340E+00 0.166E+01
+
+
+ Contracted 2-electron integrals neglected if value below      1.0D-11
+ AO integral compression algorithm  1   Integral accuracy      1.0D-11
+
+     0.262 MB (compressed) written to integral file (100.0%)
+
+
+ NUMBER OF SORTED TWO-ELECTRON INTEGRALS:          6.     BUFFER LENGTH:  32768
+ NUMBER OF SEGMENTS:   1  SEGMENT LENGTH:          6      RECORD LENGTH: 524288
+
+ Memory used in sort:       0.56 MW
+
+ SORT1 READ           7. AND WROTE           6. INTEGRALS IN      1 RECORDS. CPU TIME:     0.00 SEC, REAL TIME:     0.00 SEC
+ SORT2 READ           6. AND WROTE           6. INTEGRALS IN      1 RECORDS. CPU TIME:     0.00 SEC, REAL TIME:     0.00 SEC
+
+ FILE SIZES:   FILE 1:    30.7 MBYTE,  FILE 4:     4.3 MBYTE,   TOTAL:     35.0 MBYTE
+
+ OPERATOR DM      FOR CENTER  0  COORDINATES:    0.000000    0.000000    0.000000
+
+
+ **********************************************************************************************************************************
+ DATASETS  * FILE   NREC   LENGTH (MB)   RECORD NAMES
+              1      19       29.02       500      610      700      900      950      970     1000      129      960     1100   
+                                          VAR    BASINP    GEOM    SYMINP    ZMAT    AOBASIS   BASIS     P2S    ABASIS      S 
+                                         1400     1410     1200     1210     1080     1600     1650     1300     1700   
+                                           T        V       H0       H01     AOSYM     SMH    MOLCAS    ERIS     OPER   
+
+ PROGRAMS   *        TOTAL       INT
+ CPU TIMES  *         0.21      0.11
+ REAL TIME  *         0.22 SEC
+ DISK USED  *        33.66 MB
+ **********************************************************************************************************************************
+
+
+ Program * Restricted Hartree-Fock
+
+ Generating basis MINAO
+  Atom=H        basis=MINAO
+ Number of basis functions:       2
+
+ Orbital guess generated from atomic densities.
+
+ Initial occupancy:   1
+
+ NELEC=    2   SYM=1   MS2= 0   THRE=1.0D-08   THRD=3.2D-06   THRG=3.2D-06  HFMA2=F  DIIS_START=2   DIIS_MAX=10   DIIS_INCORE=F
+
+ Level shifts:    0.00 (CLOSED)    0.00 (OPEN)    0.30 (GAP_MIN)
+
+ ITER           ETOT              DE          GRAD        DDIFF     DIIS  NEXP   TIME(IT)  TIME(TOT)  DIAG
+   1       -1.11675931      -1.11675931     0.00D+00     0.60D+00     0     0       0.00      0.00    start
+   2       -1.11675931       0.00000000     0.00D+00     0.00D+00     1     0       0.00      0.00    diag
+
+ Final occupancy:   1
+
+ !RHF STATE 1.1 Energy                 -1.116759307414
+  RHF One-electron energy              -2.506619573307
+  RHF Two-electron energy               0.674755926834
+  RHF Kinetic energy                    1.201287176956
+  RHF Nuclear energy                    0.715104339058
+  RHF Virial quotient                  -0.929635584927
+
+ !RHF STATE 1.1 Dipole moment           0.00000000     0.00000000    -0.00000000
+ Dipole moment /Debye                   0.00000000     0.00000000    -0.00000000
+
+ Orbital energies:
+
+           1.1          2.1
+     -0.578554     0.671143
+
+
+ HOMO      1.1    -0.578554 =     -15.7433eV
+ LUMO      2.1     0.671143 =      18.2627eV
+ LUMO-HOMO         1.249697 =      34.0060eV
+
+ Orbitals saved in record  2100.2
+
+
+ **********************************************************************************************************************************
+ DATASETS  * FILE   NREC   LENGTH (MB)   RECORD NAMES
+              1      19       29.02       500      610      700      900      950      970     1000      129      960     1100   
+                                          VAR    BASINP    GEOM    SYMINP    ZMAT    AOBASIS   BASIS     P2S    ABASIS      S 
+                                         1400     1410     1200     1210     1080     1600     1650     1300     1700   
+                                           T        V       H0       H01     AOSYM     SMH    MOLCAS    ERIS     OPER   
+
+              2       4        0.39       700     1000      520     2100   
+                                         GEOM     BASIS   MCVARS     RHF  
+
+ PROGRAMS   *        TOTAL    HF-SCF       INT
+ CPU TIMES  *         0.22      0.01      0.11
+ REAL TIME  *         0.23 SEC
+ DISK USED  *        33.66 MB
+ **********************************************************************************************************************************
+
+ HF/STO-3G energy=     -1.116759307414
+
+          HF-SCF
+     -1.11675931
+ **********************************************************************************************************************************
+ Molpro calculation terminated

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.ch3sh_ram36_fixed_parameter.v1",
+  "type": "object",
+  "required": ["schema", "configuration", "metrics", "missing_anchor_state_ids", "acceptance", "passed"],
+  "properties": {
+    "schema": {"const": "matrix.lock.ch3sh_ram36_fixed_parameter.v1"},
+    "configuration": {"type": "object"},
+    "metrics": {"type": "object"},
+    "missing_anchor_state_ids": {"type": "array", "items": {"type": "string"}},
+    "largest_component_differences": {"type": "array"},
+    "acceptance": {"type": "object", "additionalProperties": {"type": "boolean"}},
+    "passed": {"type": "boolean"}
+  }
+}

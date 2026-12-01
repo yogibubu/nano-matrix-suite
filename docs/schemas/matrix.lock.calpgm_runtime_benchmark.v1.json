@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.calpgm_runtime_benchmark.v1",
+  "type": "object",
+  "required": ["schema", "F", "dimension", "symmetry_sector_dimensions", "operator_count", "timing_seconds", "metrics", "passed"],
+  "properties": {
+    "schema": {"const": "matrix.lock.calpgm_runtime_benchmark.v1"},
+    "F": {"type": "integer", "minimum": 0},
+    "dimension": {"type": "integer", "minimum": 1},
+    "operator_count": {"type": "integer", "minimum": 1},
+    "symmetry_sector_dimensions": {"type": "array", "minItems": 1, "items": {"type": "integer", "minimum": 1}},
+    "root_count": {"type": "integer", "minimum": 1},
+    "native_extension": {"type": "boolean"},
+    "timing_seconds": {"type": "object"},
+    "compiled_wigner": {"type": "boolean"},
+    "metrics": {"type": "object"},
+    "passed": {"type": "boolean"}
+  }
+}

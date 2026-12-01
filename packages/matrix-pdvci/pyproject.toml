@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools==84.0.0", "wheel==0.48.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "matrix-pdvci"
+version = "0.1.0rc8"
+description = "Perturbatively dressed selected vibrational configuration interaction"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.24", "scipy>=1.10", "numba>=0.61"]
+
+[project.optional-dependencies]
+xh = ["matrix-zaff==0.1.0rc8"]
+symmetry = ["matrix-smith==0.1.0rc8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.matrix]
+release = false
+
+[tool.ruff]
+extend = "../../pyproject.toml"
+
+[tool.ruff.lint]
+extend-select = ["F"]

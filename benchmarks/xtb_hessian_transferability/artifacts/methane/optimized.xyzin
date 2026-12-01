@@ -1,0 +1,346 @@
+5
+MATRIX accepted post-ORACLE optimization chart geometry
+C 0 0 0
+H 0.8835366471413829 0 -0.6247547546204978
+H -0.8835366471413829 0 -0.6247547546204978
+H 0 -0.8835366471413829 0.6247547546204978
+H 0 0.8835366471413829 0.6247547546204978
+
+#SOURCE
+SCHEMA oracle.xyz.source.v1
+KIND auto
+FORMAT xyz
+PATH /example/local-workspace/Documents/MATRIX-projects/lcb26-link-xtb-hessian-methane-certified/keymaker-input/system.xyz
+
+#ORACLE_GEOMETRY_IDENTITY
+SCHEMA oracle.geometry_identity.v1
+OWNER ORACLE
+ENCODING CANONICAL_JSON_UTF8
+PAYLOAD_SHA256 5415980418e7a081b0b3f25a801297f245ac48e38669bf89c24fa92e2365e320
+[PAYLOAD]
+{"canonical_atoms":["C","H","H","H","H"],"canonical_geometry_sha256":"f77369f0248ac64b9101a1cf3034b5497a1d7c63a6016b447cccfb08cbc88a51","cartesian_tolerance_angstrom":1e-10,"geometry_change_authorization":"NONE","orthogonal_alignment_max_error_angstrom":2.6060734451852637e-18,"orthogonal_determinant":1.0,"owner":"ORACLE","pair_distance_error_method":"EXACT_ALL_PAIRS","pair_distance_max_error_angstrom":0.0,"proper_alignment_max_error_angstrom":2.6060734451852637e-18,"provenance":"ORACLE_LINK_CARTESIAN_PROVENANCE@1","raw_max_displacement_angstrom":0.0,"relation":"IDENTICAL","rigid_tolerance_angstrom":1e-06,"rotation_source_to_canonical":[[1.0,0.0,4.171354320893967e-18],[0.0,1.0,0.0],[-4.171354320893967e-18,0.0,1.0]],"schema":"oracle.geometry_identity.v1","source_atoms":["C","H","H","H","H"],"source_geometry_sha256":"f77369f0248ac64b9101a1cf3034b5497a1d7c63a6016b447cccfb08cbc88a51","translation_source_to_canonical_angstrom":[0.0,0.0,0.0]}
+
+#BASIC
+SCHEMA oracle.xyz.basic.v1
+CHARGE = 0
+MULTIPLICITY = 1
+POINT_GROUP = Td
+WATSON_REDUCTION = S
+T_K = 298.150000
+P_ATM = 1.000000
+
+#SYMMETRY
+SCHEMA oracle.xyz.symmetry.v1
+POINT_GROUP Td
+OPERATION_COUNT 24
+MAX_OPERATION_DEVIATION_ANGSTROM 3.7614247674e-16
+MEAN_OPERATION_DEVIATION_ANGSTROM 2.5142991282e-16
+SUPPORTED_SUBGROUPS C1,Cs,TD
+THRESHOLD_DISTANCE_ANGSTROM 0.001
+THRESHOLD_INERTIA_RELATIVE 0.001
+MAX_ROTATION_ORDER 6
+[OPERATIONS]
+1 LABEL=E MAX_DEVIATION=1.57009245868e-16 PERMUTATION=1,2,3,4,5 MATRIX=1,-1.39506965376e-32,1.25656703456e-16,0,1,0,-1.25656703456e-16,-1.11022302463e-16,1
+2 LABEL=C2_auto_1 MAX_DEVIATION=1.57009245868e-16 PERMUTATION=1,3,2,5,4 MATRIX=-1,1.39506965376e-32,-1.25656703456e-16,0,-1,0,-1.25656703456e-16,-1.11022302463e-16,1
+3 LABEL=C3_auto_1 MAX_DEVIATION=2.23334941633e-16 PERMUTATION=1,3,5,4,2 MATRIX=-0.5,-0.5,-0.707106781187,0.5,0.5,-0.707106781187,0.707106781187,-0.707106781187,-1.25451150602e-16
+4 LABEL=C3_auto_2 MAX_DEVIATION=3.60596617693e-16 PERMUTATION=1,4,2,3,5 MATRIX=-0.5,-0.5,0.707106781187,0.5,0.5,0.707106781187,-0.707106781187,0.707106781187,-1.9632335346e-17
+5 LABEL=C3_auto_3 MAX_DEVIATION=2.23334941633e-16 PERMUTATION=1,3,4,2,5 MATRIX=-0.5,0.5,-0.707106781187,-0.5,0.5,0.707106781187,0.707106781187,0.707106781187,-1.25451150602e-16
+6 LABEL=C3_auto_4 MAX_DEVIATION=3.7614247674e-16 PERMUTATION=1,5,2,4,3 MATRIX=-0.5,0.5,0.707106781187,-0.5,0.5,-0.707106781187,-0.707106781187,-0.707106781187,-3.6212951108e-16
+7 LABEL=C2_auto_2 MAX_DEVIATION=1.68161253353e-16 PERMUTATION=1,4,5,2,3 MATRIX=0,-1,-9.63879014688e-17,-1,0,-1.25656703456e-16,1.25656703456e-16,-1.46344009937e-17,-1
+8 LABEL=C2_auto_3 MAX_DEVIATION=1.68161253353e-16 PERMUTATION=1,5,4,3,2 MATRIX=0,1,-9.63879014688e-17,1,0,1.25656703456e-16,1.25656703456e-16,1.46344009937e-17,-1
+9 LABEL=C3_auto_5 MAX_DEVIATION=3.7614247674e-16 PERMUTATION=1,2,5,3,4 MATRIX=0.5,-0.5,-0.707106781187,0.5,-0.5,0.707106781187,-0.707106781187,-0.707106781187,-3.6212951108e-16
+10 LABEL=C3_auto_6 MAX_DEVIATION=2.23334941633e-16 PERMUTATION=1,4,3,5,2 MATRIX=0.5,-0.5,0.707106781187,0.5,-0.5,-0.707106781187,0.707106781187,0.707106781187,-1.25451150602e-16
+11 LABEL=C3_auto_7 MAX_DEVIATION=3.60596617693e-16 PERMUTATION=1,2,4,5,3 MATRIX=0.5,0.5,-0.707106781187,-0.5,-0.5,-0.707106781187,-0.707106781187,0.707106781187,-1.9632335346e-17
+12 LABEL=C3_auto_8 MAX_DEVIATION=2.23334941633e-16 PERMUTATION=1,5,3,2,4 MATRIX=0.5,0.5,0.707106781187,-0.5,-0.5,0.707106781187,0.707106781187,-0.707106781187,-1.25451150602e-16
+13 LABEL=sigma_auto_1 MAX_DEVIATION=1.57009245868e-16 PERMUTATION=1,3,2,4,5 MATRIX=-1,1.39506965376e-32,-1.25656703456e-16,0,1,0,-1.25656703456e-16,-1.11022302463e-16,1
+14 LABEL=iC4_auto_1 MAX_DEVIATION=2.23334941633e-16 PERMUTATION=1,3,5,2,4 MATRIX=-0.5,-0.5,-0.707106781187,-0.5,-0.5,0.707106781187,0.707106781187,-0.707106781187,-1.25451150602e-16
+15 LABEL=iC4_auto_2 MAX_DEVIATION=3.60596617693e-16 PERMUTATION=1,4,2,5,3 MATRIX=-0.5,-0.5,0.707106781187,-0.5,-0.5,-0.707106781187,-0.707106781187,0.707106781187,-1.9632335346e-17
+16 LABEL=iC4_auto_3 MAX_DEVIATION=2.23334941633e-16 PERMUTATION=1,3,4,5,2 MATRIX=-0.5,0.5,-0.707106781187,0.5,-0.5,-0.707106781187,0.707106781187,0.707106781187,-1.25451150602e-16
+17 LABEL=iC4_auto_4 MAX_DEVIATION=3.7614247674e-16 PERMUTATION=1,5,2,3,4 MATRIX=-0.5,0.5,0.707106781187,0.5,-0.5,0.707106781187,-0.707106781187,-0.707106781187,-3.6212951108e-16
+18 LABEL=iC4_auto_5 MAX_DEVIATION=1.68161253353e-16 PERMUTATION=1,4,5,3,2 MATRIX=0,-1,-9.63879014688e-17,1,0,1.25656703456e-16,1.25656703456e-16,-1.46344009937e-17,-1
+19 LABEL=iC4_auto_6 MAX_DEVIATION=1.68161253353e-16 PERMUTATION=1,5,4,2,3 MATRIX=0,1,-9.63879014688e-17,-1,0,-1.25656703456e-16,1.25656703456e-16,1.46344009937e-17,-1
+20 LABEL=sigma_auto_2 MAX_DEVIATION=3.7614247674e-16 PERMUTATION=1,2,5,4,3 MATRIX=0.5,-0.5,-0.707106781187,-0.5,0.5,-0.707106781187,-0.707106781187,-0.707106781187,-3.6212951108e-16
+21 LABEL=sigma_auto_3 MAX_DEVIATION=2.23334941633e-16 PERMUTATION=1,4,3,2,5 MATRIX=0.5,-0.5,0.707106781187,-0.5,0.5,0.707106781187,0.707106781187,0.707106781187,-1.25451150602e-16
+22 LABEL=sigma_auto_4 MAX_DEVIATION=3.60596617693e-16 PERMUTATION=1,2,4,3,5 MATRIX=0.5,0.5,-0.707106781187,0.5,0.5,0.707106781187,-0.707106781187,0.707106781187,-1.9632335346e-17
+23 LABEL=sigma_auto_5 MAX_DEVIATION=2.23334941633e-16 PERMUTATION=1,5,3,4,2 MATRIX=0.5,0.5,0.707106781187,0.5,0.5,-0.707106781187,0.707106781187,-0.707106781187,-1.25451150602e-16
+24 LABEL=sigma_auto_6 MAX_DEVIATION=1.57009245868e-16 PERMUTATION=1,2,3,5,4 MATRIX=1,-1.39506965376e-32,1.25656703456e-16,0,-1,0,-1.25656703456e-16,-1.11022302463e-16,1
+[ATOM_CLASSES]
+1 ATOMS=1
+2 ATOMS=2,3,4,5
+
+#TOPOLOGY
+SCHEMA matrix.xyz.topology.v3
+INDEXING ATOMS=ONE_BASED
+BOND_ORDER_SOURCE ORACLE Pauling estimate
+RING_BASIS_POLICY CHORDLESS_NONMETAL_MINIMUM_CYCLE_BASIS
+RING_BASIS_ALGORITHM HORTON_UNWEIGHTED_MCB
+RING_BASIS_COMPLETE YES
+RING_CANDIDATE_COUNT 0
+RING_BASIS_RANK 0
+RING_BASIS_COUNT 0
+RING_BASIS_MAXIMUM_SIZE 0
+RING_BASIS_ALLOWED_ATOMS 5
+RING_BASIS_ALLOWED_EDGES 4
+RING_BASIS_EXCLUDED_ATOMS NONE
+[BONDS]
+1 2
+1 3
+1 4
+1 5
+[TRANSITIONAL_CONTACTS]
+NONE
+[BOND_ORDERS]
+1 2 0.9604468915
+1 3 0.9604468915
+1 4 0.9604468915
+1 5 0.9604468915
+[BOND_ORDER_COMPONENTS]
+COLUMNS ATOM_I ATOM_J BO BO_SIGMA BO_PI BO_PI_PI
+1 2 0.9604468915 0.9604468915 0 0
+1 3 0.9604468915 0.9604468915 0 0
+1 4 0.9604468915 0.9604468915 0 0
+1 5 0.9604468915 0.9604468915 0 0
+[RINGS]
+NONE
+[AUTOMORPHISMS]
+SCHEMA matrix.xyz.topology_automorphisms.v2
+LABEL_POLICY ELEMENT+SYNTHON_SIGNATURE+EXTERNAL_ATTACHMENTS/BOND_CLASS+FULL_GRAPH_EXTENSION_VF2+CYCLE_BASIS_INDEPENDENT
+ORBIT_COUNT 0
+NONE
+[AROMATICITY]
+ATOMS NONE
+
+#AROMATICITY
+SCHEMA matrix.xyz.aromaticity.v1
+OWNER ORACLE
+INDEXING ATOMS=ONE_BASED
+MODEL GEOMETRY_FIRST_HUCKEL_FUSED_V2
+PLANARITY_TOLERANCE_ANGSTROM 0.1
+PLANARITY_PROJECTOR LOCAL_RING_PLANES_SHARED_ATOM_AVERAGE
+ATOMS NONE
+BONDS NONE
+
+#SYNTHONS
+SCHEMA matrix.xyz.synthons.v4
+INDEXING ATOMS=ONE_BASED
+CHARGE_SOURCE ORACLE electronegativity estimate
+BOND_ORDER_SOURCE ORACLE Pauling estimate
+COLUMNS ATOM Z ZEFF CHARGE COVALENCY DELOCALIZATION RADIAL_DISPERSION STRAIN SIGMA_INDEX PI_INDEX PI_PI_INDEX SIGNATURE
+1 C 5.6634034 -0.46666667 0.47339005 0.85092919 0 0.25470523 3.8417876 0 0 6,False,3,2
+2 H 0.88333333 0.11666667 0.47339005 0.96044689 0 0 0.96044689 0 0 1,False,1,0
+3 H 0.88333333 0.11666667 0.47339005 0.96044689 0 0 0.96044689 0 0 1,False,1,0
+4 H 0.88333333 0.11666667 0.47339005 0.96044689 0 0 0.96044689 0 0 1,False,1,0
+5 H 0.88333333 0.11666667 0.47339005 0.96044689 0 0 0.96044689 0 0 1,False,1,0
+
+#FRAGMENTS
+SCHEMA matrix.xyz.fragments.v1
+STATUS BUILT
+DEPENDENCIES TOPOLOGY=matrix.xyz.topology.v3 SYNTHONS=matrix.xyz.synthons.v4
+INDEXING ATOMS=ONE_BASED
+STRATEGY CONNECTED_COMPONENTS
+FRAGMENT_COUNT 1
+REFERENCE_FRAGMENT F001
+[FRAGMENTS]
+F001 LABEL=component_1 SIZE=5 ATOMS=1,2,3,4,5 CHARGE=UNSPECIFIED MULTIPLICITY=UNSPECIFIED
+[CENTERS]
+F001 X=0 Y=0 Z=0
+[FRAMES]
+F001 X=0.816496580928,0,-0.57735026919 Y=0,1,0 Z=0.57735026919,-0,0.816496580928
+[ATTACHMENT_SITES]
+NONE
+
+#INTERACTION_CENTERS
+SCHEMA oracle.xyz.interaction_centers.v2
+STATUS BUILT
+DEPENDENCIES TOPOLOGY=matrix.xyz.topology.v3 SYNTHONS=matrix.xyz.synthons.v4
+INDEXING ATOMS=ONE_BASED
+STRATEGY TOPOLOGY_HAPTIC_AND_HBOND_CENTER_CANDIDATES
+CENTER_COUNT 4
+INTERACTION_COUNT 0
+[CENTERS]
+C001 KIND=BOND_CENTER LABEL=bond_1_2 ATOMS=1,2 X=0.441768323571 Y=0 Z=-0.31237737731 HAPTICITY=2 SOURCE=TOPOLOGY_BOND
+C002 KIND=BOND_CENTER LABEL=bond_1_3 ATOMS=1,3 X=-0.441768323571 Y=0 Z=-0.31237737731 HAPTICITY=2 SOURCE=TOPOLOGY_BOND
+C003 KIND=BOND_CENTER LABEL=bond_1_4 ATOMS=1,4 X=0 Y=-0.441768323571 Z=0.31237737731 HAPTICITY=2 SOURCE=TOPOLOGY_BOND
+C004 KIND=BOND_CENTER LABEL=bond_1_5 ATOMS=1,5 X=0 Y=0.441768323571 Z=0.31237737731 HAPTICITY=2 SOURCE=TOPOLOGY_BOND
+[INTERACTIONS]
+NONE
+
+#PRIMITIVES
+SCHEMA matrix.xyz.primitives.v2
+OWNER ORACLE
+INDEXING ATOMS=ONE_BASED
+B_MATRIX_EVALUATION REFERENCE_GEOMETRY
+B_MATRIX_DERIVATIVE ANALYTIC_LOCAL_NUMERICAL_FRAGMENT
+B_MATRIX_FD_STEP_ANGSTROM 1e-5
+REFERENCE_GEOMETRY_SHA256 ede4a4e06c607d61b6b7d060af10c25eb2bfd2efc5e61952fb2522dd225780f9
+PRIMITIVE_COUNT 14
+B_MATRIX_ROWS 14
+B_MATRIX_COLUMNS 15
+B_MATRIX_RANK 9
+B_MATRIX_SHA256 e6b2b96856cf146a698f55e1f209bf4a7314e21c9930664b385bbe4d634cccb3
+B_MATRIX_STORAGE DENSE
+B_MATRIX_RANK_METHOD NUMERICAL_SVD
+[DEFINITIONS]
+COLUMNS ID KIND FUNCTION ATOMS MODE REF VALUE
+P0001 bond R 1,2 0 NONE 1.082106977272929
+P0002 bond R 1,3 0 NONE 1.082106977272929
+P0003 bond R 1,4 0 NONE 1.082106977272929
+P0004 bond R 1,5 0 NONE 1.082106977272929
+P0005 angle A 2,1,3 0 NONE 1.910633236249018
+P0006 angle A 2,1,4 0 NONE 1.910633236249019
+P0007 angle A 2,1,5 0 NONE 1.910633236249019
+P0008 angle A 3,1,4 0 NONE 1.910633236249019
+P0009 angle A 3,1,5 0 NONE 1.910633236249019
+P0010 angle A 4,1,5 0 NONE 1.910633236249018
+P0011 out_of_plane U 1,2,3,4 0 NONE 0.9553166181245093
+P0012 out_of_plane U 1,2,3,5 0 NONE -0.9553166181245093
+P0013 out_of_plane U 1,2,4,5 0 NONE 0.9553166181245093
+P0014 out_of_plane U 1,3,4,5 0 NONE -0.9553166181245093
+
+#ORACLE_SONIC_CONTRACT
+SCHEMA matrix.oracle_sonic_contract.v2
+OWNER ORACLE
+ENCODING CANONICAL_JSON_UTF8
+PAYLOAD_SHA256 a2d22f26d2226ec1d6a7ea646a02b28f86229a16bf1fb20d5fb8f984bcce727d
+[PAYLOAD]
+{"auxiliary_contacts":[],"auxiliary_cycle_rank":0,"chemical_policy_sha256":"85651f87b85aa60b47b071dc28491cc7f2d29ca11cf1018e05be120f613f955b","geometry_identity_payload_sha256":"5415980418e7a081b0b3f25a801297f245ac48e38669bf89c24fa92e2365e320","local_perception_domains":[{"center_atom":1,"confidence":"HIGH","domain_id":"LC00001","equivalence_classes":[{"centroid_distance_angstrom":1.0821069772729288,"centroid_effective_atomic_number":0.88333333,"class_id":"C001","maximum_distance_spread_angstrom":0.0,"maximum_zeff_spread":0.0,"members":[2,3,4,5]}],"kind":"ATOM_CENTER","members":[2,3,4,5],"operation_count":24,"proposed_group":"Td","provenance":"ORACLE_LOCAL_EQUIVALENCE_AND_PSEUDOSYMMETRY@1:ATOM_CENTER","provider":"ORACLE_LOCAL_EQUIVALENCE_AND_PSEUDOSYMMETRY","provider_version":"1","template_decision":{"best_template":"TETRAHEDRAL","competing_score":0.47140452079103157,"competing_template":"SQUARE_PLANAR","margin":0.47140452079103146,"margin_headroom":0.45140452079103144,"rms_headroom":0.11999999999999987,"score":1.2819751242557092e-16,"selected_template":"TETRAHEDRAL","status":"FROZEN","threshold_sensitivity":"STABLE"},"thresholds":[["ZEFF_EQUIVALENCE",0.0005,"DIMENSIONLESS"],["RADIAL_EQUIVALENCE",0.001,"ANGSTROM"],["TEMPLATE_RMS",0.12,"COSINE_RMS"],["TEMPLATE_MARGIN",0.02,"COSINE_RMS"],["ANGLE_CLASS",0.02,"COSINE"]]}],"multicenter_domains":[],"owner":"ORACLE","perception_handoff":null,"perception_history":null,"primary_cycle_rank":0,"primary_topology":{"atomic_numbers":[6,1,1,1,1],"bonds":[[1,2],[1,3],[1,4],[1,5]],"cycle_rank":0,"fragments":[{"atoms":[1,2,3,4,5],"fragment_id":"F001"}],"natoms":5,"rings":[],"symmetry_permutations":[[1,2,3,4,5],[1,3,2,5,4],[1,3,5,4,2],[1,4,2,3,5],[1,3,4,2,5],[1,5,2,4,3],[1,4,5,2,3],[1,5,4,3,2],[1,2,5,3,4],[1,4,3,5,2],[1,2,4,5,3],[1,5,3,2,4],[1,3,2,4,5],[1,3,5,2,4],[1,4,2,5,3],[1,3,4,5,2],[1,5,2,3,4],[1,4,5,3,2],[1,5,4,2,3],[1,2,5,4,3],[1,4,3,2,5],[1,2,4,3,5],[1,5,3,4,2],[1,2,3,5,4]],"topology_hash":"da231240bfb52fe3926778267a7c6225a236e43f4c88354130d7da58a77ccbad"},"primitive_candidates":[{"analytic_wilson_indices":[],"analytic_wilson_row":[-0.816496580927726,0.0,0.5773502691896258,0.816496580927726,0.0,-0.5773502691896258,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"analytic_wilson_values":[],"atoms":[1,2],"candidate_id":"P00001","domain_id":"PRIMARY_TOPOLOGY::BOND:1-2","family":"STRETCH","frame_atoms":[],"function":"R","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER@2","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"ANGSTROM","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[0.816496580927726,0.0,0.5773502691896258,0.0,0.0,0.0,-0.816496580927726,0.0,-0.5773502691896258,0.0,0.0,0.0,0.0,0.0,0.0],"analytic_wilson_values":[],"atoms":[1,3],"candidate_id":"P00002","domain_id":"PRIMARY_TOPOLOGY::BOND:1-3","family":"STRETCH","frame_atoms":[],"function":"R","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER@2","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"ANGSTROM","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[0.0,0.816496580927726,-0.5773502691896258,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-0.816496580927726,0.5773502691896258,0.0,0.0,0.0],"analytic_wilson_values":[],"atoms":[1,4],"candidate_id":"P00003","domain_id":"PRIMARY_TOPOLOGY::BOND:1-4","family":"STRETCH","frame_atoms":[],"function":"R","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER@2","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"ANGSTROM","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[0.0,-0.816496580927726,-0.5773502691896258,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.816496580927726,0.5773502691896258],"analytic_wilson_values":[],"atoms":[1,5],"candidate_id":"P00004","domain_id":"PRIMARY_TOPOLOGY::BOND:1-5","family":"STRETCH","frame_atoms":[],"function":"R","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER@2","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"ANGSTROM","wilson_column_count":0},{"analyt
+ic_wilson_indices":[],"analytic_wilson_row":[0.0,0.0,-1.509086620964998,0.5335426915411217,0.0,0.754543310482499,-0.5335426915411217,0.0,0.754543310482499,0.0,0.0,0.0,0.0,0.0,0.0],"analytic_wilson_values":[],"atoms":[2,1,3],"candidate_id":"P00005","domain_id":"PRIMARY_TOPOLOGY::CENTER:1::BEND","family":"BEND","frame_atoms":[],"function":"A","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER@2","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[1.0670853830822433,-1.0670853830822433,0.0,-0.26677134577056083,0.8003140373116824,-0.3772716552412495,0.0,0.0,0.0,-0.8003140373116824,0.26677134577056083,0.3772716552412495,0.0,0.0,0.0],"analytic_wilson_values":[],"atoms":[2,1,4],"candidate_id":"P00006","domain_id":"PRIMARY_TOPOLOGY::CENTER:1::BEND","family":"BEND","frame_atoms":[],"function":"A","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER@2","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[1.0670853830822433,1.0670853830822433,0.0,-0.26677134577056083,-0.8003140373116824,-0.3772716552412495,0.0,0.0,0.0,0.0,0.0,0.0,-0.8003140373116824,-0.26677134577056083,0.3772716552412495],"analytic_wilson_values":[],"atoms":[2,1,5],"candidate_id":"P00007","domain_id":"PRIMARY_TOPOLOGY::CENTER:1::BEND","family":"BEND","frame_atoms":[],"function":"A","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER@2","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[-1.0670853830822433,-1.0670853830822433,0.0,0.0,0.0,0.0,0.26677134577056083,0.8003140373116824,-0.3772716552412495,0.8003140373116824,0.26677134577056083,0.3772716552412495,0.0,0.0,0.0],"analytic_wilson_values":[],"atoms":[3,1,4],"candidate_id":"P00008","domain_id":"PRIMARY_TOPOLOGY::CENTER:1::BEND","family":"BEND","frame_atoms":[],"function":"A","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER@2","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[-1.0670853830822433,1.0670853830822433,0.0,0.0,0.0,0.0,0.26677134577056083,-0.8003140373116824,-0.3772716552412495,0.0,0.0,0.0,0.8003140373116824,-0.26677134577056083,0.3772716552412495],"analytic_wilson_values":[],"atoms":[3,1,5],"candidate_id":"P00009","domain_id":"PRIMARY_TOPOLOGY::CENTER:1::BEND","family":"BEND","frame_atoms":[],"function":"A","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER@2","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[0.0,0.0,1.509086620964998,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-0.5335426915411217,-0.754543310482499,0.0,0.5335426915411217,-0.754543310482499],"analytic_wilson_values":[],"atoms":[4,1,5],"candidate_id":"P00010","domain_id":"PRIMARY_TOPOLOGY::CENTER:1::BEND","family":"BEND","frame_atoms":[],"function":"A","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER@2","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[0.0,2.134170766164486,0.754543310482499,0.0,-0.8003140373116824,0.0,0.0,-0.8003140373116824,0.0,0.0,-0.5335426915411215,-0.754543310482499,0.0,0.0,0.0],"analytic_wilson_values":[],"atoms":[1,2,3,4],"candidate_id":"P00011","domain_id":"PRIMARY_TOPOLOGY::CENTER:1::OUT_OF_PLANE","family":"OUT_OF_PLANE","frame_atoms":[],"function":"U","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER@2","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[0.0,2.134170766164486,-0.754543310482499,0.0,-0.8003140373116824,0.0,0.0,-0.8003140373116824,0.0,0.0,0.0,0.0,0.0,-0.5335426915411215
+,0.754543310482499],"analytic_wilson_values":[],"atoms":[1,2,3,5],"candidate_id":"P00012","domain_id":"PRIMARY_TOPOLOGY::CENTER:1::OUT_OF_PLANE","family":"OUT_OF_PLANE","frame_atoms":[],"function":"U","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER@2","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[-1.6006280746233652,-0.5335426915411213,-1.5090866209649976,0.40015701865584163,0.4001570186558412,0.5659074828618741,0.0,0.0,0.0,0.4001570186558413,0.40015701865584086,0.5659074828618743,0.8003140373116824,-0.26677134577056066,0.3772716552412491],"analytic_wilson_values":[],"atoms":[1,2,4,5],"candidate_id":"P00013","domain_id":"PRIMARY_TOPOLOGY::CENTER:1::OUT_OF_PLANE","family":"OUT_OF_PLANE","frame_atoms":[],"function":"U","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER@2","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[-1.6006280746233652,0.5335426915411213,1.5090866209649976,0.0,0.0,0.0,0.40015701865584163,-0.4001570186558412,-0.5659074828618741,0.4001570186558413,-0.40015701865584086,-0.5659074828618743,0.8003140373116824,0.26677134577056066,-0.3772716552412491],"analytic_wilson_values":[],"atoms":[1,3,4,5],"candidate_id":"P00014","domain_id":"PRIMARY_TOPOLOGY::CENTER:1::OUT_OF_PLANE","family":"OUT_OF_PLANE","frame_atoms":[],"function":"U","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER@2","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[-0.5335426915411213,-1.6006280746233652,-1.5090866209649976,0.40015701865584086,0.4001570186558413,0.5659074828618743,-0.26677134577056066,0.8003140373116824,0.3772716552412491,0.4001570186558412,0.40015701865584163,0.5659074828618741,0.0,0.0,0.0],"analytic_wilson_values":[],"atoms":[1,2,4,3],"candidate_id":"P00015","domain_id":"PRIMARY_TOPOLOGY::PLANE_SUPPORT","family":"OUT_OF_PLANE","frame_atoms":[],"function":"U","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[0.5335426915411213,-1.6006280746233652,1.5090866209649976,-0.40015701865584086,0.4001570186558413,-0.5659074828618743,0.26677134577056066,0.8003140373116824,-0.3772716552412491,0.0,0.0,0.0,-0.4001570186558412,0.40015701865584163,-0.5659074828618741],"analytic_wilson_values":[],"atoms":[1,2,5,3],"candidate_id":"P00016","domain_id":"PRIMARY_TOPOLOGY::PLANE_SUPPORT","family":"OUT_OF_PLANE","frame_atoms":[],"function":"U","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[1.6006280746233652,-0.5335426915411213,1.5090866209649976,-0.40015701865584163,0.4001570186558412,-0.5659074828618741,0.0,0.0,0.0,-0.8003140373116824,-0.26677134577056066,-0.3772716552412491,-0.4001570186558413,0.40015701865584086,-0.5659074828618743],"analytic_wilson_values":[],"atoms":[1,2,5,4],"candidate_id":"P00017","domain_id":"PRIMARY_TOPOLOGY::PLANE_SUPPORT","family":"OUT_OF_PLANE","frame_atoms":[],"function":"U","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[0.0,-2.134170766164486,-0.754543310482499,0.0,0.8003140373116824,0.0,0.0,0.8003140373116824,0.0,0.0,0.5335426915411215,0.754543310482499,0.0,0.0,0.0],"analytic_wilson_values":[],"atoms":[1,3,2,4],"candidate_id":"P00018","domain_id":"PRIMARY_TOPOLOGY::PLANE_SUPPORT","family":"OUT_OF_PLANE","frame_atoms":[],"function":"U","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER","ref_at
+oms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[0.0,-2.134170766164486,0.754543310482499,0.0,0.8003140373116824,0.0,0.0,0.8003140373116824,0.0,0.0,0.0,0.0,0.0,0.5335426915411215,-0.754543310482499],"analytic_wilson_values":[],"atoms":[1,3,2,5],"candidate_id":"P00019","domain_id":"PRIMARY_TOPOLOGY::PLANE_SUPPORT","family":"OUT_OF_PLANE","frame_atoms":[],"function":"U","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[-0.5335426915411213,1.6006280746233652,1.5090866209649976,-0.26677134577056066,-0.8003140373116824,-0.3772716552412491,0.40015701865584086,-0.4001570186558413,-0.5659074828618743,0.4001570186558412,-0.40015701865584163,-0.5659074828618741,0.0,0.0,0.0],"analytic_wilson_values":[],"atoms":[1,3,4,2],"candidate_id":"P00020","domain_id":"PRIMARY_TOPOLOGY::PLANE_SUPPORT","family":"OUT_OF_PLANE","frame_atoms":[],"function":"U","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[0.5335426915411213,1.6006280746233652,-1.5090866209649976,0.26677134577056066,-0.8003140373116824,0.3772716552412491,-0.40015701865584086,-0.4001570186558413,0.5659074828618743,0.0,0.0,0.0,-0.4001570186558412,-0.40015701865584163,0.5659074828618741],"analytic_wilson_values":[],"atoms":[1,3,5,2],"candidate_id":"P00021","domain_id":"PRIMARY_TOPOLOGY::PLANE_SUPPORT","family":"OUT_OF_PLANE","frame_atoms":[],"function":"U","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[1.6006280746233652,0.5335426915411213,-1.5090866209649976,0.0,0.0,0.0,-0.40015701865584163,-0.4001570186558412,0.5659074828618741,-0.8003140373116824,0.26677134577056066,0.3772716552412491,-0.4001570186558413,-0.40015701865584086,0.5659074828618743],"analytic_wilson_values":[],"atoms":[1,3,5,4],"candidate_id":"P00022","domain_id":"PRIMARY_TOPOLOGY::PLANE_SUPPORT","family":"OUT_OF_PLANE","frame_atoms":[],"function":"U","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[0.5335426915411213,1.6006280746233652,1.5090866209649976,-0.40015701865584086,-0.4001570186558413,-0.5659074828618743,0.26677134577056066,-0.8003140373116824,-0.3772716552412491,-0.4001570186558412,-0.40015701865584163,-0.5659074828618741,0.0,0.0,0.0],"analytic_wilson_values":[],"atoms":[1,4,2,3],"candidate_id":"P00023","domain_id":"PRIMARY_TOPOLOGY::PLANE_SUPPORT","family":"OUT_OF_PLANE","frame_atoms":[],"function":"U","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[1.6006280746233652,0.5335426915411213,1.5090866209649976,-0.40015701865584163,-0.4001570186558412,-0.5659074828618741,0.0,0.0,0.0,-0.4001570186558413,-0.40015701865584086,-0.5659074828618743,-0.8003140373116824,0.26677134577056066,-0.3772716552412491],"analytic_wilson_values":[],"atoms":[1,4,2,5],"candidate_id":"P00024","domain_id":"PRIMARY_TOPOLOGY::PLANE_SUPPORT","family":"OUT_OF_PLANE","frame_atoms":[],"function":"U","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[0.5335426915411213,-1.6006280746233652,-1.5090866209649976,0.26677134577056066,0.8003140373116824,0.3772716552412491,-0.40015701865584086,0.4001570186558413,0.565907482861874
+3,-0.4001570186558412,0.40015701865584163,0.5659074828618741,0.0,0.0,0.0],"analytic_wilson_values":[],"atoms":[1,4,3,2],"candidate_id":"P00025","domain_id":"PRIMARY_TOPOLOGY::PLANE_SUPPORT","family":"OUT_OF_PLANE","frame_atoms":[],"function":"U","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[1.6006280746233652,-0.5335426915411213,-1.5090866209649976,0.0,0.0,0.0,-0.40015701865584163,0.4001570186558412,0.5659074828618741,-0.4001570186558413,0.40015701865584086,0.5659074828618743,-0.8003140373116824,-0.26677134577056066,0.3772716552412491],"analytic_wilson_values":[],"atoms":[1,4,3,5],"candidate_id":"P00026","domain_id":"PRIMARY_TOPOLOGY::PLANE_SUPPORT","family":"OUT_OF_PLANE","frame_atoms":[],"function":"U","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[-2.134170766164486,0.0,-0.754543310482499,0.5335426915411215,0.0,0.754543310482499,0.0,0.0,0.0,0.8003140373116824,0.0,0.0,0.8003140373116824,0.0,0.0],"analytic_wilson_values":[],"atoms":[1,4,5,2],"candidate_id":"P00027","domain_id":"PRIMARY_TOPOLOGY::PLANE_SUPPORT","family":"OUT_OF_PLANE","frame_atoms":[],"function":"U","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[-2.134170766164486,0.0,0.754543310482499,0.0,0.0,0.0,0.5335426915411215,0.0,-0.754543310482499,0.8003140373116824,0.0,0.0,0.8003140373116824,0.0,0.0],"analytic_wilson_values":[],"atoms":[1,4,5,3],"candidate_id":"P00028","domain_id":"PRIMARY_TOPOLOGY::PLANE_SUPPORT","family":"OUT_OF_PLANE","frame_atoms":[],"function":"U","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[-0.5335426915411213,1.6006280746233652,-1.5090866209649976,0.40015701865584086,-0.4001570186558413,0.5659074828618743,-0.26677134577056066,-0.8003140373116824,0.3772716552412491,0.0,0.0,0.0,0.4001570186558412,-0.40015701865584163,0.5659074828618741],"analytic_wilson_values":[],"atoms":[1,5,2,3],"candidate_id":"P00029","domain_id":"PRIMARY_TOPOLOGY::PLANE_SUPPORT","family":"OUT_OF_PLANE","frame_atoms":[],"function":"U","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[-1.6006280746233652,0.5335426915411213,-1.5090866209649976,0.40015701865584163,-0.4001570186558412,0.5659074828618741,0.0,0.0,0.0,0.8003140373116824,0.26677134577056066,0.3772716552412491,0.4001570186558413,-0.40015701865584086,0.5659074828618743],"analytic_wilson_values":[],"atoms":[1,5,2,4],"candidate_id":"P00030","domain_id":"PRIMARY_TOPOLOGY::PLANE_SUPPORT","family":"OUT_OF_PLANE","frame_atoms":[],"function":"U","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[-0.5335426915411213,-1.6006280746233652,1.5090866209649976,-0.26677134577056066,0.8003140373116824,-0.3772716552412491,0.40015701865584086,0.4001570186558413,-0.5659074828618743,0.0,0.0,0.0,0.4001570186558412,0.40015701865584163,-0.5659074828618741],"analytic_wilson_values":[],"atoms":[1,5,3,2],"candidate_id":"P00031","domain_id":"PRIMARY_TOPOLOGY::PLANE_SUPPORT","family":"OUT_OF_PLANE","frame_atoms":[],"function":"U","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0
+},{"analytic_wilson_indices":[],"analytic_wilson_row":[-1.6006280746233652,-0.5335426915411213,1.5090866209649976,0.0,0.0,0.0,0.40015701865584163,0.4001570186558412,-0.5659074828618741,0.8003140373116824,-0.26677134577056066,-0.3772716552412491,0.4001570186558413,0.40015701865584086,-0.5659074828618743],"analytic_wilson_values":[],"atoms":[1,5,3,4],"candidate_id":"P00032","domain_id":"PRIMARY_TOPOLOGY::PLANE_SUPPORT","family":"OUT_OF_PLANE","frame_atoms":[],"function":"U","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[2.134170766164486,0.0,0.754543310482499,-0.5335426915411215,0.0,-0.754543310482499,0.0,0.0,0.0,-0.8003140373116824,0.0,0.0,-0.8003140373116824,0.0,0.0],"analytic_wilson_values":[],"atoms":[1,5,4,2],"candidate_id":"P00033","domain_id":"PRIMARY_TOPOLOGY::PLANE_SUPPORT","family":"OUT_OF_PLANE","frame_atoms":[],"function":"U","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[2.134170766164486,0.0,-0.754543310482499,0.0,0.0,0.0,-0.5335426915411215,0.0,0.754543310482499,-0.8003140373116824,0.0,0.0,-0.8003140373116824,0.0,0.0],"analytic_wilson_values":[],"atoms":[1,5,4,3],"candidate_id":"P00034","domain_id":"PRIMARY_TOPOLOGY::PLANE_SUPPORT","family":"OUT_OF_PLANE","frame_atoms":[],"function":"U","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0}],"primitive_mode":"CHEMICAL_PRIMITIVES","provenance":"ORACLE_SONIC_CONTRACT_BUILDER@2","reference_geometry_sha256":"f77369f0248ac64b9101a1cf3034b5497a1d7c63a6016b447cccfb08cbc88a51","robustness_audit":null,"schema":"matrix.oracle_sonic_contract.v2","selective_out_of_plane_primitives":[],"structural_sites":[{"center_angstrom":[0.441768323571,0.0,-0.31237737731],"effective_radius_angstrom":1.68425,"exposed":true,"fragment_ids":["F001"],"frame":[[1.0,0.0,0.0],[0.0,1.0,0.0],[0.0,0.0,1.0]],"kind":"BOND_CENTER","members":[1,2],"provenance":"TOPOLOGY_BOND:MEMBERWISE_QUALIFIED_VDW_MEAN","provider":"ORACLE_INTERACTION_CENTERS","provider_version":"2","site_id":"C001"},{"center_angstrom":[-0.441768323571,0.0,-0.31237737731],"effective_radius_angstrom":1.68425,"exposed":true,"fragment_ids":["F001"],"frame":[[1.0,0.0,0.0],[0.0,1.0,0.0],[0.0,0.0,1.0]],"kind":"BOND_CENTER","members":[1,3],"provenance":"TOPOLOGY_BOND:MEMBERWISE_QUALIFIED_VDW_MEAN","provider":"ORACLE_INTERACTION_CENTERS","provider_version":"2","site_id":"C002"},{"center_angstrom":[0.0,-0.441768323571,0.31237737731],"effective_radius_angstrom":1.68425,"exposed":true,"fragment_ids":["F001"],"frame":[[1.0,0.0,0.0],[0.0,1.0,0.0],[0.0,0.0,1.0]],"kind":"BOND_CENTER","members":[1,4],"provenance":"TOPOLOGY_BOND:MEMBERWISE_QUALIFIED_VDW_MEAN","provider":"ORACLE_INTERACTION_CENTERS","provider_version":"2","site_id":"C003"},{"center_angstrom":[0.0,0.441768323571,0.31237737731],"effective_radius_angstrom":1.68425,"exposed":true,"fragment_ids":["F001"],"frame":[[1.0,0.0,0.0],[0.0,1.0,0.0],[0.0,0.0,1.0]],"kind":"BOND_CENTER","members":[1,5],"provenance":"TOPOLOGY_BOND:MEMBERWISE_QUALIFIED_VDW_MEAN","provider":"ORACLE_INTERACTION_CENTERS","provider_version":"2","site_id":"C004"}]}
+
+#ORACLE_COORDINATE_ATLAS
+SCHEMA matrix.oracle.coordinate_atlas.v3
+OWNER ORACLE
+PAYLOAD_SHA256 2b1c9a1d7625618a1ce48023b6f04dbaf2fca2cfda1ce4d6252d472dd4eec576
+JSON {"bodies":[{"atoms":[1,2,3,4,5],"body_id":"F001","dimension":"NONLINEAR","orientation_dofs":3,"pose_chart":"QUATERNION","pose_role":"REFERENCE","rule_id":"BODY.NONLINEAR_DIMENSION_AWARE_POSE","translation_dofs":3}],"candidates":[{"candidate_id":"P00001","completion_block":"INTERNAL::STRETCH","mixing_block":"INTERNAL::STRETCH","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00002","completion_block":"INTERNAL::STRETCH","mixing_block":"INTERNAL::STRETCH","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00003","completion_block":"INTERNAL::STRETCH","mixing_block":"INTERNAL::STRETCH","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00004","completion_block":"INTERNAL::STRETCH","mixing_block":"INTERNAL::STRETCH","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00005","completion_block":"INTERNAL::BEND","mixing_block":"INTERNAL::BEND","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00006","completion_block":"INTERNAL::BEND","mixing_block":"INTERNAL::BEND","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00007","completion_block":"INTERNAL::BEND","mixing_block":"INTERNAL::BEND","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00008","completion_block":"INTERNAL::BEND","mixing_block":"INTERNAL::BEND","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00009","completion_block":"INTERNAL::BEND","mixing_block":"INTERNAL::BEND","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00010","completion_block":"INTERNAL::BEND","mixing_block":"INTERNAL::BEND","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00011","completion_block":"INTERNAL::OUT_OF_PLANE","mixing_block":"INTERNAL::OUT_OF_PLANE","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00012","completion_block":"INTERNAL::OUT_OF_PLANE","mixing_block":"INTERNAL::OUT_OF_PLANE","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00013","completion_block":"INTERNAL::OUT_OF_PLANE","mixing_block":"INTERNAL::OUT_OF_PLANE","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00014","completion_block":"INTERNAL::OUT_OF_PLANE","mixing_block":"INTERNAL::OUT_OF_PLANE","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00015","completion_block":"INTERNAL::OUT_OF_PLANE","mixing_block":"INTERNAL::OUT_OF_PLANE","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00016","completion_block":"INTERNAL::OUT_OF_PLANE","mixing_block":"INTERNAL::OUT_OF_PLANE","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00017","completion_block":"INTERNAL::OUT_OF_PLANE","mixing_block":"INTERNAL::OUT_OF_PLANE","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00018","completion_block":"INTERNAL::OUT_OF_PLANE","mixing_block":"INTERNAL::OUT_OF_PLANE","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00019","completion_block":"INTERNAL::OUT_OF_PLANE","mixing_block":"INTERNAL::OUT_OF_PLANE","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00020","completion_block":"INTERNAL::OUT_OF_PLANE","mixing_block":"INTERNAL::OUT_OF_PLANE","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00021","completion_block":"INTERNAL::OUT_OF_PLANE","mixing_block":"INTERNAL::OUT_OF_PLANE","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00022","completion_block":"INTERNAL::OUT_OF_PLANE","mixing_block":"INTERNAL::OUT_OF_PLANE","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00023","completion_block":"INTERNAL::OUT_OF_PLANE","mixing_block":"INTERNAL::OUT_OF_PLANE","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00024","completion_block":"INTERNAL::OUT_OF_PLANE","mixing_block":"INTERNAL::OUT_OF_PLANE","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00025","completion_block":"INTERNAL::OUT_OF_PLANE","mixing_block":"INTERNAL::OUT_OF_PLANE","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00026","completion_block":"INTERNAL::OUT_OF_PLANE","mixing_block":"INTERNAL::OUT_OF_PLANE","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00027","completion_block":"INTERNAL::OUT_OF_PLANE","mixing_block":"INTERNAL::OUT_OF_PLANE","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00028","completion_block":"INTERNAL::OUT_OF_PLANE","mixing_block":"INTERNAL::OUT_OF_PLANE","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00029","completion_block":"INTERNAL::OUT_OF_PLANE","mixing_block":"INTERNAL::OUT_OF_PLANE","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00030","completion_block":"INTERNAL::OUT_OF_PLANE","mixing_block":"INTERNAL::OUT_OF_PLANE","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00031","completion_block":"INTERNAL::OUT_OF_PLANE","mixing_block":"INTERNAL::OUT_OF_PLANE","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00032","completion_block":"INTERNAL::OUT_OF_PLANE","mixing_block":"INTERNAL::OUT_OF_PLANE","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00033","completion_block":"INTERNAL::OUT_OF_PLANE","mixing_block":"INTERNAL::OUT_OF_PLANE","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00034","completion_block":"INTERNAL::OUT_OF_PLANE","mixing_block":"INTERNAL::OUT_OF_PLANE","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""}],"coordinate_library_schema":"matrix.coordinate_library.v2","coordinate_library_sha256":"ccb3f9de2eb1c4bc8e4d943efce1f184922e8f59e48958fcd41f2a5a9b64dd54","fallback_order":["ORACLE_CANDIDATES","ANALYTIC_SALC","EXACT_RANK_SELECTION","DECLARED_MINIMAL_COMPLETION","DECLARED_CHART_TRANSITION","FAIL_UNSUPPORTED_ATLAS_CELL"],"family_compatibility":[{"block_id":"INTERNAL::BEND","completion_algorithm_id":"EXACT_RANK_REVEALING_COMPLETION","condition_trigger":10.0,"families":["BEND"],"minimum_relative_gain":0.05,"require_same_domain":true,"require_same_irrep":true,"rule_id":"FAMILY.INTERNAL_EXACT","salc_algorithm_id":"ANALYTIC_POINT_GROUP_PROJECTOR","substitutions":true,"task_regimes":["MINIMUM"]},{"block_id":"INTERNAL::OUT_OF_PLANE","completion_algorithm_id":"EXACT_RANK_REVEALING_COMPLETION","condition_trigger":10.0,"families":["OUT_OF_PLANE"],"minimum_relative_gain":0.05,"require_same_domain":true,"require_same_irrep":true,"rule_id":"FAMILY.INTERNAL_EXACT","salc_algorithm_id":"ANALYTIC_POINT_GROUP_PROJECTOR","substitutions":true,"task_regimes":["MINIMUM"]},{"block_id":"INTERNAL::STRETCH","completion_algorithm_id":"EXACT_RANK_REVEALING_COMPLETION","condition_trigger":10.0,"families":["STRETCH"],"minimum_relative_gain":0.05,"require_same_domain":true,"require_same_irrep":true,"rule_id":"FAMILY.INTERNAL_EXACT","salc_algorithm_id":"ANALYTIC_POINT_GROUP_PROJECTOR","substitutions":true,"task_regimes":["MINIMUM"]}],"implicit_unclassified_fragments":["F001"],"interactions":[],"local_domains":[],"owner":"ORACLE","policy_id":"ORACLE_COORDINATE_SCIENTIFIC_ATLAS","policy_sha256":"d161e365cc60096de969dc00f447ca613949dfd9584d0e6407606c97802bc101","policy_version":"12","provenance":"ORACLE_COORDINATE_ATLAS_BUILDER@1","reactive_zones":[],"salc_library_schema":"matrix.salc_library.v1","salc_library_sha256":"328d0157fb674ca829f3abd494ac436a68d83f344304d487e3dd77ac9bde0f0c","schema":"matrix.oracle.coordinate_atlas.v3","task_regime":"MINIMUM","topology_hash":"da231240bfb52fe3926778267a7c6225a236e43f4c88354130d7da58a77ccbad"}
+
+#VALIDATION
+SCHEMA matrix.xyz.validation.v1
+STATUS PASS
+DEPENDENCIES SYMMETRY=oracle.xyz.symmetry.v1 TOPOLOGY=matrix.xyz.topology.v3 SYNTHONS=matrix.xyz.synthons.v4
+OPTIONAL FRAGMENTS=matrix.xyz.fragments.v1
+[MESSAGES]
+INFO VALIDATION_PASS Molecule is ready for SMITH coordinate construction
+
+#GIC
+SCHEMA oracle.xyz.gic.v1
+CONTRACT_SCHEMA_VERSION oracle.xyz.gic.v1
+STATUS BUILT
+DEPENDENCIES VALIDATION=matrix.xyz.validation.v1 TOPOLOGY=matrix.xyz.topology.v3 SYNTHONS=matrix.xyz.synthons.v4 SYMMETRY=oracle.xyz.symmetry.v1 PRIMITIVES=matrix.xyz.primitives.v2
+OWNERSHIP ORACLE_PERCEPTION=ORACLE SMITH_CONSTRUCTION=SMITH GAUSSIAN_SERIALIZATION=GAUSSIAN_READALLGIC
+CONSTRUCTION_GEOMETRY_REFERENCE FROZEN_ORACLE_INPUT
+PRIMITIVE_SOURCE ORACLE_CONTRACT
+PRIMITIVE_SOURCE_SCHEMA matrix.xyz.primitives.v2
+PRIMITIVE_B_MATRIX_SHA256 e6b2b96856cf146a698f55e1f209bf4a7314e21c9930664b385bbe4d634cccb3
+FROZEN_SONIC_IDENTITY_SHA256 e55305419d5a149ec5fe374ef6b55a27ca68109c428de5f843a5240afbfbed3d
+SEMANTIC_GRAMMAR NONE
+FALLBACK_COUNT 0
+INDEXING ATOMS=ONE_BASED
+BACKEND matrix-smith-soop-mixed.v1
+POINT_GROUP Td
+SYMMETRY_GROUP Td
+TOTAL_SYMMETRIC_IRREP A1
+TOTAL_SYMMETRIC_GIC_COUNT 0
+TOTAL_SYMMETRIC_GICS NONE
+SYMMETRIZE FALSE
+SYMMETRY_MODE UNSYMMETRIZED
+OUT_OF_PLANE_MODE OUT_OF_PLANE
+FRAGMENT_MODE NONE
+XH_STRETCH_POLICY SYMMETRIZE
+LOCAL_XH_BONDS NONE
+LOCAL_XH_CLASSES NONE
+PSEUDO_BOND_COUNT 0
+TARGET_RANK 9
+RANK 9
+CANDIDATE_COUNT 10
+PRIMITIVE_COUNT 10
+GIC_COUNT 9
+WILSON_TANGENT_RANK 9
+WILSON_TANGENT_SINGULAR_MIN 1
+WILSON_TANGENT_SINGULAR_MAX 2.72940639766
+PERIODIC_COORDINATE_ESTIMATE_COUNT 0
+PROTECTED_GIC_COUNT 0
+SKIPPED_SINGULAR_COUNT 0
+SKIPPED_DEPENDENT_COUNT 0
+RANK_METHOD analytic_b_matrix_mgs_greedy
+REDUCTION_POLICY SPECIAL_PROTECTED_FIRST_THEN_ORDINARY_ANALYTIC_RANK
+B_MATRIX_DERIVATIVE_MODE ANALYTIC
+RANK_TOLERANCE 1e-07
+[PRIMITIVES]
+P001 NAME=P001 FAMILY=STRETCH CLASS=ORDINARY FUNCTION=R ATOMS=1,2 PROVENANCE=ORACLE_SONIC_CONTRACT_BUILDER@2:ORACLE_PRIMITIVE=P00001 GAUSSIAN=R(1,2)
+P002 NAME=P002 FAMILY=STRETCH CLASS=ORDINARY FUNCTION=R ATOMS=1,3 PROVENANCE=ORACLE_SONIC_CONTRACT_BUILDER@2:ORACLE_PRIMITIVE=P00002 GAUSSIAN=R(1,3)
+P003 NAME=P003 FAMILY=STRETCH CLASS=ORDINARY FUNCTION=R ATOMS=1,4 PROVENANCE=ORACLE_SONIC_CONTRACT_BUILDER@2:ORACLE_PRIMITIVE=P00003 GAUSSIAN=R(1,4)
+P004 NAME=P004 FAMILY=STRETCH CLASS=ORDINARY FUNCTION=R ATOMS=1,5 PROVENANCE=ORACLE_SONIC_CONTRACT_BUILDER@2:ORACLE_PRIMITIVE=P00004 GAUSSIAN=R(1,5)
+P005 NAME=P005 FAMILY=BEND CLASS=ORDINARY FUNCTION=A ATOMS=2,1,3 PROVENANCE=ORACLE_SONIC_CONTRACT_BUILDER@2:ORACLE_PRIMITIVE=P00005 GAUSSIAN=A(2,1,3)
+P006 NAME=P006 FAMILY=BEND CLASS=ORDINARY FUNCTION=A ATOMS=2,1,4 PROVENANCE=ORACLE_SONIC_CONTRACT_BUILDER@2:ORACLE_PRIMITIVE=P00006 GAUSSIAN=A(2,1,4)
+P007 NAME=P007 FAMILY=BEND CLASS=ORDINARY FUNCTION=A ATOMS=2,1,5 PROVENANCE=ORACLE_SONIC_CONTRACT_BUILDER@2:ORACLE_PRIMITIVE=P00007 GAUSSIAN=A(2,1,5)
+P008 NAME=P008 FAMILY=BEND CLASS=ORDINARY FUNCTION=A ATOMS=3,1,4 PROVENANCE=ORACLE_SONIC_CONTRACT_BUILDER@2:ORACLE_PRIMITIVE=P00008 GAUSSIAN=A(3,1,4)
+P009 NAME=P009 FAMILY=BEND CLASS=ORDINARY FUNCTION=A ATOMS=3,1,5 PROVENANCE=ORACLE_SONIC_CONTRACT_BUILDER@2:ORACLE_PRIMITIVE=P00009 GAUSSIAN=A(3,1,5)
+P010 NAME=P010 FAMILY=BEND CLASS=ORDINARY FUNCTION=A ATOMS=4,1,5 PROVENANCE=ORACLE_SONIC_CONTRACT_BUILDER@2:ORACLE_PRIMITIVE=P00010 GAUSSIAN=A(4,1,5)
+[FROZEN_GICS]
+GIC001 NAME=Stre0001 FAMILY=STRETCH IRREP=UNASSIGNED COEFFS=P001:1
+GIC002 NAME=Stre0002 FAMILY=STRETCH IRREP=UNASSIGNED COEFFS=P002:1
+GIC003 NAME=Stre0003 FAMILY=STRETCH IRREP=UNASSIGNED COEFFS=P003:1
+GIC004 NAME=Stre0004 FAMILY=STRETCH IRREP=UNASSIGNED COEFFS=P004:1
+GIC005 NAME=HCAn0001 FAMILY=BEND IRREP=UNASSIGNED COEFFS=P005:-0.033742522548835793,P006:-0.11603690180403968,P007:0.69670429853113525,P008:-0.69670429853113525,P009:0.11603690180403939,P010:0.033742522548835904
+GIC006 NAME=HCAn0002 FAMILY=BEND IRREP=UNASSIGNED COEFFS=P005:-0.29773750724201503,P006:-0.63016050060155127,P007:-0.1193738675879831,P008:0.11937386758798338,P009:0.63016050060155149,P010:0.29773750724201492
+GIC007 NAME=HCAn0003 FAMILY=BEND IRREP=UNASSIGNED COEFFS=P005:0.64047936653209425,P006:-0.29905380937436987,P007:-0.018788298095507514,P008:0.018788298095507638,P009:0.29905380937436993,P010:-0.6404793665320937
+GIC008 NAME=HCAn0004 FAMILY=BEND IRREP=UNASSIGNED COEFFS=P005:0.54674954491967886,P006:-0.1127550309969888,P007:-0.43399451392269051,P008:-0.43399451392269034,P009:-0.11275503099698858,P010:0.54674954491967886
+GIC009 NAME=HCAn0005 FAMILY=BEND IRREP=UNASSIGNED COEFFS=P005:-0.18546770194148998,P006:0.56623284637876792,P007:-0.38076514443727788,P008:-0.3807651444372781,P009:0.56623284637876814,P010:-0.18546770194149023
+[REDUCTION_DIAGNOSTICS]
+RANK_METHOD smith_type_local_pruning
+REDUCTION_POLICY SMITH_HOMOGENEOUS_TYPE_BLOCKS
+SELECTED GIC001,GIC002,GIC003,GIC004,GIC005,GIC006,GIC007,GIC008,GIC009
+SELECTED_BY_FAMILY NONE
+SKIPPED_SINGULAR NONE
+SKIPPED_DEPENDENT NONE
+SKIPPED_SINGULAR_DETAILS NONE
+SKIPPED_DEPENDENT_DETAILS LOCAL_EQUIVALENCE GIC=Stre0001 KIND=STRETCH GROUP=C1 CANONICAL_PRIMITIVE=YES BOND=1-2 STATUS=KEPT,LOCAL_EQUIVALENCE GIC=Stre0002 KIND=STRETCH GROUP=C1 CANONICAL_PRIMITIVE=YES BOND=1-3 STATUS=KEPT,LOCAL_EQUIVALENCE GIC=Stre0003 KIND=STRETCH GROUP=C1 CANONICAL_PRIMITIVE=YES BOND=1-4 STATUS=KEPT,LOCAL_EQUIVALENCE GIC=Stre0004 KIND=STRETCH GROUP=C1 CANONICAL_PRIMITIVE=YES BOND=1-5 STATUS=KEPT,LOCAL_SALC GIC=HCAn0001 KIND=ANGLE DOMAIN=CENTER:1 GROUP=Td CONFIDENCE=HIGH SOURCE=TEMPLATE ZEFF_TOL=5.0e-04 DIST_TOL=1.0e-03 TEMPLATE_RMS_TOL=0.12 TEMPLATE_MARGIN_TOL=0.02 TEMPLATE=TETRAHEDRAL BEST_TEMPLATE=TETRAHEDRAL NEAREST_TEMPLATE=TETRAHEDRAL TEMPLATE_SCORE=1.28198e-16 TEMPLATE_MARGIN=0.471405 TEMPLATE_STATUS=FROZEN TEMPLATE_RMS_HEADROOM=0.12 TEMPLATE_MARGIN_HEADROOM=0.451405 THRESHOLD_SENSITIVITY=STABLE ASSIGNMENT=FROZEN LOCAL_IRREP=Td_BEND_1 MODE=1 CANONICAL_CATALOG=YES CATALOG_SOURCE=IDEAL_TEMPLATE_GRAM STATUS=KEPT,LOCAL_SALC GIC=HCAn0002 KIND=ANGLE DOMAIN=CENTER:1 GROUP=Td CONFIDENCE=HIGH SOURCE=TEMPLATE ZEFF_TOL=5.0e-04 DIST_TOL=1.0e-03 TEMPLATE_RMS_TOL=0.12 TEMPLATE_MARGIN_TOL=0.02 TEMPLATE=TETRAHEDRAL BEST_TEMPLATE=TETRAHEDRAL NEAREST_TEMPLATE=TETRAHEDRAL TEMPLATE_SCORE=1.28198e-16 TEMPLATE_MARGIN=0.471405 TEMPLATE_STATUS=FROZEN TEMPLATE_RMS_HEADROOM=0.12 TEMPLATE_MARGIN_HEADROOM=0.451405 THRESHOLD_SENSITIVITY=STABLE ASSIGNMENT=FROZEN LOCAL_IRREP=Td_BEND_2 MODE=2 CANONICAL_CATALOG=YES CATALOG_SOURCE=IDEAL_TEMPLATE_GRAM STATUS=KEPT,LOCAL_SALC GIC=HCAn0003 KIND=ANGLE DOMAIN=CENTER:1 GROUP=Td CONFIDENCE=HIGH SOURCE=TEMPLATE ZEFF_TOL=5.0e-04 DIST_TOL=1.0e-03 TEMPLATE_RMS_TOL=0.12 TEMPLATE_MARGIN_TOL=0.02 TEMPLATE=TETRAHEDRAL BEST_TEMPLATE=TETRAHEDRAL NEAREST_TEMPLATE=TETRAHEDRAL TEMPLATE_SCORE=1.28198e-16 TEMPLATE_MARGIN=0.471405 TEMPLATE_STATUS=FROZEN TEMPLATE_RMS_HEADROOM=0.12 TEMPLATE_MARGIN_HEADROOM=0.451405 THRESHOLD_SENSITIVITY=STABLE ASSIGNMENT=FROZEN LOCAL_IRREP=Td_BEND_3 MODE=3 CANONICAL_CATALOG=YES CATALOG_SOURCE=IDEAL_TEMPLATE_GRAM STATUS=KEPT,LOCAL_SALC GIC=HCAn0004 KIND=ANGLE DOMAIN=CENTER:1 GROUP=Td CONFIDENCE=HIGH SOURCE=TEMPLATE ZEFF_TOL=5.0e-04 DIST_TOL=1.0e-03 TEMPLATE_RMS_TOL=0.12 TEMPLATE_MARGIN_TOL=0.02 TEMPLATE=TETRAHEDRAL BEST_TEMPLATE=TETRAHEDRAL NEAREST_TEMPLATE=TETRAHEDRAL TEMPLATE_SCORE=1.28198e-16 TEMPLATE_MARGIN=0.471405 TEMPLATE_STATUS=FROZEN TEMPLATE_RMS_HEADROOM=0.12 TEMPLATE_MARGIN_HEADROOM=0.451405 THRESHOLD_SENSITIVITY=STABLE ASSIGNMENT=FROZEN LOCAL_IRREP=Td_BEND_4 MODE=4 CANONICAL_CATALOG=YES CATALOG_SOURCE=IDEAL_TEMPLATE_GRAM STATUS=KEPT,LOCAL_SALC GIC=HCAn0005 KIND=ANGLE DOMAIN=CENTER:1 GROUP=Td CONFIDENCE=HIGH SOURCE=TEMPLATE ZEFF_TOL=5.0e-04 DIST_TOL=1.0e-03 TEMPLATE_RMS_TOL=0.12 TEMPLATE_MARGIN_TOL=0.02 TEMPLATE=TETRAHEDRAL BEST_TEMPLATE=TETRAHEDRAL NEAREST_TEMPLATE=TETRAHEDRAL TEMPLATE_SCORE=1.28198e-16 TEMPLATE_MARGIN=0.471405 TEMPLATE_STATUS=FROZEN TEMPLATE_RMS_HEADROOM=0.12 TEMPLATE_MARGIN_HEADROOM=0.451405 THRESHOLD_SENSITIVITY=STABLE ASSIGNMENT=FROZEN LOCAL_IRREP=Td_BEND_5 MODE=5 CANONICAL_CATALOG=YES CATALOG_SOURCE=IDEAL_TEMPLATE_GRAM STATUS=KEPT
+CONDITIONING_DECISIONS NONE
+[SYMMETRY_DIAGNOSTICS]
+METHOD NONE
+POLICY ORACLE_TYPE_BLOCK_SUM_AND_DIFFERENCE
+STATUS NOT_REQUESTED
+POINT_GROUP Td
+SYMMETRY_GROUP Td
+TOTAL_SYMMETRIC_IRREP A1
+TOTAL_SYMMETRIC_GICS NONE
+SIGN_GAUGE_POLICY largest_abs_coefficient_pivot
+PATH_GAUGE_POLICY subspace_overlap_procrustes
+PATH_OVERLAP_WARNING_THRESHOLD 0.98
+OPERATION_TOLERANCE_ANGSTROM 0.001
+MAX_OPERATION_RESIDUAL_ANGSTROM 0
+MIN_OPERATION_MARGIN_ANGSTROM 0
+NEAR_THRESHOLD_OPERATIONS NONE
+GROUP_COUNT 0
+SYMMETRIZED_GIC_COUNT 0
+[RING_PUCKERING_DIAGNOSTICS]
+NONE
+[SEMANTIC_DIAGNOSTICS]
+SCIENTIFIC_PATH MINIMUM
+ORACLE_PRIMITIVE_HANDOFF USED_TERMS=10 UNBOUND_TERMS=0 POLICY=FAIL_CLOSED
+ONIC_CORE COMMON_TYPED_NONREDUNDANT_ALGEBRA
+CHART_ORIENTATION SONIC
+CHART_ROLE EXPLOITATION
+CHART_ATLAS STATUS=SAFE TRANSITIONS=NONE
+KEYMAKER_COORDINATE_PROTOCOL=sonic-soop-default.v1
+[FALLBACK_DIAGNOSTICS]
+NONE
+[FALLBACK_LEDGER]
+NONE
+[PSEUDO_BONDS]
+NONE
+[GAUSSIAN_GIC]
+GIC001 = R(1,2)
+GIC002 = R(1,3)
+GIC003 = R(1,4)
+GIC004 = R(1,5)
+GIC005 = -0.0337425225488*(A(2,1,3))-0.116036901804*(A(2,1,4))+0.696704298531*(A(2,1,5))-0.696704298531*(A(3,1,4))+0.116036901804*(A(3,1,5))+0.0337425225488*(A(4,1,5))
+GIC006 = -0.297737507242*(A(2,1,3))-0.630160500602*(A(2,1,4))-0.119373867588*(A(2,1,5))+0.119373867588*(A(3,1,4))+0.630160500602*(A(3,1,5))+0.297737507242*(A(4,1,5))
+GIC007 = 0.640479366532*(A(2,1,3))-0.299053809374*(A(2,1,4))-0.0187882980955*(A(2,1,5))+0.0187882980955*(A(3,1,4))+0.299053809374*(A(3,1,5))-0.640479366532*(A(4,1,5))
+GIC008 = 0.54674954492*(A(2,1,3))-0.112755030997*(A(2,1,4))-0.433994513923*(A(2,1,5))-0.433994513923*(A(3,1,4))-0.112755030997*(A(3,1,5))+0.54674954492*(A(4,1,5))
+GIC009 = -0.185467701941*(A(2,1,3))+0.566232846379*(A(2,1,4))-0.380765144437*(A(2,1,5))-0.380765144437*(A(3,1,4))+0.566232846379*(A(3,1,5))-0.185467701941*(A(4,1,5))
+[PERIODIC_COORDINATE_ESTIMATES]
+NONE

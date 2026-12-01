@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.belgi_reproduction_report.v1",
+  "type": "object",
+  "required": [
+    "schema",
+    "molecule",
+    "source",
+    "configuration",
+    "coverage",
+    "metrics",
+    "acceptance",
+    "comparisons"
+  ],
+  "properties": {
+    "schema": {"const": "matrix.lock.belgi_reproduction_report.v1"},
+    "molecule": {"type": "string"},
+    "source": {"type": "object"},
+    "configuration": {"type": "object"},
+    "coverage": {"type": "object"},
+    "metrics": {"type": "object"},
+    "acceptance": {
+      "type": "object",
+      "required": ["ram_low_j_gate_passed", "full_belgi_equivalence_passed"],
+      "properties": {
+        "ram_low_j_gate_passed": {"type": "boolean"},
+        "full_belgi_equivalence_passed": {"type": "boolean"}
+      }
+    },
+    "comparisons": {"type": "array"}
+  }
+}

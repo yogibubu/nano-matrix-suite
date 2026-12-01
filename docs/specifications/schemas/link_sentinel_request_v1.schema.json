@@ -1,0 +1,208 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.link.sentinel.request.v1",
+  "title": "LINK request to SENTINEL",
+  "type": "object",
+  "required": [
+    "schema",
+    "protocol_version",
+    "sender",
+    "receiver",
+    "run_id",
+    "transaction_id",
+    "cycle",
+    "coordinate_contract_sha256",
+    "restart",
+    "capabilities",
+    "coordinate_contract",
+    "units",
+    "points"
+  ],
+  "properties": {
+    "schema": {"const": "matrix.link.sentinel.request.v1"},
+    "protocol_version": {"const": "1.0"},
+    "sender": {"const": "LINK"},
+    "receiver": {"const": "SENTINEL"},
+    "run_id": {"type": "string", "minLength": 1},
+    "transaction_id": {"type": "string", "minLength": 1},
+    "cycle": {"type": "integer", "minimum": 0},
+    "coordinate_contract_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "restart": {
+      "type": "object",
+      "required": ["resumed", "attempt"],
+      "properties": {
+        "resumed": {"type": "boolean"},
+        "attempt": {"type": "integer", "minimum": 1}
+      },
+      "additionalProperties": false
+    },
+    "capabilities": {"type": "object"},
+    "coordinate_contract": {
+      "type": "object",
+      "required": ["pes_exploration", "active_variables", "sonic"],
+      "properties": {
+        "pes_exploration": {
+          "type": "object",
+          "required": [
+            "mode",
+            "retained_group",
+            "sonic_symmetry",
+            "pointwise_oracle_symmetry",
+            "pointwise_cartesian_symmetrization",
+            "separate_exocyclic_torsions"
+          ],
+          "properties": {
+            "mode": {"const": "PES_EXPLORATION"},
+            "retained_group": {"type": "string", "minLength": 1},
+            "sonic_symmetry": {
+              "enum": ["C1_UNSYMMETRIZED", "RETAINED_GROUP_ONLY"]
+            },
+            "pointwise_oracle_symmetry": {"const": true},
+            "pointwise_cartesian_symmetrization": {"const": true},
+            "separate_exocyclic_torsions": {"const": true}
+          },
+          "additionalProperties": false
+        },
+        "active_variables": {"type": "object"},
+        "sonic": {
+          "type": "object",
+          "required": ["labels", "reference_values"],
+          "properties": {
+            "labels": {"type": "array", "items": {"type": "string"}},
+            "reference_values": {"type": "array", "items": {"type": "number"}},
+            "value_semantics": {"type": "string"},
+            "displacement_semantics": {"type": "string"}
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "units": {"type": "object", "additionalProperties": {"type": "string"}},
+    "points": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/point"}
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "coordinateVector": {
+      "type": "object",
+      "required": ["labels", "values", "displacements"],
+      "properties": {
+        "labels": {"type": "array", "items": {"type": "string"}},
+        "values": {"type": "array", "items": {"type": "number"}},
+        "displacements": {"type": "array", "items": {"type": "number"}}
+      },
+      "additionalProperties": false
+    },
+    "properties": {
+      "type": "object",
+      "required": [
+        "energy_hartree",
+        "cartesian_gradient_hartree_per_bohr",
+        "cartesian_hessian_hartree_per_bohr2",
+        "sonic_gradient_hartree",
+        "sonic_hessian_hartree",
+        "active_variable_gradient_hartree",
+        "active_variable_hessian_hartree",
+        "sonic_hessian_semantics"
+      ],
+      "properties": {
+        "energy_hartree": {"type": ["number", "null"]},
+        "cartesian_gradient_hartree_per_bohr": {
+          "type": ["array", "null"],
+          "items": {"type": "number"}
+        },
+        "cartesian_hessian_hartree_per_bohr2": {
+          "type": ["array", "null"],
+          "items": {"type": "array", "items": {"type": "number"}}
+        },
+        "sonic_gradient_hartree": {"type": ["array", "null"], "items": {"type": "number"}},
+        "sonic_hessian_hartree": {
+          "type": ["array", "null"],
+          "items": {"type": "array", "items": {"type": "number"}}
+        },
+        "active_variable_gradient_hartree": {
+          "type": ["array", "null"],
+          "items": {"type": "number"}
+        },
+        "active_variable_hessian_hartree": {
+          "type": ["array", "null"],
+          "items": {"type": "array", "items": {"type": "number"}}
+        },
+        "sonic_hessian_semantics": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "point": {
+      "type": "object",
+      "required": [
+        "point_id",
+        "status",
+        "evaluation_owner",
+        "calculator_id",
+        "requested_properties",
+        "active_variables",
+        "sonic",
+        "cartesian",
+        "point_symmetry",
+        "properties"
+      ],
+      "properties": {
+        "point_id": {"type": "string", "minLength": 1},
+        "status": {"enum": ["completed", "geometry_ready", "failed"]},
+        "evaluation_owner": {"enum": ["link", "driver"]},
+        "calculator_id": {"type": "string", "minLength": 1},
+        "requested_properties": {
+          "type": "array",
+          "items": {"enum": ["energy", "gradient", "hessian"]},
+          "uniqueItems": true
+        },
+        "active_variables": {"$ref": "#/$defs/coordinateVector"},
+        "sonic": {"$ref": "#/$defs/coordinateVector"},
+        "cartesian": {
+          "type": "object",
+          "required": ["atoms", "coordinates_angstrom"],
+          "properties": {
+            "atoms": {"type": "array", "items": {"type": "string"}},
+            "coordinates_angstrom": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "prefixItems": [{"type": "number"}, {"type": "number"}, {"type": "number"}],
+                "minItems": 3,
+                "maxItems": 3
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "point_symmetry": {
+          "type": "object",
+          "required": [
+            "point_group",
+            "operation_count",
+            "projection_status",
+            "projection_max_displacement_angstrom",
+            "projection_rms_displacement_angstrom"
+          ],
+          "properties": {
+            "point_group": {"type": "string", "minLength": 1},
+            "operation_count": {"type": "integer", "minimum": 0},
+            "projection_status": {"type": "string", "minLength": 1},
+            "projection_max_displacement_angstrom": {"type": "number", "minimum": 0},
+            "projection_rms_displacement_angstrom": {"type": "number", "minimum": 0}
+          },
+          "additionalProperties": false
+        },
+        "properties": {"$ref": "#/$defs/properties"}
+      },
+      "additionalProperties": false
+    }
+  }
+}

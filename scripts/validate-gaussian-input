@@ -1,0 +1,30 @@
+#!/usr/bin/env python3
+"""Fail-closed MATRIX validation for Gaussian/GDV input files."""
+
+from __future__ import annotations
+
+from pathlib import Path
+import sys
+
+
+REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
+for source_root in sorted((REPOSITORY_ROOT / "packages").glob("*/src")):
+    sys.path.insert(0, str(source_root))
+
+from matrix_gaussian import GaussianInputError, validate_gaussian_readallgic_input
+
+
+def main(argv: list[str]) -> int:
+    if len(argv) != 2:
+        print("Usage: validate-gaussian-input input-file", file=sys.stderr)
+        return 2
+    try:
+        validate_gaussian_readallgic_input(Path(argv[1]))
+    except (GaussianInputError, OSError, ValueError) as exc:
+        print(f"MATRIX Gaussian input validation failed: {exc}", file=sys.stderr)
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv))

@@ -1,0 +1,97 @@
+{
+  "schema": "matrix.lock.real_case_profile.v1",
+  "python": "3.13.11",
+  "platform": "darwin",
+  "case_count": 4,
+  "total_wall_seconds": 101.3982513747178,
+  "cases": [
+    {
+      "name": "CH3SH_RAM36",
+      "wall_seconds": 21.205395999830216,
+      "artifact": "ch3sh.json",
+      "artifact_schema": "matrix.lock.ch3sh_ram36_performance.v1",
+      "passed": true,
+      "command": [
+        "python",
+        "tools/validation/benchmark_lock_ch3sh_ram36.py",
+        "--assembly-j",
+        "30",
+        "--solve-j-max",
+        "10",
+        "--retention-j-max",
+        "30",
+        "--derivative-j",
+        "10",
+        "--workers",
+        "4",
+        "--repeats",
+        "1",
+        "--out",
+        "<work-dir>/ch3sh.json",
+        "--check"
+      ],
+      "reused": true
+    },
+    {
+      "name": "two_methylfuran_BELGI",
+      "wall_seconds": 1.3859789168927819,
+      "artifact": "two_methylfuran.json",
+      "artifact_schema": "matrix.lock.2mf_overlap_tracking.v1",
+      "passed": true,
+      "command": [
+        "python",
+        "tools/validation/validate_lock_2mf_overlap_tracking.py",
+        "--j-values",
+        "18,19,20",
+        "--workers",
+        "2",
+        "--out",
+        "<work-dir>/two_methylfuran.json",
+        "--check"
+      ],
+      "reused": true
+    },
+    {
+      "name": "CH3O_CALPGM",
+      "wall_seconds": 77.2732769579161,
+      "artifact": "ch3o.json",
+      "artifact_schema": "matrix.lock.ch3o_native_fit_validation.v1",
+      "passed": true,
+      "command": [
+        "python",
+        "tools/validation/validate_lock_ch3o_native_fit.py",
+        "--out",
+        "<work-dir>/ch3o.json",
+        "--check"
+      ],
+      "reused": true
+    },
+    {
+      "name": "malonaldehyde_nonperiodic_LAM",
+      "wall_seconds": 1.533599500078708,
+      "artifact": "malonaldehyde.json",
+      "artifact_schema": "matrix.lock.local_channel_spectral_fit.v1",
+      "passed": true,
+      "command": [
+        "python",
+        "examples/lock/malonaldehyde_pes/fit_cdms.py",
+        "examples/lock/malonaldehyde_pes/multichannel_effective_model.npz",
+        "--fit-j-max",
+        "15",
+        "--validation-j-max",
+        "20",
+        "--distortion-order",
+        "8",
+        "--initial-fit",
+        "examples/lock/malonaldehyde_pes/cdms_j15_octic_fit.json",
+        "--max-nfev",
+        "2",
+        "--output",
+        "<work-dir>/malonaldehyde.json"
+      ],
+      "reused": true
+    }
+  ],
+  "passed": true,
+  "interpretation": "wall times measure complete representative validation paths and are not microbenchmarks; repeated comparisons should use the same host and commands"
+}

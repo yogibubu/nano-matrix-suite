@@ -1,0 +1,61 @@
+{
+  "schema": "matrix.lcb26.zaff_parameter_record.v1",
+  "identifier": "LCB26:PCS2:water",
+  "status": "validated",
+  "geometry": "../../geometries/PCS2/water.xyz",
+  "geometry_sha256": "c24a0e8663f9d6190f0658d903b1ad32e0e3b6a1685059c709c92779cea29005",
+  "population_source": "../../enriched/PCS2/water.cm5_mayer.json",
+  "population_model": "LCB26 PCS2 PBE0/def2-TZVP APOC CM5 and Mayer",
+  "atoms": ["H", "O", "H"],
+  "charges_cm5_e": [0.337003398089742, -0.6740067961794879, 0.3370033980897458],
+  "mayer_bond_orders": {
+    "1-2": 0.9085836698820355,
+    "2-3": 0.9085836698819636,
+    "1-3": 0.005300217369699867
+  },
+  "sonic_contract": {
+    "basis": "SONIC_LOCAL",
+    "stretch_policy": "individual_native_stretches_with_explicit_couplings",
+    "primitive_labels": ["R(1,2)", "R(2,3)", "A(1,2,3)"]
+  },
+  "parameters": {
+    "stretch_OH": {
+      "family": "bond",
+      "members": ["R(1,2)", "R(2,3)"],
+      "form": "morse",
+      "R0_angstrom": 0.9775424802817498,
+      "D_hartree": 0.21013794859324797,
+      "alpha_per_angstrom": 2.036387877615403,
+      "curvature_hartree_per_angstrom2": 1.9643540491800264
+    },
+    "bend_HOH": {
+      "family": "angle",
+      "members": ["A(1,2,3)"],
+      "form": "cosine",
+      "theta0_radian": 1.6908693113429347,
+      "A_hartree": 0.06772391401326872,
+      "gaussian_forcec_hartree": 0.06675218648321607,
+      "curvature_hartree_per_radian2": 0.12261595618194304
+    }
+  },
+  "couplings": [
+    {"coordinates": ["R(1,2)", "R(2,3)"], "force_constant": -0.04761528316616663, "unit": "hartree/angstrom2", "relation": "GEMINAL_BOND_BOND"},
+    {"coordinates": ["R(1,2)", "A(1,2,3)"], "force_constant": 0.045951708757462545, "unit": "hartree/angstrom/radian", "relation": "CONTIGUOUS_BOND_ANGLE"},
+    {"coordinates": ["R(2,3)", "A(1,2,3)"], "force_constant": 0.04595170888390116, "unit": "hartree/angstrom/radian", "relation": "CONTIGUOUS_BOND_ANGLE"}
+  ],
+  "qm_reference": {
+    "method": "MP2 frozen-core",
+    "basis": "may-cc-pVTZ",
+    "host": "MAC-STUDIO",
+    "threads": 1,
+    "frequencies_cm-1": [1630.95962, 3875.24607, 4002.87505]
+  },
+  "validation": {
+    "gradient_max_hartree_per_bohr": 4.439185069884943e-10,
+    "stationarity": "PASS",
+    "h3_frequency_rms_error_cm-1": 1.0645124726781983,
+    "h3_frequency_max_error_cm-1": 1.8437896879690925,
+    "optimization": "PCS2 stationary; zero displacement from PCS2"
+  },
+  "interpolation_contract": "parameters are transferable by synthon descriptors; no new QM calculation or molecule-specific refit for unlisted molecules"
+}

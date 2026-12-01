@@ -1,0 +1,17 @@
+{
+  "schema": "matrix.oracle.peptide_gold.v1",
+  "library_schema": "matrix.lcb26.amino_acid_library.v1",
+  "residue_alphabet": "ACDEFGHIKLMNPQRSTVWY",
+  "invariants": {
+    "sequence_direction": "N_TO_C",
+    "cartesian_internal_reconciliation": "WEIGHTED_WILSON_B_PSEUDOINVERSE",
+    "sidechain_relaxation": "ZAFF_FAST_SOFT_EXOCYCLIC_TORSIONS_ONLY",
+    "ring_policy": "LCB26_COMPLETE_RING_DONORS_PRESERVED"
+  },
+  "polypeptide_cases": [
+    {"sequence": "ACDEFGHI", "conformation": "fully_extended"},
+    {"sequence": "AGAAAGAA", "conformation": "alpha_helix"},
+    {"sequence": "GPGPGP", "conformation": "polyproline_ii"},
+    {"sequence": "WYFPKRD", "conformation": "beta_antiparallel"}
+  ]
+}

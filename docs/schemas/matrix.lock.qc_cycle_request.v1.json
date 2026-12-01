@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.qc_cycle_request.v1",
+  "type": "object",
+  "required": [
+    "schema",
+    "candidates",
+    "selected_ids",
+    "atoms",
+    "route",
+    "reference",
+    "qm_prior_values",
+    "qm_prior_covariance",
+    "producer_specification"
+  ],
+  "properties": {
+    "schema": {
+      "const": "matrix.lock.qc_cycle_request.v1"
+    },
+    "candidates": {
+      "type": "array",
+      "minItems": 1
+    },
+    "selected_ids": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "atoms": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "string"
+      }
+    },
+    "route": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reference": {
+      "type": "object",
+      "required": [
+        "coordinate",
+        "geometry_angstrom"
+      ]
+    },
+    "qm_prior_values": {
+      "type": "object",
+      "minProperties": 1
+    },
+    "qm_prior_covariance": {
+      "type": "array"
+    },
+    "producer_specification": {
+      "type": [
+        "object",
+        "string"
+      ]
+    },
+    "reference_energy_sigma_MHz": {
+      "type": "number",
+      "minimum": 0
+    },
+    "noise_covariance": {
+      "type": "array"
+    },
+    "charge": {
+      "type": "integer"
+    },
+    "multiplicity": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "qm_source_id": {
+      "type": "string"
+    },
+    "link0": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}

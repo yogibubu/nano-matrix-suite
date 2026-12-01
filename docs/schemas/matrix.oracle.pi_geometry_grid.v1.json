@@ -1,0 +1,59 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "contract",
+    "targets",
+    "compensating_rotations",
+    "maximum_rmsd_angstrom"
+  ],
+  "properties": {
+    "schema": {
+      "const": "matrix.oracle.pi_geometry_grid.v1"
+    },
+    "contract": {
+      "$ref": "matrix.oracle.permutation_inversion.v1.json"
+    },
+    "targets": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      },
+      "minItems": 1
+    },
+    "compensating_rotations": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "minItems": 1
+      },
+      "minItems": 1
+    },
+    "maximum_rmsd_angstrom": {
+      "type": "number",
+      "minimum": 0
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.oracle.pi_geometry_grid.v1.json"
+}

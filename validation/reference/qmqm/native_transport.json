@@ -1,0 +1,49 @@
+{
+  "settings": "All SCF defaults, no energy corrections; spectral window 30 eV on H2 to include its excitation",
+  "case": "H2 cut-bond transport, native gas low / native ALPB-water high, all three terms excited",
+  "checks": [
+    {
+      "step_bohr": 0.002,
+      "energy_gradient_error": 1.2736902170740194e-06,
+      "hessian_action_error": 4.675321930741605e-06,
+      "minimum_apoc_overlap": 0.9999987604286666
+    },
+    {
+      "step_bohr": 0.001,
+      "energy_gradient_error": 3.182141576907327e-07,
+      "hessian_action_error": 1.168747368829326e-06,
+      "minimum_apoc_overlap": 0.9999996901923263
+    },
+    {
+      "step_bohr": 0.0005,
+      "energy_gradient_error": 7.934501100592684e-08,
+      "hessian_action_error": 2.9210577440208496e-07,
+      "minimum_apoc_overlap": 0.999999922558733
+    }
+  ],
+  "hessian_reciprocity": 9.71445146547012e-17,
+  "trial_references_unchanged": true,
+  "formaldehyde": {
+    "gradient_checks": [
+      {
+        "step_bohr": 0.002,
+        "energy_gradient_error": 9.994434405836972e-05,
+        "minimum_overlap": 0.9999988351117141
+      },
+      {
+        "step_bohr": 0.001,
+        "energy_gradient_error": 0.00016553388985297846,
+        "minimum_overlap": 0.999999708574614
+      }
+    ],
+    "default_scf_hessian": "mixed Fock disagrees with the resident reference: primal=3.41082e-07, first=3.33067e-16",
+    "interpretation": "default-SCF finite-difference energy noise does not qualify this larger Hessian; tolerances unchanged"
+  },
+  "spin_flip_smoke": {
+    "case": "distorted formaldehyde triplet reference",
+    "energy_hartree": -7.43074024984099,
+    "selected_root": 1,
+    "overlap": 0.9999999997061855,
+    "scope": "real open-shell energy/gradient and APOC continuation; no open-shell Hessian accuracy claim"
+  }
+}

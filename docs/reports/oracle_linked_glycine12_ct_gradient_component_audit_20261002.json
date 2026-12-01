@@ -1,0 +1,48 @@
+{
+  "status": "superseded_after_qm_embedding_fock_derivative_fix",
+  "system": "occupied_glycine12_extended.xyz",
+  "atom_count": 87,
+  "fragment_count": 7,
+  "embedding_sites_total": 222,
+  "coordinate": {
+    "atom_zero_based": 42,
+    "axis": "y",
+    "step_angstrom": 5e-05,
+    "step_bohr": 9.44863062312885e-05
+  },
+  "ct_parameters": {
+    "range_bohr": 12.0,
+    "pair_cutoff_bohr": 30.0,
+    "distance_kernel": "mataga_nishimoto",
+    "orbital_energy_degeneracy_tolerance_hartree": 0.001
+  },
+  "channel_count_central_and_displaced": 5400,
+  "coordinate_mapping": "Analytic synthetic-frame derivatives were pulled back to parent atom coordinates before comparison.",
+  "derivative_decomposition_hartree_per_bohr": {
+    "coupling_term": {
+      "analytic": 0.014256148760678326,
+      "finite_difference": 0.014290039199915833,
+      "analytic_minus_finite_difference": -3.389043923750744e-05
+    },
+    "gap_term": {
+      "analytic": 0.0022885265776309846,
+      "finite_difference": 0.0023882395158725134,
+      "analytic_minus_finite_difference": -9.97129382421528e-05
+    },
+    "total": {
+      "analytic": 0.01654467533830931,
+      "finite_difference": 0.016678278715788347,
+      "analytic_minus_finite_difference": -0.000133603377479037
+    }
+  },
+  "interpretation": "The dominant residual is in the analytic excitation-gap derivative, which is the grouped localized-orbital energy response. The coupling derivative (overlap, orbital-coefficient response, centroid damping and their pullback) has a smaller residual. This identifies the primary failing contribution but does not certify the CT gradient.",
+  "note": "Finite-difference component sums were formed by matching the same 5400 channel identifiers across the plus/minus geometries. No convergence criteria were changed.",
+  "superseded_by": "oracle_linked_glycine12_ct_certificate_20261002.json",
+  "superseding_result": {
+    "ct_gradient_absolute_error_hartree_per_bohr": 3.459711868287335e-06,
+    "ct_gradient_tolerance_hartree_per_bohr": 5e-05,
+    "reference_gradient_absolute_error_hartree_per_bohr": 2.5229075279291358e-06,
+    "reference_gradient_tolerance_hartree_per_bohr": 2e-05,
+    "note": "The earlier diagnostic predates inclusion of the QM-nuclear derivative of the external point-charge embedding potential in the fragment Fock response. The archived decomposition above records the former failure; the linked full certificate passes."
+  }
+}

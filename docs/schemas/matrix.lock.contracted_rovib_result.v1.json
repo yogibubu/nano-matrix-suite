@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.contracted_rovib_result.v1",
+  "title": "LOCK contracted rovibrational levels",
+  "type": "object",
+  "required": ["schema", "model_schema", "blocks"],
+  "properties": {
+    "schema": {"const": "matrix.lock.contracted_rovib_result.v1"},
+    "model_schema": {"const": "matrix.lock.contracted_rovib_model.v1"},
+    "blocks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["J", "dimension", "hermiticity_error_MHz", "levels"],
+        "properties": {
+          "J": {"type": "integer", "minimum": 0},
+          "dimension": {"type": "integer", "minimum": 1},
+          "hermiticity_error_MHz": {"type": "number", "minimum": 0},
+          "levels": {"type": "array", "items": {"type": "object"}}
+        }
+      }
+    }
+  }
+}

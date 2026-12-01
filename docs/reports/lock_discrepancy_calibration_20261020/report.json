@@ -1,0 +1,2342 @@
+{
+  "schema": "matrix.lock.blocked_discrepancy_qualification.v1",
+  "config": {
+    "schema": "matrix.lock.blocked_discrepancy_qualification.v1",
+    "source_case": "examples/lock/final_molecular_closure",
+    "frozen_evidence": "docs/reports/lock_final_molecular_closure_20261020",
+    "folds": 3,
+    "maximum_fit_evaluations_per_fold": 20,
+    "maximum_total_fit_evaluations": 60,
+    "split_rule": "sorted max-J blocks of original 34 training rows; cycle testing, calibration, fitting modulo three",
+    "initialization": "published QM scales equal one; no full-data fit warm start",
+    "confidence": 0.95,
+    "validation_status": "retrospective",
+    "previously_examined_19_rows": "retrospective queries only; excluded from all physical refits, discrepancy calibration and choices",
+    "lengthscale_rule": "calibration feature ranges only; one quantum-number unit floor",
+    "groups": "lower/upper torsional state and symmetry, from labels",
+    "new_QM_jobs": 0
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "physical_fit": [
+        2,
+        16,
+        18,
+        21,
+        30,
+        33,
+        34,
+        36,
+        44
+      ],
+      "calibration": [
+        0,
+        17,
+        22,
+        25,
+        28,
+        37,
+        38,
+        39,
+        41,
+        42,
+        43,
+        45,
+        46,
+        47
+      ],
+      "validation": [
+        5,
+        6,
+        8,
+        11,
+        14,
+        15,
+        26,
+        27,
+        49,
+        50,
+        52
+      ],
+      "fit_success": false,
+      "fit_evaluations": 20,
+      "fit_seconds": 7.202131333993748,
+      "convergence": {
+        "criterion": "bounded_whitened_gauss_newton",
+        "classification": "not_stationary",
+        "converged": false,
+        "joint_tolerance": 0.1,
+        "line_tolerance_sigma": 0.01,
+        "joint_correction_norm": 0.5373437322667158,
+        "maximum_data_correction_sigma": 0.16503323704795214,
+        "predicted_chi_square_reduction": 0.2887382866701955,
+        "rank": 7,
+        "parameter_count": 7,
+        "data_count": 9,
+        "augmented_row_count": 16,
+        "bounds_applied": false,
+        "linear_solver_success": true,
+        "parameter_step": [
+          -4.6745796680608723e-07,
+          3.3778580746111917e-07,
+          -3.405432958346873e-07,
+          -0.022929273501991802,
+          -0.00044591154988529806,
+          -0.03276567651118806,
+          -0.004977511142954953
+        ],
+        "column_norms": [
+          693899.2134063978,
+          697421.8928665256,
+          278135.05358691205,
+          84785.0008695267,
+          12605.808399045576,
+          59502.63728390266,
+          5.270711287365654
+        ],
+        "singular_values_equilibrated": [
+          1.827451925092703,
+          1.2610771141280424,
+          1.0876888203116444,
+          0.9017578513920848,
+          0.2712663897810474,
+          0.01686100740890876,
+          0.00018309443219466514
+        ],
+        "scope": "local linearized stationarity, not model adequacy or a global minimum",
+        "mode": "statistical",
+        "history": [
+          {
+            "assessment": 1,
+            "chi_square": 158022564.91630363,
+            "joint_correction_norm": 12555.715328574648,
+            "maximum_data_correction_sigma": 9950.509412729409,
+            "classification": "not_stationary"
+          },
+          {
+            "assessment": 2,
+            "chi_square": 31458973.79655427,
+            "joint_correction_norm": 5608.044611361799,
+            "maximum_data_correction_sigma": 4735.613695434202,
+            "classification": "not_stationary"
+          },
+          {
+            "assessment": 3,
+            "chi_square": 203990.9527316015,
+            "joint_correction_norm": 444.9610823627376,
+            "maximum_data_correction_sigma": 357.36620973610025,
+            "classification": "not_stationary"
+          },
+          {
+            "assessment": 4,
+            "chi_square": 126125.90496472923,
+            "joint_correction_norm": 342.71547109261394,
+            "maximum_data_correction_sigma": 316.6035448164214,
+            "classification": "not_stationary"
+          },
+          {
+            "assessment": 5,
+            "chi_square": 10103.525504865522,
+            "joint_correction_norm": 34.31816785432178,
+            "maximum_data_correction_sigma": 31.375590530687475,
+            "classification": "not_stationary"
+          },
+          {
+            "assessment": 6,
+            "chi_square": 9123.264889724738,
+            "joint_correction_norm": 13.896431688201014,
+            "maximum_data_correction_sigma": 12.524082589509694,
+            "classification": "not_stationary"
+          },
+          {
+            "assessment": 7,
+            "chi_square": 8937.663247405528,
+            "joint_correction_norm": 2.6284499347986876,
+            "maximum_data_correction_sigma": 2.0130631287796845,
+            "classification": "not_stationary"
+          },
+          {
+            "assessment": 8,
+            "chi_square": 8932.779650056988,
+            "joint_correction_norm": 1.3624377328806951,
+            "maximum_data_correction_sigma": 0.6418221786105409,
+            "classification": "not_stationary"
+          },
+          {
+            "assessment": 9,
+            "chi_square": 8932.08376956299,
+            "joint_correction_norm": 1.0472592164457861,
+            "maximum_data_correction_sigma": 0.20320695272696837,
+            "classification": "not_stationary"
+          },
+          {
+            "assessment": 10,
+            "chi_square": 8931.957204397759,
+            "joint_correction_norm": 0.9694906973556843,
+            "maximum_data_correction_sigma": 0.19189766303070632,
+            "classification": "not_stationary"
+          },
+          {
+            "assessment": 11,
+            "chi_square": 8931.810770225555,
+            "joint_correction_norm": 0.8559052073923428,
+            "maximum_data_correction_sigma": 0.16563053636442576,
+            "classification": "not_stationary"
+          },
+          {
+            "assessment": 12,
+            "chi_square": 8931.699924932618,
+            "joint_correction_norm": 0.7727040115820889,
+            "maximum_data_correction_sigma": 0.15382545346344018,
+            "classification": "not_stationary"
+          },
+          {
+            "assessment": 13,
+            "chi_square": 8931.593371550207,
+            "joint_correction_norm": 0.6642000870133153,
+            "maximum_data_correction_sigma": 0.16423502847420401,
+            "classification": "not_stationary"
+          },
+          {
+            "assessment": 14,
+            "chi_square": 8931.480196982875,
+            "joint_correction_norm": 0.5373437322667158,
+            "maximum_data_correction_sigma": 0.16503323704795214,
+            "classification": "not_stationary"
+          }
+        ],
+        "termination": "evaluation_limit"
+      },
+      "status": "physical_fit_not_qualified"
+    },
+    {
+      "fold": 1,
+      "physical_fit": [
+        5,
+        6,
+        8,
+        11,
+        14,
+        15,
+        26,
+        27,
+        49,
+        50,
+        52
+      ],
+      "calibration": [
+        2,
+        16,
+        18,
+        21,
+        30,
+        33,
+        34,
+        36,
+        44
+      ],
+      "validation": [
+        0,
+        17,
+        22,
+        25,
+        28,
+        37,
+        38,
+        39,
+        41,
+        42,
+        43,
+        45,
+        46,
+        47
+      ],
+      "fit_success": true,
+      "fit_evaluations": 7,
+      "fit_seconds": 2.6280006661545485,
+      "convergence": {
+        "criterion": "bounded_whitened_gauss_newton",
+        "classification": "converged",
+        "converged": true,
+        "joint_tolerance": 0.1,
+        "line_tolerance_sigma": 0.01,
+        "joint_correction_norm": 0.0011133361262429032,
+        "maximum_data_correction_sigma": 0.00033292597686533296,
+        "predicted_chi_square_reduction": 1.2395173598633846e-06,
+        "rank": 7,
+        "parameter_count": 7,
+        "data_count": 11,
+        "augmented_row_count": 18,
+        "bounds_applied": true,
+        "linear_solver_success": true,
+        "parameter_step": [
+          2.92392919430901e-10,
+          7.044625531231253e-10,
+          -2.8553526887537646e-10,
+          0.0,
+          9.732555449286142e-07,
+          2.3331227716814146e-07,
+          -0.000196105131455554
+        ],
+        "column_norms": [
+          732950.8337358261,
+          730979.7035445783,
+          814754.4021907543,
+          22072.8296807657,
+          3236.3456626274224,
+          15913.121231315505,
+          5.542403171055854
+        ],
+        "singular_values_equilibrated": [
+          1.8464288261709312,
+          1.2948060640892876,
+          0.9666760991844437,
+          0.9443525582382114,
+          0.26733962826214014,
+          0.1282257102399033,
+          0.0010496148213486763
+        ],
+        "scope": "local linearized stationarity, not model adequacy or a global minimum",
+        "mode": "statistical",
+        "history": [
+          {
+            "assessment": 1,
+            "chi_square": 32407553.835007247,
+            "joint_correction_norm": 5692.484000237588,
+            "maximum_data_correction_sigma": 3381.681002279214,
+            "classification": "not_stationary"
+          },
+          {
+            "assessment": 2,
+            "chi_square": 2911092.353053919,
+            "joint_correction_norm": 1705.5702327221559,
+            "maximum_data_correction_sigma": 1309.877916116991,
+            "classification": "not_stationary"
+          },
+          {
+            "assessment": 3,
+            "chi_square": 95742.62350842098,
+            "joint_correction_norm": 306.7007233430868,
+            "maximum_data_correction_sigma": 276.86766520883674,
+            "classification": "not_stationary"
+          },
+          {
+            "assessment": 4,
+            "chi_square": 2731.61778280244,
+            "joint_correction_norm": 33.98271127394333,
+            "maximum_data_correction_sigma": 27.098756693043672,
+            "classification": "not_stationary"
+          },
+          {
+            "assessment": 5,
+            "chi_square": 1703.107950043487,
+            "joint_correction_norm": 13.191966491807523,
+            "maximum_data_correction_sigma": 11.398829200314704,
+            "classification": "not_stationary"
+          },
+          {
+            "assessment": 6,
+            "chi_square": 1529.1211800528654,
+            "joint_correction_norm": 0.05361605013074444,
+            "maximum_data_correction_sigma": 0.04312545261484778,
+            "classification": "not_stationary"
+          },
+          {
+            "assessment": 7,
+            "chi_square": 1529.1182773543383,
+            "joint_correction_norm": 0.0011133361262429032,
+            "maximum_data_correction_sigma": 0.00033292597686533296,
+            "classification": "converged"
+          }
+        ],
+        "termination": "converged"
+      },
+      "status": "calibrated_retrospective_diagnostic",
+      "active_bound_parameters": [
+        "F_qm_scale"
+      ],
+      "original_19_retrospective": {
+        "count": 19,
+        "covered": 19,
+        "supported_count": 2,
+        "interpretation": "previously examined 19 rows; retrospective and correlated across folds; not 57 new tests"
+      },
+      "discrepancy": {
+        "schema": "matrix.lock.spectral_discrepancy_intervals.v1",
+        "calibration_indices": [
+          2,
+          16,
+          18,
+          21,
+          30,
+          33,
+          34,
+          36,
+          44
+        ],
+        "training_indices": [
+          5,
+          6,
+          8,
+          11,
+          14,
+          15,
+          26,
+          27,
+          49,
+          50,
+          52
+        ],
+        "validation_indices": [
+          0,
+          17,
+          22,
+          25,
+          28,
+          37,
+          38,
+          39,
+          41,
+          42,
+          43,
+          45,
+          46,
+          47
+        ],
+        "confidence": 0.95,
+        "physical_predictions_MHz": [
+          12093.484001587145,
+          9139.517682975158,
+          9194.687495438382,
+          9196.90273728175,
+          9309.178691871464,
+          10346.57842227444,
+          10352.214029803872,
+          11301.177617575042,
+          11355.787078919355,
+          11358.702324636746,
+          11744.068374311551,
+          11753.971693104133,
+          11954.746645781212,
+          12007.623835019302,
+          12009.643290939275,
+          12086.24219148513,
+          13256.883071465418,
+          13417.366481901612,
+          13445.943816676736,
+          13448.261540227104,
+          13496.846716796048,
+          13584.563133484684,
+          14175.419204699807,
+          14187.29867393244,
+          14306.191993913613,
+          14311.562001953833,
+          14334.41785840923,
+          14340.02997494815,
+          14763.691008810885,
+          14810.766246169806,
+          14970.37705410039,
+          14974.6327107572,
+          15045.881378282793,
+          15156.306703435257,
+          15160.858613993507,
+          15115.801558795385,
+          15422.768918157555,
+          15703.902137709782,
+          15792.325925101526,
+          15844.144988079555,
+          15845.968806633726,
+          15873.687280481681,
+          15879.141158692539,
+          15902.974116455764,
+          16096.190322390758,
+          16352.379999220371,
+          16433.23566844873,
+          16487.284752495587,
+          16489.889847170096,
+          16994.25526741799,
+          17081.244315590244,
+          17084.6704558474,
+          17244.440002157353
+        ],
+        "physical_predictions_corrected": false,
+        "conditional_residual_mean_MHz": [
+          -0.10754369729011072,
+          -0.00034001921772289006,
+          -0.29450456161794175,
+          -0.14045150424099034,
+          -42.47592908792016,
+          -0.37222102716502176,
+          -0.11017996937893246,
+          -0.0012171538511452223,
+          -0.28376173315617337,
+          -0.05082704914452692,
+          -0.3646236599916018,
+          -0.38854899386501723,
+          0.0006151170621459711,
+          -0.1324147282157298,
+          -0.10402623238149156,
+          -27.70692451682959,
+          -0.5319285345831305,
+          -0.16338593315698619,
+          -0.19918332326415114,
+          -0.11102143152921681,
+          0.002115040069624977,
+          -11.885866515316591,
+          -0.0029268300530705493,
+          -0.003792660963338553,
+          -0.351873541780851,
+          -0.18879344901549408,
+          -0.6047155215402796,
+          -0.23354794621185015,
+          -33.45426420494524,
+          -0.004194081342811749,
+          -0.8109458996095783,
+          -0.16654473000246162,
+          -0.001563903984162674,
+          -0.21129656474295186,
+          -0.0403860064925541,
+          -56.96961555813372,
+          -15.784081842444722,
+          -0.004242779800362723,
+          0.0018050367595191664,
+          -0.07907757701013003,
+          0.009441488075214532,
+          -0.07926694183814594,
+          -0.7413324864809697,
+          -14.045168413719038,
+          -69.51667760924285,
+          -32.41666674723558,
+          -0.0011723193353629384,
+          -0.3448672418909357,
+          -0.11280019738034482,
+          0.00029138360259663235,
+          -0.13602388161766457,
+          0.07762811886032385,
+          -6.966010214522537
+        ],
+        "model_error_conditional_mean_MHz": [
+          -0.10797289567038412,
+          0.0,
+          -0.2957016049777398,
+          -0.1416176496141486,
+          -42.47224983014718,
+          -0.3715807233127598,
+          -0.1100545128372625,
+          0.0,
+          -0.2840029484859702,
+          -0.05098117090310187,
+          -0.3666704063319546,
+          -0.39014509680573684,
+          0.0,
+          -0.13458351598426127,
+          -0.10617068356834031,
+          -27.70553999400189,
+          -0.5355444145423409,
+          -0.1612335154394732,
+          -0.19996982100259486,
+          -0.1117709866405735,
+          0.0,
+          -11.877950245326033,
+          0.0,
+          0.0,
+          -0.3522104871333305,
+          -0.18911566283273784,
+          -0.6044835503346855,
+          -0.23336479120667608,
+          -33.43557364954995,
+          0.0,
+          -0.8103099414326738,
+          -0.16622034127239893,
+          0.0,
+          -0.21257928154505995,
+          -0.041646119874320986,
+          -56.94075151203316,
+          -15.773920482213592,
+          0.0,
+          0.0,
+          -0.08251990721298003,
+          0.006028880774806955,
+          -0.0790478472359203,
+          -0.7396417010784089,
+          -14.04544745587289,
+          -69.48253992297221,
+          -32.42632951998108,
+          0.0,
+          -0.3450384933504153,
+          -0.11292488925894018,
+          0.0,
+          -0.13869485832589495,
+          0.07499441122900719,
+          -6.961103311437629
+        ],
+        "known_error_conditional_mean_MHz": [
+          0.00042919838027340054,
+          -0.00034001921772289006,
+          0.0011970433597979701,
+          0.0011661453731582681,
+          -0.0036792577729744423,
+          -0.0006403038522619158,
+          -0.00012545654166994338,
+          -0.0012171538511452223,
+          0.00024121532979685142,
+          0.00015412175857494568,
+          0.002046746340352858,
+          0.001596102940719566,
+          0.0006151170621459711,
+          0.0021687877685314847,
+          0.002144451186848716,
+          -0.0013845228277028598,
+          0.0036158799592106512,
+          -0.0021524177175130626,
+          0.0007864977384437369,
+          0.0007495551113567576,
+          0.002115040069624977,
+          -0.00791626999055718,
+          -0.0029268300530705493,
+          -0.003792660963338553,
+          0.0003369453524794035,
+          0.00032221381724357263,
+          -0.0002319712055940727,
+          -0.0001831550051740601,
+          -0.01869055539528606,
+          -0.004194081342811749,
+          -0.0006359581769046563,
+          -0.0003243887300626765,
+          -0.001563903984162674,
+          0.0012827168021080947,
+          0.001260113381767049,
+          -0.02886404610056334,
+          -0.010161360231129625,
+          -0.004242779800362723,
+          0.0018050367595191664,
+          0.0034423302028500522,
+          0.0034126073004075367,
+          -0.00021909460222564262,
+          -0.0016907854025609514,
+          0.00027904215384997455,
+          -0.034137686270637,
+          0.009662772745501879,
+          -0.0011723193353629384,
+          0.0001712514594795585,
+          0.00012469187859530801,
+          0.00029138360259663235,
+          0.0026709767082303965,
+          0.0026337076313166243,
+          -0.004906903084908356
+        ],
+        "conditional_standard_uncertainty_MHz": [
+          15.284377852756151,
+          24.53332971429518,
+          3.371747880871523e-07,
+          16.495921880159358,
+          12.375728890793619,
+          16.521078106596285,
+          21.40022444884661,
+          24.533364228445325,
+          22.310069189516305,
+          22.671565070534083,
+          12.617325582728958,
+          17.126797449940888,
+          24.533324505488448,
+          10.473948435699988,
+          16.93307629206225,
+          16.192062961556342,
+          3.371747880871523e-07,
+          22.12982431146105,
+          0.0,
+          16.672123843486485,
+          24.533404838322454,
+          0.0,
+          24.533848958138332,
+          24.53406378362669,
+          11.03529829712859,
+          12.404814882972902,
+          10.819714143022908,
+          18.82676576212683,
+          11.571494358611462,
+          24.534204937952094,
+          0.0,
+          21.302872094069908,
+          24.533615062492718,
+          3.371747880871523e-07,
+          3.371747880871523e-07,
+          11.545791305029612,
+          0.0,
+          24.534262275603997,
+          24.533361237288634,
+          13.685253257737404,
+          14.767614402378797,
+          23.160220739958255,
+          13.187252553254025,
+          15.062220639983643,
+          0.0,
+          15.678549752468047,
+          24.53338445486752,
+          17.448446064684696,
+          17.830303859076952,
+          24.533444480624407,
+          13.668519046459265,
+          13.414970049164607,
+          13.806958725303852
+        ],
+        "conditional_intervals_MHz": [
+          [
+            12063.419627772351,
+            12123.548375401939
+          ],
+          [
+            9091.432900295076,
+            9187.60246565524
+          ],
+          [
+            9194.392990215914,
+            9194.98200066085
+          ],
+          [
+            9164.43087300061,
+            9229.374601562891
+          ],
+          [
+            9242.446779875158,
+            9375.910603867771
+          ],
+          [
+            10313.825483172574,
+            10379.331361376308
+          ],
+          [
+            10310.16018065368,
+            10394.267878954064
+          ],
+          [
+            11253.091890113834,
+            11349.26334503625
+          ],
+          [
+            11311.77638508215,
+            11399.79777275656
+          ],
+          [
+            11314.216046576199,
+            11403.188602697293
+          ],
+          [
+            11718.974246928195,
+            11769.162501694907
+          ],
+          [
+            11720.01523793787,
+            11787.928148270395
+          ],
+          [
+            11906.661598212359,
+            12002.831693350065
+          ],
+          [
+            11986.962858581184,
+            12028.284811457419
+          ],
+          [
+            11976.351045026982,
+            12042.935536851568
+          ],
+          [
+            12026.799406728243,
+            12145.684976242015
+          ],
+          [
+            13256.351142269985,
+            13257.41500066085
+          ],
+          [
+            13373.829437333792,
+            13460.903526469432
+          ],
+          [
+            13445.744633353472,
+            13446.143
+          ],
+          [
+            13415.47375651655,
+            13481.049323937657
+          ],
+          [
+            13448.760011854725,
+            13544.93342173737
+          ],
+          [
+            13572.677266969367,
+            13596.449
+          ],
+          [
+            14127.330817509657,
+            14223.507591889957
+          ],
+          [
+            14139.208999861161,
+            14235.38834800372
+          ],
+          [
+            14284.211333150804,
+            14328.172654676422
+          ],
+          [
+            14287.060218099305,
+            14336.063785808361
+          ],
+          [
+            14312.606892844346,
+            14356.228823974114
+          ],
+          [
+            14302.896644162796,
+            14377.163305733502
+          ],
+          [
+            14707.557032415752,
+            14819.824985206018
+          ],
+          [
+            14762.675894020751,
+            14858.85659831886
+          ],
+          [
+            14969.566108200781,
+            14971.188
+          ],
+          [
+            14932.713303955557,
+            15016.552117558842
+          ],
+          [
+            14997.794812445754,
+            15093.967944119831
+          ],
+          [
+            15156.095406209664,
+            15156.51800066085
+          ],
+          [
+            15160.818227326165,
+            15160.89900066085
+          ],
+          [
+            15036.202608106378,
+            15195.400509484392
+          ],
+          [
+            15406.98483631511,
+            15438.553
+          ],
+          [
+            15655.811624482538,
+            15751.992650937025
+          ],
+          [
+            15744.23961561997,
+            15840.412234583082
+          ],
+          [
+            15817.24330699807,
+            15871.04666916104
+          ],
+          [
+            15817.015372779413,
+            15874.922240488038
+          ],
+          [
+            15828.214815015528,
+            15919.159745947834
+          ],
+          [
+            15852.553286146645,
+            15905.729031238432
+          ],
+          [
+            15859.40753806048,
+            15946.540694851046
+          ],
+          [
+            16026.673644781515,
+            16165.707
+          ],
+          [
+            16289.233939628479,
+            16415.526058812262
+          ],
+          [
+            16385.14994617898,
+            16481.321390718484
+          ],
+          [
+            16452.741559380724,
+            16521.82794561045
+          ],
+          [
+            16454.83029357552,
+            16524.94940076467
+          ],
+          [
+            16946.17030843565,
+            17042.34022640033
+          ],
+          [
+            17054.318486655568,
+            17108.17014452492
+          ],
+          [
+            17058.299969578493,
+            17111.04094211631
+          ],
+          [
+            17210.412850105204,
+            17278.467154209502
+          ]
+        ],
+        "supported_intervals_MHz": [
+          null,
+          null,
+          [
+            9194.392990215914,
+            9194.98200066085
+          ],
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          [
+            13256.351142269985,
+            13257.41500066085
+          ],
+          null,
+          [
+            13445.744633353472,
+            13446.143
+          ],
+          null,
+          null,
+          [
+            13572.677266969367,
+            13596.449
+          ],
+          null,
+          null,
+          [
+            14284.211333150804,
+            14328.172654676422
+          ],
+          null,
+          null,
+          null,
+          [
+            14707.557032415752,
+            14819.824985206018
+          ],
+          null,
+          [
+            14969.566108200781,
+            14971.188
+          ],
+          null,
+          null,
+          [
+            15156.095406209664,
+            15156.51800066085
+          ],
+          [
+            15160.818227326165,
+            15160.89900066085
+          ],
+          [
+            15036.202608106378,
+            15195.400509484392
+          ],
+          [
+            15406.98483631511,
+            15438.553
+          ],
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          [
+            16026.673644781515,
+            16165.707
+          ],
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "supported_predictions": [
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          true,
+          false,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "support_reasons": [
+          "outside_calibration_convex_support",
+          "unseen_transition_family",
+          "interpolation",
+          "outside_calibration_convex_support",
+          "outside_calibration_convex_support",
+          "used_in_physical_fit",
+          "used_in_physical_fit",
+          "unseen_transition_family",
+          "used_in_physical_fit",
+          "outside_calibration_convex_support",
+          "outside_calibration_convex_support",
+          "used_in_physical_fit",
+          "unseen_transition_family",
+          "outside_calibration_convex_support",
+          "used_in_physical_fit",
+          "used_in_physical_fit",
+          "interpolation",
+          "outside_calibration_convex_support",
+          "interpolation",
+          "outside_calibration_convex_support",
+          "unseen_transition_family",
+          "interpolation",
+          "unseen_transition_family",
+          "unseen_transition_family",
+          "interpolation",
+          "outside_calibration_convex_support",
+          "used_in_physical_fit",
+          "used_in_physical_fit",
+          "interpolation",
+          "unseen_transition_family",
+          "interpolation",
+          "outside_calibration_convex_support",
+          "unseen_transition_family",
+          "interpolation",
+          "interpolation",
+          "interpolation",
+          "interpolation",
+          "unseen_transition_family",
+          "unseen_transition_family",
+          "outside_calibration_convex_support",
+          "outside_calibration_convex_support",
+          "outside_calibration_convex_support",
+          "outside_calibration_convex_support",
+          "outside_calibration_convex_support",
+          "interpolation",
+          "outside_calibration_convex_support",
+          "unseen_transition_family",
+          "outside_calibration_convex_support",
+          "outside_calibration_convex_support",
+          "used_in_physical_fit",
+          "used_in_physical_fit",
+          "outside_calibration_convex_support",
+          "used_in_physical_fit"
+        ],
+        "nearest_calibration_distance": [
+          0.7120003121097942,
+          null,
+          0.0,
+          0.8036375634160796,
+          0.7637626158259734,
+          0.7861650943380505,
+          1.2018504251546633,
+          null,
+          1.3462912017836262,
+          1.3944333775567928,
+          0.7312470322826767,
+          0.8819171036881968,
+          null,
+          0.6291528696058958,
+          1.0801234497346432,
+          1.0801234497346432,
+          0.0,
+          1.343709624716425,
+          0.0,
+          0.8036375634160796,
+          null,
+          0.0,
+          null,
+          null,
+          0.6291528696058958,
+          0.6291528696058958,
+          0.6291528696058958,
+          1.1814539065631522,
+          0.6291528696058958,
+          null,
+          0.0,
+          1.227576655221353,
+          null,
+          0.0,
+          0.0,
+          0.6291528696058958,
+          0.0,
+          null,
+          null,
+          0.7312470322826767,
+          0.7312470322826767,
+          1.4907119849998598,
+          0.6291528696058959,
+          0.7312470322826767,
+          0.0,
+          0.8700255424092125,
+          null,
+          0.8975274678557508,
+          0.8700255424092125,
+          null,
+          0.6291528696058959,
+          0.6291528696058959,
+          0.6291528696058959
+        ],
+        "model_discrepancy_variance_MHz2": 601.8700032850112,
+        "lengthscales": [
+          4.0,
+          3.0,
+          3.0,
+          2.0,
+          3.0,
+          3.0,
+          1.0,
+          1.0
+        ],
+        "lengthscale_rule": "calibration feature ranges with one quantum-number unit floor; no validation residuals",
+        "numerical_envelope_MHz": null,
+        "calibration_diagnostics": {
+          "feature_names": [
+            "lower.J",
+            "upper.J",
+            "lower.Ka",
+            "upper.Ka",
+            "lower.Kc",
+            "upper.Kc",
+            "lower.v",
+            "upper.v"
+          ],
+          "GLS_coefficients_scaled": [
+            -11.303972271997665,
+            -1.9054552722404168,
+            7.427201869707886,
+            6.812877371374185,
+            -19.68411064102409,
+            0.6143244983337146,
+            20.549942297057303,
+            -13.665539714442778,
+            -13.665539714442781
+          ],
+          "design_rank": 5,
+          "individual_trends_identified": false,
+          "family_residuals": [
+            {
+              "family": "0:A->0:A",
+              "count": 3,
+              "mean_MHz": -0.25716595477994514,
+              "rms_MHz": 0.3287618143330743
+            },
+            {
+              "family": "0:E+->0:E+",
+              "count": 3,
+              "mean_MHz": -0.43891567532349046,
+              "rms_MHz": 0.5128392948996584
+            },
+            {
+              "family": "1:E+->1:E+",
+              "count": 3,
+              "mean_MHz": -32.39554198900138,
+              "rms_MHz": 41.725210318049214
+            }
+          ],
+          "interpretation": "descriptive calibration-only trends; no multiple-testing significance or Hamiltonian modification"
+        },
+        "block_calibration": {
+          "block_count": 2,
+          "order_statistic": 3,
+          "confidence": 0.95,
+          "finite_interval_available": false,
+          "quantile": null,
+          "reason": "insufficient independent calibration blocks for a finite requested-level interval",
+          "minimum_blocks_for_finite_interval": 19,
+          "block_labels": [
+            "Jmax=3",
+            "Jmax=6"
+          ],
+          "raw_block_scores": [
+            133.82940864008322,
+            83.60138250254532
+          ],
+          "assumption": "exchangeable whole-block max scores; not established by quantum labels or retrospective coverage",
+          "uses_GP_fitted_scores": false
+        },
+        "validation": {
+          "status": "retrospective",
+          "indices": [
+            0,
+            17,
+            22,
+            25,
+            28,
+            37,
+            38,
+            39,
+            41,
+            42,
+            43,
+            45,
+            46,
+            47
+          ],
+          "count": 14,
+          "supported_count": 1,
+          "physical_centered_conditional_coverage_all": 1.0,
+          "supported_coverage": 1.0,
+          "raw_rms_MHz": 13.388042151555599,
+          "conditional_error_rms_MHz": 17.506870337185386,
+          "interval_interpretation": "GP conditional diagnostic including unsupported extrapolations in all-row coverage; not a new coverage guarantee"
+        },
+        "block_score_intervals_MHz": null,
+        "interval_scope": "physical-centered conditional GP intervals; abs conditional bias plus Gaussian width plus supplied numerical envelope; hyperparameter uncertainty excluded",
+        "coverage_guaranteed": false,
+        "complete": false
+      },
+      "known_covariance_scope": "experimental noise plus local free-direction covariance, conditional on active bounds; interpreted only outside physical-fit rows; no residual variance rescaling",
+      "physical_parameters_unchanged_by_calibration": true
+    },
+    {
+      "fold": 2,
+      "physical_fit": [
+        0,
+        17,
+        22,
+        25,
+        28,
+        37,
+        38,
+        39,
+        41,
+        42,
+        43,
+        45,
+        46,
+        47
+      ],
+      "calibration": [
+        5,
+        6,
+        8,
+        11,
+        14,
+        15,
+        26,
+        27,
+        49,
+        50,
+        52
+      ],
+      "validation": [
+        2,
+        16,
+        18,
+        21,
+        30,
+        33,
+        34,
+        36,
+        44
+      ],
+      "fit_success": true,
+      "fit_evaluations": 9,
+      "fit_seconds": 3.232120791915804,
+      "convergence": {
+        "criterion": "bounded_whitened_gauss_newton",
+        "classification": "converged",
+        "converged": true,
+        "joint_tolerance": 0.1,
+        "line_tolerance_sigma": 0.01,
+        "joint_correction_norm": 0.0006081901314035458,
+        "maximum_data_correction_sigma": 0.0003297515306202771,
+        "predicted_chi_square_reduction": 3.6989695217926055e-07,
+        "rank": 7,
+        "parameter_count": 7,
+        "data_count": 14,
+        "augmented_row_count": 21,
+        "bounds_applied": true,
+        "linear_solver_success": true,
+        "parameter_step": [
+          7.999857481431883e-10,
+          2.0027648777781559e-10,
+          2.6779099188622887e-10,
+          0.0,
+          3.6519857815731746e-07,
+          9.289092484678757e-08,
+          -4.3446162345788055e-05
+        ],
+        "column_norms": [
+          699076.0681432299,
+          762786.0385962385,
+          849993.3466110845,
+          58955.550017543515,
+          10187.290199154852,
+          44344.62743270496,
+          9.916192576220281
+        ],
+        "singular_values_equilibrated": [
+          1.9007606504437617,
+          1.3806487724272294,
+          1.009416637703555,
+          0.5522090476411123,
+          0.37607033897682296,
+          0.12502747351795132,
+          0.0006059355691297271
+        ],
+        "scope": "local linearized stationarity, not model adequacy or a global minimum",
+        "mode": "statistical",
+        "history": [
+          {
+            "assessment": 1,
+            "chi_square": 81921242.82028717,
+            "joint_correction_norm": 9049.876628720305,
+            "maximum_data_correction_sigma": 7703.1182037168055,
+            "classification": "not_stationary"
+          },
+          {
+            "assessment": 2,
+            "chi_square": 14517365.560375635,
+            "joint_correction_norm": 3808.1210910983455,
+            "maximum_data_correction_sigma": 3420.7605756698213,
+            "classification": "not_stationary"
+          },
+          {
+            "assessment": 3,
+            "chi_square": 208052.2071754539,
+            "joint_correction_norm": 438.86447732763764,
+            "maximum_data_correction_sigma": 395.5876247714689,
+            "classification": "not_stationary"
+          },
+          {
+            "assessment": 4,
+            "chi_square": 15323.030500572348,
+            "joint_correction_norm": 4.543909206096655,
+            "maximum_data_correction_sigma": 2.7977416293050776,
+            "classification": "not_stationary"
+          },
+          {
+            "assessment": 5,
+            "chi_square": 15288.800730885234,
+            "joint_correction_norm": 2.000828862070432,
+            "maximum_data_correction_sigma": 1.0180800610604273,
+            "classification": "not_stationary"
+          },
+          {
+            "assessment": 6,
+            "chi_square": 15273.00787980401,
+            "joint_correction_norm": 4.842812444029761,
+            "maximum_data_correction_sigma": 4.38794100073115,
+            "classification": "not_stationary"
+          },
+          {
+            "assessment": 7,
+            "chi_square": 15233.266281700544,
+            "joint_correction_norm": 1.1694229181882476,
+            "maximum_data_correction_sigma": 1.057606452356423,
+            "classification": "not_stationary"
+          },
+          {
+            "assessment": 8,
+            "chi_square": 15231.898754519916,
+            "joint_correction_norm": 0.0006081901314035458,
+            "maximum_data_correction_sigma": 0.0003297515306202771,
+            "classification": "converged"
+          }
+        ],
+        "termination": "converged"
+      },
+      "status": "calibrated_retrospective_diagnostic",
+      "active_bound_parameters": [
+        "F_qm_scale"
+      ],
+      "original_19_retrospective": {
+        "count": 19,
+        "covered": 19,
+        "supported_count": 1,
+        "interpretation": "previously examined 19 rows; retrospective and correlated across folds; not 57 new tests"
+      },
+      "discrepancy": {
+        "schema": "matrix.lock.spectral_discrepancy_intervals.v1",
+        "calibration_indices": [
+          5,
+          6,
+          8,
+          11,
+          14,
+          15,
+          26,
+          27,
+          49,
+          50,
+          52
+        ],
+        "training_indices": [
+          0,
+          17,
+          22,
+          25,
+          28,
+          37,
+          38,
+          39,
+          41,
+          42,
+          43,
+          45,
+          46,
+          47
+        ],
+        "validation_indices": [
+          2,
+          16,
+          18,
+          21,
+          30,
+          33,
+          34,
+          36,
+          44
+        ],
+        "confidence": 0.95,
+        "physical_predictions_MHz": [
+          12091.127685632557,
+          9141.661165205762,
+          9191.921313510276,
+          9194.001987457741,
+          9316.335791636258,
+          10344.228319535963,
+          10348.27825936675,
+          11304.779232233763,
+          11354.584600989707,
+          11357.453883241396,
+          11737.229150352068,
+          11747.30587665923,
+          11954.522301214747,
+          12002.578969739377,
+          12004.496047695633,
+          12088.477898600511,
+          13245.559080964886,
+          13417.730849446263,
+          13442.272646530531,
+          13444.483421419282,
+          13488.557279802859,
+          13600.896798158064,
+          14185.654229305685,
+          14200.012179197744,
+          14305.344874197617,
+          14310.314113831148,
+          14334.834500958677,
+          14339.886326323729,
+          14801.485167212784,
+          14824.70857153926,
+          14971.493055223487,
+          14974.773707963992,
+          15052.32935285382,
+          15153.283141047694,
+          15157.54407391604,
+          15173.966344797052,
+          15442.916422695853,
+          15718.099344178103,
+          15789.195107340813,
+          15836.148414335214,
+          15837.902246652637,
+          15873.563694162294,
+          15881.829683387186,
+          15901.52499303408,
+          16161.689981617965,
+          16329.480919319205,
+          16436.041537576355,
+          16485.535462366417,
+          16488.031854571775,
+          16995.6464898875,
+          17075.020748664625,
+          17078.26051105652,
+          17254.003813224845
+        ],
+        "physical_predictions_corrected": false,
+        "conditional_residual_mean_MHz": [
+          -3.0504426451088245,
+          0.44822708031312425,
+          -4.355860448767106,
+          -4.734813229469588,
+          4.466231570841299,
+          -2.83568046403707,
+          -2.8857406332499527,
+          0.14518499761273473,
+          -1.1563990102931712,
+          -2.388001027253273,
+          -3.9908348716638553,
+          -7.6651233407701485,
+          0.6279118740319494,
+          -5.9503441207439005,
+          -5.455952304366293,
+          5.428898600510366,
+          -1.8200609172654898,
+          -3.014993206997607,
+          -3.529671730266297,
+          -5.267033686031625,
+          0.09545599102560628,
+          1.7616480764321907,
+          1.2382477362532804,
+          0.9273359423212942,
+          -2.307225945656028,
+          -0.9477178483486668,
+          0.06850095867776093,
+          -0.06867367627091962,
+          7.048393740521725,
+          0.6185580268610135,
+          1.8423940843680366,
+          0.6486341481930512,
+          1.4724058659486374,
+          -4.688417410448899,
+          -1.7169511876958046,
+          5.625167502980177,
+          7.965879280204902,
+          0.3675635848434264,
+          0.7833347069076619,
+          -7.026044075779281,
+          -5.586220190808884,
+          1.0392798977280253,
+          2.7492390279193275,
+          5.99003593237423,
+          4.057820816985466,
+          3.0977155902145905,
+          0.2586631715175423,
+          -2.751240819244823,
+          -3.5257044771722406,
+          1.5594898874987848,
+          -6.417251335373294,
+          -2.15022996404231,
+          8.105813224843589
+        ],
+        "model_error_conditional_mean_MHz": [
+          -3.0498062054443826,
+          0.44893164350893067,
+          -4.35577839914678,
+          -4.734541415949444,
+          4.4663653169870035,
+          -2.8303167825812516,
+          -2.884009076745346,
+          0.14509056923868874,
+          -1.1583848372023295,
+          -2.388539206543988,
+          -3.9861127522321445,
+          -7.653982084351829,
+          0.6295251925495339,
+          -5.949310300190619,
+          -5.4517806423912685,
+          5.429021297134852,
+          -1.8115805391920983,
+          -3.012701221369505,
+          -3.527834443070133,
+          -5.264962994133124,
+          0.09686974423692422,
+          1.7641263917701338,
+          1.2376705223430111,
+          0.926187764685954,
+          -2.309285726625564,
+          -0.9493557600526703,
+          0.061565274424147276,
+          -0.07333719701800856,
+          7.046395740468329,
+          0.6172066950321079,
+          1.8398530889494875,
+          0.6460094036774393,
+          1.4728165383040186,
+          -4.689278844306603,
+          -1.7174304407481786,
+          5.622619244577951,
+          7.965054316386814,
+          0.3662687059025014,
+          0.7861105189483774,
+          -7.023805099057374,
+          -5.5838136930525355,
+          1.0366703045966332,
+          2.7489313704540264,
+          5.992349602436775,
+          4.055152938269487,
+          3.0965617190177226,
+          0.2586735338750755,
+          -2.7519273926120835,
+          -3.526128235312281,
+          1.5607374586164156,
+          -6.411690035177955,
+          -2.149083891161774,
+          8.104120648502064
+        ],
+        "known_error_conditional_mean_MHz": [
+          -0.0006364396644421577,
+          -0.000704563195806463,
+          -8.2049620325268e-05,
+          -0.0002718135201447784,
+          -0.00013374614570366264,
+          -0.005363681455816798,
+          -0.001731556504606782,
+          9.442837404603095e-05,
+          0.0019858269091591525,
+          0.0005381792907155488,
+          -0.004722119431712112,
+          -0.0111412564183183,
+          -0.0016133185175845786,
+          -0.0010338205532809922,
+          -0.004171661975022856,
+          -0.0001226966244867812,
+          -0.008480378073392034,
+          -0.0022919856281012965,
+          -0.0018372871961639316,
+          -0.0020706918985006965,
+          -0.0014137532113179501,
+          -0.0024783153379427346,
+          0.00057721391026929,
+          0.001148177635340281,
+          0.0020597809695365116,
+          0.0016379117040029873,
+          0.0069356842536123665,
+          0.004663520747089046,
+          0.0019980000533964338,
+          0.001351331828905636,
+          0.0025409954185481535,
+          0.002624744515612115,
+          -0.0004106723553810931,
+          0.0008614338577024063,
+          0.00047925305237288165,
+          0.0025482584022260926,
+          0.0008249638180886355,
+          0.0012948789409250074,
+          -0.002775812040715375,
+          -0.0022389767219063296,
+          -0.002406497756347349,
+          0.002609593131392098,
+          0.0003076574652995475,
+          -0.002313670062543885,
+          0.0026678787159802467,
+          0.0011538711968676102,
+          -1.036235753319792e-05,
+          0.0006865733672579501,
+          0.0004237581400413461,
+          -0.0012475711176306026,
+          -0.005561300195338117,
+          -0.0011460728805356814,
+          0.0016925763415248476
+        ],
+        "conditional_standard_uncertainty_MHz": [
+          4.519845731117698,
+          4.952512977659837,
+          2.508434264363477,
+          1.6555141916288392,
+          1.634213760177571,
+          0.0,
+          0.0,
+          5.148537204082442,
+          8.429369702178807e-08,
+          4.251359250016094,
+          3.243753529864061,
+          5.960464477539063e-08,
+          4.731947411381755,
+          3.02957638149316,
+          0.0,
+          0.0,
+          1.678662838973876,
+          1.5715049668009504,
+          4.322043052485396,
+          3.9899706934258066,
+          5.161128247181425,
+          4.360590938083793,
+          3.1524893911198593,
+          4.163182620010833,
+          0.7947180363382582,
+          1.4346950593673269,
+          0.0,
+          5.960464477539063e-08,
+          2.8458201522825437,
+          4.750109813976045,
+          1.2425641073061267,
+          1.5585280776132748,
+          1.7164238879031104,
+          0.8057015854407442,
+          2.567277961365027,
+          3.7643086751842354,
+          1.5692173780233083,
+          5.0270267727957725,
+          4.467763038573656,
+          3.4201215603357986,
+          1.6425492186561987,
+          2.965004726851028,
+          2.510890314197841,
+          1.568969703138238,
+          4.371671101114651,
+          3.3573165039350057,
+          5.099486321531729,
+          1.3001426264702802,
+          3.3921121815539417,
+          0.0,
+          0.0,
+          3.4071589839864314,
+          0.0
+        ],
+        "conditional_intervals_MHz": [
+          [
+            12079.21850813878,
+            12103.036863126334
+          ],
+          [
+            9131.506191056269,
+            9151.816139355255
+          ],
+          [
+            9182.64901224577,
+            9201.193614774782
+          ],
+          [
+            9186.022426036783,
+            9201.981548878699
+          ],
+          [
+            9308.66655995243,
+            9324.005023320087
+          ],
+          [
+            10341.392639071926,
+            10347.064
+          ],
+          [
+            10345.3925187335,
+            10351.164
+          ],
+          [
+            11294.543099743083,
+            11315.015364724442
+          ],
+          [
+            11353.4282018142,
+            11355.741000165213
+          ],
+          [
+            11346.73337119877,
+            11368.174395284022
+          ],
+          [
+            11726.880675387147,
+            11747.57762531699
+          ],
+          [
+            11739.640753201636,
+            11754.971000116822
+          ],
+          [
+            11944.61994283767,
+            11964.424659591825
+          ],
+          [
+            11990.690765022493,
+            12014.467174456262
+          ],
+          [
+            11999.040095391267,
+            12009.952
+          ],
+          [
+            12083.049,
+            12093.906797201022
+          ],
+          [
+            13240.448901341046,
+            13250.669260588726
+          ],
+          [
+            13411.63576310281,
+            13423.825935789717
+          ],
+          [
+            13430.271926077761,
+            13454.273366983301
+          ],
+          [
+            13431.396188874765,
+            13457.570653963798
+          ],
+          [
+            13478.346198327765,
+            13498.768361277953
+          ],
+          [
+            13590.588548891676,
+            13611.205047424453
+          ],
+          [
+            14178.237215901192,
+            14193.071242710177
+          ],
+          [
+            14190.925155259138,
+            14209.09920313635
+          ],
+          [
+            14301.480029522874,
+            14309.20971887236
+          ],
+          [
+            14306.55444533764,
+            14314.073782324655
+          ],
+          [
+            14334.766,
+            14334.903001917355
+          ],
+          [
+            14339.817652530635,
+            14339.955000116823
+          ],
+          [
+            14788.85906846731,
+            14814.111265958258
+          ],
+          [
+            14814.779969354397,
+            14834.637173724124
+          ],
+          [
+            14967.215280240318,
+            14975.770830206657
+          ],
+          [
+            14971.070414914782,
+            14978.477001013202
+          ],
+          [
+            15047.492817985376,
+            15057.165887722264
+          ],
+          [
+            15147.015577547494,
+            15159.550704547893
+          ],
+          [
+            15150.795350385766,
+            15164.292797446315
+          ],
+          [
+            15160.96326786402,
+            15186.969421730086
+          ],
+          [
+            15431.874933870808,
+            15453.957911520898
+          ],
+          [
+            15707.878989169261,
+            15728.319699186944
+          ],
+          [
+            15779.655117986842,
+            15798.735096694783
+          ],
+          [
+            15822.419055178427,
+            15849.877773492
+          ],
+          [
+            15829.096689150427,
+            15846.707804154847
+          ],
+          [
+            15866.713111785948,
+            15880.41427653864
+          ],
+          [
+            15874.15918977431,
+            15889.500177000064
+          ],
+          [
+            15892.45983299072,
+            15910.590153077439
+          ],
+          [
+            16149.06384289054,
+            16174.31612034539
+          ],
+          [
+            16319.802984296575,
+            16339.158854341835
+          ],
+          [
+            16425.78806487498,
+            16446.29501027773
+          ],
+          [
+            16480.235988824526,
+            16490.834935908308
+          ],
+          [
+            16477.857732387238,
+            16498.20597675631
+          ],
+          [
+            16994.087,
+            16997.205979774997
+          ],
+          [
+            17068.60349732925,
+            17081.438
+          ],
+          [
+            17069.432372194264,
+            17087.088649918776
+          ],
+          [
+            17245.898,
+            17262.10962644969
+          ]
+        ],
+        "supported_intervals_MHz": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          [
+            10341.392639071926,
+            10347.064
+          ],
+          [
+            10345.3925187335,
+            10351.164
+          ],
+          null,
+          [
+            11353.4282018142,
+            11355.741000165213
+          ],
+          null,
+          null,
+          [
+            11739.640753201636,
+            11754.971000116822
+          ],
+          null,
+          null,
+          [
+            11999.040095391267,
+            12009.952
+          ],
+          [
+            12083.049,
+            12093.906797201022
+          ],
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          [
+            14301.480029522874,
+            14309.20971887236
+          ],
+          null,
+          [
+            14334.766,
+            14334.903001917355
+          ],
+          [
+            14339.817652530635,
+            14339.955000116823
+          ],
+          null,
+          null,
+          null,
+          null,
+          null,
+          [
+            15147.015577547494,
+            15159.550704547893
+          ],
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          [
+            16994.087,
+            16997.205979774997
+          ],
+          [
+            17068.60349732925,
+            17081.438
+          ],
+          null,
+          [
+            17245.898,
+            17262.10962644969
+          ]
+        ],
+        "supported_predictions": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          true
+        ],
+        "support_reasons": [
+          "used_in_physical_fit",
+          "outside_calibration_convex_support",
+          "outside_calibration_convex_support",
+          "outside_calibration_convex_support",
+          "outside_calibration_convex_support",
+          "interpolation",
+          "interpolation",
+          "outside_calibration_convex_support",
+          "interpolation",
+          "outside_calibration_convex_support",
+          "outside_calibration_convex_support",
+          "interpolation",
+          "outside_calibration_convex_support",
+          "outside_calibration_convex_support",
+          "interpolation",
+          "interpolation",
+          "outside_calibration_convex_support",
+          "used_in_physical_fit",
+          "outside_calibration_convex_support",
+          "outside_calibration_convex_support",
+          "outside_calibration_convex_support",
+          "outside_calibration_convex_support",
+          "used_in_physical_fit",
+          "outside_calibration_convex_support",
+          "interpolation",
+          "used_in_physical_fit",
+          "interpolation",
+          "interpolation",
+          "used_in_physical_fit",
+          "outside_calibration_convex_support",
+          "outside_calibration_convex_support",
+          "outside_calibration_convex_support",
+          "outside_calibration_convex_support",
+          "interpolation",
+          "outside_calibration_convex_support",
+          "outside_calibration_convex_support",
+          "outside_calibration_convex_support",
+          "used_in_physical_fit",
+          "used_in_physical_fit",
+          "used_in_physical_fit",
+          "outside_calibration_convex_support",
+          "used_in_physical_fit",
+          "used_in_physical_fit",
+          "used_in_physical_fit",
+          "outside_calibration_convex_support",
+          "used_in_physical_fit",
+          "used_in_physical_fit",
+          "used_in_physical_fit",
+          "outside_calibration_convex_support",
+          "interpolation",
+          "interpolation",
+          "outside_calibration_convex_support",
+          "interpolation"
+        ],
+        "nearest_calibration_distance": [
+          1.2588822742809855,
+          1.5786342729715626,
+          0.7348469228349535,
+          0.3405344605482118,
+          0.3405344605482118,
+          0.0,
+          0.0,
+          2.179704363236242,
+          0.0,
+          1.0867267626636155,
+          0.7589227357385346,
+          0.0,
+          1.3475517398638086,
+          0.7589227357385346,
+          0.0,
+          0.0,
+          0.45627397585560786,
+          0.3405344605482118,
+          1.153963887243108,
+          1.0767065766280965,
+          2.357772883574994,
+          1.153963887243108,
+          0.6810689210964238,
+          1.0216033816446357,
+          0.3405344605482119,
+          0.3405344605482119,
+          0.0,
+          0.0,
+          0.6810689210964238,
+          1.3621378421928476,
+          0.3405344605482119,
+          0.3405344605482119,
+          0.3405344605482119,
+          0.3405344605482119,
+          0.6810689210964238,
+          1.0216033816446357,
+          0.3405344605482119,
+          1.7026723027410595,
+          1.171167218231976,
+          0.9186157386434476,
+          0.340534460548212,
+          0.6810689210964238,
+          0.6810689210964238,
+          0.340534460548212,
+          1.195996723768634,
+          0.7647120899389954,
+          1.8959677944392994,
+          0.3405344605482119,
+          0.7647120899389954,
+          0.0,
+          0.0,
+          0.8688225409770114,
+          0.0
+        ],
+        "model_discrepancy_variance_MHz2": 26.727729590024357,
+        "lengthscales": [
+          7.0,
+          6.0,
+          3.0,
+          1.0,
+          6.0,
+          5.0,
+          1.0,
+          1.0
+        ],
+        "lengthscale_rule": "calibration feature ranges with one quantum-number unit floor; no validation residuals",
+        "numerical_envelope_MHz": null,
+        "calibration_diagnostics": {
+          "feature_names": [
+            "lower.J",
+            "upper.J",
+            "lower.Ka",
+            "upper.Ka",
+            "lower.Kc",
+            "upper.Kc",
+            "lower.v",
+            "upper.v"
+          ],
+          "GLS_coefficients_scaled": [
+            -1.1283573628216694,
+            44.824314675131085,
+            -17.980435874589496,
+            -8.773549752148526,
+            3.470887349751934,
+            -31.445451230289468,
+            -0.8485522413269653,
+            5.300466369759916,
+            5.300466369759916
+          ],
+          "design_rank": 7,
+          "individual_trends_identified": false,
+          "family_residuals": [
+            {
+              "family": "0:A->0:A",
+              "count": 3,
+              "mean_MHz": -2.7867688148914262,
+              "rms_MHz": 3.550268314529382
+            },
+            {
+              "family": "0:E+->0:E+",
+              "count": 5,
+              "mean_MHz": -3.611202672201762,
+              "rms_MHz": 4.681979935567992
+            },
+            {
+              "family": "1:A->1:A",
+              "count": 1,
+              "mean_MHz": 1.5594898874987848,
+              "rms_MHz": 1.5594898874987848
+            },
+            {
+              "family": "1:E+->1:E+",
+              "count": 2,
+              "mean_MHz": 6.767355912676976,
+              "rms_MHz": 6.8984472184207
+            }
+          ],
+          "interpretation": "descriptive calibration-only trends; no multiple-testing significance or Hamiltonian modification"
+        },
+        "block_calibration": {
+          "block_count": 3,
+          "order_statistic": 4,
+          "confidence": 0.95,
+          "finite_interval_available": false,
+          "quantile": null,
+          "reason": "insufficient independent calibration blocks for a finite requested-level interval",
+          "minimum_blocks_for_finite_interval": 19,
+          "block_labels": [
+            "Jmax=1",
+            "Jmax=4",
+            "Jmax=7"
+          ],
+          "raw_block_scores": [
+            11.17059747553197,
+            56.49314645939812,
+            71.25826017230814
+          ],
+          "assumption": "exchangeable whole-block max scores; not established by quantum labels or retrospective coverage",
+          "uses_GP_fitted_scores": false
+        },
+        "validation": {
+          "status": "retrospective",
+          "indices": [
+            2,
+            16,
+            18,
+            21,
+            30,
+            33,
+            34,
+            36,
+            44
+          ],
+          "count": 9,
+          "supported_count": 1,
+          "physical_centered_conditional_coverage_all": 0.8888888888888888,
+          "supported_coverage": 1.0,
+          "raw_rms_MHz": 5.182041177126451,
+          "conditional_error_rms_MHz": 4.655550048796706,
+          "interval_interpretation": "GP conditional diagnostic including unsupported extrapolations in all-row coverage; not a new coverage guarantee"
+        },
+        "block_score_intervals_MHz": null,
+        "interval_scope": "physical-centered conditional GP intervals; abs conditional bias plus Gaussian width plus supplied numerical envelope; hyperparameter uncertainty excluded",
+        "coverage_guaranteed": false,
+        "complete": false
+      },
+      "known_covariance_scope": "experimental noise plus local free-direction covariance, conditional on active bounds; interpreted only outside physical-fit rows; no residual variance rescaling",
+      "physical_parameters_unchanged_by_calibration": true
+    }
+  ],
+  "all_physical_fits_converged": false,
+  "actual_fit_evaluations": 36,
+  "maximum_fit_evaluations": 60,
+  "source_configuration_sha256": "fce251c815a8a01c53d528595a1e5f79975550624f3a2b25c100fbfe0d40a04f",
+  "config_sha256": "1344309e957b21d4297d95b8697fb36fdaa23472420b6df97dec279d12f4c0ff",
+  "new_QM_jobs": 0,
+  "previous_freeze_modified": false,
+  "coverage_guaranteed": false,
+  "conclusion": "conditional discrepancy diagnostics and extrapolation flags; finite independent-block coverage requires adequate independent calibration blocks; no new blind validation"
+}

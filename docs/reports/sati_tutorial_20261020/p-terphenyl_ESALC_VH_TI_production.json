@@ -1,0 +1,144 @@
+{
+  "schema": "matrix.trinity.harmonic_vibronic_ti.v1",
+  "kind": "absorption",
+  "operator": "FCHT",
+  "origin_cm": 30311.179054763794,
+  "temperature_K": 0.0,
+  "line_format": "columns",
+  "diagnostics": {
+    "strength_sum_rule": {
+      "FC": 10.737101773211544,
+      "HT": 0.05107010678063619,
+      "interference": 0.0,
+      "total": 10.78817187999218
+    },
+    "computed_strength_au2": 10.672745752007964,
+    "reported_strength_au2": 10.672745752007964,
+    "component_totals_au2": {
+      "FC": 10.618173541889414,
+      "HT": 0.04868035606540998,
+      "interference": 0.005891854053110953
+    },
+    "captured_fraction": 0.9893006776988521,
+    "target_fraction": 0.9893,
+    "converged": true,
+    "omitted_strength_bound_au2": 0.11542612798421636,
+    "initial_population_retained": 1.0,
+    "evaluated_transitions": 10182656,
+    "visited_proposal_states": 10182656,
+    "queued_proposal_states": 17832602,
+    "transition_budget_exhausted": false,
+    "proposal_domain_exhausted": false,
+    "cache_budget_exhausted": false,
+    "cached_integrals": 13585569,
+    "recurrence_dependency_edges": 76758907,
+    "recurrence_cache": "collision-checked packed multiword keys; compiled shared recurrence without retained edges",
+    "cached_overlap_squared_sum": 0.9926057841753084,
+    "workers": 2,
+    "amplitude_backend": "numba nogil shared DAG",
+    "selection_backend": "compiled conditional Gaussian C2 tree with max-product completion; exact positive-strength stopping",
+    "proposal_is_physical_probability": false,
+    "local_branch_bound_used": false,
+    "no_parent_amplitude_pruning": true,
+    "class_strengths_au2": {
+      "1": 0.7502675539176417,
+      "2": 2.692032772637115,
+      "3": 3.6176733957859617,
+      "4": 2.416413347216203,
+      "5": 0.9319772562125259,
+      "6": 0.2262602639110089,
+      "7": 0.03505743936022917,
+      "8": 0.002975431126879392,
+      "9": 8.790577694313074e-05,
+      "10": 3.860632290660532e-07,
+      "11": 2.1226175294072027e-13
+    },
+    "maximum_class": 90,
+    "maximum_class_evaluated": 11,
+    "maximum_initial_quanta": 128,
+    "maximum_final_quanta": 128,
+    "selection_maximum_per_mode_quanta": 128,
+    "scope": "proposal orders candidates only; completeness uses the exact harmonic strength sum rule; no renormalization"
+  },
+  "provenance": {
+    "initial_normal_basis_sha256": "3e9c149ab6bd82b15edbb3d43ea88258bdaaa55a15d51ecdf899088cb604078b",
+    "pes_model": "local",
+    "reference_state": "initial",
+    "coordinate_owner": "SMITH/ESALC",
+    "harmonic_owner": "Wilson GF",
+    "coordinate_identity": "46e7d35d3ce1c3d246e580d4dd0b2336ff0700eed54e2b520ca03121257092f9",
+    "initial_label": "p-terphenyl_cyhex_PBE0_S0-f",
+    "final_label": "p-terphenyl_cyhex_PBE0_S1FC-f",
+    "metrics": "state-specific local Wilson metrics",
+    "coordinate_map_orthogonality_error": 2.2863574913799977e-08,
+    "scope": "local harmonic potentials and constant local metrics in a common frozen ESALC chart",
+    "gaussian_source_sha256": [
+      "c3bff0376853b67ee938524eca58f1d53fec59b7e9d3fb281e80d7a40102e934",
+      "3a046e65932c42c247a555708303928e103644dd6350d7944141b4b0587c3e36",
+      "3a046e65932c42c247a555708303928e103644dd6350d7944141b4b0587c3e36"
+    ],
+    "chart_backend": "matrix-smith-gicforge.v1",
+    "local_force_field_audit": [
+      {
+        "curvature_step_bohr": 0.0001,
+        "curvature_cartesian_asymmetry": 1.0556361610398985e-14,
+        "frozen_cartesian_primitives": false,
+        "rigid_rotation_relative_leakage": 3.164630791827206e-17,
+        "reference_displacement_angstrom": 3.7457898949254334e-05,
+        "gradient_projection_residual": 8.99585524602449e-10,
+        "right_inverse_error": 4.276816769993358e-14,
+        "wilson_metric_condition": 2637.399911413705,
+        "gradient_norm_hartree_per_bohr": 7.84814362807276e-05
+      },
+      {
+        "curvature_step_bohr": 0.0001,
+        "curvature_cartesian_asymmetry": 1.1377480034491239e-10,
+        "frozen_cartesian_primitives": false,
+        "rigid_rotation_relative_leakage": 2.6195227393319673e-17,
+        "reference_displacement_angstrom": 3.7456689208292856e-05,
+        "gradient_projection_residual": 2.0983783453465584e-09,
+        "right_inverse_error": 4.384201066472615e-14,
+        "wilson_metric_condition": 2637.3999114145886,
+        "gradient_norm_hartree_per_bohr": 0.1469756175674661
+      }
+    ],
+    "alignment": {
+      "rotation": [
+        [
+          0.9999999999999974,
+          -7.02335460881537e-08,
+          2.501966038934986e-09
+        ],
+        [
+          7.02335500327641e-08,
+          0.9999999999987544,
+          -1.5766391861081076e-06
+        ],
+        [
+          -2.5018553059709264e-09,
+          1.5766391862706873e-06,
+          0.999999999998757
+        ]
+      ],
+      "mass_weighted_rmsd_bohr": 1.8678574689837572e-09
+    },
+    "potential_model": "local quadratic fields at supplied geometries, including gradient relaxation",
+    "property_source_sha256": "3a046e65932c42c247a555708303928e103644dd6350d7944141b4b0587c3e36",
+    "herzberg_teller": true,
+    "frozen_cartesian_chart_explicitly_allowed": false
+  },
+  "scope": "adaptive high-class harmonic FC/HT strengths; incomplete budgets remain explicitly unconverged",
+  "wall_seconds": 254.1869539169129,
+  "full_stick_file": "large/p-terphenyl_ESALC_VH_TI_production.npz",
+  "full_stick_file_sha256": "58e4af366643e7abfbae31cd1372db6e5f2790f0c1fff5e2a62bc87b84176d33",
+  "TI_TD_maximum_correlation_difference": 0.115426127983147,
+  "TI_TD_omission_bound": 0.11542612798421636,
+  "profile_grid_step_cm": 2.0,
+  "gaussian_sigma_cm": 100.0,
+  "profile_strength_au2": 10.672745752007943,
+  "profile_note": "linear deposition followed by Gaussian convolution; full absolute strength retained; no normalization",
+  "wall_seconds_compute": 217.22846995806322,
+  "nominal_reported_capture_percent": 99,
+  "minimum_accepted_fraction": 0.986,
+  "TI_TD_maximum_nonzero_time_difference": 0.11285728023300762
+}

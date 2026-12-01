@@ -1,0 +1,36 @@
+{
+  "schema": "matrix.lock.calpgm_runtime_benchmark.v1",
+  "source": "tests/fixtures/lock/ch3o_2025_spfit.par",
+  "aggregate_map_source": "tests/fixtures/lock/ch3o_2025_spfit.fit",
+  "F": 12,
+  "dimension": 800,
+  "symmetry_sector_dimensions": [
+    400,
+    400
+  ],
+  "operator_count": 38,
+  "root_count": 800,
+  "workers": 2,
+  "native_extension": true,
+  "compiled_wigner": true,
+  "timing_seconds": {
+    "compile_wigner_coupled_block": 0.5824144999496639,
+    "assemble_dense": 0.03955066716298461,
+    "unsplit_dense_diagonalization": 0.06881195912137628,
+    "symmetry_split_dense_diagonalization": 0.02709525008685887,
+    "production_compile_assemble_parallel_solve": 0.8610382908955216
+  },
+  "metrics": {
+    "symmetry_speedup": 2.539631813723318,
+    "split_vs_unsplit_maximum_error_MHz": 8.568167686462402e-08,
+    "production_vs_unsplit_maximum_error_MHz": 6.332993507385254e-08,
+    "maximum_eigen_residual_MHz": 6.1580170573587e-08,
+    "jacobian_shape": [
+      800,
+      38
+    ],
+    "jacobian_parameter_count": 38,
+    "jacobian_finite": true
+  },
+  "passed": true
+}

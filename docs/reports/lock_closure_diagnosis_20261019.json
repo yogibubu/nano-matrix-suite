@@ -1,0 +1,680 @@
+{
+  "schema": "matrix.lock.closure_case_diagnosis.v1",
+  "records": {
+    "full": {
+      "diagnostic": {
+        "schema": "matrix.lock.fit_closure_diagnostics.v1",
+        "stationarity": {
+          "criterion": "bounded_whitened_gauss_newton",
+          "classification": "not_stationary",
+          "converged": false,
+          "joint_tolerance": 0.1,
+          "line_tolerance_sigma": 0.01,
+          "joint_correction_norm": 2.5858757761566937,
+          "maximum_data_correction_sigma": 0.34509314443835953,
+          "predicted_chi_square_reduction": 6.686753532667353,
+          "rank": 7,
+          "parameter_count": 7,
+          "data_count": 35,
+          "augmented_row_count": 42,
+          "bounds_applied": true,
+          "linear_solver_success": true,
+          "parameter_step": [
+            -1.771856478650873e-05,
+            3.0445921512197066e-05,
+            -6.080439942424348e-06,
+            -3.15814041584872e-11,
+            -0.143584515977009,
+            0.0,
+            528945.4358542605
+          ],
+          "column_norms": [
+            2858.973165888009,
+            2415.8749966400133,
+            1268.4296648439495,
+            234.3516749175511,
+            158.75206756073615,
+            119.10006277779293,
+            4.309684888157256e-05
+          ],
+          "singular_values_equilibrated": [
+            2.010211498358354,
+            1.2391327834378558,
+            1.1623099707413556,
+            0.1863270930648438,
+            0.16998497896222367,
+            0.07996796230032721,
+            0.05126065855400041
+          ],
+          "scope": "local linearized stationarity, not model adequacy or a global minimum"
+        },
+        "experimental": {
+          "rank": 7,
+          "singular_values": [
+            33.899907156632395,
+            20.19227799608984,
+            14.310534609196674,
+            3.516898458878852,
+            1.0103138924652912,
+            0.08609239993043784,
+            0.036614911564936
+          ],
+          "unsupported_scaled_directions": []
+        },
+        "augmented": {
+          "rank": 7,
+          "singular_values": [
+            33.90154625545247,
+            20.19502913566492,
+            14.314525297981687,
+            3.532659892775852,
+            1.0640469880727528,
+            0.373365246121455,
+            0.34291620906468795
+          ],
+          "unsupported_scaled_directions": []
+        },
+        "bounds": [
+          {
+            "name": "A_scale",
+            "lower_distance_in_scales": 14.550479179612463,
+            "upper_distance_in_scales": 15.44952082038753,
+            "near_lower": false,
+            "near_upper": false
+          },
+          {
+            "name": "B_scale",
+            "lower_distance_in_scales": 13.542563960835752,
+            "upper_distance_in_scales": 16.457436039164243,
+            "near_lower": false,
+            "near_upper": false
+          },
+          {
+            "name": "C_scale",
+            "lower_distance_in_scales": 14.506231862698183,
+            "upper_distance_in_scales": 15.49376813730181,
+            "near_lower": false,
+            "near_upper": false
+          },
+          {
+            "name": "V_surface_scale",
+            "lower_distance_in_scales": 6.316280831697441e-10,
+            "upper_distance_in_scales": 15.99999999936837,
+            "near_lower": true,
+            "near_upper": false
+          },
+          {
+            "name": "F_scale",
+            "lower_distance_in_scales": 13.904997585837934,
+            "upper_distance_in_scales": 2.7616690808287325,
+            "near_lower": false,
+            "near_upper": false
+          },
+          {
+            "name": "rho_scale",
+            "lower_distance_in_scales": 0.0,
+            "upper_distance_in_scales": 20.0,
+            "near_lower": true,
+            "near_upper": false
+          },
+          {
+            "name": "V33_MHz",
+            "lower_distance_in_scales": 12.410355619393322,
+            "upper_distance_in_scales": 5.5896443806066785,
+            "near_lower": false,
+            "near_upper": false
+          }
+        ],
+        "whitened_data_rms": 12.19420831717094,
+        "remaining_local_data_rms": 12.18304492349291,
+        "scope": "local linearized diagnosis; no global optimum or physical adequacy certification"
+      },
+      "feasible_direction_checks": [
+        {
+          "fraction": 1e-08,
+          "objective": 5331.425578856959,
+          "change": 102.8049599497408,
+          "maximum_line_change_MHz": 90.2326385397464,
+          "maximum_linearization_error_MHz": 90.2326385128298,
+          "retained_space": {
+            "continuous": false,
+            "minimum_principal_overlap": 3.741488029887131e-07,
+            "threshold": 0.8,
+            "reference_dimension": 37,
+            "current_dimension": 37,
+            "classification": "retained_space_changed"
+          }
+        },
+        {
+          "fraction": 1e-06,
+          "objective": 5331.425580204222,
+          "change": 102.8049612970035,
+          "maximum_line_change_MHz": 90.23266022559255,
+          "maximum_linearization_error_MHz": 90.23265753393162,
+          "retained_space": {
+            "continuous": false,
+            "minimum_principal_overlap": 5.413989549473556e-07,
+            "threshold": 0.8,
+            "reference_dimension": 37,
+            "current_dimension": 37,
+            "classification": "retained_space_changed"
+          }
+        },
+        {
+          "fraction": 0.001,
+          "objective": 5331.426952343967,
+          "change": 102.8063334367489,
+          "maximum_line_change_MHz": 90.25456152530387,
+          "maximum_linearization_error_MHz": 90.25186986436982,
+          "retained_space": {
+            "continuous": false,
+            "minimum_principal_overlap": 5.377671130437735e-07,
+            "threshold": 0.8,
+            "reference_dimension": 37,
+            "current_dimension": 37,
+            "classification": "retained_space_changed"
+          }
+        },
+        {
+          "fraction": 0.01,
+          "objective": 5331.439992387021,
+          "change": 102.81937347980329,
+          "maximum_line_change_MHz": 90.45325067127123,
+          "maximum_linearization_error_MHz": 90.42633406193083,
+          "retained_space": {
+            "continuous": false,
+            "minimum_principal_overlap": 5.377636868255382e-07,
+            "threshold": 0.8,
+            "reference_dimension": 37,
+            "current_dimension": 37,
+            "classification": "retained_space_changed"
+          }
+        },
+        {
+          "fraction": 0.1,
+          "objective": 5331.6372826130755,
+          "change": 103.01666370585735,
+          "maximum_line_change_MHz": 92.57955758692697,
+          "maximum_linearization_error_MHz": 92.3103914935229,
+          "retained_space": {
+            "continuous": false,
+            "minimum_principal_overlap": 5.377617407283048e-07,
+            "threshold": 0.8,
+            "reference_dimension": 37,
+            "current_dimension": 37,
+            "classification": "retained_space_changed"
+          }
+        }
+      ],
+      "objective": 5228.620618907218,
+      "groups": [
+        {
+          "role": "training",
+          "group": "symmetry 00; dJ=0",
+          "count": 10,
+          "mean_MHz": 554.9900231682341,
+          "rms_MHz": 827.8940586259639,
+          "weighted_rms": 8.27894058625964,
+          "maximum_absolute_MHz": 1737.1118379351574
+        },
+        {
+          "role": "training",
+          "group": "symmetry 00; dJ=1",
+          "count": 1,
+          "mean_MHz": 160.33217746604168,
+          "rms_MHz": 160.33217746604168,
+          "weighted_rms": 1.603321774660417,
+          "maximum_absolute_MHz": 160.33217746604168
+        },
+        {
+          "role": "training",
+          "group": "symmetry 01; dJ=0",
+          "count": 16,
+          "mean_MHz": -615.5497578384166,
+          "rms_MHz": 1571.0543365123124,
+          "weighted_rms": 15.710543365123126,
+          "maximum_absolute_MHz": 3236.9540100240447
+        },
+        {
+          "role": "training",
+          "group": "symmetry 01; dJ=1",
+          "count": 3,
+          "mean_MHz": 46.10776692275855,
+          "rms_MHz": 186.26126845171527,
+          "weighted_rms": 1.8626126845171527,
+          "maximum_absolute_MHz": 278.93306459467203
+        },
+        {
+          "role": "training",
+          "group": "symmetry 11; dJ=0",
+          "count": 4,
+          "mean_MHz": 225.82586646613208,
+          "rms_MHz": 570.247148759747,
+          "weighted_rms": 5.70247148759747,
+          "maximum_absolute_MHz": 1123.3376275638566
+        },
+        {
+          "role": "training",
+          "group": "symmetry 12; dJ=0",
+          "count": 1,
+          "mean_MHz": 2066.050329311245,
+          "rms_MHz": 2066.050329311245,
+          "weighted_rms": 20.660503293112452,
+          "maximum_absolute_MHz": 2066.050329311245
+        },
+        {
+          "role": "validation",
+          "group": "symmetry 00; dJ=0",
+          "count": 3,
+          "mean_MHz": 1029.9418594966373,
+          "rms_MHz": 1270.4947245674043,
+          "weighted_rms": 12.704947245674042,
+          "maximum_absolute_MHz": 1950.332246267364
+        },
+        {
+          "role": "validation",
+          "group": "symmetry 01; dJ=0",
+          "count": 6,
+          "mean_MHz": 661.5707315835203,
+          "rms_MHz": 1537.6351538479487,
+          "weighted_rms": 15.376351538479485,
+          "maximum_absolute_MHz": 2861.0162971980208
+        }
+      ],
+      "laboratory_groups": [
+        {
+          "role": "training",
+          "group": "symmetry 00; dJ=0",
+          "count": 10,
+          "mean_MHz": 554.9900231682341,
+          "rms_MHz": 827.8940586259639,
+          "weighted_rms": 40637.57832827336,
+          "maximum_absolute_MHz": 1737.1118379351574
+        },
+        {
+          "role": "training",
+          "group": "symmetry 00; dJ=1",
+          "count": 1,
+          "mean_MHz": 160.33217746604168,
+          "rms_MHz": 160.33217746604168,
+          "weighted_rms": 1603.3217746604168,
+          "maximum_absolute_MHz": 160.33217746604168
+        },
+        {
+          "role": "training",
+          "group": "symmetry 01; dJ=0",
+          "count": 16,
+          "mean_MHz": -615.5497578384166,
+          "rms_MHz": 1571.0543365123124,
+          "weighted_rms": 77290.14233636095,
+          "maximum_absolute_MHz": 3236.9540100240447
+        },
+        {
+          "role": "training",
+          "group": "symmetry 01; dJ=1",
+          "count": 3,
+          "mean_MHz": 46.10776692275855,
+          "rms_MHz": 186.26126845171527,
+          "weighted_rms": 8106.309248472117,
+          "maximum_absolute_MHz": 278.93306459467203
+        },
+        {
+          "role": "training",
+          "group": "symmetry 11; dJ=0",
+          "count": 4,
+          "mean_MHz": 225.82586646613208,
+          "rms_MHz": 570.247148759747,
+          "weighted_rms": 28512.357437987346,
+          "maximum_absolute_MHz": 1123.3376275638566
+        },
+        {
+          "role": "training",
+          "group": "symmetry 12; dJ=0",
+          "count": 1,
+          "mean_MHz": 2066.050329311245,
+          "rms_MHz": 2066.050329311245,
+          "weighted_rms": 103302.51646556225,
+          "maximum_absolute_MHz": 2066.050329311245
+        },
+        {
+          "role": "validation",
+          "group": "symmetry 00; dJ=0",
+          "count": 3,
+          "mean_MHz": 1029.9418594966373,
+          "rms_MHz": 1270.4947245674043,
+          "weighted_rms": 63524.73622837021,
+          "maximum_absolute_MHz": 1950.332246267364
+        },
+        {
+          "role": "validation",
+          "group": "symmetry 01; dJ=0",
+          "count": 6,
+          "mean_MHz": 661.5707315835203,
+          "rms_MHz": 1537.6351538479487,
+          "weighted_rms": 75891.80366438178,
+          "maximum_absolute_MHz": 2861.0162971980208
+        }
+      ]
+    },
+    "selected": {
+      "diagnostic": {
+        "schema": "matrix.lock.fit_closure_diagnostics.v1",
+        "stationarity": {
+          "criterion": "bounded_whitened_gauss_newton",
+          "classification": "converged",
+          "converged": true,
+          "joint_tolerance": 0.1,
+          "line_tolerance_sigma": 0.01,
+          "joint_correction_norm": 0.0009053544176856381,
+          "maximum_data_correction_sigma": 0.00048740745603445974,
+          "predicted_chi_square_reduction": 8.196666385629214e-07,
+          "rank": 4,
+          "parameter_count": 4,
+          "data_count": 35,
+          "augmented_row_count": 42,
+          "bounds_applied": false,
+          "linear_solver_success": true,
+          "parameter_step": [
+            2.896676847610058e-08,
+            8.729939797715174e-08,
+            -1.5424437320363183e-08,
+            4.289600349385157e-06
+          ],
+          "column_norms": [
+            2883.490487801944,
+            2445.8809116051,
+            1269.7996862676912,
+            201.72281678690445
+          ],
+          "singular_values_equilibrated": [
+            1.3018500376172044,
+            1.1600049442626614,
+            0.9619837771883832,
+            0.1848302498744005
+          ],
+          "scope": "local linearized stationarity, not model adequacy or a global minimum"
+        },
+        "experimental": {
+          "rank": 4,
+          "singular_values": [
+            34.240798664288405,
+            20.232363106103175,
+            9.902520648624613,
+            3.5169979228154817
+          ],
+          "unsupported_scaled_directions": []
+        },
+        "augmented": {
+          "rank": 4,
+          "singular_values": [
+            34.242421121752564,
+            20.23510879556411,
+            9.908129304139502,
+            3.5327589077376236
+          ],
+          "unsupported_scaled_directions": []
+        },
+        "bounds": [
+          {
+            "name": "A_scale",
+            "lower_distance_in_scales": 14.44353757915714,
+            "upper_distance_in_scales": 15.556462420842854,
+            "near_lower": false,
+            "near_upper": false
+          },
+          {
+            "name": "B_scale",
+            "lower_distance_in_scales": 13.554183053503833,
+            "upper_distance_in_scales": 16.445816946496162,
+            "near_lower": false,
+            "near_upper": false
+          },
+          {
+            "name": "C_scale",
+            "lower_distance_in_scales": 14.51315674492254,
+            "upper_distance_in_scales": 15.486843255077453,
+            "near_lower": false,
+            "near_upper": false
+          },
+          {
+            "name": "V_surface_scale",
+            "lower_distance_in_scales": 0.7462214110183885,
+            "upper_distance_in_scales": 15.253778588981609,
+            "near_lower": false,
+            "near_upper": false
+          }
+        ],
+        "whitened_data_rms": 13.091411780823908,
+        "remaining_local_data_rms": 13.091411934106718,
+        "scope": "local linearized diagnosis; no global optimum or physical adequacy certification"
+      },
+      "feasible_direction_checks": [
+        {
+          "fraction": 1e-08,
+          "objective": 6004.722367972619,
+          "change": 8.858478395268321e-10,
+          "maximum_line_change_MHz": 8.381903171539307e-09,
+          "maximum_linearization_error_MHz": 8.564166199972114e-09,
+          "retained_space": {
+            "continuous": true,
+            "minimum_principal_overlap": 0.9999999999999991,
+            "threshold": 0.8,
+            "reference_dimension": 37,
+            "current_dimension": 37,
+            "classification": "compatible_retained_span"
+          }
+        },
+        {
+          "fraction": 1e-06,
+          "objective": 6004.722367971568,
+          "change": -1.6552803572267294e-10,
+          "maximum_line_change_MHz": 4.6566128730773926e-08,
+          "maximum_linearization_error_MHz": 8.646005878596475e-09,
+          "retained_space": {
+            "continuous": true,
+            "minimum_principal_overlap": 0.9999999999999973,
+            "threshold": 0.8,
+            "reference_dimension": 37,
+            "current_dimension": 37,
+            "classification": "compatible_retained_span"
+          }
+        },
+        {
+          "fraction": 0.001,
+          "objective": 6004.722367971073,
+          "change": -6.602931534871459e-10,
+          "maximum_line_change_MHz": 4.874216392636299e-05,
+          "maximum_linearization_error_MHz": 7.304977365351218e-09,
+          "retained_space": {
+            "continuous": true,
+            "minimum_principal_overlap": 0.9999999999999994,
+            "threshold": 0.8,
+            "reference_dimension": 37,
+            "current_dimension": 37,
+            "classification": "compatible_retained_span"
+          }
+        },
+        {
+          "fraction": 0.01,
+          "objective": 6004.72236795688,
+          "change": -1.4853867469355464e-08,
+          "maximum_line_change_MHz": 0.000487408135086298,
+          "maximum_linearization_error_MHz": 7.857193430469344e-09,
+          "retained_space": {
+            "continuous": true,
+            "minimum_principal_overlap": 0.9999999999999991,
+            "threshold": 0.8,
+            "reference_dimension": 37,
+            "current_dimension": 37,
+            "classification": "compatible_retained_span"
+          }
+        },
+        {
+          "fraction": 0.1,
+          "objective": 6004.722367813056,
+          "change": -1.5867772162891924e-07,
+          "maximum_line_change_MHz": 0.0048740701749920845,
+          "maximum_linearization_error_MHz": 7.877570186334663e-09,
+          "retained_space": {
+            "continuous": true,
+            "minimum_principal_overlap": 0.9999999999999383,
+            "threshold": 0.8,
+            "reference_dimension": 37,
+            "current_dimension": 37,
+            "classification": "compatible_retained_span"
+          }
+        }
+      ],
+      "objective": 6004.722367971734,
+      "groups": [
+        {
+          "role": "training",
+          "group": "symmetry 00; dJ=0",
+          "count": 10,
+          "mean_MHz": 689.6183908749017,
+          "rms_MHz": 999.7372982192264,
+          "weighted_rms": 9.997372982192264,
+          "maximum_absolute_MHz": 2066.1871601370985
+        },
+        {
+          "role": "training",
+          "group": "symmetry 00; dJ=1",
+          "count": 1,
+          "mean_MHz": 203.94616095840865,
+          "rms_MHz": 203.94616095840865,
+          "weighted_rms": 2.0394616095840865,
+          "maximum_absolute_MHz": 203.94616095840865
+        },
+        {
+          "role": "training",
+          "group": "symmetry 01; dJ=0",
+          "count": 16,
+          "mean_MHz": -731.3231640480444,
+          "rms_MHz": 1620.0024564193523,
+          "weighted_rms": 16.200024564193523,
+          "maximum_absolute_MHz": 3207.2095239845403
+        },
+        {
+          "role": "training",
+          "group": "symmetry 01; dJ=1",
+          "count": 3,
+          "mean_MHz": 36.82150619496557,
+          "rms_MHz": 170.83589496000272,
+          "weighted_rms": 1.708358949600027,
+          "maximum_absolute_MHz": 258.7191257037157
+        },
+        {
+          "role": "training",
+          "group": "symmetry 11; dJ=0",
+          "count": 4,
+          "mean_MHz": -19.626228835689744,
+          "rms_MHz": 389.59088762405156,
+          "weighted_rms": 3.8959088762405156,
+          "maximum_absolute_MHz": 624.8626636776589
+        },
+        {
+          "role": "training",
+          "group": "symmetry 12; dJ=0",
+          "count": 1,
+          "mean_MHz": 2695.037080530037,
+          "rms_MHz": 2695.037080530037,
+          "weighted_rms": 26.950370805300373,
+          "maximum_absolute_MHz": 2695.037080530037
+        },
+        {
+          "role": "validation",
+          "group": "symmetry 00; dJ=0",
+          "count": 3,
+          "mean_MHz": 1253.8505549423437,
+          "rms_MHz": 1529.0423057231142,
+          "weighted_rms": 15.29042305723114,
+          "maximum_absolute_MHz": 2348.367704784625
+        },
+        {
+          "role": "validation",
+          "group": "symmetry 01; dJ=0",
+          "count": 6,
+          "mean_MHz": 549.8171153260273,
+          "rms_MHz": 1487.8677265753809,
+          "weighted_rms": 14.878677265753812,
+          "maximum_absolute_MHz": 2761.6808903125384
+        }
+      ],
+      "laboratory_groups": [
+        {
+          "role": "training",
+          "group": "symmetry 00; dJ=0",
+          "count": 10,
+          "mean_MHz": 689.6183908749017,
+          "rms_MHz": 999.7372982192264,
+          "weighted_rms": 49007.84674910511,
+          "maximum_absolute_MHz": 2066.1871601370985
+        },
+        {
+          "role": "training",
+          "group": "symmetry 00; dJ=1",
+          "count": 1,
+          "mean_MHz": 203.94616095840865,
+          "rms_MHz": 203.94616095840865,
+          "weighted_rms": 2039.4616095840865,
+          "maximum_absolute_MHz": 203.94616095840865
+        },
+        {
+          "role": "training",
+          "group": "symmetry 01; dJ=0",
+          "count": 16,
+          "mean_MHz": -731.3231640480444,
+          "rms_MHz": 1620.0024564193523,
+          "weighted_rms": 79732.13465728555,
+          "maximum_absolute_MHz": 3207.2095239845403
+        },
+        {
+          "role": "training",
+          "group": "symmetry 01; dJ=1",
+          "count": 3,
+          "mean_MHz": 36.82150619496557,
+          "rms_MHz": 170.83589496000272,
+          "weighted_rms": 7514.450020100909,
+          "maximum_absolute_MHz": 258.7191257037157
+        },
+        {
+          "role": "training",
+          "group": "symmetry 11; dJ=0",
+          "count": 4,
+          "mean_MHz": -19.626228835689744,
+          "rms_MHz": 389.59088762405156,
+          "weighted_rms": 19479.544381202577,
+          "maximum_absolute_MHz": 624.8626636776589
+        },
+        {
+          "role": "training",
+          "group": "symmetry 12; dJ=0",
+          "count": 1,
+          "mean_MHz": 2695.037080530037,
+          "rms_MHz": 2695.037080530037,
+          "weighted_rms": 134751.85402650185,
+          "maximum_absolute_MHz": 2695.037080530037
+        },
+        {
+          "role": "validation",
+          "group": "symmetry 00; dJ=0",
+          "count": 3,
+          "mean_MHz": 1253.8505549423437,
+          "rms_MHz": 1529.0423057231142,
+          "weighted_rms": 76452.1152861557,
+          "maximum_absolute_MHz": 2348.367704784625
+        },
+        {
+          "role": "validation",
+          "group": "symmetry 01; dJ=0",
+          "count": 6,
+          "mean_MHz": 549.8171153260273,
+          "rms_MHz": 1487.8677265753809,
+          "weighted_rms": 73296.5571764362,
+          "maximum_absolute_MHz": 2761.6808903125384
+        }
+      ]
+    }
+  },
+  "scope": "fixed checkpoint diagnostics; no optimized parameters, holdout selection, or new operators"
+}

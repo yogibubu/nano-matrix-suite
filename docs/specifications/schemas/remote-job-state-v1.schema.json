@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.remote_job_state.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "job", "engine", "status", "pid", "workdir", "input", "updated_epoch"],
+  "properties": {
+    "schema": {"const": "matrix.remote_job_state.v1"},
+    "job": {"type": "string", "minLength": 1},
+    "engine": {"type": "string", "minLength": 1},
+    "status": {"enum": ["SUBMITTED", "RUNNING", "COMPLETED", "FAILED", "UNKNOWN"]},
+    "pid": {"type": ["integer", "null"], "minimum": 1},
+    "workdir": {"type": "string", "minLength": 1},
+    "input": {"type": "string", "minLength": 1},
+    "updated_epoch": {"type": "integer", "minimum": 0}
+  }
+}

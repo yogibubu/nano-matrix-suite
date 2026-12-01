@@ -1,0 +1,83 @@
+{
+  "schema": "oracle.native_accuracy_ladder.v1",
+  "description": "Native-engine optimization ladder. ORACLE owns the persistent molecular state; it does not replace an electronic-structure program's optimizer.",
+  "initial_geometry": {
+    "smiles": "RDKit supplies deterministic ETKDG Cartesian embedding only",
+    "xyz": "RDKit is not invoked"
+  },
+  "common_preoptimization": [
+    {
+      "name": "gfnff",
+      "program": "xTB",
+      "optimizer_owner": "xTB",
+      "coordinates": "xTB native",
+      "model": "GFN-FF"
+    },
+    {
+      "name": "gfn2_xtb",
+      "program": "xTB",
+      "optimizer_owner": "xTB",
+      "coordinates": "xTB native",
+      "model": "GFN2-xTB"
+    }
+  ],
+  "electronic_structure_branches": {
+    "gdv_sonic": {
+      "optimizer_owner": "GDV",
+      "coordinates": "SMITH/SONIC through Opt=ReadAllGIC",
+      "link_optimizer_used": false,
+      "levels": [
+        {
+          "name": "b3lyp_d4_def2tzvp",
+          "route_template": "#p B3LYP/def2TZVP EmpiricalDispersion=GD4 Opt=ReadAllGIC Output=Pickett",
+          "initial_geometry": "GFN2-xTB geometry imported through the ORACLE state",
+          "initial_hessian": "GDV optimizer estimate; at most CalcHFFC is permitted when explicitly justified",
+          "final_hessian": "the optimizer-updated final Hessian is stored in the checkpoint and is valid for the following ReadFC step"
+        },
+        {
+          "name": "revdsd_pbep86_d4_3f12_minus",
+          "route_template": "#p revDSD-PBEP86-D4/Gen Opt=(ReadAllGIC,ReadFC) Output=Pickett, with --packaged-basis 3F12-",
+          "initial_geometry": "previous GDV checkpoint",
+          "initial_hessian": "previous GDV force constants through ReadFC",
+          "basis_contract": "MATRIX packaged 3F12- (canonical file 3F12red.gbs; alias DPCS3)"
+        }
+      ]
+    },
+    "orca_native": {
+      "optimizer_owner": "ORCA",
+      "coordinates": "ORCA native optimization coordinates",
+      "sonic_used_for_optimization": false,
+      "link_optimizer_used": false,
+      "levels": [
+        {
+          "name": "b3lyp_d4_def2tzvp",
+          "orca_keywords": "B3LYP D4 def2-TZVP TightSCF Opt",
+          "initial_geometry": "GFN2-xTB geometry imported through the ORACLE state",
+          "initial_hessian": "ORCA native initial-Hessian policy"
+        },
+        {
+          "name": "revdsd_pbep86_d4_ccpvtz",
+          "orca_keywords": "revDSD-PBEP86 D4 cc-pVTZ TightSCF Opt",
+          "initial_geometry": "previous ORCA optimized geometry",
+          "initial_hessian": "ORCA %geom InHess Read with InHessName when requested"
+        }
+      ]
+    }
+  },
+  "persistent_state_contract": {
+    "geometry_handoff": "each converged native-engine geometry is reimported into the same versioned ORACLE state",
+    "invariants_checked": [
+      "atom identity and ordering",
+      "topology",
+      "aromaticity",
+      "finite-group assignment"
+    ],
+    "geometry_dependent_records": "continuous descriptors, primitive values, Wilson matrices and SONIC values are refreshed",
+    "prohibited_claim": "SONIC is not an engine-neutral optimizer layer for ORCA"
+  },
+  "optional_finalization": {
+    "operation": "oracle refine-l1",
+    "precondition": "the input is a declared L1/DPCS3 geometry at revDSD-PBEP86-D4/3F12- and a calibrated posterior correction is required",
+    "used_in_functionality_demonstrator": false
+  }
+}

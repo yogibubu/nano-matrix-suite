@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nano-matrix.dev/schemas/matrix.lock.dme_g36_observations.v1.json",
+  "title": "LOCK DME G36 observed-line archive report",
+  "type": "object",
+  "required": ["schema", "source", "component_count", "feature_count", "maximum_J", "species_counts", "split_counts", "published_ERHAM", "checks", "passed"],
+  "properties": {
+    "schema": {"const": "matrix.lock.dme_g36_observations.v1"},
+    "source": {
+      "type": "object",
+      "required": ["dataset", "dataset_doi", "article_doi", "table_sha256", "record_kind"]
+    },
+    "component_count": {"const": 6830},
+    "feature_count": {"type": "integer", "minimum": 1},
+    "maximum_J": {"const": 70},
+    "species_counts": {
+      "type": "object",
+      "required": ["AA", "AE", "EA", "EE"],
+      "additionalProperties": {"type": "integer", "minimum": 1}
+    },
+    "split_counts": {
+      "type": "object",
+      "required": ["training", "validation", "test"],
+      "additionalProperties": {"type": "integer", "minimum": 1}
+    },
+    "published_ERHAM": {"type": "object", "required": ["rms_MHz", "weighted_rms", "coverage", "scope"]},
+    "checks": {"type": "object", "additionalProperties": {"const": true}},
+    "passed": {"const": true}
+  },
+  "additionalProperties": true
+}

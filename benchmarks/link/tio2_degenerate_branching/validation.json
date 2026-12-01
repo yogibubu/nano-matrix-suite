@@ -1,0 +1,64 @@
+{
+  "schema": "matrix.link.validation.degenerate_order_parameter.v1",
+  "system": "TiO2",
+  "electronic_structure": {
+    "backend": "gaussian",
+    "method": "B3LYP",
+    "basis": "def2-SVP",
+    "charge": 0,
+    "multiplicity": 1,
+    "backend_symmetry": "NoSymm"
+  },
+  "source": {
+    "point_group": "Dinfh",
+    "hessian_index": 2,
+    "frequencies_cm-1": [
+      -413.5340083524871,
+      -413.5340080202286,
+      935.9892975332408,
+      944.9774980915319
+    ],
+    "unstable_mode_indices_one_based": [1, 2]
+  },
+  "selection": {
+    "policy": "linear_continuous_axial_orbit",
+    "degeneracy_tolerance_cm-1": 10.0,
+    "inequivalent_direction_count": 1,
+    "sign_equivalent_under_parent_group": true,
+    "retained_point_group": "C2v",
+    "coordinate_kind": "sycart",
+    "active_coordinate_count": 3,
+    "all_irreps_active": true
+  },
+  "result": {
+    "status": "converged_gaussian",
+    "certified": true,
+    "optimization_steps": 13,
+    "energy_hartree": -999.7342544027878,
+    "hessian_index": 0,
+    "frequencies_cm-1": [
+      357.9603849229734,
+      1034.1657874800069,
+      1074.2916748200744
+    ],
+    "ti_o_bonds_angstrom": [1.6267921626629411, 1.626792166322185],
+    "o_ti_o_angle_degrees": 110.34584589999453,
+    "energy_evaluations": 14,
+    "gradient_evaluations": 33,
+    "hessian_evaluations": 1,
+    "finite_difference_displacements": 18
+  },
+  "acceptance": {
+    "source_is_true_degenerate_index_two_stationary_point": true,
+    "one_representative_per_parent_group_orbit": true,
+    "opposite_sign_branch_removed_only_by_symmetry": true,
+    "subgroup_confirmed_by_oracle": true,
+    "complete_sycart_chart_used": true,
+    "final_exact_hessian_index_zero": true
+  },
+  "raw_artifact_sha256": {
+    "source_optimizer_summary": "44a0701bd47bb4a7e21e85980fef2e70a30c0dad74f5ccde38ee569606237875",
+    "minimum_recovery_manifest": "eaf1a92ccbfb3b20b5ec346a0a2f2ccc850507dd28dff8fdaa5452be8a80bc08",
+    "branch_optimizer_summary": "e808e1a1f20b6a2f345f88e7186646338eaca0e2b8ae06a2408ca4b44b9c478c"
+  }
+}

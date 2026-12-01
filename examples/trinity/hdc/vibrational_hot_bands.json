@@ -1,0 +1,90 @@
+{
+  "schema": "matrix.trinity.esalc_hdc_request.v1",
+  "state": {
+    "force_constants_hartree": [
+      [
+        0.009460878257617848
+      ]
+    ],
+    "metric_inverse_amu": [
+      [
+        1.0
+      ]
+    ],
+    "reference_esalc": [
+      0.0
+    ],
+    "coordinate_identity": "synthetic-one-SAM-common-chart",
+    "anharmonic": {
+      "cubic_hartree": [
+        [
+          [
+            0.0001
+          ]
+        ]
+      ],
+      "quartic_hartree": [
+        [
+          [
+            [
+              6e-05
+            ]
+          ]
+        ]
+      ],
+      "quartic_coverage": "complete",
+      "metric_model": "constant"
+    }
+  },
+  "controls": {
+    "maximum_total_quanta": 8,
+    "workers": 2,
+    "formulation": "normal_form"
+  },
+  "operator_terms": [
+    {
+      "coefficient": [
+        1,
+        0,
+        0
+      ],
+      "operators": [
+        [
+          "q",
+          0
+        ]
+      ]
+    },
+    {
+      "coefficient": [
+        0,
+        0.03,
+        0
+      ],
+      "operators": [
+        [
+          "q",
+          0
+        ],
+        [
+          "q",
+          0
+        ]
+      ]
+    }
+  ],
+  "operator_units": "illustrative dipole atomic units; synthetic property coefficients",
+  "spectrum": {
+    "initial_levels": [
+      0,
+      1
+    ],
+    "final_levels": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "temperature_K": 500.0
+  }
+}

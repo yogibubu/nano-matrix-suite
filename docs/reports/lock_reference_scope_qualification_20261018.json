@@ -1,0 +1,208 @@
+{
+  "schema": "matrix.lock.reference_scope_qualification.v1",
+  "checks": {
+    "baseline_19_of_19_retained": true,
+    "g36_production_projection": true,
+    "multidimensional_manifold": true,
+    "three_qm_to_fit_cases_frozen": true,
+    "all_cross_program_cases_pass": true,
+    "ram_performance_parity": true,
+    "multi_lam_parallel_parity": true,
+    "public_DME_catalog_audited": true,
+    "public_DME_observations_frozen": true,
+    "molecular_manifold_domain_gate": true,
+    "predictive_uncertainty_audited": true
+  },
+  "passed": true,
+  "baseline": {
+    "required_gate_count": 19,
+    "artifact": "docs/reports/lock_integrated_scientific_workflow_qualification_20261018.json",
+    "sha256": "b6abff92559ee3bffe0f72708d2b4d766ef88bad649c850041e51f289ccc3726"
+  },
+  "g36_production": {
+    "passed": true,
+    "group_order": 36,
+    "production_basis_dimension": 27,
+    "resolved_irreps": [
+      "A1A1",
+      "A1A2",
+      "A1E",
+      "A2A1",
+      "A2A2",
+      "A2E",
+      "EA1",
+      "EA2",
+      "EE"
+    ],
+    "dipole_component_irreps": {
+      "a": "A2A1",
+      "b": "A1A2",
+      "c": "A2A2"
+    },
+    "identity_to_dipole_irrep_allowed": {
+      "a": true,
+      "b": true,
+      "c": true
+    },
+    "hermiticity_error_MHz": 1.9369178341863474e-13,
+    "scope": "exact G36 projection of the production contracted product-DVR solver"
+  },
+  "multidimensional_nonperiodic_tunneling": {
+    "passed": true,
+    "dimension": 2,
+    "selected_transverse_eigenvalues": [
+      0.2,
+      0.5
+    ],
+    "selected_transverse_scores": [
+      20.0,
+      2.0
+    ],
+    "minimum_metric_eigenvalue": 0.058121393954811494,
+    "maximum_off_diagonal_kinetic_coefficient_MHz": 51096.146429686276,
+    "maximum_eigenpair_residual_MHz": 5.4016709327697754e-08,
+    "scope": "synthetic numerical qualification of the general two-dimensional contract"
+  },
+  "molecular_multidimensional_tunneling": {
+    "schema": "matrix.lock.molecular_multidimensional_qualification.v1",
+    "system": "formic acid dimer DCOOH-HCOOH",
+    "source": {
+      "sampling_plan": "benchmarks/pdvci/molecular/formic_acid_dimer/results/curvilinear_b3lyp/corrected_nmode_sampling_plan.json",
+      "sampling_plan_sha256": "fd56d3e4cc9e538295c23378dc2e19a9ba53debecb3c60b5b8f723ac33452131",
+      "energies": "benchmarks/pdvci/molecular/formic_acid_dimer/results/curvilinear_b3lyp/corrected_nmode_energies.json",
+      "energies_sha256": "cbcb3a7a84fe531215f53ee6d137de67a720850dcb3af729efb112792ae13e22",
+      "electronic_model": "transfer-learned PhysNet CCSD(T)/aug-cc-pVTZ",
+      "transverse_mode_one_based": 2
+    },
+    "surface": {
+      "sample_count": 117,
+      "source_grid_shape": [
+        13,
+        9
+      ],
+      "minimum_metric_eigenvalue": 0.028098428502397955,
+      "maximum_metric_eigenvalue": 5.860777754757802,
+      "maximum_off_diagonal_metric": 0.8969620118049145
+    },
+    "convergence": {
+      "grid_shapes": [
+        [
+          7,
+          7
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          11,
+          9
+        ],
+        [
+          13,
+          9
+        ]
+      ],
+      "splittings_MHz": [
+        44272.30426150188,
+        2450.760783828795,
+        39049.571554891765,
+        4050.995142452419
+      ],
+      "boundary_probabilities": [
+        0.031820061904861696,
+        0.0325773588380045,
+        0.026530113004654084,
+        0.026926860724791318
+      ],
+      "tolerance_MHz": 1.0,
+      "converged": false
+    },
+    "scientific_decision": "The general two-dimensional molecular pipeline is numerically admissible, but this 117-point electronic surface is too narrow for a converged splitting. LOCK rejects the value rather than reporting it as a molecular prediction.",
+    "checks": {
+      "all_117_molecular_samples_loaded": true,
+      "full_metric_positive_definite": true,
+      "off_diagonal_metric_retained": true,
+      "insufficient_domain_detected": true
+    },
+    "passed": true
+  },
+  "qm_to_fit_validation": {
+    "2-methylfuran": {
+      "qm_initial_validation_rms_MHz": 5.525671071621045,
+      "refined_validation_rms_MHz": 5.528880140561487,
+      "data_rank": 7,
+      "augmented_rank": 7,
+      "interpretation": "full rank, but this small holdout does not improve after refinement"
+    },
+    "2,5-dimethylthiophene": {
+      "initial_holdout_rms_kHz": 3.5425344041819655,
+      "higher_order_holdout_rms_kHz": 1.3529938294936295,
+      "XIAM_holdout_rms_kHz": 1.298004165946633,
+      "parameter_count": 16,
+      "interpretation": "held-out components were inspected during development and are not pristine"
+    },
+    "malonaldehyde": {
+      "selected_model": "octic+RAS8",
+      "holdout_rms_MHz": 0.06069536767061982,
+      "experimental_directions": 56,
+      "predicate_regularized_directions": 2,
+      "unresolved_directions": 0
+    }
+  },
+  "cross_program_comparisons": {
+    "rigid_LOCK_WMS_Rot_SPFIT": {
+      "kind": "cross-program operator limit",
+      "passed": true,
+      "metric": 3.637978807091713e-11,
+      "units": "MHz maximum difference"
+    },
+    "one_and_two_internal_rotors_LOCK_XIAM_ERHAM": {
+      "kind": "external-program reproduction plus LOCK variational limit",
+      "passed": true,
+      "metric": 0.0,
+      "units": "MHz serial-parallel difference"
+    },
+    "BELGI_published_resolution_equivalence": {
+      "kind": "17,894-line unregularized RAM equivalence fit",
+      "passed": true,
+      "metric": 0.00046756085113383946,
+      "units": "MHz LOCK-BELGI RMS"
+    },
+    "CH3SH_RAM36_published_precision_equivalence": {
+      "kind": "complete 124-parameter RAM36 calculated-frequency differential",
+      "passed": true,
+      "metric": 0.12900068905525114,
+      "units": "MHz maximum unblended RMS"
+    }
+  },
+  "performance": {
+    "RAM36_cached_assembly_speedup": 1.986189526674026,
+    "RAM36_parallel_speedup": 2.6671366118315083,
+    "RAM36_derivative_speedup": 12.121349964551774,
+    "multi_LAM_jacobian_speedup": 1.4182227790073745,
+    "timing_scope": "recorded LOCK internal timings; no cross-machine speed claim against external programs"
+  },
+  "claim_boundaries": {
+    "G36": "production symmetry projection, 6830 observed DME components, and the native ERHAM-level fit are qualified; component RMS is 0.70616 MHz versus 0.71364 MHz for the published expanded catalog",
+    "multidimensional_tunneling": "the numerical contract is qualified and the first molecular grid is correctly rejected as domain-unconverged",
+    "QM_to_fit": "three workflows are frozen, with limitations and non-improvements retained rather than suppressed",
+    "predictive_uncertainty": "LOCK reports parameter covariance and predictive intervals only as calibrated when held-out standardized residuals support coverage. QM predicate widths remain explicit model assumptions until calibrated across molecules.",
+    "performance": "speedups compare equivalent LOCK paths on the recorded host",
+    "DME_data": "The public observed catalog supports a native 6830-component fit with frozen data roles, physical blend intensities, and propagated covariance; experimental line errors remain undercalibrated for prediction."
+  },
+  "source_artifacts": {
+    "docs/reports/lock_integrated_scientific_workflow_qualification_20261018.json": "b6abff92559ee3bffe0f72708d2b4d766ef88bad649c850041e51f289ccc3726",
+    "docs/reports/lock_scientific_qualification_suite4_20261016.json": "af293c040c499df26c212e1e298a14373e8695f8abe8f1b97c2571041127fa4c",
+    "docs/reports/lock_qm_predicate_refinement_20261017.json": "abcd03cdaad2d26db1fb2c1f1799157e4d41eb66e1ea8da3ceee081d0c7ed332",
+    "examples/lock/dmtp_pi_qm/qm_predicate_refinement/report.json": "956fb3da5bf8bc7a1daff45ab28da8740bab6bc847e4c21ad5f2bacbf7669ae7",
+    "examples/lock/dmtp_pi_qm/qm_predicate_refinement/pi2_rotation/split_diagnosis.json": "c5843048ede64071e46e1bd5f2d4b5290fe86ac21f26d46905678ad29bc4e270",
+    "docs/reports/lock_malonaldehyde_end_to_end_20261017.json": "86105c002360771d0dd5c4734144e3371ab067cf3e01034385562b0b91b1ce0a",
+    "docs/reports/lock_ch3sh_ram36_performance_20261016.json": "67aaa0861d651790ee0d0eaa025ea3b7fe81f6bc288757957adf6cd10b4887e2",
+    "docs/reports/lock_multi_lam_jacobian_performance_20261016.json": "3d9591179576a1368954c5c3f62ce225b0a44952f869c9954e7f34d312a1ae08",
+    "docs/reports/lock_dme_cdms_catalog_audit_20261018.json": "fa8ad8b5731aaa6660c42389f4968aeb4b5dff416833985a39c4ef0af5f72b76",
+    "examples/lock/dme_g36_2009/import_report.json": "1a2140eb4cbafc55ae91ffd5fa7fdd3ef227d1fa86f483732f403a859d3cc7ea",
+    "docs/reports/lock_fad_multidimensional_qualification_20261018.json": "2338f5540d16762dc9b7188c132236bdda6b8c9bae37e2b30c0ff1aa20b91736",
+    "docs/reports/lock_predictive_uncertainty_qualification_20261018.json": "af31f01e01de937adae8457c5cab7a875002ef29eb50b7cfe006c707d1fc33bd"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.rovibronic_result.v1",
+  "title": "LOCK contracted rovibronic levels",
+  "type": "object",
+  "required": ["schema", "model_schema", "blocks"],
+  "properties": {
+    "schema": {"const": "matrix.lock.rovibronic_result.v1"},
+    "model_schema": {"const": "matrix.lock.rovibronic_model.v1"},
+    "blocks": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["two_J", "parity", "dimension", "basis_states", "hermiticity_error_MHz", "levels"],
+        "properties": {
+          "two_J": {"type": "integer", "minimum": 0}, "parity": {"enum": [-1, 1]},
+          "dimension": {"type": "integer", "minimum": 1},
+          "basis_states": {"type": "array", "items": {"type": "integer", "minimum": 0}},
+          "hermiticity_error_MHz": {"type": "number", "minimum": 0},
+          "levels": {"type": "array", "items": {"type": "object"}}
+        }
+      }
+    }
+  }
+}

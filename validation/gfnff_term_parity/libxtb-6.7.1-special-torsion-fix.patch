@@ -1,0 +1,33 @@
+diff --git a/src/gfnff/gfnff_eg.f90 b/src/gfnff/gfnff_eg.f90
+--- a/src/gfnff/gfnff_eg.f90
++++ b/src/gfnff/gfnff_eg.f90
+@@ -706,7 +706,7 @@
+       m = size(topo%sTorsl(1,:))
+       if (m.ne.0) then
+          do i=1, m
+-               call sTors_eg(m, n, xyz, topo, etmp, g5tmp)
++               call sTors_eg(i, n, xyz, topo, etmp, g5tmp)
+                etors = etors + etmp
+                g = g + g5tmp
+          enddo
+diff --git a/src/gfnff/gfnff_ini.f90 b/src/gfnff/gfnff_ini.f90
+--- a/src/gfnff/gfnff_ini.f90
++++ b/src/gfnff/gfnff_ini.f90
+@@ -2364,7 +2364,7 @@ subroutine specialTorsList(nst, mol, topo, neigh, sTorsList)
+                   nbk=0
+                   call neigh%jth_nb(mol%n,mol%xyz,nbk,k,jj,iTr)
+-                  if (topo%hyb(k).eq.2.and.mol%at(k).eq.6.and.sum(neigh%nb(neigh%numnb,k,:)).eq.3.and. &
++                  if (topo%hyb(nbk).eq.2.and.mol%at(nbk).eq.6.and.sum(neigh%nb(neigh%numnb,nbk,:)).eq.3.and. &
+                      & nbk.ne.i.and.nbk.ne.0) then
+                     ii=nbk
+                     iiok=.true.
+@@ -2374,8 +2374,8 @@ subroutine specialTorsList(nst, mol, topo, neigh, sTorsList)
+                 do k=1, sum(neigh%nb(neigh%numnb,kk,:))
+                   nbk=0
+-                  call neigh%jth_nb(mol%n,mol%xyz,nbk,k,jj,iTr)
+-                  if (topo%hyb(k).eq.2.and.mol%at(k).eq.6.and.sum(neigh%nb(neigh%numnb,i,:)).eq.3.and. &
++                  call neigh%jth_nb(mol%n,mol%xyz,nbk,k,kk,iTr)
++                  if (topo%hyb(nbk).eq.2.and.mol%at(nbk).eq.6.and.sum(neigh%nb(neigh%numnb,nbk,:)).eq.3.and. &
+                      & nbk.ne.nbi.and.nbk.ne.0) then
+                     ll=nbk
+                     llok=.true.

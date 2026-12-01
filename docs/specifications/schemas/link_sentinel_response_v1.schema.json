@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.link.sentinel.response.v1",
+  "title": "SENTINEL response to LINK",
+  "type": "object",
+  "required": [
+    "schema",
+    "protocol_version",
+    "run_id",
+    "transaction_id",
+    "cycle",
+    "status"
+  ],
+  "properties": {
+    "schema": {"const": "matrix.link.sentinel.response.v1"},
+    "protocol_version": {"const": "1.0"},
+    "run_id": {"type": "string", "minLength": 1},
+    "transaction_id": {"type": "string", "minLength": 1},
+    "cycle": {"type": "integer", "minimum": 0},
+    "status": {"enum": ["continue", "complete", "error"]},
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "message", "retryable"],
+        "properties": {
+          "code": {"type": "string", "minLength": 1},
+          "message": {"type": "string", "minLength": 1},
+          "retryable": {"type": "boolean"},
+          "point_id": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": true
+      }
+    },
+    "evaluations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["point_id"],
+        "properties": {
+          "point_id": {"type": "string", "minLength": 1},
+          "status": {"enum": ["completed"]},
+          "energy_hartree": {"type": ["number", "null"]},
+          "cartesian_gradient_hartree_per_bohr": {
+            "type": ["array", "null"],
+            "items": {"type": "number"}
+          },
+          "cartesian_hessian_hartree_per_bohr2": {
+            "type": ["array", "null"],
+            "items": {"type": "array", "items": {"type": "number"}}
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "next_points": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["point_id"],
+        "properties": {
+          "point_id": {"type": "string", "minLength": 1},
+          "labels": {"type": "array", "items": {"type": "string"}},
+          "variable_values": {"type": "array", "items": {"type": "number"}},
+          "variable_displacements": {"type": "array", "items": {"type": "number"}},
+          "sonic_values": {"type": "array", "items": {"type": "number"}},
+          "sonic_displacements": {"type": "array", "items": {"type": "number"}},
+          "evaluation_owner": {"enum": ["link", "driver"]},
+          "calculator_id": {"type": "string", "minLength": 1},
+          "requested_properties": {
+            "type": "array",
+            "items": {"enum": ["energy", "gradient", "hessian"]},
+            "uniqueItems": true
+          }
+        },
+        "additionalProperties": false,
+        "oneOf": [
+          {"required": ["variable_values"]},
+          {"required": ["variable_displacements"]},
+          {"required": ["sonic_values"]},
+          {"required": ["sonic_displacements"]}
+        ]
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "continue"}}},
+      "then": {"required": ["next_points"], "properties": {"next_points": {"minItems": 1}}}
+    },
+    {
+      "if": {"properties": {"status": {"const": "complete"}}},
+      "then": {"properties": {"next_points": {"maxItems": 0}}}
+    },
+    {
+      "if": {"properties": {"status": {"const": "error"}}},
+      "then": {"required": ["errors"], "properties": {"errors": {"minItems": 1}}}
+    }
+  ],
+  "additionalProperties": false
+}

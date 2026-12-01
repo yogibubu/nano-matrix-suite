@@ -1,0 +1,52 @@
+{
+  "schema": "matrix.link.minimum_regression_contract.v1",
+  "task_regime": "MINIMUM",
+  "method": "GFN2-xTB 6.7.1",
+  "case_count": 18,
+  "acceptance_policy": {
+    "required_covalent_cases": 6,
+    "required_noncovalent_cases": 12,
+    "required_converged_cases": 18,
+    "maximum_analytic_iterations_by_case": "reference_link_analytic_steps",
+    "maximum_numerical_iterations_by_case": "reference_link_numerical_steps",
+    "maximum_final_energy_deviation_hartree": 5e-6,
+    "stationary_point": "minimum",
+    "transition_state_fallbacks_forbidden": true
+  },
+  "protocol": {
+    "repository_commit": "62c6941b0895a69eaedfc8af1fb8e393f30fe382",
+    "optimizer_protocol_id": "link-sonic-optimizer-v2",
+    "optimizer_protocol_version": "2.10.0",
+    "optimizer_protocol_sha256": "19553d86d411e847114919f8172e165015a01175e0ec36502237efd2c1b0a276",
+    "coordinate_policy": "ORACLE_ATLAS_FROZEN_SONIC",
+    "analytic_gradient": "backend analytic Cartesian gradient, symmetry projected every iteration",
+    "numerical_gradient": "strict energy-only SONIC finite differences, one-sided only",
+    "initial_hessian": "Lindh-1995 ANC plus Swart-special interactions",
+    "final_hessian_requested": false
+  },
+  "campaigns": [
+    {
+      "domain": "covalent",
+      "table": "covalent_minima.csv",
+      "table_sha256": "b8d4a0841f4895fe45049fefdc0109bd9f4f284f39c38445d1efeeae8c047e1b",
+      "source_manifest": "covalent_source_manifest.json",
+      "source_manifest_sha256": "96b0ec7b338bbf777fb07c84ba443f11363854fb6e7a3bc2a9ac0da664182c29",
+      "selected_systems": [
+        "cubane",
+        "xylose",
+        "glucose",
+        "fructose",
+        "saccharin",
+        "ferrocene"
+      ]
+    },
+    {
+      "domain": "noncovalent",
+      "table": "noncovalent_minima.csv",
+      "table_sha256": "22bcf69eaf892a8a6ebfd80e129494485290af289f7d1e8882ecda5dc174f178",
+      "source_manifest": "noncovalent_source_manifest.json",
+      "source_manifest_sha256": "b4c0ef1ccf4cd15fe770eaae0c9e3122ffe6bf036f2842c3f016c4948e321097",
+      "selected_systems": "all"
+    }
+  ]
+}

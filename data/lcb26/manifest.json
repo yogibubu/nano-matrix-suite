@@ -1,0 +1,1414 @@
+{
+  "datasets": {
+    "Hormones": 24,
+    "L1-Aminoacids": 8,
+    "L1_AMINO_ACIDS": 4,
+    "L2": 2,
+    "PCS2": 328,
+    "PL2": 29
+  },
+  "l1_geometry_archive": {
+    "manifest": "l1_geometries/manifest.json",
+    "record_count": 599,
+    "reference_level": "L2",
+    "purpose": "paired L1 geometries and primitive deltas for PL1 calibration",
+    "cm5_mayer_imported": false
+  },
+  "entries": [
+    {
+      "aliases": [
+        "glycine dipeptide analogue C5",
+        "N-acetylglycinamide C5"
+      ],
+      "atom_count": 16,
+      "charge": 0,
+      "conformer_label": "C5",
+      "coverage_motifs": [
+        "substituted peptide linkage",
+        "glycine residue backbone",
+        "C5 intramolecular hydrogen-bond topology",
+        "peptide bond planarity"
+      ],
+      "formula": "C4H8N2O2",
+      "geometry": "geometries/L2/ac-gly-nh2-c5.xyz",
+      "geometry_sha256": "aec0be602a7612f1f4c71276f4ef2a5c4589c87f9cb1107217c4ab069de1a016",
+      "id": "ac-gly-nh2-c5",
+      "level": "L2",
+      "multiplicity": 1,
+      "name": "Ac-Gly-NH2 C5",
+      "provenance": {
+        "doi": "10.1021/jz402744a",
+        "location": "Supporting Information, Table S4",
+        "source_label": "best-estimated geometry",
+        "source_type": "published_L2_equivalent_reference"
+      },
+      "status": "accepted_reference"
+    },
+    {
+      "aliases": [
+        "glycine dipeptide analogue C7",
+        "N-acetylglycinamide C7"
+      ],
+      "atom_count": 16,
+      "charge": 0,
+      "conformer_label": "C7",
+      "coverage_motifs": [
+        "substituted peptide linkage",
+        "glycine residue backbone",
+        "C7 intramolecular hydrogen-bond topology",
+        "peptide bond planarity"
+      ],
+      "formula": "C4H8N2O2",
+      "geometry": "geometries/L2/ac-gly-nh2-c7.xyz",
+      "geometry_sha256": "e4d5555a1d3b46665a5be4d2423e06171afb1714d911e8d553034a5dbe25a06d",
+      "id": "ac-gly-nh2-c7",
+      "level": "L2",
+      "multiplicity": 1,
+      "name": "Ac-Gly-NH2 C7",
+      "provenance": {
+        "doi": "10.1021/jz402744a",
+        "location": "Supporting Information, Table S4",
+        "source_label": "best-estimated geometry",
+        "source_type": "published_L2_equivalent_reference"
+      },
+      "status": "accepted_reference"
+    },
+    {
+      "atom_count": 17,
+      "charge": 0,
+      "coverage_motifs": [
+        "two polar S=O multiple bonds",
+        "conjugated S-N bond",
+        "cyclic C-S bond",
+        "fused five/six-membered ring system",
+        "lactam carbonyl",
+        "aromatic carbon framework"
+      ],
+      "experimental_reference": {
+        "doi": "10.1021/acs.jpca.8b12211",
+        "observable": "ground-state rotational constants"
+      },
+      "formula": "C7H5NO3S",
+      "geometry": "geometries/PL2/saccharin.xyz",
+      "geometry_sha256": "f32abb3e2efa9e72efd8d3555eaef0e5d3d11462987f5efe252d3327558ba5bb",
+      "id": "saccharin",
+      "lcb25_gap_evidence": {
+        "best_CS_bond_similarity_upper_bound": 0.001,
+        "best_SN_bond_similarity": 0.001,
+        "best_SO_bond_similarity": 0.534,
+        "best_sulfur_containing_top5": "2-thiouracil",
+        "best_whole_molecule": "1H-quinolin-4-one",
+        "best_whole_molecule_similarity": 0.6286821226044752,
+        "interpretation": "No LCB25 entry jointly covers the saccharin polar-sulfur and fused-ring parameter block",
+        "lcb25_pcs2_records_analyzed": 331,
+        "query_information_level": "geometry_only"
+      },
+      "legacy_level": "PPCS2",
+      "level": "PL2",
+      "multiplicity": 1,
+      "name": "saccharin",
+      "promotion_requirements": [
+        "verify polar-sulfur correction without refitting on independent molecules",
+        "validate any proposed PIC force-field parameters against independent Hessians"
+      ],
+      "provenance": {
+        "coordinate_precision_angstrom": 1e-08,
+        "note": "The experimental DOI is an independent validation reference, not the source of the Cartesian geometry",
+        "source_label": "PPCS2 Cartesian Coordinates",
+        "source_type": "author_supplied_cartesian_coordinates"
+      },
+      "rings": [
+        {
+          "elements": {
+            "C": 3,
+            "N": 1,
+            "S": 1
+          },
+          "fused": true,
+          "size": 5
+        },
+        {
+          "elements": {
+            "C": 6
+          },
+          "fused": true,
+          "size": 6
+        }
+      ],
+      "status": "candidate_for_lcb25"
+    },
+    {
+      "atom_count": 20,
+      "charge": 0,
+      "conformer_label": "aconf00",
+      "coverage_motifs": [
+        "aldopentose pyranose framework",
+        "oxygen-containing saturated six-membered ring",
+        "vicinal polyol environment",
+        "four hydroxyl groups",
+        "hydroxymethyl substituent",
+        "dense hydroxyl donor/acceptor environment"
+      ],
+      "formula": "C5H10O5",
+      "geometry": "geometries/PL2/d-xylose-aconf00.xyz",
+      "geometry_sha256": "165952bba369abd2192a13d7407f7c3a9ccaa5ce75adacb75d1d4ef7645d819c",
+      "id": "d-xylose-aconf00",
+      "legacy_level": "PPCS2",
+      "level": "PL2",
+      "multiplicity": 1,
+      "name": "D-xylose aconf00",
+      "oracle_audit": {
+        "bond_count": 20,
+        "oracle_version": "0.1.0rc7",
+        "point_group": "C1",
+        "primitive_b_matrix_rank": 54,
+        "primitive_b_matrix_sha256": "3b4038c3963449801df25d983bc49b3fc00242fe9da49a8a689bc0329bf10bfc",
+        "primitive_count": 130,
+        "ring_atoms_one_based": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "ring_count": 1,
+        "status": "PASS",
+        "topology_sha256": "4ba388060a612196c3a77108c0248187ed172e30f6b6258b8075e4cbe2645a71"
+      },
+      "promotion_requirements": [
+        "attach the originating electronic-structure output or permanent reference",
+        "verify the supplied aconf00 conformer label and stereochemical assignment",
+        "extend the initial ORACLE audit to atom-type and bond-type coverage",
+        "quantify its coverage gain relative to LCB25"
+      ],
+      "provenance": {
+        "coordinate_precision_angstrom": 1e-08,
+        "received_date": "2026-07-23",
+        "source_label": "PPCS2 Cartesian Coordinates",
+        "source_type": "author_supplied_cartesian_coordinates"
+      },
+      "rings": [
+        {
+          "elements": {
+            "C": 5,
+            "O": 1
+          },
+          "fused": false,
+          "size": 6
+        }
+      ],
+      "status": "staged_pending_provenance_audit"
+    },
+    {
+      "atom_count": 20,
+      "charge": 0,
+      "conformer_label": "aconf10",
+      "coverage_motifs": [
+        "aldopentose pyranose framework",
+        "oxygen-containing saturated six-membered ring",
+        "vicinal polyol environment",
+        "four hydroxyl groups",
+        "hydroxymethyl substituent",
+        "dense hydroxyl donor/acceptor environment"
+      ],
+      "formula": "C5H10O5",
+      "geometry": "geometries/PL2/d-xylose-aconf10.xyz",
+      "geometry_sha256": "a595dccccba675d6e9603575bb14281b749de8a0e2cad2ac1909d4b86559c04b",
+      "id": "d-xylose-aconf10",
+      "legacy_level": "PPCS2",
+      "level": "PL2",
+      "multiplicity": 1,
+      "name": "D-xylose aconf10",
+      "oracle_audit": {
+        "bond_count": 20,
+        "oracle_version": "0.1.0rc7",
+        "point_group": "C1",
+        "primitive_b_matrix_rank": 54,
+        "primitive_b_matrix_sha256": "3cbf3f0500f2292a4e593afa2e5dacfefc55baa5dc5ec390b550416a8ceba88c",
+        "primitive_count": 130,
+        "ring_atoms_one_based": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "ring_count": 1,
+        "status": "PASS",
+        "topology_sha256": "e6bed19bfe2f412169e1cb6c23f57a08f10c7038abfb026d0e01d169c8e63068"
+      },
+      "promotion_requirements": [
+        "attach the originating electronic-structure output or permanent reference",
+        "verify the supplied aconf10 conformer label and stereochemical assignment",
+        "extend the initial ORACLE audit to atom-type and bond-type coverage",
+        "quantify its coverage gain relative to LCB25"
+      ],
+      "provenance": {
+        "coordinate_precision_angstrom": 1e-08,
+        "received_date": "2026-07-23",
+        "source_label": "PPCS2 Cartesian Coordinates",
+        "source_type": "author_supplied_cartesian_coordinates"
+      },
+      "rings": [
+        {
+          "elements": {
+            "C": 5,
+            "O": 1
+          },
+          "fused": false,
+          "size": 6
+        }
+      ],
+      "status": "staged_pending_provenance_audit"
+    },
+    {
+      "aliases": [
+        "Erythrose aconf12"
+      ],
+      "atom_count": 16,
+      "charge": 0,
+      "conformer_label": "alpha-E2-{sc+,ac+,a}",
+      "coverage_motifs": [
+        "aldotetrose furanose framework",
+        "saturated five-membered C4O ring",
+        "vicinal polyol environment",
+        "dense hydroxyl donor/acceptor environment"
+      ],
+      "formula": "C4H8O4",
+      "geometry": "geometries/PL2/erythrose-alpha-e2-scp-acp-a.xyz",
+      "geometry_sha256": "6641af9153b5b29e5698792c0d3c7bc40fb25f31d01f81f0cbfe2a63f9f9d325",
+      "id": "erythrose-alpha-e2-scp-acp-a",
+      "legacy_level": "PPCS2",
+      "level": "PL2",
+      "multiplicity": 1,
+      "name": "Erythrose alpha-E2-{sc+,ac+,a}",
+      "oracle_audit": {
+        "bond_count": 16,
+        "oracle_version": "0.1.0rc7",
+        "point_group": "C1",
+        "primitive_b_matrix_rank": 42,
+        "primitive_b_matrix_sha256": "d38ec2505f6f2fe8e49910c391f1a72140bf130c1563d8703343c2613a6971c0",
+        "primitive_count": 104,
+        "ring_atoms_one_based": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "ring_count": 1,
+        "status": "PASS",
+        "topology_sha256": "7e7ae7d0aec4674ec3830775bdba23b0cecda817a1d85afa0f136c7a821133d3"
+      },
+      "promotion_requirements": [
+        "attach the originating electronic-structure output or permanent reference",
+        "verify the supplied conformer label and stereochemical assignment",
+        "extend the initial ORACLE audit to atom-type and bond-type coverage",
+        "quantify its coverage gain relative to LCB25"
+      ],
+      "provenance": {
+        "coordinate_precision_angstrom": 1e-06,
+        "received_date": "2026-07-23",
+        "source_conformer_label": "aconf12",
+        "source_label": "PL2/PPCS2 Cartesian Coordinates",
+        "source_type": "author_supplied_cartesian_coordinates"
+      },
+      "rings": [
+        {
+          "elements": {
+            "C": 4,
+            "O": 1
+          },
+          "fused": false,
+          "size": 5
+        }
+      ],
+      "status": "staged_pending_provenance_audit"
+    },
+    {
+      "aliases": [
+        "Erythrose bconf01"
+      ],
+      "atom_count": 16,
+      "charge": 0,
+      "conformer_label": "beta-1E-{a,sc+,sc+}",
+      "coverage_motifs": [
+        "aldotetrose furanose framework",
+        "saturated five-membered C4O ring",
+        "vicinal polyol environment",
+        "dense hydroxyl donor/acceptor environment"
+      ],
+      "formula": "C4H8O4",
+      "geometry": "geometries/PL2/erythrose-beta-1e-a-scp-scp.xyz",
+      "geometry_sha256": "6b603ee4bf7bfe9af03bc4f157e84d0f80be911d14d7de99286a5cfd3ac7d922",
+      "id": "erythrose-beta-1e-a-scp-scp",
+      "legacy_level": "PPCS2",
+      "level": "PL2",
+      "multiplicity": 1,
+      "name": "Erythrose beta-1E-{a,sc+,sc+}",
+      "oracle_audit": {
+        "bond_count": 16,
+        "oracle_version": "0.1.0rc7",
+        "point_group": "C1",
+        "primitive_b_matrix_rank": 42,
+        "primitive_b_matrix_sha256": "bf86311e155f321a688aeb1e2a7b6f6bcad60fd0f04c494833f7df4ad563b66b",
+        "primitive_count": 103,
+        "ring_atoms_one_based": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "ring_count": 1,
+        "status": "PASS",
+        "topology_sha256": "b75e0a686e3f7bb7060c715a7b28020b793af9ca4e9c008b71964a59720573b4"
+      },
+      "promotion_requirements": [
+        "attach the originating electronic-structure output or permanent reference",
+        "verify the supplied conformer label and stereochemical assignment",
+        "extend the initial ORACLE audit to atom-type and bond-type coverage",
+        "quantify its coverage gain relative to LCB25"
+      ],
+      "provenance": {
+        "coordinate_precision_angstrom": 1e-06,
+        "received_date": "2026-07-23",
+        "source_conformer_label": "bconf01",
+        "source_label": "PL2/PPCS2 Cartesian Coordinates",
+        "source_type": "author_supplied_cartesian_coordinates"
+      },
+      "rings": [
+        {
+          "elements": {
+            "C": 4,
+            "O": 1
+          },
+          "fused": false,
+          "size": 5
+        }
+      ],
+      "status": "staged_pending_provenance_audit"
+    },
+    {
+      "atom_count": 16,
+      "charge": 0,
+      "conformer_label": "As,SC+s,SC+sc+",
+      "coverage_motifs": [
+        "acyclic ketotetrose framework",
+        "aliphatic carbonyl environment",
+        "vicinal hydroxy-carbonyl environment",
+        "terminal hydroxymethyl groups",
+        "dense hydroxyl donor/acceptor environment"
+      ],
+      "formula": "C4H8O4",
+      "geometry": "geometries/PL2/erythrulose-as-scp-s-scp-scp.xyz",
+      "geometry_sha256": "0ad84880ca7ad08cf272f5c8ede89d7637132f87d525b8b16f67a51df6c18623",
+      "id": "erythrulose-as-scp-s-scp-scp",
+      "level": "PL2",
+      "multiplicity": 1,
+      "name": "Erythrulose {As,SC+s,SC+sc+}",
+      "oracle_audit": {
+        "bond_count": 15,
+        "oracle_version": "0.1.0rc7",
+        "point_group": "C1",
+        "primitive_b_matrix_rank": 42,
+        "primitive_b_matrix_sha256": "8a7a713b3ba66ff85518cc21644f9f9d7e2c0eca7e4bde5752ad0f397f969bdb",
+        "primitive_count": 84,
+        "ring_atoms_one_based": [],
+        "ring_count": 0,
+        "status": "PASS",
+        "topology_sha256": "9cee4af75f2cf11e866de881e9d1aaa2ecec9e4902849a33a928bff9b0f1b9a7"
+      },
+      "promotion_requirements": [
+        "attach the originating electronic-structure output or permanent reference",
+        "verify the supplied conformer label and stereochemical assignment",
+        "extend the initial ORACLE audit to atom-type and bond-type coverage",
+        "quantify its coverage gain relative to LCB25"
+      ],
+      "provenance": {
+        "coordinate_precision_angstrom": 1e-06,
+        "received_date": "2026-07-23",
+        "source_label": "PL2 Cartesian Coordinates",
+        "source_type": "author_supplied_cartesian_coordinates"
+      },
+      "rings": [],
+      "status": "staged_pending_provenance_audit"
+    },
+    {
+      "atom_count": 16,
+      "charge": 0,
+      "conformer_label": "alpha-E2-{a,sc+,sc+}",
+      "coverage_motifs": [
+        "aldotetrose furanose framework",
+        "saturated five-membered C4O ring",
+        "vicinal polyol environment",
+        "dense hydroxyl donor/acceptor environment"
+      ],
+      "formula": "C4H8O4",
+      "geometry": "geometries/PL2/threose-alpha-e2-a-scp-scp.xyz",
+      "geometry_sha256": "bce940275cf21864c51c26d85ac15e20bbe71ffab5736678635585c319118c95",
+      "id": "threose-alpha-e2-a-scp-scp",
+      "level": "PL2",
+      "multiplicity": 1,
+      "name": "Threose alpha-E2-{a,sc+,sc+}",
+      "oracle_audit": {
+        "bond_count": 16,
+        "oracle_version": "0.1.0rc7",
+        "point_group": "C1",
+        "primitive_b_matrix_rank": 42,
+        "primitive_b_matrix_sha256": "c3819b9306414d4411e1f26b7c100956630ff32c7f0be7607293c6fdd3f4df52",
+        "primitive_count": 103,
+        "ring_atoms_one_based": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "ring_count": 1,
+        "status": "PASS",
+        "topology_sha256": "cdf70305b806d444f871efec3b2c91486117457f9c5bbf0340f14adb5f65db18"
+      },
+      "promotion_requirements": [
+        "attach the originating electronic-structure output or permanent reference",
+        "verify the supplied conformer label and stereochemical assignment",
+        "extend the initial ORACLE audit to atom-type and bond-type coverage",
+        "quantify its coverage gain relative to LCB25"
+      ],
+      "provenance": {
+        "coordinate_precision_angstrom": 1e-06,
+        "received_date": "2026-07-23",
+        "source_label": "PL2 Cartesian Coordinates",
+        "source_type": "author_supplied_cartesian_coordinates"
+      },
+      "rings": [
+        {
+          "elements": {
+            "C": 4,
+            "O": 1
+          },
+          "fused": false,
+          "size": 5
+        }
+      ],
+      "status": "staged_pending_provenance_audit"
+    },
+    {
+      "atom_count": 16,
+      "charge": 0,
+      "conformer_label": "alpha-E2-{a,sc-,sc+}",
+      "coverage_motifs": [
+        "aldotetrose furanose framework",
+        "saturated five-membered C4O ring",
+        "vicinal polyol environment",
+        "dense hydroxyl donor/acceptor environment"
+      ],
+      "formula": "C4H8O4",
+      "geometry": "geometries/PL2/threose-alpha-e2-a-scm-scp.xyz",
+      "geometry_sha256": "86c2dd5645e93fd26e5245c1542ddfed0bcd67a1956c92596d4f8c128820807b",
+      "id": "threose-alpha-e2-a-scm-scp",
+      "level": "PL2",
+      "multiplicity": 1,
+      "name": "Threose alpha-E2-{a,sc-,sc+}",
+      "oracle_audit": {
+        "bond_count": 16,
+        "oracle_version": "0.1.0rc7",
+        "point_group": "C1",
+        "primitive_b_matrix_rank": 42,
+        "primitive_b_matrix_sha256": "23dadca36ba2d1c7db29ca5cccf6801c16e789dc595aa65a5e4cd450459e9ec9",
+        "primitive_count": 103,
+        "ring_atoms_one_based": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "ring_count": 1,
+        "status": "PASS",
+        "topology_sha256": "7a446a6455098865d8325f066e7b32ad2cbc8cf1c367dd53e5a23cbab557053b"
+      },
+      "promotion_requirements": [
+        "attach the originating electronic-structure output or permanent reference",
+        "verify the supplied conformer label and stereochemical assignment",
+        "extend the initial ORACLE audit to atom-type and bond-type coverage",
+        "quantify its coverage gain relative to LCB25"
+      ],
+      "provenance": {
+        "coordinate_precision_angstrom": 1e-06,
+        "received_date": "2026-07-23",
+        "source_label": "PL2 Cartesian Coordinates",
+        "source_type": "author_supplied_cartesian_coordinates"
+      },
+      "rings": [
+        {
+          "elements": {
+            "C": 4,
+            "O": 1
+          },
+          "fused": false,
+          "size": 5
+        }
+      ],
+      "status": "staged_pending_provenance_audit"
+    },
+    {
+      "atom_count": 16,
+      "charge": 0,
+      "conformer_label": "beta-1E-{a,sc-,a}",
+      "coverage_motifs": [
+        "aldotetrose furanose framework",
+        "saturated five-membered C4O ring",
+        "vicinal polyol environment",
+        "dense hydroxyl donor/acceptor environment"
+      ],
+      "formula": "C4H8O4",
+      "geometry": "geometries/PL2/threose-beta-1e-a-scm-a.xyz",
+      "geometry_sha256": "1e984d01a1ed1f3191b41b8871f914bd3a98f9b73184cbd0ad3aad13638e505f",
+      "id": "threose-beta-1e-a-scm-a",
+      "level": "PL2",
+      "multiplicity": 1,
+      "name": "Threose beta-1E-{a,sc-,a}",
+      "oracle_audit": {
+        "bond_count": 16,
+        "oracle_version": "0.1.0rc7",
+        "point_group": "C1",
+        "primitive_b_matrix_rank": 42,
+        "primitive_b_matrix_sha256": "8efb2dbe4716c74a1bbeb847a9c2ac019004da4cc49188c9bcbbe8e67e36af19",
+        "primitive_count": 103,
+        "ring_atoms_one_based": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "ring_count": 1,
+        "status": "PASS",
+        "topology_sha256": "82da307c369436eee63ea981d8fb52d18489dd72362859524cb13d8701f4c1e8"
+      },
+      "promotion_requirements": [
+        "attach the originating electronic-structure output or permanent reference",
+        "verify the supplied conformer label and stereochemical assignment",
+        "extend the initial ORACLE audit to atom-type and bond-type coverage",
+        "quantify its coverage gain relative to LCB25"
+      ],
+      "provenance": {
+        "coordinate_precision_angstrom": 1e-06,
+        "received_date": "2026-07-23",
+        "source_label": "PL2 Cartesian Coordinates",
+        "source_type": "author_supplied_cartesian_coordinates"
+      },
+      "rings": [
+        {
+          "elements": {
+            "C": 4,
+            "O": 1
+          },
+          "fused": false,
+          "size": 5
+        }
+      ],
+      "status": "staged_pending_provenance_audit"
+    },
+    {
+      "atom_count": 24,
+      "charge": 0,
+      "conformer_label": "conf34",
+      "coverage_motifs": [
+        "ketohexose pyranose framework",
+        "saturated six-membered C5O ring",
+        "vicinal polyol environment",
+        "hydroxymethyl substituents",
+        "dense hydroxyl donor/acceptor environment"
+      ],
+      "formula": "C6H12O6",
+      "geometry": "geometries/PL2/fructose-conf34.xyz",
+      "geometry_sha256": "912c9a1ce8e37b1280824a8ee31c124dc91b52064f105758d16b362a9343af68",
+      "id": "fructose-conf34",
+      "legacy_level": "PPCS2",
+      "level": "PL2",
+      "multiplicity": 1,
+      "name": "Fructose conf34",
+      "oracle_audit": {
+        "bond_count": 24,
+        "oracle_version": "0.1.0rc7",
+        "point_group": "C1",
+        "primitive_b_matrix_rank": 66,
+        "primitive_b_matrix_sha256": "372cf3d11fd1d43796d13fe9f739bdad2620f5356560944449a0275a96670d74",
+        "primitive_count": 159,
+        "ring_atoms_one_based": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          7
+        ],
+        "ring_count": 1,
+        "status": "PASS",
+        "topology_sha256": "3697c341e4428cbb5ed67d7f1975e94e34bb80cf8d4f29fb155f13f85e6c463c"
+      },
+      "promotion_requirements": [
+        "attach the originating electronic-structure output or permanent reference",
+        "verify the supplied conformer label and stereochemical assignment",
+        "extend the initial ORACLE audit to atom-type and bond-type coverage",
+        "derive bounded overlap fragments before use with the 20-atom assembly limit",
+        "quantify its coverage gain relative to LCB25 PCS2"
+      ],
+      "provenance": {
+        "coordinate_precision_angstrom": 1e-06,
+        "received_date": "2026-07-23",
+        "source_label": "PPCS2 Cartesian Coordinates",
+        "source_type": "author_supplied_cartesian_coordinates"
+      },
+      "rings": [
+        {
+          "elements": {
+            "C": 5,
+            "O": 1
+          },
+          "fused": false,
+          "size": 6
+        }
+      ],
+      "status": "staged_pending_provenance_audit"
+    },
+    {
+      "atom_count": 24,
+      "charge": 0,
+      "conformer_label": "conf79",
+      "coverage_motifs": [
+        "ketohexose pyranose framework",
+        "saturated six-membered C5O ring",
+        "vicinal polyol environment",
+        "hydroxymethyl substituents",
+        "dense hydroxyl donor/acceptor environment"
+      ],
+      "formula": "C6H12O6",
+      "geometry": "geometries/PL2/fructose-conf79.xyz",
+      "geometry_sha256": "94d311be0378d531d0ac21a0ef940bbb316ca5ff648494391f511c98e4c926c3",
+      "id": "fructose-conf79",
+      "legacy_level": "PPCS2",
+      "level": "PL2",
+      "multiplicity": 1,
+      "name": "Fructose conf79",
+      "oracle_audit": {
+        "bond_count": 24,
+        "oracle_version": "0.1.0rc7",
+        "point_group": "C1",
+        "primitive_b_matrix_rank": 66,
+        "primitive_b_matrix_sha256": "ab5e1d44d61cd881cae97c63265a872efff99b82bf8207e73ccc44e2e32cbc1a",
+        "primitive_count": 160,
+        "ring_atoms_one_based": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          7
+        ],
+        "ring_count": 1,
+        "status": "PASS",
+        "topology_sha256": "8ad33554f20244bc00d2fd99100071d0fa65a2750d50714c92d9747becb79387"
+      },
+      "promotion_requirements": [
+        "attach the originating electronic-structure output or permanent reference",
+        "verify the supplied conformer label and stereochemical assignment",
+        "extend the initial ORACLE audit to atom-type and bond-type coverage",
+        "derive bounded overlap fragments before use with the 20-atom assembly limit",
+        "quantify its coverage gain relative to LCB25 PCS2"
+      ],
+      "provenance": {
+        "coordinate_precision_angstrom": 1e-06,
+        "received_date": "2026-07-23",
+        "source_label": "PPCS2 Cartesian Coordinates",
+        "source_type": "author_supplied_cartesian_coordinates"
+      },
+      "rings": [
+        {
+          "elements": {
+            "C": 5,
+            "O": 1
+          },
+          "fused": false,
+          "size": 6
+        }
+      ],
+      "status": "staged_pending_provenance_audit"
+    },
+    {
+      "atom_count": 9,
+      "charge": 0,
+      "conformer_label": "t",
+      "coverage_motifs": [
+        "epoxide ring",
+        "aldehyde carbonyl",
+        "strained oxygen-containing three-membered ring"
+      ],
+      "formula": "C3H4O2",
+      "geometry": "geometries/PL2/glycidaldehyde-t.xyz",
+      "geometry_sha256": "a709d157379eb2640719719f76d169bd1a7fcb46fd059839182a44e40e43f3f5",
+      "id": "glycidaldehyde-t",
+      "legacy_level": "PPCS2",
+      "level": "PL2",
+      "multiplicity": 1,
+      "name": "Glycidaldehyde t",
+      "oracle_audit": {
+        "bond_count": 9,
+        "oracle_version": "0.1.0rc7",
+        "point_group": "C1",
+        "primitive_b_matrix_rank": 24,
+        "primitive_b_matrix_sha256": "c366d5e7a8541286ac02577702848eedf7e5e109a6eb1ca1862515a6faae4aea",
+        "primitive_count": 55,
+        "ring_atoms_one_based": [
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "ring_count": 1,
+        "status": "PASS",
+        "topology_sha256": "1970149219045877a7484e8b62dd762769d63373c562e6dffa44d24a90a643ca"
+      },
+      "promotion_requirements": [
+        "attach the originating electronic-structure output or permanent reference",
+        "verify the supplied conformer label and stereochemical assignment",
+        "extend the initial ORACLE audit to atom-type and bond-type coverage",
+        "quantify its coverage gain relative to LCB25 PCS2"
+      ],
+      "provenance": {
+        "coordinate_precision_angstrom": 1e-06,
+        "received_date": "2026-07-23",
+        "source_label": "PPCS2 Cartesian Coordinates",
+        "source_type": "author_supplied_cartesian_coordinates"
+      },
+      "rings": [
+        {
+          "elements": {
+            "C": 2,
+            "O": 1
+          },
+          "fused": false,
+          "size": 3
+        }
+      ],
+      "status": "staged_pending_provenance_audit"
+    },
+    {
+      "atom_count": 11,
+      "charge": 0,
+      "conformer_label": "g-,c (H-bond inner)",
+      "coverage_motifs": [
+        "epoxide ring",
+        "hydroxymethyl group",
+        "intramolecular hydrogen-bond orientation"
+      ],
+      "formula": "C3H6O2",
+      "geometry": "geometries/PL2/glycidol-gm-c-inner.xyz",
+      "geometry_sha256": "2cf060ff6eb295af71b8cc3d4dc31af2c8462f8208493c45084b2b7478b52487",
+      "id": "glycidol-gm-c-inner",
+      "legacy_level": "PPCS2",
+      "level": "PL2",
+      "multiplicity": 1,
+      "name": "Glycidol g-,c (H-bond inner)",
+      "oracle_audit": {
+        "bond_count": 11,
+        "oracle_version": "0.1.0rc7",
+        "point_group": "C1",
+        "primitive_b_matrix_rank": 30,
+        "primitive_b_matrix_sha256": "813df204f3d57fefcc02bf54cc56b48360625bfda8528c4015d5be7432f253ae",
+        "primitive_count": 70,
+        "ring_atoms_one_based": [
+          [
+            2,
+            3,
+            6
+          ]
+        ],
+        "ring_count": 1,
+        "status": "PASS",
+        "topology_sha256": "8665a4394470b899a23de8abbd435722933c9b1098e6dd23f5ef990eefaea459"
+      },
+      "promotion_requirements": [
+        "attach the originating electronic-structure output or permanent reference",
+        "verify the supplied conformer label and stereochemical assignment",
+        "extend the initial ORACLE audit to atom-type and bond-type coverage",
+        "quantify its coverage gain relative to LCB25 PCS2"
+      ],
+      "provenance": {
+        "coordinate_precision_angstrom": 1e-06,
+        "received_date": "2026-07-23",
+        "source_label": "PPCS2 Cartesian Coordinates",
+        "source_type": "author_supplied_cartesian_coordinates"
+      },
+      "rings": [
+        {
+          "elements": {
+            "C": 2,
+            "O": 1
+          },
+          "fused": false,
+          "size": 3
+        }
+      ],
+      "status": "staged_pending_provenance_audit"
+    },
+    {
+      "atom_count": 11,
+      "charge": 0,
+      "conformer_label": "g+,t (H-bond outer)",
+      "coverage_motifs": [
+        "epoxide ring",
+        "hydroxymethyl group",
+        "external hydrogen-bond orientation"
+      ],
+      "formula": "C3H6O2",
+      "geometry": "geometries/PL2/glycidol-gp-t-outer.xyz",
+      "geometry_sha256": "e487478d4656afc8def26fe193cc63b8dcd5e34f33d9f69b3773c4cb245abc5d",
+      "id": "glycidol-gp-t-outer",
+      "legacy_level": "PPCS2",
+      "level": "PL2",
+      "multiplicity": 1,
+      "name": "Glycidol g+,t (H-bond outer)",
+      "oracle_audit": {
+        "bond_count": 11,
+        "oracle_version": "0.1.0rc7",
+        "point_group": "C1",
+        "primitive_b_matrix_rank": 30,
+        "primitive_b_matrix_sha256": "00952f08819c539a248b55b6b80a8009f126021bd8ba94af76857d14872a271d",
+        "primitive_count": 70,
+        "ring_atoms_one_based": [
+          [
+            2,
+            3,
+            6
+          ]
+        ],
+        "ring_count": 1,
+        "status": "PASS",
+        "topology_sha256": "329da488acdab692e1e54fc6c49d7221d0e6ededcfec4dc57f0020da6ed0a980"
+      },
+      "promotion_requirements": [
+        "attach the originating electronic-structure output or permanent reference",
+        "verify the supplied conformer label and stereochemical assignment",
+        "extend the initial ORACLE audit to atom-type and bond-type coverage",
+        "quantify its coverage gain relative to LCB25 PCS2"
+      ],
+      "provenance": {
+        "coordinate_precision_angstrom": 1e-06,
+        "received_date": "2026-07-23",
+        "source_label": "PPCS2 Cartesian Coordinates",
+        "source_type": "author_supplied_cartesian_coordinates"
+      },
+      "rings": [
+        {
+          "elements": {
+            "C": 2,
+            "O": 1
+          },
+          "fused": false,
+          "size": 3
+        }
+      ],
+      "status": "staged_pending_provenance_audit"
+    },
+    {
+      "atom_count": 9,
+      "charge": 0,
+      "conformer_label": "equilibrium",
+      "coverage_motifs": [
+        "hydroxy carboxylic acid",
+        "terminal hydroxymethyl group",
+        "carbonyl and hydroxyl donor/acceptor environment"
+      ],
+      "formula": "C2H4O3",
+      "geometry": "geometries/PL2/glycolic-acid.xyz",
+      "geometry_sha256": "5d471cd08955b216f3813683a34e3e66d6a4936a712b9ef18d5e347f79976598",
+      "id": "glycolic-acid",
+      "legacy_level": "PPCS2",
+      "level": "PL2",
+      "multiplicity": 1,
+      "name": "Glycolic acid",
+      "oracle_audit": {
+        "bond_count": 8,
+        "oracle_version": "0.1.0rc7",
+        "point_group": "Cs",
+        "primitive_b_matrix_rank": 21,
+        "primitive_b_matrix_sha256": "03f4857670d3fad6196de1a840284f915c7dcf5c618ff4bd6a85be4336f5deb9",
+        "primitive_count": 36,
+        "ring_atoms_one_based": [],
+        "ring_count": 0,
+        "status": "PASS",
+        "topology_sha256": "46b75a1088fd2f6b1eb51e8dc88deb3b54b1b8ad71b3128e46dcdf1393c89ac9"
+      },
+      "promotion_requirements": [
+        "attach the originating electronic-structure output or permanent reference",
+        "verify the supplied conformer label and stereochemical assignment",
+        "extend the initial ORACLE audit to atom-type and bond-type coverage",
+        "quantify its coverage gain relative to LCB25 PCS2"
+      ],
+      "provenance": {
+        "coordinate_precision_angstrom": 1e-06,
+        "received_date": "2026-07-23",
+        "source_label": "PPCS2 Cartesian Coordinates",
+        "source_type": "author_supplied_cartesian_coordinates"
+      },
+      "rings": [],
+      "status": "staged_pending_provenance_audit"
+    },
+    {
+      "atom_count": 8,
+      "charge": 0,
+      "conformer_label": "equilibrium",
+      "coverage_motifs": [
+        "hydroxy aldehyde",
+        "terminal hydroxymethyl group",
+        "carbonyl and hydroxyl donor/acceptor environment"
+      ],
+      "formula": "C2H4O2",
+      "geometry": "geometries/PL2/glycolaldehyde.xyz",
+      "geometry_sha256": "ed80f033f287225a1c94e9c441d2ac38cdba8a8325fb2ea0665eb624e8aca1aa",
+      "id": "glycolaldehyde",
+      "legacy_level": "PPCS2",
+      "level": "PL2",
+      "multiplicity": 1,
+      "name": "Glycolaldehyde",
+      "oracle_audit": {
+        "bond_count": 7,
+        "oracle_version": "0.1.0rc7",
+        "point_group": "Cs",
+        "primitive_b_matrix_rank": 18,
+        "primitive_b_matrix_sha256": "e973cc7b20d8ef04e00ce98506b79fa9f228d35f18ba7e19bf0e6252d6f4f70f",
+        "primitive_count": 32,
+        "ring_atoms_one_based": [],
+        "ring_count": 0,
+        "status": "PASS",
+        "topology_sha256": "26d7b90cbebc5e35cfb58b8adbbbfaf7c8c0a42f70724ba29836b5eeafbdc76d"
+      },
+      "promotion_requirements": [
+        "attach the originating electronic-structure output or permanent reference",
+        "verify the supplied conformer label and stereochemical assignment",
+        "extend the initial ORACLE audit to atom-type and bond-type coverage",
+        "quantify its coverage gain relative to LCB25 PCS2"
+      ],
+      "provenance": {
+        "coordinate_precision_angstrom": 1e-06,
+        "received_date": "2026-07-23",
+        "source_label": "PPCS2 Cartesian Coordinates",
+        "source_type": "author_supplied_cartesian_coordinates"
+      },
+      "rings": [],
+      "status": "staged_pending_provenance_audit"
+    },
+    {
+      "atom_count": 12,
+      "charge": 0,
+      "conformer_label": "c,g-",
+      "coverage_motifs": [
+        "aldotriose chain",
+        "vicinal hydroxy-aldehyde environment",
+        "hydroxymethyl group"
+      ],
+      "formula": "C3H6O3",
+      "geometry": "geometries/PL2/glyceraldehyde-c-gm.xyz",
+      "geometry_sha256": "200a327a8bcc18c5ff0b3bafa05edb074ef85f39a720d2f3da040fddce776e33",
+      "id": "glyceraldehyde-c-gm",
+      "legacy_level": "PPCS2",
+      "level": "PL2",
+      "multiplicity": 1,
+      "name": "Glyceraldehyde c,g-",
+      "oracle_audit": {
+        "bond_count": 11,
+        "oracle_version": "0.1.0rc7",
+        "point_group": "C1",
+        "primitive_b_matrix_rank": 30,
+        "primitive_b_matrix_sha256": "06a33234f5f0f9f1b6c5420b586081faafd02f9f7010403d97052f5dd0dc1d3c",
+        "primitive_count": 59,
+        "ring_atoms_one_based": [],
+        "ring_count": 0,
+        "status": "PASS",
+        "topology_sha256": "f6a7991c4898a8d155c34672e20a6684684e4ce7748016d686ca1250766917f6"
+      },
+      "promotion_requirements": [
+        "attach the originating electronic-structure output or permanent reference",
+        "verify the supplied conformer label and stereochemical assignment",
+        "extend the initial ORACLE audit to atom-type and bond-type coverage",
+        "quantify its coverage gain relative to LCB25 PCS2"
+      ],
+      "provenance": {
+        "coordinate_precision_angstrom": 1e-06,
+        "received_date": "2026-07-23",
+        "source_label": "PPCS2 Cartesian Coordinates",
+        "source_type": "author_supplied_cartesian_coordinates"
+      },
+      "rings": [],
+      "status": "staged_pending_provenance_audit"
+    },
+    {
+      "atom_count": 12,
+      "charge": 0,
+      "conformer_label": "c,g+ (source occurrence 1)",
+      "coverage_motifs": [
+        "aldotriose chain",
+        "vicinal hydroxy-aldehyde environment",
+        "hydroxymethyl group"
+      ],
+      "formula": "C3H6O3",
+      "geometry": "geometries/PL2/glyceraldehyde-c-gp-1.xyz",
+      "geometry_sha256": "fb842aeb139ec993d3d667a3e4175105ed36c2cf7a6967261413ec645ed361c2",
+      "id": "glyceraldehyde-c-gp-1",
+      "legacy_level": "PPCS2",
+      "level": "PL2",
+      "multiplicity": 1,
+      "name": "Glyceraldehyde c,g+ (source occurrence 1)",
+      "oracle_audit": {
+        "bond_count": 11,
+        "oracle_version": "0.1.0rc7",
+        "point_group": "C1",
+        "primitive_b_matrix_rank": 30,
+        "primitive_b_matrix_sha256": "9fb444be9a122cb9688baa40a366e1bbe7ec7197c590303ee1f8a660e701611d",
+        "primitive_count": 59,
+        "ring_atoms_one_based": [],
+        "ring_count": 0,
+        "status": "PASS",
+        "topology_sha256": "50fa8c2680936d558fb7c3459408a45d472f469a8a65d60bae9d7751458aa0a0"
+      },
+      "promotion_requirements": [
+        "attach the originating electronic-structure output or permanent reference",
+        "verify the supplied conformer label and stereochemical assignment",
+        "extend the initial ORACLE audit to atom-type and bond-type coverage",
+        "quantify its coverage gain relative to LCB25 PCS2"
+      ],
+      "provenance": {
+        "coordinate_precision_angstrom": 1e-06,
+        "received_date": "2026-07-23",
+        "source_label": "PPCS2 Cartesian Coordinates",
+        "source_type": "author_supplied_cartesian_coordinates"
+      },
+      "rings": [],
+      "status": "staged_pending_provenance_audit"
+    },
+    {
+      "atom_count": 12,
+      "charge": 0,
+      "conformer_label": "c,g+ (source occurrence 2)",
+      "coverage_motifs": [
+        "aldotriose chain",
+        "vicinal hydroxy-aldehyde environment",
+        "hydroxymethyl group"
+      ],
+      "formula": "C3H6O3",
+      "geometry": "geometries/PL2/glyceraldehyde-c-gp-2.xyz",
+      "geometry_sha256": "a0aae016e8b4670b30e2e0c5f755febc4135e1ed686ae72a18f81c64ea3ff1c5",
+      "id": "glyceraldehyde-c-gp-2",
+      "legacy_level": "PPCS2",
+      "level": "PL2",
+      "multiplicity": 1,
+      "name": "Glyceraldehyde c,g+ (source occurrence 2)",
+      "oracle_audit": {
+        "bond_count": 11,
+        "oracle_version": "0.1.0rc7",
+        "point_group": "C1",
+        "primitive_b_matrix_rank": 30,
+        "primitive_b_matrix_sha256": "3769b226e23109213b34d413394f6e394c245477fb57acabf472754eb1ea04ea",
+        "primitive_count": 59,
+        "ring_atoms_one_based": [],
+        "ring_count": 0,
+        "status": "PASS",
+        "topology_sha256": "50b66e544f0aa73419794255b0263fb51e9ef1a86b7b6a8cf02f383a05a11908"
+      },
+      "promotion_requirements": [
+        "attach the originating electronic-structure output or permanent reference",
+        "verify the supplied conformer label and stereochemical assignment",
+        "extend the initial ORACLE audit to atom-type and bond-type coverage",
+        "quantify its coverage gain relative to LCB25 PCS2"
+      ],
+      "provenance": {
+        "coordinate_precision_angstrom": 1e-06,
+        "received_date": "2026-07-23",
+        "source_label": "PPCS2 Cartesian Coordinates",
+        "source_type": "author_supplied_cartesian_coordinates"
+      },
+      "rings": [],
+      "status": "staged_pending_provenance_audit"
+    },
+    {
+      "atom_count": 14,
+      "charge": 0,
+      "conformer_label": "A1",
+      "coverage_motifs": [
+        "triol chain",
+        "vicinal polyol environment",
+        "terminal hydroxymethyl groups"
+      ],
+      "formula": "C3H8O3",
+      "geometry": "geometries/PL2/glycerol-a1.xyz",
+      "geometry_sha256": "bc1d596a6ea876903f80825027f4c5c4042501875977dca1aa2b8a7ebd46c192",
+      "id": "glycerol-a1",
+      "legacy_level": "PPCS2",
+      "level": "PL2",
+      "multiplicity": 1,
+      "name": "Glycerol A1",
+      "oracle_audit": {
+        "bond_count": 13,
+        "oracle_version": "0.1.0rc7",
+        "point_group": "C1",
+        "primitive_b_matrix_rank": 36,
+        "primitive_b_matrix_sha256": "5e7ccd696116a63f5a181dbb2d4bfe9606e3fb551bae8d9d57b17ee425f687b2",
+        "primitive_count": 75,
+        "ring_atoms_one_based": [],
+        "ring_count": 0,
+        "status": "PASS",
+        "topology_sha256": "63a5242d7c289aa7e96e9df4d77deda2344d3073f9f9b3ba912066f8c33bbb59"
+      },
+      "promotion_requirements": [
+        "attach the originating electronic-structure output or permanent reference",
+        "verify the supplied conformer label and stereochemical assignment",
+        "extend the initial ORACLE audit to atom-type and bond-type coverage",
+        "quantify its coverage gain relative to LCB25 PCS2"
+      ],
+      "provenance": {
+        "coordinate_precision_angstrom": 1e-06,
+        "received_date": "2026-07-23",
+        "source_label": "PPCS2 Cartesian Coordinates",
+        "source_type": "author_supplied_cartesian_coordinates"
+      },
+      "rings": [],
+      "status": "staged_pending_provenance_audit"
+    },
+    {
+      "atom_count": 14,
+      "charge": 0,
+      "conformer_label": "B2",
+      "coverage_motifs": [
+        "triol chain",
+        "vicinal polyol environment",
+        "terminal hydroxymethyl groups"
+      ],
+      "formula": "C3H8O3",
+      "geometry": "geometries/PL2/glycerol-b2.xyz",
+      "geometry_sha256": "e2eb8a5204ef5d6e8017be66613bc55363ba09807b4c247a392daadc2641e548",
+      "id": "glycerol-b2",
+      "legacy_level": "PPCS2",
+      "level": "PL2",
+      "multiplicity": 1,
+      "name": "Glycerol B2",
+      "oracle_audit": {
+        "bond_count": 13,
+        "oracle_version": "0.1.0rc7",
+        "point_group": "C1",
+        "primitive_b_matrix_rank": 36,
+        "primitive_b_matrix_sha256": "e441b4b433b8580a99bdb75c95961a49d02847952da380fca20814ef047cb4eb",
+        "primitive_count": 74,
+        "ring_atoms_one_based": [],
+        "ring_count": 0,
+        "status": "PASS",
+        "topology_sha256": "6c852c0aaa32843db3c211bb36d7d3c671292eb7be63862c3401ae3cd769c914"
+      },
+      "promotion_requirements": [
+        "attach the originating electronic-structure output or permanent reference",
+        "verify the supplied conformer label and stereochemical assignment",
+        "extend the initial ORACLE audit to atom-type and bond-type coverage",
+        "quantify its coverage gain relative to LCB25 PCS2"
+      ],
+      "provenance": {
+        "coordinate_precision_angstrom": 1e-06,
+        "received_date": "2026-07-23",
+        "source_label": "PPCS2 Cartesian Coordinates",
+        "source_type": "author_supplied_cartesian_coordinates"
+      },
+      "rings": [],
+      "status": "staged_pending_provenance_audit"
+    },
+    {
+      "atom_count": 14,
+      "charge": 0,
+      "conformer_label": "B3",
+      "coverage_motifs": [
+        "triol chain",
+        "vicinal polyol environment",
+        "terminal hydroxymethyl groups"
+      ],
+      "formula": "C3H8O3",
+      "geometry": "geometries/PL2/glycerol-b3.xyz",
+      "geometry_sha256": "13d37f86c6d13599206e92114e86edd1a2b8aaf3724dd4441a0934d9a2df131a",
+      "id": "glycerol-b3",
+      "legacy_level": "PPCS2",
+      "level": "PL2",
+      "multiplicity": 1,
+      "name": "Glycerol B3",
+      "oracle_audit": {
+        "bond_count": 13,
+        "oracle_version": "0.1.0rc7",
+        "point_group": "C1",
+        "primitive_b_matrix_rank": 36,
+        "primitive_b_matrix_sha256": "f8dd8400109d4dbb2a463ea15927c58b41dae08c658478ea10f9ee124c8d8a25",
+        "primitive_count": 74,
+        "ring_atoms_one_based": [],
+        "ring_count": 0,
+        "status": "PASS",
+        "topology_sha256": "18ba76d87d4f596dfbf9d2137ec1ba22fad3fa18ac3b4e67d5c12c2de60eb5db"
+      },
+      "promotion_requirements": [
+        "attach the originating electronic-structure output or permanent reference",
+        "verify the supplied conformer label and stereochemical assignment",
+        "extend the initial ORACLE audit to atom-type and bond-type coverage",
+        "quantify its coverage gain relative to LCB25 PCS2"
+      ],
+      "provenance": {
+        "coordinate_precision_angstrom": 1e-06,
+        "received_date": "2026-07-23",
+        "source_label": "PPCS2 Cartesian Coordinates",
+        "source_type": "author_supplied_cartesian_coordinates"
+      },
+      "rings": [],
+      "status": "staged_pending_provenance_audit"
+    },
+    {
+      "atom_count": 14,
+      "charge": 0,
+      "conformer_label": "C5",
+      "coverage_motifs": [
+        "triol chain",
+        "vicinal polyol environment",
+        "terminal hydroxymethyl groups"
+      ],
+      "formula": "C3H8O3",
+      "geometry": "geometries/PL2/glycerol-c5.xyz",
+      "geometry_sha256": "3f76fbb8b29a7bf0d034977f09e3064ffa2e6ba90a0163a9eb124446e1beef21",
+      "id": "glycerol-c5",
+      "legacy_level": "PPCS2",
+      "level": "PL2",
+      "multiplicity": 1,
+      "name": "Glycerol C5",
+      "oracle_audit": {
+        "bond_count": 13,
+        "oracle_version": "0.1.0rc7",
+        "point_group": "C1",
+        "primitive_b_matrix_rank": 36,
+        "primitive_b_matrix_sha256": "30f89ce5c242001f7e85162e212b0240b3081d19a15ee7e08d94f8fa3463f369",
+        "primitive_count": 73,
+        "ring_atoms_one_based": [],
+        "ring_count": 0,
+        "status": "PASS",
+        "topology_sha256": "fdd0073ec8ee4ab2bbb99d018fb712d6f55f5be04a266c4bfc52bff362d78013"
+      },
+      "promotion_requirements": [
+        "attach the originating electronic-structure output or permanent reference",
+        "verify the supplied conformer label and stereochemical assignment",
+        "extend the initial ORACLE audit to atom-type and bond-type coverage",
+        "quantify its coverage gain relative to LCB25 PCS2"
+      ],
+      "provenance": {
+        "coordinate_precision_angstrom": 1e-06,
+        "received_date": "2026-07-23",
+        "source_label": "PPCS2 Cartesian Coordinates",
+        "source_type": "author_supplied_cartesian_coordinates"
+      },
+      "rings": [],
+      "status": "staged_pending_provenance_audit"
+    },
+    {
+      "atom_count": 14,
+      "charge": 0,
+      "conformer_label": "B7",
+      "coverage_motifs": [
+        "triol chain",
+        "vicinal polyol environment",
+        "terminal hydroxymethyl groups"
+      ],
+      "formula": "C3H8O3",
+      "geometry": "geometries/PL2/glycerol-b7.xyz",
+      "geometry_sha256": "fe1de5b610afc38276c7caeced98353fa7092fcbc61d3259c45d4811673e9f91",
+      "id": "glycerol-b7",
+      "legacy_level": "PPCS2",
+      "level": "PL2",
+      "multiplicity": 1,
+      "name": "Glycerol B7",
+      "oracle_audit": {
+        "bond_count": 13,
+        "oracle_version": "0.1.0rc7",
+        "point_group": "C1",
+        "primitive_b_matrix_rank": 36,
+        "primitive_b_matrix_sha256": "93bb35d80eb26c698548166338f34f5f3c170d405b4aebee728aaf9975bfb511",
+        "primitive_count": 75,
+        "ring_atoms_one_based": [],
+        "ring_count": 0,
+        "status": "PASS",
+        "topology_sha256": "29ef25e60ca7464547d98df7e030cf32c3dd1d79bae927b76543a2ff2e1e0669"
+      },
+      "promotion_requirements": [
+        "attach the originating electronic-structure output or permanent reference",
+        "verify the supplied conformer label and stereochemical assignment",
+        "extend the initial ORACLE audit to atom-type and bond-type coverage",
+        "quantify its coverage gain relative to LCB25 PCS2"
+      ],
+      "provenance": {
+        "coordinate_precision_angstrom": 1e-06,
+        "received_date": "2026-07-23",
+        "source_label": "PPCS2 Cartesian Coordinates",
+        "source_type": "author_supplied_cartesian_coordinates"
+      },
+      "rings": [],
+      "status": "staged_pending_provenance_audit"
+    },
+    {
+      "atom_count": 12,
+      "charge": 0,
+      "conformer_label": "c,c",
+      "coverage_motifs": [
+        "ketotriose chain",
+        "central carbonyl group",
+        "symmetry-related terminal hydroxymethyl groups"
+      ],
+      "formula": "C3H6O3",
+      "geometry": "geometries/PL2/1,3-dihydroxyacetone-c-c.xyz",
+      "geometry_sha256": "3f3e0a267479e5b2cd1eda760906933439dcc3b2f9b580e456592f8e4fe3b276",
+      "id": "1,3-dihydroxyacetone-c-c",
+      "legacy_level": "PPCS2",
+      "level": "PL2",
+      "multiplicity": 1,
+      "name": "1,3-Dihydroxyacetone c,c",
+      "oracle_audit": {
+        "bond_count": 11,
+        "oracle_version": "0.1.0rc7",
+        "point_group": "C2v",
+        "primitive_b_matrix_rank": 30,
+        "primitive_b_matrix_sha256": "ea0f82cc2f6beae584c560a26a752de0a58136f9fd019551f3bea0224f1f8679",
+        "primitive_count": 57,
+        "ring_atoms_one_based": [],
+        "ring_count": 0,
+        "status": "PASS",
+        "topology_sha256": "335aa4d9b7a253fccb8ff1d61720421be5c923ec1222fd4422344474ab552475"
+      },
+      "promotion_requirements": [
+        "attach the originating electronic-structure output or permanent reference",
+        "verify the supplied conformer label and stereochemical assignment",
+        "extend the initial ORACLE audit to atom-type and bond-type coverage",
+        "quantify its coverage gain relative to LCB25 PCS2"
+      ],
+      "provenance": {
+        "coordinate_precision_angstrom": 1e-06,
+        "received_date": "2026-07-23",
+        "source_label": "PPCS2 Cartesian Coordinates",
+        "source_type": "author_supplied_cartesian_coordinates"
+      },
+      "rings": [],
+      "status": "staged_pending_provenance_audit"
+    }
+  ],
+  "hbond_depuration": "deferred_to_use_time",
+  "library": "LCB26",
+  "mayer_orders_preserved": true,
+  "purpose": "Unified geometry/electronic reference library for ORACLE and ARCHITECT",
+  "query_index": "enriched/index.json",
+  "radical_spin_density": "deferred_to_second_pass",
+  "raw_cm5_preserved": true,
+  "record_count": 395,
+  "ring_count_authority": "ORACLE",
+  "schema": "matrix.lcb26.unified_library_manifest.v2"
+}

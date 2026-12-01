@@ -1,0 +1,238 @@
+name: MATRIX qualified scientific checks
+
+on:
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: "Runner label (oracle, mac-studio, or ubuntu-latest)"
+        required: true
+        default: "ubuntu-latest"
+      include_reference_data:
+        description: "Run optional reference-data tests when installed on the host"
+        required: true
+        type: boolean
+        default: false
+      run_baker_ts:
+        description: "Run the complete real-QM 25-case LINK Baker TS gate on MAC-STUDIO"
+        required: true
+        type: boolean
+        default: false
+
+jobs:
+  qualified-scientific:
+    name: Qualified scientific checks (${{ inputs.runner }})
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 45
+    env:
+      MPLBACKEND: Agg
+      QT_QPA_PLATFORM: offscreen
+      MATRIX_AUTO_INSTALL_GUI_DEPS: "0"
+      MATRIX_VENV: ${{ github.workspace }}/.venv-qualified
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Check repository ownership and hygiene
+        run: python tools/audit/check_repository_hygiene.py
+
+      - name: Install Linux runtime libraries
+        if: ${{ startsWith(inputs.runner, 'ubuntu') }}
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libegl1 libgl1 libxkbcommon-x11-0 libxcb-cursor0 \
+            libxcb-icccm4 libxcb-image0 libxcb-keysyms1 \
+            libxcb-render-util0 libxcb-xinerama0
+
+      - name: Bootstrap MATRIX environment
+        shell: bash
+        run: |
+          source scripts/matrix_env.sh
+          matrix-set
+          matrix-install-runtime-deps
+          matrix-install-source
+
+      - name: Install reference-data dependencies
+        if: ${{ inputs.include_reference_data }}
+        shell: bash
+        run: |
+          source scripts/matrix_env.sh
+          matrix-set
+          python -m pip install rdkit
+
+      - name: Capture host qualification
+        shell: bash
+        run: |
+          source scripts/matrix_env.sh
+          matrix-set
+          python tools/audit/qualify_oracle_backend.py | tee oracle-qualification.json
+          python tools/audit/qualify_smith_backends.py | tee smith-qualification.json
+          python -m matrix_core.host_capabilities --matrix-root "$GITHUB_WORKSPACE" \
+            --name "${{ inputs.runner }}" > host-capability-snapshot.json
+
+      - name: Run native/reference scientific contract tests
+        shell: bash
+        run: |
+          source scripts/matrix_env.sh
+          matrix-set
+          python -m pytest -q \
+            tests/test_matrix_zaff_backend.py \
+            tests/test_matrix_chem_native_topology.py \
+            tests/test_matrix_smith_coordinate_runtime.py
+
+      - name: Qualify optional NWChem through KeyMaker and LINK
+        if: ${{ inputs.runner == 'oracle' }}
+        shell: bash
+        run: |
+          source scripts/matrix_env.sh
+          matrix-set
+          python -m pytest -q -o addopts= -m external_qm \
+            packages/matrix-link/tests/test_nwchem_backend.py
+
+      - name: Run installed reference-data tests
+        if: ${{ inputs.include_reference_data }}
+        shell: bash
+        run: |
+          source scripts/matrix_env.sh
+          matrix-set
+          python -m pytest -q tests/test_matrix_zaff_library.py tests/test_lcb26.py
+
+      - name: Upload qualification reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: matrix-qualified-${{ inputs.runner }}
+          path: |
+            oracle-qualification.json
+            smith-qualification.json
+            host-capability-snapshot.json
+
+  baker-ts-shards:
+    name: Baker TS real-QM shard (${{ matrix.host }})
+    if: ${{ inputs.run_baker_ts }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: mac-studio
+            host: mac-studio
+            cases: "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25"
+            workers: 3
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 480
+    env:
+      MPLBACKEND: Agg
+      QT_QPA_PLATFORM: offscreen
+      MATRIX_AUTO_INSTALL_GUI_DEPS: "0"
+      MATRIX_VENV: ${{ github.workspace }}/.venv-baker-ts
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Check repository ownership and hygiene
+        run: python tools/audit/check_repository_hygiene.py
+
+      - name: Bootstrap MATRIX environment
+        shell: bash
+        run: |
+          source scripts/matrix_env.sh
+          matrix-set
+          matrix-install-runtime-deps
+          matrix-install-source
+
+      - name: Run assigned Baker TS cases
+        shell: bash
+        run: |
+          source scripts/matrix_env.sh
+          matrix-set
+          report_dir="$GITHUB_WORKSPACE/artifacts/baker-ts-qualification"
+          run_root="$RUNNER_TEMP/matrix-baker-ts-$GITHUB_RUN_ID-${{ matrix.host }}"
+          mkdir -p "$report_dir"
+          python tools/qualification/baker_ts_qualification.py run-shard \
+            --run-root "$run_root" \
+            --cases "${{ matrix.cases }}" \
+            --host "${{ matrix.host }}" \
+            --workers "${{ matrix.workers }}" \
+            --output "$report_dir/${{ matrix.host }}-shard.json"
+
+      - name: Upload Baker TS shard and logs
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: matrix-baker-ts-${{ matrix.host }}
+          if-no-files-found: error
+          path: |
+            artifacts/baker-ts-qualification/${{ matrix.host }}-shard.json
+            ${{ runner.temp }}/matrix-baker-ts-${{ github.run_id }}-${{ matrix.host }}/**/qualification-launch.log
+            ${{ runner.temp }}/matrix-baker-ts-${{ github.run_id }}-${{ matrix.host }}/**/qualification_run.json
+            ${{ runner.temp }}/matrix-baker-ts-${{ github.run_id }}-${{ matrix.host }}/**/optimizer_summary.json
+            ${{ runner.temp }}/matrix-baker-ts-${{ github.run_id }}-${{ matrix.host }}/**/link_runtime_method_manifest.json
+
+  baker-ts-merge:
+    name: Baker TS aggregate scientific gate
+    if: ${{ always() && inputs.run_baker_ts }}
+    needs: baker-ts-shards
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      MATRIX_VENV: ${{ github.workspace }}/.venv-baker-merge
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Check repository ownership and hygiene
+        run: python tools/audit/check_repository_hygiene.py
+
+      - name: Bootstrap MATRIX environment
+        shell: bash
+        run: |
+          source scripts/matrix_env.sh
+          matrix-set
+          matrix-install-runtime-deps
+          matrix-install-source
+
+      - name: Download MAC-STUDIO report
+        uses: actions/download-artifact@v5
+        with:
+          pattern: matrix-baker-ts-*
+          path: downloaded-baker-ts
+          merge-multiple: true
+
+      - name: Merge reports and run the external-QM gate
+        shell: bash
+        run: |
+          source scripts/matrix_env.sh
+          matrix-set
+          output="$GITHUB_WORKSPACE/artifacts/baker-ts-qualification/report.json"
+          mkdir -p "$(dirname "$output")"
+          python tools/qualification/baker_ts_qualification.py merge \
+            --report downloaded-baker-ts/mac-studio-shard.json \
+            --output "$output"
+          MATRIX_BAKER_TS_QUALIFICATION_REPORT="$output" \
+            python -m pytest -q -m external_qm \
+            tests/test_baker_ts_external_qualification.py
+
+      - name: Upload aggregate Baker TS qualification
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: matrix-baker-ts-qualification
+          if-no-files-found: warn
+          path: artifacts/baker-ts-qualification/report.json

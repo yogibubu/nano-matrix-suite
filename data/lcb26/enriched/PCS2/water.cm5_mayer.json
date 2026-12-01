@@ -1,0 +1,240 @@
+{
+  "acceptance_diagnostics": {
+    "cm5_charge_residual_e": -1.1102230246251565e-16,
+    "geometry_hash_matches_r0": true,
+    "mayer_finite": true,
+    "raw_cm5_finite": true
+  },
+  "atoms": [
+    "H",
+    "O",
+    "H"
+  ],
+  "backend": "PySCF",
+  "charge_sum_cm5_e": -1.1102230246251565e-16,
+  "charge_sum_hirshfeld_e": 0.0,
+  "cm5_baseline_status": "DEFERRED_TO_ARCHITECT_FIELD_BUILD",
+  "cm5_charges_e": [
+    0.337003398089742,
+    -0.6740067961794879,
+    0.3370033980897458
+  ],
+  "cm5_provenance": {
+    "baseline": "ARCHITECT_DERIVED_AT_FIELD_BUILD",
+    "kind": "RAW_ISOLATED_MONOMER_CM5"
+  },
+  "cm5_raw_e": [
+    0.337003398089742,
+    -0.6740067961794879,
+    0.3370033980897458
+  ],
+  "converged": true,
+  "coordinates_angstrom": [
+    [
+      0.757019,
+      -0.52096,
+      0.0
+    ],
+    [
+      -0.0,
+      0.06565,
+      0.0
+    ],
+    [
+      -0.757019,
+      -0.52096,
+      -0.0
+    ]
+  ],
+  "electron_count": 10,
+  "electronic_level": {
+    "accuracy_level": "L0",
+    "basis": "def2-TZVP",
+    "basis_convergence_contract": "SINGLE_L0_REFERENCE_NOT_FOR_SYSTEMATIC_EXTRAPOLATION",
+    "basis_domain": "H-Rn",
+    "density_contract": "PBE0_KOHN_SHAM_DENSITY",
+    "environment": "GAS_PHASE",
+    "extrapolation_role": "REFERENCE_ONLY",
+    "fallback": "ORACLE_ELECTRONEGATIVITY_PAULING",
+    "geometry": "FIXED_ORACLE_REFERENCE",
+    "hamiltonian": "NONRELATIVISTIC",
+    "hirshfeld_quadrature": "NUMERICAL_FOR_BOTH_PBE0_AND_MP2",
+    "integration_grid": "ULTRAFINE_OR_BACKEND_EQUIVALENT",
+    "method": "PBE0",
+    "natural_orbital_contract": "ONE_RDM_NATURAL_ORBITALS_PNO_REQUIRES_PAIR_CONSTRUCTION",
+    "pair_correlation_artifacts": [],
+    "pl1_compatibility": "NOT_APPLICABLE_L0",
+    "population_analyzer": "APOC",
+    "pseudopotential": "NONE_ALL_ELECTRON",
+    "relativistic_scope": "NOT_APPLICABLE",
+    "required_electronic_state": [
+      "AO_OVERLAP",
+      "AO_DENSITY",
+      "MO_COEFFICIENTS",
+      "MO_OCCUPATIONS",
+      "OCCUPIED_VIRTUAL_PARTITION",
+      "ONE_PARTICLE_DENSITY",
+      "NATURAL_ORBITALS",
+      "NATURAL_OCCUPATIONS"
+    ],
+    "required_observables": [
+      "CM5_CHARGES",
+      "MAYER_BOND_ORDERS"
+    ],
+    "scf": "TIGHT",
+    "schema": "matrix.qm.population_request.v1",
+    "spin_orbit_policy": "ENCODED_IN_DEF2_ECP_AVERAGE_NOT_EXPLICIT",
+    "task": "single_point_population"
+  },
+  "energy_hartree": -76.3773129070699,
+  "geometry_comment": "",
+  "geometry_level": "LCB26 rigid",
+  "geometry_sha256": "c24a0e8663f9d6190f0658d903b1ad32e0e3b6a1685059c709c92779cea29005",
+  "geometry_source": "LCB26",
+  "hirshfeld_charges_e": [
+    0.1689498050592463,
+    -0.3378996101184964,
+    0.16894980505925009
+  ],
+  "identifier": "LCB26:PCS2:water",
+  "intrinsic_no_hbond": true,
+  "mayer_bond_components": [
+    {
+      "atoms": [
+        1,
+        2
+      ],
+      "pi": 0.0,
+      "pi_pi": 0.0,
+      "sigma": 0.9085836698820355,
+      "total": 0.9085836698820355
+    },
+    {
+      "atoms": [
+        2,
+        3
+      ],
+      "pi": 0.0,
+      "pi_pi": 0.0,
+      "sigma": 0.9085836698819636,
+      "total": 0.9085836698819636
+    }
+  ],
+  "mayer_bond_orders": [
+    [
+      0.0,
+      0.9085836698820355,
+      0.005300217369699867
+    ],
+    [
+      0.9085836698820355,
+      0.0,
+      0.9085836698819636
+    ],
+    [
+      0.005300217369699867,
+      0.9085836698819636,
+      0.0
+    ]
+  ],
+  "mayer_provenance": {
+    "component_semantics": "DERIVED_SIGMA_PI_PI_PI_NOT_DIRECT_QM_COMPONENTS",
+    "component_source": "ORACLE_SYNTHON_DECOMPOSITION_OF_MAYER_TOTAL",
+    "kind": "RAW_COMPLETE_MAYER_MATRIX",
+    "total_source": "QM_APOC_MAYER_MATRIX"
+  },
+  "molecular_charge": 0,
+  "multiplicity": 1,
+  "oracle_audit": {
+    "atom_count": 3,
+    "bond_count": 2,
+    "point_group": "C2v",
+    "primitive_b_matrix_rank": 3,
+    "primitive_b_matrix_sha256": "34d61d6d13c0d048b754e783b069727b6e6ad27a5590cd69e72cdbd92f9849c2",
+    "primitive_count": 3,
+    "ring_count": 0,
+    "schema": "matrix.oracle.analysis.v2",
+    "status": "PASS",
+    "topology_sha256": "51effe5872559e0aab03f960e12e2b3377a02be615b5c2aa8d3a5be28fd90dd4"
+  },
+  "promotion_status": "ELECTRONICALLY_ENRICHED_PROVISIONAL",
+  "protocol_schema": "matrix.architect.zaff_force_field_protocol.v1",
+  "protocol_stage": "LCB26_ELECTRONIC_ENRICHMENT_L0",
+  "r0_geometry_hash": "c24a0e8663f9d6190f0658d903b1ad32e0e3b6a1685059c709c92779cea29005",
+  "response_model": "H_BOND_AND_X_BOND_DEPURATION_APPLIED_AT_USE_TIME",
+  "schema": "matrix.lcb26.electronic_enrichment.v1",
+  "skipped_stages": [
+    "PRIMITIVE_B_CONTRACT_UNAVAILABLE_IN_BATCH_RUNNER",
+    "OVERLAP_ATTACHMENT_PROMOTION_PENDING",
+    "E_G_H_ACCEPTANCE_PENDING"
+  ],
+  "source_dataset": "PCS2",
+  "source_geometry": "geometries/PCS2/water.xyz",
+  "source_library": "LCB26",
+  "spin_population_status": "NOT_REQUIRED_CLOSED_SHELL",
+  "synthon_descriptors": [
+    {
+      "atom": 1,
+      "atomic_number": 1,
+      "canonical_signature": [
+        1,
+        false,
+        1,
+        1
+      ],
+      "cm5_charge_e": 0.337003398089742,
+      "covalency": 0.4704540639494706,
+      "pi_index": 0.0,
+      "pi_pi_index": 0.0,
+      "sigma_index": 0.9085836698820355,
+      "zeff": 0.8808600308124444,
+      "zeff_normalized": 0.06924727832953534
+    },
+    {
+      "atom": 2,
+      "atomic_number": 8,
+      "canonical_signature": [
+        8,
+        false,
+        4,
+        1
+      ],
+      "cm5_charge_e": -0.6740067961794879,
+      "covalency": 0.47045406394947065,
+      "pi_index": 0.0,
+      "pi_pi_index": 0.0,
+      "sigma_index": 1.8171673397639991,
+      "zeff": 7.9530614724826165,
+      "zeff_normalized": 0.08237481317865755
+    },
+    {
+      "atom": 3,
+      "atomic_number": 1,
+      "canonical_signature": [
+        1,
+        false,
+        1,
+        1
+      ],
+      "cm5_charge_e": 0.3370033980897458,
+      "covalency": 0.4704540639494706,
+      "pi_index": 0.0,
+      "pi_pi_index": 0.0,
+      "sigma_index": 0.9085836698819636,
+      "zeff": 0.8808600308124452,
+      "zeff_normalized": 0.06924727832953549
+    }
+  ],
+  "synthon_hash": "88bf91e3250ec5e5dc1c43571bc18c8288e7a7e0e9bd0eaca84fa0d597ea4b0d",
+  "vibro_rotational_records": [
+    {
+      "identifier": "LCB26:PCS2:water:MP2-def2-TZVP-harmonic",
+      "path": "harmonic/MP2_def2-TZVP/water.json",
+      "schema": "matrix.lcb26.harmonic_record.v1",
+      "method": "MP2",
+      "basis": "def2-TZVP",
+      "hessian": "analytic",
+      "target": "harmonic"
+    }
+  ]
+}

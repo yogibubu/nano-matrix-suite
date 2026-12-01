@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.link.active_variables.v1",
+  "title": "LINK active-variable input",
+  "type": "object",
+  "required": ["schema", "variables"],
+  "properties": {
+    "schema": {"const": "matrix.link.active_variables.v1"},
+    "projection_rcond": {"type": "number", "exclusiveMinimum": 0},
+    "projection_tolerance": {"type": "number", "minimum": 0},
+    "variables": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "kind"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "kind": {
+            "enum": ["sonic", "sonic_linear_combination", "normal_mode", "cartesian"]
+          },
+          "coordinate": {"type": ["string", "integer"]},
+          "mode": {"type": "integer", "minimum": 1},
+          "vector": {"type": "array", "minItems": 1, "items": {"type": "number"}},
+          "terms": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["coordinate", "coefficient"],
+              "properties": {
+                "coordinate": {"type": ["string", "integer"]},
+                "coefficient": {"type": "number"}
+              }
+            }
+          },
+          "reference_value": {"type": "number"},
+          "units": {"type": "string"},
+          "bounds": {
+            "type": "array",
+            "prefixItems": [{"type": "number"}, {"type": "number"}],
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,41 @@
+{
+  "created_utc": "2026-10-22T15:37:29.393086+00:00",
+  "systems": [
+    "uracil",
+    "pyridine",
+    "pyrrole"
+  ],
+  "ground_method": "PBE0",
+  "response_exchange": 0.225,
+  "betas": [
+    0.0,
+    0.5
+  ],
+  "virtual_windows_ev": [
+    10,
+    20,
+    40,
+    80,
+    "full"
+  ],
+  "bases": [
+    "aug-cc-pVDZ/cart",
+    "aug-cc-pVTZ/cart"
+  ],
+  "extra_diffuse_control": "uracil: aug-cc-pVDZ plus one uncontracted shell per angular momentum, exponent alpha_min^2/alpha_next, each element; not the standard d-aug basis",
+  "roots": 24,
+  "maximum_residual_hartree": 1e-09,
+  "state_tracking": {
+    "method": "Hungarian maximum absolute transition-density overlap, two-sided margin; no reference-energy minimization",
+    "minimum_overlap": 0.7,
+    "minimum_margin": 0.1
+  },
+  "virtual_energy_convergence_ev": 0.05,
+  "spatial_diagnostic": "particle density weight in centered Qv eigenvectors with q>3*q0; diagnostic threshold only, not an energy parameter",
+  "scope": "Fixed geometry vertical spectra; no parameter fit, production kernel change, derivatives or backend response ERIs",
+  "source_sha256": {
+    "tools/qualification/qualify_tda_extent_stability.py": "0e60b0951a959c74e56e210168030234128eeaccbb121fcbc692097cbd7450f0",
+    "packages/matrix-gfn2/src/matrix_gfn2/imported_tda.py": "ab9b0ab176751b23f6071ecbfc51ab99b22fd304ed45cdbfda27296a94e54ce5",
+    "packages/matrix-gfn2/src/matrix_gfn2/tda_extent_correction.py": "5fb8d671d4102d5189af5654775e0568ea7d516f69f2bb9cb383ba32ccd80c73"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "schema": "matrix.gfn2.performance-qualification.v1",
+  "generated_at_utc": "2026-09-23T14:24:07.309736+00:00",
+  "cpu": {
+    "case": "water_equilibrium_numerical_hessian",
+    "serial_seconds": 2.015662833931856,
+    "parallel_seconds": 0.48500529199372977,
+    "speedup": 4.155960496113338,
+    "parallel_max_absolute_error": 0.0,
+    "parallel_certified": true
+  },
+  "diagonalization": {
+    "selection": "automatic; GPU only above configured size threshold",
+    "float64_required": true,
+    "implemented_gpu_paths": [
+      "cupy-cuda",
+      "torch-cuda"
+    ],
+    "available_gpu_paths": [],
+    "backends": [
+      {
+        "name": "cupy",
+        "available": false,
+        "accelerated": true,
+        "device": "cuda",
+        "reason": "No module named 'cupy'"
+      },
+      {
+        "name": "torch-cuda",
+        "available": false,
+        "accelerated": true,
+        "device": "cuda",
+        "reason": "no CUDA device"
+      },
+      {
+        "name": "torch-mps",
+        "available": false,
+        "accelerated": true,
+        "device": "mps",
+        "reason": "MPS lacks float64 required by the scientific diagonalizer"
+      },
+      {
+        "name": "scipy",
+        "available": true,
+        "accelerated": false,
+        "device": "cpu",
+        "reason": ""
+      },
+      {
+        "name": "numpy",
+        "available": true,
+        "accelerated": false,
+        "device": "cpu",
+        "reason": ""
+      }
+    ],
+    "hardware_gpu_certified": false
+  }
+}

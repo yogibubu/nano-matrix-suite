@@ -1,0 +1,37 @@
+{
+  "schema": "matrix.qm.canonical_validation_status.v1",
+  "protocol_id": "matrix-canonical-qm-ladder-v1",
+  "manifest_version": "1.0.0-validation",
+  "certification_status": "validation_only",
+  "production_enablement_rule": "all_required_gates_passed_and_new_manifest_version_explicit_approval",
+  "required_gate_ids": [
+    "T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9",
+    "T10", "T11", "T12", "T13", "T14", "T15", "T16", "T17"
+  ],
+  "gates": [
+    {"id": "T1", "status": "automated_complete", "evidence": ["test_canonical_qm_ladder.py", "test_canonical_qm_resolution.py", "test_canonical_cli_keymaker.py", "test_link_method_manifests.py"]},
+    {"id": "T2", "status": "automated_partial", "evidence": ["test_qm_element_policy.py", "test_canonical_qm_resolution.py"], "remaining": ["backend frozen-orbital translation parity", "BSE live/cache cross-platform campaign"]},
+    {"id": "T3", "status": "campaign_pending", "remaining": ["method/reference/derivative certification for every documented candidate"]},
+    {"id": "T4", "status": "campaign_pending", "remaining": ["shared D3(BJ)-ATM energy and gradient parity"]},
+    {"id": "T5", "status": "automated_partial", "evidence": ["test_canonical_initialization_protocol.py", "test_initialization_workflow.py"], "remaining": ["multi-class geometry/Hessian escalation campaign"]},
+    {"id": "T6", "status": "automated_partial", "evidence": ["test_matrix_modal_hessian.py"], "remaining": ["physical h/2,h,2h calibration campaign"]},
+    {"id": "T7", "status": "campaign_pending", "remaining": ["frozen xTB analytic-gradient regression campaign"]},
+    {"id": "T8", "status": "campaign_pending", "remaining": ["frozen numerical-gradient regression and energy-count campaign"]},
+    {"id": "T9", "status": "automated_partial", "evidence": ["test_matrix_symmetry_gradient.py", "test_matrix_link_optimizer.py"], "remaining": ["cross-backend non-Abelian and displaced-point campaign"]},
+    {"id": "T10", "status": "campaign_pending", "remaining": ["pseudobond/exponential-map intermolecular campaign"]},
+    {"id": "T11", "status": "campaign_pending", "remaining": ["restricted-open and L4 UCCSD(T) campaign"]},
+    {"id": "T12", "status": "automated_partial", "evidence": ["test_matrix_et.py"], "remaining": ["SF-TDA/TDA/EOM-CCSD/CC3 physical root-following campaign"]},
+    {"id": "T13", "status": "campaign_pending", "remaining": ["CBS and CV component assembly and physical tests"]},
+    {"id": "T14", "status": "campaign_pending", "remaining": ["raw/full-CP/half-CP assembly and complex campaign"]},
+    {"id": "T15", "status": "campaign_pending", "remaining": ["RI, density-fitting and Cholesky calibration"]},
+    {"id": "T16", "status": "campaign_pending", "remaining": ["small eT/PySCF/ORCA cross-backend demonstration"]},
+    {"id": "T17", "status": "campaign_pending", "remaining": ["laptop/MAC-STUDIO/Linux portability and restart parity"]}
+  ],
+  "governance": {
+    "silent_promotion": false,
+    "molecule_specific_patches": false,
+    "backend_specific_optimizer_patches": false,
+    "unverified_threshold_freezing": false,
+    "change_policy": "new_manifest_version_and_explicit_approval"
+  }
+}

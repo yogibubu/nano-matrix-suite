@@ -1,0 +1,170 @@
+diff --git a/benchmarks/trinity_raman_translation_check.py b/benchmarks/trinity_raman_translation_check.py
+index 7d4e46568..b3676a92c 100644
+--- a/benchmarks/trinity_raman_translation_check.py
++++ b/benchmarks/trinity_raman_translation_check.py
+@@ -242,10 +242,10 @@ def run(data_root):
+         if r["geometry_derivative_step_s"] == 1e-3
+     )
+     report["numerical_geometry_note"] = (
+-        "The full replay uses the historical finite-difference geometry derivatives (step 1e-4). "
+-        "Their roundoff is amplified in metric and curvature derivatives. Frequency changes "
++        "Both geometry derivative steps 1e-4 and 1e-3 are retained. The historical 1e-4 step "
++        "shows amplified roundoff in metric and curvature derivatives. Its frequency changes "
+         "are reported independently and do not meet the strict 1e-4 cm^-1 criterion. "
+-        "The fixed-force-field replay isolates translation of Raman property acquisition; "
++        "The 1e-3-step frequency criterion is evaluated separately. The fixed-force-field replay isolates translation of Raman property acquisition; "
+         "modal phases are matched before comparing derivative tensors."
+     )
+     report["passes"] = report["strict_frequency_translation_pass_at_1e_3"] and all(
+diff --git a/benchmarks/trinity_tars_extended_check.py b/benchmarks/trinity_tars_extended_check.py
+index 8e9e639d3..bc3ff3ece 100644
+--- a/benchmarks/trinity_tars_extended_check.py
++++ b/benchmarks/trinity_tars_extended_check.py
+@@ -268,6 +268,84 @@ def run(tars_root):
+             )
+         )
+ 
++    # Independent eigenvectors and transition moments for an isolated Fermi polyad.
++    resonant_properties = []
++    for n in (2, 3, 4):
++        w = np.array([613.0, 1219.0, 1523.0, 2381.0])[:n]
++        f3 = np.zeros((n,) * 3)
++        f3[0, 0, 1] = f3[0, 1, 0] = f3[1, 0, 0] = 60.0
++        z3 = np.zeros_like(f3)
++        z4 = np.zeros((n,) * 4)
++        field = modal_field(w, f3, z4, z3, z4)
++        fw, _m, fa, fb, fc, fd = _modalize_sonic_field(field)
++        tw = wfromcm(fw)
++        result = solve_sonic_gvpt2(field, max_quanta=2, resonance_policy="gdv")
++        with redirect_stdout(io.StringIO()):
++            reference = make_gvpt2(
++                tw,
++                anh_x_matrix(tw, fa, fb, fc, fd, xpt2=1),
++                fa,
++                fb,
++                fc,
++                fd,
++                maxquanta=2,
++                reson="auto",
++            )
++        mu1 = rng.normal(size=(9, n)) * 0.2
++        mu2 = np.stack([sym(rng.normal(size=(n, n)) * 0.02) for _ in range(9)])
++        mu3 = np.zeros((9, n, n, n))
++        spectrum = sonic_gvpt2_spectrum(
++            result,
++            field=field,
++            dipole=SonicPropertyDerivatives(mu1[:3], mu2[:3], mu3[:3]),
++            polarizability=SonicPropertyDerivatives(mu1[3:], mu2[3:], mu3[3:]),
++        )
++        mass = []
++        for arr in (mu1, mu2, mu3):
++            val = arr.copy()
++            for inds in itertools.product(range(n), repeat=arr.ndim - 1):
++                indices = tuple(i + 1 for i in inds) + (0,) * (4 - len(inds))
++                val[(slice(None), *inds)] /= conv_d34x(1.0, tw, *indices)
++            mass.append(val)
++        pairs = [(r["i"], r["j"]) for r in reference["resonances"]]
++        moments = [
++            transition_moments_for_states(
++                tw,
++                fa,
++                fb,
++                reference["states"],
++                mass[0][sl],
++                mu2=mass[1][sl],
++                mu3=mass[2][sl],
++                resonant_pairs=pairs,
++            )
++            for sl in (slice(0, 3), slice(3, 6), slice(6, 9))
++        ]
++        tars = reference["eigenvectors"].T @ np.concatenate(moments, axis=1)
++        ti = np.argsort(reference["energies"])
++        mi = np.argsort(spectrum.transition_energies_cm)[1:]
++        resonant_properties.append(
++            dict(
++                modes=n,
++                transitions=len(mi),
++                selected_edges=len(pairs),
++                maximum_frequency_difference_cm=float(
++                    np.max(abs(spectrum.transition_energies_cm[mi] - reference["energies"][ti]))
++                ),
++                maximum_ir_squared_moment_difference=float(
++                    np.max(
++                        abs(
++                            np.sum(spectrum.dipole_moments_au[mi] ** 2, axis=1)
++                            - np.sum(tars[ti, :3] ** 2, axis=1)
++                        )
++                    )
++                ),
++                maximum_raman_difference_ang6=float(
++                    np.max(abs(spectrum.raman_strength_ang6[mi] - _raman_strength(tars[ti, 3:])))
++                ),
++            )
++        )
++
+     # Ordering and failure cases use exactly translation-invariant Cartesian data.
+     jac = rng.normal(size=(6, 4, 3))
+     jac -= jac.mean(axis=1, keepdims=True)
+@@ -318,6 +396,7 @@ def run(tars_root):
+         algebra=rows,
+         cartesian_properties=properties,
+         polyads=polyads,
++        resonant_properties=resonant_properties,
+         raman_acquisition=dict(
+             layouts=layouts,
+             rejected=rejected,
+@@ -357,6 +436,13 @@ def run(tars_root):
+         "(factor 2 in strength). Independent normalized oscillator elements confirm TRINITY. "
+         "All three-quanta numerical differences are retained above; TARS is unchanged."
+     )
++    report["resonant_property_comparison_pass"] = all(
++        r["selected_edges"] > 0
++        and r["maximum_frequency_difference_cm"] < 1e-6
++        and r["maximum_ir_squared_moment_difference"] < 1e-10
++        and r["maximum_raman_difference_ang6"] < 1e-10
++        for r in resonant_properties
++    )
+     report["passes"] = all(
+         report[k]
+         for k in (
+@@ -364,6 +450,7 @@ def run(tars_root):
+             "property_comparison_pass",
+             "polyad_comparison_pass",
+             "independent_three_quanta_pass",
++            "resonant_property_comparison_pass",
+         )
+     )
+     return report
+diff --git a/packages/matrix-trinity/src/matrix_trinity/__init__.py b/packages/matrix-trinity/src/matrix_trinity/__init__.py
+index ad1d0686f..c204db889 100644
+--- a/packages/matrix-trinity/src/matrix_trinity/__init__.py
++++ b/packages/matrix-trinity/src/matrix_trinity/__init__.py
+@@ -10,14 +10,20 @@ TRINITY_LONG_NAME = (
+ 
+ 
+ _LAZY_EXPORT_GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
+-    ("x_diagnostics", (
+-        "AnharmonicityContribution", "AnharmonicityDiagnostics",
+-        "sonic_vpt2_x_diagnostics",
+-    )),
+-    ("raman_derivatives", (
+-        "RamanDerivativeLayout", "validate_cartesian_polarizability_jacobian",
+-        "decode_polarizability_derivatives", "polarizability_jacobian_from_gaussian_fchk",
+-    )),
++    (
++        "x_diagnostics",
++        (
++            "AnharmonicityContribution", "AnharmonicityDiagnostics",
++            "sonic_vpt2_x_diagnostics",
++        ),
++    ),
++    (
++        "raman_derivatives",
++        (
++            "RamanDerivativeLayout", "validate_cartesian_polarizability_jacobian",
++            "decode_polarizability_derivatives", "polarizability_jacobian_from_gaussian_fchk",
++        ),
++    ),
+     (
+         "lock_handoff",
+         ("build_lock_surface_from_esalc_scan",),

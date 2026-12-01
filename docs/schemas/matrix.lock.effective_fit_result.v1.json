@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.effective_fit_result.v1",
+  "title": "LOCK contracted effective-Hamiltonian fit result",
+  "type": "object",
+  "required": ["schema", "success", "model_kind", "parameters", "metrics", "identifiability", "covariance", "lines", "fitted_model"],
+  "properties": {
+    "schema": {"const": "matrix.lock.effective_fit_result.v1"},
+    "success": {"type": "boolean"},
+    "status": {"type": "string"},
+    "model_kind": {"enum": ["rovibronic", "external-field"]},
+    "optimizer": {"type": "object"},
+    "parameters": {"type": "array", "items": {"type": "object"}},
+    "metrics": {"type": "object"},
+    "identifiability": {"type": "object"},
+    "covariance": {"type": "array", "items": {"type": "array", "items": {"type": "number"}}},
+    "lines": {"type": "array", "items": {"type": "object"}},
+    "fitted_model": {"type": "object"}
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,40 @@
+{
+  "schema": "matrix.lock.pi2_rotation_comparison.v1",
+  "case": "DMTP, 157 included lines from published Table S5",
+  "operator": "{sum_mu (p_mu-rho_mu.J)^2, B}, B=(J^2, Ja^2, Jb^2-Jc^2)",
+  "coordinate_count": 2,
+  "all_lines": {
+    "LOCK_previous_RMS_kHz": 2.914216307628687,
+    "LOCK_pi2_RMS_kHz": 1.7304536322650934,
+    "XIAM_rounded_table_RMS_kHz": 1.7477556126440168
+  },
+  "split_130_27": {
+    "LOCK_pi2_training_RMS_kHz": 1.8130528260788423,
+    "LOCK_pi2_held_out_RMS_kHz": 1.4422288779304293,
+    "XIAM_training_RMS_kHz": 1.8273351761934225,
+    "XIAM_held_out_RMS_kHz": 1.298004165946633
+  },
+  "fitted_D_MHz": {
+    "J": -0.00327737205331612,
+    "K": -0.004033367311760696,
+    "minus": -0.0007527173001997632
+  },
+  "final_evaluation_directional_jacobian_relative_error": 2.165215564499938e-08,
+  "data_only_rank": 18,
+  "bound_contacts": [],
+  "fit_optimizer": {
+    "method": "scipy.optimize.least_squares/trf/exact",
+    "success": false,
+    "message": "The maximum number of function evaluations is exceeded.",
+    "nfev": 8,
+    "njev": 7,
+    "optimality": 95704.82898308607
+  },
+  "interpretation": "The all-line RMS is below the rounded XIAM table RMS by about 0.017 kHz; the margin is smaller than the publication residual rounding. The split fit improves greatly over the previous LOCK model but does not beat XIAM on the 27 held-out lines. The optimizer stopped at the function evaluation limit; this is a qualified numerical result, not a claimed statistically significant superiority.",
+  "code_sha256": {
+    "packages/matrix-rovib/src/matrix_rovib/pi2_rotation.py": "ea051a501d721e6f4bd9e961162d58280e1dacea841af5d24e4ff49941216037",
+    "packages/matrix-rovib/src/matrix_rovib/lam_rotation.py": "357b276e73c8a2517d5469d2173c3b30b1eb9d5dee675825490601420c72091c",
+    "packages/matrix-rovib/src/matrix_rovib/lam_fit.py": "793df19362ce396e245304459906975b9d2d2118438ebe675377b0043e2ac97e",
+    "examples/lock/dmtp_pi_qm/qm_predicate_refinement/producer.py": "750fc04ee920e7dc26ccbb6c98fa8643c9166d4183ea5d6f078eb396385b10c1"
+  }
+}

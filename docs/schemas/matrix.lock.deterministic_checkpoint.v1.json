@@ -1,0 +1,33 @@
+{
+  "$id": "matrix.lock.deterministic_checkpoint.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": true,
+  "properties": {
+    "completed": {
+      "type": "object"
+    },
+    "input_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "keys": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "schema": {
+      "const": "matrix.lock.deterministic_checkpoint.v1"
+    }
+  },
+  "required": [
+    "schema",
+    "input_sha256",
+    "keys",
+    "completed"
+  ],
+  "title": "matrix.lock.deterministic_checkpoint.v1",
+  "type": "object"
+}

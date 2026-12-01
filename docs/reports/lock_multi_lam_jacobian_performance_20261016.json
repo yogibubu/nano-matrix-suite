@@ -1,0 +1,34 @@
+{
+  "schema": "matrix.lock.multi_lam_jacobian_performance.v1",
+  "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+  "python": "3.13.11",
+  "configuration": {
+    "grid_shape": [
+      12,
+      12
+    ],
+    "j_max": 4,
+    "lam_states": 27,
+    "response_states": 27,
+    "variables": 10,
+    "observations": 36,
+    "parallel_workers": 4,
+    "repeats": 2,
+    "hellmann_feynman": "batched auto backend"
+  },
+  "timings_seconds": {
+    "serial": [
+      0.7502442500554025,
+      0.29941058391705155
+    ],
+    "parallel": [
+      0.21111675002612174,
+      0.21379216690547764
+    ]
+  },
+  "best_parallel_speedup": 1.4182227790073745,
+  "parity": {
+    "maximum_jacobian_difference": 0.0
+  },
+  "accepted": true
+}

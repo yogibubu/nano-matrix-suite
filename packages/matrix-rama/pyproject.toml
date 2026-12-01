@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools==84.0.0", "wheel==0.48.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "matrix-rama"
+version = "0.1.0rc8"
+description = "MATRIX reaction-path ensemble contracts and orchestration"
+requires-python = ">=3.11"
+dependencies = [
+  "matrix-chem==0.1.0rc8",
+  "matrix-core==0.1.0rc8",
+  "matrix-cypher==0.1.0rc8",
+  "matrix-sentinel==0.1.0rc8",
+  "matrix-link==0.1.0rc8",
+  "matplotlib>=3.7",
+  "networkx>=3.0",
+  "numpy>=1.24",
+]
+
+[project.scripts]
+matrix-rama = "matrix_rama.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+extend = "../../pyproject.toml"
+
+[tool.ruff.lint]
+extend-select = ["F"]

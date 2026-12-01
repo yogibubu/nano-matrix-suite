@@ -1,0 +1,77 @@
+{
+  "schema": "matrix.qm_launcher_golden.v1",
+  "cases": [
+    {
+      "engine": "gdv32",
+      "input": "gdv32_h2.gjf",
+      "local_command": ["matrix", "gaussian", "run", "WORKDIR", "--executable", "gdv32"],
+      "remote_command": ["matrix", "qm", "remote-submit", "INPUT", "--engine", "gdv32"],
+      "native_output_suffix": ".log",
+      "promote_modes": ["gaussian-log-hessian", "gaussian-rovib", "gaussian-electronic", "gaussian-fchk"]
+    },
+    {
+      "engine": "g16",
+      "input": "g16_h2.gjf",
+      "local_command": ["matrix", "gaussian", "run", "WORKDIR", "--executable", "g16"],
+      "remote_command": ["matrix", "qm", "remote-submit", "INPUT", "--engine", "g16"],
+      "native_output_suffix": ".log",
+      "promote_modes": ["gaussian-log-hessian", "gaussian-rovib", "gaussian-electronic", "gaussian-fchk"]
+    },
+    {
+      "engine": "molpro",
+      "input": "molpro_h2.com",
+      "local_command": ["matrix", "molpro", "run", "WORKDIR", "--executable", "molpro"],
+      "remote_command": ["matrix", "qm", "remote-submit", "INPUT", "--engine", "molpro"],
+      "native_output_suffix": ".out",
+      "promote_modes": ["molpro"]
+    },
+    {
+      "engine": "orca",
+      "input": "orca_h2.inp",
+      "local_command": ["matrix", "orca", "run", "WORKDIR", "--executable", "orca"],
+      "remote_command": ["matrix", "qm", "remote-submit", "INPUT", "--engine", "orca"],
+      "native_output_suffix": ".out",
+      "promote_modes": ["orca"]
+    },
+    {
+      "engine": "mrcc",
+      "input": "mrcc_h2.MINP",
+      "local_command": ["matrix", "mrcc", "run", "WORKDIR", "--executable", "dmrcc"],
+      "remote_command": ["matrix", "qm", "remote-submit", "INPUT", "--engine", "mrcc"],
+      "native_output_suffix": ".out",
+      "promote_modes": []
+    },
+    {
+      "engine": "cfour",
+      "input": "cfour_h2.ZMAT",
+      "local_command": ["matrix", "cfour", "run", "WORKDIR", "--executable", "xcfour"],
+      "remote_command": ["matrix", "qm", "remote-submit", "INPUT", "--engine", "cfour"],
+      "native_output_suffix": ".out",
+      "promote_modes": []
+    },
+    {
+      "engine": "xtb",
+      "input": "xtb_h2.xyz",
+      "local_command": ["matrix", "xtb", "run", "WORKDIR", "--executable", "xtb", "--extra-arg", "--grad"],
+      "remote_command": ["matrix", "qm", "remote-submit", "INPUT", "--engine", "xtb"],
+      "native_output_suffix": ".out",
+      "promote_modes": ["xtb-hessian"]
+    },
+    {
+      "engine": "pyscf",
+      "input": "pyscf_h2.py",
+      "local_command": ["matrix", "pyscf", "run", "WORKDIR", "--executable", "pyscf-python"],
+      "remote_command": ["matrix", "qm", "remote-submit", "INPUT", "--engine", "pyscf"],
+      "native_output_suffix": ".out",
+      "promote_modes": ["pyscf-hessian"]
+    },
+    {
+      "engine": "et",
+      "input": "et_h2.inp",
+      "local_command": ["matrix", "et", "run", "WORKDIR", "--executable", "eT_launch.py"],
+      "remote_command": ["matrix", "qm", "remote-submit", "INPUT", "--engine", "et"],
+      "native_output_suffix": ".out",
+      "promote_modes": []
+    }
+  ]
+}

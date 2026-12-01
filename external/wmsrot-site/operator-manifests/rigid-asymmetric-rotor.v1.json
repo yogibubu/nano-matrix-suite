@@ -1,0 +1,43 @@
+{
+  "schema": "matrix.lock.operator_manifest.v1",
+  "name": "rigid-asymmetric-rotor",
+  "description": "A Ja^2 + B Jb^2 + C Jc^2 shared by WMS-Rot and LOCK",
+  "profile": "portable",
+  "spaces": [
+    {
+      "name": "rotation",
+      "basis": "symmetric-top |J,K>"
+    }
+  ],
+  "parameters": [
+    {"name": "A", "value": 2019.517, "unit": "MHz", "source": "WMS-Rot default"},
+    {"name": "B", "value": 571.4362, "unit": "MHz", "source": "WMS-Rot default"},
+    {"name": "C", "value": 460.3632, "unit": "MHz", "source": "WMS-Rot default"}
+  ],
+  "terms": [
+    {
+      "label": "Ja^2",
+      "parameter": "A",
+      "coefficient": 1.0,
+      "hermitian": "already_hermitian",
+      "symmetry": "totally-symmetric",
+      "factors": [{"space": "rotation", "expression": {"power": {"base": {"primitive": "Ja"}, "exponent": 2}}}]
+    },
+    {
+      "label": "Jb^2",
+      "parameter": "B",
+      "coefficient": 1.0,
+      "hermitian": "already_hermitian",
+      "symmetry": "totally-symmetric",
+      "factors": [{"space": "rotation", "expression": {"power": {"base": {"primitive": "Jb"}, "exponent": 2}}}]
+    },
+    {
+      "label": "Jc^2",
+      "parameter": "C",
+      "coefficient": 1.0,
+      "hermitian": "already_hermitian",
+      "symmetry": "totally-symmetric",
+      "factors": [{"space": "rotation", "expression": {"power": {"base": {"primitive": "Jc"}, "exponent": 2}}}]
+    }
+  ]
+}

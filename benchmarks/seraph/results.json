@@ -1,0 +1,161 @@
+{
+  "all_gates_pass": true,
+  "continuity_and_asymptotes": {
+    "electrostatic_E10_over_E100": 10.000000000000002,
+    "electrostatic_delta_at_1e-7_angstrom_kcal_per_mol": 6.203090094913932e-06,
+    "short_range_abs_E100_kcal_per_mol": 1.906062817898133e-84,
+    "short_range_delta_at_1e-7_angstrom_kcal_per_mol": 4.0337759843467325e-07
+  },
+  "gates": {
+    "checkpoint_stream_identity": true,
+    "coulomb_asymptotic_ratio": true,
+    "electrostatic_local_continuity": true,
+    "exact_molecule_count": true,
+    "finite_continuous_hbond_diagnostic": true,
+    "fixed_seed_reproducibility": true,
+    "short_range_asymptotic_decay": true,
+    "short_range_local_continuity": true
+  },
+  "platform": {
+    "machine": "arm64",
+    "numpy": "2.3.5",
+    "python": "3.13.11",
+    "system": "Darwin"
+  },
+  "proposal_comparison": {
+    "descriptive_only": true,
+    "guided_interaction_kcal_per_mol": [
+      3.297366896517777,
+      1.905450603673654,
+      2.2606450928570334,
+      3.4906910228587695,
+      3.106297179818788
+    ],
+    "guided_mean_kcal_per_mol": 2.8120901591452045,
+    "haar_interaction_kcal_per_mol": [
+      3.297366896517777,
+      4.27333146632694,
+      4.458170847885542,
+      3.4906910228587695,
+      3.369735696427907
+    ],
+    "haar_mean_kcal_per_mol": 3.777859186003387
+  },
+  "protocol": {
+    "candidates_per_step": 64,
+    "placement_comparison_seeds": [
+      11,
+      29,
+      47,
+      83,
+      131
+    ],
+    "seed": 61453,
+    "water_count": 4
+  },
+  "reproducibility": {
+    "repeat_hash_sha256": "79a7631c6e0176f0883758190d2d8bf9697dd48949c1decca9e8ca0a7bbbb502",
+    "restart_hash_sha256": "79a7631c6e0176f0883758190d2d8bf9697dd48949c1decca9e8ca0a7bbbb502",
+    "uninterrupted_hash_sha256": "79a7631c6e0176f0883758190d2d8bf9697dd48949c1decca9e8ca0a7bbbb502"
+  },
+  "revision": "83640feadcb300325fe19ed78d8676cd0288588e",
+  "runtime": [
+    {
+      "backend": {
+        "accelerator_fallback": false,
+        "accelerator_validation_relative_error": 0.0,
+        "asymptotic_pair_scope": "all_pairs",
+        "autotune_gpu_min_pairs": 250000,
+        "backend": "matrix-zaff",
+        "compiled": true,
+        "compiled_geometry": true,
+        "compiled_physics": true,
+        "csr_role": "scheduling_hint_only",
+        "device": "cpu",
+        "electrostatics": "gaussian_erf_all_pairs",
+        "fallback_reason": "",
+        "input_csr_entries": 156,
+        "input_neighbor_count": 156,
+        "input_neighbor_rows": 26,
+        "neighbor_list_role": "acceleration_hint_only",
+        "owner": "matrix-zaff",
+        "pair_work": 468,
+        "parallel_workers": 12,
+        "physical_pair_scope": "all_pairs_no_hard_cutoff",
+        "precision": "float64",
+        "requested_backend": "cpu",
+        "short_range": "damped_exppe",
+        "short_range_backend": "numpy-vectorized"
+      },
+      "candidate_evaluations": 61,
+      "candidate_evaluations_per_second": 11545.83164186699,
+      "candidates_per_step": 64,
+      "elapsed_seconds": 0.005283292004605755
+    },
+    {
+      "backend": {
+        "accelerator_fallback": false,
+        "accelerator_validation_relative_error": 0.0,
+        "asymptotic_pair_scope": "all_pairs",
+        "autotune_gpu_min_pairs": 250000,
+        "backend": "matrix-zaff",
+        "compiled": true,
+        "compiled_geometry": true,
+        "compiled_physics": true,
+        "csr_role": "scheduling_hint_only",
+        "device": "cpu",
+        "electrostatics": "gaussian_erf_all_pairs",
+        "fallback_reason": "",
+        "input_csr_entries": 582,
+        "input_neighbor_count": 582,
+        "input_neighbor_rows": 97,
+        "neighbor_list_role": "acceleration_hint_only",
+        "owner": "matrix-zaff",
+        "pair_work": 1746,
+        "parallel_workers": 12,
+        "physical_pair_scope": "all_pairs_no_hard_cutoff",
+        "precision": "float64",
+        "requested_backend": "cpu",
+        "short_range": "damped_exppe",
+        "short_range_backend": "numpy-vectorized"
+      },
+      "candidate_evaluations": 204,
+      "candidate_evaluations_per_second": 9835.21577254508,
+      "candidates_per_step": 192,
+      "elapsed_seconds": 0.02074179201736115
+    },
+    {
+      "backend": {
+        "accelerator_fallback": false,
+        "accelerator_validation_relative_error": 0.0,
+        "asymptotic_pair_scope": "all_pairs",
+        "autotune_gpu_min_pairs": 250000,
+        "backend": "matrix-zaff",
+        "compiled": true,
+        "compiled_geometry": true,
+        "compiled_physics": true,
+        "csr_role": "scheduling_hint_only",
+        "device": "cpu",
+        "electrostatics": "gaussian_erf_all_pairs",
+        "fallback_reason": "",
+        "input_csr_entries": 1806,
+        "input_neighbor_count": 1806,
+        "input_neighbor_rows": 301,
+        "neighbor_list_role": "acceleration_hint_only",
+        "owner": "matrix-zaff",
+        "pair_work": 5418,
+        "parallel_workers": 12,
+        "physical_pair_scope": "all_pairs_no_hard_cutoff",
+        "precision": "float64",
+        "requested_backend": "cpu",
+        "short_range": "damped_exppe",
+        "short_range_backend": "numpy-vectorized"
+      },
+      "candidate_evaluations": 701,
+      "candidate_evaluations_per_second": 15155.05021654005,
+      "candidates_per_step": 768,
+      "elapsed_seconds": 0.04625520799891092
+    }
+  ],
+  "schema": "matrix.seraph.scientific_validation.v1"
+}

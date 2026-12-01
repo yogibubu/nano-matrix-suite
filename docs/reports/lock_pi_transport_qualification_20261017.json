@@ -1,0 +1,205 @@
+{
+  "schema": "matrix.lock.pi_transport_qualification.v1",
+  "status": "pass",
+  "scope": "synthetic nonredundant bent-frame two-top rovibrational spectrum and exact transport; no two-top experimental fit",
+  "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+  "python": "3.13.11",
+  "blas_threads": 1,
+  "group_order": 36,
+  "spectra": {
+    "0": {
+      "dimension": 81,
+      "max_absolute_energy_error_MHz": 1.0244548320770264e-08,
+      "relative_energy_error": 1.3350497169641103e-15,
+      "relative_eigenpair_residual": 1.651393958611644e-15
+    },
+    "1": {
+      "dimension": 243,
+      "max_absolute_energy_error_MHz": 2.0489096641540527e-08,
+      "relative_energy_error": 2.4240033463747137e-15,
+      "relative_eigenpair_residual": 2.0360306281745194e-15
+    },
+    "2": {
+      "dimension": 405,
+      "max_absolute_energy_error_MHz": 3.5390257835388184e-08,
+      "relative_energy_error": 3.788532241124876e-15,
+      "relative_eigenpair_residual": 2.318018771734582e-15
+    }
+  },
+  "transport_projected_energy_error_MHz": {
+    "9": 1.989974407479167e-09,
+    "81": 3.5390257835388184e-08
+  },
+  "convergence_low_J1_energies_MHz": {
+    "9x9/9": [
+      20061.258521006414,
+      64262.900803298675,
+      66004.41980348578,
+      181236.92647867074,
+      181236.92647867088,
+      181236.9264786712,
+      181236.9264786716,
+      228247.8685420139,
+      228247.86854201456
+    ],
+    "9x9/25": [
+      20061.2585210064,
+      64262.900803298675,
+      66004.41980348578,
+      181236.92437174957,
+      181236.92437174974,
+      181236.92437175027,
+      181236.92437175044,
+      228247.86851925348,
+      228247.8685192536
+    ],
+    "9x9/81": [
+      20061.25851236545,
+      64262.90035076769,
+      66004.419341005,
+      181236.92413199286,
+      181236.9241319938,
+      181236.92413199422,
+      181236.92413199422,
+      228247.86849360817,
+      228247.86849360837
+    ],
+    "15x15/25": [
+      20061.25852216383,
+      64262.900352139055,
+      66004.41935146219,
+      181236.92437309423,
+      181236.92437309478,
+      181236.92437309635,
+      181236.92437309798,
+      228247.8685208652,
+      228247.86852086894
+    ],
+    "21x21/25": [
+      20061.258522169894,
+      64262.90035214533,
+      66004.41935146837,
+      181236.924373096,
+      181236.9243731002,
+      181236.9243731056,
+      181236.9243731066,
+      228247.86852086795,
+      228247.86852087587
+    ]
+  },
+  "grid_15_to_21_max_error_MHz": 9.255018085241318e-09,
+  "contraction_25_to_81_max_error_MHz": 0.0004624807770596817,
+  "performance": {
+    "metric_grid_points": 441,
+    "metric_loop_seconds": 0.022702791960909963,
+    "metric_batched_seconds": 0.0007498341146856546,
+    "metric_speedup": 30.27708597978024,
+    "metric_tensor_max_abs_error": 1.4210854715202004e-14,
+    "contraction_dense_diagonal_seconds": 1.8709106370806694e-05,
+    "contraction_row_scaling_seconds": 1.0791001841425896e-05,
+    "contraction_speedup": 1.7337691759984466,
+    "contraction_max_error_MHz": 3.637978807091713e-12,
+    "J_blocks_serial_seconds": 0.16072079190053046,
+    "J_blocks_two_workers_seconds": 0.12312012491747737,
+    "J_blocks_speedup": 1.3053982198950445,
+    "parallel_energy_error_MHz": 0.0,
+    "assembly_backends": [
+      "lock-cpp"
+    ],
+    "profile_top_cumulative": [
+      {
+        "file": "lam_rotation.py",
+        "line": 497,
+        "function": "solve_lam_rotation",
+        "calls": 1,
+        "cumulative_seconds": 1.6140945830000002
+      },
+      {
+        "file": "lam_rotation.py",
+        "line": 741,
+        "function": "<genexpr>",
+        "calls": 4,
+        "cumulative_seconds": 1.584882166
+      },
+      {
+        "file": "lam_rotation.py",
+        "line": 568,
+        "function": "solve_j_block",
+        "calls": 3,
+        "cumulative_seconds": 1.5777975430000002
+      },
+      {
+        "file": "pi_symmetry.py",
+        "line": 130,
+        "function": "contracted_action",
+        "calls": 3,
+        "cumulative_seconds": 0.9037237090000001
+      },
+      {
+        "file": "rovibrational_symmetry.py",
+        "line": 38,
+        "function": "__post_init__",
+        "calls": 3,
+        "cumulative_seconds": 0.7959317090000001
+      },
+      {
+        "file": "rovibrational_symmetry.py",
+        "line": 106,
+        "function": "diagonalize",
+        "calls": 3,
+        "cumulative_seconds": 0.6631932500000001
+      },
+      {
+        "file": "rovibrational_symmetry.py",
+        "line": 102,
+        "function": "symmetry_basis",
+        "calls": 27,
+        "cumulative_seconds": 0.621256086
+      },
+      {
+        "file": "molecular_symmetry.py",
+        "line": 220,
+        "function": "symmetry_basis",
+        "calls": 27,
+        "cumulative_seconds": 0.6197077510000001
+      },
+      {
+        "file": "_linalg.py",
+        "line": 1536,
+        "function": "eigh",
+        "calls": 186,
+        "cumulative_seconds": 0.5206038350000001
+      },
+      {
+        "file": "numeric.py",
+        "line": 2279,
+        "function": "allclose",
+        "calls": 978,
+        "cumulative_seconds": 0.40411047600000005
+      },
+      {
+        "file": "numeric.py",
+        "line": 2373,
+        "function": "isclose",
+        "calls": 998,
+        "cumulative_seconds": 0.400268133
+      },
+      {
+        "file": "~",
+        "line": 0,
+        "function": "<built-in method builtins.abs>",
+        "calls": 2023,
+        "cumulative_seconds": 0.21644274500000002
+      }
+    ]
+  },
+  "source_sha256": {
+    "packages/matrix-dvr/src/matrix_dvr/lam_metric.py": "ca1e2ef4efb9126b6c16261b01ec0a2d427980d32cbe3848c3735d1e1e93397d",
+    "packages/matrix-rovib/src/matrix_rovib/lam_rotation.py": "711b3411be827811d8f8e5faadaeb3f5ea09d8a575dd2d9a438bb7a7d85338ce",
+    "packages/matrix-rovib/src/matrix_rovib/body_frame.py": "b738661ea0631f6c43fffb0545a8d0b0aab70c160d36bc0863703092ba93760c",
+    "packages/matrix-chem/src/matrix_chem/permutation_inversion_scan.py": "4839edb625ebc88aa84e2a430364d0bb70c157e049761810011af53187691170",
+    "packages/matrix-rovib/src/matrix_rovib/pi_symmetry.py": "72e7793a034636a9008c31f7ef3b22e0fe3b9c2ecabe3081552a50be68f01c87",
+    "tests/test_matrix_lock_two_top_transport.py": "5968e324188e40bdc1c38da0e0c16a3bb7323de0a33f6c91f97993f7727602bf",
+    "tests/test_matrix_oracle_pi_scan.py": "01ce214b21fd616c6f800f0683eac2829d409669029ad39d098b8d9fbe2482e4"
+  }
+}

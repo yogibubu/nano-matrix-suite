@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.rovibronic_model.v1",
+  "title": "LOCK contracted multi-electronic rovibronic model",
+  "type": "object",
+  "required": ["schema", "basis", "states", "interactions", "transition_moments"],
+  "properties": {
+    "schema": {"const": "matrix.lock.rovibronic_model.v1"},
+    "basis": {"const": "contracted parity-adapted Hund case (a)"},
+    "states": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["label", "electronic_label", "vibronic_label", "term_energy_MHz", "two_Lambda", "two_Sigma", "two_Omega", "parity", "B_MHz", "D_MHz", "spin_orbit_A_MHz"],
+        "properties": {
+          "label": {"type": "string", "minLength": 1},
+          "electronic_label": {"type": "string"}, "vibronic_label": {"type": "string"},
+          "term_energy_MHz": {"type": "number"}, "two_Lambda": {"type": "integer"},
+          "two_Sigma": {"type": "integer"}, "two_Omega": {"type": "integer"},
+          "parity": {"enum": [-1, 1]}, "B_MHz": {"type": "number", "exclusiveMinimum": 0},
+          "D_MHz": {"type": "number"}, "spin_orbit_A_MHz": {"type": "number"}
+        }
+      }
+    },
+    "interactions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["left", "right", "value_MHz", "kind", "j_dependence", "parity_factor"],
+        "properties": {
+          "left": {"type": "integer", "minimum": 0}, "right": {"type": "integer", "minimum": 0},
+          "value_MHz": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}},
+          "kind": {"enum": ["spin-orbit", "lambda-doubling", "Renner-Teller", "Coriolis", "other"]},
+          "j_dependence": {"enum": ["constant", "J(J+1)", "case-a-ladder"]},
+          "parity_factor": {"type": "boolean"}
+        }
+      }
+    },
+    "transition_moments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["left", "right", "body_moment_D"],
+        "properties": {
+          "left": {"type": "integer", "minimum": 0},
+          "right": {"type": "integer", "minimum": 0},
+          "body_moment_D": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,4675 @@
+{
+  "schema": "matrix.lock.checkpoint_method_comparison.v1",
+  "molecule": "acetone",
+  "provenance": {
+    "path": "docs/reports/lock_acetone_qm_blind_20261018.json",
+    "sha256": "800dcf59c2d3fc8cbf68487554bf858554d48c611a907bc042c7c77e0e31a53e",
+    "values": [
+      0.9930925287548346,
+      0.9923764988745987,
+      0.9958457033615278,
+      0.9515905240067126,
+      1.0195293334016942,
+      0.9792563551851756,
+      49379.92535343237
+    ],
+    "tracking": {
+      "minimum_principal_overlap": 0.9967597700735561,
+      "minimum_state_overlap": 0.9935300392370968
+    },
+    "kind": "accepted parameter restart; old robust optimizer state is not reused for the Gaussian objective",
+    "partition": "original source-order remainder 2 modulo 5; 35 training and 9 validation rows",
+    "historical_source_training_rms_MHz": 1461.0220524249632,
+    "historical_source_validation_rms_MHz": 1170.7816046869395
+  },
+  "numerical_space": {
+    "grid": [
+      24,
+      24
+    ],
+    "lam_states": 36,
+    "J_max": 6
+  },
+  "initial": {
+    "training": {
+      "count": 35,
+      "rms_MHz": 1461.022052425134
+    },
+    "validation": {
+      "count": 9,
+      "rms_MHz": 1170.781604686005
+    }
+  },
+  "selection": {
+    "schema": "matrix.lock.parameter_selection.v1",
+    "parameter_names": [
+      "A_scale",
+      "B_scale",
+      "C_scale",
+      "V_surface_scale",
+      "F_scale",
+      "rho_scale",
+      "V33_MHz"
+    ],
+    "parameter_scales": [
+      0.03,
+      0.03,
+      0.03,
+      0.15,
+      0.08,
+      0.15,
+      300000.0
+    ],
+    "experimental": {
+      "rank": 4,
+      "singular_values": [
+        102.2442956207074,
+        61.11163127675551,
+        10.49588768890556,
+        6.334936528119663,
+        0.7981074373818757,
+        0.04028486750745583,
+        0.005685424340771133
+      ],
+      "cutoff": 1.0,
+      "observable_scaled_directions": [
+        [
+          -0.7893475755363287,
+          0.6129436740661538,
+          0.029300729311284652,
+          -0.006471396873477271,
+          0.0006279687235028397,
+          -0.017943263967563378,
+          0.0027731994175021124
+        ],
+        [
+          0.4714773395756485,
+          0.6366626122515282,
+          -0.6099571341030231,
+          0.014404713017559792,
+          -0.007000602749567965,
+          0.005103596441136904,
+          -0.006291271091408309
+        ],
+        [
+          -0.3923975449814927,
+          -0.4677391444759855,
+          -0.7918906343195253,
+          -0.009451370118883065,
+          0.004957203255042085,
+          -0.004867694248014287,
+          0.0039857227527896714
+        ],
+        [
+          0.01319478902273569,
+          0.013156075419853388,
+          -0.0016180318379124827,
+          -0.7576673290782595,
+          0.5212129233781848,
+          0.20912059108536146,
+          0.33195795295527264
+        ]
+      ],
+      "null_scaled_directions": [
+        [
+          0.022121597522204394,
+          -0.0027115434963578475,
+          -0.00022174654880357378,
+          -0.243613271386993,
+          -0.03318038291545394,
+          -0.9636287424377408,
+          0.10234508402932489
+        ],
+        [
+          0.0004715620116714932,
+          0.000653643503753269,
+          -0.0005516854028214549,
+          -0.4650147513444306,
+          -0.8523925738381842,
+          0.1652751620753255,
+          0.17283329517550225
+        ],
+        [
+          7.004695118513195e-06,
+          3.563427344220943e-05,
+          0.00011636292084297602,
+          -0.3873181771514005,
+          0.024270848995823345,
+          -0.000802537977637316,
+          -0.921626223916581
+        ]
+      ],
+      "observable_projector": [
+        [
+          0.9995104125032687,
+          5.9675190837608323e-05,
+          5.164726696225964e-06,
+          0.00561111107803633,
+          0.0011357890234437893,
+          0.02123907533466196,
+          -0.00233908266291793
+        ],
+        [
+          5.9675190837608323e-05,
+          0.9999922190122349,
+          -2.448163407538064e-07,
+          -0.00034281230845636875,
+          0.00046632594296600055,
+          -0.0027209236876250906,
+          0.00019738326723472418
+        ],
+        [
+          5.164726696225964e-06,
+          -2.448163407538064e-07,
+          0.9999996329313552,
+          -0.00026549277819727554,
+          -0.0004804344027399057,
+          -0.0001224080679344096,
+          0.00022528739458078966
+        ],
+        [
+          0.00561111107803633,
+          -0.00034281230845636875,
+          -0.00026549277819727554,
+          0.57439848468432,
+          -0.39505776140813015,
+          -0.15820819949851747,
+          -0.2516599365514632
+        ],
+        [
+          0.0011357890234437893,
+          0.00046632594296600055,
+          -0.0004804344027399057,
+          -0.39505776140813015,
+          0.2717368881441203,
+          0.10892522840855672,
+          0.17308631730845844
+        ],
+        [
+          0.02123907533466196,
+          -0.0027209236876250906,
+          -0.0001224080679344096,
+          -0.15820819949851747,
+          0.10892522840855672,
+          0.04410312348162675,
+          0.06931797369984002
+        ],
+        [
+          -0.00233908266291793,
+          0.00019738326723472418,
+          0.00022528739458078966,
+          -0.2516599365514632,
+          0.17308631730845844,
+          0.06931797369984002,
+          0.11025923924307193
+        ]
+      ],
+      "individual_identifiability": [
+        0.9995104125032686,
+        0.9999922190122348,
+        0.9999996329313552,
+        0.5743984846843201,
+        0.27173688814412034,
+        0.04410312348162676,
+        0.11025923924307193
+      ],
+      "selected_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "conditional_selected_parameters": [
+        "A_scale",
+        "B_scale",
+        "C_scale",
+        "V_surface_scale"
+      ],
+      "conditional_fixed_parameters": [
+        "F_scale",
+        "rho_scale",
+        "V33_MHz"
+      ]
+    },
+    "augmented": {
+      "rank": 7,
+      "singular_values": [
+        102.24918575213498,
+        61.11981247767471,
+        10.543417774996827,
+        6.413378268534048,
+        1.279443426496172,
+        1.0008111063283083,
+        1.0000161618943637
+      ],
+      "cutoff": 1.0,
+      "observable_scaled_directions": [
+        [
+          -0.7893475755363285,
+          0.6129436740661544,
+          0.029300729311284683,
+          -0.006471396873477271,
+          0.0006279687235028393,
+          -0.017943263967563388,
+          0.002773199417502111
+        ],
+        [
+          0.4714773395756488,
+          0.6366626122515282,
+          -0.6099571341030225,
+          0.014404713017559783,
+          -0.00700060274956796,
+          0.0051035964411369015,
+          -0.006291271091408313
+        ],
+        [
+          -0.3923975449814927,
+          -0.4677391444759855,
+          -0.7918906343195249,
+          -0.009451370118883098,
+          0.004957203255042126,
+          -0.004867694248014236,
+          0.003985722752789701
+        ],
+        [
+          0.013194789022735728,
+          0.01315607541985344,
+          -0.0016180318379124025,
+          -0.7576673290782595,
+          0.521212923378185,
+          0.2091205910853617,
+          0.3319579529552727
+        ],
+        [
+          0.022121597522204398,
+          -0.0027115434963578683,
+          -0.00022174654880358278,
+          -0.2436132713869919,
+          -0.033180382915452195,
+          -0.9636287424377414,
+          0.10234508402932484
+        ],
+        [
+          0.00047156201167154,
+          0.0006536435037532631,
+          -0.0005516854028214655,
+          -0.46501475134441755,
+          -0.8523925738381858,
+          0.16527516207532356,
+          0.17283329517553572
+        ],
+        [
+          -7.004695118529605e-06,
+          -3.56342734422205e-05,
+          -0.0001163629208429506,
+          0.3873181771514174,
+          -0.024270848995792585,
+          0.0008025379776316754,
+          0.9216262239165749
+        ]
+      ],
+      "null_scaled_directions": [],
+      "observable_projector": [
+        [
+          0.9999999999999997,
+          -1.14025351423816e-16,
+          -4.320818751689499e-17,
+          5.0006463234678475e-19,
+          2.916597960373326e-18,
+          1.956759946805192e-18,
+          2.242604211553491e-18
+        ],
+        [
+          -1.14025351423816e-16,
+          0.9999999999999997,
+          1.4628442531766618e-16,
+          -1.2543187426648812e-17,
+          1.0179922624974082e-17,
+          1.054649434211405e-17,
+          6.0211831343755024e-18
+        ],
+        [
+          -4.320818751689499e-17,
+          1.4628442531766618e-16,
+          0.9999999999999988,
+          -2.2161118916416295e-17,
+          1.5624608653172067e-17,
+          1.495032267028692e-18,
+          9.729912795055826e-18
+        ],
+        [
+          5.0006463234678475e-19,
+          -1.2543187426648812e-17,
+          -2.2161118916416295e-17,
+          0.9999999999999993,
+          4.2149447903925316e-16,
+          -2.511460054056945e-16,
+          1.4467891289507393e-16
+        ],
+        [
+          2.916597960373326e-18,
+          1.0179922624974082e-17,
+          1.5624608653172067e-17,
+          4.2149447903925316e-16,
+          1.0000000000000002,
+          -1.7773870484921316e-17,
+          -7.573285180774755e-17
+        ],
+        [
+          1.956759946805192e-18,
+          1.054649434211405e-17,
+          1.495032267028692e-18,
+          -2.511460054056945e-16,
+          -1.7773870484921316e-17,
+          0.9999999999999999,
+          8.417118531122599e-17
+        ],
+        [
+          2.242604211553491e-18,
+          6.0211831343755024e-18,
+          9.729912795055826e-18,
+          1.4467891289507393e-16,
+          -7.573285180774755e-17,
+          8.417118531122599e-17,
+          1.0
+        ]
+      ],
+      "individual_identifiability": [
+        0.9999999999999996,
+        0.9999999999999997,
+        0.9999999999999988,
+        0.9999999999999996,
+        1.0000000000000002,
+        0.9999999999999999,
+        1.0
+      ],
+      "selected_indices": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        4,
+        6
+      ],
+      "conditional_selected_parameters": [
+        "A_scale",
+        "B_scale",
+        "C_scale",
+        "V_surface_scale",
+        "rho_scale",
+        "F_scale",
+        "V33_MHz"
+      ],
+      "conditional_fixed_parameters": []
+    },
+    "rank_gain_from_predicates": 3,
+    "information_sources": [
+      {
+        "name": "A_scale",
+        "experimental_score": 0.9995104125032686,
+        "augmented_score": 0.9999999999999996,
+        "status": "predicate-supported"
+      },
+      {
+        "name": "B_scale",
+        "experimental_score": 0.9999922190122348,
+        "augmented_score": 0.9999999999999997,
+        "status": "predicate-supported"
+      },
+      {
+        "name": "C_scale",
+        "experimental_score": 0.9999996329313552,
+        "augmented_score": 0.9999999999999988,
+        "status": "predicate-supported"
+      },
+      {
+        "name": "V_surface_scale",
+        "experimental_score": 0.5743984846843201,
+        "augmented_score": 0.9999999999999996,
+        "status": "predicate-supported"
+      },
+      {
+        "name": "F_scale",
+        "experimental_score": 0.27173688814412034,
+        "augmented_score": 1.0000000000000002,
+        "status": "predicate-supported"
+      },
+      {
+        "name": "rho_scale",
+        "experimental_score": 0.04410312348162676,
+        "augmented_score": 0.9999999999999999,
+        "status": "predicate-supported"
+      },
+      {
+        "name": "V33_MHz",
+        "experimental_score": 0.11025923924307193,
+        "augmented_score": 1.0,
+        "status": "predicate-supported"
+      }
+    ],
+    "scope": "local identifiability; representative columns require fixed complementary values; nonlinear refit and independent prediction remain necessary"
+  },
+  "selection_policy": "local experimental sensitivity >= 1 whitened unit for one QM sigma; all omitted constants explicitly fixed",
+  "scope": "Superseded audit: derivative reference and incomplete response space corrected before accepting this comparison.",
+  "full": {
+    "metrics": {
+      "training": {
+        "count": 35,
+        "rms_MHz": 1219.7289120157304
+      },
+      "validation": {
+        "count": 9,
+        "rms_MHz": 1458.9223574635926
+      }
+    },
+    "wall_seconds": 26.460971042048186,
+    "result": {
+      "schema": "matrix.lock.global_lam_spectral_fit_result.v1",
+      "success": true,
+      "message": "Statistical convergence reached.",
+      "status": "converged",
+      "metrics": {
+        "system_count": 1,
+        "observation_count": 44,
+        "training_count": 35,
+        "validation_count": 9,
+        "rms_residual_MHz": 1272.3184069768415,
+        "training_rms_residual_MHz": 1219.7289120157304
+      },
+      "local_parameters": [
+        {
+          "system": "acetone",
+          "path": "R.0.0.scale",
+          "value": 0.9955696375126224
+        },
+        {
+          "system": "acetone",
+          "path": "R.1.1.scale",
+          "value": 0.985319623890899
+        },
+        {
+          "system": "acetone",
+          "path": "R.2.2.scale",
+          "value": 0.9950888467730545
+        },
+        {
+          "system": "acetone",
+          "path": "potential.scale",
+          "value": 0.6
+        },
+        {
+          "system": "acetone",
+          "path": "F.scale",
+          "value": 1.25
+        },
+        {
+          "system": "acetone",
+          "path": "rho.scale",
+          "value": 0.5
+        },
+        {
+          "system": "acetone",
+          "path": "potential.fourier.cos,cos.3,3",
+          "value": -14326.270820294758
+        }
+      ],
+      "local_parameter_covariance": [
+        [
+          1.4195816196628775e-06,
+          1.530461682971543e-06,
+          2.4429218595601773e-06,
+          -1.2396235713910634e-05,
+          -7.805376918468026e-06,
+          -1.926836428100838e-05,
+          24.775299014341815
+        ],
+        [
+          1.530461682971543e-06,
+          1.9426931846844436e-06,
+          2.9276612413016787e-06,
+          -3.2557711913360667e-06,
+          -3.2293164174196653e-06,
+          9.632358965171586e-07,
+          4.372705190112842
+        ],
+        [
+          2.4429218595601773e-06,
+          2.9276612413016787e-06,
+          5.174593181339397e-06,
+          1.4163731062784845e-07,
+          1.2187263258382288e-08,
+          -4.5391414632336576e-07,
+          0.9104225870158977
+        ],
+        [
+          -1.2396235713910634e-05,
+          -3.2557711913360667e-06,
+          1.4163731062784845e-07,
+          0.010536289815192251,
+          0.0043238900418913675,
+          0.0014571322872330974,
+          12168.563836751424
+        ],
+        [
+          -7.805376918468026e-06,
+          -3.2293164174196653e-06,
+          1.2187263258382288e-08,
+          0.0043238900418913675,
+          0.004259531051159307,
+          -0.0004590823687648488,
+          -5541.370712493918
+        ],
+        [
+          -1.926836428100838e-05,
+          9.632358965171586e-07,
+          -4.5391414632336576e-07,
+          0.0014571322872330974,
+          -0.0004590823687648488,
+          0.0073544811074653564,
+          -3815.271607912153
+        ],
+        [
+          24.775299014341815,
+          4.372705190112842,
+          0.9104225870158977,
+          12168.563836751424,
+          -5541.370712493918,
+          -3815.271607912153,
+          74312219272.86061
+        ]
+      ],
+      "covariance_note": "Absolute Gaussian covariance from scaled Jacobian SVD; no chi-square rescaling. Rank deficiency must be inspected.",
+      "variables": [
+        {
+          "name": "A_scale",
+          "value": 0.9955696375126224,
+          "targets": [
+            {
+              "system": "acetone",
+              "path": "R.0.0.scale"
+            }
+          ]
+        },
+        {
+          "name": "B_scale",
+          "value": 0.985319623890899,
+          "targets": [
+            {
+              "system": "acetone",
+              "path": "R.1.1.scale"
+            }
+          ]
+        },
+        {
+          "name": "C_scale",
+          "value": 0.9950888467730545,
+          "targets": [
+            {
+              "system": "acetone",
+              "path": "R.2.2.scale"
+            }
+          ]
+        },
+        {
+          "name": "V_surface_scale",
+          "value": 0.6,
+          "targets": [
+            {
+              "system": "acetone",
+              "path": "potential.scale"
+            }
+          ]
+        },
+        {
+          "name": "F_scale",
+          "value": 1.25,
+          "targets": [
+            {
+              "system": "acetone",
+              "path": "F.scale"
+            }
+          ]
+        },
+        {
+          "name": "rho_scale",
+          "value": 0.5,
+          "targets": [
+            {
+              "system": "acetone",
+              "path": "rho.scale"
+            }
+          ]
+        },
+        {
+          "name": "V33_MHz",
+          "value": -14326.270820294758,
+          "targets": [
+            {
+              "system": "acetone",
+              "path": "potential.fourier.cos,cos.3,3"
+            }
+          ]
+        }
+      ],
+      "covariance": [
+        [
+          1.4195816196628775e-06,
+          1.530461682971543e-06,
+          2.4429218595601773e-06,
+          -1.2396235713910634e-05,
+          -7.805376918468026e-06,
+          -1.926836428100838e-05,
+          24.775299014341815
+        ],
+        [
+          1.530461682971543e-06,
+          1.9426931846844436e-06,
+          2.9276612413016787e-06,
+          -3.2557711913360667e-06,
+          -3.2293164174196653e-06,
+          9.632358965171586e-07,
+          4.372705190112842
+        ],
+        [
+          2.4429218595601773e-06,
+          2.9276612413016787e-06,
+          5.174593181339397e-06,
+          1.4163731062784845e-07,
+          1.2187263258382288e-08,
+          -4.5391414632336576e-07,
+          0.9104225870158977
+        ],
+        [
+          -1.2396235713910634e-05,
+          -3.2557711913360667e-06,
+          1.4163731062784845e-07,
+          0.010536289815192251,
+          0.0043238900418913675,
+          0.0014571322872330974,
+          12168.563836751424
+        ],
+        [
+          -7.805376918468026e-06,
+          -3.2293164174196653e-06,
+          1.2187263258382288e-08,
+          0.0043238900418913675,
+          0.004259531051159307,
+          -0.0004590823687648488,
+          -5541.370712493918
+        ],
+        [
+          -1.926836428100838e-05,
+          9.632358965171586e-07,
+          -4.5391414632336576e-07,
+          0.0014571322872330974,
+          -0.0004590823687648488,
+          0.0073544811074653564,
+          -3815.271607912153
+        ],
+        [
+          24.775299014341815,
+          4.372705190112842,
+          0.9104225870158977,
+          12168.563836751424,
+          -5541.370712493918,
+          -3815.271607912153,
+          74312219272.86061
+        ]
+      ],
+      "rank": 7,
+      "singular_values": [
+        33.62409606142169,
+        20.02856537105732,
+        9.406736205064542,
+        3.5082735809051298,
+        0.5615845095744999,
+        0.3692260663837622,
+        0.3370286702454927
+      ],
+      "convergence": {
+        "criterion": "bounded_whitened_gauss_newton",
+        "classification": "converged",
+        "converged": true,
+        "joint_tolerance": 0.1,
+        "line_tolerance_sigma": 0.01,
+        "joint_correction_norm": 0.012564283434584204,
+        "maximum_data_correction_sigma": 0.007336271845112425,
+        "predicted_chi_square_reduction": 0.0001578612191224238,
+        "rank": 7,
+        "parameter_count": 7,
+        "data_count": 35,
+        "augmented_row_count": 42,
+        "bounds_applied": true,
+        "linear_solver_success": true,
+        "parameter_step": [
+          -2.763720394593162e-06,
+          7.840743171699906e-07,
+          -3.582219869926925e-07,
+          0.0,
+          0.0,
+          0.0,
+          260.1788741898897
+        ],
+        "column_norms": [
+          2851.4933672192565,
+          2386.9403566494975,
+          1262.6050420848862,
+          125.03857239937093,
+          181.81896677134108,
+          57.613641504792575,
+          3.6985061602311386e-05
+        ],
+        "singular_values_equilibrated": [
+          2.000174495234751,
+          1.2530887787906817,
+          1.1629298222688256,
+          0.18887785909242494,
+          0.17371777880394798,
+          0.08294598445828244,
+          0.06270550927478885
+        ],
+        "scope": "local linearized stationarity, not model adequacy or a global minimum"
+      },
+      "chi_square": 5235.36336127016,
+      "data_chi_square": 5207.085165824772,
+      "comparisons": [
+        {
+          "label": "ERHAM-source-line-40",
+          "role": "training",
+          "frequency_MHz": 11074.3,
+          "calculated_MHz": 11148.55818868801,
+          "calculated_minus_observed_MHz": 74.2581886880107,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-41",
+          "role": "training",
+          "frequency_MHz": 11350.945,
+          "calculated_MHz": 11019.644548645709,
+          "calculated_minus_observed_MHz": -331.300451354291,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-44",
+          "role": "validation",
+          "frequency_MHz": 20075.677,
+          "calculated_MHz": 20197.583913289942,
+          "calculated_minus_observed_MHz": 121.90691328994217,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-50",
+          "role": "training",
+          "frequency_MHz": 8634.109,
+          "calculated_MHz": 7815.2981126261875,
+          "calculated_minus_observed_MHz": -818.8108873738129,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-53",
+          "role": "training",
+          "frequency_MHz": 10519.842,
+          "calculated_MHz": 10674.441341964528,
+          "calculated_minus_observed_MHz": 154.5993419645274,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-54",
+          "role": "training",
+          "frequency_MHz": 11197.986,
+          "calculated_MHz": 11019.537127431482,
+          "calculated_minus_observed_MHz": -178.4488725685187,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-57",
+          "role": "training",
+          "frequency_MHz": 18416.495,
+          "calculated_MHz": 18357.089999473654,
+          "calculated_minus_observed_MHz": -59.40500052634525,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-58",
+          "role": "validation",
+          "frequency_MHz": 18680.503,
+          "calculated_MHz": 18040.464207780547,
+          "calculated_minus_observed_MHz": -640.0387922194532,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-59",
+          "role": "training",
+          "frequency_MHz": 18452.114,
+          "calculated_MHz": 18428.937045517378,
+          "calculated_minus_observed_MHz": -23.17695448262384,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-61",
+          "role": "training",
+          "frequency_MHz": 10569.495,
+          "calculated_MHz": 11441.170908810105,
+          "calculated_minus_observed_MHz": 871.6759088101044,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-62",
+          "role": "training",
+          "frequency_MHz": 13410.202,
+          "calculated_MHz": 11265.987261443399,
+          "calculated_minus_observed_MHz": -2144.2147385566004,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-65",
+          "role": "training",
+          "frequency_MHz": 11174.536,
+          "calculated_MHz": 11634.192420830019,
+          "calculated_minus_observed_MHz": 459.65642083001876,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-66",
+          "role": "validation",
+          "frequency_MHz": 12683.072,
+          "calculated_MHz": 12296.06407001568,
+          "calculated_minus_observed_MHz": -387.00792998432007,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-67",
+          "role": "training",
+          "frequency_MHz": 12692.409,
+          "calculated_MHz": 12630.10899641458,
+          "calculated_minus_observed_MHz": -62.3000035854202,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-69",
+          "role": "training",
+          "frequency_MHz": 16725.986,
+          "calculated_MHz": 16668.903544541914,
+          "calculated_minus_observed_MHz": -57.08245545808677,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-70",
+          "role": "training",
+          "frequency_MHz": 17274.701,
+          "calculated_MHz": 16845.059193796944,
+          "calculated_minus_observed_MHz": -429.64180620305706,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-71",
+          "role": "training",
+          "frequency_MHz": 17268.779,
+          "calculated_MHz": 17045.994093925692,
+          "calculated_minus_observed_MHz": -222.7849060743065,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-77",
+          "role": "validation",
+          "frequency_MHz": 13544.624,
+          "calculated_MHz": 14558.386823149864,
+          "calculated_minus_observed_MHz": 1013.7628231498638,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-78",
+          "role": "training",
+          "frequency_MHz": 16334.871,
+          "calculated_MHz": 14833.686777789146,
+          "calculated_minus_observed_MHz": -1501.1842222108535,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-79",
+          "role": "training",
+          "frequency_MHz": 15356.723,
+          "calculated_MHz": 16411.418809363153,
+          "calculated_minus_observed_MHz": 1054.6958093631529,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-81",
+          "role": "training",
+          "frequency_MHz": 15959.823,
+          "calculated_MHz": 16220.372156837955,
+          "calculated_minus_observed_MHz": 260.5491568379548,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-82",
+          "role": "training",
+          "frequency_MHz": 17210.688,
+          "calculated_MHz": 17007.62947772816,
+          "calculated_minus_observed_MHz": -203.05852227184005,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-90",
+          "role": "validation",
+          "frequency_MHz": 16182.672,
+          "calculated_MHz": 18436.017164394725,
+          "calculated_minus_observed_MHz": 2253.3451643947246,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-93",
+          "role": "training",
+          "frequency_MHz": 15318.8,
+          "calculated_MHz": 15819.420328439679,
+          "calculated_minus_observed_MHz": 500.6203284396797,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-94",
+          "role": "training",
+          "frequency_MHz": 14632.813,
+          "calculated_MHz": 15680.54224452842,
+          "calculated_minus_observed_MHz": 1047.7292445284202,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-97",
+          "role": "training",
+          "frequency_MHz": 14926.78,
+          "calculated_MHz": 15086.674184595235,
+          "calculated_minus_observed_MHz": 159.89418459523404,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-98",
+          "role": "training",
+          "frequency_MHz": 14714.567,
+          "calculated_MHz": 14995.484013331588,
+          "calculated_minus_observed_MHz": 280.91701333158926,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-101",
+          "role": "validation",
+          "frequency_MHz": 21865.461,
+          "calculated_MHz": 23822.345230601262,
+          "calculated_minus_observed_MHz": 1956.884230601263,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-102",
+          "role": "training",
+          "frequency_MHz": 25781.393,
+          "calculated_MHz": 22599.912047237158,
+          "calculated_minus_observed_MHz": -3181.480952762842,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-104",
+          "role": "training",
+          "frequency_MHz": 17862.463,
+          "calculated_MHz": 19606.406795981806,
+          "calculated_minus_observed_MHz": 1743.943795981806,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-105",
+          "role": "training",
+          "frequency_MHz": 21985.442,
+          "calculated_MHz": 18961.674061321188,
+          "calculated_minus_observed_MHz": -3023.7679386788113,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-117",
+          "role": "training",
+          "frequency_MHz": 25551.005,
+          "calculated_MHz": 27138.114607436582,
+          "calculated_minus_observed_MHz": 1587.1096074365814,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-118",
+          "role": "validation",
+          "frequency_MHz": 23574.478,
+          "calculated_MHz": 26451.4779502647,
+          "calculated_minus_observed_MHz": 2876.9999502647006,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-122",
+          "role": "training",
+          "frequency_MHz": 24955.445,
+          "calculated_MHz": 28078.819868224207,
+          "calculated_minus_observed_MHz": 3123.3748682242076,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-124",
+          "role": "training",
+          "frequency_MHz": 23024.281,
+          "calculated_MHz": 25172.313261142466,
+          "calculated_minus_observed_MHz": 2148.032261142467,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-142",
+          "role": "training",
+          "frequency_MHz": 28518.48,
+          "calculated_MHz": 27818.000302695204,
+          "calculated_minus_observed_MHz": -700.479697304796,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-146",
+          "role": "training",
+          "frequency_MHz": 30145.6,
+          "calculated_MHz": 30025.10783419246,
+          "calculated_minus_observed_MHz": -120.49216580754,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-147",
+          "role": "validation",
+          "frequency_MHz": 30300.47,
+          "calculated_MHz": 30638.494569777045,
+          "calculated_minus_observed_MHz": 338.02456977704423,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-159",
+          "role": "training",
+          "frequency_MHz": 33582.04,
+          "calculated_MHz": 33424.180489029735,
+          "calculated_minus_observed_MHz": -157.85951097026555,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-160",
+          "role": "training",
+          "frequency_MHz": 34050.8,
+          "calculated_MHz": 34067.65873877518,
+          "calculated_minus_observed_MHz": 16.85873877517588,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-172",
+          "role": "training",
+          "frequency_MHz": 38011.48,
+          "calculated_MHz": 37413.61313445866,
+          "calculated_minus_observed_MHz": -597.8668655413421,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-176",
+          "role": "training",
+          "frequency_MHz": 38437.89,
+          "calculated_MHz": 38006.91207075957,
+          "calculated_minus_observed_MHz": -430.97792924042733,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-178",
+          "role": "validation",
+          "frequency_MHz": 38631.95,
+          "calculated_MHz": 38126.24335582182,
+          "calculated_minus_observed_MHz": -505.706644178179,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-179",
+          "role": "training",
+          "frequency_MHz": 38723.7,
+          "calculated_MHz": 38255.77668198338,
+          "calculated_minus_observed_MHz": -467.9233180166193,
+          "component_weights": [
+            1.0
+          ]
+        }
+      ],
+      "optimizer_state": {
+        "values": [
+          0.9955696375126224,
+          0.985319623890899,
+          0.9950888467730545,
+          0.6,
+          1.25,
+          0.5,
+          -14326.270820294758
+        ],
+        "scales": [
+          0.01,
+          0.01,
+          0.01,
+          0.05,
+          0.03,
+          0.05,
+          100000.0
+        ],
+        "trust_radius": 12.79999999994009,
+        "damping": 0.0
+      },
+      "systems": [
+        "acetone"
+      ],
+      "tracking": {
+        "acetone": "overlap"
+      },
+      "component_models": {
+        "acetone": [
+          {
+            "lower": {
+              "J": 2,
+              "reference_index": 0
+            },
+            "upper": {
+              "J": 2,
+              "reference_index": 2
+            }
+          },
+          {
+            "lower": {
+              "J": 2,
+              "reference_index": 27
+            },
+            "upper": {
+              "J": 2,
+              "reference_index": 33
+            }
+          },
+          {
+            "lower": {
+              "J": 3,
+              "reference_index": 0
+            },
+            "upper": {
+              "J": 3,
+              "reference_index": 2
+            }
+          },
+          {
+            "lower": {
+              "J": 2,
+              "reference_index": 33
+            },
+            "upper": {
+              "J": 2,
+              "reference_index": 41
+            }
+          },
+          {
+            "lower": {
+              "J": 3,
+              "reference_index": 2
+            },
+            "upper": {
+              "J": 3,
+              "reference_index": 12
+            }
+          },
+          {
+            "lower": {
+              "J": 3,
+              "reference_index": 43
+            },
+            "upper": {
+              "J": 3,
+              "reference_index": 51
+            }
+          },
+          {
+            "lower": {
+              "J": 4,
+              "reference_index": 2
+            },
+            "upper": {
+              "J": 4,
+              "reference_index": 12
+            }
+          },
+          {
+            "lower": {
+              "J": 4,
+              "reference_index": 41
+            },
+            "upper": {
+              "J": 4,
+              "reference_index": 57
+            }
+          },
+          {
+            "lower": {
+              "J": 4,
+              "reference_index": 15
+            },
+            "upper": {
+              "J": 4,
+              "reference_index": 33
+            }
+          },
+          {
+            "lower": {
+              "J": 3,
+              "reference_index": 12
+            },
+            "upper": {
+              "J": 3,
+              "reference_index": 14
+            }
+          },
+          {
+            "lower": {
+              "J": 3,
+              "reference_index": 51
+            },
+            "upper": {
+              "J": 3,
+              "reference_index": 59
+            }
+          },
+          {
+            "lower": {
+              "J": 4,
+              "reference_index": 12
+            },
+            "upper": {
+              "J": 4,
+              "reference_index": 14
+            }
+          },
+          {
+            "lower": {
+              "J": 4,
+              "reference_index": 57
+            },
+            "upper": {
+              "J": 4,
+              "reference_index": 69
+            }
+          },
+          {
+            "lower": {
+              "J": 4,
+              "reference_index": 33
+            },
+            "upper": {
+              "J": 4,
+              "reference_index": 49
+            }
+          },
+          {
+            "lower": {
+              "J": 5,
+              "reference_index": 20
+            },
+            "upper": {
+              "J": 5,
+              "reference_index": 30
+            }
+          },
+          {
+            "lower": {
+              "J": 5,
+              "reference_index": 59
+            },
+            "upper": {
+              "J": 5,
+              "reference_index": 71
+            }
+          },
+          {
+            "lower": {
+              "J": 5,
+              "reference_index": 32
+            },
+            "upper": {
+              "J": 5,
+              "reference_index": 49
+            }
+          },
+          {
+            "lower": {
+              "J": 5,
+              "reference_index": 30
+            },
+            "upper": {
+              "J": 5,
+              "reference_index": 36
+            }
+          },
+          {
+            "lower": {
+              "J": 5,
+              "reference_index": 71
+            },
+            "upper": {
+              "J": 5,
+              "reference_index": 87
+            }
+          },
+          {
+            "lower": {
+              "J": 5,
+              "reference_index": 49
+            },
+            "upper": {
+              "J": 5,
+              "reference_index": 67
+            }
+          },
+          {
+            "lower": {
+              "J": 6,
+              "reference_index": 38
+            },
+            "upper": {
+              "J": 6,
+              "reference_index": 48
+            }
+          },
+          {
+            "lower": {
+              "J": 6,
+              "reference_index": 71
+            },
+            "upper": {
+              "J": 6,
+              "reference_index": 89
+            }
+          },
+          {
+            "lower": {
+              "J": 3,
+              "reference_index": 49
+            },
+            "upper": {
+              "J": 3,
+              "reference_index": 57
+            }
+          },
+          {
+            "lower": {
+              "J": 2,
+              "reference_index": 1
+            },
+            "upper": {
+              "J": 2,
+              "reference_index": 3
+            }
+          },
+          {
+            "lower": {
+              "J": 2,
+              "reference_index": 31
+            },
+            "upper": {
+              "J": 2,
+              "reference_index": 39
+            }
+          },
+          {
+            "lower": {
+              "J": 0,
+              "reference_index": 0
+            },
+            "upper": {
+              "J": 1,
+              "reference_index": 1
+            }
+          },
+          {
+            "lower": {
+              "J": 0,
+              "reference_index": 6
+            },
+            "upper": {
+              "J": 1,
+              "reference_index": 21
+            }
+          },
+          {
+            "lower": {
+              "J": 5,
+              "reference_index": 36
+            },
+            "upper": {
+              "J": 5,
+              "reference_index": 54
+            }
+          },
+          {
+            "lower": {
+              "J": 5,
+              "reference_index": 87
+            },
+            "upper": {
+              "J": 5,
+              "reference_index": 95
+            }
+          },
+          {
+            "lower": {
+              "J": 6,
+              "reference_index": 48
+            },
+            "upper": {
+              "J": 6,
+              "reference_index": 66
+            }
+          },
+          {
+            "lower": {
+              "J": 6,
+              "reference_index": 89
+            },
+            "upper": {
+              "J": 6,
+              "reference_index": 101
+            }
+          },
+          {
+            "lower": {
+              "J": 5,
+              "reference_index": 31
+            },
+            "upper": {
+              "J": 5,
+              "reference_index": 53
+            }
+          },
+          {
+            "lower": {
+              "J": 5,
+              "reference_index": 81
+            },
+            "upper": {
+              "J": 5,
+              "reference_index": 93
+            }
+          },
+          {
+            "lower": {
+              "J": 6,
+              "reference_index": 81
+            },
+            "upper": {
+              "J": 6,
+              "reference_index": 99
+            }
+          },
+          {
+            "lower": {
+              "J": 6,
+              "reference_index": 65
+            },
+            "upper": {
+              "J": 6,
+              "reference_index": 76
+            }
+          },
+          {
+            "lower": {
+              "J": 5,
+              "reference_index": 45
+            },
+            "upper": {
+              "J": 5,
+              "reference_index": 59
+            }
+          },
+          {
+            "lower": {
+              "J": 5,
+              "reference_index": 47
+            },
+            "upper": {
+              "J": 5,
+              "reference_index": 65
+            }
+          },
+          {
+            "lower": {
+              "J": 6,
+              "reference_index": 60
+            },
+            "upper": {
+              "J": 6,
+              "reference_index": 81
+            }
+          },
+          {
+            "lower": {
+              "J": 2,
+              "reference_index": 31
+            },
+            "upper": {
+              "J": 3,
+              "reference_index": 27
+            }
+          },
+          {
+            "lower": {
+              "J": 2,
+              "reference_index": 27
+            },
+            "upper": {
+              "J": 3,
+              "reference_index": 29
+            }
+          },
+          {
+            "lower": {
+              "J": 6,
+              "reference_index": 34
+            },
+            "upper": {
+              "J": 6,
+              "reference_index": 53
+            }
+          },
+          {
+            "lower": {
+              "J": 6,
+              "reference_index": 36
+            },
+            "upper": {
+              "J": 6,
+              "reference_index": 60
+            }
+          },
+          {
+            "lower": {
+              "J": 5,
+              "reference_index": 16
+            },
+            "upper": {
+              "J": 5,
+              "reference_index": 45
+            }
+          },
+          {
+            "lower": {
+              "J": 5,
+              "reference_index": 18
+            },
+            "upper": {
+              "J": 5,
+              "reference_index": 47
+            }
+          }
+        ]
+      },
+      "response_diagnostics": {
+        "acetone": {
+          "cache_hits": 0,
+          "warm_bytes": 0,
+          "counters": {
+            "solves": 0,
+            "iterations": 0,
+            "matvecs": 0,
+            "warm_starts": 0
+          }
+        }
+      },
+      "parallelism": {
+        "schema": "matrix.lock.lam_fit_resource_plan.v1",
+        "cpu_budget": 1,
+        "memory_budget_bytes": 2147483648,
+        "dataset_workers": 1,
+        "workers_per_system": 1,
+        "blas_threads": 1,
+        "systems": [
+          {
+            "system": "acetone",
+            "estimated_working_bytes": 13271040,
+            "relative_cost": 221755968
+          }
+        ],
+        "deterministic_schedule": [
+          "acetone"
+        ]
+      },
+      "rotational_observables": null,
+      "manifold_observables": [],
+      "mass_treatment": "explicit system-specific surfaces; shared affine physical targets"
+    },
+    "request": {
+      "schema": "matrix.lock.global_lam_spectral_fit.v1",
+      "datasets": [
+        {
+          "system": "acetone",
+          "request": {
+            "schema": "matrix.lock.lam_spectral_fit.v1",
+            "lam_states": 36,
+            "variables": [
+              {
+                "name": "A_scale",
+                "path": "R.0.0.scale",
+                "initial": 0.9930925287548346,
+                "scale": 0.01,
+                "prior": {
+                  "value": 1.0,
+                  "sigma": 0.03
+                },
+                "lower": 0.85,
+                "upper": 1.15
+              },
+              {
+                "name": "B_scale",
+                "path": "R.1.1.scale",
+                "initial": 0.9923764988745987,
+                "scale": 0.01,
+                "prior": {
+                  "value": 1.0,
+                  "sigma": 0.03
+                },
+                "lower": 0.85,
+                "upper": 1.15
+              },
+              {
+                "name": "C_scale",
+                "path": "R.2.2.scale",
+                "initial": 0.9958457033615278,
+                "scale": 0.01,
+                "prior": {
+                  "value": 1.0,
+                  "sigma": 0.03
+                },
+                "lower": 0.85,
+                "upper": 1.15
+              },
+              {
+                "name": "V_surface_scale",
+                "path": "potential.scale",
+                "initial": 0.9515905240067126,
+                "scale": 0.05,
+                "prior": {
+                  "value": 1.0,
+                  "sigma": 0.15
+                },
+                "lower": 0.6,
+                "upper": 1.4
+              },
+              {
+                "name": "F_scale",
+                "path": "F.scale",
+                "initial": 1.0195293334016942,
+                "scale": 0.03,
+                "prior": {
+                  "value": 1.0,
+                  "sigma": 0.08
+                },
+                "lower": 0.75,
+                "upper": 1.25
+              },
+              {
+                "name": "rho_scale",
+                "path": "rho.scale",
+                "initial": 0.9792563551851756,
+                "scale": 0.05,
+                "prior": {
+                  "value": 1.0,
+                  "sigma": 0.15
+                },
+                "lower": 0.5,
+                "upper": 1.5
+              },
+              {
+                "name": "V33_MHz",
+                "path": "potential.fourier.cos,cos.3,3",
+                "initial": 49379.92535343237,
+                "scale": 100000.0,
+                "prior": {
+                  "value": 0.0,
+                  "sigma": 300000.0
+                },
+                "lower": -900000.0,
+                "upper": 900000.0
+              }
+            ],
+            "observations": [
+              {
+                "label": "ERHAM-source-line-40",
+                "frequency_MHz": 11074.3,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 2,
+                  "reference_index": 0,
+                  "state_id": "00:J2:rank1"
+                },
+                "upper": {
+                  "J": 2,
+                  "reference_index": 18,
+                  "state_id": "00:J2:rank3"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-41",
+                "frequency_MHz": 11350.945,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 2,
+                  "reference_index": 12,
+                  "state_id": "01:J2:rank1"
+                },
+                "upper": {
+                  "J": 2,
+                  "reference_index": 25,
+                  "state_id": "01:J2:rank3"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-44",
+                "frequency_MHz": 20075.677,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 3,
+                  "reference_index": 0,
+                  "state_id": "00:J3:rank1"
+                },
+                "upper": {
+                  "J": 3,
+                  "reference_index": 18,
+                  "state_id": "00:J3:rank3"
+                },
+                "role": "validation"
+              },
+              {
+                "label": "ERHAM-source-line-50",
+                "frequency_MHz": 8634.109,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 2,
+                  "reference_index": 25,
+                  "state_id": "01:J2:rank3"
+                },
+                "upper": {
+                  "J": 2,
+                  "reference_index": 41,
+                  "state_id": "01:J2:rank5"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-53",
+                "frequency_MHz": 10519.842,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 3,
+                  "reference_index": 18,
+                  "state_id": "00:J3:rank3"
+                },
+                "upper": {
+                  "J": 3,
+                  "reference_index": 36,
+                  "state_id": "00:J3:rank5"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-54",
+                "frequency_MHz": 11197.986,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 3,
+                  "reference_index": 28,
+                  "state_id": "01:J3:rank3"
+                },
+                "upper": {
+                  "J": 3,
+                  "reference_index": 41,
+                  "state_id": "01:J3:rank5"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-57",
+                "frequency_MHz": 18416.495,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 4,
+                  "reference_index": 18,
+                  "state_id": "00:J4:rank3"
+                },
+                "upper": {
+                  "J": 4,
+                  "reference_index": 36,
+                  "state_id": "00:J4:rank5"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-58",
+                "frequency_MHz": 18680.503,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 4,
+                  "reference_index": 28,
+                  "state_id": "01:J4:rank3"
+                },
+                "upper": {
+                  "J": 4,
+                  "reference_index": 42,
+                  "state_id": "01:J4:rank5"
+                },
+                "role": "validation"
+              },
+              {
+                "label": "ERHAM-source-line-59",
+                "frequency_MHz": 18452.114,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 4,
+                  "reference_index": 20,
+                  "state_id": "11:J4:rank3"
+                },
+                "upper": {
+                  "J": 4,
+                  "reference_index": 37,
+                  "state_id": "11:J4:rank5"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-61",
+                "frequency_MHz": 10569.495,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 3,
+                  "reference_index": 36,
+                  "state_id": "00:J3:rank5"
+                },
+                "upper": {
+                  "J": 3,
+                  "reference_index": 46,
+                  "state_id": "00:J3:rank7"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-62",
+                "frequency_MHz": 13410.202,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 3,
+                  "reference_index": 41,
+                  "state_id": "01:J3:rank5"
+                },
+                "upper": {
+                  "J": 3,
+                  "reference_index": 59,
+                  "state_id": "01:J3:rank7"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-65",
+                "frequency_MHz": 11174.536,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 4,
+                  "reference_index": 36,
+                  "state_id": "00:J4:rank5"
+                },
+                "upper": {
+                  "J": 4,
+                  "reference_index": 50,
+                  "state_id": "00:J4:rank7"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-66",
+                "frequency_MHz": 12683.072,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 4,
+                  "reference_index": 42,
+                  "state_id": "01:J4:rank5"
+                },
+                "upper": {
+                  "J": 4,
+                  "reference_index": 59,
+                  "state_id": "01:J4:rank7"
+                },
+                "role": "validation"
+              },
+              {
+                "label": "ERHAM-source-line-67",
+                "frequency_MHz": 12692.409,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 4,
+                  "reference_index": 37,
+                  "state_id": "11:J4:rank5"
+                },
+                "upper": {
+                  "J": 4,
+                  "reference_index": 55,
+                  "state_id": "11:J4:rank7"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-69",
+                "frequency_MHz": 16725.986,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 5,
+                  "reference_index": 36,
+                  "state_id": "00:J5:rank5"
+                },
+                "upper": {
+                  "J": 5,
+                  "reference_index": 54,
+                  "state_id": "00:J5:rank7"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-70",
+                "frequency_MHz": 17274.701,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 5,
+                  "reference_index": 46,
+                  "state_id": "01:J5:rank5"
+                },
+                "upper": {
+                  "J": 5,
+                  "reference_index": 59,
+                  "state_id": "01:J5:rank7"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-71",
+                "frequency_MHz": 17268.779,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 5,
+                  "reference_index": 38,
+                  "state_id": "11:J5:rank5"
+                },
+                "upper": {
+                  "J": 5,
+                  "reference_index": 55,
+                  "state_id": "11:J5:rank7"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-77",
+                "frequency_MHz": 13544.624,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 5,
+                  "reference_index": 54,
+                  "state_id": "00:J5:rank7"
+                },
+                "upper": {
+                  "J": 5,
+                  "reference_index": 68,
+                  "state_id": "00:J5:rank9"
+                },
+                "role": "validation"
+              },
+              {
+                "label": "ERHAM-source-line-78",
+                "frequency_MHz": 16334.871,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 5,
+                  "reference_index": 59,
+                  "state_id": "01:J5:rank7"
+                },
+                "upper": {
+                  "J": 5,
+                  "reference_index": 77,
+                  "state_id": "01:J5:rank9"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-79",
+                "frequency_MHz": 15356.723,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 5,
+                  "reference_index": 55,
+                  "state_id": "11:J5:rank7"
+                },
+                "upper": {
+                  "J": 5,
+                  "reference_index": 73,
+                  "state_id": "11:J5:rank9"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-81",
+                "frequency_MHz": 15959.823,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 6,
+                  "reference_index": 54,
+                  "state_id": "00:J6:rank7"
+                },
+                "upper": {
+                  "J": 6,
+                  "reference_index": 72,
+                  "state_id": "00:J6:rank9"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-82",
+                "frequency_MHz": 17210.688,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 6,
+                  "reference_index": 60,
+                  "state_id": "01:J6:rank7"
+                },
+                "upper": {
+                  "J": 6,
+                  "reference_index": 77,
+                  "state_id": "01:J6:rank9"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-90",
+                "frequency_MHz": 16182.672,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 3,
+                  "reference_index": 34,
+                  "state_id": "01:J3:rank4"
+                },
+                "upper": {
+                  "J": 3,
+                  "reference_index": 57,
+                  "state_id": "01:J3:rank6"
+                },
+                "role": "validation"
+              },
+              {
+                "label": "ERHAM-source-line-93",
+                "frequency_MHz": 15318.8,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 2,
+                  "reference_index": 1,
+                  "state_id": "00:J2:rank2"
+                },
+                "upper": {
+                  "J": 2,
+                  "reference_index": 23,
+                  "state_id": "00:J2:rank4"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-94",
+                "frequency_MHz": 14632.813,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 2,
+                  "reference_index": 16,
+                  "state_id": "01:J2:rank2"
+                },
+                "upper": {
+                  "J": 2,
+                  "reference_index": 39,
+                  "state_id": "01:J2:rank4"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-97",
+                "frequency_MHz": 14926.78,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 0,
+                  "reference_index": 0,
+                  "state_id": "00:J0:rank1"
+                },
+                "upper": {
+                  "J": 1,
+                  "reference_index": 1,
+                  "state_id": "00:J1:rank2"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-98",
+                "frequency_MHz": 14714.567,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 0,
+                  "reference_index": 6,
+                  "state_id": "01:J0:rank1"
+                },
+                "upper": {
+                  "J": 1,
+                  "reference_index": 21,
+                  "state_id": "01:J1:rank2"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-101",
+                "frequency_MHz": 21865.461,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 5,
+                  "reference_index": 68,
+                  "state_id": "00:J5:rank9"
+                },
+                "upper": {
+                  "J": 5,
+                  "reference_index": 82,
+                  "state_id": "00:J5:rank11"
+                },
+                "role": "validation"
+              },
+              {
+                "label": "ERHAM-source-line-102",
+                "frequency_MHz": 25781.393,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 5,
+                  "reference_index": 77,
+                  "state_id": "01:J5:rank9"
+                },
+                "upper": {
+                  "J": 5,
+                  "reference_index": 95,
+                  "state_id": "01:J5:rank11"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-104",
+                "frequency_MHz": 17862.463,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 6,
+                  "reference_index": 72,
+                  "state_id": "00:J6:rank9"
+                },
+                "upper": {
+                  "J": 6,
+                  "reference_index": 82,
+                  "state_id": "00:J6:rank11"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-105",
+                "frequency_MHz": 21985.442,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 6,
+                  "reference_index": 77,
+                  "state_id": "01:J6:rank9"
+                },
+                "upper": {
+                  "J": 6,
+                  "reference_index": 95,
+                  "state_id": "01:J6:rank11"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-117",
+                "frequency_MHz": 25551.005,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 5,
+                  "reference_index": 63,
+                  "state_id": "00:J5:rank8"
+                },
+                "upper": {
+                  "J": 5,
+                  "reference_index": 81,
+                  "state_id": "00:J5:rank10"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-118",
+                "frequency_MHz": 23574.478,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 5,
+                  "reference_index": 71,
+                  "state_id": "01:J5:rank8"
+                },
+                "upper": {
+                  "J": 5,
+                  "reference_index": 93,
+                  "state_id": "01:J5:rank10"
+                },
+                "role": "validation"
+              },
+              {
+                "label": "ERHAM-source-line-122",
+                "frequency_MHz": 24955.445,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 6,
+                  "reference_index": 70,
+                  "state_id": "01:J6:rank8"
+                },
+                "upper": {
+                  "J": 6,
+                  "reference_index": 93,
+                  "state_id": "01:J6:rank10"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-124",
+                "frequency_MHz": 23024.281,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 6,
+                  "reference_index": 67,
+                  "state_id": "12:J6:rank8"
+                },
+                "upper": {
+                  "J": 6,
+                  "reference_index": 86,
+                  "state_id": "12:J6:rank10"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-142",
+                "frequency_MHz": 28518.48,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 5,
+                  "reference_index": 30,
+                  "state_id": "01:J5:rank3"
+                },
+                "upper": {
+                  "J": 5,
+                  "reference_index": 46,
+                  "state_id": "01:J5:rank5"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-146",
+                "frequency_MHz": 30145.6,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 5,
+                  "reference_index": 34,
+                  "state_id": "01:J5:rank4"
+                },
+                "upper": {
+                  "J": 5,
+                  "reference_index": 52,
+                  "state_id": "01:J5:rank6"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-147",
+                "frequency_MHz": 30300.47,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 6,
+                  "reference_index": 52,
+                  "state_id": "01:J6:rank6"
+                },
+                "upper": {
+                  "J": 6,
+                  "reference_index": 70,
+                  "state_id": "01:J6:rank8"
+                },
+                "role": "validation"
+              },
+              {
+                "label": "ERHAM-source-line-159",
+                "frequency_MHz": 33582.04,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 2,
+                  "reference_index": 16,
+                  "state_id": "01:J2:rank2"
+                },
+                "upper": {
+                  "J": 3,
+                  "reference_index": 12,
+                  "state_id": "01:J3:rank1"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-160",
+                "frequency_MHz": 34050.8,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 2,
+                  "reference_index": 12,
+                  "state_id": "01:J2:rank1"
+                },
+                "upper": {
+                  "J": 3,
+                  "reference_index": 16,
+                  "state_id": "01:J3:rank2"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-172",
+                "frequency_MHz": 38011.48,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 6,
+                  "reference_index": 30,
+                  "state_id": "01:J6:rank3"
+                },
+                "upper": {
+                  "J": 6,
+                  "reference_index": 46,
+                  "state_id": "01:J6:rank5"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-176",
+                "frequency_MHz": 38437.89,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 6,
+                  "reference_index": 34,
+                  "state_id": "01:J6:rank4"
+                },
+                "upper": {
+                  "J": 6,
+                  "reference_index": 52,
+                  "state_id": "01:J6:rank6"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-178",
+                "frequency_MHz": 38631.95,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 5,
+                  "reference_index": 14,
+                  "state_id": "01:J5:rank1"
+                },
+                "upper": {
+                  "J": 5,
+                  "reference_index": 30,
+                  "state_id": "01:J5:rank3"
+                },
+                "role": "validation"
+              },
+              {
+                "label": "ERHAM-source-line-179",
+                "frequency_MHz": 38723.7,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 5,
+                  "reference_index": 16,
+                  "state_id": "01:J5:rank2"
+                },
+                "upper": {
+                  "J": 5,
+                  "reference_index": 34,
+                  "state_id": "01:J5:rank4"
+                },
+                "role": "training"
+              }
+            ],
+            "options": {
+              "jacobian_scheme": "analytic",
+              "basis_response_states": 27,
+              "tracking": "overlap",
+              "tracking_subspace_gap_MHz": 1e-06,
+              "loss": "linear",
+              "workers": 1,
+              "diagonalizer_backend": "scipy",
+              "max_nfev": 60
+            }
+          }
+        }
+      ],
+      "variables": [
+        {
+          "name": "A_scale",
+          "initial": 0.9930925287548346,
+          "scale": 0.01,
+          "targets": [
+            {
+              "system": "acetone",
+              "path": "R.0.0.scale"
+            }
+          ]
+        },
+        {
+          "name": "B_scale",
+          "initial": 0.9923764988745987,
+          "scale": 0.01,
+          "targets": [
+            {
+              "system": "acetone",
+              "path": "R.1.1.scale"
+            }
+          ]
+        },
+        {
+          "name": "C_scale",
+          "initial": 0.9958457033615278,
+          "scale": 0.01,
+          "targets": [
+            {
+              "system": "acetone",
+              "path": "R.2.2.scale"
+            }
+          ]
+        },
+        {
+          "name": "V_surface_scale",
+          "initial": 0.9515905240067126,
+          "scale": 0.05,
+          "targets": [
+            {
+              "system": "acetone",
+              "path": "potential.scale"
+            }
+          ]
+        },
+        {
+          "name": "F_scale",
+          "initial": 1.0195293334016942,
+          "scale": 0.03,
+          "targets": [
+            {
+              "system": "acetone",
+              "path": "F.scale"
+            }
+          ]
+        },
+        {
+          "name": "rho_scale",
+          "initial": 0.9792563551851756,
+          "scale": 0.05,
+          "targets": [
+            {
+              "system": "acetone",
+              "path": "rho.scale"
+            }
+          ]
+        },
+        {
+          "name": "V33_MHz",
+          "initial": 49379.92535343237,
+          "scale": 100000.0,
+          "targets": [
+            {
+              "system": "acetone",
+              "path": "potential.fourier.cos,cos.3,3"
+            }
+          ]
+        }
+      ],
+      "options": {
+        "workers": 1,
+        "loss": "linear",
+        "max_nfev": 60,
+        "checkpoint_path": "docs/reports/lock_consolidation_acetone_20261019.full.checkpoint.json",
+        "initial_trust_radius": 0.1
+      }
+    }
+  },
+  "selected": {
+    "metrics": {
+      "training": {
+        "count": 35,
+        "rms_MHz": 1309.1608198090646
+      },
+      "validation": {
+        "count": 9,
+        "rms_MHz": 1503.9820689101396
+      }
+    },
+    "wall_seconds": 30.61565791699104,
+    "result": {
+      "schema": "matrix.lock.global_lam_spectral_fit_result.v1",
+      "success": false,
+      "message": "Trust radius exhausted before statistical stationarity.",
+      "status": "failed",
+      "metrics": {
+        "system_count": 1,
+        "observation_count": 44,
+        "training_count": 35,
+        "validation_count": 9,
+        "rms_residual_MHz": 1351.2976120342705,
+        "training_rms_residual_MHz": 1309.1608198090646
+      },
+      "local_parameters": [
+        {
+          "system": "acetone",
+          "path": "R.0.0.scale",
+          "value": 0.9948597302530435
+        },
+        {
+          "system": "acetone",
+          "path": "R.1.1.scale",
+          "value": 0.985999298043838
+        },
+        {
+          "system": "acetone",
+          "path": "R.2.2.scale",
+          "value": 0.9959688034069082
+        },
+        {
+          "system": "acetone",
+          "path": "potential.scale",
+          "value": 0.6366214123267813
+        },
+        {
+          "system": "acetone",
+          "path": "F.scale",
+          "value": 1.0195293334016942
+        },
+        {
+          "system": "acetone",
+          "path": "rho.scale",
+          "value": 0.9792563551851756
+        },
+        {
+          "system": "acetone",
+          "path": "potential.fourier.cos,cos.3,3",
+          "value": 49379.92535343237
+        }
+      ],
+      "local_parameter_covariance": [
+        [
+          1.3516188836885528e-06,
+          1.5264898534185608e-06,
+          2.4413375838701547e-06,
+          1.8593685917230667e-07,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.5264898534185608e-06,
+          1.9352881965021333e-06,
+          2.9231852613994248e-06,
+          -2.853841075158513e-07,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          2.4413375838701547e-06,
+          2.9231852613994248e-06,
+          5.165568654042521e-06,
+          7.570453589796367e-08,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.8593685917230667e-07,
+          -2.853841075158513e-07,
+          7.570453589796367e-08,
+          6.674218388105333e-05,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "covariance_note": "Absolute Gaussian covariance from scaled Jacobian SVD; no chi-square rescaling. Rank deficiency must be inspected.",
+      "variables": [
+        {
+          "name": "A_scale",
+          "value": 0.9948597302530435,
+          "targets": [
+            {
+              "system": "acetone",
+              "path": "R.0.0.scale"
+            }
+          ]
+        },
+        {
+          "name": "B_scale",
+          "value": 0.985999298043838,
+          "targets": [
+            {
+              "system": "acetone",
+              "path": "R.1.1.scale"
+            }
+          ]
+        },
+        {
+          "name": "C_scale",
+          "value": 0.9959688034069082,
+          "targets": [
+            {
+              "system": "acetone",
+              "path": "R.2.2.scale"
+            }
+          ]
+        },
+        {
+          "name": "V_surface_scale",
+          "value": 0.6366214123267813,
+          "targets": [
+            {
+              "system": "acetone",
+              "path": "potential.scale"
+            }
+          ]
+        }
+      ],
+      "covariance": [
+        [
+          1.3516188836885528e-06,
+          1.5264898534185608e-06,
+          2.4413375838701547e-06,
+          1.8593685917230667e-07
+        ],
+        [
+          1.5264898534185608e-06,
+          1.9352881965021333e-06,
+          2.9231852613994248e-06,
+          -2.853841075158513e-07
+        ],
+        [
+          2.4413375838701547e-06,
+          2.9231852613994248e-06,
+          5.165568654042521e-06,
+          7.570453589796367e-08
+        ],
+        [
+          1.8593685917230667e-07,
+          -2.853841075158513e-07,
+          7.570453589796367e-08,
+          6.674218388105333e-05
+        ]
+      ],
+      "rank": 4,
+      "singular_values": [
+        33.91509806168544,
+        20.062479271476438,
+        6.1180729937475,
+        3.5103532927623204
+      ],
+      "convergence": {
+        "criterion": "bounded_whitened_gauss_newton",
+        "classification": "not_stationary",
+        "converged": false,
+        "joint_tolerance": 0.1,
+        "line_tolerance_sigma": 0.01,
+        "joint_correction_norm": 2.456006730569702,
+        "maximum_data_correction_sigma": 1.4073447176571017,
+        "predicted_chi_square_reduction": 6.031969060603842,
+        "rank": 4,
+        "parameter_count": 4,
+        "data_count": 35,
+        "augmented_row_count": 42,
+        "bounds_applied": false,
+        "linear_solver_success": true,
+        "parameter_step": [
+          -0.0004874246383422467,
+          -0.00036947043941484717,
+          -0.0008639011896293498,
+          -0.01980287884081439
+        ],
+        "column_norms": [
+          2868.6676011093637,
+          2411.410135223059,
+          1264.6099275054053,
+          123.53340760031377
+        ],
+        "singular_values_equilibrated": [
+          1.290015474188543,
+          1.1602870020082225,
+          0.9774580127782211,
+          0.1848512444657375
+        ],
+        "scope": "local linearized stationarity, not model adequacy or a global minimum"
+      },
+      "chi_square": 6004.896828951438,
+      "data_chi_square": 5998.657182430998,
+      "comparisons": [
+        {
+          "label": "ERHAM-source-line-40",
+          "role": "training",
+          "frequency_MHz": 11074.3,
+          "calculated_MHz": 11196.095641924068,
+          "calculated_minus_observed_MHz": 121.79564192406906,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-41",
+          "role": "training",
+          "frequency_MHz": 11350.945,
+          "calculated_MHz": 11006.322600363754,
+          "calculated_minus_observed_MHz": -344.622399636246,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-44",
+          "role": "validation",
+          "frequency_MHz": 20075.677,
+          "calculated_MHz": 20281.796639936045,
+          "calculated_minus_observed_MHz": 206.11963993604513,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-50",
+          "role": "training",
+          "frequency_MHz": 8634.109,
+          "calculated_MHz": 7634.478418916464,
+          "calculated_minus_observed_MHz": -999.6305810835365,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-53",
+          "role": "training",
+          "frequency_MHz": 10519.842,
+          "calculated_MHz": 10731.90006361343,
+          "calculated_minus_observed_MHz": 212.0580636134291,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-54",
+          "role": "training",
+          "frequency_MHz": 11197.986,
+          "calculated_MHz": 10885.693710573018,
+          "calculated_minus_observed_MHz": -312.2922894269832,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-57",
+          "role": "training",
+          "frequency_MHz": 18416.495,
+          "calculated_MHz": 18409.885409439914,
+          "calculated_minus_observed_MHz": -6.609590560085053,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-58",
+          "role": "validation",
+          "frequency_MHz": 18680.503,
+          "calculated_MHz": 18088.433434142265,
+          "calculated_minus_observed_MHz": -592.0695658577351,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-59",
+          "role": "training",
+          "frequency_MHz": 18452.114,
+          "calculated_MHz": 18402.770731327124,
+          "calculated_minus_observed_MHz": -49.34326867287746,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-61",
+          "role": "training",
+          "frequency_MHz": 10569.495,
+          "calculated_MHz": 11608.70990456082,
+          "calculated_minus_observed_MHz": 1039.2149045608185,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-62",
+          "role": "training",
+          "frequency_MHz": 13410.202,
+          "calculated_MHz": 11105.052184435539,
+          "calculated_minus_observed_MHz": -2305.1498155644604,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-65",
+          "role": "training",
+          "frequency_MHz": 11174.536,
+          "calculated_MHz": 11738.821245379746,
+          "calculated_minus_observed_MHz": 564.2852453797459,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-66",
+          "role": "validation",
+          "frequency_MHz": 12683.072,
+          "calculated_MHz": 12021.163592247758,
+          "calculated_minus_observed_MHz": -661.908407752242,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-67",
+          "role": "training",
+          "frequency_MHz": 12692.409,
+          "calculated_MHz": 12372.045008840505,
+          "calculated_minus_observed_MHz": -320.3639911594946,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-69",
+          "role": "training",
+          "frequency_MHz": 16725.986,
+          "calculated_MHz": 16715.98312797444,
+          "calculated_minus_observed_MHz": -10.002872025561373,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-70",
+          "role": "training",
+          "frequency_MHz": 17274.701,
+          "calculated_MHz": 16784.11371119274,
+          "calculated_minus_observed_MHz": -490.58728880726267,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-71",
+          "role": "training",
+          "frequency_MHz": 17268.779,
+          "calculated_MHz": 16941.07015288435,
+          "calculated_minus_observed_MHz": -327.7088471156494,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-77",
+          "role": "validation",
+          "frequency_MHz": 13544.624,
+          "calculated_MHz": 14755.463205616456,
+          "calculated_minus_observed_MHz": 1210.8392056164557,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-78",
+          "role": "training",
+          "frequency_MHz": 16334.871,
+          "calculated_MHz": 14534.369072631001,
+          "calculated_minus_observed_MHz": -1800.5019273689977,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-79",
+          "role": "training",
+          "frequency_MHz": 15356.723,
+          "calculated_MHz": 15991.567401681561,
+          "calculated_minus_observed_MHz": 634.8444016815611,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-81",
+          "role": "training",
+          "frequency_MHz": 15959.823,
+          "calculated_MHz": 16309.609385269694,
+          "calculated_minus_observed_MHz": 349.7863852696937,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-82",
+          "role": "training",
+          "frequency_MHz": 17210.688,
+          "calculated_MHz": 16730.31374818785,
+          "calculated_minus_observed_MHz": -480.3742518121471,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-90",
+          "role": "validation",
+          "frequency_MHz": 16182.672,
+          "calculated_MHz": 18295.630906820763,
+          "calculated_minus_observed_MHz": 2112.9589068207624,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-93",
+          "role": "training",
+          "frequency_MHz": 15318.8,
+          "calculated_MHz": 15944.021409966983,
+          "calculated_minus_observed_MHz": 625.2214099669836,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-94",
+          "role": "training",
+          "frequency_MHz": 14632.813,
+          "calculated_MHz": 15573.32968509756,
+          "calculated_minus_observed_MHz": 940.5166850975602,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-97",
+          "role": "training",
+          "frequency_MHz": 14926.78,
+          "calculated_MHz": 15139.49796281103,
+          "calculated_minus_observed_MHz": 212.7179628110298,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-98",
+          "role": "training",
+          "frequency_MHz": 14714.567,
+          "calculated_MHz": 14981.600395405665,
+          "calculated_minus_observed_MHz": 267.03339540566594,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-101",
+          "role": "validation",
+          "frequency_MHz": 21865.461,
+          "calculated_MHz": 24221.175462868065,
+          "calculated_minus_observed_MHz": 2355.7144628680653,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-102",
+          "role": "training",
+          "frequency_MHz": 25781.393,
+          "calculated_MHz": 22575.874711946584,
+          "calculated_minus_observed_MHz": -3205.5182880534157,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-104",
+          "role": "training",
+          "frequency_MHz": 17862.463,
+          "calculated_MHz": 19935.579494835343,
+          "calculated_minus_observed_MHz": 2073.1164948353435,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-105",
+          "role": "training",
+          "frequency_MHz": 21985.442,
+          "calculated_MHz": 18787.133496623486,
+          "calculated_minus_observed_MHz": -3198.308503376513,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-117",
+          "role": "training",
+          "frequency_MHz": 25551.005,
+          "calculated_MHz": 27497.258838986047,
+          "calculated_minus_observed_MHz": 1946.2538389860456,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-118",
+          "role": "validation",
+          "frequency_MHz": 23574.478,
+          "calculated_MHz": 26338.460996828042,
+          "calculated_minus_observed_MHz": 2763.982996828043,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-122",
+          "role": "training",
+          "frequency_MHz": 24955.445,
+          "calculated_MHz": 27946.73950557923,
+          "calculated_minus_observed_MHz": 2991.2945055792297,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-124",
+          "role": "training",
+          "frequency_MHz": 23024.281,
+          "calculated_MHz": 25714.164126579184,
+          "calculated_minus_observed_MHz": 2689.883126579185,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-142",
+          "role": "training",
+          "frequency_MHz": 28518.48,
+          "calculated_MHz": 27866.415287229232,
+          "calculated_minus_observed_MHz": -652.0647127707671,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-146",
+          "role": "training",
+          "frequency_MHz": 30145.6,
+          "calculated_MHz": 29958.26446748199,
+          "calculated_minus_observed_MHz": -187.33553251800913,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-147",
+          "role": "validation",
+          "frequency_MHz": 30300.47,
+          "calculated_MHz": 30562.434241903946,
+          "calculated_minus_observed_MHz": 261.96424190394464,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-159",
+          "role": "training",
+          "frequency_MHz": 33582.04,
+          "calculated_MHz": 33462.89782056771,
+          "calculated_minus_observed_MHz": -119.14217943228869,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-160",
+          "role": "training",
+          "frequency_MHz": 34050.8,
+          "calculated_MHz": 34071.145523709245,
+          "calculated_minus_observed_MHz": 20.345523709242116,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-172",
+          "role": "training",
+          "frequency_MHz": 38011.48,
+          "calculated_MHz": 37400.84679901693,
+          "calculated_minus_observed_MHz": -610.633200983073,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-176",
+          "role": "training",
+          "frequency_MHz": 38437.89,
+          "calculated_MHz": 37958.383701374754,
+          "calculated_minus_observed_MHz": -479.5062986252451,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-178",
+          "role": "validation",
+          "frequency_MHz": 38631.95,
+          "calculated_MHz": 38050.43531380035,
+          "calculated_minus_observed_MHz": -581.5146861996473,
+          "component_weights": [
+            1.0
+          ]
+        },
+        {
+          "label": "ERHAM-source-line-179",
+          "role": "training",
+          "frequency_MHz": 38723.7,
+          "calculated_MHz": 38171.78027868224,
+          "calculated_minus_observed_MHz": -551.919721317754,
+          "component_weights": [
+            1.0
+          ]
+        }
+      ],
+      "optimizer_state": {
+        "values": [
+          0.9948597302530435,
+          0.985999298043838,
+          0.9959688034069082,
+          0.6366214123267813
+        ],
+        "scales": [
+          0.01,
+          0.01,
+          0.01,
+          0.05
+        ],
+        "trust_radius": 3.461553607577136e-14,
+        "damping": 155500224890.9978
+      },
+      "systems": [
+        "acetone"
+      ],
+      "tracking": {
+        "acetone": "overlap"
+      },
+      "component_models": {
+        "acetone": [
+          {
+            "lower": {
+              "J": 2,
+              "reference_index": 0
+            },
+            "upper": {
+              "J": 2,
+              "reference_index": 2
+            }
+          },
+          {
+            "lower": {
+              "J": 2,
+              "reference_index": 17
+            },
+            "upper": {
+              "J": 2,
+              "reference_index": 33
+            }
+          },
+          {
+            "lower": {
+              "J": 3,
+              "reference_index": 0
+            },
+            "upper": {
+              "J": 3,
+              "reference_index": 10
+            }
+          },
+          {
+            "lower": {
+              "J": 2,
+              "reference_index": 33
+            },
+            "upper": {
+              "J": 2,
+              "reference_index": 41
+            }
+          },
+          {
+            "lower": {
+              "J": 3,
+              "reference_index": 10
+            },
+            "upper": {
+              "J": 3,
+              "reference_index": 20
+            }
+          },
+          {
+            "lower": {
+              "J": 3,
+              "reference_index": 35
+            },
+            "upper": {
+              "J": 3,
+              "reference_index": 51
+            }
+          },
+          {
+            "lower": {
+              "J": 4,
+              "reference_index": 18
+            },
+            "upper": {
+              "J": 4,
+              "reference_index": 28
+            }
+          },
+          {
+            "lower": {
+              "J": 4,
+              "reference_index": 30
+            },
+            "upper": {
+              "J": 4,
+              "reference_index": 51
+            }
+          },
+          {
+            "lower": {
+              "J": 4,
+              "reference_index": 20
+            },
+            "upper": {
+              "J": 4,
+              "reference_index": 39
+            }
+          },
+          {
+            "lower": {
+              "J": 3,
+              "reference_index": 20
+            },
+            "upper": {
+              "J": 3,
+              "reference_index": 30
+            }
+          },
+          {
+            "lower": {
+              "J": 3,
+              "reference_index": 51
+            },
+            "upper": {
+              "J": 3,
+              "reference_index": 59
+            }
+          },
+          {
+            "lower": {
+              "J": 4,
+              "reference_index": 28
+            },
+            "upper": {
+              "J": 4,
+              "reference_index": 38
+            }
+          },
+          {
+            "lower": {
+              "J": 4,
+              "reference_index": 51
+            },
+            "upper": {
+              "J": 4,
+              "reference_index": 65
+            }
+          },
+          {
+            "lower": {
+              "J": 4,
+              "reference_index": 39
+            },
+            "upper": {
+              "J": 4,
+              "reference_index": 47
+            }
+          },
+          {
+            "lower": {
+              "J": 5,
+              "reference_index": 36
+            },
+            "upper": {
+              "J": 5,
+              "reference_index": 46
+            }
+          },
+          {
+            "lower": {
+              "J": 5,
+              "reference_index": 47
+            },
+            "upper": {
+              "J": 5,
+              "reference_index": 65
+            }
+          },
+          {
+            "lower": {
+              "J": 5,
+              "reference_index": 38
+            },
+            "upper": {
+              "J": 5,
+              "reference_index": 56
+            }
+          },
+          {
+            "lower": {
+              "J": 5,
+              "reference_index": 46
+            },
+            "upper": {
+              "J": 5,
+              "reference_index": 60
+            }
+          },
+          {
+            "lower": {
+              "J": 5,
+              "reference_index": 65
+            },
+            "upper": {
+              "J": 5,
+              "reference_index": 79
+            }
+          },
+          {
+            "lower": {
+              "J": 5,
+              "reference_index": 56
+            },
+            "upper": {
+              "J": 5,
+              "reference_index": 69
+            }
+          },
+          {
+            "lower": {
+              "J": 6,
+              "reference_index": 50
+            },
+            "upper": {
+              "J": 6,
+              "reference_index": 60
+            }
+          },
+          {
+            "lower": {
+              "J": 6,
+              "reference_index": 65
+            },
+            "upper": {
+              "J": 6,
+              "reference_index": 79
+            }
+          },
+          {
+            "lower": {
+              "J": 3,
+              "reference_index": 41
+            },
+            "upper": {
+              "J": 3,
+              "reference_index": 57
+            }
+          },
+          {
+            "lower": {
+              "J": 2,
+              "reference_index": 1
+            },
+            "upper": {
+              "J": 2,
+              "reference_index": 11
+            }
+          },
+          {
+            "lower": {
+              "J": 2,
+              "reference_index": 23
+            },
+            "upper": {
+              "J": 2,
+              "reference_index": 39
+            }
+          },
+          {
+            "lower": {
+              "J": 0,
+              "reference_index": 0
+            },
+            "upper": {
+              "J": 1,
+              "reference_index": 1
+            }
+          },
+          {
+            "lower": {
+              "J": 0,
+              "reference_index": 6
+            },
+            "upper": {
+              "J": 1,
+              "reference_index": 21
+            }
+          },
+          {
+            "lower": {
+              "J": 5,
+              "reference_index": 60
+            },
+            "upper": {
+              "J": 5,
+              "reference_index": 78
+            }
+          },
+          {
+            "lower": {
+              "J": 5,
+              "reference_index": 79
+            },
+            "upper": {
+              "J": 5,
+              "reference_index": 95
+            }
+          },
+          {
+            "lower": {
+              "J": 6,
+              "reference_index": 60
+            },
+            "upper": {
+              "J": 6,
+              "reference_index": 78
+            }
+          },
+          {
+            "lower": {
+              "J": 6,
+              "reference_index": 79
+            },
+            "upper": {
+              "J": 6,
+              "reference_index": 95
+            }
+          },
+          {
+            "lower": {
+              "J": 5,
+              "reference_index": 53
+            },
+            "upper": {
+              "J": 5,
+              "reference_index": 77
+            }
+          },
+          {
+            "lower": {
+              "J": 5,
+              "reference_index": 75
+            },
+            "upper": {
+              "J": 5,
+              "reference_index": 93
+            }
+          },
+          {
+            "lower": {
+              "J": 6,
+              "reference_index": 75
+            },
+            "upper": {
+              "J": 6,
+              "reference_index": 93
+            }
+          },
+          {
+            "lower": {
+              "J": 6,
+              "reference_index": 64
+            },
+            "upper": {
+              "J": 6,
+              "reference_index": 84
+            }
+          },
+          {
+            "lower": {
+              "J": 5,
+              "reference_index": 32
+            },
+            "upper": {
+              "J": 5,
+              "reference_index": 47
+            }
+          },
+          {
+            "lower": {
+              "J": 5,
+              "reference_index": 34
+            },
+            "upper": {
+              "J": 5,
+              "reference_index": 54
+            }
+          },
+          {
+            "lower": {
+              "J": 6,
+              "reference_index": 53
+            },
+            "upper": {
+              "J": 6,
+              "reference_index": 75
+            }
+          },
+          {
+            "lower": {
+              "J": 2,
+              "reference_index": 23
+            },
+            "upper": {
+              "J": 3,
+              "reference_index": 16
+            }
+          },
+          {
+            "lower": {
+              "J": 2,
+              "reference_index": 17
+            },
+            "upper": {
+              "J": 3,
+              "reference_index": 18
+            }
+          },
+          {
+            "lower": {
+              "J": 6,
+              "reference_index": 32
+            },
+            "upper": {
+              "J": 6,
+              "reference_index": 46
+            }
+          },
+          {
+            "lower": {
+              "J": 6,
+              "reference_index": 34
+            },
+            "upper": {
+              "J": 6,
+              "reference_index": 53
+            }
+          },
+          {
+            "lower": {
+              "J": 5,
+              "reference_index": 14
+            },
+            "upper": {
+              "J": 5,
+              "reference_index": 32
+            }
+          },
+          {
+            "lower": {
+              "J": 5,
+              "reference_index": 16
+            },
+            "upper": {
+              "J": 5,
+              "reference_index": 34
+            }
+          }
+        ]
+      },
+      "response_diagnostics": {
+        "acetone": {
+          "cache_hits": 0,
+          "warm_bytes": 0,
+          "counters": {
+            "solves": 0,
+            "iterations": 0,
+            "matvecs": 0,
+            "warm_starts": 0
+          }
+        }
+      },
+      "parallelism": {
+        "schema": "matrix.lock.lam_fit_resource_plan.v1",
+        "cpu_budget": 1,
+        "memory_budget_bytes": 2147483648,
+        "dataset_workers": 1,
+        "workers_per_system": 1,
+        "blas_threads": 1,
+        "systems": [
+          {
+            "system": "acetone",
+            "estimated_working_bytes": 13271040,
+            "relative_cost": 221755968
+          }
+        ],
+        "deterministic_schedule": [
+          "acetone"
+        ]
+      },
+      "rotational_observables": null,
+      "manifold_observables": [],
+      "mass_treatment": "explicit system-specific surfaces; shared affine physical targets"
+    },
+    "request": {
+      "schema": "matrix.lock.global_lam_spectral_fit.v1",
+      "datasets": [
+        {
+          "system": "acetone",
+          "request": {
+            "schema": "matrix.lock.lam_spectral_fit.v1",
+            "lam_states": 36,
+            "variables": [
+              {
+                "name": "A_scale",
+                "path": "R.0.0.scale",
+                "initial": 0.9930925287548346,
+                "scale": 0.01,
+                "prior": {
+                  "value": 1.0,
+                  "sigma": 0.03
+                },
+                "lower": 0.85,
+                "upper": 1.15
+              },
+              {
+                "name": "B_scale",
+                "path": "R.1.1.scale",
+                "initial": 0.9923764988745987,
+                "scale": 0.01,
+                "prior": {
+                  "value": 1.0,
+                  "sigma": 0.03
+                },
+                "lower": 0.85,
+                "upper": 1.15
+              },
+              {
+                "name": "C_scale",
+                "path": "R.2.2.scale",
+                "initial": 0.9958457033615278,
+                "scale": 0.01,
+                "prior": {
+                  "value": 1.0,
+                  "sigma": 0.03
+                },
+                "lower": 0.85,
+                "upper": 1.15
+              },
+              {
+                "name": "V_surface_scale",
+                "path": "potential.scale",
+                "initial": 0.9515905240067126,
+                "scale": 0.05,
+                "prior": {
+                  "value": 1.0,
+                  "sigma": 0.15
+                },
+                "lower": 0.6,
+                "upper": 1.4
+              },
+              {
+                "name": "F_scale",
+                "path": "F.scale",
+                "initial": 1.0195293334016942,
+                "scale": 0.03,
+                "prior": {
+                  "value": 1.0,
+                  "sigma": 0.08
+                },
+                "lower": 0.75,
+                "upper": 1.25
+              },
+              {
+                "name": "rho_scale",
+                "path": "rho.scale",
+                "initial": 0.9792563551851756,
+                "scale": 0.05,
+                "prior": {
+                  "value": 1.0,
+                  "sigma": 0.15
+                },
+                "lower": 0.5,
+                "upper": 1.5
+              },
+              {
+                "name": "V33_MHz",
+                "path": "potential.fourier.cos,cos.3,3",
+                "initial": 49379.92535343237,
+                "scale": 100000.0,
+                "prior": {
+                  "value": 0.0,
+                  "sigma": 300000.0
+                },
+                "lower": -900000.0,
+                "upper": 900000.0
+              }
+            ],
+            "observations": [
+              {
+                "label": "ERHAM-source-line-40",
+                "frequency_MHz": 11074.3,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 2,
+                  "reference_index": 0,
+                  "state_id": "00:J2:rank1"
+                },
+                "upper": {
+                  "J": 2,
+                  "reference_index": 18,
+                  "state_id": "00:J2:rank3"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-41",
+                "frequency_MHz": 11350.945,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 2,
+                  "reference_index": 12,
+                  "state_id": "01:J2:rank1"
+                },
+                "upper": {
+                  "J": 2,
+                  "reference_index": 25,
+                  "state_id": "01:J2:rank3"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-44",
+                "frequency_MHz": 20075.677,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 3,
+                  "reference_index": 0,
+                  "state_id": "00:J3:rank1"
+                },
+                "upper": {
+                  "J": 3,
+                  "reference_index": 18,
+                  "state_id": "00:J3:rank3"
+                },
+                "role": "validation"
+              },
+              {
+                "label": "ERHAM-source-line-50",
+                "frequency_MHz": 8634.109,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 2,
+                  "reference_index": 25,
+                  "state_id": "01:J2:rank3"
+                },
+                "upper": {
+                  "J": 2,
+                  "reference_index": 41,
+                  "state_id": "01:J2:rank5"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-53",
+                "frequency_MHz": 10519.842,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 3,
+                  "reference_index": 18,
+                  "state_id": "00:J3:rank3"
+                },
+                "upper": {
+                  "J": 3,
+                  "reference_index": 36,
+                  "state_id": "00:J3:rank5"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-54",
+                "frequency_MHz": 11197.986,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 3,
+                  "reference_index": 28,
+                  "state_id": "01:J3:rank3"
+                },
+                "upper": {
+                  "J": 3,
+                  "reference_index": 41,
+                  "state_id": "01:J3:rank5"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-57",
+                "frequency_MHz": 18416.495,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 4,
+                  "reference_index": 18,
+                  "state_id": "00:J4:rank3"
+                },
+                "upper": {
+                  "J": 4,
+                  "reference_index": 36,
+                  "state_id": "00:J4:rank5"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-58",
+                "frequency_MHz": 18680.503,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 4,
+                  "reference_index": 28,
+                  "state_id": "01:J4:rank3"
+                },
+                "upper": {
+                  "J": 4,
+                  "reference_index": 42,
+                  "state_id": "01:J4:rank5"
+                },
+                "role": "validation"
+              },
+              {
+                "label": "ERHAM-source-line-59",
+                "frequency_MHz": 18452.114,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 4,
+                  "reference_index": 20,
+                  "state_id": "11:J4:rank3"
+                },
+                "upper": {
+                  "J": 4,
+                  "reference_index": 37,
+                  "state_id": "11:J4:rank5"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-61",
+                "frequency_MHz": 10569.495,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 3,
+                  "reference_index": 36,
+                  "state_id": "00:J3:rank5"
+                },
+                "upper": {
+                  "J": 3,
+                  "reference_index": 46,
+                  "state_id": "00:J3:rank7"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-62",
+                "frequency_MHz": 13410.202,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 3,
+                  "reference_index": 41,
+                  "state_id": "01:J3:rank5"
+                },
+                "upper": {
+                  "J": 3,
+                  "reference_index": 59,
+                  "state_id": "01:J3:rank7"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-65",
+                "frequency_MHz": 11174.536,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 4,
+                  "reference_index": 36,
+                  "state_id": "00:J4:rank5"
+                },
+                "upper": {
+                  "J": 4,
+                  "reference_index": 50,
+                  "state_id": "00:J4:rank7"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-66",
+                "frequency_MHz": 12683.072,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 4,
+                  "reference_index": 42,
+                  "state_id": "01:J4:rank5"
+                },
+                "upper": {
+                  "J": 4,
+                  "reference_index": 59,
+                  "state_id": "01:J4:rank7"
+                },
+                "role": "validation"
+              },
+              {
+                "label": "ERHAM-source-line-67",
+                "frequency_MHz": 12692.409,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 4,
+                  "reference_index": 37,
+                  "state_id": "11:J4:rank5"
+                },
+                "upper": {
+                  "J": 4,
+                  "reference_index": 55,
+                  "state_id": "11:J4:rank7"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-69",
+                "frequency_MHz": 16725.986,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 5,
+                  "reference_index": 36,
+                  "state_id": "00:J5:rank5"
+                },
+                "upper": {
+                  "J": 5,
+                  "reference_index": 54,
+                  "state_id": "00:J5:rank7"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-70",
+                "frequency_MHz": 17274.701,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 5,
+                  "reference_index": 46,
+                  "state_id": "01:J5:rank5"
+                },
+                "upper": {
+                  "J": 5,
+                  "reference_index": 59,
+                  "state_id": "01:J5:rank7"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-71",
+                "frequency_MHz": 17268.779,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 5,
+                  "reference_index": 38,
+                  "state_id": "11:J5:rank5"
+                },
+                "upper": {
+                  "J": 5,
+                  "reference_index": 55,
+                  "state_id": "11:J5:rank7"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-77",
+                "frequency_MHz": 13544.624,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 5,
+                  "reference_index": 54,
+                  "state_id": "00:J5:rank7"
+                },
+                "upper": {
+                  "J": 5,
+                  "reference_index": 68,
+                  "state_id": "00:J5:rank9"
+                },
+                "role": "validation"
+              },
+              {
+                "label": "ERHAM-source-line-78",
+                "frequency_MHz": 16334.871,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 5,
+                  "reference_index": 59,
+                  "state_id": "01:J5:rank7"
+                },
+                "upper": {
+                  "J": 5,
+                  "reference_index": 77,
+                  "state_id": "01:J5:rank9"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-79",
+                "frequency_MHz": 15356.723,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 5,
+                  "reference_index": 55,
+                  "state_id": "11:J5:rank7"
+                },
+                "upper": {
+                  "J": 5,
+                  "reference_index": 73,
+                  "state_id": "11:J5:rank9"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-81",
+                "frequency_MHz": 15959.823,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 6,
+                  "reference_index": 54,
+                  "state_id": "00:J6:rank7"
+                },
+                "upper": {
+                  "J": 6,
+                  "reference_index": 72,
+                  "state_id": "00:J6:rank9"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-82",
+                "frequency_MHz": 17210.688,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 6,
+                  "reference_index": 60,
+                  "state_id": "01:J6:rank7"
+                },
+                "upper": {
+                  "J": 6,
+                  "reference_index": 77,
+                  "state_id": "01:J6:rank9"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-90",
+                "frequency_MHz": 16182.672,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 3,
+                  "reference_index": 34,
+                  "state_id": "01:J3:rank4"
+                },
+                "upper": {
+                  "J": 3,
+                  "reference_index": 57,
+                  "state_id": "01:J3:rank6"
+                },
+                "role": "validation"
+              },
+              {
+                "label": "ERHAM-source-line-93",
+                "frequency_MHz": 15318.8,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 2,
+                  "reference_index": 1,
+                  "state_id": "00:J2:rank2"
+                },
+                "upper": {
+                  "J": 2,
+                  "reference_index": 23,
+                  "state_id": "00:J2:rank4"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-94",
+                "frequency_MHz": 14632.813,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 2,
+                  "reference_index": 16,
+                  "state_id": "01:J2:rank2"
+                },
+                "upper": {
+                  "J": 2,
+                  "reference_index": 39,
+                  "state_id": "01:J2:rank4"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-97",
+                "frequency_MHz": 14926.78,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 0,
+                  "reference_index": 0,
+                  "state_id": "00:J0:rank1"
+                },
+                "upper": {
+                  "J": 1,
+                  "reference_index": 1,
+                  "state_id": "00:J1:rank2"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-98",
+                "frequency_MHz": 14714.567,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 0,
+                  "reference_index": 6,
+                  "state_id": "01:J0:rank1"
+                },
+                "upper": {
+                  "J": 1,
+                  "reference_index": 21,
+                  "state_id": "01:J1:rank2"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-101",
+                "frequency_MHz": 21865.461,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 5,
+                  "reference_index": 68,
+                  "state_id": "00:J5:rank9"
+                },
+                "upper": {
+                  "J": 5,
+                  "reference_index": 82,
+                  "state_id": "00:J5:rank11"
+                },
+                "role": "validation"
+              },
+              {
+                "label": "ERHAM-source-line-102",
+                "frequency_MHz": 25781.393,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 5,
+                  "reference_index": 77,
+                  "state_id": "01:J5:rank9"
+                },
+                "upper": {
+                  "J": 5,
+                  "reference_index": 95,
+                  "state_id": "01:J5:rank11"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-104",
+                "frequency_MHz": 17862.463,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 6,
+                  "reference_index": 72,
+                  "state_id": "00:J6:rank9"
+                },
+                "upper": {
+                  "J": 6,
+                  "reference_index": 82,
+                  "state_id": "00:J6:rank11"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-105",
+                "frequency_MHz": 21985.442,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 6,
+                  "reference_index": 77,
+                  "state_id": "01:J6:rank9"
+                },
+                "upper": {
+                  "J": 6,
+                  "reference_index": 95,
+                  "state_id": "01:J6:rank11"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-117",
+                "frequency_MHz": 25551.005,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 5,
+                  "reference_index": 63,
+                  "state_id": "00:J5:rank8"
+                },
+                "upper": {
+                  "J": 5,
+                  "reference_index": 81,
+                  "state_id": "00:J5:rank10"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-118",
+                "frequency_MHz": 23574.478,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 5,
+                  "reference_index": 71,
+                  "state_id": "01:J5:rank8"
+                },
+                "upper": {
+                  "J": 5,
+                  "reference_index": 93,
+                  "state_id": "01:J5:rank10"
+                },
+                "role": "validation"
+              },
+              {
+                "label": "ERHAM-source-line-122",
+                "frequency_MHz": 24955.445,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 6,
+                  "reference_index": 70,
+                  "state_id": "01:J6:rank8"
+                },
+                "upper": {
+                  "J": 6,
+                  "reference_index": 93,
+                  "state_id": "01:J6:rank10"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-124",
+                "frequency_MHz": 23024.281,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 6,
+                  "reference_index": 67,
+                  "state_id": "12:J6:rank8"
+                },
+                "upper": {
+                  "J": 6,
+                  "reference_index": 86,
+                  "state_id": "12:J6:rank10"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-142",
+                "frequency_MHz": 28518.48,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 5,
+                  "reference_index": 30,
+                  "state_id": "01:J5:rank3"
+                },
+                "upper": {
+                  "J": 5,
+                  "reference_index": 46,
+                  "state_id": "01:J5:rank5"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-146",
+                "frequency_MHz": 30145.6,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 5,
+                  "reference_index": 34,
+                  "state_id": "01:J5:rank4"
+                },
+                "upper": {
+                  "J": 5,
+                  "reference_index": 52,
+                  "state_id": "01:J5:rank6"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-147",
+                "frequency_MHz": 30300.47,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 6,
+                  "reference_index": 52,
+                  "state_id": "01:J6:rank6"
+                },
+                "upper": {
+                  "J": 6,
+                  "reference_index": 70,
+                  "state_id": "01:J6:rank8"
+                },
+                "role": "validation"
+              },
+              {
+                "label": "ERHAM-source-line-159",
+                "frequency_MHz": 33582.04,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 2,
+                  "reference_index": 16,
+                  "state_id": "01:J2:rank2"
+                },
+                "upper": {
+                  "J": 3,
+                  "reference_index": 12,
+                  "state_id": "01:J3:rank1"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-160",
+                "frequency_MHz": 34050.8,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 2,
+                  "reference_index": 12,
+                  "state_id": "01:J2:rank1"
+                },
+                "upper": {
+                  "J": 3,
+                  "reference_index": 16,
+                  "state_id": "01:J3:rank2"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-172",
+                "frequency_MHz": 38011.48,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 6,
+                  "reference_index": 30,
+                  "state_id": "01:J6:rank3"
+                },
+                "upper": {
+                  "J": 6,
+                  "reference_index": 46,
+                  "state_id": "01:J6:rank5"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-176",
+                "frequency_MHz": 38437.89,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 6,
+                  "reference_index": 34,
+                  "state_id": "01:J6:rank4"
+                },
+                "upper": {
+                  "J": 6,
+                  "reference_index": 52,
+                  "state_id": "01:J6:rank6"
+                },
+                "role": "training"
+              },
+              {
+                "label": "ERHAM-source-line-178",
+                "frequency_MHz": 38631.95,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 5,
+                  "reference_index": 14,
+                  "state_id": "01:J5:rank1"
+                },
+                "upper": {
+                  "J": 5,
+                  "reference_index": 30,
+                  "state_id": "01:J5:rank3"
+                },
+                "role": "validation"
+              },
+              {
+                "label": "ERHAM-source-line-179",
+                "frequency_MHz": 38723.7,
+                "uncertainty_MHz": 100.0,
+                "lower": {
+                  "J": 5,
+                  "reference_index": 16,
+                  "state_id": "01:J5:rank2"
+                },
+                "upper": {
+                  "J": 5,
+                  "reference_index": 34,
+                  "state_id": "01:J5:rank4"
+                },
+                "role": "training"
+              }
+            ],
+            "options": {
+              "jacobian_scheme": "analytic",
+              "basis_response_states": 27,
+              "tracking": "overlap",
+              "tracking_subspace_gap_MHz": 1e-06,
+              "loss": "linear",
+              "workers": 1,
+              "diagonalizer_backend": "scipy",
+              "max_nfev": 60
+            }
+          }
+        }
+      ],
+      "variables": [
+        {
+          "name": "A_scale",
+          "initial": 0.9930925287548346,
+          "scale": 0.01,
+          "targets": [
+            {
+              "system": "acetone",
+              "path": "R.0.0.scale"
+            }
+          ]
+        },
+        {
+          "name": "B_scale",
+          "initial": 0.9923764988745987,
+          "scale": 0.01,
+          "targets": [
+            {
+              "system": "acetone",
+              "path": "R.1.1.scale"
+            }
+          ]
+        },
+        {
+          "name": "C_scale",
+          "initial": 0.9958457033615278,
+          "scale": 0.01,
+          "targets": [
+            {
+              "system": "acetone",
+              "path": "R.2.2.scale"
+            }
+          ]
+        },
+        {
+          "name": "V_surface_scale",
+          "initial": 0.9515905240067126,
+          "scale": 0.05,
+          "targets": [
+            {
+              "system": "acetone",
+              "path": "potential.scale"
+            }
+          ]
+        }
+      ],
+      "options": {
+        "workers": 1,
+        "loss": "linear",
+        "max_nfev": 60,
+        "checkpoint_path": "docs/reports/lock_consolidation_acetone_20261019.selected.checkpoint.json",
+        "initial_trust_radius": 0.1
+      }
+    }
+  }
+}

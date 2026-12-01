@@ -1,0 +1,758 @@
+{
+  "status": "pass",
+  "scope": "analytic derivatives of the approximate ORACLE-linked fragment reference plus perturbative CT energy",
+  "not_certified": [
+    "agreement of the approximate model energy with full-molecule GFN2-xTB",
+    "transferability beyond these three fixed geometries",
+    "timing advantage or asymptotic scaling"
+  ],
+  "ct_parameters": {
+    "range_bohr": 12.0,
+    "centroid_cutoff_bohr": 30.0,
+    "embedding_radius_angstrom": 12.0
+  },
+  "ct_orbital_treatment": "complete occupied/virtual blocks; Frobenius coupling norms and block centroids are invariant to rotations within each occupation subspace",
+  "finite_difference": {
+    "scheme": "central differences of independently recomputed energies",
+    "step_angstrom": 0.0001,
+    "all_cartesian_components": true,
+    "ct_max_error_tolerance_hartree_per_bohr": 5e-05,
+    "reference_max_error_tolerance_hartree_per_bohr": 2e-05
+  },
+  "overall_max_errors_hartree_per_bohr": {
+    "reference": {
+      "max_abs_hartree_per_bohr": 1.2062535618452552e-07,
+      "rms_hartree_per_bohr": 2.7936866868463828e-08
+    },
+    "ct": {
+      "max_abs_hartree_per_bohr": 5.410064765357989e-08,
+      "rms_hartree_per_bohr": 1.1425741211971953e-08
+    },
+    "combined": {
+      "max_abs_hartree_per_bohr": 1.1408541413047285e-07,
+      "rms_hartree_per_bohr": 3.090718920451881e-08
+    }
+  },
+  "systems": [
+    {
+      "name": "water_dimer",
+      "chemical_regime": "noncovalent hydrogen-bonded dimer",
+      "atoms": 6,
+      "fragments": 2,
+      "embedding_sites": 6,
+      "ct_single_excitations": 2,
+      "integer_fragment_occupations": true,
+      "ct_energy_hartree": -0.0010096796458439988,
+      "finite_difference_step_angstrom": 0.0001,
+      "coordinate_component_count": 18,
+      "reference_gradient_error": {
+        "max_abs_hartree_per_bohr": 1.2062535618452552e-07,
+        "rms_hartree_per_bohr": 4.9122271399194305e-08
+      },
+      "ct_gradient_error": {
+        "max_abs_hartree_per_bohr": 1.7673878588506803e-08,
+        "rms_hartree_per_bohr": 7.85380508106224e-09
+      },
+      "combined_gradient_error": {
+        "max_abs_hartree_per_bohr": 1.1408541413047285e-07,
+        "rms_hartree_per_bohr": 4.7680810866029614e-08
+      },
+      "coordinate_checks": [
+        {
+          "atom_zero_based": 0,
+          "axis": "x",
+          "reference_abs_error_hartree_per_bohr": 3.0898283643037566e-08,
+          "ct_abs_error_hartree_per_bohr": 1.7673878588506803e-08,
+          "combined_abs_error_hartree_per_bohr": 4.8570730189559375e-08
+        },
+        {
+          "atom_zero_based": 0,
+          "axis": "y",
+          "reference_abs_error_hartree_per_bohr": 1.0788357341501298e-07,
+          "ct_abs_error_hartree_per_bohr": 8.549671315209208e-09,
+          "combined_abs_error_hartree_per_bohr": 9.933362096932463e-08
+        },
+        {
+          "atom_zero_based": 0,
+          "axis": "z",
+          "reference_abs_error_hartree_per_bohr": 6.3375133446872414e-18,
+          "ct_abs_error_hartree_per_bohr": 3.0159790020059233e-19,
+          "combined_abs_error_hartree_per_bohr": 6.639111244887834e-18
+        },
+        {
+          "atom_zero_based": 1,
+          "axis": "x",
+          "reference_abs_error_hartree_per_bohr": 7.205168605847745e-09,
+          "ct_abs_error_hartree_per_bohr": 1.0810948180076108e-08,
+          "combined_abs_error_hartree_per_bohr": 1.8014833912810557e-08
+        },
+        {
+          "atom_zero_based": 1,
+          "axis": "y",
+          "reference_abs_error_hartree_per_bohr": 4.7290451804515854e-08,
+          "ct_abs_error_hartree_per_bohr": 3.2113695863232768e-09,
+          "combined_abs_error_hartree_per_bohr": 5.050235553881455e-08
+        },
+        {
+          "atom_zero_based": 1,
+          "axis": "z",
+          "reference_abs_error_hartree_per_bohr": 6.586884523711276e-17,
+          "ct_abs_error_hartree_per_bohr": 4.942855635791323e-20,
+          "combined_abs_error_hartree_per_bohr": 6.591827379347068e-17
+        },
+        {
+          "atom_zero_based": 2,
+          "axis": "x",
+          "reference_abs_error_hartree_per_bohr": 9.25557077594702e-09,
+          "ct_abs_error_hartree_per_bohr": 6.564957351462672e-09,
+          "combined_abs_error_hartree_per_bohr": 1.5821636010007745e-08
+        },
+        {
+          "atom_zero_based": 2,
+          "axis": "y",
+          "reference_abs_error_hartree_per_bohr": 7.529055915181382e-08,
+          "ct_abs_error_hartree_per_bohr": 1.187330789052861e-08,
+          "combined_abs_error_hartree_per_bohr": 6.341782098030421e-08
+        },
+        {
+          "atom_zero_based": 2,
+          "axis": "z",
+          "reference_abs_error_hartree_per_bohr": 5.953133189242552e-17,
+          "ct_abs_error_hartree_per_bohr": 2.552435020150608e-19,
+          "combined_abs_error_hartree_per_bohr": 5.927608839041045e-17
+        },
+        {
+          "atom_zero_based": 3,
+          "axis": "x",
+          "reference_abs_error_hartree_per_bohr": 1.833600316025752e-08,
+          "ct_abs_error_hartree_per_bohr": 1.3576144963322982e-08,
+          "combined_abs_error_hartree_per_bohr": 3.190892487910102e-08
+        },
+        {
+          "atom_zero_based": 3,
+          "axis": "y",
+          "reference_abs_error_hartree_per_bohr": 1.2062535618452552e-07,
+          "ct_abs_error_hartree_per_bohr": 6.537590314698201e-09,
+          "combined_abs_error_hartree_per_bohr": 1.1408541413047285e-07
+        },
+        {
+          "atom_zero_based": 3,
+          "axis": "z",
+          "reference_abs_error_hartree_per_bohr": 9.236748947650431e-18,
+          "ct_abs_error_hartree_per_bohr": 8.25680756247607e-20,
+          "combined_abs_error_hartree_per_bohr": 9.319317023275192e-18
+        },
+        {
+          "atom_zero_based": 4,
+          "axis": "x",
+          "reference_abs_error_hartree_per_bohr": 3.812370773454213e-08,
+          "ct_abs_error_hartree_per_bohr": 8.251979486772858e-09,
+          "combined_abs_error_hartree_per_bohr": 4.6371661896211364e-08
+        },
+        {
+          "atom_zero_based": 4,
+          "axis": "y",
+          "reference_abs_error_hartree_per_bohr": 3.3001439935821664e-08,
+          "ct_abs_error_hartree_per_bohr": 2.673126455573409e-09,
+          "combined_abs_error_hartree_per_bohr": 3.567462892890144e-08
+        },
+        {
+          "atom_zero_based": 4,
+          "axis": "z",
+          "reference_abs_error_hartree_per_bohr": 1.8443319019962824e-17,
+          "ct_abs_error_hartree_per_bohr": 6.002956975873078e-21,
+          "combined_abs_error_hartree_per_bohr": 1.8449321976938697e-17
+        },
+        {
+          "atom_zero_based": 5,
+          "axis": "x",
+          "reference_abs_error_hartree_per_bohr": 5.321960102645795e-09,
+          "ct_abs_error_hartree_per_bohr": 5.325188461090084e-09,
+          "combined_abs_error_hartree_per_bohr": 3.6225141809842487e-12
+        },
+        {
+          "atom_zero_based": 5,
+          "axis": "y",
+          "reference_abs_error_hartree_per_bohr": 7.307687992230694e-08,
+          "ct_abs_error_hartree_per_bohr": 9.10515844291344e-09,
+          "combined_abs_error_hartree_per_bohr": 6.396994003217069e-08
+        },
+        {
+          "atom_zero_based": 5,
+          "axis": "z",
+          "reference_abs_error_hartree_per_bohr": 9.206570072312396e-18,
+          "ct_abs_error_hartree_per_bohr": 7.358000784064224e-20,
+          "combined_abs_error_hartree_per_bohr": 9.132990064471754e-18
+        }
+      ]
+    },
+    {
+      "name": "ammonia_water",
+      "chemical_regime": "heteromolecular noncovalent dimer",
+      "atoms": 7,
+      "fragments": 2,
+      "embedding_sites": 7,
+      "ct_single_excitations": 3,
+      "integer_fragment_occupations": true,
+      "ct_energy_hartree": -0.00040224946547569166,
+      "finite_difference_step_angstrom": 0.0001,
+      "coordinate_component_count": 21,
+      "reference_gradient_error": {
+        "max_abs_hartree_per_bohr": 8.833878075830554e-08,
+        "rms_hartree_per_bohr": 2.892575337675516e-08
+      },
+      "ct_gradient_error": {
+        "max_abs_hartree_per_bohr": 5.410064765357989e-08,
+        "rms_hartree_per_bohr": 1.6677543747476604e-08
+      },
+      "combined_gradient_error": {
+        "max_abs_hartree_per_bohr": 8.694028769216239e-08,
+        "rms_hartree_per_bohr": 3.32842905766859e-08
+      },
+      "coordinate_checks": [
+        {
+          "atom_zero_based": 0,
+          "axis": "x",
+          "reference_abs_error_hartree_per_bohr": 2.324026400837842e-08,
+          "ct_abs_error_hartree_per_bohr": 1.2108941128442796e-10,
+          "combined_abs_error_hartree_per_bohr": 2.3115491933761723e-08
+        },
+        {
+          "atom_zero_based": 0,
+          "axis": "y",
+          "reference_abs_error_hartree_per_bohr": 5.171030204725868e-09,
+          "ct_abs_error_hartree_per_bohr": 1.1649785039506136e-10,
+          "combined_abs_error_hartree_per_bohr": 5.290002290381235e-09
+        },
+        {
+          "atom_zero_based": 0,
+          "axis": "z",
+          "reference_abs_error_hartree_per_bohr": 5.223625768047135e-10,
+          "ct_abs_error_hartree_per_bohr": 8.803613899346658e-11,
+          "combined_abs_error_hartree_per_bohr": 4.342554371650209e-10
+        },
+        {
+          "atom_zero_based": 1,
+          "axis": "x",
+          "reference_abs_error_hartree_per_bohr": 4.0462914491223856e-08,
+          "ct_abs_error_hartree_per_bohr": 7.848909499771906e-11,
+          "combined_abs_error_hartree_per_bohr": 4.054416152809992e-08
+        },
+        {
+          "atom_zero_based": 1,
+          "axis": "y",
+          "reference_abs_error_hartree_per_bohr": 8.795975387290711e-09,
+          "ct_abs_error_hartree_per_bohr": 1.0709257496099335e-10,
+          "combined_abs_error_hartree_per_bohr": 8.688328009300028e-09
+        },
+        {
+          "atom_zero_based": 1,
+          "axis": "z",
+          "reference_abs_error_hartree_per_bohr": 7.190786209532174e-09,
+          "ct_abs_error_hartree_per_bohr": 1.1401693821797834e-11,
+          "combined_abs_error_hartree_per_bohr": 7.179364147884976e-09
+        },
+        {
+          "atom_zero_based": 2,
+          "axis": "x",
+          "reference_abs_error_hartree_per_bohr": 8.20938272916294e-09,
+          "ct_abs_error_hartree_per_bohr": 6.962168541697138e-11,
+          "combined_abs_error_hartree_per_bohr": 8.141403076006304e-09
+        },
+        {
+          "atom_zero_based": 2,
+          "axis": "y",
+          "reference_abs_error_hartree_per_bohr": 2.6061127547660767e-08,
+          "ct_abs_error_hartree_per_bohr": 3.772741332174959e-11,
+          "combined_abs_error_hartree_per_bohr": 2.6025067406676428e-08
+        },
+        {
+          "atom_zero_based": 2,
+          "axis": "z",
+          "reference_abs_error_hartree_per_bohr": 7.740099033058667e-09,
+          "ct_abs_error_hartree_per_bohr": 1.1266533563839172e-12,
+          "combined_abs_error_hartree_per_bohr": 7.735944636180075e-09
+        },
+        {
+          "atom_zero_based": 3,
+          "axis": "x",
+          "reference_abs_error_hartree_per_bohr": 6.852045545541197e-09,
+          "ct_abs_error_hartree_per_bohr": 6.314019087201594e-11,
+          "combined_abs_error_hartree_per_bohr": 6.7895717451027515e-09
+        },
+        {
+          "atom_zero_based": 3,
+          "axis": "y",
+          "reference_abs_error_hartree_per_bohr": 1.4318647933997397e-08,
+          "ct_abs_error_hartree_per_bohr": 8.841145406789574e-11,
+          "combined_abs_error_hartree_per_bohr": 1.422661893846211e-08
+        },
+        {
+          "atom_zero_based": 3,
+          "axis": "z",
+          "reference_abs_error_hartree_per_bohr": 1.5296887256877056e-08,
+          "ct_abs_error_hartree_per_bohr": 1.0568190266011088e-10,
+          "combined_abs_error_hartree_per_bohr": 1.5191735487640745e-08
+        },
+        {
+          "atom_zero_based": 4,
+          "axis": "x",
+          "reference_abs_error_hartree_per_bohr": 3.425795468310622e-08,
+          "ct_abs_error_hartree_per_bohr": 5.971451233390945e-09,
+          "combined_abs_error_hartree_per_bohr": 4.023071015950633e-08
+        },
+        {
+          "atom_zero_based": 4,
+          "axis": "y",
+          "reference_abs_error_hartree_per_bohr": 8.833878075830554e-08,
+          "ct_abs_error_hartree_per_bohr": 1.3986882795632288e-09,
+          "combined_abs_error_hartree_per_bohr": 8.694028769216239e-08
+        },
+        {
+          "atom_zero_based": 4,
+          "axis": "z",
+          "reference_abs_error_hartree_per_bohr": 1.67997849312429e-09,
+          "ct_abs_error_hartree_per_bohr": 5.410064765357989e-08,
+          "combined_abs_error_hartree_per_bohr": 5.241937323639291e-08
+        },
+        {
+          "atom_zero_based": 5,
+          "axis": "x",
+          "reference_abs_error_hartree_per_bohr": 2.4756056680097158e-08,
+          "ct_abs_error_hartree_per_bohr": 3.4406294965871886e-09,
+          "combined_abs_error_hartree_per_bohr": 2.8192046811403512e-08
+        },
+        {
+          "atom_zero_based": 5,
+          "axis": "y",
+          "reference_abs_error_hartree_per_bohr": 2.7713021946706995e-08,
+          "ct_abs_error_hartree_per_bohr": 1.7006710038717024e-09,
+          "combined_abs_error_hartree_per_bohr": 2.941465883365968e-08
+        },
+        {
+          "atom_zero_based": 5,
+          "axis": "z",
+          "reference_abs_error_hartree_per_bohr": 4.063894007010245e-10,
+          "ct_abs_error_hartree_per_bohr": 7.295492088713226e-10,
+          "combined_abs_error_hartree_per_bohr": 3.209375887876925e-10
+        },
+        {
+          "atom_zero_based": 6,
+          "axis": "x",
+          "reference_abs_error_hartree_per_bohr": 1.2029723369787887e-08,
+          "ct_abs_error_hartree_per_bohr": 2.636344287082655e-09,
+          "combined_abs_error_hartree_per_bohr": 1.466796270381543e-08
+        },
+        {
+          "atom_zero_based": 6,
+          "axis": "y",
+          "reference_abs_error_hartree_per_bohr": 5.8636234781810244e-08,
+          "ct_abs_error_hartree_per_bohr": 3.0582634451682515e-09,
+          "combined_abs_error_hartree_per_bohr": 5.5576043156424504e-08
+        },
+        {
+          "atom_zero_based": 6,
+          "axis": "z",
+          "reference_abs_error_hartree_per_bohr": 8.07026035191602e-10,
+          "ct_abs_error_hartree_per_bohr": 5.333672664833491e-08,
+          "combined_abs_error_hartree_per_bohr": 5.2533551523009994e-08
+        }
+      ]
+    },
+    {
+      "name": "ethane_oracle_cut",
+      "chemical_regime": "covalent C-C cut with link atoms",
+      "atoms": 8,
+      "fragments": 2,
+      "embedding_sites": 0,
+      "ct_single_excitations": 2,
+      "integer_fragment_occupations": true,
+      "ct_energy_hartree": -0.01599558503809062,
+      "finite_difference_step_angstrom": 0.0001,
+      "coordinate_component_count": 24,
+      "reference_gradient_error": {
+        "max_abs_hartree_per_bohr": 1.833125252634349e-08,
+        "rms_hartree_per_bohr": 9.224914416764533e-09
+      },
+      "ct_gradient_error": {
+        "max_abs_hartree_per_bohr": 1.995086427140913e-08,
+        "rms_hartree_per_bohr": 6.571335678377422e-09
+      },
+      "combined_gradient_error": {
+        "max_abs_hartree_per_bohr": 3.1027813152118e-08,
+        "rms_hartree_per_bohr": 1.3158141438768178e-08
+      },
+      "coordinate_checks": [
+        {
+          "atom_zero_based": 0,
+          "axis": "x",
+          "reference_abs_error_hartree_per_bohr": 1.1074057254534253e-08,
+          "ct_abs_error_hartree_per_bohr": 1.995086427140913e-08,
+          "combined_abs_error_hartree_per_bohr": 3.1027813152118e-08
+        },
+        {
+          "atom_zero_based": 0,
+          "axis": "y",
+          "reference_abs_error_hartree_per_bohr": 5.45204377445259e-09,
+          "ct_abs_error_hartree_per_bohr": 3.481423703410145e-10,
+          "combined_abs_error_hartree_per_bohr": 5.1042410552799365e-09
+        },
+        {
+          "atom_zero_based": 0,
+          "axis": "z",
+          "reference_abs_error_hartree_per_bohr": 9.400081555323216e-12,
+          "ct_abs_error_hartree_per_bohr": 3.9475647071377944e-13,
+          "combined_abs_error_hartree_per_bohr": 9.40010828983369e-12
+        },
+        {
+          "atom_zero_based": 1,
+          "axis": "x",
+          "reference_abs_error_hartree_per_bohr": 1.1074057254534253e-08,
+          "ct_abs_error_hartree_per_bohr": 1.9950845904156966e-08,
+          "combined_abs_error_hartree_per_bohr": 3.1027813152118e-08
+        },
+        {
+          "atom_zero_based": 1,
+          "axis": "y",
+          "reference_abs_error_hartree_per_bohr": 5.45204377445259e-09,
+          "ct_abs_error_hartree_per_bohr": 3.481148643975771e-10,
+          "combined_abs_error_hartree_per_bohr": 5.104241021939453e-09
+        },
+        {
+          "atom_zero_based": 1,
+          "axis": "z",
+          "reference_abs_error_hartree_per_bohr": 9.400081555323216e-12,
+          "ct_abs_error_hartree_per_bohr": 4.4068644747847236e-13,
+          "combined_abs_error_hartree_per_bohr": 9.400139460063113e-12
+        },
+        {
+          "atom_zero_based": 2,
+          "axis": "x",
+          "reference_abs_error_hartree_per_bohr": 3.846453808242778e-09,
+          "ct_abs_error_hartree_per_bohr": 6.308088361123981e-09,
+          "combined_abs_error_hartree_per_bohr": 1.015033784801389e-08
+        },
+        {
+          "atom_zero_based": 2,
+          "axis": "y",
+          "reference_abs_error_hartree_per_bohr": 1.833125252634349e-08,
+          "ct_abs_error_hartree_per_bohr": 5.921966896894892e-10,
+          "combined_abs_error_hartree_per_bohr": 1.773876208421843e-08
+        },
+        {
+          "atom_zero_based": 2,
+          "axis": "z",
+          "reference_abs_error_hartree_per_bohr": 1.880011422279067e-11,
+          "ct_abs_error_hartree_per_bohr": 8.353534627082101e-13,
+          "combined_abs_error_hartree_per_bohr": 1.4100081249812878e-11
+        },
+        {
+          "atom_zero_based": 3,
+          "axis": "x",
+          "reference_abs_error_hartree_per_bohr": 3.846453565381491e-09,
+          "ct_abs_error_hartree_per_bohr": 6.3077854144371476e-09,
+          "combined_abs_error_hartree_per_bohr": 1.0150337584335922e-08
+        },
+        {
+          "atom_zero_based": 3,
+          "axis": "y",
+          "reference_abs_error_hartree_per_bohr": 6.404354076575136e-09,
+          "ct_abs_error_hartree_per_bohr": 7.199288821341243e-11,
+          "combined_abs_error_hartree_per_bohr": 6.331360593789248e-09
+        },
+        {
+          "atom_zero_based": 3,
+          "axis": "z",
+          "reference_abs_error_hartree_per_bohr": 1.4237045597997877e-08,
+          "ct_abs_error_hartree_per_bohr": 3.822903694994384e-10,
+          "combined_abs_error_hartree_per_bohr": 1.3857711114034776e-08
+        },
+        {
+          "atom_zero_based": 4,
+          "axis": "x",
+          "reference_abs_error_hartree_per_bohr": 3.841753554167937e-09,
+          "ct_abs_error_hartree_per_bohr": 6.308418831584006e-09,
+          "combined_abs_error_hartree_per_bohr": 1.0150337619030392e-08
+        },
+        {
+          "atom_zero_based": 4,
+          "axis": "y",
+          "reference_abs_error_hartree_per_bohr": 6.390253980484428e-09,
+          "ct_abs_error_hartree_per_bohr": 7.294762341923666e-11,
+          "combined_abs_error_hartree_per_bohr": 6.3172604577999e-09
+        },
+        {
+          "atom_zero_based": 4,
+          "axis": "z",
+          "reference_abs_error_hartree_per_bohr": 1.4279345882800554e-08,
+          "ct_abs_error_hartree_per_bohr": 3.8439256682190615e-10,
+          "combined_abs_error_hartree_per_bohr": 1.3895311325173854e-08
+        },
+        {
+          "atom_zero_based": 5,
+          "axis": "x",
+          "reference_abs_error_hartree_per_bohr": 3.846453808242778e-09,
+          "ct_abs_error_hartree_per_bohr": 6.308069985415041e-09,
+          "combined_abs_error_hartree_per_bohr": 1.0150337827197209e-08
+        },
+        {
+          "atom_zero_based": 5,
+          "axis": "y",
+          "reference_abs_error_hartree_per_bohr": 1.833125252634349e-08,
+          "ct_abs_error_hartree_per_bohr": 5.922152061278718e-10,
+          "combined_abs_error_hartree_per_bohr": 1.7738761928093316e-08
+        },
+        {
+          "atom_zero_based": 5,
+          "axis": "z",
+          "reference_abs_error_hartree_per_bohr": 1.880011422279067e-11,
+          "ct_abs_error_hartree_per_bohr": 8.353599332713934e-13,
+          "combined_abs_error_hartree_per_bohr": 1.4100074779249696e-11
+        },
+        {
+          "atom_zero_based": 6,
+          "axis": "x",
+          "reference_abs_error_hartree_per_bohr": 3.846453565381491e-09,
+          "ct_abs_error_hartree_per_bohr": 6.307803727262362e-09,
+          "combined_abs_error_hartree_per_bohr": 1.0150337542702559e-08
+        },
+        {
+          "atom_zero_based": 6,
+          "axis": "y",
+          "reference_abs_error_hartree_per_bohr": 6.404354076575136e-09,
+          "ct_abs_error_hartree_per_bohr": 7.196536444022128e-11,
+          "combined_abs_error_hartree_per_bohr": 6.331360578176737e-09
+        },
+        {
+          "atom_zero_based": 6,
+          "axis": "z",
+          "reference_abs_error_hartree_per_bohr": 1.4237045597997877e-08,
+          "ct_abs_error_hartree_per_bohr": 3.8226301681335006e-10,
+          "combined_abs_error_hartree_per_bohr": 1.3857710926684641e-08
+        },
+        {
+          "atom_zero_based": 7,
+          "axis": "x",
+          "reference_abs_error_hartree_per_bohr": 3.841753554167937e-09,
+          "ct_abs_error_hartree_per_bohr": 6.3084555032046075e-09,
+          "combined_abs_error_hartree_per_bohr": 1.0150337577397028e-08
+        },
+        {
+          "atom_zero_based": 7,
+          "axis": "y",
+          "reference_abs_error_hartree_per_bohr": 6.390253980484428e-09,
+          "ct_abs_error_hartree_per_bohr": 7.294756227023413e-11,
+          "combined_abs_error_hartree_per_bohr": 6.317260518515222e-09
+        },
+        {
+          "atom_zero_based": 7,
+          "axis": "z",
+          "reference_abs_error_hartree_per_bohr": 1.4279345882800554e-08,
+          "ct_abs_error_hartree_per_bohr": 3.8439253429584097e-10,
+          "combined_abs_error_hartree_per_bohr": 1.3895311359868323e-08
+        }
+      ]
+    },
+    {
+      "name": "ethane_asymmetric_oracle_cut",
+      "chemical_regime": "covalent C-C cut with link atoms; fixed symmetry-breaking geometry",
+      "atoms": 8,
+      "fragments": 2,
+      "embedding_sites": 0,
+      "ct_single_excitations": 2,
+      "integer_fragment_occupations": true,
+      "ct_energy_hartree": -0.01659543997983639,
+      "finite_difference_step_angstrom": 0.0001,
+      "coordinate_component_count": 24,
+      "reference_gradient_error": {
+        "max_abs_hartree_per_bohr": 3.3528500614776746e-08,
+        "rms_hartree_per_bohr": 1.4221090284337373e-08
+      },
+      "ct_gradient_error": {
+        "max_abs_hartree_per_bohr": 3.813616102771311e-08,
+        "rms_hartree_per_bohr": 1.1849804326503986e-08
+      },
+      "combined_gradient_error": {
+        "max_abs_hartree_per_bohr": 6.387286705100692e-08,
+        "rms_hartree_per_bohr": 2.4803266314155602e-08
+      },
+      "coordinate_checks": [
+        {
+          "atom_zero_based": 0,
+          "axis": "x",
+          "reference_abs_error_hartree_per_bohr": 3.3528500614776746e-08,
+          "ct_abs_error_hartree_per_bohr": 2.1709324679944353e-08,
+          "combined_abs_error_hartree_per_bohr": 5.5234924467573165e-08
+        },
+        {
+          "atom_zero_based": 0,
+          "axis": "y",
+          "reference_abs_error_hartree_per_bohr": 8.765930986295856e-09,
+          "ct_abs_error_hartree_per_bohr": 5.672687956089634e-09,
+          "combined_abs_error_hartree_per_bohr": 3.0915998537259237e-09
+        },
+        {
+          "atom_zero_based": 0,
+          "axis": "z",
+          "reference_abs_error_hartree_per_bohr": 6.651862550794557e-09,
+          "ct_abs_error_hartree_per_bohr": 3.824489454296032e-09,
+          "combined_abs_error_hartree_per_bohr": 1.0478041080619338e-08
+        },
+        {
+          "atom_zero_based": 1,
+          "axis": "x",
+          "reference_abs_error_hartree_per_bohr": 2.5737523029478737e-08,
+          "ct_abs_error_hartree_per_bohr": 3.813616102771311e-08,
+          "combined_abs_error_hartree_per_bohr": 6.387286705100692e-08
+        },
+        {
+          "atom_zero_based": 1,
+          "axis": "y",
+          "reference_abs_error_hartree_per_bohr": 5.524505282926417e-09,
+          "ct_abs_error_hartree_per_bohr": 8.309972284945011e-11,
+          "combined_abs_error_hartree_per_bohr": 5.4413045822571116e-09
+        },
+        {
+          "atom_zero_based": 1,
+          "axis": "z",
+          "reference_abs_error_hartree_per_bohr": 1.439502239630741e-09,
+          "ct_abs_error_hartree_per_bohr": 3.9370894968672465e-09,
+          "combined_abs_error_hartree_per_bohr": 5.380373798401228e-09
+        },
+        {
+          "atom_zero_based": 2,
+          "axis": "x",
+          "reference_abs_error_hartree_per_bohr": 1.1546364669934306e-08,
+          "ct_abs_error_hartree_per_bohr": 8.038414922410808e-09,
+          "combined_abs_error_hartree_per_bohr": 1.9584100292846518e-08
+        },
+        {
+          "atom_zero_based": 2,
+          "axis": "y",
+          "reference_abs_error_hartree_per_bohr": 1.7708279178088593e-08,
+          "ct_abs_error_hartree_per_bohr": 1.4607493816973238e-09,
+          "combined_abs_error_hartree_per_bohr": 1.6246896392471677e-08
+        },
+        {
+          "atom_zero_based": 2,
+          "axis": "z",
+          "reference_abs_error_hartree_per_bohr": 1.12542915188963e-09,
+          "ct_abs_error_hartree_per_bohr": 3.674512826445323e-10,
+          "combined_abs_error_hartree_per_bohr": 7.551321432844489e-10
+        },
+        {
+          "atom_zero_based": 3,
+          "axis": "x",
+          "reference_abs_error_hartree_per_bohr": 1.1054345515348896e-08,
+          "ct_abs_error_hartree_per_bohr": 2.9592864469671354e-09,
+          "combined_abs_error_hartree_per_bohr": 1.401398079525773e-08
+        },
+        {
+          "atom_zero_based": 3,
+          "axis": "y",
+          "reference_abs_error_hartree_per_bohr": 3.733175662698485e-09,
+          "ct_abs_error_hartree_per_bohr": 1.2047608288594247e-09,
+          "combined_abs_error_hartree_per_bohr": 4.93787223262987e-09
+        },
+        {
+          "atom_zero_based": 3,
+          "axis": "z",
+          "reference_abs_error_hartree_per_bohr": 1.076969710980813e-08,
+          "ct_abs_error_hartree_per_bohr": 6.764143092212807e-09,
+          "combined_abs_error_hartree_per_bohr": 1.753686952252198e-08
+        },
+        {
+          "atom_zero_based": 4,
+          "axis": "x",
+          "reference_abs_error_hartree_per_bohr": 1.1430694439595879e-08,
+          "ct_abs_error_hartree_per_bohr": 9.638476711638228e-09,
+          "combined_abs_error_hartree_per_bohr": 2.1072503408881005e-08
+        },
+        {
+          "atom_zero_based": 4,
+          "axis": "y",
+          "reference_abs_error_hartree_per_bohr": 7.281247257906465e-09,
+          "ct_abs_error_hartree_per_bohr": 6.761518779336423e-09,
+          "combined_abs_error_hartree_per_bohr": 1.4041490048813388e-08
+        },
+        {
+          "atom_zero_based": 4,
+          "axis": "z",
+          "reference_abs_error_hartree_per_bohr": 1.5814825449211867e-08,
+          "ct_abs_error_hartree_per_bohr": 1.4256773735524253e-08,
+          "combined_abs_error_hartree_per_bohr": 3.0073242365119546e-08
+        },
+        {
+          "atom_zero_based": 5,
+          "axis": "x",
+          "reference_abs_error_hartree_per_bohr": 8.978867233055965e-09,
+          "ct_abs_error_hartree_per_bohr": 1.3885668201634588e-08,
+          "combined_abs_error_hartree_per_bohr": 2.286269948359454e-08
+        },
+        {
+          "atom_zero_based": 5,
+          "axis": "y",
+          "reference_abs_error_hartree_per_bohr": 2.5974353418112273e-08,
+          "ct_abs_error_hartree_per_bohr": 1.6988182775443117e-08,
+          "combined_abs_error_hartree_per_bohr": 4.296202212039635e-08
+        },
+        {
+          "atom_zero_based": 5,
+          "axis": "z",
+          "reference_abs_error_hartree_per_bohr": 8.620348965898694e-11,
+          "ct_abs_error_hartree_per_bohr": 3.762693877393947e-09,
+          "combined_abs_error_hartree_per_bohr": 3.849301277031314e-09
+        },
+        {
+          "atom_zero_based": 6,
+          "axis": "x",
+          "reference_abs_error_hartree_per_bohr": 7.838800809845115e-09,
+          "ct_abs_error_hartree_per_bohr": 9.858600742728742e-09,
+          "combined_abs_error_hartree_per_bohr": 1.7695473801537798e-08
+        },
+        {
+          "atom_zero_based": 6,
+          "axis": "y",
+          "reference_abs_error_hartree_per_bohr": 8.272936436598544e-09,
+          "ct_abs_error_hartree_per_bohr": 3.1507163009234646e-09,
+          "combined_abs_error_hartree_per_bohr": 1.1423781254293885e-08
+        },
+        {
+          "atom_zero_based": 6,
+          "axis": "z",
+          "reference_abs_error_hartree_per_bohr": 1.7774282509361305e-08,
+          "ct_abs_error_hartree_per_bohr": 1.0123612037647028e-09,
+          "combined_abs_error_hartree_per_bohr": 1.8786166365580836e-08
+        },
+        {
+          "atom_zero_based": 7,
+          "axis": "x",
+          "reference_abs_error_hartree_per_bohr": 9.380458701468974e-09,
+          "ct_abs_error_hartree_per_bohr": 1.3351994779774168e-08,
+          "combined_abs_error_hartree_per_bohr": 2.2731553861454756e-08
+        },
+        {
+          "atom_zero_based": 7,
+          "axis": "y",
+          "reference_abs_error_hartree_per_bohr": 1.0006136173107416e-08,
+          "ct_abs_error_hartree_per_bohr": 1.0433199968892803e-08,
+          "combined_abs_error_hartree_per_bohr": 2.043737167001236e-08
+        },
+        {
+          "atom_zero_based": 7,
+          "axis": "z",
+          "reference_abs_error_hartree_per_bohr": 1.9753093064012184e-08,
+          "ct_abs_error_hartree_per_bohr": 5.147114459473634e-09,
+          "combined_abs_error_hartree_per_bohr": 2.490157530524173e-08
+        }
+      ]
+    }
+  ],
+  "acceptance_cases_status": "pass",
+  "symmetric_ethane_diagnostic": {
+    "status": "pass",
+    "max_ct_gradient_error_hartree_per_bohr": 1.995086427140913e-08,
+    "tolerance_hartree_per_bohr": 5e-05,
+    "note": "Exact symmetry is included in the acceptance set and passes with the occupation-subspace CT treatment."
+  }
+}

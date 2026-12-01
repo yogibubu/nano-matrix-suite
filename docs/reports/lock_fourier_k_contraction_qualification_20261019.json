@@ -1,0 +1,48 @@
+{
+  "schema": "matrix.lock.fourier_k_contraction_qualification.v1",
+  "exit_code": 0,
+  "command": [
+    "/opt/miniconda3/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_matrix_lock.py",
+    "tests/test_matrix_lock_spectral_fit.py",
+    "tests/test_matrix_oracle_pi_lock.py",
+    "tests/test_matrix_lock_general_lam_manifest.py",
+    "tests/test_matrix_lock_two_top_transport.py",
+    "tests/test_matrix_lock_fourier_lam.py",
+    "tests/test_matrix_lock_g36_rovib.py",
+    "tests/test_matrix_lock_tunneling_manifold.py",
+    "tests/test_matrix_lock_spin_hyperfine.py",
+    "tests/test_matrix_rovib_workflows.py",
+    "tests/test_matrix_lock_unified.py",
+    "tests/test_matrix_cli.py::test_gaussian_promote_rovib_cli_calls_adapter",
+    "tests/test_matrix_cli.py::test_rovib_summarize_cli_prints_summary",
+    "tests/test_matrix_cli.py::test_lock_rotor_input_cli_writes_compatibility_input",
+    "tests/test_matrix_cli.py::test_lock_esalc_scan_help_uses_only_public_esalc_name",
+    "tests/test_matrix_cli.py::test_lock_rotor_spectrum_cli_calls_native_writer"
+  ],
+  "stdout": "........................................................................ [ 50%]\n......................................................................   [100%]\n142 passed in 16.93s\n",
+  "stderr": "",
+  "wall_seconds": 18.25990349985659,
+  "valid_schemas": [
+    "matrix.lock.lam_rotation_result.v1.json",
+    "matrix.lock.lam_spectral_fit.v1.json",
+    "matrix.lock.lam_spectral_fit_checkpoint.v1.json",
+    "matrix.lock.lam_spectral_fit_result.v1.json",
+    "matrix.lock.workflow.v1.json"
+  ],
+  "source_sha256": {
+    "packages/matrix-rovib/src/matrix_rovib/lam_rotation.py": "aa5c4a6646c6fc5edd8d2bf4781201b148ec55dce48cea61608b4311feb0cd70",
+    "packages/matrix-rovib/src/matrix_rovib/lam_fourier.py": "0b96bccb6e9150c6cf99c078356620d0bee9e1e3817ebe2eb46fa9c464b2d989",
+    "packages/matrix-rovib/src/matrix_rovib/lam_k_contraction.py": "b2501290eb2bfad9a63de6a8acd09e37ef6b15bd47dcc5c536e6e5c6d38ae5f4",
+    "packages/matrix-rovib/src/matrix_rovib/_iterative_roots.py": "c6e152dc2f95d376abdb9f6cbe5f25b459ba917710929797c88911159c59bc90",
+    "packages/matrix-rovib/src/matrix_rovib/lam_fit.py": "77a6910b5fb8ebf06ca2e230742a3836f090a0cceb93a726bf71d5986463af72",
+    "packages/matrix-rovib/src/matrix_rovib/general_lam_operator.py": "9050c1044ee35d4bfe57f2a0d6ab2b89b0b56f38638d8ab7f0571e37037836b7",
+    "packages/matrix-rovib/src/matrix_rovib/spin_hyperfine.py": "5966a173d228f675b813a96956ef8a7607aa28184c3f8942f064a79bfe1a7af3",
+    "packages/matrix-rovib/src/matrix_rovib/lock_workflow.py": "145b80898b48695586be101703202167e62669ee30e990bbf4fbb0c3351016a9",
+    "tests/test_matrix_lock_fourier_lam.py": "59bb6ae172e0a7b12999f1d33f7a5bb7be315b5031787d32d4afc5f5dccedf55",
+    "tests/test_matrix_lock_g36_rovib.py": "b655165be37a953d520843a5273953da0e2e2ebef52d682b4588a2bd16ee05f0"
+  }
+}

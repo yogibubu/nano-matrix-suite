@@ -1,0 +1,37 @@
+{
+  "$id": "matrix.lock.performance_profile.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": true,
+  "properties": {
+    "certified": {
+      "type": "boolean"
+    },
+    "dimension": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "kernels": {
+      "type": "object"
+    },
+    "recommended_backend": {
+      "type": "string"
+    },
+    "schema": {
+      "const": "matrix.lock.performance_profile.v1"
+    },
+    "term_count": {
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "schema",
+    "dimension",
+    "term_count",
+    "kernels",
+    "recommended_backend",
+    "certified"
+  ],
+  "title": "matrix.lock.performance_profile.v1",
+  "type": "object"
+}

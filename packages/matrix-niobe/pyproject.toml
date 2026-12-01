@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools==84.0.0", "wheel==0.48.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "matrix-niobe"
+version = "0.1.0rc8"
+description = "MATRIX generic inspection, diagnostics, reports and visualization artifacts"
+requires-python = ">=3.11"
+dependencies = ["matrix-core==0.1.0rc8", "numpy>=1.24"]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.7"]
+
+[project.scripts]
+niobe = "matrix_niobe.cli:main"
+matrix-niobe = "matrix_niobe.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

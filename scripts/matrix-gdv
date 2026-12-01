@@ -1,0 +1,64 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Stable MATRIX entry point for Gaussian DV.  The scientific backend is GDV;
+# Gaussian 16 remains an explicit interoperability profile only.
+
+if [ -n "${MATRIX_GDV_COMMAND:-}" ]; then
+    # shellcheck disable=SC2086
+    exec ${MATRIX_GDV_COMMAND} "$@"
+fi
+
+if [ -z "${MATRIX_GDV_DIR:-}" ] \
+    && [ "$(uname -s 2>/dev/null)" = "Linux" ] \
+    && [ -x "${HOME}/matrix/bin/gdv32run" ]
+then
+    exec "${HOME}/matrix/bin/gdv32run" "$@"
+fi
+
+gdv_dir=""
+for candidate in \
+    "${MATRIX_GDV_DIR:-}" \
+    "${HOME}/gdv_j32p/gdv" \
+    "${HOME}/Documents/gdv.j32+" \
+    "${HOME}/gaussian_versions/gdv.j32/gdv"
+do
+    if [ -n "$candidate" ] && [ -x "$candidate/gdv" ]; then
+        gdv_dir="$candidate"
+        break
+    fi
+done
+
+if [ -z "$gdv_dir" ]; then
+    printf '%s\n' \
+        "matrix-gdv: no GDV installation found." \
+        "Set MATRIX_GDV_DIR to the directory containing the gdv executable." >&2
+    exit 127
+fi
+
+export MATRIX_GDV_DIR="$gdv_dir"
+export GAUSS_EXEDIR="${GAUSS_EXEDIR:-$gdv_dir/bsd:$gdv_dir/local:$gdv_dir/extras:$gdv_dir}"
+export GAUSS_LEXEDIR="${GAUSS_LEXEDIR:-$gdv_dir/linda-exe}"
+export GAUSS_ARCHDIR="${GAUSS_ARCHDIR:-$gdv_dir/arch}"
+export GAUSS_BSDDIR="${GAUSS_BSDDIR:-$gdv_dir/bsd}"
+export GDVBASIS="${GDVBASIS:-$gdv_dir/basis}"
+export GFORTRAN_UNBUFFERED_ALL="${GFORTRAN_UNBUFFERED_ALL:-Y}"
+export KMP_WARNINGS="${KMP_WARNINGS:-0}"
+
+if [ -z "${GAUSS_SCRDIR:-}" ]; then
+    if [ "$(uname -s 2>/dev/null)" = "Darwin" ]; then
+        export GAUSS_SCRDIR="$HOME/Documents/gdv_scratch"
+    elif [ -d "/local/scratch/${USER:-}" ]; then
+        export GAUSS_SCRDIR="/local/scratch/${USER}"
+    else
+        export GAUSS_SCRDIR="${TMPDIR:-/tmp}/matrix-gdv-${USER:-user}"
+    fi
+fi
+mkdir -p "$GAUSS_SCRDIR"
+
+case ":${PATH:-}:" in
+    *":$gdv_dir:"*) ;;
+    *) export PATH="${PATH:+$PATH:}$gdv_dir/bsd:$gdv_dir" ;;
+esac
+
+exec "$gdv_dir/gdv" "$@"

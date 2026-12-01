@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.ch3sh_ram36_performance.v1",
+  "type": "object",
+  "required": ["schema", "configuration", "metrics", "acceptance", "passed", "timing_note"],
+  "properties": {
+    "schema": {"const": "matrix.lock.ch3sh_ram36_performance.v1"},
+    "configuration": {"type": "object"},
+    "metrics": {"type": "object"},
+    "acceptance": {"type": "object", "additionalProperties": {"type": "boolean"}},
+    "passed": {"type": "boolean"},
+    "timing_note": {"type": "string"}
+  }
+}

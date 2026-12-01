@@ -1,0 +1,71 @@
+{
+  "schema": "matrix.localized_gfn2_true_eri_atomic_tilt_fit.v1",
+  "fit_data": "docs/reports/localized_gfn2_lcb26_bond_fit_data_20261003.json",
+  "eri_data": "docs/reports/localized_gfn2_lcb26_true_bond_eri_audit_20261003.json",
+  "model": "GFN2 plus -0.5 sqrt(lambda_A lambda_B) K_ref^2/Delta_ref exp{[2(K'/K+tilt_AB)-g]x+[logK''+shape]x^2}",
+  "fixed_gap_log_slope_per_bohr": -1.2,
+  "parameters": {
+    "scale_H": 0.8164966355255804,
+    "scale_C": 0.5747772094872416,
+    "scale_N": 0.4217634791438394,
+    "scale_O": 1.2688395463153042,
+    "radial_tilt_H_per_bohr": -1.1273692064567942,
+    "radial_tilt_C_per_bohr": -0.6860453322842969,
+    "radial_tilt_N_per_bohr": -0.8598508750682803,
+    "radial_tilt_O_per_bohr": -0.6833357037972485,
+    "log_curvature_shift_per_bohr2": -1.4330299340315114
+  },
+  "adjustable_parameters": 9,
+  "fit_counts": {
+    "train_harmonic": 11,
+    "train_indexed": 315
+  },
+  "fit_weights": {
+    "harmonic_stretch": 0.5,
+    "indexed_gradient": 0.25
+  },
+  "optimizer": {
+    "success": true,
+    "message": "`ftol` termination condition is satisfied.",
+    "evaluations": 10,
+    "cost": 0.9382779750446906
+  },
+  "scores": {
+    "train_geometry": {
+      "cases": 315,
+      "mean_gradient_rms_before_hartree_per_bohr": 0.004668419179214261,
+      "mean_gradient_rms_after_hartree_per_bohr": 0.00451243398057993,
+      "stretch_curvature_rms_before_hartree_per_bohr2": null,
+      "stretch_curvature_rms_after_hartree_per_bohr2": null
+    },
+    "train": {
+      "cases": 11,
+      "mean_gradient_rms_before_hartree_per_bohr": 0.0051130297802097205,
+      "mean_gradient_rms_after_hartree_per_bohr": 0.0033505057492072402,
+      "stretch_curvature_rms_before_hartree_per_bohr2": 0.11418788685911925,
+      "stretch_curvature_rms_after_hartree_per_bohr2": 0.028523464209522304
+    },
+    "validation": {
+      "cases": 7,
+      "mean_gradient_rms_before_hartree_per_bohr": 0.00457849563721207,
+      "mean_gradient_rms_after_hartree_per_bohr": 0.0032854070788471425,
+      "stretch_curvature_rms_before_hartree_per_bohr2": 0.11134540139470178,
+      "stretch_curvature_rms_after_hartree_per_bohr2": 0.02874092744618945
+    },
+    "external_validation": {
+      "cases": 1,
+      "mean_gradient_rms_before_hartree_per_bohr": 0.0029286490086289515,
+      "mean_gradient_rms_after_hartree_per_bohr": 0.0020690050278594674,
+      "stretch_curvature_rms_before_hartree_per_bohr2": 0.10950553056545542,
+      "stretch_curvature_rms_after_hartree_per_bohr2": 0.015863399940431577
+    }
+  },
+  "selection_status": "experimental: optimized geometry remains worse than atomic Morse, though harmonic frequency MAE improves; not promoted",
+  "optimized_geometry_validation": "docs/reports/localized_gfn2_lcb26_optimized_validation_true_eri_atomic_tilt_20261003.json",
+  "optimized_force_constant_validation": "docs/reports/localized_gfn2_lcb26_true_eri_atomic_tilt_force_constants_20261003.json",
+  "limitations": [
+    "Only 11 harmonic training cases and indexed H,C,N,O geometry records.",
+    "ERI orbital response is frozen in the radial Taylor continuation.",
+    "The shared gap slope comes from H2 and H2O pilots, not analytic GFN2 response."
+  ]
+}

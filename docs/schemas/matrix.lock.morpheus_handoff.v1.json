@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.morpheus_handoff.v1.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "isotopologues", "lock_provenance", "morpheus_weighting"],
+  "properties": {
+    "schema": {"const": "matrix.lock.morpheus_handoff.v1"},
+    "joint_covariance_MHz2": {"type": "array", "items": {"type": "array", "items": {"type": "number"}}},
+    "joint_covariance_labels": {"type": "array", "items": {"type": "string"}},
+    "isotopologues": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["label", "constants", "substitutions", "vibrational_correction", "electronic_correction", "sigma_MHz", "covariance_MHz2"],
+        "properties": {
+          "covariance_MHz2": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {"type": "number"}
+            }
+          }
+        }
+      }
+    },
+    "lock_provenance": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["label", "lock_fit_result", "lock_rotational_covariance_MHz2", "morpheus_input_covariance_MHz2", "uncertainty_source"],
+        "properties": {
+          "lock_rotational_covariance_MHz2": {
+            "oneOf": [{"type": "array"}, {"type": "null"}]
+          }
+        }
+      }
+    },
+    "morpheus_weighting": {"type": "string"}
+  }
+}

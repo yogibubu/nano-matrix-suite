@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.dme_cdms_catalog_audit.v1",
+  "title": "LOCK dimethyl-ether CDMS catalog audit",
+  "type": "object",
+  "required": [
+    "schema",
+    "source",
+    "record_count",
+    "frequency_range_MHz",
+    "uncertainty_range_MHz",
+    "maximum_J",
+    "torsional_species",
+    "checks",
+    "passed",
+    "scientific_boundary"
+  ],
+  "properties": {
+    "schema": {"const": "matrix.lock.dme_cdms_catalog_audit.v1"},
+    "source": {
+      "type": "object",
+      "required": ["url", "local_file", "sha256", "record_kind"]
+    },
+    "record_count": {"type": "integer", "minimum": 1},
+    "frequency_range_MHz": {
+      "type": "array",
+      "prefixItems": [{"type": "number"}, {"type": "number"}],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "uncertainty_range_MHz": {
+      "type": "array",
+      "prefixItems": [{"type": "number"}, {"type": "number"}],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "maximum_J": {"type": "integer", "minimum": 0},
+    "torsional_species": {
+      "type": "object",
+      "required": ["AA", "EE", "EA", "AE"],
+      "additionalProperties": {"type": "integer", "minimum": 1}
+    },
+    "checks": {"type": "object", "additionalProperties": {"type": "boolean"}},
+    "passed": {"type": "boolean"},
+    "scientific_boundary": {"type": "string", "minLength": 1}
+  },
+  "additionalProperties": false
+}

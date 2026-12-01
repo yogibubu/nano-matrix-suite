@@ -1,0 +1,77 @@
+{
+  "schema": "matrix.lock.manuscript_claim_review.v1",
+  "claims": [
+    {
+      "claim": "Converged native non-equivalent-two-top fit",
+      "status": "qualified_within_declared_model",
+      "evidence": "lock_dmfb24_statistical_fit_closure_20261019.json",
+      "limit": "Local stationarity, not a global minimum or operator identity with BELGI.",
+      "evidence_sha256": "c1f5ec4e665b723909c60e612980495273005d1290b63e84bae89593f49c4ab6"
+    },
+    {
+      "claim": "Numerical representation below the declared frequency budget",
+      "status": "qualified_at_final_point",
+      "evidence": "lock_dmfb24_converged_numerical_qualification_20261019.json",
+      "limit": "Quadrature uses unchanged interpolated QC fields; not electronic-structure validation.",
+      "evidence_sha256": "35e35445753d1b0ba9b2dee3ec0370bd77589bf20732540b5633d65ca834a0ae"
+    },
+    {
+      "claim": "Origin of two large residuals",
+      "status": "primary_table_reproduced_cause_unresolved",
+      "evidence": "lock_dmfb24_primary_outlier_audit_20261019.json",
+      "limit": "The same residuals occur in BELGI; close components suggest overlap or ambiguity but raw data are unavailable. Uniform 10 kHz weights are an analysis choice; source estimated accuracy is about 4 kHz.",
+      "evidence_sha256": "01bddaffe5cbb38bfc280417f38ee311c6548e73ece7591ab4949b05bb21516e"
+    },
+    {
+      "claim": "QM-to-fit interpretability",
+      "status": "local_profiles_and_weight_sensitivity_qualified",
+      "evidence": "lock_dmfb24_nonlinear_identifiability_20261019.json",
+      "limit": "Four profile points are not complete confidence intervals. Individual errors remain conditional on QM penalties and model discrepancy.",
+      "evidence_sha256": "55fc01e22942ad9c77d8a7478a649d3ab687699e54397ec464549594627f54b4"
+    },
+    {
+      "claim": "Independent prospective two-top accuracy",
+      "status": "not_demonstrated",
+      "evidence": "lock_dmfb24_frozen_prospective_predictions_20261019.json",
+      "limit": "80 frozen symmetry-channel components have no new observed frequencies; development holdout is not a fresh test.",
+      "evidence_sha256": "378f0a809522440bbc3646e0716a1018afc613d7049ca17c590dd29366dae831"
+    },
+    {
+      "claim": "Clean core-package installation and native replay",
+      "status": "qualified_on_local_host",
+      "evidence": "lock_portable_bundle_local_verification_20261019.json",
+      "limit": "Four core packages only. Actual mac-studio execution is excluded by the user.",
+      "evidence_sha256": "68644ceed2a33eebcbbef955cddf9459d01105c81740f06614bef4002c282d42"
+    },
+    {
+      "claim": "General implemented numerical scope",
+      "status": "existing_qualification_retained_not_recomputed_here",
+      "evidence": "lock_reference_scope_qualification_20261018.json",
+      "limit": "Analytic, cross-program and molecular comparisons qualify the stated cases; no universal equivalence.",
+      "evidence_sha256": "232f890efa7aee6343491a5e0063d028368b961e88d955d97a534ccaf70023c6"
+    },
+    {
+      "claim": "Calibrated predictive probabilities",
+      "status": "not_generally_demonstrated",
+      "evidence": "lock_predictive_uncertainty_qualification_20261018.json",
+      "limit": "Several recorded cases are undercovered or diagnostic-only; covariance and QM widths are explicit model assumptions.",
+      "evidence_sha256": "af31f01e01de937adae8457c5cab7a875002ef29eb50b7cfe006c707d1fc33bd"
+    },
+    {
+      "claim": "QC accuracy envelope in Table I",
+      "status": "literature_guided_starting_targets_not_universal_error_bars",
+      "evidence": null,
+      "limit": "Existing cited literature supports regime-dependent targets; these are not a new multi-molecule LOCK accuracy benchmark."
+    },
+    {
+      "claim": "Automatic exploration/refinement and GUI/CLI consistency",
+      "status": "existing_contract_tests_retained",
+      "evidence": "lock_integrated_scientific_workflow_qualification_20261018.json",
+      "limit": "Operational parity does not establish a user study or universal automatic model adequacy.",
+      "evidence_sha256": "b6abff92559ee3bffe0f72708d2b4d766ef88bad649c850041e51f289ccc3726"
+    }
+  ],
+  "prospective_measurement_validation_complete": false,
+  "mac_studio_execution": "excluded_by_user_for_this_closure",
+  "source_unchanged_model": true
+}

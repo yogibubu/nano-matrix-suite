@@ -1,0 +1,68 @@
+{
+  "schema": "matrix.sati.optical_qualification.v1",
+  "date": "2026-10-20",
+  "python": "3.13.11",
+  "test_files": [
+    "tests/test_matrix_trinity_vibronic_harmonic.py",
+    "tests/test_matrix_trinity_vibronic_execution.py",
+    "tests/test_matrix_trinity_vibronic_rates.py",
+    "tests/test_matrix_trinity_vibronic_raman.py",
+    "tests/test_matrix_trinity_vibronic_optical.py"
+  ],
+  "pytest_exit_code": 0,
+  "elapsed_seconds": 3.1281346671748906,
+  "benchmark": {
+    "ecd": {
+      "median_seconds": 0.010890833102166653,
+      "time_points": 1025,
+      "modes": 1,
+      "workers": 1,
+      "linear_solve_rhs": 2,
+      "scope": "synthetic one-mode example, warm runtime, includes orientation contractions and JSON conversion; no external-program speed comparison"
+    },
+    "cpl": {
+      "median_seconds": 0.010902791982516646,
+      "time_points": 1025,
+      "modes": 1,
+      "workers": 1,
+      "linear_solve_rhs": 2,
+      "scope": "synthetic one-mode example, warm runtime, includes orientation contractions and JSON conversion; no external-program speed comparison"
+    },
+    "mcd": {
+      "median_seconds": 0.015845792135223746,
+      "time_points": 1025,
+      "modes": 1,
+      "workers": 1,
+      "linear_solve_rhs": 1,
+      "scope": "synthetic one-mode example, warm runtime, includes orientation contractions and JSON conversion; no external-program speed comparison"
+    },
+    "tpa": {
+      "median_seconds": 0.013123042182996869,
+      "time_points": 1025,
+      "modes": 1,
+      "workers": 1,
+      "linear_solve_rhs": 1,
+      "scope": "synthetic one-mode example, warm runtime, includes orientation contractions and JSON conversion; no external-program speed comparison"
+    },
+    "tpcd": {
+      "median_seconds": 0.026778167113661766,
+      "time_points": 1025,
+      "modes": 1,
+      "workers": 1,
+      "linear_solve_rhs": 1,
+      "scope": "synthetic one-mode example, warm runtime, includes orientation contractions and JSON conversion; no external-program speed comparison"
+    }
+  },
+  "scope": "harmonic mathematical/software qualification; supplied electronic response tensors, no new molecular accuracy or comparative-performance claim",
+  "passed": 61,
+  "failed": 0,
+  "base_code_revision": "a3c69e6772f2f20e6a8429c15103ce8d60d62acc",
+  "changes": "uncommitted optical extension",
+  "example_sha256": {
+    "cpl.json": "f8fcda521d47dba45c1eff7550cfc69947cb6699318e7b1dbbb5adbef55a0958",
+    "ecd.json": "e0650c16477be761bd18c446d01f4199beaaff4961b0a4f9394ca39c1c73fdc7",
+    "mcd.json": "34209f2aa05e785ca2013fa1d19de0e98d35e72bcfa81df8b53a58732af24b63",
+    "tpa.json": "0de70cc7f17d18d5a8317618b9f7ac4e0d35f0a9a781c8c7a5be1c811a884c21",
+    "tpcd.json": "dd9e1d2fb215fdd0ad0b9a10967b2277d9dc54b13c83243e8b0c707d1848fccf"
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "schema": "matrix.lock.response_reuse_benchmark.v1",
+  "date": "2026-10-19",
+  "baseline_commit": "b7c28d80892311fc5fb9f87405e1b1610d36e8ec",
+  "current": "uncommitted working tree",
+  "python": "3.13.11 | packaged by Anaconda, Inc. | (main, Dec 10 2025, 21:21:08) [Clang 20.1.8 ]",
+  "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+  "blas_threads": 1,
+  "method": "Interleaved nine repeats, median elapsed time; old/new derivative assembler on the same accepted eigensystem; numerical kernel dependencies shared",
+  "scope": "Derivative evaluation only, synthetic 1D/2D LAM systems; not end-to-end molecular fit speedup",
+  "cases": [
+    {
+      "case": "small",
+      "lam_dimensions": 1,
+      "grid_shape": [
+        17
+      ],
+      "retained_states": 7,
+      "J": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "parameter_count": 3,
+      "assigned_frequencies": 6,
+      "baseline_seconds": 0.0031986250542104244,
+      "current_seconds": 0.00279916706494987,
+      "speedup": 1.1427060193235405,
+      "maximum_jacobian_difference": 1.4210854715202004e-14
+    },
+    {
+      "case": "small",
+      "lam_dimensions": 2,
+      "grid_shape": [
+        9,
+        9
+      ],
+      "retained_states": 7,
+      "J": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "parameter_count": 3,
+      "assigned_frequencies": 6,
+      "baseline_seconds": 0.007608917076140642,
+      "current_seconds": 0.007004875224083662,
+      "speedup": 1.0862316362153328,
+      "maximum_jacobian_difference": 1.4210854715202004e-14
+    },
+    {
+      "case": "larger",
+      "lam_dimensions": 1,
+      "grid_shape": [
+        17
+      ],
+      "retained_states": 13,
+      "J": [
+        0,
+        1,
+        3,
+        6,
+        10
+      ],
+      "parameter_count": 6,
+      "assigned_frequencies": 8,
+      "baseline_seconds": 0.013891624985262752,
+      "current_seconds": 0.004863291047513485,
+      "speedup": 2.856424764535796,
+      "maximum_jacobian_difference": 1.4210854715202004e-14
+    },
+    {
+      "case": "larger",
+      "lam_dimensions": 2,
+      "grid_shape": [
+        9,
+        9
+      ],
+      "retained_states": 20,
+      "J": [
+        0,
+        1,
+        3,
+        6,
+        10
+      ],
+      "parameter_count": 6,
+      "assigned_frequencies": 8,
+      "baseline_seconds": 0.03872808301821351,
+      "current_seconds": 0.011397541966289282,
+      "speedup": 3.3979329168306878,
+      "maximum_jacobian_difference": 7.105427357601002e-15
+    }
+  ],
+  "implementation_sha256": {
+    "packages/matrix-rovib/src/matrix_rovib/lam_model_hierarchy.py": "bb062083ac5ae69a9bba7a971ef6524219d8dbbf9be7630615afdfb055764c2a",
+    "packages/matrix-rovib/src/matrix_rovib/lam_fit.py": "ce71c67ad8d88a8ef37d6e6be8ff0f9ad490c0476df8c436816114387a915105",
+    "packages/matrix-rovib/src/matrix_rovib/model_selection.py": "914da2be8522d740980ca4a4a6059046a0b3de4e37b38f949353cd692d7db913",
+    "packages/matrix-rovib/src/matrix_rovib/__init__.py": "12d646e4b64555a7bb33a4df001d19a2726d0cd0d22395a1dced8da5a8bcbba5",
+    "packages/matrix-rovib/src/matrix_rovib/lam_surface_response.py": "50da3d4e5cf44c5b6acabf03fbb5876e6173386267b664f0a0c8d3c47aa0badb",
+    "packages/matrix-rovib/src/matrix_rovib/api.py": "33cba304d2cdb72a98fe43a422905e5f03b337fcc6e268de24b6a87214834f42",
+    "packages/matrix-rovib/src/matrix_rovib/kinetic_hierarchy.py": "1ef3691296143a4c5f16cfe07e1f020c153b2b19d9e87eefce9f681b8a8dc66a",
+    "tests/test_matrix_lock_kinetic_hierarchy.py": "4d3c9bfad1c1a34201bf9d4a9d3a45e8a2b0818d87b93d7670239c8504985af3",
+    "tests/test_matrix_lock_model_hierarchy_qualification.py": "0103e54674140a0b8c24cc752662180aa5a80acd6aa7626cb49f9daf4211d2e3",
+    "tests/test_matrix_lock_response_reuse.py": "de2e42d5d2bc666d88aa3ebe0fe896b95b8fecd7d54d0a6d2fe70f670ab1734f",
+    "tests/benchmarks/lock_response_reuse.py": "60520794c09abe9cb878a0f0b703b290b5af31d7429cda61e5ae4ddcb7420d77",
+    "docs/lock/physical_model_hierarchy.md": "df4dd6df842221ad42afc0e3197c69f860f8315c2cb37b623b9ca29d0cc54fd2"
+  },
+  "reproduction_script": "tests/benchmarks/lock_response_reuse.py"
+}

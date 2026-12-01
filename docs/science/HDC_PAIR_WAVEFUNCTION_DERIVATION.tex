@@ -1,0 +1,214 @@
+% Working derivation, not included in the manuscript or production solver.
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,bm}
+\usepackage[margin=25mm]{geometry}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\bra}[1]{\langle#1\rvert}
+\begin{document}
+\title{From a pairwise HDC energy displacement to wavefunctions and properties}
+\author{}
+\date{21 October 2026}
+\maketitle
+
+\section{Precisely stated pair-completion assumption}
+Consider two orthonormal reference functions $\ket a,\ket b$ with
+reference energies $e_a$ and $e_b=e_a+d$, $d\geq0$, and a coupling
+$v=\bra b V\ket a=g e^{i\phi}$. Suppose a finite, nonnegative prescribed
+pair displacement $s=s_{\rm HDC}(d,g)$ gives
+\begin{equation}
+ E_-=e_a-s,\qquad E_+=e_b+s.\label{eq:energies}
+\end{equation}
+The displacement here is the contribution of this pair, not the full
+HDC polynomial energy of either occupation. The two corrections must be
+opposite to preserve the pair trace. If prescribed corrections are not
+opposite, a common diagonal shift is also required.
+
+Scalar energies alone do not determine the functions. We make the additional
+explicit choice that the effective Hermitian pair Hamiltonian retains its
+two reference diagonal entries and the phase of its original coupling:
+\begin{equation}
+ H_p=\begin{pmatrix}e_a&\widetilde v^*\\
+                         \widetilde v&e_b\end{pmatrix},\qquad
+ \arg\widetilde v=\phi.\label{eq:completion}
+\end{equation}
+This fixes a minimal two-state completion. It is an effective Hamiltonian;
+its coupling magnitude need not equal the original mechanical coupling.
+
+\section{Derivation of the mixing coefficients}
+The characteristic polynomial evaluated at $E_-=e_a-s$ gives
+\begin{equation}
+ 0=\det(H_p-E_- I)=s(d+s)-|\widetilde v|^2.
+\end{equation}
+Thus
+\begin{equation}
+ \boxed{\widetilde v=e^{i\phi}\sqrt{s(d+s)}.}\label{eq:coupling}
+\end{equation}
+Write $\ket{\psi_-}=c\ket a-e^{i\phi}t\ket b$, with $c,t\geq0$.
+The first row of the eigenvalue equation gives
+$sc=\sqrt{s(d+s)}\,t$, and normalization gives $c^2+t^2=1$.
+Consequently
+\begin{align}
+ c&=\sqrt{\frac{d+s}{d+2s}},&
+ t&=\sqrt{\frac{s}{d+2s}},\label{eq:mixing}\\
+ \boxed{\ket{\psi_-}=c\ket a-e^{i\phi}t\ket b,\quad
+ \ket{\psi_+}=e^{-i\phi}t\ket a+c\ket b.}\label{eq:functions}
+\end{align}
+The common unitary is
+\begin{equation}
+ R_p=\begin{pmatrix}c&e^{-i\phi}t\\-e^{i\phi}t&c\end{pmatrix},
+ \qquad R_p^\dagger H_pR_p=\operatorname{diag}(E_-,E_+).
+\end{equation}
+No eigenvalue or variational computation is needed to evaluate these formulas.
+They follow from the stated pair-completion assumption; they are not a
+uniqueness theorem for completions involving more than two states.
+
+For the DC displacement
+\begin{equation}
+ s_{\rm DC}=\frac{\sqrt{d^2+4g^2}-d}{2}
+           =\frac{2g^2}{\sqrt{d^2+4g^2}+d},
+\end{equation}
+one has $s_{\rm DC}(d+s_{\rm DC})=g^2$: the effective coupling equals
+the original one, and the functions are the exact physical two-state
+functions. For a different prescribed HDC displacement they are the exact
+functions of \eqref{eq:completion}, rather than automatically the exact
+functions of the unmodified mechanical pair Hamiltonian.
+
+If $s=g^2/d+O(g^4/d^3)$ for fixed positive $d$, then
+\begin{equation}
+ t=g/d+O(g^3/d^3),\qquad c=1-g^2/(2d^2)+O(g^4/d^4).
+\end{equation}
+Thus the usual first-order amplitude and second-order normalization are
+recovered. At $d=0$, for $s(0,g)>0$, both weights are $1/2$.
+Continuity and differentiability of these formulas inherit those of the
+prescribed finite scalar displacement; no assertion about an unmodified
+singular scalar blending function is implicit.
+
+\section{Signed gaps and branch labels}
+For a fixed ordered basis, let $d=e_b-e_a$ have either sign. Define
+$s=s_{\rm HDC}(|d|,g)$ and $r=|d|+2s$. Then
+\begin{equation}
+ E_\pm=(e_a+e_b)/2\pm r/2,\qquad
+ c=\sqrt{\frac{r+d}{2r}},\qquad
+ t=\sqrt{\frac{r-d}{2r}}.
+\end{equation}
+Equations \eqref{eq:coupling}--\eqref{eq:functions} apply with
+$\sqrt{s(|d|+s)}$ for the coupling modulus. The lower physical branch
+exchanges its dominant reference occupation when $d$ changes sign.
+At $g=0,d\ne0$, use the appropriate diagonal rank-one projectors rather
+than an undefined coupling phase. At $d=g=0$ the isolated pair is truly
+degenerate and individual eigenfunctions are not uniquely specified.
+
+\section{Closed occupation dependence}
+Let the orthonormal reference functions be occupation states, with
+$\ket a=\ket{\bm n}$ and $\ket b=\ket{\bm n+\bm\delta}$.
+For a normally ordered mechanical operator
+\begin{equation}
+ V=\sum_{\bm r,\bm q}C_{\bm r\bm q}
+         (a^\dagger)^{\bm r}a^{\bm q},
+\end{equation}
+its pair coupling is the explicit finite sum
+\begin{equation}
+ \boxed{v_{\bm\delta}(\bm n)=
+ \sum_{\bm r-\bm q=\bm\delta}C_{\bm r\bm q}
+ \prod_i\frac{\sqrt{n_i!\,(n_i+\delta_i)!}}{(n_i-q_i)!}.}\label{eq:occupations}
+\end{equation}
+Each term is zero if any $n_i<q_i$. The reference gap is
+$d_{\bm\delta}(\bm n)=e(\bm n+\bm\delta)-e(\bm n)$.
+Inserting these two scalar functions in \eqref{eq:mixing} supplies a
+closed occupation-dependent pair wavefunction without selecting or
+diagonalizing a state-specific matrix. The reference energies entering the
+gap and their diagonal anharmonic contributions must be declared consistently
+so that the pair contribution is not counted twice.
+
+\section{Mechanical and electrical transition amplitudes}
+For any scalar, vector or tensor property $O$, use the same rotation,
+\begin{equation}
+ O^{\rm eff}=R_p^\dagger O R_p.
+\end{equation}
+If the initial function $\ket i$ is unaffected by this particular pair,
+\begin{align}
+ M_{-i}&=c O_{ai}-e^{-i\phi}t O_{bi},\\
+ M_{+i}&=e^{i\phi}t O_{ai}+c O_{bi},\\
+ |M_{-i}|^2+|M_{+i}|^2&=|O_{ai}|^2+|O_{bi}|^2.
+\end{align}
+For example, the transition within the pair is
+\begin{equation}
+ M_{+-}=c^2O_{ba}-e^{2i\phi}t^2O_{ab}
+             +e^{i\phi}ct(O_{aa}-O_{bb}).
+\end{equation}
+All electrical Taylor derivatives belong in $O$ before this transformation.
+Equation \eqref{eq:occupations}, with the property coefficients, supplies
+its bare matrix elements, including hot-band factorial factors. For two
+different electronic surfaces, transform as $R_f^\dagger O_{fi}R_i$.
+Intensities or rates use the appropriate frequency prefactors in addition
+to the squared amplitude.
+
+\section{What shared pairs require}
+Separately normalizing pairwise columns does not generate a common
+orthonormal set when two pairs share a state. Products of the embedded
+rotations are unitary, and their entries are finite path sums,
+\begin{equation}
+ U_{mn}=\sum_{k_1,\ldots,k_{L-1}}
+  (R_L)_{m k_{L-1}}\cdots(R_1)_{k_1 n},\qquad O^{\rm eff}=U^\dagger OU.
+\end{equation}
+Nevertheless the product order affects physical amplitudes. Unitarity alone
+does not select the correct collective HDC completion. A symmetric product
+removes a leading ordering commutator but does not by itself recover all
+second-order mechanical paths.
+
+This can be derived directly. For
+$H=H_0+\lambda V+\lambda^2W$ and
+$U=\exp(\lambda S_1+\lambda^2S_2)$, let $V_d$ and $V_o$ be the diagonal
+and off-diagonal parts of $V$. Away from degeneracies, cancellation of the
+first two off-diagonal orders requires
+\begin{align}
+ (S_1)_{mn}&=-\frac{V_{mn}}{e_m-e_n},\qquad m\ne n,\\
+ B&=W+[V_d,S_1]+\tfrac12[V_o,S_1],\\
+ (S_2)_{mn}&=-\frac{B_{mn}}{e_m-e_n},\qquad m\ne n.
+\end{align}
+The commutators are finite intermediate-occupation sums. They contain the
+shared paths missing from independent pair dressing. These equations are
+nonresonant perturbative constraints, not a newly solved regularized
+collective formula.
+
+For $H_0=\operatorname{diag}(0,2,5)$, $V_{01}=0.4$, $V_{12}=0.3$ and
+$W=0$, one obtains $(S_1)_{10}=-0.2$, $(S_1)_{21}=-0.1$ and
+$(S_2)_{20}=0.002$. Consequently
+\begin{equation}
+ U_{20}=\lambda^2\left[(S_2)_{20}
+                  +\tfrac12(S_1^2)_{20}\right]+O(\lambda^3)
+         =0.012\lambda^2+O(\lambda^3).
+\end{equation}
+A symmetric product of only the direct $01$ and $12$ rotations instead
+gives $0.010\lambda^2$: a genuine second-order discrepancy, not a
+normalization error or a negligible higher-order effect.
+
+There is also a separate continuity condition. If a chosen pair has
+$d=v=0$ while coupling to a third state lifts the full physical degeneracy,
+its isolated-pair mixing angle is undefined even though the full physical
+spectrum is nondegenerate. For instance,
+\begin{equation}
+ H=\begin{pmatrix}0&\epsilon&1\\\epsilon&d&0\\1&0&2\end{pmatrix}
+\end{equation}
+has three distinct eigenvalues at $d=\epsilon=0$ ($1-\sqrt2,0,1+\sqrt2$),
+but the isolated $01$ angle has direction-dependent limits as
+$(d,\epsilon)\to(0,0)$. Thus pairwise scalar regularity is not a proof of
+global collective regularity. Neither a product of rotations nor a change
+of coordinate chart alone removes this physical compatibility issue.
+
+\section{Algebraic numerical checks and precise status}
+An independent check of 2000 complex-coupling pairs with fixed random seed
+20261021, positive or zero gaps and arbitrary finite nonnegative pair shifts
+gave maximum unitary defect $4.63\times10^{-16}$, relative prescribed-energy
+residual $5.98\times10^{-16}$ and relative strength-sum defect
+$6.49\times10^{-16}$. In the DC limit, the largest projector difference
+against an independent Hermitian eigensolver was $8.30\times10^{-16}$.
+These verify the isolated-pair derivation. They do not constitute molecular
+validation of HDC intensities or a solution of shared-pair global continuity.
+
+The derived result is a direct, closed pair wavefunction and property map,
+under an explicit unchanged-diagonal completion. A threshold-free collective
+completion retaining the shared paths and global continuity is not established
+by this pair result. No production solver or main-manuscript claim has been
+changed in this derivation.
+\end{document}

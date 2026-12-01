@@ -1,0 +1,405 @@
+8
+MATRIX accepted post-ORACLE optimization chart geometry
+C 0.637922896154809 0.4240799920672505 0
+C -0.6028958519893 -0.3539853924746029 0
+C 1.833236183966412 -0.1538203501602232 0
+O -1.711696995456477 0.1136575555679854 0
+H -0.4422968704001025 -1.450953168326367 0
+H 0.5224851747318523 1.499091672064115 0
+H 1.93615944497593 -1.227679662997578 0
+H 2.747148898016868 0.4157323642594227 0
+
+#SOURCE
+SCHEMA oracle.xyz.source.v1
+KIND auto
+FORMAT xyz
+PATH /example/local-workspace/Documents/MATRIX-projects/lcb26-link-xtb-hessian-trans-acrolein-certified/keymaker-input/system.xyz
+
+#ORACLE_GEOMETRY_IDENTITY
+SCHEMA oracle.geometry_identity.v1
+OWNER ORACLE
+ENCODING CANONICAL_JSON_UTF8
+PAYLOAD_SHA256 771a9bcf328adb5e6627b84acb405efaff537dcad2498bd67973589cea6c59b4
+[PAYLOAD]
+{"canonical_atoms":["C","C","C","O","H","H","H","H"],"canonical_geometry_sha256":"a6ba0224f9d0b8a209782ee693b5944df84b8d65fcc695b763e4b7f8f186df00","cartesian_tolerance_angstrom":1e-10,"geometry_change_authorization":"NONE","orthogonal_alignment_max_error_angstrom":6.661338147750939e-16,"orthogonal_determinant":0.9999999999999997,"owner":"ORACLE","pair_distance_error_method":"EXACT_ALL_PAIRS","pair_distance_max_error_angstrom":8.881784197001252e-16,"proper_alignment_max_error_angstrom":6.661338147750939e-16,"provenance":"ORACLE_LINK_CARTESIAN_PROVENANCE@1","raw_max_displacement_angstrom":4.440892098500626e-16,"relation":"IDENTICAL","rigid_tolerance_angstrom":1e-06,"rotation_source_to_canonical":[[1.0,-3.169133356713939e-17,0.0],[5.1447350927917e-17,0.9999999999999997,0.0],[0.0,0.0,1.0]],"schema":"oracle.geometry_identity.v1","source_atoms":["C","C","C","O","H","H","H","H"],"source_geometry_sha256":"a6ba0224f9d0b8a209782ee693b5944df84b8d65fcc695b763e4b7f8f186df00","translation_source_to_canonical_angstrom":[1.1102230246251565e-16,4.163336342344337e-17,0.0]}
+
+#BASIC
+SCHEMA oracle.xyz.basic.v1
+CHARGE = 0
+MULTIPLICITY = 1
+POINT_GROUP = Cs
+WATSON_REDUCTION = S
+T_K = 298.150000
+P_ATM = 1.000000
+
+#SYMMETRY
+SCHEMA oracle.xyz.symmetry.v1
+POINT_GROUP Cs
+OPERATION_COUNT 2
+MAX_OPERATION_DEVIATION_ANGSTROM 0
+MEAN_OPERATION_DEVIATION_ANGSTROM 0
+SUPPORTED_SUBGROUPS C1,CS,Cs
+THRESHOLD_DISTANCE_ANGSTROM 0.001
+THRESHOLD_INERTIA_RELATIVE 0.001
+MAX_ROTATION_ORDER 6
+[OPERATIONS]
+1 LABEL=E MAX_DEVIATION=0 PERMUTATION=1,2,3,4,5,6,7,8 MATRIX=1,2.67923518081e-20,0,2.67923518081e-20,1,0,0,0,1
+2 LABEL=sigma_xy MAX_DEVIATION=0 PERMUTATION=1,2,3,4,5,6,7,8 MATRIX=1,2.67923518081e-20,0,2.67923518081e-20,1,0,0,0,-1
+[ATOM_CLASSES]
+1 ATOMS=1
+2 ATOMS=2
+3 ATOMS=3
+4 ATOMS=4
+5 ATOMS=5
+6 ATOMS=6
+7 ATOMS=7
+8 ATOMS=8
+
+#TOPOLOGY
+SCHEMA matrix.xyz.topology.v3
+INDEXING ATOMS=ONE_BASED
+BOND_ORDER_SOURCE ORACLE Pauling estimate
+RING_BASIS_POLICY CHORDLESS_NONMETAL_MINIMUM_CYCLE_BASIS
+RING_BASIS_ALGORITHM HORTON_UNWEIGHTED_MCB
+RING_BASIS_COMPLETE YES
+RING_CANDIDATE_COUNT 0
+RING_BASIS_RANK 0
+RING_BASIS_COUNT 0
+RING_BASIS_MAXIMUM_SIZE 0
+RING_BASIS_ALLOWED_ATOMS 8
+RING_BASIS_ALLOWED_EDGES 7
+RING_BASIS_EXCLUDED_ATOMS NONE
+[BONDS]
+1 2
+1 3
+1 6
+2 4
+2 5
+3 7
+3 8
+[TRANSITIONAL_CONTACTS]
+NONE
+[BOND_ORDERS]
+1 2 1.125290532
+1 3 1.776045664
+1 6 0.9633808927
+2 4 1.862757086
+2 5 0.8790867578
+3 7 0.9711563548
+3 8 0.9773938775
+[BOND_ORDER_COMPONENTS]
+COLUMNS ATOM_I ATOM_J BO BO_SIGMA BO_PI BO_PI_PI
+1 2 1.125290532 1 0.1252905324 0
+1 3 1.776045664 1 0.776045664 0
+1 6 0.9633808927 0.9633808927 0 0
+2 4 1.862757086 1 0.8627570859 0
+2 5 0.8790867578 0.8790867578 0 0
+3 7 0.9711563548 0.9711563548 0 0
+3 8 0.9773938775 0.9773938775 0 0
+[RINGS]
+NONE
+[AUTOMORPHISMS]
+SCHEMA matrix.xyz.topology_automorphisms.v2
+LABEL_POLICY ELEMENT+SYNTHON_SIGNATURE+EXTERNAL_ATTACHMENTS/BOND_CLASS+FULL_GRAPH_EXTENSION_VF2+CYCLE_BASIS_INDEPENDENT
+ORBIT_COUNT 0
+NONE
+[AROMATICITY]
+ATOMS NONE
+
+#AROMATICITY
+SCHEMA matrix.xyz.aromaticity.v1
+OWNER ORACLE
+INDEXING ATOMS=ONE_BASED
+MODEL GEOMETRY_FIRST_HUCKEL_FUSED_V2
+PLANARITY_TOLERANCE_ANGSTROM 0.1
+PLANARITY_PROJECTOR LOCAL_RING_PLANES_SHARED_ATOM_AVERAGE
+ATOMS NONE
+BONDS NONE
+
+#SYNTHONS
+SCHEMA matrix.xyz.synthons.v4
+INDEXING ATOMS=ONE_BASED
+CHARGE_SOURCE ORACLE electronegativity estimate
+BOND_ORDER_SOURCE ORACLE Pauling estimate
+COLUMNS ATOM Z ZEFF CHARGE COVALENCY DELOCALIZATION RADIAL_DISPERSION STRAIN SIGMA_INDEX PI_INDEX PI_PI_INDEX SIGNATURE
+1 C 6.0342274 -0.11666667 0.48680188 1.9253816 0.10841066 0.072961612 2.9633809 0.9013362 0 6,False,3,2
+2 C 5.9757549 0.002779933 0.48280505 1.8426915 0.10893853 0.07188567 2.8790868 0.98804762 0 6,False,3,2
+3 C 5.9905005 -0.23333333 0.4852144 1.6858266 0.095641691 0.059031526 2.9485502 0.77604566 0 6,False,3,2
+4 O 8.1714692 -0.1194466 0.49875604 1.8627571 0 0 1 0.86275709 0 8,False,3,1
+5 H 0.88333333 0.11666667 0.47107642 0.87908676 0 0 0.87908676 0 0 1,False,1,0
+6 H 0.88333333 0.11666667 0.47970929 0.96338089 0 0 0.96338089 0 0 1,False,1,0
+7 H 0.88333333 0.11666667 0.4765425 0.97115635 0 0 0.97115635 0 0 1,False,1,0
+8 H 0.88333333 0.11666667 0.47698704 0.97739388 0 0 0.97739388 0 0 1,False,1,0
+
+#FRAGMENTS
+SCHEMA matrix.xyz.fragments.v1
+STATUS BUILT
+DEPENDENCIES TOPOLOGY=matrix.xyz.topology.v3 SYNTHONS=matrix.xyz.synthons.v4
+INDEXING ATOMS=ONE_BASED
+STRATEGY CONNECTED_COMPONENTS
+FRAGMENT_COUNT 1
+REFERENCE_FRAGMENT F001
+[FRAGMENTS]
+F001 LABEL=component_1 SIZE=8 ATOMS=1,2,3,4,5,6,7,8 CHARGE=UNSPECIFIED MULTIPLICITY=UNSPECIFIED
+[CENTERS]
+F001 X=0.61500786 Y=-0.09173462375 Z=0
+[FRAMES]
+F001 X=-0.996126299764,0.0879340373166,0 Y=0,0,-1 Z=-0.0879340373166,-0.996126299764,-0
+[ATTACHMENT_SITES]
+NONE
+
+#INTERACTION_CENTERS
+SCHEMA oracle.xyz.interaction_centers.v2
+STATUS BUILT
+DEPENDENCIES TOPOLOGY=matrix.xyz.topology.v3 SYNTHONS=matrix.xyz.synthons.v4
+INDEXING ATOMS=ONE_BASED
+STRATEGY TOPOLOGY_HAPTIC_AND_HBOND_CENTER_CANDIDATES
+CENTER_COUNT 7
+INTERACTION_COUNT 0
+[CENTERS]
+C001 KIND=BOND_CENTER LABEL=bond_1_2 ATOMS=1,2 X=0.0175135220828 Y=0.0350472997963 Z=0 HAPTICITY=2 SOURCE=TOPOLOGY_BOND
+C002 KIND=BOND_CENTER LABEL=bond_1_3 ATOMS=1,3 X=1.23557954006 Y=0.135129820954 Z=0 HAPTICITY=2 SOURCE=TOPOLOGY_BOND
+C003 KIND=BOND_CENTER LABEL=bond_1_6 ATOMS=1,6 X=0.580204035443 Y=0.961585832066 Z=0 HAPTICITY=2 SOURCE=TOPOLOGY_BOND
+C004 KIND=BOND_CENTER LABEL=bond_2_4 ATOMS=2,4 X=-1.15729642372 Y=-0.120163918453 Z=0 HAPTICITY=2 SOURCE=TOPOLOGY_BOND
+C005 KIND=BOND_CENTER LABEL=bond_2_5 ATOMS=2,5 X=-0.522596361195 Y=-0.9024692804 Z=0 HAPTICITY=2 SOURCE=TOPOLOGY_BOND
+C006 KIND=BOND_CENTER LABEL=bond_3_7 ATOMS=3,7 X=1.88469781447 Y=-0.690750006579 Z=0 HAPTICITY=2 SOURCE=TOPOLOGY_BOND
+C007 KIND=BOND_CENTER LABEL=bond_3_8 ATOMS=3,8 X=2.29019254099 Y=0.13095600705 Z=0 HAPTICITY=2 SOURCE=TOPOLOGY_BOND
+[INTERACTIONS]
+NONE
+
+#PRIMITIVES
+SCHEMA matrix.xyz.primitives.v2
+OWNER ORACLE
+INDEXING ATOMS=ONE_BASED
+B_MATRIX_EVALUATION REFERENCE_GEOMETRY
+B_MATRIX_DERIVATIVE ANALYTIC_LOCAL_NUMERICAL_FRAGMENT
+B_MATRIX_FD_STEP_ANGSTROM 1e-5
+REFERENCE_GEOMETRY_SHA256 8c6a4c62b268ef2461ea52ff3bef7b4bb83d79a98bef2ff06b44dc077ccdd1c7
+PRIMITIVE_COUNT 27
+B_MATRIX_ROWS 27
+B_MATRIX_COLUMNS 24
+B_MATRIX_RANK 18
+B_MATRIX_SHA256 b1b6849c1bbd4b367772c02b1577663a19c8b40b1761577735a89013a7e866e9
+B_MATRIX_STORAGE DENSE
+B_MATRIX_RANK_METHOD NUMERICAL_SVD
+[DEFINITIONS]
+COLUMNS ID KIND FUNCTION ATOMS MODE REF VALUE
+P0001 bond R 1,2 0 NONE 1.464587623998024
+P0002 bond R 1,3 0 NONE 1.327683193222546
+P0003 bond R 1,6 0 NONE 1.081191925449411
+P0004 bond R 2,4 0 NONE 1.203382691668815
+P0005 bond R 2,5 0 NONE 1.108661505665572
+P0006 bond R 3,7 0 NONE 1.078780339746859
+P0007 bond R 3,8 0 NONE 1.076859667461763
+P0008 angle A 2,1,3 0 NONE 2.131176874640472
+P0009 angle A 2,1,6 0 NONE 2.023901372530191
+P0010 angle A 3,1,6 0 NONE 2.128107060008923
+P0011 angle A 1,2,4 0 NONE 2.182395465651037
+P0012 angle A 1,2,5 0 NONE 1.985504312567941
+P0013 angle A 4,2,5 0 NONE 2.115285528960608
+P0014 angle A 1,3,7 0 NONE 2.116686610150186
+P0015 angle A 1,3,8 0 NONE 2.133949059897933
+P0016 angle A 7,3,8 0 NONE 2.032549637131468
+P0017 dihedral D 3,1,2,4 0 NONE 0
+P0018 dihedral D 3,1,2,5 0 NONE 3.141592653589793
+P0019 dihedral D 4,2,1,6 0 NONE 3.141592653589793
+P0020 dihedral D 5,2,1,6 0 NONE 0
+P0021 dihedral D 2,1,3,7 0 NONE 3.141592653589793
+P0022 dihedral D 2,1,3,8 0 NONE 0
+P0023 dihedral D 6,1,3,7 0 NONE 0
+P0024 dihedral D 6,1,3,8 0 NONE 3.141592653589793
+P0025 out_of_plane U 1,2,3,6 0 NONE -0
+P0026 out_of_plane U 2,1,4,5 0 NONE -0
+P0027 out_of_plane U 3,1,7,8 0 NONE -0
+
+#ORACLE_SONIC_CONTRACT
+SCHEMA matrix.oracle_sonic_contract.v2
+OWNER ORACLE
+ENCODING CANONICAL_JSON_UTF8
+PAYLOAD_SHA256 1a95459ecc8cb06db2c5286530fc6a9aa20be40af2185320d23d4e9b68a5e44b
+[PAYLOAD]
+{"auxiliary_contacts":[],"auxiliary_cycle_rank":0,"chemical_policy_sha256":"85651f87b85aa60b47b071dc28491cc7f2d29ca11cf1018e05be120f613f955b","geometry_identity_payload_sha256":"771a9bcf328adb5e6627b84acb405efaff537dcad2498bd67973589cea6c59b4","local_perception_domains":[{"center_atom":1,"confidence":"HIGH","domain_id":"LC00001","equivalence_classes":[{"centroid_distance_angstrom":1.0811919254494113,"centroid_effective_atomic_number":0.88333333,"class_id":"C001","maximum_distance_spread_angstrom":0.0,"maximum_zeff_spread":0.0,"members":[6]},{"centroid_distance_angstrom":1.4645876239980236,"centroid_effective_atomic_number":5.9757549,"class_id":"C002","maximum_distance_spread_angstrom":0.0,"maximum_zeff_spread":0.0,"members":[2]},{"centroid_distance_angstrom":1.3276831932225457,"centroid_effective_atomic_number":5.9905005,"class_id":"C003","maximum_distance_spread_angstrom":0.0,"maximum_zeff_spread":0.0,"members":[3]}],"kind":"ATOM_CENTER","members":[2,3,6],"operation_count":1,"proposed_group":"C1","provenance":"ORACLE_LOCAL_EQUIVALENCE_AND_PSEUDOSYMMETRY@1:ATOM_CENTER","provider":"ORACLE_LOCAL_EQUIVALENCE_AND_PSEUDOSYMMETRY","provider_version":"1","template_decision":null,"thresholds":[["ZEFF_EQUIVALENCE",0.0005,"DIMENSIONLESS"],["RADIAL_EQUIVALENCE",0.001,"ANGSTROM"],["TEMPLATE_RMS",0.12,"COSINE_RMS"],["TEMPLATE_MARGIN",0.02,"COSINE_RMS"],["ANGLE_CLASS",0.02,"COSINE"]]},{"center_atom":2,"confidence":"HIGH","domain_id":"LC00002","equivalence_classes":[{"centroid_distance_angstrom":1.1086615056655722,"centroid_effective_atomic_number":0.88333333,"class_id":"C001","maximum_distance_spread_angstrom":0.0,"maximum_zeff_spread":0.0,"members":[5]},{"centroid_distance_angstrom":1.4645876239980236,"centroid_effective_atomic_number":6.0342274,"class_id":"C002","maximum_distance_spread_angstrom":0.0,"maximum_zeff_spread":0.0,"members":[1]},{"centroid_distance_angstrom":1.203382691668815,"centroid_effective_atomic_number":8.1714692,"class_id":"C003","maximum_distance_spread_angstrom":0.0,"maximum_zeff_spread":0.0,"members":[4]}],"kind":"ATOM_CENTER","members":[1,4,5],"operation_count":1,"proposed_group":"C1","provenance":"ORACLE_LOCAL_EQUIVALENCE_AND_PSEUDOSYMMETRY@1:ATOM_CENTER","provider":"ORACLE_LOCAL_EQUIVALENCE_AND_PSEUDOSYMMETRY","provider_version":"1","template_decision":null,"thresholds":[["ZEFF_EQUIVALENCE",0.0005,"DIMENSIONLESS"],["RADIAL_EQUIVALENCE",0.001,"ANGSTROM"],["TEMPLATE_RMS",0.12,"COSINE_RMS"],["TEMPLATE_MARGIN",0.02,"COSINE_RMS"],["ANGLE_CLASS",0.02,"COSINE"]]},{"center_atom":3,"confidence":"HIGH","domain_id":"LC00003","equivalence_classes":[{"centroid_distance_angstrom":1.0768596674617625,"centroid_effective_atomic_number":0.88333333,"class_id":"C001","maximum_distance_spread_angstrom":0.0,"maximum_zeff_spread":0.0,"members":[8]},{"centroid_distance_angstrom":1.0787803397468594,"centroid_effective_atomic_number":0.88333333,"class_id":"C002","maximum_distance_spread_angstrom":0.0,"maximum_zeff_spread":0.0,"members":[7]},{"centroid_distance_angstrom":1.3276831932225457,"centroid_effective_atomic_number":6.0342274,"class_id":"C003","maximum_distance_spread_angstrom":0.0,"maximum_zeff_spread":0.0,"members":[1]}],"kind":"ATOM_CENTER","members":[1,7,8],"operation_count":1,"proposed_group":"C1","provenance":"ORACLE_LOCAL_EQUIVALENCE_AND_PSEUDOSYMMETRY@1:ATOM_CENTER","provider":"ORACLE_LOCAL_EQUIVALENCE_AND_PSEUDOSYMMETRY","provider_version":"1","template_decision":null,"thresholds":[["ZEFF_EQUIVALENCE",0.0005,"DIMENSIONLESS"],["RADIAL_EQUIVALENCE",0.001,"ANGSTROM"],["TEMPLATE_RMS",0.12,"COSINE_RMS"],["TEMPLATE_MARGIN",0.02,"COSINE_RMS"],["ANGLE_CLASS",0.02,"COSINE"]]}],"multicenter_domains":[],"owner":"ORACLE","perception_handoff":null,"perception_history":null,"primary_cycle_rank":0,"primary_topology":{"atomic_numbers":[6,6,6,8,1,1,1,1],"bonds":[[1,2],[1,3],[1,6],[2,4],[2,5],[3,7],[3,8]],"cycle_rank":0,"fragments":[{"atoms":[1,2,3,4,5,6,7,8],"fragment_id":"F001"}],"natoms":8,"rings":[],"symmetry_permutations":[[1,2,3,4,5,6,7,8]],"topology_hash":"43d65f59c65dfdca837dd8c2394180879b0da0cdbb87cf6ae9c37ee7451eab3d"},"prim
+itive_candidates":[{"analytic_wilson_indices":[],"analytic_wilson_row":[0.8472137329393297,0.5312521912604278,0.0,-0.8472137329393297,-0.5312521912604278,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"analytic_wilson_values":[],"atoms":[1,2],"candidate_id":"P00001","domain_id":"PRIMARY_TOPOLOGY::BOND:1-2","family":"STRETCH","frame_atoms":[],"function":"R","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER@2","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"ANGSTROM","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[-0.9003000820627585,0.43526975800966267,0.0,0.0,0.0,0.0,0.9003000820627585,-0.43526975800966267,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"analytic_wilson_values":[],"atoms":[1,3],"candidate_id":"P00002","domain_id":"PRIMARY_TOPOLOGY::BOND:1-3","family":"STRETCH","frame_atoms":[],"function":"R","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER@2","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"ANGSTROM","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[0.1067689451851701,-0.9942838590382759,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-0.1067689451851701,0.9942838590382759,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"analytic_wilson_values":[],"atoms":[1,6],"candidate_id":"P00003","domain_id":"PRIMARY_TOPOLOGY::BOND:1-6","family":"STRETCH","frame_atoms":[],"function":"R","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER@2","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"ANGSTROM","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[0.0,0.0,0.0,0.9214035993234411,-0.38860700862671965,0.0,0.0,0.0,0.0,-0.9214035993234411,0.38860700862671965,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"analytic_wilson_values":[],"atoms":[2,4],"candidate_id":"P00004","domain_id":"PRIMARY_TOPOLOGY::BOND:2-4","family":"STRETCH","frame_atoms":[],"function":"R","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER@2","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"ANGSTROM","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[0.0,0.0,0.0,-0.14485844486210755,0.9894523894317157,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.14485844486210755,-0.9894523894317157,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"analytic_wilson_values":[],"atoms":[2,5],"candidate_id":"P00005","domain_id":"PRIMARY_TOPOLOGY::BOND:2-5","family":"STRETCH","frame_atoms":[],"function":"R","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER@2","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"ANGSTROM","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[0.0,0.0,0.0,0.0,0.0,0.0,-0.09540706037863973,0.9954383420533421,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.09540706037863973,-0.9954383420533421,0.0,0.0,0.0,0.0],"analytic_wilson_values":[],"atoms":[3,7],"candidate_id":"P00006","domain_id":"PRIMARY_TOPOLOGY::BOND:3-7","family":"STRETCH","frame_atoms":[],"function":"R","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER@2","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"ANGSTROM","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[0.0,0.0,0.0,0.0,0.0,0.0,-0.8486832051242253,-0.5289015195100802,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.8486832051242253,0.5289015195100802,0.0],"analytic_wilson_values":[],"atoms":[3,8],"candidate_id":"P00007","domain_id":"PRIMARY_TOPOLOGY::BOND:3-8","family":"STRETCH","frame_atoms":[],"function":"R","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER@2","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"ANGSTROM","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[0.034890004047392176,-1.2565642945071476,0.0,-0.3627315857075307,0.5784657189896293,0.0,0.32784158166013855,0.6780985755175183,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"a
+nalytic_wilson_values":[],"atoms":[2,1,3],"candidate_id":"P00008","domain_id":"PRIMARY_TOPOLOGY::CENTER:1::BEND","family":"BEND","frame_atoms":[],"function":"A","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER@2","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[-1.282349865898616,0.47971456975144927,0.0,0.36273158570753067,-0.5784657189896294,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.9196182801910855,0.09875114923818014,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"analytic_wilson_values":[],"atoms":[2,1,6],"candidate_id":"P00009","domain_id":"PRIMARY_TOPOLOGY::CENTER:1::BEND","family":"BEND","frame_atoms":[],"function":"A","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER@2","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[1.247459861851224,0.7768497247556987,0.0,0.0,0.0,0.0,-0.3278415816601385,-0.6780985755175186,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-0.9196182801910855,-0.09875114923818012,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"analytic_wilson_values":[],"atoms":[3,1,6],"candidate_id":"P00010","domain_id":"PRIMARY_TOPOLOGY::CENTER:1::BEND","family":"BEND","frame_atoms":[],"function":"A","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER@2","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[0.3627315857075306,-0.5784657189896293,0.0,-0.03980271917396666,1.3441436747242812,0.0,0.0,0.0,0.0,-0.32292886653356395,-0.7656779557346518,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"analytic_wilson_values":[],"atoms":[1,2,4],"candidate_id":"P00011","domain_id":"PRIMARY_TOPOLOGY::CENTER:2::BEND","family":"BEND","frame_atoms":[],"function":"A","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER@2","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[-0.36273158570753067,0.5784657189896293,0.0,1.2552063260816986,-0.4478050582542829,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-0.892474740374168,-0.13066066073534638,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"analytic_wilson_values":[],"atoms":[1,2,5],"candidate_id":"P00012","domain_id":"PRIMARY_TOPOLOGY::CENTER:2::BEND","family":"BEND","frame_atoms":[],"function":"A","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER@2","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[0.0,0.0,0.0,-1.2154036069077314,-0.8963386164699979,0.0,0.0,0.0,0.0,0.3229288665335637,0.7656779557346518,0.0,0.8924747403741679,0.13066066073534613,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"analytic_wilson_values":[],"atoms":[4,2,5],"candidate_id":"P00013","domain_id":"PRIMARY_TOPOLOGY::CENTER:2::BEND","family":"BEND","frame_atoms":[],"function":"A","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER@2","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[0.3278415816601385,0.6780985755175185,0.0,0.0,0.0,0.0,-1.2505858191820478,-0.7665383225757819,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.9227442375219093,0.08843974705826337,0.0,0.0,0.0,0.0],"analytic_wilson_values":[],"atoms":[1,3,7],"candidate_id":"P00014","domain_id":"PRIMARY_TOPOLOGY::CENTER:3::BEND","family":"BEND","frame_atoms":[],"function":"A","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER@2","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[-0.3278415816601385,-0.6780985755175184,0.0,0.0,0.0,0.0,-0.163310177005631,1.4662079557533239,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.4911517586657695,-0.7881093802358056,0.0],"analytic_wilson_values":[],"at
+oms":[1,3,8],"candidate_id":"P00015","domain_id":"PRIMARY_TOPOLOGY::CENTER:3::BEND","family":"BEND","frame_atoms":[],"function":"A","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER@2","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[0.0,0.0,0.0,0.0,0.0,0.0,1.4138959961876785,-0.6996696331775423,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-0.9227442375219093,-0.08843974705826349,0.0,-0.49115175866576927,0.7881093802358058,0.0],"analytic_wilson_values":[],"atoms":[7,3,8],"candidate_id":"P00016","domain_id":"PRIMARY_TOPOLOGY::CENTER:3::BEND","family":"BEND","frame_atoms":[],"function":"A","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER@2","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[0.0,0.0,0.8387862334511241,0.0,0.0,1.0653790149901763,0.0,0.0,-0.8891908900485037,0.0,0.0,-1.0149743583927966,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"analytic_wilson_values":[],"atoms":[3,1,2,4],"candidate_id":"P00017","domain_id":"PRIMARY_TOPOLOGY::BOND:1-2::TORSION","family":"TORSION","frame_atoms":[],"function":"D","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER@2","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[0.0,0.0,1.6182151148970287,0.0,0.0,-1.714552020022124,0.0,0.0,-0.8891908900485038,0.0,0.0,0.0,0.0,0.0,0.9855277951735995,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"analytic_wilson_values":[],"atoms":[3,1,2,5],"candidate_id":"P00018","domain_id":"PRIMARY_TOPOLOGY::BOND:1-2::TORSION","family":"TORSION","frame_atoms":[],"function":"D","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER@2","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[0.0,0.0,-1.8399911501800195,0.0,0.0,1.826255446026447,0.0,0.0,0.0,0.0,0.0,-1.0149743583927968,0.0,0.0,0.0,0.0,0.0,1.028710062546369,0.0,0.0,0.0,0.0,0.0,0.0],"analytic_wilson_values":[],"atoms":[4,2,1,6],"candidate_id":"P00019","domain_id":"PRIMARY_TOPOLOGY::BOND:1-2::TORSION","family":"TORSION","frame_atoms":[],"function":"D","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER@2","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[0.0,0.0,-1.0605622687341152,0.0,0.0,-0.9536755889858534,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.9855277951735996,0.0,0.0,1.0287100625463688,0.0,0.0,0.0,0.0,0.0,0.0],"analytic_wilson_values":[],"atoms":[5,2,1,6],"candidate_id":"P00020","domain_id":"PRIMARY_TOPOLOGY::BOND:1-2::TORSION","family":"TORSION","frame_atoms":[],"function":"D","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER@2","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[0.0,0.0,-1.7362225780138614,0.0,0.0,0.8060724950421869,0.0,0.0,2.0147531992015377,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-1.0846031162298628,0.0,0.0,0.0],"analytic_wilson_values":[],"atoms":[2,1,3,7],"candidate_id":"P00021","domain_id":"PRIMARY_TOPOLOGY::BOND:1-3::TORSION","family":"TORSION","frame_atoms":[],"function":"D","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER@2","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[0.0,0.0,-0.8031573246811564,0.0,0.0,0.8060724950421868,0.0,0.0,-1.101132090478204,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0982169201171732],"analytic_wilson_values":[],"atoms":[2,1,3,8],"candidate_id":"P00022","domain_id":"PRIMARY_TOPOLOGY::BOND:1-3::TORSION","family":"TORSION","frame_atoms":[],"function":"D","mode":0,"owner_id":"PRIMARY_TOPOLOGY","pro
+venance":"ORACLE_SONIC_CONTRACT_BUILDER@2","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[0.0,0.0,1.1016741962958747,0.0,0.0,0.0,0.0,0.0,1.072744365606831,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-1.0898154456728428,0.0,0.0,-1.0846031162298628,0.0,0.0,0.0],"analytic_wilson_values":[],"atoms":[6,1,3,7],"candidate_id":"P00023","domain_id":"PRIMARY_TOPOLOGY::BOND:1-3::TORSION","family":"TORSION","frame_atoms":[],"function":"D","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER@2","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[0.0,0.0,2.03473944962858,0.0,0.0,0.0,0.0,0.0,-2.043140924072911,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-1.0898154456728428,0.0,0.0,0.0,0.0,0.0,1.0982169201171734],"analytic_wilson_values":[],"atoms":[6,1,3,8],"candidate_id":"P00024","domain_id":"PRIMARY_TOPOLOGY::BOND:1-3::TORSION","family":"TORSION","frame_atoms":[],"function":"D","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER@2","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[0.0,0.0,2.408467786614901,0.0,0.0,-0.6840980459754794,0.0,0.0,-0.799464572128903,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-0.9249051685105187,0.0,0.0,0.0,0.0,0.0,0.0],"analytic_wilson_values":[],"atoms":[1,2,3,6],"candidate_id":"P00025","domain_id":"PRIMARY_TOPOLOGY::CENTER:1::OUT_OF_PLANE","family":"OUT_OF_PLANE","frame_atoms":[],"function":"U","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER@2","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[0.0,0.0,-0.7133598274345664,0.0,0.0,2.544287452804641,0.0,0.0,0.0,0.0,0.0,-0.9289390608806262,0.0,0.0,-0.9019885644894484,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"analytic_wilson_values":[],"atoms":[2,1,4,5],"candidate_id":"P00026","domain_id":"PRIMARY_TOPOLOGY::CENTER:2::OUT_OF_PLANE","family":"OUT_OF_PLANE","frame_atoms":[],"function":"U","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER@2","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[0.0,0.0,-0.7889777850178623,0.0,0.0,0.0,0.0,0.0,2.634718488809355,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-0.9171145975161286,0.0,0.0,-0.9286261062753641],"analytic_wilson_values":[],"atoms":[3,1,7,8],"candidate_id":"P00027","domain_id":"PRIMARY_TOPOLOGY::CENTER:3::OUT_OF_PLANE","family":"OUT_OF_PLANE","frame_atoms":[],"function":"U","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER@2","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[0.0,0.0,-2.2690661724395915,0.0,0.0,0.6445025934669817,0.0,0.0,0.753191729099775,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.8713718498728348,0.0,0.0,0.0,0.0,0.0,0.0],"analytic_wilson_values":[],"atoms":[1,2,6,3],"candidate_id":"P00028","domain_id":"PRIMARY_TOPOLOGY::PLANE_SUPPORT","family":"OUT_OF_PLANE","frame_atoms":[],"function":"U","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[0.0,0.0,-2.408467786614901,0.0,0.0,0.6840980459754794,0.0,0.0,0.799464572128903,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.9249051685105187,0.0,0.0,0.0,0.0,0.0,0.0],"analytic_wilson_values":[],"atoms":[1,3,2,6],"candidate_id":"P00029","domain_id":"PRIMARY_TOPOLOGY::PLANE_SUPPORT","family":"OUT_OF_PLANE","frame_atoms":[],"function":"U","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_r
+ow":[0.0,0.0,2.4038487150182437,0.0,0.0,-0.6827860509091326,0.0,0.0,-0.7979313217702403,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-0.9231313423388706,0.0,0.0,0.0,0.0,0.0,0.0],"analytic_wilson_values":[],"atoms":[1,3,6,2],"candidate_id":"P00030","domain_id":"PRIMARY_TOPOLOGY::PLANE_SUPPORT","family":"OUT_OF_PLANE","frame_atoms":[],"function":"U","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[0.0,0.0,2.2690661724395915,0.0,0.0,-0.6445025934669817,0.0,0.0,-0.753191729099775,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-0.8713718498728348,0.0,0.0,0.0,0.0,0.0,0.0],"analytic_wilson_values":[],"atoms":[1,6,2,3],"candidate_id":"P00031","domain_id":"PRIMARY_TOPOLOGY::PLANE_SUPPORT","family":"OUT_OF_PLANE","frame_atoms":[],"function":"U","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[0.0,0.0,-2.4038487150182437,0.0,0.0,0.6827860509091326,0.0,0.0,0.7979313217702403,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.9231313423388706,0.0,0.0,0.0,0.0,0.0,0.0],"analytic_wilson_values":[],"atoms":[1,6,3,2],"candidate_id":"P00032","domain_id":"PRIMARY_TOPOLOGY::PLANE_SUPPORT","family":"OUT_OF_PLANE","frame_atoms":[],"function":"U","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[0.0,0.0,0.6381424905747985,0.0,0.0,-2.276015370405606,0.0,0.0,0.0,0.0,0.0,0.8309908451593483,0.0,0.0,0.806882034671459,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"analytic_wilson_values":[],"atoms":[2,1,5,4],"candidate_id":"P00033","domain_id":"PRIMARY_TOPOLOGY::PLANE_SUPPORT","family":"OUT_OF_PLANE","frame_atoms":[],"function":"U","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[0.0,0.0,0.7133598274345664,0.0,0.0,-2.544287452804641,0.0,0.0,0.0,0.0,0.0,0.9289390608806262,0.0,0.0,0.9019885644894484,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"analytic_wilson_values":[],"atoms":[2,4,1,5],"candidate_id":"P00034","domain_id":"PRIMARY_TOPOLOGY::PLANE_SUPPORT","family":"OUT_OF_PLANE","frame_atoms":[],"function":"U","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[0.0,0.0,-0.6827860509091326,0.0,0.0,2.435242237463229,0.0,0.0,0.0,0.0,0.0,-0.8891258079319019,0.0,0.0,-0.863330378622195,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"analytic_wilson_values":[],"atoms":[2,4,5,1],"candidate_id":"P00035","domain_id":"PRIMARY_TOPOLOGY::PLANE_SUPPORT","family":"OUT_OF_PLANE","frame_atoms":[],"function":"U","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[0.0,0.0,-0.6381424905747985,0.0,0.0,2.276015370405606,0.0,0.0,0.0,0.0,0.0,-0.8309908451593483,0.0,0.0,-0.806882034671459,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"analytic_wilson_values":[],"atoms":[2,5,1,4],"candidate_id":"P00036","domain_id":"PRIMARY_TOPOLOGY::PLANE_SUPPORT","family":"OUT_OF_PLANE","frame_atoms":[],"function":"U","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[0.0,0.0,0.6827860509091326,0.0,0.0,-2.435242237463229,0.0,0.0,0.0,0.0,0.0,0.8891258079319019,0.0,0.0,0.863330378622195,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"analytic_wilson_values":[],"atoms":[2,5,4,1],"can
+didate_id":"P00037","domain_id":"PRIMARY_TOPOLOGY::PLANE_SUPPORT","family":"OUT_OF_PLANE","frame_atoms":[],"function":"U","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[0.0,0.0,0.7974586000541333,0.0,0.0,0.0,0.0,0.0,-2.663039387826467,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.9269727702255443,0.0,0.0,0.9386080175467895],"analytic_wilson_values":[],"atoms":[3,1,8,7],"candidate_id":"P00038","domain_id":"PRIMARY_TOPOLOGY::PLANE_SUPPORT","family":"OUT_OF_PLANE","frame_atoms":[],"function":"U","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[0.0,0.0,0.7889777850178623,0.0,0.0,0.0,0.0,0.0,-2.634718488809355,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.9171145975161286,0.0,0.0,0.9286261062753641],"analytic_wilson_values":[],"atoms":[3,7,1,8],"candidate_id":"P00039","domain_id":"PRIMARY_TOPOLOGY::PLANE_SUPPORT","family":"OUT_OF_PLANE","frame_atoms":[],"function":"U","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[0.0,0.0,-0.753191729099775,0.0,0.0,0.0,0.0,0.0,2.51521425819681,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-0.8755165767692413,0.0,0.0,-0.8865059523277936],"analytic_wilson_values":[],"atoms":[3,7,8,1],"candidate_id":"P00040","domain_id":"PRIMARY_TOPOLOGY::PLANE_SUPPORT","family":"OUT_OF_PLANE","frame_atoms":[],"function":"U","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[0.0,0.0,-0.7974586000541333,0.0,0.0,0.0,0.0,0.0,2.663039387826467,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-0.9269727702255443,0.0,0.0,-0.9386080175467895],"analytic_wilson_values":[],"atoms":[3,8,1,7],"candidate_id":"P00041","domain_id":"PRIMARY_TOPOLOGY::PLANE_SUPPORT","family":"OUT_OF_PLANE","frame_atoms":[],"function":"U","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0},{"analytic_wilson_indices":[],"analytic_wilson_row":[0.0,0.0,0.753191729099775,0.0,0.0,0.0,0.0,0.0,-2.51521425819681,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.8755165767692413,0.0,0.0,0.8865059523277936],"analytic_wilson_values":[],"atoms":[3,8,7,1],"candidate_id":"P00042","domain_id":"PRIMARY_TOPOLOGY::PLANE_SUPPORT","family":"OUT_OF_PLANE","frame_atoms":[],"function":"U","mode":0,"owner_id":"PRIMARY_TOPOLOGY","provenance":"ORACLE_SONIC_CONTRACT_BUILDER","ref_atoms":[],"ref_frame_atoms":[],"refs":[],"units":"RADIAN","wilson_column_count":0}],"primitive_mode":"CHEMICAL_PRIMITIVES","provenance":"ORACLE_SONIC_CONTRACT_BUILDER@2","reference_geometry_sha256":"a6ba0224f9d0b8a209782ee693b5944df84b8d65fcc695b763e4b7f8f186df00","robustness_audit":null,"schema":"matrix.oracle_sonic_contract.v2","selective_out_of_plane_primitives":[{"center_atom":1,"endocyclic_ring_ids":[],"frame":"FROZEN_REFERENCE_CARTESIAN","identifier":"SOOP_C000001_M000002","moving_atom":2,"moving_atom_ring_ids":[],"normal":[-0.0,-0.0,1.0],"plane_atoms":[1,3,6],"reference_position_angstrom":[-0.6028958519893,-0.3539853924746029,0.0],"status":"REGULAR"},{"center_atom":1,"endocyclic_ring_ids":[],"frame":"FROZEN_REFERENCE_CARTESIAN","identifier":"SOOP_C000001_M000003","moving_atom":3,"moving_atom_ring_ids":[],"normal":[-0.0,0.0,-1.0],"plane_atoms":[1,2,6],"reference_position_angstrom":[1.833236183966412,-0.1538203501602232,0.0],"status":"REGULAR"},{"center_atom":1,"endocyclic_ring_ids":[],"frame":"FROZEN_REFERENCE_CARTESIAN","identifier":"SOOP_C000001_M000006","moving_atom":6,"moving_atom_ring_id
+s":[],"normal":[0.0,0.0,1.0],"plane_atoms":[1,2,3],"reference_position_angstrom":[0.5224851747318523,1.499091672064115,0.0],"status":"REGULAR"},{"center_atom":2,"endocyclic_ring_ids":[],"frame":"FROZEN_REFERENCE_CARTESIAN","identifier":"SOOP_C000002_M000001","moving_atom":1,"moving_atom_ring_ids":[],"normal":[0.0,0.0,1.0],"plane_atoms":[2,4,5],"reference_position_angstrom":[0.637922896154809,0.4240799920672505,0.0],"status":"REGULAR"},{"center_atom":2,"endocyclic_ring_ids":[],"frame":"FROZEN_REFERENCE_CARTESIAN","identifier":"SOOP_C000002_M000004","moving_atom":4,"moving_atom_ring_ids":[],"normal":[0.0,0.0,-1.0],"plane_atoms":[2,1,5],"reference_position_angstrom":[-1.711696995456477,0.1136575555679854,0.0],"status":"REGULAR"},{"center_atom":2,"endocyclic_ring_ids":[],"frame":"FROZEN_REFERENCE_CARTESIAN","identifier":"SOOP_C000002_M000005","moving_atom":5,"moving_atom_ring_ids":[],"normal":[0.0,-0.0,1.0],"plane_atoms":[2,1,4],"reference_position_angstrom":[-0.4422968704001025,-1.450953168326367,0.0],"status":"REGULAR"},{"center_atom":3,"endocyclic_ring_ids":[],"frame":"FROZEN_REFERENCE_CARTESIAN","identifier":"SOOP_C000003_M000001","moving_atom":1,"moving_atom_ring_ids":[],"normal":[-0.0,0.0,1.0],"plane_atoms":[3,7,8],"reference_position_angstrom":[0.637922896154809,0.4240799920672505,0.0],"status":"REGULAR"},{"center_atom":3,"endocyclic_ring_ids":[],"frame":"FROZEN_REFERENCE_CARTESIAN","identifier":"SOOP_C000003_M000007","moving_atom":7,"moving_atom_ring_ids":[],"normal":[0.0,0.0,-1.0],"plane_atoms":[3,1,8],"reference_position_angstrom":[1.93615944497593,-1.227679662997578,0.0],"status":"REGULAR"},{"center_atom":3,"endocyclic_ring_ids":[],"frame":"FROZEN_REFERENCE_CARTESIAN","identifier":"SOOP_C000003_M000008","moving_atom":8,"moving_atom_ring_ids":[],"normal":[0.0,0.0,1.0],"plane_atoms":[3,1,7],"reference_position_angstrom":[2.747148898016868,0.4157323642594227,0.0],"status":"REGULAR"}],"structural_sites":[{"center_angstrom":[0.0175135220828,0.0350472997963,0.0],"effective_radius_angstrom":1.9255,"exposed":true,"fragment_ids":["F001"],"frame":[[1.0,0.0,0.0],[0.0,1.0,0.0],[0.0,0.0,1.0]],"kind":"BOND_CENTER","members":[1,2],"provenance":"TOPOLOGY_BOND:MEMBERWISE_QUALIFIED_VDW_MEAN","provider":"ORACLE_INTERACTION_CENTERS","provider_version":"2","site_id":"C001"},{"center_angstrom":[1.23557954006,0.135129820954,0.0],"effective_radius_angstrom":1.9255,"exposed":true,"fragment_ids":["F001"],"frame":[[1.0,0.0,0.0],[0.0,1.0,0.0],[0.0,0.0,1.0]],"kind":"BOND_CENTER","members":[1,3],"provenance":"TOPOLOGY_BOND:MEMBERWISE_QUALIFIED_VDW_MEAN","provider":"ORACLE_INTERACTION_CENTERS","provider_version":"2","site_id":"C002"},{"center_angstrom":[0.580204035443,0.961585832066,0.0],"effective_radius_angstrom":1.68425,"exposed":true,"fragment_ids":["F001"],"frame":[[1.0,0.0,0.0],[0.0,1.0,0.0],[0.0,0.0,1.0]],"kind":"BOND_CENTER","members":[1,6],"provenance":"TOPOLOGY_BOND:MEMBERWISE_QUALIFIED_VDW_MEAN","provider":"ORACLE_INTERACTION_CENTERS","provider_version":"2","site_id":"C003"},{"center_angstrom":[-1.15729642372,-0.120163918453,0.0],"effective_radius_angstrom":1.83775,"exposed":true,"fragment_ids":["F001"],"frame":[[1.0,0.0,0.0],[0.0,1.0,0.0],[0.0,0.0,1.0]],"kind":"BOND_CENTER","members":[2,4],"provenance":"TOPOLOGY_BOND:MEMBERWISE_QUALIFIED_VDW_MEAN","provider":"ORACLE_INTERACTION_CENTERS","provider_version":"2","site_id":"C004"},{"center_angstrom":[-0.522596361195,-0.9024692804,0.0],"effective_radius_angstrom":1.68425,"exposed":true,"fragment_ids":["F001"],"frame":[[1.0,0.0,0.0],[0.0,1.0,0.0],[0.0,0.0,1.0]],"kind":"BOND_CENTER","members":[2,5],"provenance":"TOPOLOGY_BOND:MEMBERWISE_QUALIFIED_VDW_MEAN","provider":"ORACLE_INTERACTION_CENTERS","provider_version":"2","site_id":"C005"},{"center_angstrom":[1.88469781447,-0.690750006579,0.0],"effective_radius_angstrom":1.68425,"exposed":true,"fragment_ids":["F001"],"frame":[[1.0,0.0,0.0],[0.0,1.0,0.0],[0.0,0.0,1.0]],"kind":"BOND_CENTER","members":[3,7],"provenance":"TOPOLOGY_BOND:MEMBERWISE_QUALIFIED_VDW_MEAN","provider":"ORACLE_INTERACTION_CENTERS","provider_version":"2","site_id":"C006"},{
+"center_angstrom":[2.29019254099,0.13095600705,0.0],"effective_radius_angstrom":1.68425,"exposed":true,"fragment_ids":["F001"],"frame":[[1.0,0.0,0.0],[0.0,1.0,0.0],[0.0,0.0,1.0]],"kind":"BOND_CENTER","members":[3,8],"provenance":"TOPOLOGY_BOND:MEMBERWISE_QUALIFIED_VDW_MEAN","provider":"ORACLE_INTERACTION_CENTERS","provider_version":"2","site_id":"C007"}]}
+
+#ORACLE_COORDINATE_ATLAS
+SCHEMA matrix.oracle.coordinate_atlas.v3
+OWNER ORACLE
+PAYLOAD_SHA256 4197fc3020db367ab756bf37718f7b9e884b76a693bacb41cc6efdd87b6be1e5
+JSON {"bodies":[{"atoms":[1,2,3,4,5,6,7,8],"body_id":"F001","dimension":"NONLINEAR","orientation_dofs":3,"pose_chart":"QUATERNION","pose_role":"REFERENCE","rule_id":"BODY.NONLINEAR_DIMENSION_AWARE_POSE","translation_dofs":3}],"candidates":[{"candidate_id":"P00001","completion_block":"INTERNAL::STRETCH","mixing_block":"INTERNAL::STRETCH","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00002","completion_block":"INTERNAL::STRETCH","mixing_block":"INTERNAL::STRETCH","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00003","completion_block":"INTERNAL::STRETCH","mixing_block":"INTERNAL::STRETCH","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00004","completion_block":"INTERNAL::STRETCH","mixing_block":"INTERNAL::STRETCH","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00005","completion_block":"INTERNAL::STRETCH","mixing_block":"INTERNAL::STRETCH","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00006","completion_block":"INTERNAL::STRETCH","mixing_block":"INTERNAL::STRETCH","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00007","completion_block":"INTERNAL::STRETCH","mixing_block":"INTERNAL::STRETCH","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00008","completion_block":"INTERNAL::BEND","mixing_block":"INTERNAL::BEND","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00009","completion_block":"INTERNAL::BEND","mixing_block":"INTERNAL::BEND","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00010","completion_block":"INTERNAL::BEND","mixing_block":"INTERNAL::BEND","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00011","completion_block":"INTERNAL::BEND","mixing_block":"INTERNAL::BEND","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00012","completion_block":"INTERNAL::BEND","mixing_block":"INTERNAL::BEND","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00013","completion_block":"INTERNAL::BEND","mixing_block":"INTERNAL::BEND","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00014","completion_block":"INTERNAL::BEND","mixing_block":"INTERNAL::BEND","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00015","completion_block":"INTERNAL::BEND","mixing_block":"INTERNAL::BEND","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00016","completion_block":"INTERNAL::BEND","mixing_block":"INTERNAL::BEND","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00017","completion_block":"INTERNAL::TORSION","mixing_block":"INTERNAL::TORSION","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00018","completion_block":"INTERNAL::TORSION","mixing_block":"INTERNAL::TORSION","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00019","completion_block":"INTERNAL::TORSION","mixing_block":"INTERNAL::TORSION","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00020","completion_block":"INTERNAL::TORSION","mixing_block":"INTERNAL::TORSION","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00021","completion_block":"INTERNAL::TORSION","mixing_block":"INTERNAL::TORSION","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00022","completion_block":"INTERNAL::TORSION","mixing_block":"INTERNAL::TORSION","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00023","completion_block":"INTERNAL::TORSION","mixing_block":"INTERNAL::TORSION","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00024","completion_block":"INTERNAL::TORSION","mixing_block":"INTERNAL::TORSION","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00025","completion_block":"INTERNAL::OUT_OF_PLANE","mixing_block":"INTERNAL::OUT_OF_PLANE","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00026","completion_block":"INTERNAL::OUT_OF_PLANE","mixing_block":"INTERNAL::OUT_OF_PLANE","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00027","completion_block":"INTERNAL::OUT_OF_PLANE","mixing_block":"INTERNAL::OUT_OF_PLANE","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00028","completion_block":"INTERNAL::OUT_OF_PLANE","mixing_block":"INTERNAL::OUT_OF_PLANE","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00029","completion_block":"INTERNAL::OUT_OF_PLANE","mixing_block":"INTERNAL::OUT_OF_PLANE","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00030","completion_block":"INTERNAL::OUT_OF_PLANE","mixing_block":"INTERNAL::OUT_OF_PLANE","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00031","completion_block":"INTERNAL::OUT_OF_PLANE","mixing_block":"INTERNAL::OUT_OF_PLANE","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00032","completion_block":"INTERNAL::OUT_OF_PLANE","mixing_block":"INTERNAL::OUT_OF_PLANE","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00033","completion_block":"INTERNAL::OUT_OF_PLANE","mixing_block":"INTERNAL::OUT_OF_PLANE","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00034","completion_block":"INTERNAL::OUT_OF_PLANE","mixing_block":"INTERNAL::OUT_OF_PLANE","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00035","completion_block":"INTERNAL::OUT_OF_PLANE","mixing_block":"INTERNAL::OUT_OF_PLANE","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00036","completion_block":"INTERNAL::OUT_OF_PLANE","mixing_block":"INTERNAL::OUT_OF_PLANE","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00037","completion_block":"INTERNAL::OUT_OF_PLANE","mixing_block":"INTERNAL::OUT_OF_PLANE","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00038","completion_block":"INTERNAL::OUT_OF_PLANE","mixing_block":"INTERNAL::OUT_OF_PLANE","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00039","completion_block":"INTERNAL::OUT_OF_PLANE","mixing_block":"INTERNAL::OUT_OF_PLANE","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00040","completion_block":"INTERNAL::OUT_OF_PLANE","mixing_block":"INTERNAL::OUT_OF_PLANE","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00041","completion_block":"INTERNAL::OUT_OF_PLANE","mixing_block":"INTERNAL::OUT_OF_PLANE","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""},{"candidate_id":"P00042","completion_block":"INTERNAL::OUT_OF_PLANE","mixing_block":"INTERNAL::OUT_OF_PLANE","requirement":"OPTIONAL","rule_id":"COMMON.INTERNAL_VALENCE","scientific_role":"INTERNAL_VALENCE","source_decision_id":""}],"coordinate_library_schema":"matrix.coordinate_library.v2","coordinate_library_sha256":"ccb3f9de2eb1c4bc8e4d943efce1f184922e8f59e48958fcd41f2a5a9b64dd54","fallback_order":["ORACLE_CANDIDATES","ANALYTIC_SALC","EXACT_RANK_SELECTION","DECLARED_MINIMAL_COMPLETION","DECLARED_CHART_TRANSITION","FAIL_UNSUPPORTED_ATLAS_CELL"],"family_compatibility":[{"block_id":"INTERNAL::BEND","completion_algorithm_id":"EXACT_RANK_REVEALING_COMPLETION","condition_trigger":10.0,"families":["BEND"],"minimum_relative_gain":0.05,"require_same_domain":true,"require_same_irrep":true,"rule_id":"FAMILY.INTERNAL_EXACT","salc_algorithm_id":"ANALYTIC_POINT_GROUP_PROJECTOR","substitutions":true,"task_regimes":["MINIMUM"]},{"block_id":"INTERNAL::OUT_OF_PLANE","completion_algorithm_id":"EXACT_RANK_REVEALING_COMPLETION","condition_trigger":10.0,"families":["OUT_OF_PLANE"],"minimum_relative_gain":0.05,"require_same_domain":true,"require_same_irrep":true,"rule_id":"FAMILY.INTERNAL_EXACT","salc_algorithm_id":"ANALYTIC_POINT_GROUP_PROJECTOR","substitutions":true,"task_regimes":["MINIMUM"]},{"block_id":"INTERNAL::STRETCH","completion_algorithm_id":"EXACT_RANK_REVEALING_COMPLETION","condition_trigger":10.0,"families":["STRETCH"],"minimum_relative_gain":0.05,"require_same_domain":true,"require_same_irrep":true,"rule_id":"FAMILY.INTERNAL_EXACT","salc_algorithm_id":"ANALYTIC_POINT_GROUP_PROJECTOR","substitutions":true,"task_regimes":["MINIMUM"]},{"block_id":"INTERNAL::TORSION","completion_algorithm_id":"EXACT_RANK_REVEALING_COMPLETION","condition_trigger":10.0,"families":["TORSION"],"minimum_relative_gain":0.05,"require_same_domain":true,"require_same_irrep":true,"rule_id":"FAMILY.INTERNAL_EXACT","salc_algorithm_id":"ANALYTIC_POINT_GROUP_PROJECTOR","substitutions":true,"task_regimes":["MINIMUM"]}],"implicit_unclassified_fragments":["F001"],"interactions":[],"local_domains":[],"owner":"ORACLE","policy_id":"ORACLE_COORDINATE_SCIENTIFIC_ATLAS","policy_sha256":"d161e365cc60096de969dc00f447ca613949dfd9584d0e6407606c97802bc101","policy_version":"12","provenance":"ORACLE_COORDINATE_ATLAS_BUILDER@1","reactive_zones":[],"salc_library_schema":"matrix.salc_library.v1","salc_library_sha256":"328d0157fb674ca829f3abd494ac436a68d83f344304d487e3dd77ac9bde0f0c","schema":"matrix.oracle.coordinate_atlas.v3","task_regime":"MINIMUM","topology_hash":"43d65f59c65dfdca837dd8c2394180879b0da0cdbb87cf6ae9c37ee7451eab3d"}
+
+#VALIDATION
+SCHEMA matrix.xyz.validation.v1
+STATUS PASS
+DEPENDENCIES SYMMETRY=oracle.xyz.symmetry.v1 TOPOLOGY=matrix.xyz.topology.v3 SYNTHONS=matrix.xyz.synthons.v4
+OPTIONAL FRAGMENTS=matrix.xyz.fragments.v1
+[MESSAGES]
+INFO VALIDATION_PASS Molecule is ready for SMITH coordinate construction
+
+#GIC
+SCHEMA oracle.xyz.gic.v1
+CONTRACT_SCHEMA_VERSION oracle.xyz.gic.v1
+STATUS BUILT
+DEPENDENCIES VALIDATION=matrix.xyz.validation.v1 TOPOLOGY=matrix.xyz.topology.v3 SYNTHONS=matrix.xyz.synthons.v4 SYMMETRY=oracle.xyz.symmetry.v1 PRIMITIVES=matrix.xyz.primitives.v2
+OWNERSHIP ORACLE_PERCEPTION=ORACLE SMITH_CONSTRUCTION=SMITH GAUSSIAN_SERIALIZATION=GAUSSIAN_READALLGIC
+CONSTRUCTION_GEOMETRY_REFERENCE FROZEN_ORACLE_INPUT
+PRIMITIVE_SOURCE ORACLE_CONTRACT
+PRIMITIVE_SOURCE_SCHEMA matrix.xyz.primitives.v2
+PRIMITIVE_B_MATRIX_SHA256 b1b6849c1bbd4b367772c02b1577663a19c8b40b1761577735a89013a7e866e9
+FROZEN_SONIC_IDENTITY_SHA256 797c67728f47eac010b34fab3bf5d8b7d44a2f102f2aca72ce6287e424435aa2
+SEMANTIC_GRAMMAR NONE
+FALLBACK_COUNT 0
+INDEXING ATOMS=ONE_BASED
+BACKEND matrix-smith-soop-mixed.v1
+POINT_GROUP Cs
+SYMMETRY_GROUP Cs
+TOTAL_SYMMETRIC_IRREP A'
+TOTAL_SYMMETRIC_GIC_COUNT 0
+TOTAL_SYMMETRIC_GICS NONE
+SYMMETRIZE FALSE
+SYMMETRY_MODE UNSYMMETRIZED
+OUT_OF_PLANE_MODE SOOP
+FRAGMENT_MODE NONE
+XH_STRETCH_POLICY SYMMETRIZE
+LOCAL_XH_BONDS NONE
+LOCAL_XH_CLASSES NONE
+PSEUDO_BOND_COUNT 0
+TARGET_RANK 18
+RANK 18
+CANDIDATE_COUNT 21
+PRIMITIVE_COUNT 21
+GIC_COUNT 18
+WILSON_TANGENT_RANK 18
+WILSON_TANGENT_SINGULAR_MIN 0.504507650536
+WILSON_TANGENT_SINGULAR_MAX 5.85566464634
+PERIODIC_COORDINATE_ESTIMATE_COUNT 2
+PROTECTED_GIC_COUNT 0
+SKIPPED_SINGULAR_COUNT 0
+SKIPPED_DEPENDENT_COUNT 0
+RANK_METHOD analytic_b_matrix_mgs_greedy
+REDUCTION_POLICY SPECIAL_PROTECTED_FIRST_THEN_ORDINARY_ANALYTIC_RANK
+B_MATRIX_DERIVATIVE_MODE ANALYTIC
+RANK_TOLERANCE 1e-07
+[PRIMITIVES]
+P001 NAME=P001 FAMILY=STRETCH CLASS=ORDINARY FUNCTION=R ATOMS=1,2 PROVENANCE=ORACLE_SONIC_CONTRACT_BUILDER@2:ORACLE_PRIMITIVE=P00001 GAUSSIAN=R(1,2)
+P002 NAME=P002 FAMILY=STRETCH CLASS=ORDINARY FUNCTION=R ATOMS=1,3 PROVENANCE=ORACLE_SONIC_CONTRACT_BUILDER@2:ORACLE_PRIMITIVE=P00002 GAUSSIAN=R(1,3)
+P003 NAME=P003 FAMILY=STRETCH CLASS=ORDINARY FUNCTION=R ATOMS=1,6 PROVENANCE=ORACLE_SONIC_CONTRACT_BUILDER@2:ORACLE_PRIMITIVE=P00003 GAUSSIAN=R(1,6)
+P004 NAME=P004 FAMILY=STRETCH CLASS=ORDINARY FUNCTION=R ATOMS=2,4 PROVENANCE=ORACLE_SONIC_CONTRACT_BUILDER@2:ORACLE_PRIMITIVE=P00004 GAUSSIAN=R(2,4)
+P005 NAME=P005 FAMILY=STRETCH CLASS=ORDINARY FUNCTION=R ATOMS=2,5 PROVENANCE=ORACLE_SONIC_CONTRACT_BUILDER@2:ORACLE_PRIMITIVE=P00005 GAUSSIAN=R(2,5)
+P006 NAME=P006 FAMILY=STRETCH CLASS=ORDINARY FUNCTION=R ATOMS=3,7 PROVENANCE=ORACLE_SONIC_CONTRACT_BUILDER@2:ORACLE_PRIMITIVE=P00006 GAUSSIAN=R(3,7)
+P007 NAME=P007 FAMILY=STRETCH CLASS=ORDINARY FUNCTION=R ATOMS=3,8 PROVENANCE=ORACLE_SONIC_CONTRACT_BUILDER@2:ORACLE_PRIMITIVE=P00007 GAUSSIAN=R(3,8)
+P008 NAME=P008 FAMILY=BEND CLASS=ORDINARY FUNCTION=A ATOMS=2,1,3 PROVENANCE=ORACLE_SONIC_CONTRACT_BUILDER@2:ORACLE_PRIMITIVE=P00008 GAUSSIAN=A(2,1,3)
+P009 NAME=P009 FAMILY=BEND CLASS=ORDINARY FUNCTION=A ATOMS=3,1,6 PROVENANCE=ORACLE_SONIC_CONTRACT_BUILDER@2:ORACLE_PRIMITIVE=P00010 GAUSSIAN=A(3,1,6)
+P010 NAME=P010 FAMILY=BEND CLASS=ORDINARY FUNCTION=A ATOMS=2,1,6 PROVENANCE=ORACLE_SONIC_CONTRACT_BUILDER@2:ORACLE_PRIMITIVE=P00009 GAUSSIAN=A(2,1,6)
+P011 NAME=P011 FAMILY=BEND CLASS=ORDINARY FUNCTION=A ATOMS=1,2,4 PROVENANCE=ORACLE_SONIC_CONTRACT_BUILDER@2:ORACLE_PRIMITIVE=P00011 GAUSSIAN=A(1,2,4)
+P012 NAME=P012 FAMILY=BEND CLASS=ORDINARY FUNCTION=A ATOMS=4,2,5 PROVENANCE=ORACLE_SONIC_CONTRACT_BUILDER@2:ORACLE_PRIMITIVE=P00013 GAUSSIAN=A(4,2,5)
+P013 NAME=P013 FAMILY=BEND CLASS=ORDINARY FUNCTION=A ATOMS=1,2,5 PROVENANCE=ORACLE_SONIC_CONTRACT_BUILDER@2:ORACLE_PRIMITIVE=P00012 GAUSSIAN=A(1,2,5)
+P014 NAME=P014 FAMILY=BEND CLASS=ORDINARY FUNCTION=A ATOMS=1,3,8 PROVENANCE=ORACLE_SONIC_CONTRACT_BUILDER@2:ORACLE_PRIMITIVE=P00015 GAUSSIAN=A(1,3,8)
+P015 NAME=P015 FAMILY=BEND CLASS=ORDINARY FUNCTION=A ATOMS=1,3,7 PROVENANCE=ORACLE_SONIC_CONTRACT_BUILDER@2:ORACLE_PRIMITIVE=P00014 GAUSSIAN=A(1,3,7)
+P016 NAME=P016 FAMILY=BEND CLASS=ORDINARY FUNCTION=A ATOMS=7,3,8 PROVENANCE=ORACLE_SONIC_CONTRACT_BUILDER@2:ORACLE_PRIMITIVE=P00016 GAUSSIAN=A(7,3,8)
+P017 NAME=P017 FAMILY=TORSION CLASS=ORDINARY FUNCTION=D ATOMS=3,1,2,4 PROVENANCE=ORACLE_SONIC_CONTRACT_BUILDER@2:ORACLE_PRIMITIVE=P00017 GAUSSIAN=D(3,1,2,4)
+P018 NAME=P018 FAMILY=TORSION CLASS=ORDINARY FUNCTION=D ATOMS=2,1,3,8 PROVENANCE=ORACLE_SONIC_CONTRACT_BUILDER@2:ORACLE_PRIMITIVE=P00022 GAUSSIAN=D(2,1,3,8)
+SOOP_DUAL_000016 NAME=OuPl0001 FAMILY=OUT_OF_PLANE CLASS=ORDINARY FUNCTION=SOOP ATOMS=1,2,3,4,5,6,7,8 REFS=OFFSET:-3.7243534981149014e-16,B:2:0.50856897471884333,B:5:-0.15568957381070134,B:8:-0.14050442157693371,B:11:0.37995787622876198,B:14:-0.20497030100589481,B:17:-0.6146673883298136,B:20:-0.11802225595055049,B:23:0.34532708972628906 SEMANTIC_TYPE=SELECTIVE_OOP_DUAL CHART=FROZEN_REFERENCE_CARTESIAN GAUSSIAN=NONE
+SOOP_DUAL_000017 NAME=OuPl0002 FAMILY=OUT_OF_PLANE CLASS=ORDINARY FUNCTION=SOOP ATOMS=1,2,3,4,5,6,7,8 REFS=OFFSET:4.4077339456021107e-16,B:2:-0.17857854163601611,B:5:0.55823034784608405,B:8:0.35965103214000688,B:11:0.12329302055919601,B:14:-0.63559012121234604,B:17:-0.2167007769103616,B:20:0.16942046190896229,B:23:-0.17972542269552491 SEMANTIC_TYPE=SELECTIVE_OOP_DUAL CHART=FROZEN_REFERENCE_CARTESIAN GAUSSIAN=NONE
+SOOP_DUAL_000018 NAME=OuPl0003 FAMILY=OUT_OF_PLANE CLASS=ORDINARY FUNCTION=SOOP ATOMS=1,2,3,4,5,6,7,8 REFS=OFFSET:5.7369878911359886e-16,B:2:-0.08649451412489953,B:5:0.25028720579802943,B:8:0.4622097917458684,B:11:-0.21369249898524653,B:14:0.28737286635091963,B:17:-0.21164759582081216,B:20:-0.70450951870071099,B:23:0.21647426373685155 SEMANTIC_TYPE=SELECTIVE_OOP_DUAL CHART=FROZEN_REFERENCE_CARTESIAN GAUSSIAN=NONE
+[FROZEN_GICS]
+GIC001 NAME=Stre0001 FAMILY=STRETCH IRREP=UNASSIGNED COEFFS=P001:1
+GIC002 NAME=Stre0002 FAMILY=STRETCH IRREP=UNASSIGNED COEFFS=P002:1
+GIC003 NAME=Stre0003 FAMILY=STRETCH IRREP=UNASSIGNED COEFFS=P003:1
+GIC004 NAME=Stre0004 FAMILY=STRETCH IRREP=UNASSIGNED COEFFS=P004:1
+GIC005 NAME=Stre0005 FAMILY=STRETCH IRREP=UNASSIGNED COEFFS=P005:1
+GIC006 NAME=Stre0006 FAMILY=STRETCH IRREP=UNASSIGNED COEFFS=P006:1
+GIC007 NAME=Stre0007 FAMILY=STRETCH IRREP=UNASSIGNED COEFFS=P007:1
+GIC008 NAME=SymD0001 FAMILY=BEND IRREP=UNASSIGNED COEFFS=P008:0.81649658092772615,P009:-0.40824829046386307,P010:-0.40824829046386307
+GIC009 NAME=Rock0002 FAMILY=BEND IRREP=UNASSIGNED COEFFS=P009:0.70710678118654757,P010:-0.70710678118654757
+GIC010 NAME=SymD0003 FAMILY=BEND IRREP=UNASSIGNED COEFFS=P011:0.81649658092772615,P012:-0.40824829046386307,P013:-0.40824829046386307
+GIC011 NAME=Rock0004 FAMILY=BEND IRREP=UNASSIGNED COEFFS=P012:0.70710678118654757,P013:-0.70710678118654757
+GIC012 NAME=SymD0005 FAMILY=BEND IRREP=UNASSIGNED COEFFS=P014:0.81649658092772615,P015:-0.40824829046386307,P016:-0.40824829046386307
+GIC013 NAME=Rock0006 FAMILY=BEND IRREP=UNASSIGNED COEFFS=P015:0.70710678118654757,P016:-0.70710678118654757
+GIC014 NAME=Tors0001 FAMILY=TORSION IRREP=UNASSIGNED COEFFS=P017:1
+GIC015 NAME=Tors0002 FAMILY=TORSION IRREP=UNASSIGNED COEFFS=P018:1
+GIC016 NAME=OuPl0001 FAMILY=OUT_OF_PLANE IRREP=UNASSIGNED COEFFS=SOOP_DUAL_000016:1
+GIC017 NAME=OuPl0002 FAMILY=OUT_OF_PLANE IRREP=UNASSIGNED COEFFS=SOOP_DUAL_000017:1
+GIC018 NAME=OuPl0003 FAMILY=OUT_OF_PLANE IRREP=UNASSIGNED COEFFS=SOOP_DUAL_000018:1
+[REDUCTION_DIAGNOSTICS]
+RANK_METHOD smith_type_local_pruning
+REDUCTION_POLICY SMITH_HOMOGENEOUS_TYPE_BLOCKS
+SELECTED GIC001,GIC002,GIC003,GIC004,GIC005,GIC006,GIC007,GIC008,GIC009,GIC010,GIC011,GIC012,GIC013,GIC014,GIC015,GIC016,GIC017,GIC018
+SELECTED_BY_FAMILY NONE
+SKIPPED_SINGULAR NONE
+SKIPPED_DEPENDENT NONE
+SKIPPED_SINGULAR_DETAILS NONE
+SKIPPED_DEPENDENT_DETAILS LOCAL_EQUIVALENCE GIC=Stre0001 KIND=STRETCH GROUP=C1 CANONICAL_PRIMITIVE=YES BOND=1-2 STATUS=KEPT,LOCAL_EQUIVALENCE GIC=Stre0002 KIND=STRETCH GROUP=C1 CANONICAL_PRIMITIVE=YES BOND=1-3 STATUS=KEPT,LOCAL_EQUIVALENCE GIC=Stre0003 KIND=STRETCH GROUP=C1 CANONICAL_PRIMITIVE=YES BOND=1-6 STATUS=KEPT,LOCAL_EQUIVALENCE GIC=Stre0004 KIND=STRETCH GROUP=C1 CANONICAL_PRIMITIVE=YES BOND=2-4 STATUS=KEPT,LOCAL_EQUIVALENCE GIC=Stre0005 KIND=STRETCH GROUP=C1 CANONICAL_PRIMITIVE=YES BOND=2-5 STATUS=KEPT,LOCAL_EQUIVALENCE GIC=Stre0006 KIND=STRETCH GROUP=C1 CANONICAL_PRIMITIVE=YES BOND=3-7 STATUS=KEPT,LOCAL_EQUIVALENCE GIC=Stre0007 KIND=STRETCH GROUP=C1 CANONICAL_PRIMITIVE=YES BOND=3-8 STATUS=KEPT,LOCAL_SALC GIC=OuPl0001 KIND=XY3_OUT_OF_PLANE DOMAIN=CENTER:1 MODEL=C3V_LIKE_NORMALIZED_CYCLIC_MEAN NORMALIZATION=ANALYTIC STATUS=KEPT,LOCAL_SALC GIC=OuPl0002 KIND=XY3_OUT_OF_PLANE DOMAIN=CENTER:2 MODEL=C3V_LIKE_NORMALIZED_CYCLIC_MEAN NORMALIZATION=ANALYTIC STATUS=KEPT
+CONDITIONING_DECISIONS NONE
+[SYMMETRY_DIAGNOSTICS]
+METHOD NONE
+POLICY ORACLE_TYPE_BLOCK_SUM_AND_DIFFERENCE
+STATUS NOT_REQUESTED
+POINT_GROUP Cs
+SYMMETRY_GROUP Cs
+TOTAL_SYMMETRIC_IRREP A'
+TOTAL_SYMMETRIC_GICS NONE
+SIGN_GAUGE_POLICY largest_abs_coefficient_pivot
+PATH_GAUGE_POLICY subspace_overlap_procrustes
+PATH_OVERLAP_WARNING_THRESHOLD 0.98
+OPERATION_TOLERANCE_ANGSTROM 0.001
+MAX_OPERATION_RESIDUAL_ANGSTROM 0
+MIN_OPERATION_MARGIN_ANGSTROM 0
+NEAR_THRESHOLD_OPERATIONS NONE
+GROUP_COUNT 0
+SYMMETRIZED_GIC_COUNT 0
+[RING_PUCKERING_DIAGNOSTICS]
+NONE
+[SEMANTIC_DIAGNOSTICS]
+SCIENTIFIC_PATH MINIMUM
+ORACLE_PRIMITIVE_HANDOFF USED_TERMS=25 UNBOUND_TERMS=0 POLICY=FAIL_CLOSED
+ONIC_CORE COMMON_TYPED_NONREDUNDANT_ALGEBRA
+CHART_ORIENTATION SONIC
+CHART_ROLE EXPLOITATION
+CHART_ATLAS STATUS=SAFE TRANSITIONS=NONE
+KEYMAKER_COORDINATE_PROTOCOL=sonic-soop-default.v1
+SOOP_FRAME=FROZEN_REFERENCE_CARTESIAN
+SOOP_SOURCE_POOL=ORACLE_PHYSICAL_SOOP_ONLY
+SOOP_PROVISIONAL_U_COMPLETION=DISABLED
+SOOP_COUPLED_RING_DOMAINS=0
+SOOP_COUPLED_RING_COMPONENT_RULE=RING_ATOM_OVERLAP
+SOOP_COUPLED_RING_REDUCTION=JOINT_ENDO_EXO_PER_COMPONENT_ORBIT_THEN_IRREP
+SOOP_COUPLED_RING_LOCAL_ANGULAR_RANK=2CN_MINUS_3
+SOOP_COUPLED_RING_MAX_SOURCE_CONDITION=100000000
+SOOP_ANALYTIC_B_PRIME=ZERO_ONLY_FOR_SOOP RETAINED_CURVATURE=ANALYTIC
+SOOP_FINAL_RANK=18
+SOOP_FINAL_NORMALIZED_CONDITION=6.21938
+[FALLBACK_DIAGNOSTICS]
+NONE
+[FALLBACK_LEDGER]
+NONE
+[PSEUDO_BONDS]
+NONE
+[GAUSSIAN_GIC]
+GIC001 = R(1,2)
+GIC002 = R(1,3)
+GIC003 = R(1,6)
+GIC004 = R(2,4)
+GIC005 = R(2,5)
+GIC006 = R(3,7)
+GIC007 = R(3,8)
+GIC008 = 0.816496580928*(A(2,1,3))-0.408248290464*(A(3,1,6))-0.408248290464*(A(2,1,6))
+GIC009 = 0.707106781187*(A(3,1,6))-0.707106781187*(A(2,1,6))
+GIC010 = 0.816496580928*(A(1,2,4))-0.408248290464*(A(4,2,5))-0.408248290464*(A(1,2,5))
+GIC011 = 0.707106781187*(A(4,2,5))-0.707106781187*(A(1,2,5))
+GIC012 = 0.816496580928*(A(1,3,8))-0.408248290464*(A(1,3,7))-0.408248290464*(A(7,3,8))
+GIC013 = 0.707106781187*(A(1,3,7))-0.707106781187*(A(7,3,8))
+GIC014 = D(3,1,2,4)
+GIC015 = D(2,1,3,8)
+GIC016 = 0.269123111594*(Z(1))-0.0823873744358*(Z(2))-0.0743517379296*(Z(3))+0.201065049203*(Z(4))-0.108465612204*(Z(5))-0.325267974189*(Z(6))-0.0624546882284*(Z(7))+0.182739226191*(Z(8))
+GIC017 = -0.0944996945901*(Z(1))+0.295402778515*(Z(2))+0.190319130086*(Z(3))+0.0652438567433*(Z(4))-0.336339807621*(Z(5))-0.114673112726*(Z(6))+0.0896534475029*(Z(7))-0.0951065979104*(Z(8))
+GIC018 = -0.045770925743*(Z(1))+0.132446285489*(Z(2))+0.244590888448*(Z(3))-0.113081200604*(Z(4))+0.152071171905*(Z(5))-0.111999084451*(Z(6))-0.372810382161*(Z(7))+0.114553247117*(Z(8))
+[PERIODIC_COORDINATE_ESTIMATES]
+GIC014 NAME=Tors0001 FAMILY=TORSION TARGET=TORSION DEFINITION=FROZEN_GIC PERIODICITY=1 BARRIER_KCAL_MOL=8.6380739579999997 BARRIER_CM-1=3021.2103252605502 CENTRAL_BONDS=1-2 RING_ATOMS=NONE SOURCES=NONE REFERENCE_VALUE_RADIAN=0 VALUE_STATUS=DEFINED REFERENCE_VALUE_DEGREE=0 COORDINATE_DOMAIN=PERIODIC_2PI SYMMETRY_NUMBER=1 PRIORITY_ATOM=NONE PERIODICITY_SOURCE=SUBSTITUENT_SYNTHON_EQUIVALENCE BARRIER_SOURCE=SMITH_TOPOLOGY_HEURISTIC_V1 STATUS=SEED_REQUIRES_HESSIAN_OR_SCAN_VALIDATION
+GIC015 NAME=Tors0002 FAMILY=TORSION TARGET=TORSION DEFINITION=FROZEN_GIC PERIODICITY=2 BARRIER_KCAL_MOL=37.922054879999997 BARRIER_CM-1=13263.431676507675 CENTRAL_BONDS=1-3 RING_ATOMS=NONE SOURCES=NONE REFERENCE_VALUE_RADIAN=0 VALUE_STATUS=DEFINED REFERENCE_VALUE_DEGREE=0 COORDINATE_DOMAIN=PERIODIC_2PI SYMMETRY_NUMBER=1 PRIORITY_ATOM=NONE PERIODICITY_SOURCE=SUBSTITUENT_SYNTHON_EQUIVALENCE BARRIER_SOURCE=SMITH_TOPOLOGY_HEURISTIC_V1 STATUS=SEED_REQUIRES_HESSIAN_OR_SCAN_VALIDATION

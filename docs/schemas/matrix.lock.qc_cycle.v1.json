@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.qc_cycle.v1",
+  "type": "object",
+  "required": [
+    "schema",
+    "contract_sha256",
+    "contract",
+    "jobs",
+    "status",
+    "results"
+  ],
+  "properties": {
+    "schema": {
+      "const": "matrix.lock.qc_cycle.v1"
+    },
+    "contract_sha256": {
+      "type": "string"
+    },
+    "contract": {
+      "type": "object"
+    },
+    "jobs": {
+      "type": "array"
+    },
+    "status": {
+      "enum": [
+        "preparing",
+        "prepared",
+        "partial",
+        "collected",
+        "refined"
+      ]
+    },
+    "results": {
+      "type": "object"
+    }
+  }
+}

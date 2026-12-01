@@ -1,0 +1,176 @@
+{
+  "schema": "matrix.lock.budgeted_sampling_closure.v1",
+  "date": "2026-10-19",
+  "status": "closed_at_user_requested_scope; no further QC acquisition",
+  "hard_budget": 120,
+  "attempted_QC_evaluations": 58,
+  "successful_QC_evaluations": 46,
+  "failed_QC_evaluations": 12,
+  "available_sample_entries": 711,
+  "baseline_sample_entries": 663,
+  "allocation_reserved": 62,
+  "code_capabilities": [
+    "finite-support sine-DVR/VSCF without polynomial tails",
+    "budgeted selective chart extension and density-weighted interior probes",
+    "preservation and deduplication of existing scalar energies",
+    "explicit per-attempt time limit and complete method/basis route validation",
+    "independent energy controls and automatic stop before further acquisition"
+  ],
+  "qc_consistency": {
+    "schema": "matrix.lock.qc_recovery_consistency.v1",
+    "qualified": false,
+    "absolute_tolerance_hartree": 1e-07,
+    "controls": [
+      {
+        "geometry_key": "a45f63874245edbc8fe23443ac00286cb023eff89b686b34128c7376380d164e",
+        "reference_energy_hartree": -379.727815077,
+        "observed_energy_hartree": -379.727813966,
+        "difference_hartree": 1.111000017317565e-06,
+        "qualified": false
+      },
+      {
+        "geometry_key": "38d64c0f52f345cb045e5b1c3710b3a27c7449ce236f2d4fb73a04a138d759e7",
+        "reference_energy_hartree": -379.722905301,
+        "observed_energy_hartree": -379.722905297,
+        "difference_hartree": 4.000014541816199e-09,
+        "qualified": true
+      }
+    ],
+    "scope": "independent scalar-energy consistency only; no electronic-method accuracy claim"
+  },
+  "independent_interpolation_probes": {
+    "scope": "independent interpolation probes; no error-bound or electronic-accuracy certificate",
+    "probes": [
+      {
+        "component": 0,
+        "path_index": 5,
+        "q": 0.1875,
+        "error_cm": 0.27054785701105644
+      },
+      {
+        "component": 0,
+        "path_index": 5,
+        "q": 0.5625,
+        "error_cm": 0.09093031911829996
+      },
+      {
+        "component": 0,
+        "path_index": 7,
+        "q": 0.1875,
+        "error_cm": 0.27054785701105644
+      },
+      {
+        "component": 0,
+        "path_index": 7,
+        "q": 0.5625,
+        "error_cm": 0.09093031911829996
+      },
+      {
+        "component": 1,
+        "path_index": 6,
+        "q": -0.1875,
+        "error_cm": 0.021846725783437826
+      },
+      {
+        "component": 1,
+        "path_index": 6,
+        "q": 0.1875,
+        "error_cm": 0.02184672578343605
+      },
+      {
+        "component": 1,
+        "path_index": 7,
+        "q": -0.1875,
+        "error_cm": 0.13521910934064918
+      },
+      {
+        "component": 1,
+        "path_index": 7,
+        "q": 0.1875,
+        "error_cm": 0.13512322744842953
+      },
+      {
+        "component": 2,
+        "path_index": 5,
+        "q": -0.1875,
+        "error_cm": 0.27108428091877634
+      },
+      {
+        "component": 2,
+        "path_index": 5,
+        "q": -0.5625,
+        "error_cm": 0.09532485172167071
+      },
+      {
+        "component": 2,
+        "path_index": 7,
+        "q": -0.1875,
+        "error_cm": 0.27108428091877634
+      },
+      {
+        "component": 2,
+        "path_index": 7,
+        "q": -0.5625,
+        "error_cm": 0.09532485172167071
+      }
+    ],
+    "maximum_absolute_error_cm": 0.27108428091877634
+  },
+  "numerically_qualified_one_mode_cuts": 2,
+  "total_one_mode_cuts": 39,
+  "complete_nmode_qualified": false,
+  "calibrated_QM_covariance": false,
+  "regression": {
+    "exit_code": 0,
+    "stdout": "........................................................................ [ 12%]\n........................................................................ [ 24%]\n........................................................................ [ 36%]\n........................................................................ [ 48%]\n........................................................................ [ 60%]\n........................................................................ [ 72%]\n........................................................................ [ 84%]\n........................................................................ [ 96%]\n.....................                                                    [100%]\n597 passed in 29.84s\n",
+    "seconds": 30.638409374980256,
+    "scope": "597-test broad regression before final stop-gate additions; final targeted 33-test suite passed after those additions"
+  },
+  "acquisition_stop": {
+    "schema": "matrix.gf.budgeted_tabulated_acquisition.v1",
+    "stopped": true,
+    "stop_reason": "independent_qc_controls_failed",
+    "qc_consistency": {
+      "schema": "matrix.lock.qc_recovery_consistency.v1",
+      "qualified": false,
+      "absolute_tolerance_hartree": 1e-07,
+      "controls": [
+        {
+          "geometry_key": "a45f63874245edbc8fe23443ac00286cb023eff89b686b34128c7376380d164e",
+          "reference_energy_hartree": -379.727815077,
+          "observed_energy_hartree": -379.727813966,
+          "difference_hartree": 1.111000017317565e-06,
+          "qualified": false
+        },
+        {
+          "geometry_key": "38d64c0f52f345cb045e5b1c3710b3a27c7449ce236f2d4fb73a04a138d759e7",
+          "reference_energy_hartree": -379.722905301,
+          "observed_energy_hartree": -379.722905297,
+          "difference_hartree": 4.000014541816199e-09,
+          "qualified": true
+        }
+      ],
+      "scope": "independent scalar-energy consistency only; no electronic-method accuracy claim"
+    },
+    "selected": [],
+    "deferred": [],
+    "planned_new_points": 0,
+    "cumulative_new_points": 62,
+    "total_budget": 120,
+    "remaining_budget": 58,
+    "scope": "no acquisition manifest produced; inconsistent or missing controls require resolution"
+  },
+  "source_sha256": {
+    "build/lock_adaptive_qualification_20261019/recovery2/sampling_plan.json": "a4428390858431ac95634b12d9fc3a5226dbf51a6ddf5f97e10dbbd1ed2c3ca6",
+    "build/lock_adaptive_qualification_20261019/recovery2/energies.json": "a7a8d08164bbd91586694ba9db8cf0bf830238ceb35da9435239bc82c464b5fb",
+    "build/lock_adaptive_qualification_20261019/recovery2/domain_qualification.json": "9037bc646857cc126a7eef19b76fa471727afb3d5bab002e1f821da1eaa17b43",
+    "build/lock_adaptive_qualification_20261019/recovery2/probe_validation.json": "7a3ba83dd4df926f791cf4ffc481ac6ab34141c3c1acda9177beaf74e3f6a9be"
+  },
+  "limitations": [
+    "local absolute energy convergence is not a direct splitting error estimate",
+    "no new coupled n-mode spectral or experimental accuracy claim is made",
+    "strict local QC consistency and interpolation checks remain unresolved; no expansion to chase them",
+    "no further molecule-specific correction or empirical confinement introduced"
+  ],
+  "closure": "retain the general implementation, record the limits, and end this qualification increment"
+}

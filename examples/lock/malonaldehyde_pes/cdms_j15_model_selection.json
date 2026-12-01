@@ -1,0 +1,115 @@
+{
+  "schema": "matrix.lock.local_channel_model_selection.v1",
+  "system": "3-hydroxypropenal (malonaldehyde tautomer)",
+  "selection": {
+    "qualified_candidate": "qualified",
+    "reason": "The sextic model is converged and has full experimental rank. The octic candidate is predicate-regularized and worsens both held-out metrics. The RAS candidates are experimentally rank-deficient and did not converge.",
+    "policy": "Higher-order operators remain available in the general LOCK engine but are activated in a qualified molecular model only when independently identified and predictively beneficial."
+  },
+  "candidates": [
+    {
+      "label": "qualified",
+      "source_artifact": "cdms_j15_sextic_fit.json",
+      "success": true,
+      "status": "converged",
+      "optimizer": {
+        "message": "`xtol` termination condition is satisfied.",
+        "nfev": 8,
+        "cost": 76.20592915197972,
+        "optimality": 5007.026663303375
+      },
+      "distortion_order": 6,
+      "ras_interaction_parameters_MHz": {},
+      "parameter_count": 31,
+      "data_rank": 31,
+      "augmented_rank": 31,
+      "training_rms_MHz": 0.013125200565358153,
+      "fit_range_holdout_rms_MHz": 0.021098957261798695,
+      "J16_20_rms_MHz": 0.2552294925981921,
+      "maximum_absolute_residual_MHz": 1.4514830705011263
+    },
+    {
+      "label": "octic",
+      "source_artifact": "cdms_j15_octic_fit.json",
+      "success": true,
+      "status": "predicate_regularized",
+      "optimizer": {
+        "message": "`xtol` termination condition is satisfied.",
+        "nfev": 3,
+        "cost": 76.15699199963886,
+        "optimality": 1889094.7704544067
+      },
+      "distortion_order": 8,
+      "ras_interaction_parameters_MHz": {},
+      "parameter_count": 49,
+      "data_rank": 33,
+      "augmented_rank": 49,
+      "training_rms_MHz": 0.013107858826766046,
+      "fit_range_holdout_rms_MHz": 0.021624333514760903,
+      "J16_20_rms_MHz": 0.25759744276743757,
+      "maximum_absolute_residual_MHz": 1.4505663900636137
+    },
+    {
+      "label": "ras_quadratic",
+      "source_artifact": "cdms_j15_octic_ras2_fit.json",
+      "success": false,
+      "status": "optimizer_failed",
+      "optimizer": {
+        "message": "The maximum number of function evaluations is exceeded.",
+        "nfev": 200,
+        "cost": 59.53532734429245,
+        "optimality": 119194956248.20111
+      },
+      "distortion_order": 8,
+      "ras_interaction_parameters_MHz": {
+        "F_ab_0_1_MHz": 51.44252980065964
+      },
+      "parameter_count": 50,
+      "data_rank": 40,
+      "augmented_rank": 50,
+      "training_rms_MHz": 0.012060630458971442,
+      "fit_range_holdout_rms_MHz": 0.023030469074711013,
+      "J16_20_rms_MHz": 0.1739345626864766,
+      "maximum_absolute_residual_MHz": 1.632672599691432,
+      "source_artifact_retained": false
+    },
+    {
+      "label": "ras_eighth_order",
+      "source_artifact": "cdms_j15_octic_ras_fit.json",
+      "success": false,
+      "status": "rank_deficient",
+      "optimizer": {
+        "message": "The maximum number of function evaluations is exceeded.",
+        "nfev": 200,
+        "cost": 65.83272134146705,
+        "optimality": 135918087532.88956
+      },
+      "distortion_order": 8,
+      "ras_interaction_parameters_MHz": {
+        "F_ab_0_1_MHz": -23.113447111069306,
+        "FK_ab_0_1_MHz": -0.00027416131190009053,
+        "FJ_ab_0_1_MHz": -6.033511514199976e-05,
+        "F2_ab_0_1_MHz": 0.0002328851428444001,
+        "FKK_ab_0_1_MHz": -1.546936794750903e-08,
+        "FJK_ab_0_1_MHz": -5.875161343667604e-09,
+        "F2J_ab_0_1_MHz": 2.975501838896455e-09,
+        "FJKK_ab_0_1_MHz": -5.698154004154404e-14,
+        "FJJK_ab_0_1_MHz": -2.876666592656111e-14
+      },
+      "parameter_count": 58,
+      "data_rank": 41,
+      "augmented_rank": 58,
+      "training_rms_MHz": 0.011842110750769713,
+      "fit_range_holdout_rms_MHz": 0.021583885723651053,
+      "J16_20_rms_MHz": 0.22301710908770883,
+      "maximum_absolute_residual_MHz": 2.0800475582364015,
+      "source_artifact_retained": false
+    }
+  ],
+  "data_source": {
+    "line_list": "https://cdms.astro.uni-koeln.de/classic/predictions/pickett/beispiele/3-HP/3-HP.lin",
+    "canonical_url": "https://cdms.astro.uni-koeln.de/classic/predictions/pickett/beispiele/3-HP/3-HP.lin",
+    "sha256": "b6d708cfab064297be9429d20d4d638c1a2cd96c18c88069e50282b55bf3e994",
+    "citation": "H. S. P. Muller et al., Astron. Astrophys. 687, A8 (2024)"
+  }
+}

@@ -1,0 +1,1227 @@
+{
+  "schema": "matrix.lock.acetone_qm_blind_validation.v1",
+  "molecule": "acetone, lowest torsional excited state",
+  "sources": {
+    "qm": {
+      "doi": "10.1021/acsearthspacechem.1c00010",
+      "table": "Table 1 and two-dimensional torsional surface",
+      "rotational_constants_kind": "equilibrium",
+      "barrier_cm-1": 245.7
+    },
+    "experiment": {
+      "program": "ERHAM V16g-R3 official acetone demonstration",
+      "url": "http://info.ifpan.edu.pl/~kisiel/introt/erham/ac10x-r3.in",
+      "sha256": "1eee93e6aca0ddba2bfb6ebda46372ce53650c06346481af1a8cec3f8862a4d5",
+      "selection": "all positive-weight transitions with J <= 6 and frequency > 100 MHz"
+    }
+  },
+  "model": {
+    "coordinates": 2,
+    "symmetry_orders": [
+      3,
+      3
+    ],
+    "symmetry_sector_count": 9,
+    "fit_parameters": 8,
+    "model_error_MHz": 100.0,
+    "model_variant": "extended",
+    "rank_screen_rejected": [
+      "R.offset.0.2",
+      "R.offset.1.2",
+      "potential.fourier.sin,sin.3,3"
+    ],
+    "experimental_uncertainty_range_MHz": [
+      0.02,
+      0.1
+    ]
+  },
+  "partition": {
+    "rule": "source-order index modulo 5; residue two is blind holdout",
+    "training_lines": 35,
+    "holdout_lines": 9
+  },
+  "initial": {
+    "training": {
+      "count": 35,
+      "rms_residual_MHz": 1496.3695220394754,
+      "maximum_absolute_residual_MHz": 4630.936030026951,
+      "mean_residual_MHz": -46.13226374635181
+    },
+    "holdout": {
+      "count": 9,
+      "rms_residual_MHz": 1268.6646515654922,
+      "maximum_absolute_residual_MHz": 2608.2051452352935,
+      "mean_residual_MHz": 712.3718873065932
+    }
+  },
+  "fitted": {
+    "training": {
+      "count": 35,
+      "rms_residual_MHz": 1467.6445729039183,
+      "maximum_absolute_residual_MHz": 4312.992416715675,
+      "mean_residual_MHz": -223.13143121376606
+    },
+    "holdout": {
+      "count": 9,
+      "rms_residual_MHz": 1169.9652760679708,
+      "maximum_absolute_residual_MHz": 2414.6579370900326,
+      "mean_residual_MHz": 508.81835858437285
+    },
+    "fit_seconds": 48.586158792022616,
+    "result": {
+      "schema": "matrix.lock.lam_spectral_fit_result.v1",
+      "status": "converged",
+      "success": true,
+      "tracking": "overlap",
+      "state_assignments": [
+        {
+          "state_id": "00:J0:rank1",
+          "J": 0,
+          "lam_symmetry": null,
+          "torsional_state": 0,
+          "reference_index": 0,
+          "target_energy_MHz": null,
+          "assigned_energy_MHz": 3127394.8973562177,
+          "energy_mismatch_MHz": null,
+          "Ka": 0,
+          "Kc": 0
+        },
+        {
+          "state_id": "00:J1:rank2",
+          "J": 1,
+          "lam_symmetry": null,
+          "torsional_state": 0,
+          "reference_index": 1,
+          "target_energy_MHz": null,
+          "assigned_energy_MHz": 3142514.3337069317,
+          "energy_mismatch_MHz": null,
+          "Ka": 1,
+          "Kc": 1
+        },
+        {
+          "state_id": "00:J2:rank1",
+          "J": 2,
+          "lam_symmetry": null,
+          "torsional_state": 0,
+          "reference_index": 0,
+          "target_energy_MHz": null,
+          "assigned_energy_MHz": 3165460.440428515,
+          "energy_mismatch_MHz": null,
+          "Ka": 0,
+          "Kc": 2
+        },
+        {
+          "state_id": "00:J2:rank2",
+          "J": 2,
+          "lam_symmetry": null,
+          "torsional_state": 0,
+          "reference_index": 1,
+          "target_energy_MHz": null,
+          "assigned_energy_MHz": 3165887.0753464494,
+          "energy_mismatch_MHz": null,
+          "Ka": 1,
+          "Kc": 2
+        },
+        {
+          "state_id": "00:J2:rank3",
+          "J": 2,
+          "lam_symmetry": null,
+          "torsional_state": 0,
+          "reference_index": 18,
+          "target_energy_MHz": null,
+          "assigned_energy_MHz": 3176818.8916954803,
+          "energy_mismatch_MHz": null,
+          "Ka": 1,
+          "Kc": 1
+        },
+        {
+          "state_id": "00:J2:rank4",
+          "J": 2,
+          "lam_symmetry": null,
+          "torsional_state": 0,
+          "reference_index": 23,
+          "target_energy_MHz": null,
+          "assigned_energy_MHz": 3181653.785344887,
+          "energy_mismatch_MHz": null,
+          "Ka": 2,
+          "Kc": 1
+        },
+        {
+          "state_id": "00:J3:rank3",
+          "J": 3,
+          "lam_symmetry": null,
+          "torsional_state": 0,
+          "reference_index": 18,
+          "target_energy_MHz": null,
+          "assigned_energy_MHz": 3220209.520654626,
+          "energy_mismatch_MHz": null,
+          "Ka": 1,
+          "Kc": 2
+        },
+        {
+          "state_id": "00:J3:rank5",
+          "J": 3,
+          "lam_symmetry": null,
+          "torsional_state": 0,
+          "reference_index": 36,
+          "target_energy_MHz": null,
+          "assigned_energy_MHz": 3231006.310511758,
+          "energy_mismatch_MHz": null,
+          "Ka": 2,
+          "Kc": 1
+        },
+        {
+          "state_id": "00:J3:rank7",
+          "J": 3,
+          "lam_symmetry": null,
+          "torsional_state": 0,
+          "reference_index": 46,
+          "target_energy_MHz": null,
+          "assigned_energy_MHz": 3241953.7337667593,
+          "energy_mismatch_MHz": null,
+          "Ka": 3,
+          "Kc": 0
+        },
+        {
+          "state_id": "00:J4:rank3",
+          "J": 4,
+          "lam_symmetry": null,
+          "torsional_state": 0,
+          "reference_index": 18,
+          "target_energy_MHz": null,
+          "assigned_energy_MHz": 3273575.4721017024,
+          "energy_mismatch_MHz": null,
+          "Ka": 2,
+          "Kc": 3
+        },
+        {
+          "state_id": "00:J4:rank5",
+          "J": 4,
+          "lam_symmetry": null,
+          "torsional_state": 0,
+          "reference_index": 36,
+          "target_energy_MHz": null,
+          "assigned_energy_MHz": 3292439.556042425,
+          "energy_mismatch_MHz": null,
+          "Ka": 1,
+          "Kc": 3
+        },
+        {
+          "state_id": "00:J4:rank7",
+          "J": 4,
+          "lam_symmetry": null,
+          "torsional_state": 0,
+          "reference_index": 54,
+          "target_energy_MHz": null,
+          "assigned_energy_MHz": 3303940.2536044233,
+          "energy_mismatch_MHz": null,
+          "Ka": 3,
+          "Kc": 1
+        },
+        {
+          "state_id": "00:J5:rank10",
+          "J": 5,
+          "lam_symmetry": null,
+          "torsional_state": 0,
+          "reference_index": 81,
+          "target_energy_MHz": null,
+          "assigned_energy_MHz": 3418761.109397576,
+          "energy_mismatch_MHz": null,
+          "Ka": 5,
+          "Kc": 1
+        },
+        {
+          "state_id": "00:J5:rank5",
+          "J": 5,
+          "lam_symmetry": null,
+          "torsional_state": 0,
+          "reference_index": 36,
+          "target_energy_MHz": null,
+          "assigned_energy_MHz": 3365222.364875618,
+          "energy_mismatch_MHz": null,
+          "Ka": 3,
+          "Kc": 3
+        },
+        {
+          "state_id": "00:J5:rank7",
+          "J": 5,
+          "lam_symmetry": null,
+          "torsional_state": 0,
+          "reference_index": 54,
+          "target_energy_MHz": null,
+          "assigned_energy_MHz": 3382344.933833917,
+          "energy_mismatch_MHz": null,
+          "Ka": 2,
+          "Kc": 3
+        },
+        {
+          "state_id": "00:J5:rank8",
+          "J": 5,
+          "lam_symmetry": null,
+          "torsional_state": 0,
+          "reference_index": 63,
+          "target_energy_MHz": null,
+          "assigned_energy_MHz": 3392352.009021651,
+          "energy_mismatch_MHz": null,
+          "Ka": 4,
+          "Kc": 2
+        },
+        {
+          "state_id": "00:J6:rank11",
+          "J": 6,
+          "lam_symmetry": null,
+          "torsional_state": 0,
+          "reference_index": 82,
+          "target_energy_MHz": null,
+          "assigned_energy_MHz": 3508950.30992932,
+          "energy_mismatch_MHz": null,
+          "Ka": 5,
+          "Kc": 1
+        },
+        {
+          "state_id": "00:J6:rank7",
+          "J": 6,
+          "lam_symmetry": null,
+          "torsional_state": 0,
+          "reference_index": 54,
+          "target_energy_MHz": null,
+          "assigned_energy_MHz": 3474093.535755526,
+          "energy_mismatch_MHz": null,
+          "Ka": 2,
+          "Kc": 4
+        },
+        {
+          "state_id": "00:J6:rank9",
+          "J": 6,
+          "lam_symmetry": null,
+          "torsional_state": 0,
+          "reference_index": 72,
+          "target_energy_MHz": null,
+          "assigned_energy_MHz": 3490453.645874247,
+          "energy_mismatch_MHz": null,
+          "Ka": 3,
+          "Kc": 3
+        },
+        {
+          "state_id": "01:J0:rank1",
+          "J": 0,
+          "lam_symmetry": null,
+          "torsional_state": 0,
+          "reference_index": 6,
+          "target_energy_MHz": null,
+          "assigned_energy_MHz": 3133517.2076215525,
+          "energy_mismatch_MHz": null,
+          "Ka": 0,
+          "Kc": 0
+        },
+        {
+          "state_id": "01:J1:rank2",
+          "J": 1,
+          "lam_symmetry": null,
+          "torsional_state": 0,
+          "reference_index": 17,
+          "target_energy_MHz": null,
+          "assigned_energy_MHz": 3148601.204189066,
+          "energy_mismatch_MHz": null,
+          "Ka": 1,
+          "Kc": 1
+        },
+        {
+          "state_id": "01:J2:rank1",
+          "J": 2,
+          "lam_symmetry": null,
+          "torsional_state": 0,
+          "reference_index": 12,
+          "target_energy_MHz": null,
+          "assigned_energy_MHz": 3171546.1669050395,
+          "energy_mismatch_MHz": null,
+          "Ka": 0,
+          "Kc": 2
+        },
+        {
+          "state_id": "01:J2:rank2",
+          "J": 2,
+          "lam_symmetry": null,
+          "torsional_state": 0,
+          "reference_index": 16,
+          "target_energy_MHz": null,
+          "assigned_energy_MHz": 3171964.193036426,
+          "energy_mismatch_MHz": null,
+          "Ka": 1,
+          "Kc": 2
+        },
+        {
+          "state_id": "01:J2:rank3",
+          "J": 2,
+          "lam_symmetry": null,
+          "torsional_state": 0,
+          "reference_index": 24,
+          "target_energy_MHz": null,
+          "assigned_energy_MHz": 3182866.1851015333,
+          "energy_mismatch_MHz": null,
+          "Ka": 1,
+          "Kc": 1
+        },
+        {
+          "state_id": "01:J2:rank4",
+          "J": 2,
+          "lam_symmetry": null,
+          "torsional_state": 0,
+          "reference_index": 39,
+          "target_energy_MHz": null,
+          "assigned_energy_MHz": 3187631.4238153896,
+          "energy_mismatch_MHz": null,
+          "Ka": 2,
+          "Kc": 1
+        },
+        {
+          "state_id": "01:J2:rank5",
+          "J": 2,
+          "lam_symmetry": null,
+          "torsional_state": 0,
+          "reference_index": 41,
+          "target_energy_MHz": null,
+          "assigned_energy_MHz": 3190108.6463152003,
+          "energy_mismatch_MHz": null,
+          "Ka": 2,
+          "Kc": 0
+        },
+        {
+          "state_id": "01:J3:rank1",
+          "J": 3,
+          "lam_symmetry": null,
+          "torsional_state": 0,
+          "reference_index": 12,
+          "target_energy_MHz": null,
+          "assigned_energy_MHz": 3205681.9893972087,
+          "energy_mismatch_MHz": null,
+          "Ka": 0,
+          "Kc": 3
+        },
+        {
+          "state_id": "01:J3:rank2",
+          "J": 3,
+          "lam_symmetry": null,
+          "torsional_state": 0,
+          "reference_index": 16,
+          "target_energy_MHz": null,
+          "assigned_energy_MHz": 3205753.3455161266,
+          "energy_mismatch_MHz": null,
+          "Ka": 1,
+          "Kc": 3
+        },
+        {
+          "state_id": "01:J3:rank3",
+          "J": 3,
+          "lam_symmetry": null,
+          "torsional_state": 0,
+          "reference_index": 28,
+          "target_energy_MHz": null,
+          "assigned_energy_MHz": 3226200.0252767117,
+          "energy_mismatch_MHz": null,
+          "Ka": 1,
+          "Kc": 2
+        },
+        {
+          "state_id": "01:J3:rank5",
+          "J": 3,
+          "lam_symmetry": null,
+          "torsional_state": 0,
+          "reference_index": 41,
+          "target_energy_MHz": null,
+          "assigned_energy_MHz": 3236971.1869351123,
+          "energy_mismatch_MHz": null,
+          "Ka": 2,
+          "Kc": 1
+        },
+        {
+          "state_id": "01:J3:rank7",
+          "J": 3,
+          "lam_symmetry": null,
+          "torsional_state": 0,
+          "reference_index": 59,
+          "target_energy_MHz": null,
+          "assigned_energy_MHz": 3247790.6635553986,
+          "energy_mismatch_MHz": null,
+          "Ka": 3,
+          "Kc": 0
+        },
+        {
+          "state_id": "01:J5:rank11",
+          "J": 5,
+          "lam_symmetry": null,
+          "torsional_state": 0,
+          "reference_index": 95,
+          "target_energy_MHz": null,
+          "assigned_energy_MHz": 3424401.0668670936,
+          "energy_mismatch_MHz": null,
+          "Ka": 5,
+          "Kc": 0
+        },
+        {
+          "state_id": "01:J5:rank2",
+          "J": 5,
+          "lam_symmetry": null,
+          "torsional_state": 0,
+          "reference_index": 16,
+          "target_energy_MHz": null,
+          "assigned_energy_MHz": 3303225.804484984,
+          "energy_mismatch_MHz": null,
+          "Ka": 1,
+          "Kc": 5
+        },
+        {
+          "state_id": "01:J5:rank3",
+          "J": 5,
+          "lam_symmetry": null,
+          "torsional_state": 0,
+          "reference_index": 30,
+          "target_energy_MHz": null,
+          "assigned_energy_MHz": 3342156.4624727815,
+          "energy_mismatch_MHz": null,
+          "Ka": 1,
+          "Kc": 4
+        },
+        {
+          "state_id": "01:J5:rank4",
+          "J": 5,
+          "lam_symmetry": null,
+          "torsional_state": 0,
+          "reference_index": 34,
+          "target_energy_MHz": null,
+          "assigned_energy_MHz": 3342244.631651424,
+          "energy_mismatch_MHz": null,
+          "Ka": 2,
+          "Kc": 4
+        },
+        {
+          "state_id": "01:J5:rank5",
+          "J": 5,
+          "lam_symmetry": null,
+          "torsional_state": 0,
+          "reference_index": 46,
+          "target_energy_MHz": null,
+          "assigned_energy_MHz": 3371010.602085687,
+          "energy_mismatch_MHz": null,
+          "Ka": 3,
+          "Kc": 3
+        },
+        {
+          "state_id": "01:J5:rank6",
+          "J": 5,
+          "lam_symmetry": null,
+          "torsional_state": 0,
+          "reference_index": 52,
+          "target_energy_MHz": null,
+          "assigned_energy_MHz": 3372772.7662572176,
+          "energy_mismatch_MHz": null,
+          "Ka": 3,
+          "Kc": 2
+        },
+        {
+          "state_id": "01:J5:rank7",
+          "J": 5,
+          "lam_symmetry": null,
+          "torsional_state": 0,
+          "reference_index": 59,
+          "target_energy_MHz": null,
+          "assigned_energy_MHz": 3388118.6611737544,
+          "energy_mismatch_MHz": null,
+          "Ka": 2,
+          "Kc": 3
+        },
+        {
+          "state_id": "01:J5:rank9",
+          "J": 5,
+          "lam_symmetry": null,
+          "torsional_state": 0,
+          "reference_index": 77,
+          "target_energy_MHz": null,
+          "assigned_energy_MHz": 3402000.8967835815,
+          "energy_mismatch_MHz": null,
+          "Ka": 4,
+          "Kc": 1
+        },
+        {
+          "state_id": "01:J6:rank10",
+          "J": 6,
+          "lam_symmetry": null,
+          "torsional_state": 0,
+          "reference_index": 93,
+          "target_energy_MHz": null,
+          "assigned_energy_MHz": 3512202.7160957344,
+          "energy_mismatch_MHz": null,
+          "Ka": 5,
+          "Kc": 2
+        },
+        {
+          "state_id": "01:J6:rank11",
+          "J": 6,
+          "lam_symmetry": null,
+          "torsional_state": 0,
+          "reference_index": 95,
+          "target_energy_MHz": null,
+          "assigned_energy_MHz": 3514395.327665482,
+          "energy_mismatch_MHz": null,
+          "Ka": 5,
+          "Kc": 1
+        },
+        {
+          "state_id": "01:J6:rank3",
+          "J": 6,
+          "lam_symmetry": null,
+          "torsional_state": 0,
+          "reference_index": 30,
+          "target_energy_MHz": null,
+          "assigned_energy_MHz": 3414490.620112255,
+          "energy_mismatch_MHz": null,
+          "Ka": 1,
+          "Kc": 5
+        },
+        {
+          "state_id": "01:J6:rank4",
+          "J": 6,
+          "lam_symmetry": null,
+          "torsional_state": 0,
+          "reference_index": 34,
+          "target_energy_MHz": null,
+          "assigned_energy_MHz": 3414504.360365958,
+          "energy_mismatch_MHz": null,
+          "Ka": 2,
+          "Kc": 5
+        },
+        {
+          "state_id": "01:J6:rank5",
+          "J": 6,
+          "lam_symmetry": null,
+          "torsional_state": 0,
+          "reference_index": 46,
+          "target_energy_MHz": null,
+          "assigned_energy_MHz": 3452880.8135285177,
+          "energy_mismatch_MHz": null,
+          "Ka": 3,
+          "Kc": 4
+        },
+        {
+          "state_id": "01:J6:rank6",
+          "J": 6,
+          "lam_symmetry": null,
+          "torsional_state": 0,
+          "reference_index": 52,
+          "target_energy_MHz": null,
+          "assigned_energy_MHz": 3453302.587764672,
+          "energy_mismatch_MHz": null,
+          "Ka": 4,
+          "Kc": 3
+        },
+        {
+          "state_id": "01:J6:rank7",
+          "J": 6,
+          "lam_symmetry": null,
+          "torsional_state": 0,
+          "reference_index": 60,
+          "target_energy_MHz": null,
+          "assigned_energy_MHz": 3479750.715921573,
+          "energy_mismatch_MHz": null,
+          "Ka": 2,
+          "Kc": 4
+        },
+        {
+          "state_id": "01:J6:rank8",
+          "J": 6,
+          "lam_symmetry": null,
+          "torsional_state": 0,
+          "reference_index": 70,
+          "target_energy_MHz": null,
+          "assigned_energy_MHz": 3484301.741212152,
+          "energy_mismatch_MHz": null,
+          "Ka": 4,
+          "Kc": 2
+        },
+        {
+          "state_id": "01:J6:rank9",
+          "J": 6,
+          "lam_symmetry": null,
+          "torsional_state": 0,
+          "reference_index": 77,
+          "target_energy_MHz": null,
+          "assigned_energy_MHz": 3496099.5906018177,
+          "energy_mismatch_MHz": null,
+          "Ka": 3,
+          "Kc": 3
+        },
+        {
+          "state_id": "11:J4:rank3",
+          "J": 4,
+          "lam_symmetry": null,
+          "torsional_state": 0,
+          "reference_index": 20,
+          "target_energy_MHz": null,
+          "assigned_energy_MHz": 3276527.510867501,
+          "energy_mismatch_MHz": null,
+          "Ka": 2,
+          "Kc": 3
+        },
+        {
+          "state_id": "11:J4:rank5",
+          "J": 4,
+          "lam_symmetry": null,
+          "torsional_state": 0,
+          "reference_index": 37,
+          "target_energy_MHz": null,
+          "assigned_energy_MHz": 3295376.4514439697,
+          "energy_mismatch_MHz": null,
+          "Ka": 1,
+          "Kc": 3
+        },
+        {
+          "state_id": "11:J4:rank7",
+          "J": 4,
+          "lam_symmetry": null,
+          "torsional_state": 0,
+          "reference_index": 55,
+          "target_energy_MHz": null,
+          "assigned_energy_MHz": 3306873.9634082755,
+          "energy_mismatch_MHz": null,
+          "Ka": 3,
+          "Kc": 1
+        },
+        {
+          "state_id": "11:J5:rank5",
+          "J": 5,
+          "lam_symmetry": null,
+          "torsional_state": 0,
+          "reference_index": 38,
+          "target_energy_MHz": null,
+          "assigned_energy_MHz": 3368095.1952243643,
+          "energy_mismatch_MHz": null,
+          "Ka": 3,
+          "Kc": 3
+        },
+        {
+          "state_id": "11:J5:rank7",
+          "J": 5,
+          "lam_symmetry": null,
+          "torsional_state": 0,
+          "reference_index": 55,
+          "target_energy_MHz": null,
+          "assigned_energy_MHz": 3385216.40509112,
+          "energy_mismatch_MHz": null,
+          "Ka": 2,
+          "Kc": 3
+        },
+        {
+          "state_id": "11:J5:rank9",
+          "J": 5,
+          "lam_symmetry": null,
+          "torsional_state": 0,
+          "reference_index": 73,
+          "target_energy_MHz": null,
+          "assigned_energy_MHz": 3399228.9500672556,
+          "energy_mismatch_MHz": null,
+          "Ka": 4,
+          "Kc": 1
+        },
+        {
+          "state_id": "12:J6:rank10",
+          "J": 6,
+          "lam_symmetry": null,
+          "torsional_state": 0,
+          "reference_index": 86,
+          "target_energy_MHz": null,
+          "assigned_energy_MHz": 3509079.663145849,
+          "energy_mismatch_MHz": null,
+          "Ka": 5,
+          "Kc": 2
+        },
+        {
+          "state_id": "12:J6:rank8",
+          "J": 6,
+          "lam_symmetry": null,
+          "torsional_state": 0,
+          "reference_index": 67,
+          "target_energy_MHz": null,
+          "assigned_energy_MHz": 3481424.4461158235,
+          "energy_mismatch_MHz": null,
+          "Ka": 4,
+          "Kc": 2
+        }
+      ],
+      "optimizer": {
+        "status": 2,
+        "message": "`ftol` termination condition is satisfied.",
+        "nfev": 21,
+        "njev": 18,
+        "cost": 283.41804456463996,
+        "optimality": 10.838533967878133,
+        "jacobian": "analytic contracted-basis response plus Hellmann-Feynman"
+      },
+      "variables": [
+        {
+          "name": "A_scale",
+          "path": "R.0.0.scale",
+          "value": 0.9929760166344793,
+          "multiplier": 1.0,
+          "physical_coefficient": 0.9929760166344793,
+          "standard_error": 0.0012825470706666392,
+          "prior": {
+            "value": 1.0,
+            "sigma": 0.03
+          }
+        },
+        {
+          "name": "B_scale",
+          "path": "R.1.1.scale",
+          "value": 0.9922744683476293,
+          "multiplier": 1.0,
+          "physical_coefficient": 0.9922744683476293,
+          "standard_error": 0.0013820531418779422,
+          "prior": {
+            "value": 1.0,
+            "sigma": 0.03
+          }
+        },
+        {
+          "name": "C_scale",
+          "path": "R.2.2.scale",
+          "value": 0.9957795827894971,
+          "multiplier": 1.0,
+          "physical_coefficient": 0.9957795827894971,
+          "standard_error": 0.0022732767874246076,
+          "prior": {
+            "value": 1.0,
+            "sigma": 0.03
+          }
+        },
+        {
+          "name": "V_surface_scale",
+          "path": "potential.scale",
+          "value": 0.9749346931421458,
+          "multiplier": 1.0,
+          "physical_coefficient": 0.9749346931421458,
+          "standard_error": 0.08845038375043206,
+          "prior": {
+            "value": 1.0,
+            "sigma": 0.15
+          }
+        },
+        {
+          "name": "F_scale",
+          "path": "F.scale",
+          "value": 1.009932789761297,
+          "multiplier": 1.0,
+          "physical_coefficient": 1.009932789761297,
+          "standard_error": 0.06721121988079833,
+          "prior": {
+            "value": 1.0,
+            "sigma": 0.08
+          }
+        },
+        {
+          "name": "rho_scale",
+          "path": "rho.scale",
+          "value": 0.9900580111670818,
+          "multiplier": 1.0,
+          "physical_coefficient": 0.9900580111670818,
+          "standard_error": 0.11926780329871269,
+          "prior": {
+            "value": 1.0,
+            "sigma": 0.15
+          }
+        },
+        {
+          "name": "V33_MHz",
+          "path": "potential.fourier.cos,cos.3,3",
+          "value": 35722.99410217187,
+          "multiplier": 1.0,
+          "physical_coefficient": 35722.99410217187,
+          "standard_error": 8.595559013720486e-09,
+          "prior": {
+            "value": 0.0,
+            "sigma": 300000.0
+          }
+        },
+        {
+          "name": "R_ab_offset_MHz",
+          "path": "R.offset.0.1",
+          "value": 2.499968949261535,
+          "multiplier": 1.0,
+          "physical_coefficient": 2.499968949261535,
+          "standard_error": 8.227392440384852e-06,
+          "prior": {
+            "value": 0.0,
+            "sigma": 50.0
+          }
+        }
+      ],
+      "comparisons": [
+        {
+          "label": "ERHAM-source-line-40",
+          "observed_MHz": 11074.3,
+          "calculated_MHz": 11228.463467061985,
+          "calculated_minus_observed_MHz": 154.163467061986,
+          "standardized_residual": 1.54163467061986
+        },
+        {
+          "label": "ERHAM-source-line-41",
+          "observed_MHz": 11350.945,
+          "calculated_MHz": 11183.639978385996,
+          "calculated_minus_observed_MHz": -167.30502161400364,
+          "standardized_residual": -1.6730502161400365
+        },
+        {
+          "label": "ERHAM-source-line-50",
+          "observed_MHz": 8634.109,
+          "calculated_MHz": 7193.239903060254,
+          "calculated_minus_observed_MHz": -1440.8690969397467,
+          "standardized_residual": -14.408690969397467
+        },
+        {
+          "label": "ERHAM-source-line-53",
+          "observed_MHz": 10519.842,
+          "calculated_MHz": 10681.582921832334,
+          "calculated_minus_observed_MHz": 161.7409218323337,
+          "standardized_residual": 1.617409218323337
+        },
+        {
+          "label": "ERHAM-source-line-54",
+          "observed_MHz": 11197.986,
+          "calculated_MHz": 10654.988875451963,
+          "calculated_minus_observed_MHz": -542.9971245480374,
+          "standardized_residual": -5.429971245480374
+        },
+        {
+          "label": "ERHAM-source-line-57",
+          "observed_MHz": 18416.495,
+          "calculated_MHz": 18629.469513911754,
+          "calculated_minus_observed_MHz": 212.9745139117549,
+          "standardized_residual": 2.1297451391175493
+        },
+        {
+          "label": "ERHAM-source-line-59",
+          "observed_MHz": 18452.114,
+          "calculated_MHz": 18612.582938492298,
+          "calculated_minus_observed_MHz": 160.46893849229673,
+          "standardized_residual": 1.6046893849229673
+        },
+        {
+          "label": "ERHAM-source-line-61",
+          "observed_MHz": 10569.495,
+          "calculated_MHz": 10905.534666262101,
+          "calculated_minus_observed_MHz": 336.0396662621006,
+          "standardized_residual": 3.360396662621006
+        },
+        {
+          "label": "ERHAM-source-line-62",
+          "observed_MHz": 13410.202,
+          "calculated_MHz": 10757.606865899637,
+          "calculated_minus_observed_MHz": -2652.595134100362,
+          "standardized_residual": -26.52595134100362
+        },
+        {
+          "label": "ERHAM-source-line-65",
+          "observed_MHz": 11174.536,
+          "calculated_MHz": 11408.512865666766,
+          "calculated_minus_observed_MHz": 233.97686566676566,
+          "standardized_residual": 2.3397686566676565
+        },
+        {
+          "label": "ERHAM-source-line-67",
+          "observed_MHz": 12692.409,
+          "calculated_MHz": 11414.146676197648,
+          "calculated_minus_observed_MHz": -1278.2623238023516,
+          "standardized_residual": -12.782623238023517
+        },
+        {
+          "label": "ERHAM-source-line-69",
+          "observed_MHz": 16725.986,
+          "calculated_MHz": 16907.884045742452,
+          "calculated_minus_observed_MHz": 181.89804574245136,
+          "standardized_residual": 1.8189804574245136
+        },
+        {
+          "label": "ERHAM-source-line-70",
+          "observed_MHz": 17274.701,
+          "calculated_MHz": 16891.460544442758,
+          "calculated_minus_observed_MHz": -383.24045555724297,
+          "standardized_residual": -3.8324045555724298
+        },
+        {
+          "label": "ERHAM-source-line-71",
+          "observed_MHz": 17268.779,
+          "calculated_MHz": 16908.86933781253,
+          "calculated_minus_observed_MHz": -359.9096621874669,
+          "standardized_residual": -3.599096621874669
+        },
+        {
+          "label": "ERHAM-source-line-78",
+          "observed_MHz": 16334.871,
+          "calculated_MHz": 13801.31106023863,
+          "calculated_minus_observed_MHz": -2533.5599397613696,
+          "standardized_residual": -25.335599397613695
+        },
+        {
+          "label": "ERHAM-source-line-79",
+          "observed_MHz": 15356.723,
+          "calculated_MHz": 13975.54247665219,
+          "calculated_minus_observed_MHz": -1381.1805233478099,
+          "standardized_residual": -13.811805233478099
+        },
+        {
+          "label": "ERHAM-source-line-81",
+          "observed_MHz": 15959.823,
+          "calculated_MHz": 16186.846410931554,
+          "calculated_minus_observed_MHz": 227.02341093155337,
+          "standardized_residual": 2.270234109315534
+        },
+        {
+          "label": "ERHAM-source-line-82",
+          "observed_MHz": 17210.688,
+          "calculated_MHz": 16176.96483085258,
+          "calculated_minus_observed_MHz": -1033.723169147419,
+          "standardized_residual": -10.337231691474189
+        },
+        {
+          "label": "ERHAM-source-line-93",
+          "observed_MHz": 15318.8,
+          "calculated_MHz": 15627.779109050054,
+          "calculated_minus_observed_MHz": 308.97910905005483,
+          "standardized_residual": 3.0897910905005483
+        },
+        {
+          "label": "ERHAM-source-line-94",
+          "observed_MHz": 14632.813,
+          "calculated_MHz": 15513.668264430482,
+          "calculated_minus_observed_MHz": 880.8552644304818,
+          "standardized_residual": 8.808552644304818
+        },
+        {
+          "label": "ERHAM-source-line-97",
+          "observed_MHz": 14926.78,
+          "calculated_MHz": 15031.491444657091,
+          "calculated_minus_observed_MHz": 104.7114446570904,
+          "standardized_residual": 1.047114446570904
+        },
+        {
+          "label": "ERHAM-source-line-98",
+          "observed_MHz": 14714.567,
+          "calculated_MHz": 14990.583680033684,
+          "calculated_minus_observed_MHz": 276.0166800336847,
+          "standardized_residual": 2.760166800336847
+        },
+        {
+          "label": "ERHAM-source-line-102",
+          "observed_MHz": 25781.393,
+          "calculated_MHz": 22279.810066821985,
+          "calculated_minus_observed_MHz": -3501.582933178015,
+          "standardized_residual": -35.015829331780154
+        },
+        {
+          "label": "ERHAM-source-line-104",
+          "observed_MHz": 17862.463,
+          "calculated_MHz": 18458.254063500557,
+          "calculated_minus_observed_MHz": 595.7910635005574,
+          "standardized_residual": 5.9579106350055735
+        },
+        {
+          "label": "ERHAM-source-line-105",
+          "observed_MHz": 21985.442,
+          "calculated_MHz": 18213.986406100914,
+          "calculated_minus_observed_MHz": -3771.455593899085,
+          "standardized_residual": -37.714555938990856
+        },
+        {
+          "label": "ERHAM-source-line-117",
+          "observed_MHz": 25551.005,
+          "calculated_MHz": 26258.29637127323,
+          "calculated_minus_observed_MHz": 707.2913712732297,
+          "standardized_residual": 7.072913712732298
+        },
+        {
+          "label": "ERHAM-source-line-122",
+          "observed_MHz": 24955.445,
+          "calculated_MHz": 27664.278383513447,
+          "calculated_minus_observed_MHz": 2708.833383513447,
+          "standardized_residual": 27.08833383513447
+        },
+        {
+          "label": "ERHAM-source-line-124",
+          "observed_MHz": 23024.281,
+          "calculated_MHz": 27337.2734167194,
+          "calculated_minus_observed_MHz": 4312.9924167194,
+          "standardized_residual": 43.129924167194005
+        },
+        {
+          "label": "ERHAM-source-line-142",
+          "observed_MHz": 28518.48,
+          "calculated_MHz": 28498.595542448107,
+          "calculated_minus_observed_MHz": -19.88445755189241,
+          "standardized_residual": -0.1988445755189241
+        },
+        {
+          "label": "ERHAM-source-line-146",
+          "observed_MHz": 30145.6,
+          "calculated_MHz": 30190.202269208152,
+          "calculated_minus_observed_MHz": 44.6022692081533,
+          "standardized_residual": 0.446022692081533
+        },
+        {
+          "label": "ERHAM-source-line-159",
+          "observed_MHz": 33582.04,
+          "calculated_MHz": 33542.35421386594,
+          "calculated_minus_observed_MHz": -39.685786134061345,
+          "standardized_residual": -0.39685786134061346
+        },
+        {
+          "label": "ERHAM-source-line-160",
+          "observed_MHz": 34050.8,
+          "calculated_MHz": 34035.1713106907,
+          "calculated_minus_observed_MHz": -15.628689309305628,
+          "standardized_residual": -0.15628689309305627
+        },
+        {
+          "label": "ERHAM-source-line-172",
+          "observed_MHz": 38011.48,
+          "calculated_MHz": 37941.6989391041,
+          "calculated_minus_observed_MHz": -69.78106089590437,
+          "standardized_residual": -0.6978106089590438
+        },
+        {
+          "label": "ERHAM-source-line-176",
+          "observed_MHz": 38437.89,
+          "calculated_MHz": 38357.79475468164,
+          "calculated_minus_observed_MHz": -80.09524531835632,
+          "standardized_residual": -0.8009524531835632
+        },
+        {
+          "label": "ERHAM-source-line-179",
+          "observed_MHz": 38723.7,
+          "calculated_MHz": 38577.49729252886,
+          "calculated_minus_observed_MHz": -146.20270747113682,
+          "standardized_residual": -1.4620270747113682
+        }
+      ],
+      "metrics": {
+        "observation_count": 35,
+        "free_parameter_count": 8,
+        "rank": 8,
+        "chi_square": 7539.137408852539,
+        "data_chi_square": 7538.932073311787,
+        "prior_chi_square": 0.20533554075258037,
+        "prior_count": 8,
+        "data_rank": 8,
+        "augmented_rank": 8,
+        "rms_residual_MHz": 1467.6445729040786,
+        "maximum_absolute_residual_MHz": 4312.9924167194,
+        "hamiltonian_evaluations": 21
+      },
+      "singular_values_scaled": [
+        34.105459825115396,
+        20.371142340554407,
+        3.514171938697622,
+        1.864042509714759,
+        0.4193225794486998,
+        0.400860091958344,
+        0.39518259651483334,
+        0.36018771661816146
+      ],
+      "covariance": [
+        [
+          1.6449269884755774e-06,
+          1.4879506777370384e-06,
+          2.4416150046852863e-06,
+          -1.9833900134303393e-05,
+          -8.773836634880346e-07,
+          -6.146192877842873e-05,
+          1.8836296952127733e-12,
+          3.452786793074782e-09
+        ],
+        [
+          1.4879506777370374e-06,
+          1.910070886974691e-06,
+          2.9066641122615696e-06,
+          -7.298686634670372e-07,
+          -7.202045580363613e-07,
+          8.323306734322012e-06,
+          1.4035542411246386e-13,
+          -1.688629246330933e-10
+        ],
+        [
+          2.441615004685286e-06,
+          2.9066641122615717e-06,
+          5.167787352243545e-06,
+          1.951974321223654e-06,
+          8.61956535881281e-07,
+          2.197582588468599e-07,
+          -2.0696799399760638e-13,
+          -1.6694661184492864e-10
+        ],
+        [
+          -1.983390013430338e-05,
+          -7.298686634671224e-07,
+          1.951974321223576e-06,
+          0.007823470385598696,
+          0.005090001427352575,
+          0.0016935782484651522,
+          -7.531878966705896e-10,
+          -6.496422055290812e-07
+        ],
+        [
+          -8.773836634879857e-07,
+          -7.202045580363748e-07,
+          8.619565358813121e-07,
+          0.005090001427352584,
+          0.00451734807786502,
+          -0.0014697050788211455,
+          -4.6268946801753153e-10,
+          -3.2480214112981895e-07
+        ],
+        [
+          -6.14619287784289e-05,
+          8.323306734321858e-06,
+          2.1975825884662053e-07,
+          0.0016935782484651725,
+          -0.0014697050788211282,
+          0.01422480890370042,
+          -1.419899781443482e-10,
+          -5.697761121488481e-07
+        ],
+        [
+          1.8836296952128097e-12,
+          1.4035542411236528e-13,
+          -2.0696799399753337e-13,
+          -7.531878966703062e-10,
+          -4.626894680172988e-10,
+          -1.4198997814446117e-10,
+          7.38836347583515e-17,
+          6.267255843156085e-14
+        ],
+        [
+          3.452786793074786e-09,
+          -1.68862924633083e-10,
+          -1.6694661184491342e-10,
+          -6.496422055290776e-07,
+          -3.2480214112981535e-07,
+          -5.697761121488481e-07,
+          6.267255843157821e-14,
+          6.768998636810181e-11
+        ]
+      ],
+      "assembly_backends": [
+        "lock-cpp"
+      ],
+      "diagonalizer_backends": [
+        "numpy",
+        "scipy",
+        "scipy-arpack"
+      ],
+      "parallelism": {
+        "workers": 4,
+        "jacobian_workers": 4,
+        "block_workers": 1,
+        "jacobian_scheme": "analytic"
+      }
+    }
+  },
+  "accepted": true
+}

@@ -1,0 +1,1225 @@
+{
+  "schema": "matrix.lock.lam_spectral_fit.v1",
+  "workflow_schema": "matrix.lock.qm_seeded_refinement.v1",
+  "qm_seed_sha256": "1b526a62ea254bc5ed44062a61b3bb35435816e5c23bfa4529978d83fb1731ae",
+  "qm_method": "B3LYP/aug-cc-pVTZ",
+  "qm_provenance": {
+    "doi": "10.3390/molecules27113591",
+    "article_pdf_sha256": "cc31d976106c7658a804b4dba077deb0c299a68f8d3f447ead6d0ad49fcb6792",
+    "table": "Table 1 and Table 3"
+  },
+  "variables": [
+    {
+      "name": "A_qm_scale",
+      "path": "R.0.0.scale",
+      "initial": 1.0,
+      "scale": 0.01,
+      "multiplier": 1.0,
+      "qm_index": 0,
+      "lower": 0.8,
+      "upper": 1.2
+    },
+    {
+      "name": "B_qm_scale",
+      "path": "R.1.1.scale",
+      "initial": 1.0,
+      "scale": 0.01,
+      "multiplier": 1.0,
+      "qm_index": 1,
+      "lower": 0.8,
+      "upper": 1.2
+    },
+    {
+      "name": "C_qm_scale",
+      "path": "R.2.2.scale",
+      "initial": 1.0,
+      "scale": 0.01,
+      "multiplier": 1.0,
+      "qm_index": 2,
+      "lower": 0.8,
+      "upper": 1.2
+    },
+    {
+      "name": "F_qm_scale",
+      "path": "F.0.0.scale",
+      "initial": 1.0,
+      "scale": 0.03,
+      "multiplier": 1.0,
+      "qm_index": 3,
+      "lower": 0.8,
+      "upper": 1.2
+    },
+    {
+      "name": "rho_a_qm_scale",
+      "path": "rho.0.0.scale",
+      "initial": 1.0,
+      "scale": 0.05,
+      "multiplier": 1.0,
+      "qm_index": 4,
+      "lower": 0.5,
+      "upper": 1.5
+    },
+    {
+      "name": "V3_qm_scale",
+      "path": "potential.cos.3",
+      "initial": 1.0,
+      "scale": 0.05,
+      "multiplier": -5637896.965148,
+      "qm_index": 5,
+      "lower": 0.5,
+      "upper": 1.5
+    },
+    {
+      "name": "V6_qm_scale",
+      "path": "potential.cos.6",
+      "initial": 1.0,
+      "scale": 1.0,
+      "multiplier": 22334.538121,
+      "qm_index": 6,
+      "lower": -10.0,
+      "upper": 10.0
+    }
+  ],
+  "fixed_qm_parameters": [],
+  "predicates": [
+    {
+      "name": "QM rotational tensor",
+      "path": "R.0.0.scale",
+      "value": 1.0,
+      "sigma": 0.03,
+      "source": "equilibrium QM inertia tensor",
+      "path_pattern": "R.*.*.scale"
+    },
+    {
+      "name": "QM rotational tensor",
+      "path": "R.1.1.scale",
+      "value": 1.0,
+      "sigma": 0.03,
+      "source": "equilibrium QM inertia tensor",
+      "path_pattern": "R.*.*.scale"
+    },
+    {
+      "name": "QM rotational tensor",
+      "path": "R.2.2.scale",
+      "value": 1.0,
+      "sigma": 0.03,
+      "source": "equilibrium QM inertia tensor",
+      "path_pattern": "R.*.*.scale"
+    },
+    {
+      "name": "QM torsional kinetic metric",
+      "path": "F.0.0.scale",
+      "value": 1.0,
+      "sigma": 0.05,
+      "source": "relaxed QM torsional scan",
+      "path_pattern": "F.*.*.scale"
+    },
+    {
+      "name": "QM rho coupling",
+      "path": "rho.0.0.scale",
+      "value": 1.0,
+      "sigma": 0.1,
+      "source": "QM internal-axis analysis",
+      "path_pattern": "rho.*.*.scale"
+    },
+    {
+      "name": "QM torsional surface",
+      "path": "potential.cos.3",
+      "value": 1.0,
+      "sigma": 0.2,
+      "source": "QM Fourier surface",
+      "path_pattern": "potential.cos.*"
+    },
+    {
+      "name": "QM torsional surface",
+      "path": "potential.cos.6",
+      "value": 1.0,
+      "sigma": 0.2,
+      "source": "QM Fourier surface",
+      "path_pattern": "potential.cos.*"
+    }
+  ],
+  "observations": [
+    {
+      "label": "2_02-1_01-A-vt0",
+      "frequency_MHz": 12093.572,
+      "uncertainty_MHz": 0.1,
+      "lower": {
+        "J": 1,
+        "Ka": 0,
+        "Kc": 1,
+        "torsional_state": 0,
+        "lam_symmetry": "A"
+      },
+      "upper": {
+        "J": 2,
+        "Ka": 0,
+        "Kc": 2,
+        "torsional_state": 0,
+        "lam_symmetry": "A"
+      },
+      "role": "validation"
+    },
+    {
+      "label": "3_12-3_03-A-vt1",
+      "frequency_MHz": 9141.224,
+      "uncertainty_MHz": 0.1,
+      "lower": {
+        "J": 3,
+        "Ka": 0,
+        "Kc": 3,
+        "torsional_state": 1,
+        "lam_symmetry": "A"
+      },
+      "upper": {
+        "J": 3,
+        "Ka": 1,
+        "Kc": 2,
+        "torsional_state": 1,
+        "lam_symmetry": "A"
+      },
+      "role": "validation"
+    },
+    {
+      "label": "3_12-3_03-E-vt0",
+      "frequency_MHz": 9194.982,
+      "uncertainty_MHz": 0.1,
+      "lower": {
+        "J": 3,
+        "Ka": 0,
+        "Kc": 3,
+        "torsional_state": 0,
+        "lam_symmetry": "E+"
+      },
+      "upper": {
+        "J": 3,
+        "Ka": 1,
+        "Kc": 2,
+        "torsional_state": 0,
+        "lam_symmetry": "E+"
+      },
+      "role": "training"
+    },
+    {
+      "label": "3_12-3_03-A-vt0",
+      "frequency_MHz": 9197.058,
+      "uncertainty_MHz": 0.1,
+      "lower": {
+        "J": 3,
+        "Ka": 0,
+        "Kc": 3,
+        "torsional_state": 0,
+        "lam_symmetry": "A"
+      },
+      "upper": {
+        "J": 3,
+        "Ka": 1,
+        "Kc": 2,
+        "torsional_state": 0,
+        "lam_symmetry": "A"
+      },
+      "role": "validation"
+    },
+    {
+      "label": "3_12-3_03-E-vt1",
+      "frequency_MHz": 9312.467,
+      "uncertainty_MHz": 0.1,
+      "lower": {
+        "J": 3,
+        "Ka": 0,
+        "Kc": 3,
+        "torsional_state": 1,
+        "lam_symmetry": "E+"
+      },
+      "upper": {
+        "J": 3,
+        "Ka": 1,
+        "Kc": 2,
+        "torsional_state": 1,
+        "lam_symmetry": "E+"
+      },
+      "role": "validation"
+    },
+    {
+      "label": "7_26-6_33-A-vt0",
+      "frequency_MHz": 10347.064,
+      "uncertainty_MHz": 0.1,
+      "lower": {
+        "J": 6,
+        "Ka": 3,
+        "Kc": 3,
+        "torsional_state": 0,
+        "lam_symmetry": "A"
+      },
+      "upper": {
+        "J": 7,
+        "Ka": 2,
+        "Kc": 6,
+        "torsional_state": 0,
+        "lam_symmetry": "A"
+      },
+      "role": "validation"
+    },
+    {
+      "label": "7_26-6_33-E-vt0",
+      "frequency_MHz": 10351.164,
+      "uncertainty_MHz": 0.1,
+      "lower": {
+        "J": 6,
+        "Ka": 3,
+        "Kc": 3,
+        "torsional_state": 0,
+        "lam_symmetry": "E+"
+      },
+      "upper": {
+        "J": 7,
+        "Ka": 2,
+        "Kc": 6,
+        "torsional_state": 0,
+        "lam_symmetry": "E+"
+      },
+      "role": "validation"
+    },
+    {
+      "label": "1_11-0_00-A-vt1",
+      "frequency_MHz": 11303.654,
+      "uncertainty_MHz": 0.1,
+      "lower": {
+        "J": 0,
+        "Ka": 0,
+        "Kc": 0,
+        "torsional_state": 1,
+        "lam_symmetry": "A"
+      },
+      "upper": {
+        "J": 1,
+        "Ka": 1,
+        "Kc": 1,
+        "torsional_state": 1,
+        "lam_symmetry": "A"
+      },
+      "role": "validation"
+    },
+    {
+      "label": "1_11-0_00-E-vt0",
+      "frequency_MHz": 11355.741,
+      "uncertainty_MHz": 0.1,
+      "lower": {
+        "J": 0,
+        "Ka": 0,
+        "Kc": 0,
+        "torsional_state": 0,
+        "lam_symmetry": "E+"
+      },
+      "upper": {
+        "J": 1,
+        "Ka": 1,
+        "Kc": 1,
+        "torsional_state": 0,
+        "lam_symmetry": "E+"
+      },
+      "role": "validation"
+    },
+    {
+      "label": "1_11-0_00-A-vt0",
+      "frequency_MHz": 11358.701,
+      "uncertainty_MHz": 0.1,
+      "lower": {
+        "J": 0,
+        "Ka": 0,
+        "Kc": 0,
+        "torsional_state": 0,
+        "lam_symmetry": "A"
+      },
+      "upper": {
+        "J": 1,
+        "Ka": 1,
+        "Kc": 1,
+        "torsional_state": 0,
+        "lam_symmetry": "A"
+      },
+      "role": "validation"
+    },
+    {
+      "label": "4_13-3_22-A-vt0",
+      "frequency_MHz": 11744.432,
+      "uncertainty_MHz": 0.1,
+      "lower": {
+        "J": 3,
+        "Ka": 2,
+        "Kc": 2,
+        "torsional_state": 0,
+        "lam_symmetry": "A"
+      },
+      "upper": {
+        "J": 4,
+        "Ka": 1,
+        "Kc": 3,
+        "torsional_state": 0,
+        "lam_symmetry": "A"
+      },
+      "role": "validation"
+    },
+    {
+      "label": "4_13-3_22-E-vt0",
+      "frequency_MHz": 11754.971,
+      "uncertainty_MHz": 0.1,
+      "lower": {
+        "J": 3,
+        "Ka": 2,
+        "Kc": 2,
+        "torsional_state": 0,
+        "lam_symmetry": "E+"
+      },
+      "upper": {
+        "J": 4,
+        "Ka": 1,
+        "Kc": 3,
+        "torsional_state": 0,
+        "lam_symmetry": "E+"
+      },
+      "role": "validation"
+    },
+    {
+      "label": "4_13-4_04-A-vt1",
+      "frequency_MHz": 11953.58,
+      "uncertainty_MHz": 0.1,
+      "lower": {
+        "J": 4,
+        "Ka": 0,
+        "Kc": 4,
+        "torsional_state": 1,
+        "lam_symmetry": "A"
+      },
+      "upper": {
+        "J": 4,
+        "Ka": 1,
+        "Kc": 3,
+        "torsional_state": 1,
+        "lam_symmetry": "A"
+      },
+      "role": "validation"
+    },
+    {
+      "label": "4_13-4_04-E-vt0",
+      "frequency_MHz": 12008.04,
+      "uncertainty_MHz": 0.1,
+      "lower": {
+        "J": 4,
+        "Ka": 0,
+        "Kc": 4,
+        "torsional_state": 0,
+        "lam_symmetry": "E+"
+      },
+      "upper": {
+        "J": 4,
+        "Ka": 1,
+        "Kc": 3,
+        "torsional_state": 0,
+        "lam_symmetry": "E+"
+      },
+      "role": "validation"
+    },
+    {
+      "label": "4_13-4_04-A-vt0",
+      "frequency_MHz": 12009.952,
+      "uncertainty_MHz": 0.1,
+      "lower": {
+        "J": 4,
+        "Ka": 0,
+        "Kc": 4,
+        "torsional_state": 0,
+        "lam_symmetry": "A"
+      },
+      "upper": {
+        "J": 4,
+        "Ka": 1,
+        "Kc": 3,
+        "torsional_state": 0,
+        "lam_symmetry": "A"
+      },
+      "role": "validation"
+    },
+    {
+      "label": "4_13-4_04-E-vt1",
+      "frequency_MHz": 12083.049,
+      "uncertainty_MHz": 0.1,
+      "lower": {
+        "J": 4,
+        "Ka": 0,
+        "Kc": 4,
+        "torsional_state": 1,
+        "lam_symmetry": "E+"
+      },
+      "upper": {
+        "J": 4,
+        "Ka": 1,
+        "Kc": 3,
+        "torsional_state": 1,
+        "lam_symmetry": "E+"
+      },
+      "role": "validation"
+    },
+    {
+      "label": "6_24-5_33-A-vt0",
+      "frequency_MHz": 13257.415,
+      "uncertainty_MHz": 0.1,
+      "lower": {
+        "J": 5,
+        "Ka": 3,
+        "Kc": 3,
+        "torsional_state": 0,
+        "lam_symmetry": "A"
+      },
+      "upper": {
+        "J": 6,
+        "Ka": 2,
+        "Kc": 4,
+        "torsional_state": 0,
+        "lam_symmetry": "A"
+      },
+      "role": "training"
+    },
+    {
+      "label": "8_27-7_34-A-vt0",
+      "frequency_MHz": 13418.087,
+      "uncertainty_MHz": 0.1,
+      "lower": {
+        "J": 7,
+        "Ka": 3,
+        "Kc": 4,
+        "torsional_state": 0,
+        "lam_symmetry": "A"
+      },
+      "upper": {
+        "J": 8,
+        "Ka": 2,
+        "Kc": 7,
+        "torsional_state": 0,
+        "lam_symmetry": "A"
+      },
+      "role": "validation"
+    },
+    {
+      "label": "3_03-2_12-A-vt0",
+      "frequency_MHz": 13446.143,
+      "uncertainty_MHz": 0.1,
+      "lower": {
+        "J": 2,
+        "Ka": 1,
+        "Kc": 2,
+        "torsional_state": 0,
+        "lam_symmetry": "A"
+      },
+      "upper": {
+        "J": 3,
+        "Ka": 0,
+        "Kc": 3,
+        "torsional_state": 0,
+        "lam_symmetry": "A"
+      },
+      "role": "training"
+    },
+    {
+      "label": "3_03-2_12-E-vt0",
+      "frequency_MHz": 13448.462,
+      "uncertainty_MHz": 0.1,
+      "lower": {
+        "J": 2,
+        "Ka": 1,
+        "Kc": 2,
+        "torsional_state": 0,
+        "lam_symmetry": "E+"
+      },
+      "upper": {
+        "J": 3,
+        "Ka": 0,
+        "Kc": 3,
+        "torsional_state": 0,
+        "lam_symmetry": "E+"
+      },
+      "role": "validation"
+    },
+    {
+      "label": "3_03-2_12-A-vt1",
+      "frequency_MHz": 13484.113,
+      "uncertainty_MHz": 0.1,
+      "lower": {
+        "J": 2,
+        "Ka": 1,
+        "Kc": 2,
+        "torsional_state": 1,
+        "lam_symmetry": "A"
+      },
+      "upper": {
+        "J": 3,
+        "Ka": 0,
+        "Kc": 3,
+        "torsional_state": 1,
+        "lam_symmetry": "A"
+      },
+      "role": "validation"
+    },
+    {
+      "label": "3_03-2_12-E-vt1",
+      "frequency_MHz": 13596.449,
+      "uncertainty_MHz": 0.1,
+      "lower": {
+        "J": 2,
+        "Ka": 1,
+        "Kc": 2,
+        "torsional_state": 1,
+        "lam_symmetry": "E+"
+      },
+      "upper": {
+        "J": 3,
+        "Ka": 0,
+        "Kc": 3,
+        "torsional_state": 1,
+        "lam_symmetry": "E+"
+      },
+      "role": "training"
+    },
+    {
+      "label": "5_23-5_14-A-vt1",
+      "frequency_MHz": 14185.7,
+      "uncertainty_MHz": 0.1,
+      "lower": {
+        "J": 5,
+        "Ka": 1,
+        "Kc": 4,
+        "torsional_state": 1,
+        "lam_symmetry": "A"
+      },
+      "upper": {
+        "J": 5,
+        "Ka": 2,
+        "Kc": 3,
+        "torsional_state": 1,
+        "lam_symmetry": "A"
+      },
+      "role": "validation"
+    },
+    {
+      "label": "4_22-4_13-A-vt1",
+      "frequency_MHz": 14200.428,
+      "uncertainty_MHz": 0.1,
+      "lower": {
+        "J": 4,
+        "Ka": 1,
+        "Kc": 3,
+        "torsional_state": 1,
+        "lam_symmetry": "A"
+      },
+      "upper": {
+        "J": 4,
+        "Ka": 2,
+        "Kc": 2,
+        "torsional_state": 1,
+        "lam_symmetry": "A"
+      },
+      "role": "validation"
+    },
+    {
+      "label": "5_23-5_14-E-vt0",
+      "frequency_MHz": 14306.415,
+      "uncertainty_MHz": 0.1,
+      "lower": {
+        "J": 5,
+        "Ka": 1,
+        "Kc": 4,
+        "torsional_state": 0,
+        "lam_symmetry": "E+"
+      },
+      "upper": {
+        "J": 5,
+        "Ka": 2,
+        "Kc": 3,
+        "torsional_state": 0,
+        "lam_symmetry": "E+"
+      },
+      "role": "validation"
+    },
+    {
+      "label": "5_23-5_14-A-vt0",
+      "frequency_MHz": 14311.508,
+      "uncertainty_MHz": 0.1,
+      "lower": {
+        "J": 5,
+        "Ka": 1,
+        "Kc": 4,
+        "torsional_state": 0,
+        "lam_symmetry": "A"
+      },
+      "upper": {
+        "J": 5,
+        "Ka": 2,
+        "Kc": 3,
+        "torsional_state": 0,
+        "lam_symmetry": "A"
+      },
+      "role": "validation"
+    },
+    {
+      "label": "4_22-4_13-E-vt0",
+      "frequency_MHz": 14334.766,
+      "uncertainty_MHz": 0.1,
+      "lower": {
+        "J": 4,
+        "Ka": 1,
+        "Kc": 3,
+        "torsional_state": 0,
+        "lam_symmetry": "E+"
+      },
+      "upper": {
+        "J": 4,
+        "Ka": 2,
+        "Kc": 2,
+        "torsional_state": 0,
+        "lam_symmetry": "E+"
+      },
+      "role": "validation"
+    },
+    {
+      "label": "4_22-4_13-A-vt0",
+      "frequency_MHz": 14339.955,
+      "uncertainty_MHz": 0.1,
+      "lower": {
+        "J": 4,
+        "Ka": 1,
+        "Kc": 3,
+        "torsional_state": 0,
+        "lam_symmetry": "A"
+      },
+      "upper": {
+        "J": 4,
+        "Ka": 2,
+        "Kc": 2,
+        "torsional_state": 0,
+        "lam_symmetry": "A"
+      },
+      "role": "validation"
+    },
+    {
+      "label": "5_23-5_14-E-vt1",
+      "frequency_MHz": 14801.149,
+      "uncertainty_MHz": 0.1,
+      "lower": {
+        "J": 5,
+        "Ka": 1,
+        "Kc": 4,
+        "torsional_state": 1,
+        "lam_symmetry": "E+"
+      },
+      "upper": {
+        "J": 5,
+        "Ka": 2,
+        "Kc": 3,
+        "torsional_state": 1,
+        "lam_symmetry": "E+"
+      },
+      "role": "validation"
+    },
+    {
+      "label": "3_21-3_12-A-vt1",
+      "frequency_MHz": 14825.255,
+      "uncertainty_MHz": 0.1,
+      "lower": {
+        "J": 3,
+        "Ka": 1,
+        "Kc": 2,
+        "torsional_state": 1,
+        "lam_symmetry": "A"
+      },
+      "upper": {
+        "J": 3,
+        "Ka": 2,
+        "Kc": 1,
+        "torsional_state": 1,
+        "lam_symmetry": "A"
+      },
+      "role": "validation"
+    },
+    {
+      "label": "3_21-3_12-E-vt0",
+      "frequency_MHz": 14971.188,
+      "uncertainty_MHz": 0.1,
+      "lower": {
+        "J": 3,
+        "Ka": 1,
+        "Kc": 2,
+        "torsional_state": 0,
+        "lam_symmetry": "E+"
+      },
+      "upper": {
+        "J": 3,
+        "Ka": 2,
+        "Kc": 1,
+        "torsional_state": 0,
+        "lam_symmetry": "E+"
+      },
+      "role": "training"
+    },
+    {
+      "label": "3_21-3_12-A-vt0",
+      "frequency_MHz": 14974.537,
+      "uncertainty_MHz": 0.1,
+      "lower": {
+        "J": 3,
+        "Ka": 1,
+        "Kc": 2,
+        "torsional_state": 0,
+        "lam_symmetry": "A"
+      },
+      "upper": {
+        "J": 3,
+        "Ka": 2,
+        "Kc": 1,
+        "torsional_state": 0,
+        "lam_symmetry": "A"
+      },
+      "role": "validation"
+    },
+    {
+      "label": "6_24-6_15-A-vt1",
+      "frequency_MHz": 15051.737,
+      "uncertainty_MHz": 0.1,
+      "lower": {
+        "J": 6,
+        "Ka": 1,
+        "Kc": 5,
+        "torsional_state": 1,
+        "lam_symmetry": "A"
+      },
+      "upper": {
+        "J": 6,
+        "Ka": 2,
+        "Kc": 4,
+        "torsional_state": 1,
+        "lam_symmetry": "A"
+      },
+      "role": "validation"
+    },
+    {
+      "label": "6_24-6_15-E-vt0",
+      "frequency_MHz": 15156.518,
+      "uncertainty_MHz": 0.1,
+      "lower": {
+        "J": 6,
+        "Ka": 1,
+        "Kc": 5,
+        "torsional_state": 0,
+        "lam_symmetry": "E+"
+      },
+      "upper": {
+        "J": 6,
+        "Ka": 2,
+        "Kc": 4,
+        "torsional_state": 0,
+        "lam_symmetry": "E+"
+      },
+      "role": "training"
+    },
+    {
+      "label": "6_24-6_15-A-vt0",
+      "frequency_MHz": 15160.899,
+      "uncertainty_MHz": 0.1,
+      "lower": {
+        "J": 6,
+        "Ka": 1,
+        "Kc": 5,
+        "torsional_state": 0,
+        "lam_symmetry": "A"
+      },
+      "upper": {
+        "J": 6,
+        "Ka": 2,
+        "Kc": 4,
+        "torsional_state": 0,
+        "lam_symmetry": "A"
+      },
+      "role": "training"
+    },
+    {
+      "label": "4_22-4_13-E-vt1",
+      "frequency_MHz": 15176.867,
+      "uncertainty_MHz": 0.1,
+      "lower": {
+        "J": 4,
+        "Ka": 1,
+        "Kc": 3,
+        "torsional_state": 1,
+        "lam_symmetry": "E+"
+      },
+      "upper": {
+        "J": 4,
+        "Ka": 2,
+        "Kc": 2,
+        "torsional_state": 1,
+        "lam_symmetry": "E+"
+      },
+      "role": "validation"
+    },
+    {
+      "label": "6_24-6_15-E-vt1",
+      "frequency_MHz": 15438.553,
+      "uncertainty_MHz": 0.1,
+      "lower": {
+        "J": 6,
+        "Ka": 1,
+        "Kc": 5,
+        "torsional_state": 1,
+        "lam_symmetry": "E+"
+      },
+      "upper": {
+        "J": 6,
+        "Ka": 2,
+        "Kc": 4,
+        "torsional_state": 1,
+        "lam_symmetry": "E+"
+      },
+      "role": "training"
+    },
+    {
+      "label": "2_20-2_11-A-vt1",
+      "frequency_MHz": 15718.657,
+      "uncertainty_MHz": 0.1,
+      "lower": {
+        "J": 2,
+        "Ka": 1,
+        "Kc": 1,
+        "torsional_state": 1,
+        "lam_symmetry": "A"
+      },
+      "upper": {
+        "J": 2,
+        "Ka": 2,
+        "Kc": 0,
+        "torsional_state": 1,
+        "lam_symmetry": "A"
+      },
+      "role": "validation"
+    },
+    {
+      "label": "5_14-5_05-A-vt1",
+      "frequency_MHz": 15787.548,
+      "uncertainty_MHz": 0.1,
+      "lower": {
+        "J": 5,
+        "Ka": 0,
+        "Kc": 5,
+        "torsional_state": 1,
+        "lam_symmetry": "A"
+      },
+      "upper": {
+        "J": 5,
+        "Ka": 1,
+        "Kc": 4,
+        "torsional_state": 1,
+        "lam_symmetry": "A"
+      },
+      "role": "validation"
+    },
+    {
+      "label": "5_14-5_05-E-vt0",
+      "frequency_MHz": 15844.731,
+      "uncertainty_MHz": 0.1,
+      "lower": {
+        "J": 5,
+        "Ka": 0,
+        "Kc": 5,
+        "torsional_state": 0,
+        "lam_symmetry": "E+"
+      },
+      "upper": {
+        "J": 5,
+        "Ka": 1,
+        "Kc": 4,
+        "torsional_state": 0,
+        "lam_symmetry": "E+"
+      },
+      "role": "validation"
+    },
+    {
+      "label": "5_14-5_05-A-vt0",
+      "frequency_MHz": 15846.377,
+      "uncertainty_MHz": 0.1,
+      "lower": {
+        "J": 5,
+        "Ka": 0,
+        "Kc": 5,
+        "torsional_state": 0,
+        "lam_symmetry": "A"
+      },
+      "upper": {
+        "J": 5,
+        "Ka": 1,
+        "Kc": 4,
+        "torsional_state": 0,
+        "lam_symmetry": "A"
+      },
+      "role": "validation"
+    },
+    {
+      "label": "2_20-2_11-A-vt0",
+      "frequency_MHz": 15873.604,
+      "uncertainty_MHz": 0.1,
+      "lower": {
+        "J": 2,
+        "Ka": 1,
+        "Kc": 1,
+        "torsional_state": 0,
+        "lam_symmetry": "A"
+      },
+      "upper": {
+        "J": 2,
+        "Ka": 2,
+        "Kc": 0,
+        "torsional_state": 0,
+        "lam_symmetry": "A"
+      },
+      "role": "validation"
+    },
+    {
+      "label": "2_20-2_11-E-vt0",
+      "frequency_MHz": 15882.238,
+      "uncertainty_MHz": 0.1,
+      "lower": {
+        "J": 2,
+        "Ka": 1,
+        "Kc": 1,
+        "torsional_state": 0,
+        "lam_symmetry": "E+"
+      },
+      "upper": {
+        "J": 2,
+        "Ka": 2,
+        "Kc": 0,
+        "torsional_state": 0,
+        "lam_symmetry": "E+"
+      },
+      "role": "validation"
+    },
+    {
+      "label": "5_14-5_05-E-vt1",
+      "frequency_MHz": 15894.624,
+      "uncertainty_MHz": 0.1,
+      "lower": {
+        "J": 5,
+        "Ka": 0,
+        "Kc": 5,
+        "torsional_state": 1,
+        "lam_symmetry": "E+"
+      },
+      "upper": {
+        "J": 5,
+        "Ka": 1,
+        "Kc": 4,
+        "torsional_state": 1,
+        "lam_symmetry": "E+"
+      },
+      "role": "validation"
+    },
+    {
+      "label": "3_21-3_12-E-vt1",
+      "frequency_MHz": 16165.707,
+      "uncertainty_MHz": 0.1,
+      "lower": {
+        "J": 3,
+        "Ka": 1,
+        "Kc": 2,
+        "torsional_state": 1,
+        "lam_symmetry": "E+"
+      },
+      "upper": {
+        "J": 3,
+        "Ka": 2,
+        "Kc": 1,
+        "torsional_state": 1,
+        "lam_symmetry": "E+"
+      },
+      "role": "training"
+    },
+    {
+      "label": "2_12-1_01-E-vt1",
+      "frequency_MHz": 16326.308,
+      "uncertainty_MHz": 0.1,
+      "lower": {
+        "J": 1,
+        "Ka": 0,
+        "Kc": 1,
+        "torsional_state": 1,
+        "lam_symmetry": "E+"
+      },
+      "upper": {
+        "J": 2,
+        "Ka": 1,
+        "Kc": 2,
+        "torsional_state": 1,
+        "lam_symmetry": "E+"
+      },
+      "role": "validation"
+    },
+    {
+      "label": "2_12-1_01-A-vt1",
+      "frequency_MHz": 16433.505,
+      "uncertainty_MHz": 0.1,
+      "lower": {
+        "J": 1,
+        "Ka": 0,
+        "Kc": 1,
+        "torsional_state": 1,
+        "lam_symmetry": "A"
+      },
+      "upper": {
+        "J": 2,
+        "Ka": 1,
+        "Kc": 2,
+        "torsional_state": 1,
+        "lam_symmetry": "A"
+      },
+      "role": "validation"
+    },
+    {
+      "label": "2_12-1_01-E-vt0",
+      "frequency_MHz": 16487.376,
+      "uncertainty_MHz": 0.1,
+      "lower": {
+        "J": 1,
+        "Ka": 0,
+        "Kc": 1,
+        "torsional_state": 0,
+        "lam_symmetry": "E+"
+      },
+      "upper": {
+        "J": 2,
+        "Ka": 1,
+        "Kc": 2,
+        "torsional_state": 0,
+        "lam_symmetry": "E+"
+      },
+      "role": "validation"
+    },
+    {
+      "label": "2_12-1_01-A-vt0",
+      "frequency_MHz": 16489.919,
+      "uncertainty_MHz": 0.1,
+      "lower": {
+        "J": 1,
+        "Ka": 0,
+        "Kc": 1,
+        "torsional_state": 0,
+        "lam_symmetry": "A"
+      },
+      "upper": {
+        "J": 2,
+        "Ka": 1,
+        "Kc": 2,
+        "torsional_state": 0,
+        "lam_symmetry": "A"
+      },
+      "role": "validation"
+    },
+    {
+      "label": "7_25-7_16-A-vt1",
+      "frequency_MHz": 16994.087,
+      "uncertainty_MHz": 0.1,
+      "lower": {
+        "J": 7,
+        "Ka": 1,
+        "Kc": 6,
+        "torsional_state": 1,
+        "lam_symmetry": "A"
+      },
+      "upper": {
+        "J": 7,
+        "Ka": 2,
+        "Kc": 5,
+        "torsional_state": 1,
+        "lam_symmetry": "A"
+      },
+      "role": "validation"
+    },
+    {
+      "label": "7_25-7_16-E-vt0",
+      "frequency_MHz": 17081.438,
+      "uncertainty_MHz": 0.1,
+      "lower": {
+        "J": 7,
+        "Ka": 1,
+        "Kc": 6,
+        "torsional_state": 0,
+        "lam_symmetry": "E+"
+      },
+      "upper": {
+        "J": 7,
+        "Ka": 2,
+        "Kc": 5,
+        "torsional_state": 0,
+        "lam_symmetry": "E+"
+      },
+      "role": "validation"
+    },
+    {
+      "label": "7_25-7_16-A-vt0",
+      "frequency_MHz": 17084.659,
+      "uncertainty_MHz": 0.1,
+      "lower": {
+        "J": 7,
+        "Ka": 1,
+        "Kc": 6,
+        "torsional_state": 0,
+        "lam_symmetry": "A"
+      },
+      "upper": {
+        "J": 7,
+        "Ka": 2,
+        "Kc": 5,
+        "torsional_state": 0,
+        "lam_symmetry": "A"
+      },
+      "role": "validation"
+    },
+    {
+      "label": "7_25-7_16-E-vt1",
+      "frequency_MHz": 17245.898,
+      "uncertainty_MHz": 0.1,
+      "lower": {
+        "J": 7,
+        "Ka": 1,
+        "Kc": 6,
+        "torsional_state": 1,
+        "lam_symmetry": "E+"
+      },
+      "upper": {
+        "J": 7,
+        "Ka": 2,
+        "Kc": 5,
+        "torsional_state": 1,
+        "lam_symmetry": "E+"
+      },
+      "role": "validation"
+    }
+  ],
+  "lam_states": 48,
+  "options": {
+    "jacobian_scheme": "analytic",
+    "tracking": "overlap",
+    "loss": "linear",
+    "workers": 1,
+    "jacobian_workers": 1,
+    "block_workers": 1,
+    "max_nfev": 20,
+    "assembly_backend": "compiled",
+    "diagonalizer_backend": "scipy",
+    "method": "trust_region",
+    "convergence": {
+      "mode": "statistical",
+      "joint_tolerance": 0.1,
+      "line_tolerance": 0.01
+    },
+    "checkpoint_path": "/example/local-workspace/Documents/git/software/nano-MATRIX-lock-rovib-v01/build/lock_discrepancy_calibration_20261020/case/fold_0/checkpoint.json",
+    "linearization_path": "/example/local-workspace/Documents/git/software/nano-MATRIX-lock-rovib-v01/build/lock_discrepancy_calibration_20261020/case/fold_0/linearization.npz"
+  },
+  "levels_per_j": null
+}

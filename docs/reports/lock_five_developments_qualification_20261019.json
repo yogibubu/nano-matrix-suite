@@ -1,0 +1,72 @@
+{
+  "schema": "matrix.lock.adaptive_physical_fit_qualification.v1",
+  "implementation_order": [
+    2,
+    3,
+    1,
+    4,
+    5
+  ],
+  "completed": [
+    {
+      "point": 2,
+      "feature": "Spectral/diagonal preconditioning, prepared-operator reuse and bounded warm-response cache",
+      "verification": "Exact and partial known-root response tests; intensity derivatives remain consistent with independent solutions"
+    },
+    {
+      "point": 3,
+      "feature": "Joint isotope/Jacobian/J resource planning and deterministic parallel dataset execution",
+      "verification": "Serial/parallel numerical agreement; CPU and memory-budget tests"
+    },
+    {
+      "point": 1,
+      "feature": "Independent-axis numerical qualification before/after native and joint fits; refinements start from fitted values",
+      "verification": "Frequency/Jacobian and periodic-grid checks; end-to-end single/joint qualification; exhausted grids are not certified"
+    },
+    {
+      "point": 4,
+      "feature": "Isolated-band second-order rotational tensor with virtual LAM contributions and full covariance handoff to MORPHEUS",
+      "verification": "Rigid limit, rotational-order separation, analytic derivatives vs independent resolves, native joint-fit export, full GLS covariance and moment transforms, singular joint covariance rejection"
+    },
+    {
+      "point": 5,
+      "feature": "Prediction budgets separating parameter covariance, numerical envelopes and held-out model discrepancy",
+      "verification": "Known covariance propagation, null directions, absent validation, correlated training/validation noise, native and joint end-to-end budgets"
+    }
+  ],
+  "regression": {
+    "report": "lock_five_developments_tests_20261019.json",
+    "result": "328 passed",
+    "wall_seconds": 25.83171445899643
+  },
+  "response_benchmark": {
+    "report": "lock_response_preconditioning_benchmark_20261019.json",
+    "unpreconditioned_iterations": 48,
+    "preconditioned_iterations": 1,
+    "scope": "deterministic numerical kernel benchmark, not a molecular fit speed claim"
+  },
+  "limitations": [
+    "Scalar A/B/C projection requires an isolated nondegenerate active LAM band; virtual-state sums require basis qualification.",
+    "Interpolated grid refinement checks numerical resolution of the represented surface, not new QC accuracy.",
+    "Prediction intervals are conditional on an iid discrepancy variance estimated from held-out observations; independence from model selection is an input assumption.",
+    "Numerical envelopes are sums of refinement differences, not rigorous truncation bounds or stochastic standard deviations.",
+    "All new algorithms are qualified on synthetic known-parameter/independent-solution cases; no new experimental accuracy claim."
+  ],
+  "documentation": "docs/LOCK_adaptive_fit_and_physical_uncertainty.md",
+  "static_checks": "ruff check --select F passed; git diff --check passed",
+  "commit_created": false,
+  "source_sha256": {
+    "packages/matrix-rovib/src/matrix_rovib/lam_fit.py": "0bb361df997bd4482e8567480cfb3f2e23451beb485d3f39b19fe5ed64a6d9a4",
+    "packages/matrix-rovib/src/matrix_rovib/lam_global_fit.py": "fed60ecc17313eca07228200805d509e2d040923f853b5b991d3857fdef6627a",
+    "packages/matrix-rovib/src/matrix_rovib/lam_qualification.py": "cdf3cf72d6efa10725f09dea46a12fcbf4aa38c5e0b0e0b5695ae852f3f69f34",
+    "packages/matrix-rovib/src/matrix_rovib/lam_measurements.py": "54dbaa66d1d7e3d340421cdf3960cd35481a0d51378195578fd36f496553f23a",
+    "packages/matrix-rovib/src/matrix_rovib/lam_rotational_observables.py": "db15ac28879999a62ad6a7b26ec814d292f5af45baa930843eeafe939530fa4e",
+    "packages/matrix-rovib/src/matrix_rovib/prediction_budget.py": "575ac0dd29c1de51b88cae64ca2b71bde8a83ae3cedfa17c8d34a2fd8616ae74",
+    "packages/matrix-rovib/src/matrix_rovib/morpheus_handoff.py": "15c48ce6de0d83a3f24b0f9cb12c7de0f7ad2b0d10e9657b8372a068f4131d20",
+    "packages/matrix-rovib/src/matrix_rovib/resource_planner.py": "199b80e542978b04cec91bb11696093358bcf0786591a55c3e84c1798000365f",
+    "packages/matrix-morpheus/src/matrix_morpheus/contracts.py": "30455b761c3842c9e9074644146f2eb50e7b34355a967157022b9c5fbfb0da6b",
+    "packages/matrix-morpheus/src/matrix_morpheus/io.py": "47a40454e095d24b92d536d9632221260844aea38a17062fbbefee88d154f4d0",
+    "packages/matrix-morpheus/src/matrix_morpheus/measurement_model.py": "dbc733b6767af93835a9244e7a3dba485e455f49e12812f0b056e1bf0dfbba89",
+    "packages/matrix-numerics/src/matrix_numerics/sternheimer.py": "1d3a19e0a01902e80776d2124edf79d7c911202ff3c6d136744c4fc8ef1ee278"
+  }
+}

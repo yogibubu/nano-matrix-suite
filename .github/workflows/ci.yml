@@ -1,0 +1,336 @@
+name: MATRIX CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  macos-arm64-smoke:
+    name: macOS arm64 smoke and hardware routing
+    runs-on: macos-15
+    timeout-minutes: 25
+    env:
+      MPLBACKEND: Agg
+      QT_QPA_PLATFORM: offscreen
+      MATRIX_AUTO_INSTALL_GUI_DEPS: "1"
+      MATRIX_VENV: ${{ github.workspace }}/.venv-ci
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install macOS scientific toolchain
+        shell: bash
+        run: |
+          # GitHub's macOS runner may preinstall an unrelated tap that is not
+          # trusted by the current Homebrew policy. It is not needed by MATRIX.
+          brew untap aws/tap 2>/dev/null || true
+          brew install gcc libomp tectonic
+          echo "$(brew --prefix gcc)/bin" >> "$GITHUB_PATH"
+      - name: Bootstrap and install source
+        shell: bash
+        run: |
+          source scripts/matrix_env.sh
+          matrix-set
+          matrix-install-runtime-deps
+          # Use the same binary PySCF release as the arm64 runtime lock.
+          python -m pip install --only-binary=pyscf pyscf==2.14.0
+          matrix-install-source
+      - name: Validate arm64 package graph and routing
+        shell: bash
+        run: |
+          source scripts/matrix_env.sh
+          matrix-set
+          python -m ruff check .
+          python tools/maintenance/sync_matrix_versions.py --check
+          python tools/audit/check_package_dependencies.py --check
+          python tools/audit/check_repository_hygiene.py
+          python tools/audit/check_compatibility_consumers.py
+          python tools/build/write_runtime_manifest.py --output /tmp/matrix-runtime-manifest.json
+          python tools/audit/check_runtime_parity.py /tmp/matrix-runtime-manifest.json /tmp/matrix-runtime-manifest.json
+          python tools/audit/collect_runtime_parity.py --skip-remote --output /tmp/matrix-runtime-parity.json
+          python -m pytest -q tests/test_matrix_gui_atomic_io.py tests/test_matrix_gui_simulation_hardware.py tests/test_matrix_package_registry.py tests/test_matrix_morpheus.py
+      - name: Write host capability report
+        shell: bash
+        run: |
+          source scripts/matrix_env.sh
+          matrix-set
+          python -m matrix_core.host_capabilities --matrix-root "$GITHUB_WORKSPACE" --name MAC-STUDIO-CI > macos-arm64-snapshot.json
+          python tools/audit/compare_host_capability_snapshots.py macos-arm64-snapshot.json --output macos-arm64-capability-report.json
+      - name: Upload arm64 capability report
+        uses: actions/upload-artifact@v4
+        with:
+          name: matrix-macos-arm64-capability-report
+          path: |
+            macos-arm64-snapshot.json
+            macos-arm64-capability-report.json
+
+  smoke-and-tests:
+    name: Smoke and tests
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    timeout-minutes: 30
+
+    env:
+      MPLBACKEND: Agg
+      QT_QPA_PLATFORM: offscreen
+      # The Linux smoke runner is CPU-only. matrix-gui declares optional
+      # machine-learning integrations for desktop use; install the GUI
+      # package itself without resolving those heavyweight integrations here.
+      MATRIX_SOURCE_SKIP_PACKAGES: "matrix-gui,matrix-cli"
+      MATRIX_SOURCE_NO_DEPS: "1"
+      MATRIX_INSTALL_GPU_RUNTIME: "0"
+      MATRIX_VENV: ${{ github.workspace }}/.venv-ci
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            gfortran \
+            libegl1 \
+            libgl1 \
+            libopenblas-dev \
+            libxkbcommon-x11-0 \
+            libxcb-cursor0 \
+            libxcb-icccm4 \
+            libxcb-image0 \
+            libxcb-keysyms1 \
+            libxcb-render-util0 \
+            libxcb-xinerama0 \
+            lmodern \
+            texlive-latex-base \
+            texlive-latex-recommended \
+            texlive-pictures \
+            xtb \
+            xvfb \
+            zsh
+
+      - name: Bootstrap MATRIX environment
+        shell: bash
+        run: |
+          source scripts/matrix_env.sh
+          matrix-set
+          matrix-install-runtime-deps
+          # RDKit is a CI reference implementation for disclosed conformance
+          # checks. SWITCH remains the production SMILES/graph backend.
+          python -m pip install rdkit
+          matrix-install-source
+          python -m pip install --no-deps -e packages/matrix-gui -e packages/matrix-cli
+          python -m pip install PySide6 pytest-qt 'reportlab>=4.0'
+          python -m pip --version
+          python -m pip list
+          python tools/audit/check_repository_hygiene.py
+          python tools/audit/check_compatibility_consumers.py
+
+      - name: Smoke test CLI and imports
+        shell: bash
+        run: |
+          source scripts/matrix_env.sh
+          matrix-set
+          matrix --help >/tmp/matrix-help.txt
+          oracle --help >/tmp/oracle-help.txt
+          matrix-run --help >/tmp/matrix-run-help.txt
+          python - <<'PY'
+          import importlib
+
+          modules = (
+              "matrix_core",
+              "matrix_architect",
+              "matrix_zaff",
+              "matrix_chem",
+              "matrix_link",
+              "matrix_smith",
+              "matrix_switch",
+              "matrix_gf",
+              "matrix_gaussian",
+              "matrix_qm",
+              "matrix_rovib",
+              "matrix_neo",
+              "matrix_thermo",
+              "matrix_dvr",
+              "matrix_vpt2_vci",
+              "matrix_morpheus",
+              "matrix_oracle",
+              "matrix_orca",
+          )
+          for module in modules:
+              importlib.import_module(module)
+          importlib.import_module("matrix_oracle.app")
+          print(f"imported {len(modules)} MATRIX packages and ORACLE GUI")
+          PY
+
+      - name: Ruff correctness gate
+        shell: bash
+        run: |
+          source scripts/matrix_env.sh
+          matrix-set
+          python -m ruff check .
+
+      - name: Check monorepo versions and dependency graph
+        shell: bash
+        run: |
+          source scripts/matrix_env.sh
+          matrix-set
+          python tools/maintenance/sync_matrix_versions.py --check
+          python tools/audit/check_package_dependencies.py --check
+          python tools/audit/check_keymaker_boundary.py
+
+      - name: Import every package through its required dependency closure
+        shell: bash
+        run: |
+          source scripts/matrix_env.sh
+          matrix-set
+          python tools/audit/verify_isolated_package_imports.py
+
+      - name: LINK-SENTINEL v1 conformance cycle
+        shell: bash
+        run: |
+          source scripts/matrix_env.sh
+          matrix-set
+          python packages/matrix-link/examples/link_sentinel/water_2d/run_example.py \
+            --run-dir /tmp/matrix-link-sentinel-water
+
+      - name: Build coherent MATRIX wheelhouse
+        shell: bash
+        run: |
+          source scripts/matrix_env.sh
+          matrix-set
+          python tools/build/build_matrix_wheelhouse.py /tmp/matrix-wheelhouse
+          test -f /tmp/matrix-wheelhouse/matrix-wheelhouse-manifest.json
+
+      - name: Verify imports in a clean isolated virtualenv
+        shell: bash
+        run: |
+          python -m venv /tmp/matrix-import-isolation
+          /tmp/matrix-import-isolation/bin/python -m pip install --upgrade pip
+          /tmp/matrix-import-isolation/bin/python -m pip install \
+            'numpy>=1.24,<2.4' scipy autograd matplotlib pandas sympy \
+            'numba>=0.62,<0.63' pillow 'networkx>=3.2' jsonschema threadpoolctl
+          /tmp/matrix-import-isolation/bin/python -m pip install --no-deps \
+            /tmp/matrix-wheelhouse/*.whl
+          purelib="$('/tmp/matrix-import-isolation/bin/python' -c 'import sysconfig; print(sysconfig.get_paths()["purelib"])')"
+          cd /tmp
+          /tmp/matrix-import-isolation/bin/python -I \
+            "$GITHUB_WORKSPACE/tools/audit/check_matrix_import_isolation.py" \
+            --expected-root "$purelib" \
+            --require-native matrix_rovib._lock_native
+
+      - name: Run pytest
+        shell: bash
+        run: |
+          source scripts/matrix_env.sh
+          matrix-set
+          python tools/campaigns/run_ci_core_tests.py
+
+  oracle-clean-install:
+    name: ORACLE clean install (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      matrix:
+        python: ["3.11", "3.13"]
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+
+      - name: Build ORACLE release
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libopenblas-dev
+          python -m pip install --upgrade pip build
+          python tools/build/build_oracle_release.py /tmp/oracle-release
+
+      - name: Verify out-of-tree installation
+        run: |
+          python tools/audit/verify_oracle_install.py /tmp/oracle-release
+          test -f /tmp/oracle-release/oracle-clean-install.json
+
+  smith-clean-install:
+    name: SMITH clean install (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      matrix:
+        python: ["3.11", "3.13"]
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+
+      - name: Build SMITH release
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libopenblas-dev
+          python -m pip install --upgrade pip build
+          python tools/build/build_smith_release.py /tmp/smith-release
+
+      - name: Verify out-of-tree installation and consumers
+        run: |
+          python tools/audit/verify_smith_install.py /tmp/smith-release
+          test -f /tmp/smith-release/smith-clean-install.json
+
+  morpheus-clean-install:
+    name: MORPHEUS clean install (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      matrix:
+        python: ["3.11", "3.13"]
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+
+      - name: Install report toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libopenblas-dev \
+            lmodern \
+            texlive-latex-base \
+            texlive-latex-recommended \
+            texlive-pictures
+
+      - name: Build and verify standalone MORPHEUS release
+        run: |
+          python -m pip install --upgrade pip build
+          python tools/build/build_morpheus_release.py /tmp/morpheus-release
+          test -f /tmp/morpheus-release/morpheus-clean-install.json

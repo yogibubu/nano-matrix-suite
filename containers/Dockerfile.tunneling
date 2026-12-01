@@ -1,0 +1,6 @@
+FROM python:3.12-slim
+WORKDIR /opt/nano-matrix
+COPY . .
+RUN pip install --no-cache-dir numpy scipy
+ENV PYTHONPATH=/opt/nano-matrix/packages/matrix-dvr/src
+CMD ["python", "-m", "matrix_dvr"]

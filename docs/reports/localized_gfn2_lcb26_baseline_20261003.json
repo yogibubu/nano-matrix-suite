@@ -1,0 +1,269 @@
+{
+  "schema": "matrix.localized_gfn2_lcb26_baseline.v1",
+  "target_audit": "docs/reports/localized_gfn2_lcb26_target_audit_20261003.json",
+  "target_campaign_sha256": "9af8fe5c5c14f532be5e178cafba70dd7d63c3335b910e0efc6723b4f44d5771",
+  "method": "complete MATRIX-GFN2, density_solver=diagonalization, temperature_kelvin=0",
+  "evaluation_geometry": "LCB26 MP2/def2-TZVP optimized coordinates, in the stored parent Cartesian frame",
+  "hessian_reference": "LCB26 MP2/def2-TZVP analytic Cartesian Hessian at the same geometry",
+  "summary": {
+    "train": {
+      "count": 13,
+      "mean_gradient_rms_hartree_per_bohr": 0.005578374000003524,
+      "mean_hessian_rms_hartree_per_bohr2": 0.014540171112166092
+    },
+    "validation": {
+      "count": 7,
+      "mean_gradient_rms_hartree_per_bohr": 0.00457849563721207,
+      "mean_hessian_rms_hartree_per_bohr2": 0.011724034270163664
+    },
+    "external_validation": {
+      "count": 2,
+      "mean_gradient_rms_hartree_per_bohr": 0.004218501045560953,
+      "mean_hessian_rms_hartree_per_bohr2": 0.011186240139752413
+    }
+  },
+  "cases": [
+    {
+      "id": "water",
+      "split": "train",
+      "atom_count": 3,
+      "gfn2_energy_hartree": -5.07039293227934,
+      "gfn2_iterations": 7,
+      "gfn2_gradient_rms_hartree_per_bohr": 0.003026860629286648,
+      "gfn2_gradient_max_hartree_per_bohr": 0.007345043001101337,
+      "gfn2_minus_mp2_hessian_rms_hartree_per_bohr2": 0.024907182843239402,
+      "gfn2_minus_mp2_hessian_max_hartree_per_bohr2": 0.11081135563306421
+    },
+    {
+      "id": "ammonia",
+      "split": "train",
+      "atom_count": 4,
+      "gfn2_energy_hartree": -4.426215460095563,
+      "gfn2_iterations": 7,
+      "gfn2_gradient_rms_hartree_per_bohr": 0.0008063971230271866,
+      "gfn2_gradient_max_hartree_per_bohr": 0.0019623276837216486,
+      "gfn2_minus_mp2_hessian_rms_hartree_per_bohr2": 0.013659624172731028,
+      "gfn2_minus_mp2_hessian_max_hartree_per_bohr2": 0.07220891150061282
+    },
+    {
+      "id": "methane",
+      "split": "train",
+      "atom_count": 5,
+      "gfn2_energy_hartree": -4.175144467661377,
+      "gfn2_iterations": 7,
+      "gfn2_gradient_rms_hartree_per_bohr": 0.001875266829977457,
+      "gfn2_gradient_max_hartree_per_bohr": 0.0020966120607550515,
+      "gfn2_minus_mp2_hessian_rms_hartree_per_bohr2": 0.01611463014189037,
+      "gfn2_minus_mp2_hessian_max_hartree_per_bohr2": 0.10213234092475265
+    },
+    {
+      "id": "acetylene",
+      "split": "train",
+      "atom_count": 4,
+      "gfn2_energy_hartree": -5.205813629691581,
+      "gfn2_iterations": 7,
+      "gfn2_gradient_rms_hartree_per_bohr": 0.012287510441448985,
+      "gfn2_gradient_max_hartree_per_bohr": 0.02814175322368906,
+      "gfn2_minus_mp2_hessian_rms_hartree_per_bohr2": 0.015965735707566316,
+      "gfn2_minus_mp2_hessian_max_hartree_per_bohr2": 0.07714242853657832
+    },
+    {
+      "id": "ethene",
+      "split": "train",
+      "atom_count": 6,
+      "gfn2_energy_hartree": -6.270858652004076,
+      "gfn2_iterations": 7,
+      "gfn2_gradient_rms_hartree_per_bohr": 0.0057171336609677485,
+      "gfn2_gradient_max_hartree_per_bohr": 0.016097900197537998,
+      "gfn2_minus_mp2_hessian_rms_hartree_per_bohr2": 0.013419153660743218,
+      "gfn2_minus_mp2_hessian_max_hartree_per_bohr2": 0.09598647262173832
+    },
+    {
+      "id": "ethane",
+      "split": "train",
+      "atom_count": 8,
+      "gfn2_energy_hartree": -7.336212107914987,
+      "gfn2_iterations": 7,
+      "gfn2_gradient_rms_hartree_per_bohr": 0.0012865909508757184,
+      "gfn2_gradient_max_hartree_per_bohr": 0.0021740489826695096,
+      "gfn2_minus_mp2_hessian_rms_hartree_per_bohr2": 0.00982616729214312,
+      "gfn2_minus_mp2_hessian_max_hartree_per_bohr2": 0.08071283938058371
+    },
+    {
+      "id": "formaldehyde",
+      "split": "train",
+      "atom_count": 4,
+      "gfn2_energy_hartree": -7.17510838203047,
+      "gfn2_iterations": 9,
+      "gfn2_gradient_rms_hartree_per_bohr": 0.011252503102871791,
+      "gfn2_gradient_max_hartree_per_bohr": 0.027894633481648765,
+      "gfn2_minus_mp2_hessian_rms_hartree_per_bohr2": 0.01819224679381674,
+      "gfn2_minus_mp2_hessian_max_hartree_per_bohr2": 0.11993869443267091
+    },
+    {
+      "id": "formamide",
+      "split": "train",
+      "atom_count": 6,
+      "gfn2_energy_hartree": -10.643842556281626,
+      "gfn2_iterations": 9,
+      "gfn2_gradient_rms_hartree_per_bohr": 0.007156223154948336,
+      "gfn2_gradient_max_hartree_per_bohr": 0.01910615896244694,
+      "gfn2_minus_mp2_hessian_rms_hartree_per_bohr2": 0.01865952332387034,
+      "gfn2_minus_mp2_hessian_max_hartree_per_bohr2": 0.15811457405672125
+    },
+    {
+      "id": "acetic_acid",
+      "split": "train",
+      "atom_count": 8,
+      "gfn2_energy_hartree": -14.459176237266256,
+      "gfn2_iterations": 9,
+      "gfn2_gradient_rms_hartree_per_bohr": 0.005105567823161579,
+      "gfn2_gradient_max_hartree_per_bohr": 0.01770835341890238,
+      "gfn2_minus_mp2_hessian_rms_hartree_per_bohr2": 0.012952653092293948,
+      "gfn2_minus_mp2_hessian_max_hartree_per_bohr2": 0.10803904165600764
+    },
+    {
+      "id": "furan",
+      "split": "train",
+      "atom_count": 9,
+      "gfn2_energy_hartree": -14.644253510719262,
+      "gfn2_iterations": 8,
+      "gfn2_gradient_rms_hartree_per_bohr": 0.004761576046611035,
+      "gfn2_gradient_max_hartree_per_bohr": 0.015167606444505558,
+      "gfn2_minus_mp2_hessian_rms_hartree_per_bohr2": 0.01190201350953949,
+      "gfn2_minus_mp2_hessian_max_hartree_per_bohr2": 0.1177265356287217
+    },
+    {
+      "id": "thiophene",
+      "split": "train",
+      "atom_count": 9,
+      "gfn2_energy_hartree": -13.81709499213981,
+      "gfn2_iterations": 8,
+      "gfn2_gradient_rms_hartree_per_bohr": 0.007024033472200865,
+      "gfn2_gradient_max_hartree_per_bohr": 0.019368781681183486,
+      "gfn2_minus_mp2_hessian_rms_hartree_per_bohr2": 0.010434272543044534,
+      "gfn2_minus_mp2_hessian_max_hartree_per_bohr2": 0.08576530078886513
+    },
+    {
+      "id": "dimethyl_sulfoxide",
+      "split": "train",
+      "atom_count": 10,
+      "gfn2_energy_hartree": -14.618502850272929,
+      "gfn2_iterations": 9,
+      "gfn2_gradient_rms_hartree_per_bohr": 0.009251500945538024,
+      "gfn2_gradient_max_hartree_per_bohr": 0.035796431468697064,
+      "gfn2_minus_mp2_hessian_rms_hartree_per_bohr2": 0.01020489864270713,
+      "gfn2_minus_mp2_hessian_max_hartree_per_bohr2": 0.07171777161898218
+    },
+    {
+      "id": "benzene",
+      "split": "train",
+      "atom_count": 12,
+      "gfn2_energy_hartree": -15.879090949569926,
+      "gfn2_iterations": 7,
+      "gfn2_gradient_rms_hartree_per_bohr": 0.0029676978191304354,
+      "gfn2_gradient_max_hartree_per_bohr": 0.006702100543819325,
+      "gfn2_minus_mp2_hessian_rms_hartree_per_bohr2": 0.012784122734573576,
+      "gfn2_minus_mp2_hessian_max_hartree_per_bohr2": 0.10108085611993556
+    },
+    {
+      "id": "trans-acrolein",
+      "split": "validation",
+      "atom_count": 8,
+      "gfn2_energy_hartree": -12.461718674026717,
+      "gfn2_iterations": 9,
+      "gfn2_gradient_rms_hartree_per_bohr": 0.006429569110177714,
+      "gfn2_gradient_max_hartree_per_bohr": 0.0166946902728993,
+      "gfn2_minus_mp2_hessian_rms_hartree_per_bohr2": 0.012872371020865515,
+      "gfn2_minus_mp2_hessian_max_hartree_per_bohr2": 0.12019886748470587
+    },
+    {
+      "id": "butadiene",
+      "split": "validation",
+      "atom_count": 10,
+      "gfn2_energy_hartree": -11.552147664622327,
+      "gfn2_iterations": 7,
+      "gfn2_gradient_rms_hartree_per_bohr": 0.004109657343652029,
+      "gfn2_gradient_max_hartree_per_bohr": 0.009840860740488372,
+      "gfn2_minus_mp2_hessian_rms_hartree_per_bohr2": 0.010912930355796099,
+      "gfn2_minus_mp2_hessian_max_hartree_per_bohr2": 0.0930687810949441
+    },
+    {
+      "id": "imidazole",
+      "split": "validation",
+      "atom_count": 9,
+      "gfn2_energy_hartree": -14.296604488071283,
+      "gfn2_iterations": 9,
+      "gfn2_gradient_rms_hartree_per_bohr": 0.006326054244793417,
+      "gfn2_gradient_max_hartree_per_bohr": 0.02352700133181282,
+      "gfn2_minus_mp2_hessian_rms_hartree_per_bohr2": 0.013484944471733543,
+      "gfn2_minus_mp2_hessian_max_hartree_per_bohr2": 0.12498500307136828
+    },
+    {
+      "id": "pyridine",
+      "split": "validation",
+      "atom_count": 11,
+      "gfn2_energy_hartree": -16.14923141398804,
+      "gfn2_iterations": 8,
+      "gfn2_gradient_rms_hartree_per_bohr": 0.004902168032538514,
+      "gfn2_gradient_max_hartree_per_bohr": 0.020351291761952384,
+      "gfn2_minus_mp2_hessian_rms_hartree_per_bohr2": 0.013019977469895033,
+      "gfn2_minus_mp2_hessian_max_hartree_per_bohr2": 0.10785389340649243
+    },
+    {
+      "id": "uracil",
+      "split": "validation",
+      "atom_count": 12,
+      "gfn2_energy_hartree": -24.614257011734857,
+      "gfn2_iterations": 11,
+      "gfn2_gradient_rms_hartree_per_bohr": 0.005163196595036953,
+      "gfn2_gradient_max_hartree_per_bohr": 0.015737684816673286,
+      "gfn2_minus_mp2_hessian_rms_hartree_per_bohr2": 0.013428204995260092,
+      "gfn2_minus_mp2_hessian_max_hartree_per_bohr2": 0.1326389794477414
+    },
+    {
+      "id": "phenol",
+      "split": "validation",
+      "atom_count": 13,
+      "gfn2_energy_hartree": -19.953610475211196,
+      "gfn2_iterations": 10,
+      "gfn2_gradient_rms_hartree_per_bohr": 0.002880664905016743,
+      "gfn2_gradient_max_hartree_per_bohr": 0.008277918999277045,
+      "gfn2_minus_mp2_hessian_rms_hartree_per_bohr2": 0.011333965930457606,
+      "gfn2_minus_mp2_hessian_max_hartree_per_bohr2": 0.08991879396001468
+    },
+    {
+      "id": "isobutane",
+      "split": "validation",
+      "atom_count": 14,
+      "gfn2_energy_hartree": -13.667327061772191,
+      "gfn2_iterations": 7,
+      "gfn2_gradient_rms_hartree_per_bohr": 0.0022381592292691184,
+      "gfn2_gradient_max_hartree_per_bohr": 0.004771289059313219,
+      "gfn2_minus_mp2_hessian_rms_hartree_per_bohr2": 0.0070158456471377615,
+      "gfn2_minus_mp2_hessian_max_hartree_per_bohr2": 0.07342835896623989
+    },
+    {
+      "id": "saccharin",
+      "split": "external_validation",
+      "atom_count": 17,
+      "gfn2_energy_hartree": -35.89463534603324,
+      "gfn2_iterations": 14,
+      "gfn2_gradient_rms_hartree_per_bohr": 0.005508353082492955,
+      "gfn2_gradient_max_hartree_per_bohr": 0.017199936182894157,
+      "gfn2_minus_mp2_hessian_rms_hartree_per_bohr2": 0.013001501153943502,
+      "gfn2_minus_mp2_hessian_max_hartree_per_bohr2": 0.24480583184662863
+    },
+    {
+      "id": "naphthalene",
+      "split": "external_validation",
+      "atom_count": 18,
+      "gfn2_energy_hartree": -25.4735332726613,
+      "gfn2_iterations": 7,
+      "gfn2_gradient_rms_hartree_per_bohr": 0.0029286490086289515,
+      "gfn2_gradient_max_hartree_per_bohr": 0.006477775151458927,
+      "gfn2_minus_mp2_hessian_rms_hartree_per_bohr2": 0.009370979125561323,
+      "gfn2_minus_mp2_hessian_max_hartree_per_bohr2": 0.09034294521319686
+    }
+  ]
+}

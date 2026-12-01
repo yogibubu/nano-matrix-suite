@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.ch3sh_ram36_parameters.v1",
+  "type": "object",
+  "required": ["schema", "source", "doi", "units", "LOCK_model", "parameters", "acceptance", "passed"],
+  "properties": {
+    "schema": {"const": "matrix.lock.ch3sh_ram36_parameters.v1"},
+    "source": {"type": "string"},
+    "doi": {"type": "string"},
+    "units": {"type": "object", "additionalProperties": {"type": "string"}},
+    "LOCK_model": {"type": "object"},
+    "parameters": {"type": "array", "minItems": 1},
+    "acceptance": {"type": "object", "additionalProperties": {"type": "boolean"}},
+    "passed": {"type": "boolean"}
+  }
+}

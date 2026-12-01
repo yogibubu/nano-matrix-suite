@@ -1,0 +1,776 @@
+{
+  "sources": [
+    "refs/reference-sources/main",
+    "refs/reference-sources/lock"
+  ],
+  "conflicting_files": 43,
+  "review_scope": "Functional recovery and selected numerical regression. Not a universal molecular/hardware qualification.",
+  "decisions": [
+    {
+      "path": "benchmarks/pdvci/molecular/h2o2_fixed_internal_6d.py",
+      "conflict_hunks": 1,
+      "status": "reviewed-for-function-recovery",
+      "source_blobs": {
+        "main": "64db22e83894503753fe0010959e17827926ef95",
+        "lock": "17acac620e5ddf01106374fe622b1fe53d0e1a7d"
+      },
+      "resolved_sha256": "2f1365779c3595f2c31a7921dbe782818efecb5419f0cb9822911c3e8299ccb3",
+      "classification": "benchmark-owner-and-cleanup",
+      "decision": "Preserve LOCK benchmark evolution and canonical SMITH imports; remove unused imports/locals only. The historical VSCF helper forwards to the canonical GF solver and preserves its tuple contract.",
+      "regression_files": [
+        "tests/test_reference_feature_recovery.py",
+        "tests/test_matrix_pdvci.py",
+        "tests/test_matrix_lock_vscf_tensors.py"
+      ],
+      "scientific_release_qualification": false
+    },
+    {
+      "path": "benchmarks/pdvci/molecular/h2o2_oo_vpt2.py",
+      "conflict_hunks": 1,
+      "status": "reviewed-for-function-recovery",
+      "source_blobs": {
+        "main": "1f3aabeb8311fc6bdc29a8bd91b73b91221a4453",
+        "lock": "1584d0bd452aa02d7dccbd0a7a17e7890049cfc2"
+      },
+      "resolved_sha256": "7fbc4f25e5b5380a18f530f2489c66a812b3b28589a192a6b600f6067e60ee3c",
+      "classification": "benchmark-owner-and-cleanup",
+      "decision": "Preserve LOCK benchmark evolution and canonical SMITH imports; remove unused imports/locals only. The historical VSCF helper forwards to the canonical GF solver and preserves its tuple contract.",
+      "regression_files": [
+        "tests/test_reference_feature_recovery.py",
+        "tests/test_matrix_pdvci.py",
+        "tests/test_matrix_lock_vscf_tensors.py"
+      ],
+      "scientific_release_qualification": false
+    },
+    {
+      "path": "benchmarks/pdvci/molecular/malonaldehyde/analyze_acquired_transverse_2d.py",
+      "conflict_hunks": 1,
+      "status": "reviewed-for-function-recovery",
+      "source_blobs": {
+        "main": "4f80b3b986c2dd012ec285b3352974bc996a8510",
+        "lock": "2bb6909f29ae2b3566fe44deb5417c65ea214034"
+      },
+      "resolved_sha256": "44d9d72899bbc1481f9c19e78eb7c5742069c38f412649e6113f5bac3d5d8c25",
+      "classification": "benchmark-owner-and-cleanup",
+      "decision": "Preserve LOCK benchmark evolution and canonical SMITH imports; remove unused imports/locals only. The historical VSCF helper forwards to the canonical GF solver and preserves its tuple contract.",
+      "regression_files": [
+        "tests/test_reference_feature_recovery.py",
+        "tests/test_matrix_pdvci.py",
+        "tests/test_matrix_lock_vscf_tensors.py"
+      ],
+      "scientific_release_qualification": false
+    },
+    {
+      "path": "benchmarks/pdvci/molecular/malonaldehyde/analyze_transverse_bath.py",
+      "conflict_hunks": 1,
+      "status": "reviewed-for-function-recovery",
+      "source_blobs": {
+        "main": "f719769a878ac370545312857fc68554fcba61cd",
+        "lock": "2479c2c0fb318dbf0bbacf8e4e96963382f02a56"
+      },
+      "resolved_sha256": "ec337fa7db71cb3b4bf4e54564aadb281af191fa9fd6b6de7acc10dff253094a",
+      "classification": "benchmark-owner-and-cleanup",
+      "decision": "Preserve LOCK benchmark evolution and canonical SMITH imports; remove unused imports/locals only. The historical VSCF helper forwards to the canonical GF solver and preserves its tuple contract.",
+      "regression_files": [
+        "tests/test_reference_feature_recovery.py",
+        "tests/test_matrix_pdvci.py",
+        "tests/test_matrix_lock_vscf_tensors.py"
+      ],
+      "scientific_release_qualification": false
+    },
+    {
+      "path": "benchmarks/pdvci/molecular/malonaldehyde/dvr_2d.py",
+      "conflict_hunks": 1,
+      "status": "reviewed-for-function-recovery",
+      "source_blobs": {
+        "main": "7c3572652d52f3c6722f7aa5d6143933292c0746",
+        "lock": "c44912e2159f917101c213f0dee2f84fdd1c8a60"
+      },
+      "resolved_sha256": "d33a4d3f0e30da5b43c5fdf5b34cee1b19cf957294a690cf22e90ea734eeb722",
+      "classification": "benchmark-owner-and-cleanup",
+      "decision": "Preserve LOCK benchmark evolution and canonical SMITH imports; remove unused imports/locals only. The historical VSCF helper forwards to the canonical GF solver and preserves its tuple contract.",
+      "regression_files": [
+        "tests/test_reference_feature_recovery.py",
+        "tests/test_matrix_pdvci.py",
+        "tests/test_matrix_lock_vscf_tensors.py"
+      ],
+      "scientific_release_qualification": false
+    },
+    {
+      "path": "benchmarks/pdvci/molecular/malonaldehyde/explicit_transverse_2d.py",
+      "conflict_hunks": 1,
+      "status": "reviewed-for-function-recovery",
+      "source_blobs": {
+        "main": "b3c53bf4c8a707f5cfdcd593fcbb94cdd6a0d740",
+        "lock": "b66665481fa24bfaa7d06b14192cdbe146d6aec8"
+      },
+      "resolved_sha256": "ef0dbdf217e9b7ce0f907903ebe9e5211702c8f7bc272c21353ceb99a8759849",
+      "classification": "benchmark-owner-and-cleanup",
+      "decision": "Preserve LOCK benchmark evolution and canonical SMITH imports; remove unused imports/locals only. The historical VSCF helper forwards to the canonical GF solver and preserves its tuple contract.",
+      "regression_files": [
+        "tests/test_reference_feature_recovery.py",
+        "tests/test_matrix_pdvci.py",
+        "tests/test_matrix_lock_vscf_tensors.py"
+      ],
+      "scientific_release_qualification": false
+    },
+    {
+      "path": "benchmarks/pdvci/molecular/malonaldehyde/hybrid_lam_sam.py",
+      "conflict_hunks": 2,
+      "status": "reviewed-for-function-recovery",
+      "source_blobs": {
+        "main": "bc10614aeba4ff214028b30d6c86241cb379a452",
+        "lock": "aeccfd9609291b7b98fdd261bdc400b445b6897d"
+      },
+      "resolved_sha256": "96094426a3de5a01f90d8851a7651a1e0ed415bc090424eb1afc39c423e002c3",
+      "classification": "benchmark-owner-and-cleanup",
+      "decision": "Preserve LOCK benchmark evolution and canonical SMITH imports; remove unused imports/locals only. The historical VSCF helper forwards to the canonical GF solver and preserves its tuple contract.",
+      "regression_files": [
+        "tests/test_reference_feature_recovery.py",
+        "tests/test_matrix_pdvci.py",
+        "tests/test_matrix_lock_vscf_tensors.py"
+      ],
+      "scientific_release_qualification": false
+    },
+    {
+      "path": "benchmarks/pdvci/molecular/malonaldehyde/prepare_path_refinement.py",
+      "conflict_hunks": 1,
+      "status": "reviewed-for-function-recovery",
+      "source_blobs": {
+        "main": "55343f779f211e024edb5c57b82e523a89a805bf",
+        "lock": "211e9cb4a83b4826912d27d13100c09df28b56ec"
+      },
+      "resolved_sha256": "7f1c45f745ea702fed58c662859d5f72981cbb5b67281cb5486f664cc6c4a3d5",
+      "classification": "benchmark-owner-and-cleanup",
+      "decision": "Preserve LOCK benchmark evolution and canonical SMITH imports; remove unused imports/locals only. The historical VSCF helper forwards to the canonical GF solver and preserves its tuple contract.",
+      "regression_files": [
+        "tests/test_reference_feature_recovery.py",
+        "tests/test_matrix_pdvci.py",
+        "tests/test_matrix_lock_vscf_tensors.py"
+      ],
+      "scientific_release_qualification": false
+    },
+    {
+      "path": "benchmarks/pdvci/molecular/malonaldehyde/run_transverse_surface_oracle.py",
+      "conflict_hunks": 1,
+      "status": "reviewed-for-function-recovery",
+      "source_blobs": {
+        "main": "e7c53219bf4787bf46166c333513c6c586200dd0",
+        "lock": "3e19b528df012244b03c44a9397d877815d1d09f"
+      },
+      "resolved_sha256": "55b45581a1d497fc58a66ca602e4a0ae3bc9ee87666a2d81448cbd90105d64b2",
+      "classification": "benchmark-owner-and-cleanup",
+      "decision": "Preserve LOCK benchmark evolution and canonical SMITH imports; remove unused imports/locals only. The historical VSCF helper forwards to the canonical GF solver and preserves its tuple contract.",
+      "regression_files": [
+        "tests/test_reference_feature_recovery.py",
+        "tests/test_matrix_pdvci.py",
+        "tests/test_matrix_lock_vscf_tensors.py"
+      ],
+      "scientific_release_qualification": false
+    },
+    {
+      "path": "benchmarks/pdvci/molecular/malonaldehyde/six_mode_multichannel_2d.py",
+      "conflict_hunks": 1,
+      "status": "reviewed-for-function-recovery",
+      "source_blobs": {
+        "main": "f5d0a34d966b85d9ecfe07c4c2418a05ea56916e",
+        "lock": "349a94a99304c1658fd3fc014f166aa17ccc063a"
+      },
+      "resolved_sha256": "3b9043c1cbcb496fee7edc6101c29a13333dd283bf4c423c76927a51cc074f45",
+      "classification": "benchmark-owner-and-cleanup",
+      "decision": "Preserve LOCK benchmark evolution and canonical SMITH imports; remove unused imports/locals only. The historical VSCF helper forwards to the canonical GF solver and preserves its tuple contract.",
+      "regression_files": [
+        "tests/test_reference_feature_recovery.py",
+        "tests/test_matrix_pdvci.py",
+        "tests/test_matrix_lock_vscf_tensors.py"
+      ],
+      "scientific_release_qualification": false
+    },
+    {
+      "path": "benchmarks/pdvci/molecular/malonaldehyde/six_mode_pair_surface.py",
+      "conflict_hunks": 8,
+      "status": "reviewed-for-function-recovery",
+      "source_blobs": {
+        "main": "b1d08f1d330ee3e4591a8ad95301f0ff5d2b5548",
+        "lock": "939a6981c59692374fd2237d32b1378abb61cffa"
+      },
+      "resolved_sha256": "36bcff2a4919b516fde0d0c30c438c6c2add1cf02700a9ccc2e1a9889bfa5383",
+      "classification": "benchmark-owner-and-cleanup",
+      "decision": "Preserve LOCK benchmark evolution and canonical SMITH imports; remove unused imports/locals only. The historical VSCF helper forwards to the canonical GF solver and preserves its tuple contract.",
+      "regression_files": [
+        "tests/test_reference_feature_recovery.py",
+        "tests/test_matrix_pdvci.py",
+        "tests/test_matrix_lock_vscf_tensors.py"
+      ],
+      "scientific_release_qualification": false
+    },
+    {
+      "path": "docs/architecture/ADR-0010-ROTATIONAL-SPECTROSCOPY-WMSROT.md",
+      "conflict_hunks": 2,
+      "status": "reviewed-for-function-recovery",
+      "source_blobs": {
+        "main": "3008bc4a53f45afec261ee7eaa89be7268a307d9",
+        "lock": "333e011aa6646cc32f7d7c8d5db93bf744b38d78"
+      },
+      "resolved_sha256": "8ef4b28a67f0e7c5316f50052e864efb6e7adf70ebe07258f85c8896c56aa4c0",
+      "classification": "architecture",
+      "decision": "Retain the expanded LOCK native-engine architecture; compatibility names route to the same scientific owners. Historical reference-engine loading remains explicit.",
+      "regression_files": [
+        "tests/test_reference_feature_recovery.py"
+      ],
+      "scientific_release_qualification": false
+    },
+    {
+      "path": "docs/architecture/ADR-0035-LOCK-ROVIBRATIONAL-ENGINE.md",
+      "conflict_hunks": 4,
+      "status": "reviewed-for-function-recovery",
+      "source_blobs": {
+        "main": "b97b8f91e1c313334d0c282e562689b1592292a5",
+        "lock": "d1c43e1572d02e53bf1bb62d269fcce71225dca1"
+      },
+      "resolved_sha256": "11a3df453706059bd159a106b6a8447c7339416c98a30e226047842e24e22f67",
+      "classification": "architecture",
+      "decision": "Retain the expanded LOCK native-engine architecture; compatibility names route to the same scientific owners. Historical reference-engine loading remains explicit.",
+      "regression_files": [
+        "tests/test_reference_feature_recovery.py"
+      ],
+      "scientific_release_qualification": false
+    },
+    {
+      "path": "docs/architecture/LOCK_IMPLEMENTATION_PROJECT.md",
+      "conflict_hunks": 7,
+      "status": "reviewed-for-function-recovery",
+      "source_blobs": {
+        "main": "1f72042f82818da8eb51dc2207406f76740750e8",
+        "lock": "54e191d88a53b2adf5209c22e5a4a96e41573cd7"
+      },
+      "resolved_sha256": "7a4b6716a29bea6197e0ce26e81134906b9e983b1c0aa930f1b0ab8b09a9271e",
+      "classification": "architecture",
+      "decision": "Retain the expanded LOCK native-engine architecture; compatibility names route to the same scientific owners. Historical reference-engine loading remains explicit.",
+      "regression_files": [
+        "tests/test_reference_feature_recovery.py"
+      ],
+      "scientific_release_qualification": false
+    },
+    {
+      "path": "docs/reports/architect_glycine_spectral_candidate_20261015.json",
+      "conflict_hunks": 2618,
+      "status": "reviewed-for-function-recovery",
+      "source_blobs": {
+        "main": "348b16be7c8db90fd3043d940eba7a5f22dabf7d",
+        "lock": "139e8d880a50878640f6d796bcf37ce2e324db2b"
+      },
+      "resolved_sha256": "c45833f3911c39c5226512d4c76328f9fdd79702a94d936c12966894c7bf6238",
+      "classification": "independent-experimental-evidence",
+      "decision": "Keep the LOCK report at the original path and preserve both complete source reports separately. Results from different runs are not combined into a fictitious common experiment.",
+      "snapshots": {
+        "main": {
+          "path": "docs/audit/reference/source-reports/main/architect_glycine_spectral_candidate_20261015.json",
+          "sha256": "921629698c05d9ef495685e2a6607c6f3c1ffebe1904b57c5bdc7ef874fd680f"
+        },
+        "lock": {
+          "path": "docs/audit/reference/source-reports/lock/architect_glycine_spectral_candidate_20261015.json",
+          "sha256": "c45833f3911c39c5226512d4c76328f9fdd79702a94d936c12966894c7bf6238"
+        }
+      },
+      "regression_files": [
+        "tests/test_reference_feature_recovery.py"
+      ],
+      "scientific_release_qualification": false
+    },
+    {
+      "path": "docs/reports/lock_zenodo_intensity_validation_20261015.json",
+      "conflict_hunks": 17,
+      "status": "reviewed-for-function-recovery",
+      "source_blobs": {
+        "main": "e71bcf79b7b29adeec74ad9a2eaa2cf3891f5bc8",
+        "lock": "aef1dc78c4807ba0ae8c7e073044dd66c30f287f"
+      },
+      "resolved_sha256": "fbef469149fe2e7a4f454cfc2dede9f44ab6849ef1e0023f90c1fda52ef7444c",
+      "classification": "independent-experimental-evidence",
+      "decision": "Keep the LOCK report at the original path and preserve both complete source reports separately. Results from different runs are not combined into a fictitious common experiment.",
+      "snapshots": {
+        "main": {
+          "path": "docs/audit/reference/source-reports/main/lock_zenodo_intensity_validation_20261015.json",
+          "sha256": "962dac095a902556de9a624d75c3ac261de63767ae0d13087c758a4b0ad021ca"
+        },
+        "lock": {
+          "path": "docs/audit/reference/source-reports/lock/lock_zenodo_intensity_validation_20261015.json",
+          "sha256": "fbef469149fe2e7a4f454cfc2dede9f44ab6849ef1e0023f90c1fda52ef7444c"
+        }
+      },
+      "regression_files": [
+        "tests/test_reference_feature_recovery.py"
+      ],
+      "scientific_release_qualification": false
+    },
+    {
+      "path": "packages/matrix-architect/src/matrix_architect/__init__.py",
+      "conflict_hunks": 1,
+      "status": "reviewed-for-function-recovery",
+      "source_blobs": {
+        "main": "797d1067a62b431333c938dbb8ce14aa41ef2288",
+        "lock": "aca8d209f53fa19168cf9d363e7a33dd152804c4"
+      },
+      "resolved_sha256": "9e80ebef2c7eb9f6105d199ee21cb84fafb10f68b32da356f1ec3e097199c5e9",
+      "classification": "public-interface-union",
+      "decision": "Preserve expanded LOCK implementation and restore all declared main public exports, CLI aliases/options and GUI compatibility paths. Full source API union resolves through canonical owners.",
+      "regression_files": [
+        "tests/test_reference_feature_recovery.py"
+      ],
+      "scientific_release_qualification": false
+    },
+    {
+      "path": "packages/matrix-cli/src/matrix_cli/commands/spectroscopy.py",
+      "conflict_hunks": 14,
+      "status": "reviewed-for-function-recovery",
+      "source_blobs": {
+        "main": "c30d40f933cf000bf7c4a2aa6c6c5301d0fc737f",
+        "lock": "089f5f256a1043bb724268b9bf30ff9939565813"
+      },
+      "resolved_sha256": "a768c3c86993d0097c23a148dd9a04533490cc1dde5d99a1251b49b777216630",
+      "classification": "public-interface-union",
+      "decision": "Preserve expanded LOCK implementation and restore all declared main public exports, CLI aliases/options and GUI compatibility paths. Full source API union resolves through canonical owners.",
+      "regression_files": [
+        "tests/test_reference_feature_recovery.py"
+      ],
+      "scientific_release_qualification": false
+    },
+    {
+      "path": "packages/matrix-cli/src/matrix_cli/parsers/spectroscopy.py",
+      "conflict_hunks": 3,
+      "status": "reviewed-for-function-recovery",
+      "source_blobs": {
+        "main": "f3ab68445eafc6ce0f98223389e3df97b64e28b7",
+        "lock": "006ec22a6d2e7858f0c3661f8ae594c89c7eb152"
+      },
+      "resolved_sha256": "66f2051f1c26be2ead868280aa86ffd6fa70ee9455cdef06b4282b01f35e1dd5",
+      "classification": "public-interface-union",
+      "decision": "Preserve expanded LOCK implementation and restore all declared main public exports, CLI aliases/options and GUI compatibility paths. Full source API union resolves through canonical owners.",
+      "regression_files": [
+        "tests/test_reference_feature_recovery.py"
+      ],
+      "scientific_release_qualification": false
+    },
+    {
+      "path": "packages/matrix-core/src/matrix_core/protocol_library.py",
+      "conflict_hunks": 1,
+      "status": "reviewed-for-function-recovery",
+      "source_blobs": {
+        "main": "07006314328b0448cc968da3afdd109b744bb969",
+        "lock": "6acf3fcab96af146f20c5a6a904c5fe9d8fe2aca"
+      },
+      "resolved_sha256": "6a991d700b0daade52538d360aa5bbffab6f34106541372b5b21d5670ce67181",
+      "classification": "protocol-library-union",
+      "decision": "Use the single frozen v17 atlas and catalog: 76 manifests, 74 fully bound routes. Preserve historical library fingerprints from both sources and verify owners/callables, hashes, schemas and dependency consistency.",
+      "regression_files": [
+        "tests/test_reference_feature_recovery.py",
+        "tests/test_keymaker_protocol_library.py",
+        "tests/test_keymaker_library_contract.py"
+      ],
+      "scientific_release_qualification": false
+    },
+    {
+      "path": "packages/matrix-dvr/src/matrix_dvr/__init__.py",
+      "conflict_hunks": 4,
+      "status": "reviewed-for-function-recovery",
+      "source_blobs": {
+        "main": "cc51542aa0581c0d833d035ffcf0250a4720ed92",
+        "lock": "5c29c9c50b60c2bfe77603e6a146fe14eebf5e9a"
+      },
+      "resolved_sha256": "f216527e2a6299d42bc4ddcd690f41bd34be4ab1e66b4d0bf922e6fe20618731",
+      "classification": "public-interface-union",
+      "decision": "Preserve expanded LOCK implementation and restore all declared main public exports, CLI aliases/options and GUI compatibility paths. Full source API union resolves through canonical owners.",
+      "regression_files": [
+        "tests/test_reference_feature_recovery.py"
+      ],
+      "scientific_release_qualification": false
+    },
+    {
+      "path": "packages/matrix-dvr/src/matrix_dvr/lam_metric.py",
+      "conflict_hunks": 11,
+      "status": "reviewed-for-function-recovery",
+      "source_blobs": {
+        "main": "b879451c254a8c624381885eea6281ccbc330dc6",
+        "lock": "0ab96e0e85e800d0c418b3f7cbae798d5f119661"
+      },
+      "resolved_sha256": "f190aba1941868982a02ed817c72771300a2550d59d554498bf908bcf69ceca8",
+      "classification": "scientific-owner-extension",
+      "decision": "Keep differentiation in the centered input embedding and transport the discretized operator to the aligned frame; preserve added PI/isotope actions. Verify batched metric against atomwise contractions.",
+      "regression_files": [
+        "tests/test_reference_feature_recovery.py",
+        "tests/test_reference_merge_numerics.py",
+        "tests/test_matrix_lock.py",
+        "tests/test_matrix_lock_two_top_transport.py",
+        "tests/test_matrix_oracle_pi_lock.py",
+        "tests/test_matrix_lock_degenerate_manifold.py"
+      ],
+      "scientific_release_qualification": false
+    },
+    {
+      "path": "packages/matrix-dvr/src/matrix_dvr/rovib_diagnostics.py",
+      "conflict_hunks": 4,
+      "status": "reviewed-for-function-recovery",
+      "source_blobs": {
+        "main": "d6f4c418a69fdc5c9796a611ac5af14ec619ffcf",
+        "lock": "8213b0ec41e946010d123f1dbec772e04f10aec7"
+      },
+      "resolved_sha256": "c8090da0b5e176fb19b16829c7430c03364bea7e3a1cb3f8cb35b601fb236665",
+      "classification": "canonical-owner-and-compatibility",
+      "decision": "Retain canonical ESALC/LOCK workflows and restore historical SONIC/WMS public names as forwarding aliases. Explicit compatibility writers remain available without duplicating solvers.",
+      "regression_files": [
+        "tests/test_reference_feature_recovery.py",
+        "tests/test_matrix_lock.py",
+        "tests/test_matrix_dvr.py"
+      ],
+      "scientific_release_qualification": false
+    },
+    {
+      "path": "packages/matrix-dvr/src/matrix_dvr/sonic_scan.py",
+      "conflict_hunks": 5,
+      "status": "reviewed-for-function-recovery",
+      "source_blobs": {
+        "main": "16c8a3eb8757cf8b602424ebfbbee658ed506b38",
+        "lock": "810289bcb9d4b33a3106122df3363a919adfd285"
+      },
+      "resolved_sha256": "35f2fb8f62c2d19e3c6e97f524c0393d2816c086057de6e1105d01e375ada2d0",
+      "classification": "canonical-owner-and-compatibility",
+      "decision": "Retain canonical ESALC/LOCK workflows and restore historical SONIC/WMS public names as forwarding aliases. Explicit compatibility writers remain available without duplicating solvers.",
+      "regression_files": [
+        "tests/test_reference_feature_recovery.py",
+        "tests/test_matrix_lock.py",
+        "tests/test_matrix_dvr.py"
+      ],
+      "scientific_release_qualification": false
+    },
+    {
+      "path": "packages/matrix-geomlearn/pyproject.toml",
+      "conflict_hunks": 1,
+      "status": "reviewed-for-function-recovery",
+      "source_blobs": {
+        "main": "b44d121fa67a42c25eae0fe67fa778ecc6e35cfe",
+        "lock": "216fb010b9e4166b9b05b3265f6a5dc2d2f911a5"
+      },
+      "resolved_sha256": "77636f168f6c559016bd0396f588e7bc02aab728254dd27da28747becc71f369",
+      "classification": "distribution",
+      "decision": "Restore distributed model weights and manifests, retaining research-package classification.",
+      "regression_files": [
+        "tests/test_reference_feature_recovery.py"
+      ],
+      "scientific_release_qualification": false
+    },
+    {
+      "path": "packages/matrix-gfn2/README.md",
+      "conflict_hunks": 1,
+      "status": "reviewed-for-function-recovery",
+      "source_blobs": {
+        "main": "a1a24ae4980b0b376d491a67a912d4452972f164",
+        "lock": "1d25f41e0aea2c71eef2fcc6e0a08a31366cf975"
+      },
+      "resolved_sha256": "9560f60ff56427ebd937e4d7573f59a699b40e7c88b9267a24022f84a7373f0c",
+      "classification": "public-interface-union",
+      "decision": "Preserve expanded LOCK implementation and restore all declared main public exports, CLI aliases/options and GUI compatibility paths. Full source API union resolves through canonical owners.",
+      "regression_files": [
+        "tests/test_reference_feature_recovery.py"
+      ],
+      "scientific_release_qualification": false
+    },
+    {
+      "path": "packages/matrix-gfn2/pyproject.toml",
+      "conflict_hunks": 1,
+      "status": "reviewed-for-function-recovery",
+      "source_blobs": {
+        "main": "dba11e1b3f0eccc4e958b46c5541330a47afd957",
+        "lock": "bdd9f0493e9f2ac85cc091e5cf6844d514a6ee0b"
+      },
+      "resolved_sha256": "952cf2f849e86953f1a916731b4db36a8f44881ef260cc298992a682008b5135",
+      "classification": "distribution",
+      "decision": "Restore optional GPU torch/threadpoolctl dependencies.",
+      "regression_files": [
+        "tests/test_reference_feature_recovery.py"
+      ],
+      "scientific_release_qualification": false
+    },
+    {
+      "path": "packages/matrix-gfn2/src/matrix_gfn2/calculator.py",
+      "conflict_hunks": 4,
+      "status": "reviewed-for-function-recovery",
+      "source_blobs": {
+        "main": "7996b1ff5b0484fb359adc7c06a19b1f0f4adac0",
+        "lock": "1615989afd34a19f500a0c5e696dcf1c280946da"
+      },
+      "resolved_sha256": "a87d6fd1d9d3a0b70942410cec439ee61befc839212cd9b925265f2551ef1dc6",
+      "classification": "scientific-runtime-union",
+      "decision": "Restore main MPS device options, predictor and refinement execution blocks alongside the LOCK SCF policy, host certification and CPU fallback.",
+      "regression_files": [
+        "tests/test_reference_feature_recovery.py",
+        "tests/test_matrix_gfn2_mps.py",
+        "tests/test_matrix_gfn2_refinement_policy.py"
+      ],
+      "scientific_release_qualification": false
+    },
+    {
+      "path": "packages/matrix-gui/src/matrix_gui/registry.py",
+      "conflict_hunks": 1,
+      "status": "reviewed-for-function-recovery",
+      "source_blobs": {
+        "main": "98db572135cab2971b12f60459661b0b6681c4a3",
+        "lock": "0a8dce5b012d33a61a09c517917076b417240ddc"
+      },
+      "resolved_sha256": "c7920031492c2894c671796637bba20eee3059939f484fc697a8d8bc4e7fd341",
+      "classification": "public-interface-union",
+      "decision": "Preserve expanded LOCK implementation and restore all declared main public exports, CLI aliases/options and GUI compatibility paths. Full source API union resolves through canonical owners.",
+      "regression_files": [
+        "tests/test_reference_feature_recovery.py"
+      ],
+      "scientific_release_qualification": false
+    },
+    {
+      "path": "packages/matrix-link/src/matrix_link/matrix_gfn2_backend.py",
+      "conflict_hunks": 4,
+      "status": "reviewed-for-function-recovery",
+      "source_blobs": {
+        "main": "328efa4c34d0a8ba50b3e69c51baf9791295fa18",
+        "lock": "70c53a8692db0c2ed6e289fe8fdd512c0e17bd04"
+      },
+      "resolved_sha256": "92b022dd1de963a9005f29834282953660dfd0491b82af43847c9ee07465cf68",
+      "classification": "scientific-result-union",
+      "decision": "Retain both dipole and analytic Cartesian Hessian, including cache upgrade and independent array copies; append the Hessian field to preserve positional callers.",
+      "regression_files": [
+        "tests/test_reference_feature_recovery.py",
+        "tests/test_link_native_hessian_certification.py"
+      ],
+      "scientific_release_qualification": false
+    },
+    {
+      "path": "packages/matrix-pdvci/src/matrix_pdvci/mcscf.py",
+      "conflict_hunks": 1,
+      "status": "reviewed-for-function-recovery",
+      "source_blobs": {
+        "main": "682248ff0c8635001b71049522cb432a23a67983",
+        "lock": "1fb3fdfe9a591740a453d7cda751e2eb3795b5d2"
+      },
+      "resolved_sha256": "80cca8ec19a8cb5c228aeb36148917f2cb37274aba1df71180e8d2829d992c9a",
+      "classification": "numerical-validation",
+      "decision": "Keep LOCK Hamiltonian validation before variational optimization; invalid nonfinite/non-Hermitian inputs are rejected rather than silently propagated.",
+      "regression_files": [
+        "tests/test_reference_feature_recovery.py",
+        "tests/test_matrix_pdvci.py"
+      ],
+      "scientific_release_qualification": false
+    },
+    {
+      "path": "packages/matrix-rovib/pyproject.toml",
+      "conflict_hunks": 1,
+      "status": "reviewed-for-function-recovery",
+      "source_blobs": {
+        "main": "f483143ec315fcd221beb4f1cddc06a26cfc9c22",
+        "lock": "a9077bbc2788646a3e153201ce4813db9f12d445"
+      },
+      "resolved_sha256": "247a332e272dcabf432ebb86a5691a8b41aaa143516439c6146f8b154116225e",
+      "classification": "distribution",
+      "decision": "Retain LOCK build requirements and optional GF dependency; compiled native extension is available in the reference tree.",
+      "regression_files": [
+        "tests/test_reference_feature_recovery.py"
+      ],
+      "scientific_release_qualification": false
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/__init__.py",
+      "conflict_hunks": 1,
+      "status": "reviewed-for-function-recovery",
+      "source_blobs": {
+        "main": "9c103664da5a2cda3f4935c0d72f683fdf738926",
+        "lock": "d6d296dfae1cf1e1b622c8669d3bddf43f5a5edb"
+      },
+      "resolved_sha256": "aaea5844c5ac1ef2be49d627732f3f8b62d0ba0ed934360dbf2ff32a5a9834ee",
+      "classification": "public-interface-union",
+      "decision": "Preserve expanded LOCK implementation and restore all declared main public exports, CLI aliases/options and GUI compatibility paths. Full source API union resolves through canonical owners.",
+      "regression_files": [
+        "tests/test_reference_feature_recovery.py"
+      ],
+      "scientific_release_qualification": false
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/_lock_native.cpp",
+      "conflict_hunks": 5,
+      "status": "reviewed-for-function-recovery",
+      "source_blobs": {
+        "main": "8725c6fb85ac4ff4e162c08f45a3feab03f5da51",
+        "lock": "511becb4d0074f4e0762e869a7c020e00edcbc1d"
+      },
+      "resolved_sha256": "04f2f5ceb5107d65d10ef3c93cefd3c5cf4d9d8c8c7457c984cee909a3c4995a",
+      "classification": "scientific-owner-extension",
+      "decision": "Keep extended native LOCK implementation; all main native method-table names are retained. Exercise compiled kernels through native, transport, symmetry and contraction regression gates.",
+      "regression_files": [
+        "tests/test_reference_feature_recovery.py",
+        "tests/test_reference_merge_numerics.py",
+        "tests/test_matrix_lock.py",
+        "tests/test_matrix_lock_two_top_transport.py",
+        "tests/test_matrix_oracle_pi_lock.py",
+        "tests/test_matrix_lock_degenerate_manifold.py"
+      ],
+      "scientific_release_qualification": false
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/lam_rotation.py",
+      "conflict_hunks": 77,
+      "status": "reviewed-for-function-recovery",
+      "source_blobs": {
+        "main": "92e1742dfbf224d9fdd8fb4e5460c29f4575849a",
+        "lock": "06fcbf9bd51f7b3b5c24dfdf263f577d7d20ab12"
+      },
+      "resolved_sha256": "b5e4e8a62b7b94303018ac091fe52f0e007adfd0c4a24ab768d750f340fcd6d8",
+      "classification": "scientific-owner-extension",
+      "decision": "Keep extended LOCK kinetic, symmetry, spin and Fourier implementation. Main public function/class names are retained; numerical gates cover PI transport, degeneracy, spin covariance and contraction.",
+      "regression_files": [
+        "tests/test_reference_feature_recovery.py",
+        "tests/test_reference_merge_numerics.py",
+        "tests/test_matrix_lock.py",
+        "tests/test_matrix_lock_two_top_transport.py",
+        "tests/test_matrix_oracle_pi_lock.py",
+        "tests/test_matrix_lock_degenerate_manifold.py"
+      ],
+      "scientific_release_qualification": false
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/native_rotor.py",
+      "conflict_hunks": 10,
+      "status": "reviewed-for-function-recovery",
+      "source_blobs": {
+        "main": "4264476584b688bedc66bfb2027e2e0d70f8b0e8",
+        "lock": "8d28399b6edbb6139686d5c90873760e94bb6a46"
+      },
+      "resolved_sha256": "8f646aabd8a056fdfbb511bfa9da13f7f237f7186a5da64e93f13ca28725856e",
+      "classification": "scientific-owner-extension",
+      "decision": "Keep shared Watson algebra and octic extension; compare zero-octic quartic/sextic matrices and eigenvalues with pinned main for all six representations and A/S reductions.",
+      "regression_files": [
+        "tests/test_reference_feature_recovery.py",
+        "tests/test_reference_merge_numerics.py",
+        "tests/test_matrix_lock.py",
+        "tests/test_matrix_lock_two_top_transport.py",
+        "tests/test_matrix_oracle_pi_lock.py",
+        "tests/test_matrix_lock_degenerate_manifold.py"
+      ],
+      "scientific_release_qualification": false
+    },
+    {
+      "path": "packages/matrix-rovib/src/matrix_rovib/wmsrot.py",
+      "conflict_hunks": 4,
+      "status": "reviewed-for-function-recovery",
+      "source_blobs": {
+        "main": "3c89aca00b485381c43c665859f8358efbf05f6a",
+        "lock": "d4fea309d104fbd29fb709e25c2dc841920242ec"
+      },
+      "resolved_sha256": "3bde4b7243c57b25719f4e5cc87f90363c5ab7dd3fdcc32a224f82ccb44f7915",
+      "classification": "canonical-owner-and-compatibility",
+      "decision": "Retain canonical ESALC/LOCK workflows and restore historical SONIC/WMS public names as forwarding aliases. Explicit compatibility writers remain available without duplicating solvers.",
+      "regression_files": [
+        "tests/test_reference_feature_recovery.py",
+        "tests/test_matrix_lock.py",
+        "tests/test_matrix_dvr.py"
+      ],
+      "scientific_release_qualification": false
+    },
+    {
+      "path": "packages/matrix-trinity/src/matrix_trinity/__init__.py",
+      "conflict_hunks": 2,
+      "status": "reviewed-for-function-recovery",
+      "source_blobs": {
+        "main": "ad1d0686f5fb8750dbd2cbef4ab49e1d3858423f",
+        "lock": "851227a98a8fc9900c48ef01826ddc47b162d027"
+      },
+      "resolved_sha256": "8c33d96ea916ae2a179f37f2317346926de100327cbff8be118a4162ac2b3846",
+      "classification": "public-interface-union",
+      "decision": "Preserve expanded LOCK implementation and restore all declared main public exports, CLI aliases/options and GUI compatibility paths. Full source API union resolves through canonical owners.",
+      "regression_files": [
+        "tests/test_reference_feature_recovery.py"
+      ],
+      "scientific_release_qualification": false
+    },
+    {
+      "path": "tests/test_fast_xtb_regime_recovery.py",
+      "conflict_hunks": 1,
+      "status": "reviewed-for-function-recovery",
+      "source_blobs": {
+        "main": "545ead29345c374846f99a2d3f519df0e58ca3b4",
+        "lock": "d06da36bd32871ef8a4303098ccf41efd607f65a"
+      },
+      "resolved_sha256": "35812eecb90c4d9d98a0ca8bb36ae6e6f0f37e56cc20287d8ae2272bb688124a",
+      "classification": "regressions",
+      "decision": "Keep expanded LOCK regression coverage. All top-level main-branch test functions/classes are still present; new recovery gates exercise formerly lost interfaces.",
+      "regression_files": [
+        "tests/test_reference_feature_recovery.py",
+        "tests/test_fast_xtb_regime_recovery.py"
+      ],
+      "scientific_release_qualification": false
+    },
+    {
+      "path": "tests/test_matrix_gui.py",
+      "conflict_hunks": 1,
+      "status": "reviewed-for-function-recovery",
+      "source_blobs": {
+        "main": "1b6cd7d176c50d1530c0199c843bc8487d9e992d",
+        "lock": "7dd10bbb3c120c497f9ced8a7e9edc48eb67975e"
+      },
+      "resolved_sha256": "ca935a05d84f43a71e7f1f93c8944b09939ff2fdb0f06f29c8530d33dc84f1eb",
+      "classification": "regressions",
+      "decision": "Keep expanded LOCK regression coverage. All top-level main-branch test functions/classes are still present; new recovery gates exercise formerly lost interfaces.",
+      "regression_files": [
+        "tests/test_reference_feature_recovery.py",
+        "tests/test_matrix_gui.py"
+      ],
+      "scientific_release_qualification": false
+    },
+    {
+      "path": "tests/test_matrix_lock.py",
+      "conflict_hunks": 13,
+      "status": "reviewed-for-function-recovery",
+      "source_blobs": {
+        "main": "4a4f65c487e88259c78d5271cb11b1bb28f02672",
+        "lock": "6e1db5482fd74ec8a4ea8e8bc96dbc8cd8531765"
+      },
+      "resolved_sha256": "5936984097423b5460da7d796b432556ba8a48421d1c1ea3ef151d1e1e3ab452",
+      "classification": "regressions",
+      "decision": "Keep expanded LOCK regression coverage. All top-level main-branch test functions/classes are still present; new recovery gates exercise formerly lost interfaces.",
+      "regression_files": [
+        "tests/test_reference_feature_recovery.py",
+        "tests/test_matrix_lock.py"
+      ],
+      "scientific_release_qualification": false
+    },
+    {
+      "path": "tests/test_matrix_pdvci.py",
+      "conflict_hunks": 1,
+      "status": "reviewed-for-function-recovery",
+      "source_blobs": {
+        "main": "dc7cc9e86cecaf145b0c5ea3935910103b2daef6",
+        "lock": "ea750a1439b535145e4b9fe838fbf6006e1a2013"
+      },
+      "resolved_sha256": "7d04cffd6cd1a0b8d2c3df03830531c02f40a2f577af57433f14ff2c04390e06",
+      "classification": "regressions",
+      "decision": "Keep expanded LOCK regression coverage. All top-level main-branch test functions/classes are still present; new recovery gates exercise formerly lost interfaces.",
+      "regression_files": [
+        "tests/test_reference_feature_recovery.py",
+        "tests/test_matrix_pdvci.py"
+      ],
+      "scientific_release_qualification": false
+    },
+    {
+      "path": "tools/validation/validate_lock_zenodo.py",
+      "conflict_hunks": 9,
+      "status": "reviewed-for-function-recovery",
+      "source_blobs": {
+        "main": "91d343c733d2acf63d051b2e9eb09fba8219a196",
+        "lock": "f15c271daf868dc97d3c7964128d1e723338aa92"
+      },
+      "resolved_sha256": "f755b4e2d7410949bcb891e62670558791f6376f5e9755610aaac2cd37b48401",
+      "classification": "qualification-tool",
+      "decision": "Keep independent-reference and native LOCK qualification paths. Preserve both original validation reports as separate evidence; no network download or external campaign is launched by this audit.",
+      "regression_files": [
+        "tests/test_reference_feature_recovery.py"
+      ],
+      "scientific_release_qualification": false
+    }
+  ]
+}

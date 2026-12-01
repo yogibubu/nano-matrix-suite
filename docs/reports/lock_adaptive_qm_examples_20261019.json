@@ -1,0 +1,346 @@
+{
+  "schema": "matrix.lock.adaptive_qm_examples.v1",
+  "date": "2026-10-19",
+  "coupling_selection": {
+    "schema": "matrix.lock.adaptive_nmode_couplings.v1",
+    "qualified": true,
+    "selected_blocks": [
+      "important"
+    ],
+    "omitted_blocks": [
+      "negligible"
+    ],
+    "mandatory_blocks": [],
+    "frequency_budget_MHz": [
+      0.01,
+      0.01,
+      0.01
+    ],
+    "coupled_mode_indices": [
+      0
+    ],
+    "evaluated_models": [
+      {
+        "blocks": [],
+        "maximum_error_ratio": 147829.62312696036,
+        "seconds": 0.005406624870374799,
+        "declared_cost": 0
+      },
+      {
+        "blocks": [
+          "important"
+        ],
+        "maximum_error_ratio": 0.00014831312000751495,
+        "seconds": 0.010387124959379435,
+        "declared_cost": 1.0
+      },
+      {
+        "blocks": [
+          "important",
+          "negligible"
+        ],
+        "maximum_error_ratio": 0.0,
+        "seconds": 0.01544054108671844,
+        "declared_cost": 2.0
+      },
+      {
+        "blocks": [
+          "negligible"
+        ],
+        "maximum_error_ratio": 147829.62297894992,
+        "seconds": 0.005241834092885256,
+        "declared_cost": 1.0
+      }
+    ],
+    "selection_rule": "largest full-reference frequency-error reduction per declared added cost; deterministic name tie break",
+    "maximum_error_ratio": 0.00014831312000751495,
+    "selected_minus_full_MHz": [
+      -9.313225746154785e-10,
+      -1.4612451195716858e-06,
+      -1.4831312000751495e-06
+    ],
+    "evaluation_count": 4,
+    "maximum_evaluations": 64,
+    "history": [
+      {
+        "selected_blocks": [
+          "important"
+        ],
+        "maximum_error_ratio": 0.00014831312000751495,
+        "measured_evaluation_seconds": 0.010387124959379435,
+        "score": 147829.62297864724
+      }
+    ],
+    "full_frequencies_MHz": [
+      229577.67851519422,
+      889422.1690780462,
+      1536910.567174514
+    ],
+    "selected_frequencies_MHz": [
+      229577.67851519329,
+      889422.169076585,
+      1536910.567173031
+    ],
+    "basis_convergence_certified": false,
+    "experimental_data_used_for_selection": false,
+    "scope": "spectral compression of supplied n-mode blocks; no missing-surface or predictive-accuracy claim"
+  },
+  "qm_refinement": {
+    "success": true,
+    "metrics": {
+      "observation_count": 2,
+      "training_count": 2,
+      "validation_count": 0,
+      "free_parameter_count": 2,
+      "rank": 2,
+      "chi_square": 1.3031611003561078e-16,
+      "data_chi_square": 1.3031610165313536e-16,
+      "prior_chi_square": 0.0,
+      "prior_count": 0,
+      "predicate_count": 2,
+      "predicate_chi_square": 8.382475421923732e-24,
+      "data_rank": 1,
+      "augmented_rank": 2,
+      "rms_residual_MHz": 8.072053693241125e-11,
+      "validation_rms_MHz": null,
+      "maximum_absolute_residual_MHz": 8.139977580867708e-11,
+      "hamiltonian_evaluations": 4,
+      "hamiltonian_solves": 4,
+      "jacobian_evaluations": 4,
+      "condition_number_scaled": 3899.4608841442
+    },
+    "variables": [
+      {
+        "name": "p1",
+        "path": "F.scale",
+        "value": 1.0000000000004095,
+        "multiplier": 1.0,
+        "physical_coefficient": 1.0000000000004095,
+        "standard_error": 0.14142136088755478,
+        "prior": null
+      },
+      {
+        "name": "p2",
+        "path": "F.0.0.scale",
+        "value": 1.0000000000004095,
+        "multiplier": 1.0,
+        "physical_coefficient": 1.0000000000004095,
+        "standard_error": 0.14142136088755478,
+        "prior": null
+      }
+    ],
+    "convergence": {
+      "criterion": "bounded_whitened_gauss_newton",
+      "classification": "converged",
+      "converged": true,
+      "joint_tolerance": 1e-06,
+      "line_tolerance_sigma": 1e-06,
+      "joint_correction_norm": 1.1415598656477107e-08,
+      "maximum_data_correction_sigma": 8.150300226546375e-09,
+      "predicted_chi_square_reduction": 1.3031589268576207e-16,
+      "rank": 2,
+      "parameter_count": 2,
+      "data_count": 2,
+      "augmented_row_count": 4,
+      "bounds_applied": false,
+      "linear_solver_success": true,
+      "parameter_step": [
+        -4.14008369932444e-13,
+        -4.140083699324102e-13
+      ],
+      "column_norms": [
+        13786.676624086502,
+        13786.676624086502
+      ],
+      "singular_values_equilibrated": [
+        1.4142135158706441,
+        0.0003626689837102998
+      ],
+      "scope": "local linearized stationarity, not model adequacy or a global minimum",
+      "mode": "statistical",
+      "history": [],
+      "termination": "converged"
+    },
+    "subspaces": {
+      "schema": "matrix.lock.qm_subspace_fit.v1",
+      "experimental_rank": 1,
+      "weak_dimension": 1,
+      "experimental_absolute_singular_floor": 1.0,
+      "experimental_scaled_directions": [
+        [
+          -0.6709133239691263,
+          -0.741535779123771
+        ]
+      ],
+      "weak_scaled_directions": [
+        [
+          0.741535779123771,
+          -0.6709133239691263
+        ]
+      ],
+      "experimental_singular_values": [
+        1951.9279822585215,
+        1.3293541759829647e-13
+      ],
+      "qm_weak_singular_values": [
+        0.49999999999999994
+      ],
+      "physical_transform": [
+        [
+          -0.06709133239691263,
+          0.0741535779123771
+        ],
+        [
+          -0.0741535779123771,
+          -0.06709133239691263
+        ]
+      ],
+      "final_information": {
+        "schema": "matrix.lock.parameter_selection.v1",
+        "parameter_names": [
+          "p1",
+          "p2"
+        ],
+        "parameter_scales": [
+          0.1,
+          0.1
+        ],
+        "experimental": {
+          "rank": 1,
+          "singular_values": [
+            1949.730377960672,
+            1.759671432220939e-14
+          ],
+          "cutoff": 1.9497303779606722e-07,
+          "observable_scaled_directions": [
+            [
+              -0.7071067811865475,
+              -0.7071067811865475
+            ]
+          ],
+          "null_scaled_directions": [
+            [
+              -0.7071067811865475,
+              0.7071067811865475
+            ]
+          ],
+          "observable_projector": [
+            [
+              0.4999999999999999,
+              0.4999999999999999
+            ],
+            [
+              0.4999999999999999,
+              0.4999999999999999
+            ]
+          ],
+          "individual_identifiability": [
+            0.4999999999999999,
+            0.4999999999999999
+          ],
+          "selected_indices": [
+            0
+          ],
+          "conditional_selected_parameters": [
+            "p1"
+          ],
+          "conditional_fixed_parameters": [
+            "p2"
+          ]
+        },
+        "augmented": {
+          "rank": 2,
+          "singular_values": [
+            1949.7304420720998,
+            0.49999999999999994
+          ],
+          "cutoff": 1.9497304420721e-07,
+          "observable_scaled_directions": [
+            [
+              -0.7071067811865475,
+              -0.7071067811865475
+            ],
+            [
+              0.7071067811865475,
+              -0.7071067811865475
+            ]
+          ],
+          "null_scaled_directions": [],
+          "observable_projector": [
+            [
+              0.9999999999999998,
+              -2.2371143170757382e-17
+            ],
+            [
+              -2.2371143170757382e-17,
+              0.9999999999999998
+            ]
+          ],
+          "individual_identifiability": [
+            0.9999999999999998,
+            0.9999999999999998
+          ],
+          "selected_indices": [
+            0,
+            1
+          ],
+          "conditional_selected_parameters": [
+            "p1",
+            "p2"
+          ],
+          "conditional_fixed_parameters": []
+        },
+        "rank_gain_from_predicates": 1,
+        "information_sources": [
+          {
+            "name": "p1",
+            "experimental_score": 0.4999999999999999,
+            "augmented_score": 0.9999999999999998,
+            "status": "predicate-supported"
+          },
+          {
+            "name": "p2",
+            "experimental_score": 0.4999999999999999,
+            "augmented_score": 0.9999999999999998,
+            "status": "predicate-supported"
+          }
+        ],
+        "scope": "local identifiability; representative columns require fixed complementary values; nonlinear refit and independent prediction remain necessary"
+      },
+      "trust_metric": "declared physical scales; orthogonal combination rotation is invariant",
+      "optimizer_kernel": "shared MORPHEUS bounded SVD Levenberg-Marquardt",
+      "all_physical_parameters_refined": true,
+      "objective_changed": false,
+      "physical_bounds_preserved": true,
+      "accepted_linearization_retained": true,
+      "history": [
+        {
+          "iteration": 0,
+          "chi_square": 1187.9329894395498,
+          "observable_step_norm": 0.0,
+          "qm_supported_step_norm": 0.0
+        },
+        {
+          "iteration": 1,
+          "chi_square": 1180.2779653762182,
+          "observable_step_norm": 0.01765669273436596,
+          "qm_supported_step_norm": 0.706224551546449
+        },
+        {
+          "iteration": 2,
+          "chi_square": 0.0005521622096774631,
+          "observable_step_norm": 0.01766657182838114,
+          "qm_supported_step_norm": 6.010960685584062e-07
+        },
+        {
+          "iteration": 3,
+          "chi_square": 1.3031611003561078e-16,
+          "observable_step_norm": 1.2036979641439063e-05,
+          "qm_supported_step_norm": 6.010957796317454e-07
+        }
+      ],
+      "restart_scope": "native accepted-workspace replay; inner LM state is not serialized for this method"
+    }
+  },
+  "scope": "synthetic VSCF coupling and correlated native LAM fixtures; no new experimental accuracy claim"
+}

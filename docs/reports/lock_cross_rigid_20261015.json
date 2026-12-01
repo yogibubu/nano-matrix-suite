@@ -1,0 +1,46 @@
+{
+  "schema": "matrix.lock.cross_rigid.v1",
+  "purpose": "common numerical rigid-rotor limit; generated noise-free lines",
+  "experimental_validation": false,
+  "constants_MHz": {
+    "A": 10000.0,
+    "B": 6000.0,
+    "C": 4000.0
+  },
+  "distortion_and_spin_terms": "all zero",
+  "lock_wms_rot": {
+    "lock_catalog_lines": 42,
+    "wms_rot_catalog_lines": 30,
+    "common_assigned_lines": 12,
+    "maximum_absolute_frequency_difference_MHz": 3.637978807091713e-11,
+    "rms_frequency_difference_MHz": 1.648001722657607e-11
+  },
+  "spfit": {
+    "source": "CALPGM/SPFIT external executable",
+    "executable_sha256": "e1ca2ae26a74f0e930ed125fca99fd7157aed9e0d849d2994b9b46f04cc31a9f",
+    "generated_observations": 30,
+    "initial_constants_MHz": {
+      "A": 9700.0,
+      "B": 6200.0,
+      "C": 3900.0
+    },
+    "fitted_constants_MHz": {
+      "A": 9999.999999989697,
+      "B": 6000.00000001582,
+      "C": 4000.000000022033
+    },
+    "fitted_minus_truth_MHz": {
+      "A": -1.0302755981683731e-08,
+      "B": 1.5819750842638314e-08,
+      "C": 2.2032963897800073e-08
+    },
+    "rms_residual_MHz": 0.0
+  },
+  "acceptance": {
+    "minimum_common_lock_wms_lines": 10,
+    "maximum_lock_wms_difference_MHz": 1e-07,
+    "maximum_spfit_constant_error_MHz": 1e-06,
+    "maximum_spfit_rms_MHz": 1e-06,
+    "passed": true
+  }
+}

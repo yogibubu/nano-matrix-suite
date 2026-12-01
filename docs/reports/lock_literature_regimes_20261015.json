@@ -1,0 +1,122 @@
+{
+  "schema": "matrix.lock.literature_regimes_result.v1",
+  "status": "pass",
+  "fixture": "tests/fixtures/lock/literature_regimes_2026.json",
+  "sources": {
+    "oh": {
+      "citation": "B. J. Drouin, J. Phys. Chem. A 117, 10076-10091 (2013)",
+      "doi": "10.1021/jp400923z"
+    },
+    "ccn": {
+      "citation": "M. D. Allen, K. M. Evenson, D. A. Gillett, and J. M. Brown, J. Mol. Spectrosc. 201, 18-29 (2000)",
+      "doi": "10.1006/jmsp.2000.8075",
+      "open_pdf": "https://tf.nist.gov/general/pdf/1371.pdf"
+    },
+    "ch3co": {
+      "citation": "L. H. Coudert et al., Phys. Rev. Lett. 134, 173001 (2025)",
+      "doi": "10.1103/PhysRevLett.134.173001",
+      "open_preprint": "https://arxiv.org/abs/2504.10144"
+    }
+  },
+  "cases": {
+    "OH_18cm_transition_network": {
+      "status": "pass",
+      "scope": "fit of the four measured JPL 18-cm frequencies as a connected term-value network",
+      "frequency_count": 4,
+      "combination_difference_closure_MHz": 0.0,
+      "rms_residual_MHz": 0.0,
+      "fitted_term_values_MHz": [
+        53.170900000000074,
+        1665.4018,
+        1720.5299
+      ],
+      "data_rank": 3
+    },
+    "OH_global_JPL_catalog": {
+      "status": "pass",
+      "scope": "cross-validated term-value network for the complete JPL OH X2Pi v=0,1,2 catalog",
+      "catalog_line_count": 3153,
+      "state_count": 648,
+      "connected_components": 3,
+      "training": {
+        "count": 2651,
+        "rms_residual_MHz": 4.106706369996507e-05,
+        "maximum_absolute_residual_MHz": 0.0005262717604637146,
+        "coverage_within_1sigma": 1.0,
+        "coverage_within_3sigma": 1.0
+      },
+      "holdout": {
+        "count": 502,
+        "rms_residual_MHz": 7.042289707450898e-05,
+        "maximum_absolute_residual_MHz": 0.000805296003818512,
+        "coverage_within_1sigma": 1.0,
+        "coverage_within_3sigma": 1.0
+      },
+      "catalog_sha256": "1a13b3a57c7fa2e571ccdb6030f6d43e42304568451421da7f992ac452d8ebe2",
+      "catalog_source": "https://spec.jpl.nasa.gov/ftp/pub/catalog/c017001.cat",
+      "catalog_model_reference": "10.1021/jp400923z"
+    },
+    "HO2_JPL_SPFIT_archive_refit": {
+      "status": "pass",
+      "scope": "independent LOCK refit of the complete 34-line Saito subset distributed by the JPL SPFIT/SPCAT archive",
+      "observation_count": 34,
+      "free_parameter_count": 15,
+      "rms_residual_MHz": 0.1410661314090576,
+      "maximum_absolute_residual_MHz": 0.383847091026837,
+      "reduced_chi_square": 3.225089797536216,
+      "outlier_count": 0,
+      "propagated_uncertainty_coverage": {
+        "within_1sigma": 0.5882352941176471,
+        "within_2sigma": 0.9411764705882353,
+        "within_3sigma": 1.0
+      },
+      "reference_engine": "JPL SPFIT/SPCAT archive line file",
+      "source_sha256": "63b5d6e58084c2882676096246d21f9d42a1a499b9f99c8f30decf3422704d7f"
+    },
+    "CCN_Renner_Teller": {
+      "status": "pass",
+      "scope": "published band-origin fit and exact two-state Renner-Teller operator limit",
+      "fitted_band_origin_cm-1": 179.59817599999997,
+      "published_uncertainty_cm-1": 6.7e-05,
+      "renner_operator_scale_cm-1": 133.639,
+      "maximum_two_state_error_MHz": 0.0,
+      "published_spin_orbit_splittings": [
+        {
+          "v2": 0,
+          "K": 1,
+          "A_true": 42.5394,
+          "A_second_order": 40.682,
+          "A_effective_experimental": 40.3799,
+          "second_order_error_cm-1": 0.3021000000000029
+        },
+        {
+          "v2": 1,
+          "K": 2,
+          "A_true": 42.1034,
+          "A_second_order": 36.5884,
+          "A_effective_experimental": 35.9977,
+          "second_order_error_cm-1": 0.5906999999999982
+        }
+      ],
+      "maximum_second_order_error_cm-1": 0.5906999999999982
+    },
+    "CH3CO_spin_torsion_DVR": {
+      "status": "pass",
+      "scope": "DVR realization of the published reduced torsion-spin Hamiltonian, Eq. (13)",
+      "grid_points": 90,
+      "maximum_DVR_vs_Fourier_error_MHz": 1.73225998878479e-07,
+      "lowest_level_spin_splitting_MHz_by_k": {
+        "0": 6.635673344135284e-08,
+        "1": -211.9009043155238,
+        "2": -2.576248421566561
+      },
+      "k_zero_vanishing_error_MHz": 6.635673344135284e-08,
+      "published_ez_theory_vs_fit_relative_difference": 0.022423945044160964,
+      "published_millimeter_rms_improvement_factor": 6.485714285714286,
+      "production_coupled_maximum_shift_MHz": 17.4836468975991,
+      "production_maximum_hermiticity_error_MHz": 1.1425385788607957e-12,
+      "production_entry_point": "matrix lock coupled"
+    }
+  },
+  "scope_note": "OH is a direct measured-frequency fit. CCN qualifies the published band origin and Renner operator scale. CH3CO qualifies the published reduced torsion-spin operator; the full 371-line PRL refit requires redistribution of the authors' assigned line list."
+}

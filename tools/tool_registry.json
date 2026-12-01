@@ -1,0 +1,2784 @@
+{
+  "schema": "matrix.tool-registry.v2",
+  "canonical_root": "tools",
+  "families": {
+    "analysis": "read-only analysis and post-processing",
+    "audit": "repository, compatibility, host and backend audits",
+    "benchmarks": "bounded performance and frozen workflow measurements",
+    "build": "deterministic datasets, manifests and release artifacts",
+    "campaigns": "explicitly orchestrated local or remote campaigns",
+    "examples": "small instructional examples",
+    "link_sentinel_v1": "frozen LINK/Sentinel compatibility kit",
+    "maintenance": "bootstrap, cleanup and synchronization utilities",
+    "qualification": "scientific qualification workflows",
+    "release": "release gates and installation verification",
+    "standalone": "standalone package tooling",
+    "validation": "LOCK and scientific validation workflows",
+    "zaff": "ZAFF acquisition, fitting and analysis",
+    "launchers": "source-tree and backend launchers",
+    "scripts": "scripts awaiting lifecycle review"
+  },
+  "root_python": [
+    "__init__.py",
+    "_sparks_cli.py",
+    "analyze_h2co_ir.py",
+    "audit_sparks_dyson_stencil.py",
+    "audit_trinity_lock.py",
+    "benchmark_full_metric_h2co.py",
+    "benchmark_sparks_amplitudes.py",
+    "benchmark_tiresia_sigma.py",
+    "build_tiresia_gnu.py",
+    "calculate_normal_polyad_hw.py",
+    "check_sparks_continuum_overlap.py",
+    "compare_sparks_nuclear_models.py",
+    "compare_sparks_orbital_sources.py",
+    "compare_sparks_saved_stencils.py",
+    "compute_sparks_normal_derivatives.py",
+    "evaluate_sparks_variational_window.py",
+    "export_gaussian_ept_batch.py",
+    "export_saved_ept_dyson.py",
+    "extract_vector_plot_points.py",
+    "fit_gvpt2_rates.py",
+    "full_metric_benchmark_common.py",
+    "h2co_published_dipole.py",
+    "link_optimizer_benchmark.py",
+    "matrix_run.py",
+    "normalise_polyad_hw.py",
+    "plot_sparks_energy_observables.py",
+    "plot_sparks_nuclear_comparison.py",
+    "prepare_gaussian_spectrum.py",
+    "prepare_sparks_composite_reference.py",
+    "prepare_sparks_normal_derivatives.py",
+    "qualify_collective_contact.py",
+    "qualify_hdc_pair_composition.py",
+    "qualify_sparks_checkpoint_response.py",
+    "qualify_sparks_composite_polyads.py",
+    "qualify_sparks_continuum.py",
+    "qualify_sparks_dyson_continuum.py",
+    "qualify_sparks_molecular.py",
+    "qualify_sparks_multicentre.py",
+    "qualify_sparks_nuclear_progression.py",
+    "qualify_sparks_resolvent.py",
+    "qualify_sparks_sparse_assembly.py",
+    "qualify_sparks_tiresia_assembly.py",
+    "qualify_sparks_vibronic_bridge.py",
+    "qualify_tiresia_layout.py",
+    "run_frozen_gaussian_batch.py",
+    "solve_quartic_variational.py",
+    "tiresia_angular_cache.py",
+    "tiresia_gto_batch.py",
+    "tiresia_hartree_batch.py",
+    "validate_adaptive_full_metric_hdo.py",
+    "validate_full_metric_h2co_ir.py",
+    "verify_collective_residue_constraints.py",
+    "verify_hdc_collective_transport.py",
+    "verify_hdc_inverse_arrowhead.py",
+    "verify_hdc_projector_continuity.py",
+    "verify_operator_closure_compatibility.py"
+  ],
+  "compatibility_entrypoints": {
+    "scripts/link_optimizer_benchmark.py": "tools/benchmarks/link_optimizer_benchmark.py",
+    "tools/campaigns/run_corrected_lite_model_retries.py": "tools/campaigns/run_model_retries.py",
+    "tools/campaigns/run_fundamental_model_retries.py": "tools/campaigns/run_model_retries.py",
+    "tools/campaigns/oracle_run.py": "tools/matrix_run.py",
+    "tools/maintenance/clean_matrix_artifacts.sh": "tools/maintenance/clean_matrix_generated.py"
+  },
+  "historical_entrypoints": [
+    "tools/campaigns/resume_missing_original_five.py",
+    "tools/campaigns/retry_h2o2_l2_lite_db_after_l2fpa.py",
+    "tools/campaigns/run_canonical_f12_after_internal_recovery.py",
+    "tools/campaigns/run_ch3cl_pl2f12_v3_after_queue.py",
+    "tools/campaigns/run_ch3cl_pl2f12_v3_rehessian.py",
+    "tools/campaigns/run_ch3f_pl2f12_v3_retry.py",
+    "tools/campaigns/run_h2o_lite_four.py",
+    "tools/campaigns/run_l2_lite_db_addition.py",
+    "tools/campaigns/run_l2_pl2_fl2_benchmark.py",
+    "tools/campaigns/run_l2fpa_lite_addition.py",
+    "tools/campaigns/run_ocs_clcn_pl2f12_v3_after_ch3f.py",
+    "tools/campaigns/run_pl2f12_deterministic_retries.py"
+  ],
+  "development_scopes": {
+    "sparks": [
+      "scripts/*sparks*.py",
+      "scripts/*tiresia*.py",
+      "scripts/build_gdv_dyson_export.py",
+      "scripts/export_gaussian_ept_batch.py",
+      "scripts/export_saved_ept_dyson.py",
+      "scripts/inspect_gaussian_anharmonic_field.py",
+      "scripts/qualify_apoc_gdv_dyson.py",
+      "scripts/run_frozen_gaussian_batch.py",
+      "tools/build/build_sparks_standalone.py",
+      "tools/standalone/sparks/**"
+    ],
+    "research": [
+      "scripts/qualify_collective_contact.py",
+      "scripts/qualify_hdc_pair_composition.py",
+      "scripts/verify_collective_residue_constraints.py",
+      "scripts/verify_hdc_collective_transport.py",
+      "scripts/verify_hdc_inverse_arrowhead.py",
+      "scripts/verify_hdc_projector_continuity.py",
+      "scripts/verify_operator_closure_compatibility.py",
+      "tools/campaigns/saccharin_beyond_pmm_accurate_batch.py",
+      "tools/campaigns/saccharin_beyond_pmm_certification.py"
+    ]
+  },
+  "policies": {
+    "one_canonical_tool_per_hash": true,
+    "require_module_docstrings": true,
+    "compatibility_wrappers_must_target_canonical_tools": true,
+    "development_scopes_are_not_consolidated": true
+  },
+  "tools": {
+    "scripts/_sparks_cli.py": {
+      "family": "scripts",
+      "status": "development",
+      "purpose": "Find the SPARKS source package for repository and compute-host commands.",
+      "responsibility": "repository/scripts",
+      "scope": "sparks"
+    },
+    "scripts/analyze_h2co_ir.py": {
+      "family": "scripts",
+      "status": "review",
+      "purpose": "Full-candidate molecular lines, retained-state controls and bare H31 test.",
+      "responsibility": "matrix-rovib, matrix-trinity"
+    },
+    "scripts/audit_sparks_dyson_stencil.py": {
+      "family": "scripts",
+      "status": "development",
+      "purpose": "Check a saved normal-coordinate electron-propagator stencil before scattering.",
+      "responsibility": "matrix-apoc, matrix-sparks",
+      "scope": "sparks"
+    },
+    "scripts/benchmark_full_metric_h2co.py": {
+      "family": "scripts",
+      "status": "review",
+      "purpose": "Six-dimensional molecular test on the resident WHB2017/POTLIB H2CO PES.",
+      "responsibility": "matrix-dvr, matrix-trinity"
+    },
+    "scripts/benchmark_sparks_amplitudes.py": {
+      "family": "scripts",
+      "status": "development",
+      "purpose": "Compare full scattering and source-transpose dipoles in a saved trial space.",
+      "responsibility": "matrix-sparks",
+      "scope": "sparks"
+    },
+    "scripts/benchmark_tiresia_sigma.py": {
+      "family": "scripts",
+      "status": "development",
+      "purpose": "Compatibility command for the TIRESIA reference harness.",
+      "responsibility": "matrix-sparks",
+      "scope": "sparks"
+    },
+    "scripts/build_tiresia_gnu.py": {
+      "family": "scripts",
+      "status": "development",
+      "purpose": "Compatibility command for the TIRESIA reference harness.",
+      "responsibility": "matrix-sparks",
+      "scope": "sparks"
+    },
+    "scripts/calculate_normal_polyad_hw.py": {
+      "family": "scripts",
+      "status": "review",
+      "purpose": "Perturbative molecular polyads from saved bare normal-coordinate jets.",
+      "responsibility": "matrix-rovib, matrix-trinity"
+    },
+    "scripts/check_sparks_continuum_overlap.py": {
+      "family": "scripts",
+      "status": "development",
+      "purpose": "Check the compact-enriched overlap without constructing an electronic field.",
+      "responsibility": "matrix-apoc, matrix-sparks",
+      "scope": "sparks"
+    },
+    "scripts/compare_sparks_nuclear_models.py": {
+      "family": "scripts",
+      "status": "development",
+      "purpose": "Matched harmonic/selected-VCI FC and FC+HT spectra at fixed photon energy.",
+      "responsibility": "matrix-gf, matrix-sparks, matrix-trinity",
+      "scope": "sparks"
+    },
+    "scripts/compare_sparks_orbital_sources.py": {
+      "family": "scripts",
+      "status": "development",
+      "purpose": "Compare canonical and correlated removal sources in one fixed continuum.",
+      "responsibility": "matrix-apoc, matrix-sparks",
+      "scope": "sparks"
+    },
+    "scripts/compare_sparks_saved_stencils.py": {
+      "family": "scripts",
+      "status": "development",
+      "purpose": "Compare saved continuum stencils with identical portable nuclear moments.",
+      "responsibility": "matrix-sparks",
+      "scope": "sparks"
+    },
+    "scripts/compute_sparks_normal_derivatives.py": {
+      "family": "scripts",
+      "status": "development",
+      "purpose": "Evaluate and checkpoint an explicit normal-coordinate continuum stencil.",
+      "responsibility": "matrix-apoc, matrix-sparks",
+      "scope": "sparks"
+    },
+    "scripts/evaluate_sparks_variational_window.py": {
+      "family": "scripts",
+      "status": "development",
+      "purpose": "FC+HT spectra and observable convergence of saved selected VCI spaces.",
+      "responsibility": "matrix-gf, matrix-sparks, matrix-trinity",
+      "scope": "sparks"
+    },
+    "scripts/export_gaussian_ept_batch.py": {
+      "family": "scripts",
+      "status": "development",
+      "purpose": "Export complete signed Dyson vectors from a finite, completed Gaussian batch.",
+      "responsibility": "matrix-sparks",
+      "scope": "sparks",
+      "decision": "conservare",
+      "rationale": "Pipeline Dyson/SPARKS in sviluppo separato."
+    },
+    "scripts/export_saved_ept_dyson.py": {
+      "family": "scripts",
+      "status": "development",
+      "purpose": "Recover a complete saved EPT vector without an electronic rerun.",
+      "responsibility": "matrix-apoc, matrix-sparks",
+      "scope": "sparks",
+      "decision": "conservare",
+      "rationale": "Pipeline Dyson/SPARKS in sviluppo separato."
+    },
+    "scripts/extract_vector_plot_points.py": {
+      "family": "analysis",
+      "status": "maintained",
+      "purpose": "Recover circular data symbols from a vector PDF with declared axis calibration.",
+      "responsibility": "repository/scripts",
+      "decision": "conservare",
+      "rationale": "Adapter owner o utility distinta: nessuna duplicazione funzionale dimostrata."
+    },
+    "scripts/fit_gvpt2_rates.py": {
+      "family": "analysis",
+      "status": "maintained",
+      "purpose": "Fit a saved common GVPT2 energy/rate table; never launches QC calculations.",
+      "responsibility": "matrix-trinity",
+      "decision": "conservare",
+      "rationale": "Adapter owner o utility distinta: nessuna duplicazione funzionale dimostrata."
+    },
+    "scripts/full_metric_benchmark_common.py": {
+      "family": "scripts",
+      "status": "review",
+      "purpose": "Bounded modal/quadrature utilities for the nonpolynomial validation runs.",
+      "responsibility": "matrix-trinity"
+    },
+    "scripts/h2co_published_dipole.py": {
+      "family": "scripts",
+      "status": "review",
+      "purpose": "Original AYTY2015 symmetrized dipole surface, in a supplied Cartesian frame.",
+      "responsibility": "repository/scripts"
+    },
+    "scripts/install_keymaker_app.sh": {
+      "family": "launchers",
+      "status": "maintained",
+      "purpose": "Install the macOS KEYMAKER app, native launcher and icon.",
+      "responsibility": "repository/scripts",
+      "decision": "conservare",
+      "rationale": "Adapter owner o utility distinta: nessuna duplicazione funzionale dimostrata."
+    },
+    "scripts/launchers/pyscf-python": {
+      "family": "launchers",
+      "status": "maintained",
+      "purpose": "pyscf-python",
+      "responsibility": "repository/scripts",
+      "decision": "conservare",
+      "rationale": "Adapter owner o utility distinta: nessuna duplicazione funzionale dimostrata."
+    },
+    "scripts/link_optimizer_benchmark.py": {
+      "family": "scripts",
+      "status": "compatibility",
+      "purpose": "Compatibility entry point for the canonical benchmark tool.",
+      "responsibility": "repository/scripts"
+    },
+    "scripts/matrix-gdv": {
+      "family": "launchers",
+      "status": "maintained",
+      "purpose": "Stable MATRIX entry point for Gaussian DV.  The scientific backend is GDV;",
+      "responsibility": "repository/scripts",
+      "decision": "conservare",
+      "rationale": "Adapter owner o utility distinta: nessuna duplicazione funzionale dimostrata."
+    },
+    "scripts/matrix-psi4": {
+      "family": "launchers",
+      "status": "maintained",
+      "purpose": "Stable MATRIX launcher for an isolated Psi4 installation.  The optional",
+      "responsibility": "repository/scripts",
+      "decision": "conservare",
+      "rationale": "Adapter owner o utility distinta: nessuna duplicazione funzionale dimostrata."
+    },
+    "scripts/matrix_env.sh": {
+      "family": "launchers",
+      "status": "maintained",
+      "purpose": "Source this file from bash or zsh to install MATRIX shell helpers.",
+      "responsibility": "repository/launchers"
+    },
+    "scripts/normalise_polyad_hw.py": {
+      "family": "scripts",
+      "status": "review",
+      "purpose": "Use the existing uncoupled-band/rotor reference convention for Taylor HW.",
+      "responsibility": "matrix-rovib"
+    },
+    "scripts/oracle_env.sh": {
+      "family": "launchers",
+      "status": "maintained",
+      "purpose": "Compatibility wrapper for legacy ORACLE shell helpers.",
+      "responsibility": "repository/launchers"
+    },
+    "scripts/plot_sparks_energy_observables.py": {
+      "family": "scripts",
+      "status": "development",
+      "purpose": "Plot saved band-resolved and fixed-field orbital-source energy comparisons.",
+      "responsibility": "repository/scripts",
+      "scope": "sparks"
+    },
+    "scripts/plot_sparks_nuclear_comparison.py": {
+      "family": "scripts",
+      "status": "development",
+      "purpose": "Plot matched fixed-photon nuclear-model profiles and an optional reference.",
+      "responsibility": "repository/scripts",
+      "scope": "sparks"
+    },
+    "scripts/prepare_gaussian_spectrum.py": {
+      "family": "analysis",
+      "status": "maintained",
+      "purpose": "Prepare a reusable Gaussian spectral window for any supplied quartic field.",
+      "responsibility": "matrix-trinity",
+      "decision": "conservare",
+      "rationale": "Adapter owner o utility distinta: nessuna duplicazione funzionale dimostrata."
+    },
+    "scripts/prepare_sparks_composite_reference.py": {
+      "family": "scripts",
+      "status": "development",
+      "purpose": "Prepare, without applying, a same-reference harmonic/anharmonic field update.",
+      "responsibility": "matrix-core, matrix-gaussian, matrix-qm, matrix-rovib, matrix-sparks, matrix-trinity",
+      "scope": "sparks"
+    },
+    "scripts/prepare_sparks_normal_derivatives.py": {
+      "family": "scripts",
+      "status": "development",
+      "purpose": "Prepare a bounded normal-coordinate stencil from approved GDV templates.",
+      "responsibility": "matrix-gaussian, matrix-qm, matrix-sparks, matrix-vpt2-vci",
+      "scope": "sparks"
+    },
+    "scripts/qualify_collective_contact.py": {
+      "family": "scripts",
+      "status": "development",
+      "purpose": "Small independent physical qualification of the symmetric contact prototype.",
+      "responsibility": "matrix-trinity",
+      "scope": "research",
+      "decision": "conservare",
+      "rationale": "Riferimenti numerici indipendenti o ricerca: preservare fuori dalla superficie stabile."
+    },
+    "scripts/qualify_hdc_pair_composition.py": {
+      "family": "scripts",
+      "status": "development",
+      "purpose": "Small, fixed numerical qualification of the two-stage pair ansatz.",
+      "responsibility": "matrix-trinity",
+      "scope": "research",
+      "decision": "conservare",
+      "rationale": "Riferimenti numerici indipendenti o ricerca: preservare fuori dalla superficie stabile."
+    },
+    "scripts/qualify_sparks_checkpoint_response.py": {
+      "family": "scripts",
+      "status": "development",
+      "purpose": "Reconstruct a molecular continuum response without any TIRESIA input.",
+      "responsibility": "matrix-apoc, matrix-sparks",
+      "scope": "sparks"
+    },
+    "scripts/qualify_sparks_composite_polyads.py": {
+      "family": "scripts",
+      "status": "development",
+      "purpose": "Refine low-energy dressed polyads of an assembled nonstationary composite.",
+      "responsibility": "matrix-sparks, matrix-trinity",
+      "scope": "sparks"
+    },
+    "scripts/qualify_sparks_continuum.py": {
+      "family": "scripts",
+      "status": "development",
+      "purpose": "Remote qualification of independent SPARKS continuum physics.",
+      "responsibility": "matrix-sparks",
+      "scope": "sparks"
+    },
+    "scripts/qualify_sparks_dyson_continuum.py": {
+      "family": "scripts",
+      "status": "development",
+      "purpose": "Bounded central-continuum pilot using APOC Dyson and an explicit LB94 density.",
+      "responsibility": "matrix-apoc, matrix-sparks",
+      "scope": "sparks"
+    },
+    "scripts/qualify_sparks_molecular.py": {
+      "family": "scripts",
+      "status": "development",
+      "purpose": "Remote checks for molecular operators, Coulomb matching and H2+ ionization.",
+      "responsibility": "matrix-apoc, matrix-sparks",
+      "scope": "sparks"
+    },
+    "scripts/qualify_sparks_multicentre.py": {
+      "family": "scripts",
+      "status": "development",
+      "purpose": "Remote qualification of atomic B-spline enrichment and Lebedev integration.",
+      "responsibility": "matrix-sparks",
+      "scope": "sparks"
+    },
+    "scripts/qualify_sparks_nuclear_progression.py": {
+      "family": "scripts",
+      "status": "development",
+      "purpose": "Independent TI/TD check of a nuclear FC progression from saved Hessians.",
+      "responsibility": "matrix-gaussian, matrix-gf, matrix-qm, matrix-sparks, matrix-trinity",
+      "scope": "sparks"
+    },
+    "scripts/qualify_sparks_resolvent.py": {
+      "family": "scripts",
+      "status": "development",
+      "purpose": "Qualify sparse outgoing solves against the existing full spectral backend.",
+      "responsibility": "matrix-sparks",
+      "scope": "sparks"
+    },
+    "scripts/qualify_sparks_sparse_assembly.py": {
+      "family": "scripts",
+      "status": "development",
+      "purpose": "Check direct sparse assembly, bound states and continuum dipoles on H2+.",
+      "responsibility": "matrix-sparks",
+      "scope": "sparks"
+    },
+    "scripts/qualify_sparks_tiresia_assembly.py": {
+      "family": "scripts",
+      "status": "development",
+      "purpose": "Independent H2+ assembly in the unchanged TIRESIA finite trial space.",
+      "responsibility": "matrix-sparks",
+      "scope": "sparks"
+    },
+    "scripts/qualify_sparks_vibronic_bridge.py": {
+      "family": "scripts",
+      "status": "development",
+      "purpose": "Contract continuum FC/HT operators with the existing ESALC TI and TD tools.",
+      "responsibility": "matrix-gf, matrix-oracle, matrix-smith, matrix-sparks, matrix-trinity",
+      "scope": "sparks"
+    },
+    "scripts/qualify_tiresia_layout.py": {
+      "family": "scripts",
+      "status": "development",
+      "purpose": "Compatibility entry point for the TIRESIA reference layout qualification.",
+      "responsibility": "matrix-sparks",
+      "scope": "sparks"
+    },
+    "scripts/reference-matrix": {
+      "family": "launchers",
+      "status": "maintained",
+      "purpose": "reference-matrix",
+      "responsibility": "repository/launchers"
+    },
+    "scripts/reference-python": {
+      "family": "launchers",
+      "status": "maintained",
+      "purpose": "Run against this checkout; never import MATRIX code from another checkout.",
+      "responsibility": "repository/launchers"
+    },
+    "scripts/remote/oracle/matrix-submit": {
+      "family": "launchers",
+      "status": "maintained",
+      "purpose": "The remote client passes the authorized per-job resource envelope through",
+      "responsibility": "repository/scripts",
+      "decision": "conservare",
+      "rationale": "Adapter owner o utility distinta: nessuna duplicazione funzionale dimostrata."
+    },
+    "scripts/run_frozen_gaussian_batch.py": {
+      "family": "scripts",
+      "status": "development",
+      "purpose": "Run an explicitly authorized finite GDV batch, preserving completed jobs.",
+      "responsibility": "repository/scripts",
+      "scope": "sparks",
+      "decision": "conservare",
+      "rationale": "Pipeline Dyson/SPARKS in sviluppo separato."
+    },
+    "scripts/solve_quartic_variational.py": {
+      "family": "analysis",
+      "status": "maintained",
+      "purpose": "Save a reusable finite quartic state calculation from a portable modal field.",
+      "responsibility": "matrix-trinity",
+      "decision": "conservare",
+      "rationale": "Adapter owner o utility distinta: nessuna duplicazione funzionale dimostrata."
+    },
+    "scripts/tiresia_angular_cache.py": {
+      "family": "scripts",
+      "status": "development",
+      "purpose": "Compatibility command for the TIRESIA reference harness.",
+      "responsibility": "matrix-sparks",
+      "scope": "sparks"
+    },
+    "scripts/tiresia_gto_batch.py": {
+      "family": "scripts",
+      "status": "development",
+      "purpose": "Compatibility command for the TIRESIA reference harness.",
+      "responsibility": "matrix-sparks",
+      "scope": "sparks"
+    },
+    "scripts/tiresia_hartree_batch.py": {
+      "family": "scripts",
+      "status": "development",
+      "purpose": "Compatibility command for the TIRESIA reference harness.",
+      "responsibility": "matrix-sparks",
+      "scope": "sparks"
+    },
+    "scripts/validate-gaussian-input": {
+      "family": "launchers",
+      "status": "maintained",
+      "purpose": "validate-gaussian-input",
+      "responsibility": "repository/scripts",
+      "decision": "conservare",
+      "rationale": "Adapter owner o utility distinta: nessuna duplicazione funzionale dimostrata."
+    },
+    "scripts/validate_adaptive_full_metric_hdo.py": {
+      "family": "scripts",
+      "status": "review",
+      "purpose": "End-to-end nonpolynomial HDO PDVCI selection, dressing and resolved lines.",
+      "responsibility": "matrix-pdvci, matrix-rovib, matrix-trinity"
+    },
+    "scripts/validate_full_metric_h2co_ir.py": {
+      "family": "scripts",
+      "status": "review",
+      "purpose": "Six-mode published-surface H2CO intensities and adaptive PDVCI validation.",
+      "responsibility": "matrix-pdvci, matrix-rovib, matrix-trinity"
+    },
+    "scripts/verify_collective_residue_constraints.py": {
+      "family": "scripts",
+      "status": "development",
+      "purpose": "Check second-order projector compatibility after gap-only replacement.",
+      "responsibility": "repository/scripts",
+      "scope": "research",
+      "decision": "conservare",
+      "rationale": "Riferimenti numerici indipendenti o ricerca: preservare fuori dalla superficie stabile."
+    },
+    "scripts/verify_hdc_collective_transport.py": {
+      "family": "scripts",
+      "status": "development",
+      "purpose": "Research audit of collective spectral transport, not a direct HDC closure.",
+      "responsibility": "repository/scripts",
+      "scope": "research",
+      "decision": "conservare",
+      "rationale": "Riferimenti numerici indipendenti o ricerca: preservare fuori dalla superficie stabile."
+    },
+    "scripts/verify_hdc_inverse_arrowhead.py": {
+      "family": "scripts",
+      "status": "development",
+      "purpose": "Fixed audit of the direct inverse-star closure and its feasibility boundary.",
+      "responsibility": "matrix-trinity",
+      "scope": "research",
+      "decision": "conservare",
+      "rationale": "Riferimenti numerici indipendenti o ricerca: preservare fuori dalla superficie stabile."
+    },
+    "scripts/verify_hdc_projector_continuity.py": {
+      "family": "scripts",
+      "status": "development",
+      "purpose": "Fixed checks for local gate continuity, multiplets, and a global counterexample.",
+      "responsibility": "matrix-trinity",
+      "scope": "research",
+      "decision": "conservare",
+      "rationale": "Riferimenti numerici indipendenti o ricerca: preservare fuori dalla superficie stabile."
+    },
+    "scripts/verify_operator_closure_compatibility.py": {
+      "family": "scripts",
+      "status": "development",
+      "purpose": "Exact 2/3-state references and branch-compatibility diagnostic.",
+      "responsibility": "matrix-trinity",
+      "scope": "research",
+      "decision": "conservare",
+      "rationale": "Riferimenti numerici indipendenti o ricerca: preservare fuori dalla superficie stabile."
+    },
+    "tools/__init__.py": {
+      "family": "launchers",
+      "status": "maintained",
+      "purpose": "Repository-local MATRIX development utilities.",
+      "responsibility": "repository/launchers"
+    },
+    "tools/analysis/analyze_ring_coordinate_models.py": {
+      "family": "analysis",
+      "status": "maintained",
+      "purpose": "Reproducible conditioning audit for reduced monocyclic ring coordinates.",
+      "responsibility": "matrix-smith"
+    },
+    "tools/analysis/audit_naphthalene_hessian_realization.py": {
+      "family": "analysis",
+      "status": "maintained",
+      "purpose": "Audit realized SONIC displacements in the naphthalene Hessian campaign.",
+      "responsibility": "matrix-smith"
+    },
+    "tools/analysis/compare_naphthalene_sonic_curvatures.py": {
+      "family": "analysis",
+      "status": "maintained",
+      "purpose": "Compare naphthalene MP2 energy curvatures with the analytic Hessian.",
+      "responsibility": "matrix-chem, matrix-gaussian, matrix-gf, matrix-smith"
+    },
+    "tools/audit/__init__.py": {
+      "family": "audit",
+      "status": "maintained",
+      "purpose": "Read-only audits, qualification checks and validation gates.",
+      "responsibility": "repository/audit"
+    },
+    "tools/audit/audit_amino_fragment_atom_order.py": {
+      "family": "audit",
+      "status": "maintained",
+      "purpose": "Audit atom contracts for the amino-acid fragment catalog.",
+      "responsibility": "matrix-chem"
+    },
+    "tools/audit/audit_feature_recovery.py": {
+      "family": "audit",
+      "status": "maintained",
+      "purpose": "Verify the explicit API union and relocated modules of both pinned sources.",
+      "responsibility": "repository/audit"
+    },
+    "tools/audit/audit_lcb26_attachment_contexts.py": {
+      "family": "audit",
+      "status": "maintained",
+      "purpose": "Audit bond-context coverage for attachment parameterization.",
+      "responsibility": "repository/audit"
+    },
+    "tools/audit/audit_reference_suite.py": {
+      "family": "audit",
+      "status": "maintained",
+      "purpose": "Audit every source package and the single installed KEYMAKER catalog.",
+      "responsibility": "matrix-core"
+    },
+    "tools/audit/audit_switch_geometries.py": {
+      "family": "audit",
+      "status": "maintained",
+      "purpose": "Audit existing geometry files with the SWITCH input contract.",
+      "responsibility": "matrix-chem, matrix-switch"
+    },
+    "tools/audit/audit_worktree_reconciliation.py": {
+      "family": "audit",
+      "status": "maintained",
+      "purpose": "Audit dirty MATRIX working trees before a controlled multi-host reconciliation.",
+      "responsibility": "repository/audit"
+    },
+    "tools/audit/check_compatibility_consumers.py": {
+      "family": "audit",
+      "status": "maintained",
+      "purpose": "Report internal imports that still cross a retained compatibility boundary.",
+      "responsibility": "repository/audit"
+    },
+    "tools/audit/check_cross_architecture_parity.py": {
+      "family": "audit",
+      "status": "maintained",
+      "purpose": "Compare architecture-independent MATRIX artifacts across configured nodes.",
+      "responsibility": "matrix-core"
+    },
+    "tools/audit/check_gdv_sonic_log.py": {
+      "family": "audit",
+      "status": "maintained",
+      "purpose": "Report the state and numerical contract of a GDV/Gaussian SONIC job.",
+      "responsibility": "matrix-gaussian"
+    },
+    "tools/audit/check_keymaker_boundary.py": {
+      "family": "audit",
+      "status": "maintained",
+      "purpose": "Fail when the new KEYMAKER runtime contract imports scientific kernels.",
+      "responsibility": "repository/audit"
+    },
+    "tools/audit/check_lock_native_parity.py": {
+      "family": "audit",
+      "status": "maintained",
+      "purpose": "Deterministic numerical parity check for compiled LOCK kernels.",
+      "responsibility": "matrix-rovib"
+    },
+    "tools/audit/check_matrix_import_isolation.py": {
+      "family": "audit",
+      "status": "maintained",
+      "purpose": "Fail when MATRIX packages resolve outside the expected checkout or environment.",
+      "responsibility": "repository/audit"
+    },
+    "tools/audit/check_native_numerical_parity.py": {
+      "family": "audit",
+      "status": "maintained",
+      "purpose": "Compare deterministic native-kernel results across MATRIX architectures.",
+      "responsibility": "matrix-chem, matrix-core, matrix-link, matrix-mifune, matrix-zaff"
+    },
+    "tools/audit/check_oracle_install.py": {
+      "family": "audit",
+      "status": "maintained",
+      "purpose": "Verify an installed ORACLE package and its required imports.",
+      "responsibility": "repository/audit"
+    },
+    "tools/audit/check_package_dependencies.py": {
+      "family": "audit",
+      "status": "maintained",
+      "purpose": "Audit declared and imported dependencies between MATRIX packages.",
+      "responsibility": "repository/audit"
+    },
+    "tools/audit/check_rdkit_boundary.py": {
+      "family": "audit",
+      "status": "maintained",
+      "purpose": "Enforce the single optional RDKit fallback boundary.",
+      "responsibility": "repository/audit"
+    },
+    "tools/audit/check_repository_hygiene.py": {
+      "family": "audit",
+      "status": "maintained",
+      "purpose": "Fast repository hygiene checks for CI and release audits.",
+      "responsibility": "repository/audit"
+    },
+    "tools/audit/check_runtime_parity.py": {
+      "family": "audit",
+      "status": "maintained",
+      "purpose": "Compare two MATRIX runtime manifests without changing either environment.",
+      "responsibility": "repository/audit"
+    },
+    "tools/audit/check_schema_registry.py": {
+      "family": "audit",
+      "status": "maintained",
+      "purpose": "Check that MATRIX version identifiers have an explicit schema status.",
+      "responsibility": "repository/audit"
+    },
+    "tools/audit/check_tool_registry.py": {
+      "family": "audit",
+      "status": "maintained",
+      "purpose": "Read-only catalog, syntax, duplicate and compatibility audit for tools/scripts.",
+      "responsibility": "repository/audit"
+    },
+    "tools/audit/collect_runtime_parity.py": {
+      "family": "audit",
+      "status": "maintained",
+      "purpose": "Collect runtime manifests from every node in one MATRIX environment.",
+      "responsibility": "matrix-core"
+    },
+    "tools/audit/compare_host_capability_snapshots.py": {
+      "family": "audit",
+      "status": "maintained",
+      "purpose": "Compare MATRIX host snapshots and emit a compact orchestration report.",
+      "responsibility": "repository/audit"
+    },
+    "tools/audit/inventory_reference_sources.py": {
+      "family": "audit",
+      "status": "maintained",
+      "purpose": "Rebuild public API and distribution inventories from the pinned Git sources.",
+      "responsibility": "repository/audit"
+    },
+    "tools/audit/preflight_workflow_contracts.py": {
+      "family": "audit",
+      "status": "maintained",
+      "purpose": "Side-effect-free Keymaker workflow contract preflight.",
+      "responsibility": "repository/audit"
+    },
+    "tools/audit/qualify_environment_hosts.py": {
+      "family": "audit",
+      "status": "maintained",
+      "purpose": "Qualify every node configured in one MATRIX environment.",
+      "responsibility": "matrix-core"
+    },
+    "tools/audit/qualify_oracle_backend.py": {
+      "family": "audit",
+      "status": "maintained",
+      "purpose": "Read-only ORACLE host qualification report.",
+      "responsibility": "matrix-oracle"
+    },
+    "tools/audit/qualify_qm_backends.py": {
+      "family": "audit",
+      "status": "maintained",
+      "purpose": "Run a real, auditable QM-backend qualification through MATRIX contracts.",
+      "responsibility": "matrix-gaussian, matrix-link, matrix-orca, matrix-pyscf, matrix-qm"
+    },
+    "tools/audit/qualify_smith_backends.py": {
+      "family": "audit",
+      "status": "maintained",
+      "purpose": "Report availability of the reference and compiled SMITH backends.",
+      "responsibility": "repository/audit"
+    },
+    "tools/audit/regenerate_smith_salc_golden.py": {
+      "family": "audit",
+      "status": "maintained",
+      "purpose": "Regenerate the versioned SMITH SALC golden corpus intentionally.",
+      "responsibility": "matrix-chem, matrix-fragments, matrix-smith"
+    },
+    "tools/audit/regenerate_topology_golden.py": {
+      "family": "audit",
+      "status": "maintained",
+      "purpose": "Regenerate the versioned ORACLE topology golden corpus intentionally.",
+      "responsibility": "matrix-chem"
+    },
+    "tools/audit/report_test_coverage.py": {
+      "family": "audit",
+      "status": "maintained",
+      "purpose": "Run a selected test command with coverage when available.",
+      "responsibility": "repository/audit"
+    },
+    "tools/audit/validate_enhanced_sampling.py": {
+      "family": "audit",
+      "status": "maintained",
+      "purpose": "Short architecture-neutral validation of MIFUNE enhanced sampling.",
+      "responsibility": "matrix-mifune"
+    },
+    "tools/audit/validate_keymaker_simulation.py": {
+      "family": "audit",
+      "status": "maintained",
+      "purpose": "Run the deterministic KEYMAKER interview-to-report validation corpus.",
+      "responsibility": "matrix-gui"
+    },
+    "tools/audit/validate_lcb26.py": {
+      "family": "audit",
+      "status": "maintained",
+      "purpose": "Validate the tracked LCB26 candidate-library manifest and geometries.",
+      "responsibility": "repository/audit"
+    },
+    "tools/audit/validate_lcb26_electronic.py": {
+      "family": "audit",
+      "status": "maintained",
+      "purpose": "Validate and aggregate unified LCB26 electronic-reference records.",
+      "responsibility": "repository/audit"
+    },
+    "tools/audit/validate_lcb26_leave_one_out.py": {
+      "family": "audit",
+      "status": "maintained",
+      "purpose": "Strict LCB26 leave-one-out validation using MATRIX/SWITCH only.",
+      "responsibility": "matrix-chem, matrix-fragments, matrix-oracle, matrix-smith, matrix-switch"
+    },
+    "tools/audit/validate_mifune_zaff.py": {
+      "family": "audit",
+      "status": "maintained",
+      "purpose": "Run deterministic, architecture-neutral MIFUNE/ZAFF release gates.",
+      "responsibility": "matrix-mifune, matrix-zaff"
+    },
+    "tools/audit/validate_oracle_population_cache.py": {
+      "family": "audit",
+      "status": "maintained",
+      "purpose": "Read-only validation of ORACLE electronic population cache records.",
+      "responsibility": "repository/audit"
+    },
+    "tools/audit/validate_switch_lcb26_seeds.py": {
+      "family": "audit",
+      "status": "maintained",
+      "purpose": "Generate and validate deterministic SWITCH-primary LCB26 seeds.",
+      "responsibility": "matrix-chem, matrix-oracle, matrix-switch"
+    },
+    "tools/audit/validate_zaff_level_consistency.py": {
+      "family": "audit",
+      "status": "maintained",
+      "purpose": "Validate the four-state ZAFF promotion ladder in a manifest.",
+      "responsibility": "repository/audit"
+    },
+    "tools/audit/verify_compute_checkout.py": {
+      "family": "audit",
+      "status": "maintained",
+      "purpose": "Qualify a commit and hashed patch in a private compute-host snapshot with a host-wide lock.",
+      "responsibility": "repository/audit"
+    },
+    "tools/audit/verify_isolated_package_imports.py": {
+      "family": "audit",
+      "status": "maintained",
+      "purpose": "Import each MATRIX package with only its required internal closure visible.",
+      "responsibility": "repository/audit"
+    },
+    "tools/audit/verify_morpheus_install.py": {
+      "family": "audit",
+      "status": "maintained",
+      "purpose": "Install MORPHEUS into a fresh venv and run the standalone smoke fit.",
+      "responsibility": "repository/audit"
+    },
+    "tools/audit/verify_native_chem_kernel.py": {
+      "family": "audit",
+      "status": "maintained",
+      "purpose": "Fail-closed check for the compiled MATRIX-CHEM primitive kernel.",
+      "responsibility": "matrix-chem"
+    },
+    "tools/audit/verify_oracle_install.py": {
+      "family": "audit",
+      "status": "maintained",
+      "purpose": "Install ORACLE into a fresh venv and run the publication smoke corpus.",
+      "responsibility": "repository/audit"
+    },
+    "tools/audit/verify_smith_install.py": {
+      "family": "audit",
+      "status": "maintained",
+      "purpose": "Install SMITH into a fresh venv and exercise its four release examples.",
+      "responsibility": "repository/audit"
+    },
+    "tools/audit_trinity_lock.py": {
+      "family": "audit",
+      "status": "maintained",
+      "purpose": "Repeat the scoped TRINITY/PDVCI/LOCK audit without molecular QC jobs.",
+      "responsibility": "repository/audit"
+    },
+    "tools/benchmarks/__init__.py": {
+      "family": "benchmarks",
+      "status": "maintained",
+      "purpose": "Reproducible performance and workflow benchmarks.",
+      "responsibility": "repository/benchmarks"
+    },
+    "tools/benchmarks/architect_apoc_cross_backend.py": {
+      "family": "benchmarks",
+      "status": "maintained",
+      "purpose": "Run and collect the ARCHITECT+APOC formaldehyde cross-backend benchmark.",
+      "responsibility": "matrix-apoc, matrix-architect, matrix-chem, matrix-oracle, matrix-pyscf, matrix-qm"
+    },
+    "tools/benchmarks/architect_glycine_sam_lam.py": {
+      "family": "benchmarks",
+      "status": "maintained",
+      "purpose": "Read-only glycine SAM/LAM fit-coverage diagnostic from saved QM data.",
+      "responsibility": "matrix-architect, matrix-chem, matrix-gaussian, matrix-rama"
+    },
+    "tools/benchmarks/architect_glycine_spectral_audit.py": {
+      "family": "benchmarks",
+      "status": "maintained",
+      "purpose": "Replay glycine ZAFF frequency checks using saved data; never launch QM.",
+      "responsibility": "matrix-chem, matrix-trinity"
+    },
+    "tools/benchmarks/architect_zaff_benchmark.py": {
+      "family": "benchmarks",
+      "status": "maintained",
+      "purpose": "Build a reproducible PIC/local-SONIC ZAFF benchmark.",
+      "responsibility": "matrix-apoc, matrix-architect, matrix-chem, matrix-gaussian, matrix-oracle"
+    },
+    "tools/benchmarks/architect_zaff_h2co_2delta.py": {
+      "family": "benchmarks",
+      "status": "maintained",
+      "purpose": "Prepare and ingest the larger H2CO single-mode energy/gradient points.",
+      "responsibility": "matrix-gaussian"
+    },
+    "tools/benchmarks/architect_zaff_h2co_real_fit.py": {
+      "family": "benchmarks",
+      "status": "maintained",
+      "purpose": "Reuse the saved H2CO QM points to test sparse native ZAFF refinement.",
+      "responsibility": "matrix-architect, matrix-chem, matrix-gaussian, matrix-qm, matrix-trinity"
+    },
+    "tools/benchmarks/architect_zaff_h2o2_hierarchy.py": {
+      "family": "benchmarks",
+      "status": "maintained",
+      "purpose": "Compare native-variable ZAFF truncations with the saved H2O2 QM quartic field.",
+      "responsibility": "matrix-architect, matrix-chem, matrix-qm, matrix-trinity"
+    },
+    "tools/benchmarks/architect_zaff_h2o2_real_fit.py": {
+      "family": "benchmarks",
+      "status": "maintained",
+      "purpose": "Fit H2O2 ZAFF from acquired QM energies/gradients and calculate GVPT2 bands.",
+      "responsibility": "matrix-architect, matrix-chem, matrix-gaussian, matrix-qm, matrix-trinity"
+    },
+    "tools/benchmarks/architect_zaff_h2o2_torsion_fourier.py": {
+      "family": "benchmarks",
+      "status": "maintained",
+      "purpose": "Check the five-point even Fourier acquisition against saved H2O2 QM points.",
+      "responsibility": "matrix-architect, matrix-chem"
+    },
+    "tools/benchmarks/architect_zaff_publication_figures.py": {
+      "family": "benchmarks",
+      "status": "maintained",
+      "purpose": "Render publication figures for ZAFF Hessian reduction and Wilson-GF audits.",
+      "responsibility": "repository/benchmarks"
+    },
+    "tools/benchmarks/benchmark_adaptive_sparse_density.py": {
+      "family": "benchmarks",
+      "status": "maintained",
+      "purpose": "Compare dense, existing sparse, and adaptive localized water routes.",
+      "responsibility": "matrix-gfn2"
+    },
+    "tools/benchmarks/benchmark_certified_suite.py": {
+      "family": "benchmarks",
+      "status": "maintained",
+      "purpose": "Certified numerical benchmark suite for the tunneling toolkit.",
+      "responsibility": "matrix-dvr"
+    },
+    "tools/benchmarks/benchmark_charge_response_storage.py": {
+      "family": "benchmarks",
+      "status": "maintained",
+      "purpose": "Audit all-pair QEq/SQE memory without materializing pair metadata.",
+      "responsibility": "matrix-zaff"
+    },
+    "tools/benchmarks/benchmark_cypher_clustering.py": {
+      "family": "benchmarks",
+      "status": "maintained",
+      "purpose": "Reproducible batch/streaming benchmark for matrix-cypher clustering.",
+      "responsibility": "matrix-cypher"
+    },
+    "tools/benchmarks/benchmark_dynamic_fmm.py": {
+      "family": "benchmarks",
+      "status": "maintained",
+      "purpose": "Benchmark local electrostatic proposals and accepted dynamic-FMM updates.",
+      "responsibility": "matrix-zaff"
+    },
+    "tools/benchmarks/benchmark_final_optimizations.py": {
+      "family": "benchmarks",
+      "status": "maintained",
+      "purpose": "Measure the final safe optimization paths without QM calculations.",
+      "responsibility": "matrix-architect, matrix-smith"
+    },
+    "tools/benchmarks/benchmark_gfnff_runtime.py": {
+      "family": "benchmarks",
+      "status": "maintained",
+      "purpose": "Compare resident GFN-FF revisions with identical one-thread workloads.",
+      "responsibility": "matrix-zaff"
+    },
+    "tools/benchmarks/benchmark_iterative_eigensolvers.py": {
+      "family": "benchmarks",
+      "status": "maintained",
+      "purpose": "Measure the MATRIX/DiagLib crossover on a reproducible matrix-free problem.",
+      "responsibility": "matrix-numerics"
+    },
+    "tools/benchmarks/benchmark_lock_hf_kernel.py": {
+      "family": "benchmarks",
+      "status": "maintained",
+      "purpose": "Benchmark the compiled LOCK Hellmann--Feynman kernel on sparse fit operators.",
+      "responsibility": "matrix-rovib"
+    },
+    "tools/benchmarks/benchmark_mifune_native.py": {
+      "family": "benchmarks",
+      "status": "maintained",
+      "purpose": "Benchmark portable MIFUNE rigid-body and adaptive-shell kernels.",
+      "responsibility": "matrix-mifune"
+    },
+    "tools/benchmarks/benchmark_oracle.py": {
+      "family": "benchmarks",
+      "status": "maintained",
+      "purpose": "Reproducible wall-clock benchmark for ORACLE perception.",
+      "responsibility": "matrix-oracle"
+    },
+    "tools/benchmarks/benchmark_oracle_startup.py": {
+      "family": "benchmarks",
+      "status": "maintained",
+      "purpose": "Measure cold import time for the public ORACLE package.",
+      "responsibility": "repository/benchmarks"
+    },
+    "tools/benchmarks/benchmark_sampling_analysis.py": {
+      "family": "benchmarks",
+      "status": "maintained",
+      "purpose": "Benchmark shared MIFUNE/CYTHER kernels used after MC and MD.",
+      "responsibility": "matrix-cypher, matrix-mifune"
+    },
+    "tools/benchmarks/benchmark_seraph.py": {
+      "family": "benchmarks",
+      "status": "maintained",
+      "purpose": "Reproducible SERAPH construction microbenchmark.",
+      "responsibility": "matrix-seraph"
+    },
+    "tools/benchmarks/benchmark_smith.py": {
+      "family": "benchmarks",
+      "status": "maintained",
+      "purpose": "Benchmark construction of a SMITH GIC definition from an xyzin file.",
+      "responsibility": "matrix-smith"
+    },
+    "tools/benchmarks/benchmark_smith_coordinates.py": {
+      "family": "benchmarks",
+      "status": "maintained",
+      "purpose": "Benchmark compact-support SMITH torsion Wilson rows.",
+      "responsibility": "matrix-smith"
+    },
+    "tools/benchmarks/benchmark_sonic_polynomial.py": {
+      "family": "benchmarks",
+      "status": "maintained",
+      "purpose": "Benchmark the BLAS-backed SONIC polynomial E/G/H kernel.",
+      "responsibility": "matrix-zaff"
+    },
+    "tools/benchmarks/benchmark_switch.py": {
+      "family": "benchmarks",
+      "status": "maintained",
+      "purpose": "Benchmark SWITCH parsing and Cartesian seeding without external toolkits.",
+      "responsibility": "matrix-switch"
+    },
+    "tools/benchmarks/benchmark_tool_startup.py": {
+      "family": "benchmarks",
+      "status": "maintained",
+      "purpose": "Benchmark non-scientific MATRIX tool startup without launching calculations.",
+      "responsibility": "repository/benchmarks"
+    },
+    "tools/benchmarks/benchmark_topology_backends.py": {
+      "family": "benchmarks",
+      "status": "maintained",
+      "purpose": "Benchmark the canonical MATRIX Python/native topology backends.",
+      "responsibility": "matrix-chem, matrix-switch"
+    },
+    "tools/benchmarks/benchmark_tunneling_workflow.py": {
+      "family": "benchmarks",
+      "status": "maintained",
+      "purpose": "Reproducible H2O2/THF tunneling workflow benchmark manifest.",
+      "responsibility": "matrix-dvr"
+    },
+    "tools/benchmarks/benchmark_zaff_exppe_lookup.py": {
+      "family": "benchmarks",
+      "status": "maintained",
+      "purpose": "Benchmark analytic and preindexed multi-type ZAFF Exp-PE evaluation.",
+      "responsibility": "matrix-zaff"
+    },
+    "tools/benchmarks/benchmark_zaff_glycine_anharmonic.py": {
+      "family": "benchmarks",
+      "status": "maintained",
+      "purpose": "Write the reproducible glycine ZAFF fit and Wilson-GF benchmark artifacts.",
+      "responsibility": "matrix-architect, matrix-gaussian, matrix-gf, matrix-smith"
+    },
+    "tools/benchmarks/benchmark_zaff_local_terms.py": {
+      "family": "benchmarks",
+      "status": "maintained",
+      "purpose": "Profile ZAFF angle and torsion local-form execution layers.",
+      "responsibility": "matrix-chem, matrix-zaff"
+    },
+    "tools/benchmarks/benchmark_zaff_native.py": {
+      "family": "benchmarks",
+      "status": "maintained",
+      "purpose": "Benchmark the Python and compiled ZAFF Gaussian electrostatic kernels.",
+      "responsibility": "matrix-zaff"
+    },
+    "tools/benchmarks/benchmark_zaff_seed_runtime.py": {
+      "family": "benchmarks",
+      "status": "maintained",
+      "purpose": "Benchmark the three derivative tiers of the transferable ZAFF runtime.",
+      "responsibility": "matrix-architect, matrix-zaff"
+    },
+    "tools/benchmarks/fit_degauss_exppe.py": {
+      "family": "benchmarks",
+      "status": "maintained",
+      "purpose": "Translate the published DEGAUSS-3p O--O curve, retaining its minimum exactly.",
+      "responsibility": "matrix-zaff"
+    },
+    "tools/benchmarks/link_optimizer_benchmark.py": {
+      "family": "benchmarks",
+      "status": "maintained",
+      "purpose": "Benchmark LINK geometry optimization over the maintained molecular cases.",
+      "responsibility": "matrix-link"
+    },
+    "tools/benchmarks/lock_matrix_free_crossover.py": {
+      "family": "benchmarks",
+      "status": "maintained",
+      "purpose": "Measure dense versus matrix-free LOCK crossover points.",
+      "responsibility": "matrix-rovib"
+    },
+    "tools/benchmarks/lock_spin_matrix_free_crossover.py": {
+      "family": "benchmarks",
+      "status": "maintained",
+      "purpose": "Measure the dense/matrix-free crossover of contracted LOCK F blocks.",
+      "responsibility": "matrix-rovib"
+    },
+    "tools/benchmarks/oracle_force_field_validation.py": {
+      "family": "benchmarks",
+      "status": "maintained",
+      "purpose": "Reproducible ORACLE PIC force-field corpus, scan and Morse calibration tools.",
+      "responsibility": "matrix-chem, matrix-gaussian, matrix-oracle, matrix-qm"
+    },
+    "tools/benchmarks/oracle_observable_comparison.py": {
+      "family": "benchmarks",
+      "status": "maintained",
+      "purpose": "Compare CM5/Mayer with ORACLE's geometry-only observable level.",
+      "responsibility": "matrix-chem, matrix-gaussian"
+    },
+    "tools/benchmarks/qualify_adaptive_water.py": {
+      "family": "benchmarks",
+      "status": "maintained",
+      "purpose": "Molecular qualification of ARCHITECT GFN-FF and direct ZAFF/SONIC.",
+      "responsibility": "matrix-architect, matrix-chem, matrix-link, matrix-oracle, matrix-smith, matrix-zaff"
+    },
+    "tools/benchmarks/qualify_water_l1_architect.py": {
+      "family": "benchmarks",
+      "status": "maintained",
+      "purpose": "Water L1 reference qualification; no production-library modifications.",
+      "responsibility": "matrix-architect, matrix-chem, matrix-gaussian, matrix-oracle, matrix-qm, matrix-zaff"
+    },
+    "tools/benchmarks/refit_water_electrostatics.py": {
+      "family": "benchmarks",
+      "status": "maintained",
+      "purpose": "Stretching/bending refit pilot; no library writes.",
+      "responsibility": "matrix-architect, matrix-link, matrix-oracle, matrix-zaff"
+    },
+    "tools/benchmarks/run_golden_matrix_workflow.py": {
+      "family": "benchmarks",
+      "status": "maintained",
+      "purpose": "Run a small deterministic SWITCH→ORACLE→SMITH→ZAFF→MIFUNE→CYPHER workflow.",
+      "responsibility": "matrix-apoc, matrix-architect, matrix-chem, matrix-core, matrix-epoc, matrix-gui, matrix-link, matrix-mifune, matrix-oracle, matrix-smith, matrix-switch"
+    },
+    "tools/benchmarks/run_keymaker_intent_benchmark.py": {
+      "family": "benchmarks",
+      "status": "maintained",
+      "purpose": "Run the frozen Keymaker language-contract benchmark.",
+      "responsibility": "matrix-core"
+    },
+    "tools/benchmarks/test_keymaker_browser.mjs": {
+      "family": "benchmarks",
+      "status": "maintained",
+      "purpose": "test keymaker browser",
+      "responsibility": "repository/benchmarks"
+    },
+    "tools/build/build_amino_acid_libraries.py": {
+      "family": "build",
+      "status": "maintained",
+      "purpose": "Build the dedicated LCB26 amino-acid fragment-library manifests.",
+      "responsibility": "matrix-oracle"
+    },
+    "tools/build/build_architect_provenance_graph.py": {
+      "family": "build",
+      "status": "maintained",
+      "purpose": "Build a compact provenance graph from unified electronic records.",
+      "responsibility": "repository/build"
+    },
+    "tools/build/build_architect_standalone.py": {
+      "family": "build",
+      "status": "maintained",
+      "purpose": "Export an immutable ARCHITECT source release with its dependency closure.",
+      "responsibility": "repository/build"
+    },
+    "tools/build/build_diaglib.py": {
+      "family": "build",
+      "status": "maintained",
+      "purpose": "Build the pinned vendored DiagLib backend used by MATRIX eigensolvers.",
+      "responsibility": "repository/build"
+    },
+    "tools/build/build_hybrid_dzf12_maytz_basis.py": {
+      "family": "build",
+      "status": "maintained",
+      "purpose": "Build the frozen mixed DZ-F12/may-TZ orbital basis used by L2F12 models.",
+      "responsibility": "repository/build"
+    },
+    "tools/build/build_lcb25_lcb26_harmonic_overlay.py": {
+      "family": "build",
+      "status": "maintained",
+      "purpose": "Build a tracked LCB25-to-LCB26 harmonic-record overlay.",
+      "responsibility": "repository/build"
+    },
+    "tools/build/build_link_standalone.py": {
+      "family": "build",
+      "status": "maintained",
+      "purpose": "Export explicit working-source LINK profiles with complete dependency closure and integrity manifests.",
+      "responsibility": "repository/build"
+    },
+    "tools/build/build_matrix_wheelhouse.py": {
+      "family": "build",
+      "status": "maintained",
+      "purpose": "Build one coherent wheelhouse from a MATRIX monorepo checkout.",
+      "responsibility": "repository/build"
+    },
+    "tools/build/build_morpheus_release.py": {
+      "family": "build",
+      "status": "maintained",
+      "purpose": "Build a self-contained MORPHEUS wheelhouse and publication example kit.",
+      "responsibility": "repository/build"
+    },
+    "tools/build/build_noncovalent_manifest.py": {
+      "family": "build",
+      "status": "maintained",
+      "purpose": "Build a deterministic QM manifest for the general NCI fitting protocol.",
+      "responsibility": "matrix-chem"
+    },
+    "tools/build/build_oracle_release.py": {
+      "family": "build",
+      "status": "maintained",
+      "purpose": "Build a self-contained ORACLE wheelhouse and provenance manifest.",
+      "responsibility": "repository/build"
+    },
+    "tools/build/build_oracle_wheels.py": {
+      "family": "build",
+      "status": "maintained",
+      "purpose": "Build a local wheelhouse for offline ORACLE installation.",
+      "responsibility": "repository/build"
+    },
+    "tools/build/build_release_manifest.py": {
+      "family": "build",
+      "status": "maintained",
+      "purpose": "Build a reproducible release manifest for a MATRIX checkout.",
+      "responsibility": "repository/build"
+    },
+    "tools/build/build_ring_validation_figures.py": {
+      "family": "build",
+      "status": "maintained",
+      "purpose": "Build publication figures for the general-ring SONIC validation.",
+      "responsibility": "matrix-chem, matrix-smith"
+    },
+    "tools/build/build_sati_standalone.py": {
+      "family": "build",
+      "status": "maintained",
+      "purpose": "Export pinned SATI sources, then build an offline distribution on a compute host.",
+      "responsibility": "repository/build"
+    },
+    "tools/build/build_smith_release.py": {
+      "family": "build",
+      "status": "maintained",
+      "purpose": "Build a user-selected, self-contained SMITH wheelhouse and example kit.",
+      "responsibility": "repository/build"
+    },
+    "tools/build/build_sparks_standalone.py": {
+      "family": "build",
+      "status": "development",
+      "purpose": "Export committed SPARKS sources and build a platform-specific offline archive.",
+      "responsibility": "repository/build",
+      "scope": "sparks"
+    },
+    "tools/build/build_steroid_panel_figure.py": {
+      "family": "build",
+      "status": "maintained",
+      "purpose": "Build the reproducible steroid-series validation figure.",
+      "responsibility": "matrix-chem, matrix-switch"
+    },
+    "tools/build/build_synthon_parameter_table.py": {
+      "family": "build",
+      "status": "maintained",
+      "purpose": "Build a derived LCB25/LCB26 synthon parameter table from JSON records.",
+      "responsibility": "matrix-architect"
+    },
+    "tools/build/build_tyrda_from_pheda.py": {
+      "family": "build",
+      "status": "maintained",
+      "purpose": "Build formyl-capped TyrDA seeds from the validated PheDA L1 geometry.",
+      "responsibility": "repository/build"
+    },
+    "tools/build/check_native_build_prerequisites.py": {
+      "family": "build",
+      "status": "maintained",
+      "purpose": "Fail closed unless this interpreter can build every MATRIX native backend.",
+      "responsibility": "repository/build"
+    },
+    "tools/build/compact_zaff_artifacts.py": {
+      "family": "build",
+      "status": "maintained",
+      "purpose": "Minify and deterministically gzip the large frozen ZAFF JSON artifacts.",
+      "responsibility": "repository/build"
+    },
+    "tools/build/consolidate_lcb26_library.py": {
+      "family": "build",
+      "status": "maintained",
+      "purpose": "Idempotently integrate the completed LCB25 electronic records into LCB26.",
+      "responsibility": "matrix-link, matrix-oracle"
+    },
+    "tools/build/deduplicate_oracle_geometries.py": {
+      "family": "build",
+      "status": "maintained",
+      "purpose": "Report duplicate XYZ geometries before ORACLE QM submission.",
+      "responsibility": "repository/build"
+    },
+    "tools/build/export_nnxtb_codeocean.py": {
+      "family": "build",
+      "status": "maintained",
+      "purpose": "Export the Code Ocean NN only; no external electronic calculator at runtime.",
+      "responsibility": "repository/build"
+    },
+    "tools/build/generate_gfnff_reference_data.py": {
+      "family": "build",
+      "status": "maintained",
+      "purpose": "Generate the compact MATRIX GFN-FF atomic/reference parameter bundle.",
+      "responsibility": "repository/build"
+    },
+    "tools/build/generate_oracle_perception_robustness_dataset.py": {
+      "family": "build",
+      "status": "maintained",
+      "purpose": "Regenerate the versioned ORACLE perception-robustness manuscript data.",
+      "responsibility": "matrix-oracle"
+    },
+    "tools/build/generate_tool_contract_matrix.py": {
+      "family": "build",
+      "status": "maintained",
+      "purpose": "Generate a compact package/entrypoint contract table.",
+      "responsibility": "repository/build"
+    },
+    "tools/build/import_hexose_si_l1.py": {
+      "family": "build",
+      "status": "maintained",
+      "purpose": "Import validated DPCS3 hexose minima from the manuscript SI into LCB26.",
+      "responsibility": "repository/build"
+    },
+    "tools/build/import_lcb26_b3lyp_harmonic_campaign.py": {
+      "family": "build",
+      "status": "maintained",
+      "purpose": "Import the authorized B3LYP/6-31+G* comparison campaign.",
+      "responsibility": "matrix-chem, matrix-core, matrix-gaussian, matrix-link, matrix-qm"
+    },
+    "tools/build/import_lcb26_harmonic_record.py": {
+      "family": "build",
+      "status": "maintained",
+      "purpose": "Import one authorized MP2/def2-TZVP harmonic calculation into LCB26.",
+      "responsibility": "matrix-chem, matrix-core, matrix-gaussian, matrix-link, matrix-qm"
+    },
+    "tools/build/import_lcb26_saccharin_harmonic.py": {
+      "family": "build",
+      "status": "maintained",
+      "purpose": "Build the audited saccharin MP2/def2-TZVP LCB26 harmonic record.",
+      "responsibility": "matrix-chem, matrix-link, matrix-qm"
+    },
+    "tools/build/import_venus_clso.py": {
+      "family": "build",
+      "status": "maintained",
+      "purpose": "Extract MP2/PCS2 Cl/S/O geometries from the NewVenusSpecies SI.",
+      "responsibility": "repository/build"
+    },
+    "tools/build/index_lcb26_electronic.py": {
+      "family": "build",
+      "status": "maintained",
+      "purpose": "Build the canonical LCB26 JSON/SQLite query index through MATRIX-LINK.",
+      "responsibility": "matrix-link"
+    },
+    "tools/build/integrate_lcb26_population_record.py": {
+      "family": "build",
+      "status": "maintained",
+      "purpose": "Promote one validated L0 population result onto an LCB26 geometry.",
+      "responsibility": "matrix-chem, matrix-oracle"
+    },
+    "tools/build/merge_lcb26_manifests.py": {
+      "family": "build",
+      "status": "maintained",
+      "purpose": "Merge shard manifests into one resumable LCB26 manifest.",
+      "responsibility": "repository/build"
+    },
+    "tools/build/migrate_json_schema.py": {
+      "family": "build",
+      "status": "maintained",
+      "purpose": "Controlled schema-label migration for compatible JSON artifacts.",
+      "responsibility": "repository/build"
+    },
+    "tools/build/native_build_contract.py": {
+      "family": "build",
+      "status": "maintained",
+      "purpose": "Canonical native-extension build contract for every MATRIX installer.",
+      "responsibility": "repository/build"
+    },
+    "tools/build/normalize_glycine_l2_atom_order.py": {
+      "family": "build",
+      "status": "maintained",
+      "purpose": "Normalize the glycine-II L2 record and geometry to their canonical atom order.",
+      "responsibility": "repository/build"
+    },
+    "tools/build/normalize_l2_atom_order.py": {
+      "family": "build",
+      "status": "maintained",
+      "purpose": "Normalize known L2 conformers to the canonical amino-acid atom contract.",
+      "responsibility": "repository/build"
+    },
+    "tools/build/plan_lcb26_pl1_campaign.py": {
+      "family": "build",
+      "status": "maintained",
+      "purpose": "Prepare the PL1 campaign for LCB26 amino-acid and capped models.",
+      "responsibility": "matrix-chem, matrix-oracle, matrix-qm"
+    },
+    "tools/build/query_lcb26.py": {
+      "family": "build",
+      "status": "maintained",
+      "purpose": "Query the unified LCB26 index by chemical identity and composition.",
+      "responsibility": "matrix-link"
+    },
+    "tools/build/repair_lcb26_provenance.py": {
+      "family": "build",
+      "status": "maintained",
+      "purpose": "Add deterministic ARCHITECT provenance to legacy LCB26 JSON records.",
+      "responsibility": "matrix-chem"
+    },
+    "tools/build/write_runtime_manifest.py": {
+      "family": "build",
+      "status": "maintained",
+      "purpose": "Repository entry point for the canonical matrix-core runtime manifest.",
+      "responsibility": "matrix-core"
+    },
+    "tools/campaigns/__init__.py": {
+      "family": "campaigns",
+      "status": "maintained",
+      "purpose": "Resumable local and remote campaign orchestration.",
+      "responsibility": "repository/campaigns",
+      "decision": "conservare",
+      "rationale": "Marcatore necessario agli import del package."
+    },
+    "tools/campaigns/fit_lcb26_xtb_hessian_corpus.py": {
+      "family": "campaigns",
+      "status": "maintained",
+      "purpose": "Run the immutable whole-molecule LINK-XTB Hessian fit through protocol v2.",
+      "responsibility": "matrix-gui",
+      "decision": "conservare",
+      "rationale": "Adapter owner o utility distinta: nessuna duplicazione funzionale dimostrata."
+    },
+    "tools/campaigns/monitor_lcb25_batch.py": {
+      "family": "campaigns",
+      "status": "maintained",
+      "purpose": "Read-only Keymaker-facing monitor for the four LCB25 shards.",
+      "responsibility": "repository/campaigns",
+      "decision": "conservare",
+      "rationale": "Adapter owner o utility distinta: nessuna duplicazione funzionale dimostrata."
+    },
+    "tools/campaigns/oracle_run.py": {
+      "family": "campaigns",
+      "status": "compatibility",
+      "purpose": "Compatibility launcher for the source-tree MATRIX command dispatcher.",
+      "responsibility": "repository/campaigns",
+      "decision": "conservare wrapper",
+      "rationale": "Delega a tools/matrix_run.py preservando il comando precedente."
+    },
+    "tools/campaigns/remote_qm_smoke.py": {
+      "family": "campaigns",
+      "status": "maintained",
+      "purpose": "Controlled remote QM smoke runner for Oracle and Mac Studio.",
+      "responsibility": "matrix-core, matrix-engines",
+      "decision": "conservare",
+      "rationale": "Adapter owner o utility distinta: nessuna duplicazione funzionale dimostrata."
+    },
+    "tools/campaigns/resumable_sync.py": {
+      "family": "campaigns",
+      "status": "maintained",
+      "purpose": "Resumable, checksum-verified remote synchronization wrapper.",
+      "responsibility": "repository/campaigns",
+      "decision": "conservare",
+      "rationale": "Adapter owner o utility distinta: nessuna duplicazione funzionale dimostrata."
+    },
+    "tools/campaigns/resume_missing_original_five.py": {
+      "family": "campaigns",
+      "status": "campaign-history",
+      "purpose": "Resume only unfinished jobs from the original five-model campaign.",
+      "responsibility": "repository/campaigns",
+      "decision": "conservare",
+      "rationale": "Campagna congelata con preset/percorsi storici e dipendenze tra driver."
+    },
+    "tools/campaigns/retry_h2o2_l2_lite_db_after_l2fpa.py": {
+      "family": "campaigns",
+      "status": "campaign-history",
+      "purpose": "Retry H2O2/L2DB_lite after the queued L2FPA_lite campaign finishes.",
+      "responsibility": "repository/campaigns"
+    },
+    "tools/campaigns/run_canonical_f12_after_internal_recovery.py": {
+      "family": "campaigns",
+      "status": "campaign-history",
+      "purpose": "Validate LINK's internal one-sided plateau recovery on HNC and N2O L2F12.",
+      "responsibility": "repository/campaigns"
+    },
+    "tools/campaigns/run_ch3cl_pl2f12_v3_after_queue.py": {
+      "family": "campaigns",
+      "status": "campaign-history",
+      "purpose": "Run CH3Cl/PL2F12_lite v3 from the converged L2F12 geometry.",
+      "responsibility": "repository/campaigns"
+    },
+    "tools/campaigns/run_ch3cl_pl2f12_v3_rehessian.py": {
+      "family": "campaigns",
+      "status": "campaign-history",
+      "purpose": "Restart CH3Cl/PL2F12_lite from its last point with a fresh DFT Hessian.",
+      "responsibility": "repository/campaigns"
+    },
+    "tools/campaigns/run_ch3f_pl2f12_v3_retry.py": {
+      "family": "campaigns",
+      "status": "campaign-history",
+      "purpose": "Retry CH3F/PL2F12_lite from its last geometry with the frozen v3 protocol.",
+      "responsibility": "matrix-gui, matrix-link"
+    },
+    "tools/campaigns/run_ci_core_tests.py": {
+      "family": "campaigns",
+      "status": "maintained",
+      "purpose": "Run the checkout-only CI contract suite.",
+      "responsibility": "repository/campaigns",
+      "decision": "conservare",
+      "rationale": "Gate del workflow CI."
+    },
+    "tools/campaigns/run_corrected_lite_model_retries.py": {
+      "family": "campaigns",
+      "status": "compatibility",
+      "purpose": "Run the six lite retries with KeyMaker's frozen internal model names.",
+      "responsibility": "repository/campaigns",
+      "decision": "accorpare",
+      "rationale": "Delega a tools/campaigns/run_model_retries.py preservando il comando precedente."
+    },
+    "tools/campaigns/run_fundamental_model_retries.py": {
+      "family": "campaigns",
+      "status": "compatibility",
+      "purpose": "Complete the five fundamental frozen-model validation surfaces.",
+      "responsibility": "repository/campaigns",
+      "decision": "accorpare",
+      "rationale": "Delega a tools/campaigns/run_model_retries.py preservando il comando precedente."
+    },
+    "tools/campaigns/run_h2o_lite_four.py": {
+      "family": "campaigns",
+      "status": "campaign-history",
+      "purpose": "Submit the four frozen H2O L2_lite/PL2_lite comparisons via KeyMaker.",
+      "responsibility": "matrix-gui, matrix-link",
+      "decision": "conservare",
+      "rationale": "Campagna congelata con preset/percorsi storici e dipendenze tra driver."
+    },
+    "tools/campaigns/run_l2_lite_db_addition.py": {
+      "family": "campaigns",
+      "status": "campaign-history",
+      "purpose": "Queue the canonical L2_lite-DB control after the active campaign.",
+      "responsibility": "repository/campaigns",
+      "decision": "conservare",
+      "rationale": "Campagna congelata con preset/percorsi storici e dipendenze tra driver."
+    },
+    "tools/campaigns/run_l2_pl2_fl2_benchmark.py": {
+      "family": "campaigns",
+      "status": "campaign-history",
+      "purpose": "Run the frozen six-model validation campaign exclusively through KeyMaker.",
+      "responsibility": "matrix-gui, matrix-link",
+      "decision": "conservare",
+      "rationale": "Campagna congelata con preset/percorsi storici e dipendenze tra driver."
+    },
+    "tools/campaigns/run_l2fpa_lite_addition.py": {
+      "family": "campaigns",
+      "status": "campaign-history",
+      "purpose": "Queue the frozen L2FPA_lite validation after the existing campaigns.",
+      "responsibility": "repository/campaigns",
+      "decision": "conservare",
+      "rationale": "Campagna congelata con preset/percorsi storici e dipendenze tra driver."
+    },
+    "tools/campaigns/run_lcb25_l0_population.py": {
+      "family": "campaigns",
+      "status": "maintained",
+      "purpose": "Low-priority four-way L0 CM5/Mayer enrichment for the LCB25 library.",
+      "responsibility": "repository/campaigns",
+      "decision": "conservare",
+      "rationale": "Adapter LCB25 sopra esecutore LCB26: codice già condiviso."
+    },
+    "tools/campaigns/run_lcb26_l0_population.py": {
+      "family": "campaigns",
+      "status": "maintained",
+      "purpose": "Populate an LCB26 cache with raw L0 CM5/Mayer observables.",
+      "responsibility": "matrix-chem, matrix-oracle",
+      "decision": "conservare",
+      "rationale": "Adapter owner o utility distinta: nessuna duplicazione funzionale dimostrata."
+    },
+    "tools/campaigns/run_lcb26_mp2_harmonic.py": {
+      "family": "campaigns",
+      "status": "maintained",
+      "purpose": "Run selected LCB26 MP2/def2-TZVP Opt+Freq jobs only through KEYMAKER.",
+      "responsibility": "matrix-core, matrix-gui",
+      "decision": "conservare",
+      "rationale": "Adapter owner o utility distinta: nessuna duplicazione funzionale dimostrata."
+    },
+    "tools/campaigns/run_lcb26_xtb_harmonic.py": {
+      "family": "campaigns",
+      "status": "maintained",
+      "purpose": "Generate LINK-XTB harmonic fitting inputs exclusively through KeyMaker.",
+      "responsibility": "matrix-core, matrix-gui",
+      "decision": "conservare",
+      "rationale": "Adapter owner o utility distinta: nessuna duplicazione funzionale dimostrata."
+    },
+    "tools/campaigns/run_model_retries.py": {
+      "family": "campaigns",
+      "status": "maintained",
+      "purpose": "Plan or execute saved Keymaker retry presets through shared orchestration.",
+      "responsibility": "repository/campaigns"
+    },
+    "tools/campaigns/run_ocs_clcn_pl2f12_v3_after_ch3f.py": {
+      "family": "campaigns",
+      "status": "campaign-history",
+      "purpose": "Run OCS and ClCN PL2F12_lite v3 after successful CH3F validation.",
+      "responsibility": "matrix-gui, matrix-link"
+    },
+    "tools/campaigns/run_oracle_hbond_training.py": {
+      "family": "campaigns",
+      "status": "maintained",
+      "purpose": "Run the fixed-geometry ORACLE H-bond population matrix in parallel.",
+      "responsibility": "matrix-oracle",
+      "decision": "conservare",
+      "rationale": "Adapter owner o utility distinta: nessuna duplicazione funzionale dimostrata."
+    },
+    "tools/campaigns/run_pl2f12_deterministic_retries.py": {
+      "family": "campaigns",
+      "status": "campaign-history",
+      "purpose": "Retry the remaining PL2F12_lite cases with deterministic serial Molpro points.",
+      "responsibility": "repository/campaigns",
+      "decision": "conservare",
+      "rationale": "Campagna congelata con preset/percorsi storici e dipendenze tra driver."
+    },
+    "tools/campaigns/saccharin_beyond_pmm_accurate_batch.py": {
+      "family": "campaigns",
+      "status": "development",
+      "purpose": "Run the accurate saccharin/DMSO Beyond-PMM controls through KEYMAKER.",
+      "responsibility": "matrix-apoc, matrix-core, matrix-gaussian, matrix-gfn2, matrix-gui",
+      "scope": "research",
+      "decision": "conservare",
+      "rationale": "Riferimenti numerici indipendenti o ricerca: preservare fuori dalla superficie stabile."
+    },
+    "tools/campaigns/saccharin_beyond_pmm_certification.py": {
+      "family": "campaigns",
+      "status": "development",
+      "purpose": "Certify projected-charge Beyond-PMM response on fixed saccharin/DMSO MD.",
+      "responsibility": "matrix-core, matrix-gfn2",
+      "scope": "research",
+      "decision": "conservare",
+      "rationale": "Clustering e assegnazione dei controlli delegati a matrix-gfn2; campagna di ricerca preservata con parità verificata su MAC-STUDIO."
+    },
+    "tools/examples/distort_transition_state.py": {
+      "family": "examples",
+      "status": "maintained",
+      "purpose": "Explicitly lower TS symmetry along a non-total imaginary normal mode.",
+      "responsibility": "matrix-chem, matrix-core, matrix-gaussian, matrix-link, matrix-oracle, matrix-qm, matrix-smith"
+    },
+    "tools/examples/run_lock_zenodo_workflows.py": {
+      "family": "examples",
+      "status": "maintained",
+      "purpose": "Run complete, reproducible methyl and VSPF LOCK example workflows.",
+      "responsibility": "matrix-rovib, matrix-trinity"
+    },
+    "tools/link_sentinel_v1/make_bundle.py": {
+      "family": "link_sentinel_v1",
+      "status": "maintained",
+      "purpose": "Export a self-contained collaborator bundle, including schemas and spec.",
+      "responsibility": "repository/link_sentinel_v1"
+    },
+    "tools/link_sentinel_v1/mock_link.py": {
+      "family": "link_sentinel_v1",
+      "status": "maintained",
+      "purpose": "Standalone LINK protocol mock for testing a SENTINEL adapter.",
+      "responsibility": "repository/link_sentinel_v1"
+    },
+    "tools/link_sentinel_v1/mock_sentinel.py": {
+      "family": "link_sentinel_v1",
+      "status": "maintained",
+      "purpose": "Deterministic SENTINEL protocol mock; it contains no genetic algorithm.",
+      "responsibility": "repository/link_sentinel_v1"
+    },
+    "tools/link_sentinel_v1/protocol_validator.py": {
+      "family": "link_sentinel_v1",
+      "status": "maintained",
+      "purpose": "Dependency-free validator for the frozen LINK-SENTINEL v1 envelope.",
+      "responsibility": "repository/link_sentinel_v1"
+    },
+    "tools/maintenance/__init__.py": {
+      "family": "maintenance",
+      "status": "maintained",
+      "purpose": "Repository bootstrap, cleanup and synchronization utilities.",
+      "responsibility": "repository/maintenance"
+    },
+    "tools/maintenance/bootstrap_matrix_python.sh": {
+      "family": "maintenance",
+      "status": "maintained",
+      "purpose": "bootstrap matrix python",
+      "responsibility": "repository/maintenance"
+    },
+    "tools/maintenance/cache_gc.py": {
+      "family": "maintenance",
+      "status": "maintained",
+      "purpose": "Report or quarantine stale JSON files in an explicit cache directory.",
+      "responsibility": "repository/maintenance"
+    },
+    "tools/maintenance/clean_matrix_artifacts.sh": {
+      "family": "maintenance",
+      "status": "compatibility",
+      "purpose": "Forward the historical cleanup command to clean_matrix_generated.py.",
+      "responsibility": "repository/maintenance"
+    },
+    "tools/maintenance/clean_matrix_generated.py": {
+      "family": "maintenance",
+      "status": "maintained",
+      "purpose": "Report, quarantine or explicitly delete reproducible MATRIX artifacts.",
+      "responsibility": "repository/maintenance"
+    },
+    "tools/maintenance/quarantine_sync_bundles.py": {
+      "family": "maintenance",
+      "status": "maintained",
+      "purpose": "Quarantine old untracked MATRIX synchronization bundles.",
+      "responsibility": "repository/maintenance"
+    },
+    "tools/maintenance/sync_matrix_versions.py": {
+      "family": "maintenance",
+      "status": "maintained",
+      "purpose": "Synchronize every MATRIX component and internal requirement to VERSION.",
+      "responsibility": "repository/maintenance"
+    },
+    "tools/matrix_run.py": {
+      "family": "launchers",
+      "status": "maintained",
+      "purpose": "Hermetic source-tree fallback for the installed ``matrix`` command.",
+      "responsibility": "matrix-core"
+    },
+    "tools/qualification/analyze_tda_posthoc_models.py": {
+      "family": "qualification",
+      "status": "maintained",
+      "purpose": "Audit source weights and compare constant/affine sigma models by molecule/family.",
+      "responsibility": "matrix-gfn2"
+    },
+    "tools/qualification/audit_tda_jk_references.py": {
+      "family": "qualification",
+      "status": "maintained",
+      "purpose": "Confirm full virtual counts and completion from the isolated Oracle data.",
+      "responsibility": "repository/qualification"
+    },
+    "tools/qualification/baker_ts_frequency_qualification.py": {
+      "family": "qualification",
+      "status": "maintained",
+      "purpose": "Run and merge exact Cartesian-frequency validation for the 25 Baker TS geometries.",
+      "responsibility": "matrix-chem, matrix-core, matrix-gaussian, matrix-link, matrix-smith"
+    },
+    "tools/qualification/baker_ts_qualification.py": {
+      "family": "qualification",
+      "status": "maintained",
+      "purpose": "Run, collect and merge real-QM Baker TS qualification shards.",
+      "responsibility": "matrix-chem, matrix-core, matrix-link"
+    },
+    "tools/qualification/check_imported_tda_jk.py": {
+      "family": "qualification",
+      "status": "maintained",
+      "purpose": "Numerical contracts for independent semiempirical Coulomb/exchange kernels.",
+      "responsibility": "matrix-gfn2"
+    },
+    "tools/qualification/compare_tda_orbital_references.py": {
+      "family": "qualification",
+      "status": "maintained",
+      "purpose": "Compare unchanged resident sTDA on GFN2 and xtb4stda with QUEST targets.",
+      "responsibility": "matrix-apoc, matrix-gfn2"
+    },
+    "tools/qualification/diagnose_tda_rydberg_extent.py": {
+      "family": "qualification",
+      "status": "maintained",
+      "purpose": "Oracle-only diagnosis of diffuse-particle compression in imported Ohno K.",
+      "responsibility": "matrix-gfn2"
+    },
+    "tools/qualification/final_qualification.py": {
+      "family": "qualification",
+      "status": "maintained",
+      "purpose": "Local final qualification for the SONIC/DVR tunneling workflow.",
+      "responsibility": "matrix-dvr"
+    },
+    "tools/qualification/plot_tda_angular_holdout.py": {
+      "family": "qualification",
+      "status": "maintained",
+      "purpose": "Plot the frozen-parameter holdout without hiding unqualified targets.",
+      "responsibility": "repository/qualification"
+    },
+    "tools/qualification/plot_tda_extent_stability.py": {
+      "family": "qualification",
+      "status": "maintained",
+      "purpose": "Publication figure for the fixed-parameter extent stability study.",
+      "responsibility": "repository/qualification"
+    },
+    "tools/qualification/plot_tda_frozen_validation.py": {
+      "family": "qualification",
+      "status": "maintained",
+      "purpose": "Plot common-state correlated vertical-energy errors without energy fitting.",
+      "responsibility": "repository/qualification"
+    },
+    "tools/qualification/plot_tda_posthoc_model_analysis.py": {
+      "family": "qualification",
+      "status": "maintained",
+      "purpose": "Plot sigma descriptor diagnostics and grouped validation without training errors.",
+      "responsibility": "repository/qualification"
+    },
+    "tools/qualification/plot_tda_three_channel_correction.py": {
+      "family": "qualification",
+      "status": "maintained",
+      "purpose": "Show separate n/sigma/pi endpoints with training molecules identified.",
+      "responsibility": "repository/qualification"
+    },
+    "tools/qualification/qualify_closed_shell_stda_wfn_parity.py": {
+      "family": "qualification",
+      "status": "maintained",
+      "purpose": "Qualify resident closed-shell sTDA against std2 on one identical wfn.xtb.",
+      "responsibility": "matrix-gfn2"
+    },
+    "tools/qualification/qualify_gaussian_charge.py": {
+      "family": "qualification",
+      "status": "maintained",
+      "purpose": "Numerical qualification of the normalized Gaussian radial interaction.",
+      "responsibility": "repository/qualification"
+    },
+    "tools/qualification/qualify_gfn2_onsite_profile.py": {
+      "family": "qualification",
+      "status": "maintained",
+      "purpose": "Validate general parameter-profile and mixed-derivative assignment rules.",
+      "responsibility": "matrix-gfn2"
+    },
+    "tools/qualification/qualify_imported_ohno_tda.py": {
+      "family": "qualification",
+      "status": "maintained",
+      "purpose": "Numerical qualification with an existing PySCF installation, not a dependency.",
+      "responsibility": "matrix-gfn2"
+    },
+    "tools/qualification/qualify_independent_dft_tda.py": {
+      "family": "qualification",
+      "status": "maintained",
+      "purpose": "Frozen independent DFT/Ohno/std2 benchmark; backend ERIs are oracle-only.",
+      "responsibility": "matrix-gfn2"
+    },
+    "tools/qualification/qualify_ohno_erf_profile.py": {
+      "family": "qualification",
+      "status": "maintained",
+      "purpose": "Two-parameter Gaussian + erf/R exchange profile, qualification only.",
+      "responsibility": "repository/qualification"
+    },
+    "tools/qualification/qualify_ohno_exchange_tail.py": {
+      "family": "qualification",
+      "status": "maintained",
+      "purpose": "Qualification-only Ohno exchange-tail experiment on saved Oracle references.",
+      "responsibility": "matrix-gfn2"
+    },
+    "tools/qualification/qualify_ohno_radial_tuning.py": {
+      "family": "qualification",
+      "status": "maintained",
+      "purpose": "Constrained radial tuning with molecular leave-one-out prediction on Oracle.",
+      "responsibility": "repository/qualification"
+    },
+    "tools/qualification/qualify_projected_tda_virtuals.py": {
+      "family": "qualification",
+      "status": "maintained",
+      "purpose": "Qualify MINAO-projected virtuals against the complete imported Ohno TDA.",
+      "responsibility": "matrix-gfn2"
+    },
+    "tools/qualification/qualify_sf_tda_meci.py": {
+      "family": "qualification",
+      "status": "maintained",
+      "purpose": "Qualify FAST_TDA interstate derivatives, APOC tracking, and LINK MECI.",
+      "responsibility": "matrix-apoc, matrix-chem, matrix-gfn2, matrix-link, matrix-smith"
+    },
+    "tools/qualification/qualify_sf_tda_parity.py": {
+      "family": "qualification",
+      "status": "maintained",
+      "purpose": "Generate the external-oracle parity corpus for resident MATRIX SF-sTDA.",
+      "responsibility": "matrix-gfn2"
+    },
+    "tools/qualification/qualify_std2_geometry.py": {
+      "family": "qualification",
+      "status": "maintained",
+      "purpose": "Numerical qualification of the installed std2/LINK/APOC bridge.",
+      "responsibility": "matrix-apoc, matrix-chem, matrix-core, matrix-link, matrix-smith"
+    },
+    "tools/qualification/qualify_tda_angular_holdout.py": {
+      "family": "qualification",
+      "status": "maintained",
+      "purpose": "Frozen-parameter, symmetry-assigned QUEST holdout for vertical corrections.",
+      "responsibility": "matrix-gfn2"
+    },
+    "tools/qualification/qualify_tda_effective_exchange.py": {
+      "family": "qualification",
+      "status": "maintained",
+      "purpose": "Oracle-only response exchange scan; frozen orbitals and original Ohno J/K.",
+      "responsibility": "repository/qualification"
+    },
+    "tools/qualification/qualify_tda_extent_correction.py": {
+      "family": "qualification",
+      "status": "maintained",
+      "purpose": "One-parameter minimax extent correction using existing Oracle references.",
+      "responsibility": "matrix-gfn2"
+    },
+    "tools/qualification/qualify_tda_extent_kernel.py": {
+      "family": "qualification",
+      "status": "maintained",
+      "purpose": "Experimental covariant spatial damping of Ohno K, with no backend ERIs.",
+      "responsibility": "matrix-gfn2"
+    },
+    "tools/qualification/qualify_tda_extent_kernel_api.py": {
+      "family": "qualification",
+      "status": "maintained",
+      "purpose": "Validate the production optional K filter against archived prototype solves.",
+      "responsibility": "matrix-gfn2"
+    },
+    "tools/qualification/qualify_tda_extent_stability.py": {
+      "family": "qualification",
+      "status": "maintained",
+      "purpose": "Fixed beta=.5: state diagnostics and virtual/basis convergence on Oracle.",
+      "responsibility": "matrix-gfn2"
+    },
+    "tools/qualification/qualify_tda_frozen_validation.py": {
+      "family": "qualification",
+      "status": "maintained",
+      "purpose": "Frozen independent validation: imported references, virtual convergence, std2.",
+      "responsibility": "repository/qualification"
+    },
+    "tools/qualification/qualify_tda_jk_model.py": {
+      "family": "qualification",
+      "status": "maintained",
+      "purpose": "Separate J/K calibration on training TBE; sealed external evaluation.",
+      "responsibility": "matrix-gfn2"
+    },
+    "tools/qualification/qualify_tda_jk_references.py": {
+      "family": "qualification",
+      "status": "maintained",
+      "purpose": "Frozen QUEST references and conservative symmetry/character assignments.",
+      "responsibility": "repository/qualification"
+    },
+    "tools/qualification/qualify_tda_joint_range_exchange.py": {
+      "family": "qualification",
+      "status": "maintained",
+      "purpose": "Joint short-range response exchange / 100% tail study on Oracle.",
+      "responsibility": "repository/qualification"
+    },
+    "tools/qualification/qualify_tda_long_range_exchange.py": {
+      "family": "qualification",
+      "status": "maintained",
+      "purpose": "Oracle experiment: lambda=.9 and 100% asymptotic semiempirical exchange.",
+      "responsibility": "matrix-gfn2"
+    },
+    "tools/qualification/qualify_tda_molecular.py": {
+      "family": "qualification",
+      "status": "maintained",
+      "purpose": "Assemble the molecular FAST_TDA derivative and response qualification.",
+      "responsibility": "matrix-gfn2"
+    },
+    "tools/qualification/qualify_tda_projection_adaptive.py": {
+      "family": "qualification",
+      "status": "maintained",
+      "purpose": "Oracle comparison: full-space K projection, adaptive windows and subspaces.",
+      "responsibility": "matrix-gfn2"
+    },
+    "tools/qualification/qualify_tda_three_channel_correction.py": {
+      "family": "qualification",
+      "status": "maintained",
+      "purpose": "Qualify explicit n/sigma/pi posthoc channels and molecular sigma cross-validation.",
+      "responsibility": "matrix-gfn2"
+    },
+    "tools/qualification/qualify_tda_tracking_guards.py": {
+      "family": "qualification",
+      "status": "maintained",
+      "purpose": "Archived-state cross-basis, ambiguity and covariance diagnostics on Oracle.",
+      "responsibility": "matrix-gfn2"
+    },
+    "tools/qualification/qualify_tda_two_photon.py": {
+      "family": "qualification",
+      "status": "maintained",
+      "purpose": "Qualify matrix-free two-photon TDA response and its locality scaling.",
+      "responsibility": "matrix-gfn2"
+    },
+    "tools/qualification/qualify_tda_two_photon_corpus.py": {
+      "family": "qualification",
+      "status": "maintained",
+      "purpose": "Build the immutable closed-shell FAST_TDA two-photon qualification corpus.",
+      "responsibility": "matrix-core, matrix-gfn2"
+    },
+    "tools/qualification/qualify_tda_two_photon_external.py": {
+      "family": "qualification",
+      "status": "maintained",
+      "purpose": "Compare resident TDA two-photon response with the distinct std2 2PA routes.",
+      "responsibility": "matrix-core, matrix-gfn2"
+    },
+    "tools/qualification/qualify_tda_two_photon_gradient.py": {
+      "family": "qualification",
+      "status": "maintained",
+      "purpose": "Benchmark the complete molecular global-adjoint TDA 2PA gradient.",
+      "responsibility": "matrix-chem, matrix-core, matrix-gfn2"
+    },
+    "tools/qualification/qualify_tda_uracil_application.py": {
+      "family": "qualification",
+      "status": "maintained",
+      "purpose": "Fixed-parameter uracil application: new references, virtual convergence, std2.",
+      "responsibility": "repository/qualification"
+    },
+    "tools/qualification/qualify_tda_virtual_convergence.py": {
+      "family": "qualification",
+      "status": "maintained",
+      "purpose": "Check the adaptive virtual controller on contracts and saved HF/DFT references.",
+      "responsibility": "matrix-gfn2"
+    },
+    "tools/qualification/real_qm_e2e.py": {
+      "family": "qualification",
+      "status": "maintained",
+      "purpose": "Run the available real QM smoke path for glycine and report unavailable engines.",
+      "responsibility": "matrix-core"
+    },
+    "tools/qualification/summarize_tda_effective_exchange.py": {
+      "family": "qualification",
+      "status": "maintained",
+      "purpose": "Summarize actual rediagonalizations on common reliably matched states.",
+      "responsibility": "repository/qualification"
+    },
+    "tools/qualification/summarize_tda_extent_kernel.py": {
+      "family": "qualification",
+      "status": "maintained",
+      "purpose": "Common-cohort maximum errors for the optional extent filter inside K.",
+      "responsibility": "repository/qualification"
+    },
+    "tools/qualification/summarize_tda_extent_stability.py": {
+      "family": "qualification",
+      "status": "maintained",
+      "purpose": "Summarize fixed-state extent diagnostics without fitting or energy reassignment.",
+      "responsibility": "repository/qualification"
+    },
+    "tools/qualification/summarize_tda_frozen_validation.py": {
+      "family": "qualification",
+      "status": "maintained",
+      "purpose": "Summarize fixed-parameter validation and preserve all missing assignments.",
+      "responsibility": "repository/qualification"
+    },
+    "tools/qualification/summarize_tda_jk.py": {
+      "family": "qualification",
+      "status": "maintained",
+      "purpose": "Apply frozen qualification gates without refitting the external sample.",
+      "responsibility": "repository/qualification"
+    },
+    "tools/qualification/summarize_tda_joint_range_exchange.py": {
+      "family": "qualification",
+      "status": "maintained",
+      "purpose": "Joint range/short-exchange study: same-state comparisons and training-only selection.",
+      "responsibility": "repository/qualification"
+    },
+    "tools/qualification/summarize_tda_long_range_exchange.py": {
+      "family": "qualification",
+      "status": "maintained",
+      "purpose": "Compare 100% exchange tails with the lambda=.9 constant response.",
+      "responsibility": "repository/qualification"
+    },
+    "tools/qualification/summarize_tda_projection_adaptive.py": {
+      "family": "qualification",
+      "status": "maintained",
+      "purpose": "Aggregate final Oracle comparisons, requiring current source hashes.",
+      "responsibility": "repository/qualification"
+    },
+    "tools/qualification/summarize_tda_rydberg_extent.py": {
+      "family": "qualification",
+      "status": "maintained",
+      "purpose": "Report maximum errors of an uncalibrated spatial-K diagnostic, all controls.",
+      "responsibility": "repository/qualification"
+    },
+    "tools/qualification/summarize_tda_uracil_application.py": {
+      "family": "qualification",
+      "status": "maintained",
+      "purpose": "Common-state uracil comparison, virtual/intensity convergence and basis audit.",
+      "responsibility": "repository/qualification"
+    },
+    "tools/qualification/track_imported_ohno_targets.py": {
+      "family": "qualification",
+      "status": "maintained",
+      "purpose": "Track three identified B3LYP valence states through virtual truncation.",
+      "responsibility": "repository/qualification"
+    },
+    "tools/qualification/validate_tda_angular_correction.py": {
+      "family": "qualification",
+      "status": "maintained",
+      "purpose": "Recompute the previous QUEST cases and qualify the angular posthoc API.",
+      "responsibility": "matrix-gfn2"
+    },
+    "tools/release/__init__.py": {
+      "family": "release",
+      "status": "maintained",
+      "purpose": "Release qualification tooling invoked exclusively through Keymaker.",
+      "responsibility": "repository/release"
+    },
+    "tools/release/activate_qualified_release.py": {
+      "family": "release",
+      "status": "maintained",
+      "purpose": "Atomically activate one registry-qualified release on every MATRIX host.",
+      "responsibility": "matrix-core"
+    },
+    "tools/release/check_remote_connectivity.py": {
+      "family": "release",
+      "status": "maintained",
+      "purpose": "Preflight every enabled release host with classified SSH retries.",
+      "responsibility": "matrix-core"
+    },
+    "tools/release/compact_clean_install_evidence.py": {
+      "family": "release",
+      "status": "maintained",
+      "purpose": "Replace a disposable clean-install environment with compact proof records.",
+      "responsibility": "repository/release"
+    },
+    "tools/release/generate_host_constraints.py": {
+      "family": "release",
+      "status": "maintained",
+      "purpose": "Generate exact, architecture-specific dependency locks from MATRIX nodes.",
+      "responsibility": "matrix-core"
+    },
+    "tools/release/materialize_test_native_extensions.py": {
+      "family": "release",
+      "status": "maintained",
+      "purpose": "Materialize wheel-built native extensions for source-tree release tests.",
+      "responsibility": "repository/release"
+    },
+    "tools/release/qualify_link_standalones.py": {
+      "family": "release",
+      "status": "maintained",
+      "purpose": "Build exact-source shared wheels and qualify four LINK profiles in isolated installed environments.",
+      "responsibility": "repository/release"
+    },
+    "tools/release/qualify_remote_wheelhouses.py": {
+      "family": "release",
+      "status": "maintained",
+      "purpose": "Build and clean-install architecture-native MATRIX wheels on every node.",
+      "responsibility": "matrix-core"
+    },
+    "tools/release/release_registry.py": {
+      "family": "release",
+      "status": "maintained",
+      "purpose": "Machine-readable ownership of qualified MATRIX releases.",
+      "responsibility": "repository/release"
+    },
+    "tools/release/remote_execution.py": {
+      "family": "release",
+      "status": "maintained",
+      "purpose": "Classified, retryable SSH execution for MATRIX release operations.",
+      "responsibility": "repository/release"
+    },
+    "tools/release/run_consolidated_release_gate.py": {
+      "family": "release",
+      "status": "maintained",
+      "purpose": "Run the consolidated MATRIX release gate and emit one evidence report.",
+      "responsibility": "repository/release"
+    },
+    "tools/release/run_multihost_scientific_smoke.py": {
+      "family": "release",
+      "status": "maintained",
+      "purpose": "Run the deterministic scientific ownership smoke on every qualified runtime.",
+      "responsibility": "matrix-core"
+    },
+    "tools/release/run_reference_tests.py": {
+      "family": "release",
+      "status": "maintained",
+      "purpose": "Run the complete local suite in isolated pytest processes and retain evidence.",
+      "responsibility": "repository/release"
+    },
+    "tools/release/update_release_registry.py": {
+      "family": "release",
+      "status": "maintained",
+      "purpose": "Register a cryptographically verified PASS release-gate report.",
+      "responsibility": "repository/release"
+    },
+    "tools/release/validate_wheelhouse_install.py": {
+      "family": "release",
+      "status": "maintained",
+      "purpose": "Install one MATRIX wheelhouse into a fresh environment and qualify it.",
+      "responsibility": "repository/release"
+    },
+    "tools/release/verify_cutover_rollback.py": {
+      "family": "release",
+      "status": "maintained",
+      "purpose": "Exercise the consolidated cutover rollback without changing remote checkouts.",
+      "responsibility": "matrix-core"
+    },
+    "tools/standalone/sati/install.py": {
+      "family": "standalone",
+      "status": "maintained",
+      "purpose": "Install the supplied, hash-verified wheels without contacting an index.",
+      "responsibility": "repository/standalone"
+    },
+    "tools/standalone/sati/src/sati/__init__.py": {
+      "family": "standalone",
+      "status": "maintained",
+      "purpose": "SATI distribution facade; scientific APIs retain their original module owners.",
+      "responsibility": "repository/standalone"
+    },
+    "tools/standalone/sati/src/sati/__main__.py": {
+      "family": "standalone",
+      "status": "maintained",
+      "purpose": "Explicit SATI entry points, reusing the qualified scientific owners.",
+      "responsibility": "matrix-trinity"
+    },
+    "tools/standalone/sparks/examples/fixed_photon.py": {
+      "family": "standalone",
+      "status": "development",
+      "purpose": "Small synthetic FC/HT example; no electronic program or reference data needed.",
+      "responsibility": "matrix-sparks",
+      "scope": "sparks"
+    },
+    "tools/standalone/sparks/install.py": {
+      "family": "standalone",
+      "status": "development",
+      "purpose": "Install SPARKS from verified offline wheels or the supplied sources.",
+      "responsibility": "repository/standalone",
+      "scope": "sparks"
+    },
+    "tools/standalone/sparks/src/sparks/__init__.py": {
+      "family": "standalone",
+      "status": "development",
+      "purpose": "Standalone entry point for the independent SPARKS implementation.",
+      "responsibility": "repository/standalone",
+      "scope": "sparks"
+    },
+    "tools/standalone/sparks/src/sparks/__main__.py": {
+      "family": "standalone",
+      "status": "development",
+      "purpose": "Dispatch SPARKS scientific commands without importing optional backends.",
+      "responsibility": "matrix-sparks",
+      "scope": "sparks"
+    },
+    "tools/validation/audit_lock_belgi_differential.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Resolve the remaining LOCK/BELGI error by quantum-number regime.",
+      "responsibility": "repository/validation"
+    },
+    "tools/validation/audit_lock_dme_cdms_catalog.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Audit the public CDMS dimethyl-ether calculated catalog for LOCK.",
+      "responsibility": "repository/validation"
+    },
+    "tools/validation/audit_lock_fourier_actions.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Measure affine PI coordinate actions using the original SMITH definitions.",
+      "responsibility": "matrix-chem, matrix-smith"
+    },
+    "tools/validation/benchmark_lock_calpgm_runtime.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Benchmark the production coupled-F CALPGM runtime and symmetry split.",
+      "responsibility": "matrix-rovib"
+    },
+    "tools/validation/benchmark_lock_calpgm_scaling.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Measure cold/warm CALPGM scaling with explicit BLAS thread control.",
+      "responsibility": "matrix-rovib"
+    },
+    "tools/validation/benchmark_lock_ch3sh_ram36.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Benchmark cached RAM36 assembly and parallel CH3SH diagonalization.",
+      "responsibility": "matrix-rovib"
+    },
+    "tools/validation/benchmark_lock_confined_metric.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Benchmark and verify LOCK's full confined multidimensional kinetic action.",
+      "responsibility": "matrix-rovib"
+    },
+    "tools/validation/benchmark_lock_multi_lam_jacobian.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Profile serial and parallel analytic LOCK multi-LAM Jacobians.",
+      "responsibility": "matrix-rovib"
+    },
+    "tools/validation/benchmark_lock_variational_matrix_free.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Benchmark dense assembly against LOCK's factorized rovibronic action.",
+      "responsibility": "matrix-rovib"
+    },
+    "tools/validation/build_lcb26_bdpcs3_references.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Import certified DPCS3 geometries and call SMITH's existing BDPCS3 tool.",
+      "responsibility": "matrix-chem, matrix-geomlearn"
+    },
+    "tools/validation/build_lock_zenodo_fixture.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Build the compact LOCK golden fixture from the archived Zenodo materials.",
+      "responsibility": "repository/validation"
+    },
+    "tools/validation/compare_lock_pi_lines.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Compare assigned lines using explicit published PI cycles and native labels.",
+      "responsibility": "repository/validation"
+    },
+    "tools/validation/continue_lock_fourier_scan.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Resume numerical qualification of a Fourier-reconstructed QM scan.",
+      "responsibility": "matrix-chem, matrix-dvr, matrix-numerics, matrix-rovib"
+    },
+    "tools/validation/converge_lock_ch3sh_basis.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Measure CH3SH RAM36 Fourier and contracted-basis convergence at high J.",
+      "responsibility": "matrix-rovib"
+    },
+    "tools/validation/decide_lock_overlap_refinement.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Apply preregistered gates before launching another expensive RAM fit.",
+      "responsibility": "repository/validation"
+    },
+    "tools/validation/diagnose_lock_ch3sh_residuals.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Localize the remaining LOCK-RAM36 CH3SH frequency residuals.",
+      "responsibility": "repository/validation"
+    },
+    "tools/validation/fit_lock_ho2.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Perform the weighted LOCK fit of the assigned HO2 literature subset.",
+      "responsibility": "matrix-rovib"
+    },
+    "tools/validation/fit_lock_ho2_saito.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Fit the complete Saito HO2 microwave subset distributed by JPL.",
+      "responsibility": "matrix-rovib"
+    },
+    "tools/validation/fit_lock_zenodo_lam.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Recover LAM surface scales from the archived Rotational_Tunneling spectrum.",
+      "responsibility": "matrix-rovib"
+    },
+    "tools/validation/freeze_lock_release_candidate.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Create or verify the reproducible LOCK release-candidate manifest.",
+      "responsibility": "repository/validation"
+    },
+    "tools/validation/generate_matrix_gfn2_embedding_reference.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Freeze an xTB hard-point-charge electrostatic-embedding reference.",
+      "responsibility": "repository/validation"
+    },
+    "tools/validation/generate_matrix_gfn2_reference.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Freeze black-box GFN2-xTB reference values for MATRIX-GFN2 development.",
+      "responsibility": "matrix-link"
+    },
+    "tools/validation/generate_matrix_gfn2_workflow_reference.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Freeze xTB optimization trajectories and harmonic Hessians.",
+      "responsibility": "repository/validation"
+    },
+    "tools/validation/generate_matrix_gfn2_xtb_oracle.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Generate a provenance-bearing GFN2 reference corpus with the xTB executable.",
+      "responsibility": "repository/validation"
+    },
+    "tools/validation/interpolate_lock_qm_scan.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Reconstruct incomplete periodic QM scans from converged samples only.",
+      "responsibility": "matrix-chem, matrix-dvr, matrix-rovib"
+    },
+    "tools/validation/profile_lock_real_cases.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Profile representative production paths for four chemically distinct LOCK cases.",
+      "responsibility": "repository/validation"
+    },
+    "tools/validation/qualify_keymaker_remote_recovery.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Launch one bounded analytic regression job, disconnect its monitor, and recover it.",
+      "responsibility": "matrix-core, matrix-gui"
+    },
+    "tools/validation/qualify_lock_invariant_scan.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Qualify a PI-constrained Fourier model against unchanged QM geometries.",
+      "responsibility": "matrix-chem, matrix-dvr, matrix-rovib"
+    },
+    "tools/validation/qualify_lock_predictive_uncertainty.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Audit experimental and QM-predicate uncertainty claims in frozen LOCK cases.",
+      "responsibility": "repository/validation"
+    },
+    "tools/validation/qualify_lock_reference_scope.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Freeze the expanded LOCK scientific scope and its numerical evidence.",
+      "responsibility": "matrix-rovib, matrix-smith"
+    },
+    "tools/validation/qualify_lock_scientific_workflow.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Numerically qualify the integrated LOCK scientific-workflow additions.",
+      "responsibility": "matrix-gf, matrix-rovib"
+    },
+    "tools/validation/qualify_sati_standalone.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Qualify a built SATI archive without parent-checkout imports or online installs.",
+      "responsibility": "repository/validation"
+    },
+    "tools/validation/refine_lock_pi_scan.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "QM-predicate refinement with a reusable native sector evaluator.",
+      "responsibility": "matrix-chem, matrix-rovib"
+    },
+    "tools/validation/run_lcb26_keymaker_gfn2_geometries.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Add PCS2- or BDPCS3-seeded KeyMaker/MATRIX-GFN2 minima incrementally.",
+      "responsibility": "matrix-chem, matrix-gui"
+    },
+    "tools/validation/run_lock_qm_scan.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Prepare and resume independent GDV relaxed scans of SMITH bridge torsions.",
+      "responsibility": "matrix-chem, matrix-dvr, matrix-gaussian, matrix-oracle, matrix-rovib, matrix-smith"
+    },
+    "tools/validation/run_matrix_gfn2_cm5_qualification.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Qualify whole-molecule GFN2-Hirshfeld/CM5 populations.",
+      "responsibility": "matrix-gfn2"
+    },
+    "tools/validation/run_matrix_gfn2_corpus.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Run the autonomous MATRIX-GFN2 calculator against the frozen 18-case corpus.",
+      "responsibility": "matrix-gfn2"
+    },
+    "tools/validation/run_matrix_gfn2_embedding_qualification.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Qualify MATRIX point-charge embedding against a frozen xTB reference.",
+      "responsibility": "matrix-gfn2"
+    },
+    "tools/validation/run_matrix_gfn2_end_to_end_qualification.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Aggregate every autonomous MATRIX-GFN2 scientific workflow gate.",
+      "responsibility": "repository/validation"
+    },
+    "tools/validation/run_matrix_gfn2_performance.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Benchmark CPU parallelism and report available GFN2 diagonalizer devices.",
+      "responsibility": "matrix-gfn2, matrix-numerics"
+    },
+    "tools/validation/run_matrix_gfn2_solver_qualification.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Qualify hybrid SP2, Newton--Schulz, batching, and implicit derivatives.",
+      "responsibility": "matrix-gfn2"
+    },
+    "tools/validation/run_matrix_gfn2_sparse_certification.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Certify domain-sparse SP2 against dense purification and scaling invariants.",
+      "responsibility": "matrix-gfn2"
+    },
+    "tools/validation/run_matrix_gfn2_workflow_qualification.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Qualify autonomous MATRIX optimization and vibrations against frozen xTB.",
+      "responsibility": "matrix-gfn2"
+    },
+    "tools/validation/solve_lock_pi_sectors.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Bounded native DVR qualification in certified cyclic translation sectors.",
+      "responsibility": "matrix-chem, matrix-rovib"
+    },
+    "tools/validation/tomograph_lock_belgi_operators.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Blind operator tomography for the residual LOCK/BELGI differential.",
+      "responsibility": "matrix-rovib"
+    },
+    "tools/validation/validate_lock_2mf_overlap_tracking.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Cross-molecule overlap-tracking validation on the public 2-methylfuran set.",
+      "responsibility": "matrix-rovib"
+    },
+    "tools/validation/validate_lock_calpgm_general.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Qualify CALPGM tensors independently of any molecule-specific table.",
+      "responsibility": "matrix-rovib"
+    },
+    "tools/validation/validate_lock_ch3o_native_fit.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Validate general native CALPGM fitting on the 970-component CH3O set.",
+      "responsibility": "matrix-rovib"
+    },
+    "tools/validation/validate_lock_ch3o_native_operators.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Qualify native LOCK factors for every operator in the public CH3O model.",
+      "responsibility": "matrix-rovib"
+    },
+    "tools/validation/validate_lock_ch3o_spcat_intensity.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Compare native LOCK frequencies and intensities with an SPCAT catalog.",
+      "responsibility": "matrix-rovib"
+    },
+    "tools/validation/validate_lock_ch3sh_overlap_tracking.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Validate persistent CH3SH RAM state identity across parameter updates.",
+      "responsibility": "matrix-rovib"
+    },
+    "tools/validation/validate_lock_fad_multidimensional.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Qualify the molecular formic-acid-dimer two-dimensional LOCK manifold.",
+      "responsibility": "matrix-rovib, matrix-smith"
+    },
+    "tools/validation/validate_lock_fit_suite.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Run independent LOCK fit checks and write one machine-readable report.",
+      "responsibility": "matrix-rovib"
+    },
+    "tools/validation/validate_lock_ho2.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Validate LOCK against the six measured HO2 1_01 <- 0_00 components.",
+      "responsibility": "matrix-rovib"
+    },
+    "tools/validation/validate_lock_literature_regimes.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Qualify LOCK in three published open-shell rovibrational regimes.",
+      "responsibility": "matrix-rovib"
+    },
+    "tools/validation/validate_lock_malonaldehyde_end_to_end.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Freeze and validate the general-LAM malonaldehyde production chain.",
+      "responsibility": "matrix-rovib"
+    },
+    "tools/validation/validate_lock_morpheus_correlated.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Qualify the native LOCK-to-MORPHEUS correlated handoff on water.",
+      "responsibility": "matrix-rovib"
+    },
+    "tools/validation/validate_lock_multi_lam_response.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Qualify analytic multi-LAM surface response against central differences.",
+      "responsibility": "matrix-rovib"
+    },
+    "tools/validation/validate_lock_pi_transport.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Qualify two-top PI spectra, finite-basis transport, and numerical cost.",
+      "responsibility": "matrix-dvr, matrix-rovib"
+    },
+    "tools/validation/validate_lock_production_engine.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Qualify compiled, parallel, checkpoint, and cross-program LOCK production paths.",
+      "responsibility": "matrix-rovib"
+    },
+    "tools/validation/validate_lock_qm_predicates.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Validate real QM predicates and their deterministic experimental split.",
+      "responsibility": "matrix-rovib"
+    },
+    "tools/validation/validate_lock_qualification_suite2.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Run the second LOCK spin/hyperfine qualification suite.",
+      "responsibility": "matrix-rovib"
+    },
+    "tools/validation/validate_lock_radical_blind.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Blind radical benchmark from public CH3O and HO2 assigned spectra.",
+      "responsibility": "matrix-rovib"
+    },
+    "tools/validation/validate_lock_ram36_fit_engine.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Qualify the general rank-screened RAM36 nonlinear fit engine.",
+      "responsibility": "matrix-rovib"
+    },
+    "tools/validation/validate_lock_ram36_operator_registry.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Qualify the table-driven RAM36 operator registry and solver path.",
+      "responsibility": "matrix-rovib"
+    },
+    "tools/validation/validate_lock_ram_k.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Recompute the frozen LOCK/BELGI RAM K-contracted reference.",
+      "responsibility": "matrix-rovib"
+    },
+    "tools/validation/validate_lock_scientific_suite3.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Aggregate the third LOCK scientific qualification suite.",
+      "responsibility": "repository/validation"
+    },
+    "tools/validation/validate_lock_scientific_suite4.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Aggregate the cross-program, multi-LAM, radical, and multi-spin evidence.",
+      "responsibility": "repository/validation"
+    },
+    "tools/validation/validate_lock_zenodo.py": {
+      "family": "validation",
+      "status": "maintained",
+      "purpose": "Validate LOCK against the compact, provenance-checked Zenodo golden fixture.",
+      "responsibility": "matrix-rovib"
+    },
+    "tools/zaff/__init__.py": {
+      "family": "zaff",
+      "status": "maintained",
+      "purpose": "ZAFF acquisition, fitting and analysis campaigns.",
+      "responsibility": "repository/zaff"
+    },
+    "tools/zaff/analyze_saccharin_sonic_field.py": {
+      "family": "zaff",
+      "status": "maintained",
+      "purpose": "Test a direct ZAFF-like fit in the frozen SONIC coordinate basis.",
+      "responsibility": "matrix-chem, matrix-gaussian, matrix-qm, matrix-zaff"
+    },
+    "tools/zaff/analyze_zaff_iijj.py": {
+      "family": "zaff",
+      "status": "maintained",
+      "purpose": "Rank physically local ZAFF K_iijj support from a normal-QFF projection.",
+      "responsibility": "matrix-architect, matrix-gaussian, matrix-vpt2-vci"
+    },
+    "tools/zaff/build_saccharin_primitive_manifest.py": {
+      "family": "zaff",
+      "status": "maintained",
+      "purpose": "Build the explicit saccharin primitive-coordinate manifest for ZAFF.",
+      "responsibility": "repository/zaff"
+    },
+    "tools/zaff/compare_zaff_gaussian_anharmonic.py": {
+      "family": "zaff",
+      "status": "maintained",
+      "purpose": "Compare the glycine ZAFF normal QFF with a Gaussian Freq=Anharm reference.",
+      "responsibility": "matrix-architect, matrix-chem, matrix-gaussian, matrix-gf, matrix-smith, matrix-vpt2-vci"
+    },
+    "tools/zaff/diagnose_zaff_residuals.py": {
+      "family": "zaff",
+      "status": "maintained",
+      "purpose": "Assess ZAFF residual ledgers without changing fitted parameters.",
+      "responsibility": "repository/zaff"
+    },
+    "tools/zaff/plot_diagonal_ir_overlap.py": {
+      "family": "zaff",
+      "status": "maintained",
+      "purpose": "Plot mirrored MP2/ZAFF IR spectra and the ordinary-mode overlap matrix.",
+      "responsibility": "repository/zaff"
+    },
+    "tools/zaff/project_saccharin_mp2_hessian.py": {
+      "family": "zaff",
+      "status": "maintained",
+      "purpose": "Project the saccharin MP2 Hessian onto the frozen ZAFF primitive pool.",
+      "responsibility": "matrix-chem, matrix-gaussian, matrix-zaff"
+    },
+    "tools/zaff/report_zaff_parameter_coverage.py": {
+      "family": "zaff",
+      "status": "maintained",
+      "purpose": "Report ZAFF parameter coverage over electronic reference records.",
+      "responsibility": "repository/zaff"
+    },
+    "tools/zaff/scan_saccharin_sonic_couplings.py": {
+      "family": "zaff",
+      "status": "maintained",
+      "purpose": "Scan sparse direct-SONIC couplings with mandatory ring/substituent terms.",
+      "responsibility": "matrix-chem, matrix-gaussian"
+    },
+    "tools/zaff/zaff_build_monomer_reference.py": {
+      "family": "zaff",
+      "status": "maintained",
+      "purpose": "Build one portable ZAFF monomer reference from a rigid geometry.",
+      "responsibility": "matrix-architect, matrix-chem, matrix-pyscf, matrix-zaff"
+    },
+    "tools/zaff/zaff_glycine_torsion_prescan.py": {
+      "family": "zaff",
+      "status": "maintained",
+      "purpose": "Complete glycine ZAFF torsions with cheap prescans and controlled fallback.",
+      "responsibility": "matrix-architect, matrix-chem, matrix-smith"
+    },
+    "tools/zaff/zaff_promote_team_plus_ring.py": {
+      "family": "zaff",
+      "status": "maintained",
+      "purpose": "Build and validate a reproducible five- or six-ring ZAFF field.",
+      "responsibility": "matrix-architect, matrix-chem, matrix-gaussian, matrix-smith"
+    },
+    "tools/zaff/zaff_remote_gaussian_point.py": {
+      "family": "zaff",
+      "status": "maintained",
+      "purpose": "Evaluate one ZAFF anharmonic request with GDV/Gaussian locally or remotely.",
+      "responsibility": "matrix-architect, matrix-core, matrix-gaussian, matrix-smith"
+    },
+    "tools/zaff/zaff_reproject_ring_scan_contract.py": {
+      "family": "zaff",
+      "status": "maintained",
+      "purpose": "Reproject saved Cartesian ring-scan points onto the current CHARM contract.",
+      "responsibility": "matrix-architect, matrix-smith"
+    },
+    "tools/zaff/zaff_ring_puckering_scan.py": {
+      "family": "zaff",
+      "status": "maintained",
+      "purpose": "Prepare, run and fit a pole-safe ZAFF RPck energy/gradient scan.",
+      "responsibility": "matrix-architect, matrix-chem, matrix-gaussian, matrix-smith, matrix-xtb"
+    },
+    "tools/zaff/zaff_symmetric_stretch_bend.py": {
+      "family": "zaff",
+      "status": "maintained",
+      "purpose": "Acquire the two local XH2 K_ssbb terms from eight QM gradients.",
+      "responsibility": "matrix-architect, matrix-smith"
+    },
+    "tools/zaff/zaff_team_plus_ring_phase_fit.py": {
+      "family": "zaff",
+      "status": "maintained",
+      "purpose": "Fit pole-safe TEAM+ valence--(PhiP1,PhiP2) terms from Gaussian Hessians.",
+      "responsibility": "matrix-architect, matrix-chem, matrix-gaussian, matrix-smith"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.lam_spectral_fit_checkpoint.v1",
+  "type": "object",
+  "required": ["schema", "variables", "state_assignments", "observations", "operator_manifest_digest", "history"],
+  "properties": {
+    "primitive_basis": {"enum": ["auto", "fourier", "dvr"]},
+    "fourier_cutoffs": {"type": ["array", "null"], "items": {"type": ["integer", "null"], "minimum": 0}},
+    "k_contraction_states": {"type": ["integer", "null"], "minimum": 1},
+    "k_contraction_reference_values": {"type": ["array", "null"], "items": {"type": "number"}},
+    "schema": {"const": "matrix.lock.lam_spectral_fit_checkpoint.v1"},
+    "variables": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "required": ["name", "path", "value"],
+        "properties": {
+          "name": {"type": "string"},
+          "path": {"type": "string"},
+          "value": {"type": "number"}
+        }
+      }
+    },
+    "state_assignments": {"type": "array"},
+    "observations": {"type": "array", "minItems": 1},
+    "operator_manifest_digest": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+    "history": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["evaluation", "chi_square", "training_rms_MHz", "validation_rms_MHz", "values"],
+        "properties": {
+          "evaluation": {"type": "integer", "minimum": 1},
+          "chi_square": {"type": "number", "minimum": 0},
+          "training_rms_MHz": {"type": "number", "minimum": 0},
+          "validation_rms_MHz": {"type": ["number", "null"], "minimum": 0},
+          "values": {"type": "array", "items": {"type": "number"}}
+        }
+      }
+    }
+  }
+}

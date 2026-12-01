@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.calpgm_native_result.v1",
+  "type": "object",
+  "required": ["schema", "factorized_backend", "spin_twice", "parameter_count", "blocks"],
+  "properties": {
+    "schema": {"const": "matrix.lock.calpgm_native_result.v1"},
+    "model_schema": {"type": ["string", "null"]},
+    "matrix_free_threshold": {"type": "integer", "minimum": 1},
+    "factorized_backend": {"enum": ["auto", "python", "compiled"]},
+    "block_quantum_number": {"enum": ["J", "F"]},
+    "n_max": {"type": ["integer", "null"], "minimum": 0},
+    "spin_twice": {"type": "array", "items": {"type": "integer", "minimum": 0}},
+    "parameter_count": {"type": "integer", "minimum": 1},
+    "blocks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["basis", "dimension", "retained_levels", "energies_MHz", "maximum_residual_MHz", "backend"],
+        "oneOf": [
+          {"required": ["J"]},
+          {"required": ["F"]}
+        ],
+        "properties": {
+          "J": {"type": "integer", "minimum": 0},
+          "F": {"type": "integer", "minimum": 0},
+          "basis": {"enum": ["spin-free-rotational", "coupled-F-Wigner"]},
+          "dimension": {"type": "integer", "minimum": 1},
+          "working_dimension": {"type": "integer", "minimum": 1},
+          "retained_levels": {"type": "integer", "minimum": 1},
+          "energies_MHz": {"type": "array", "items": {"type": "number"}},
+          "maximum_residual_MHz": {"type": "number", "minimum": 0},
+          "backend": {"type": "string"},
+          "reused_subspace": {"type": "boolean"}
+        }
+      }
+    }
+  }
+}

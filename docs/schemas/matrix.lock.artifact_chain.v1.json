@@ -1,0 +1,60 @@
+{
+  "$id": "matrix.lock.artifact_chain.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": true,
+  "properties": {
+    "artifacts": {
+      "items": {
+        "additionalProperties": false,
+        "required": [
+          "owner",
+          "schema",
+          "upstream_sha256",
+          "payload",
+          "sha256"
+        ],
+        "type": "object"
+      },
+      "maxItems": 5,
+      "minItems": 5,
+      "type": "array"
+    },
+    "owners": {
+      "maxItems": 5,
+      "minItems": 5,
+      "prefixItems": [
+        {
+          "const": "ORACLE"
+        },
+        {
+          "const": "SMITH"
+        },
+        {
+          "const": "GF"
+        },
+        {
+          "const": "TRINITY"
+        },
+        {
+          "const": "LOCK"
+        }
+      ],
+      "type": "array"
+    },
+    "schema": {
+      "const": "matrix.lock.artifact_chain.v1"
+    },
+    "terminal_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema",
+    "owners",
+    "artifacts",
+    "terminal_sha256"
+  ],
+  "title": "matrix.lock.artifact_chain.v1",
+  "type": "object"
+}

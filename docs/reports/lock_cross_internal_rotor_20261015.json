@@ -1,0 +1,119 @@
+{
+  "schema": "matrix.lock.cross_internal_rotor.v1",
+  "molecule": "acetone, two equivalent methyl internal rotors",
+  "source": {
+    "xiam.tgz": {
+      "url": "http://info.ifpan.edu.pl/~kisiel/introt/xiam/xiam-25e.tgz",
+      "sha256": "d69b462ca452d8b1b5fdf60ba172d7259c37669000d0779cfb1ad775e74db094"
+    },
+    "aceton.xi": {
+      "url": "http://info.ifpan.edu.pl/~kisiel/introt/xiam/aceton.xi",
+      "sha256": "51b22385740800fac434c88a9df7f58c609505ea5f5aa1a98dc8dea46f1ba00e"
+    },
+    "aceton.xo": {
+      "url": "http://info.ifpan.edu.pl/~kisiel/introt/xiam/aceton.xo",
+      "sha256": "79e54ae448348dc23ef88bc4ca1f8dc6edeeb38936bb29f0c894045b262169ce"
+    },
+    "erham.for": {
+      "url": "http://info.ifpan.edu.pl/~kisiel/introt/erham/erhamv16g-r3.for",
+      "sha256": "3ea69d627188a2c94dc028347fa725cabca61e0b170f2cb2d60369dd1659908b"
+    },
+    "ac10x.in": {
+      "url": "http://info.ifpan.edu.pl/~kisiel/introt/erham/ac10x-r3.in",
+      "sha256": "1eee93e6aca0ddba2bfb6ebda46372ce53650c06346481af1a8cec3f8862a4d5"
+    },
+    "ac10x.out": {
+      "url": "http://info.ifpan.edu.pl/~kisiel/introt/erham/ac10x-r3.out",
+      "sha256": "7251f3cb93a1cc795821945f1e1e6174c63f14a755810fb732496cf69f47fc16"
+    }
+  },
+  "external_reproduction": {
+    "xiam_selected_frequency_maximum_difference_GHz": 0.0,
+    "erham_standard_deviation_difference": 0.0
+  },
+  "xiam": {
+    "version": "2.5E",
+    "run_seconds": 0.3656969170551747,
+    "result": {
+      "BJ": 6.7115475,
+      "BK": 3.4559305,
+      "B-": 1.8035855,
+      "F": 167.60089328,
+      "V1n": 7981.026915,
+      "rho": 0.062257579,
+      "beta": 0.446445707,
+      "rigid_1_11_minus_0_00_GHz": 15.07544,
+      "torsion_1_11_minus_0_00_GHz": 15.098294
+    },
+    "portability_patch": "gfortran C-wrapper symbol spelling only"
+  },
+  "erham": {
+    "version": "V16g-R3",
+    "run_seconds": 6.983969958964735,
+    "result": {
+      "final_standard_deviation": 2.4172771,
+      "singular_values_used": 40,
+      "A_MHz": 10177.2026797,
+      "B_MHz": 8502.84564073,
+      "C_MHz": 4910.25168865
+    },
+    "portability_patches": [
+      "RANDOM to standard RANDOM_NUMBER",
+      "explicit legacy assumed-array extents for title and dipole",
+      "read both filenames before reassigning preconnected unit 5",
+      "IFPR 4 to 3 to suppress optional interactive catalog output"
+    ]
+  },
+  "lock": {
+    "model": "two-dimensional periodic DVR mapped from XIAM low-order constants",
+    "mapping": {
+      "A_MHz": 10167.478,
+      "B_MHz": 8515.133,
+      "C_MHz": 4907.9619999999995,
+      "V3_MHz": 7981026.915
+    },
+    "grid_shape": [
+      18,
+      18
+    ],
+    "lam_states": 32,
+    "J_range": [
+      0,
+      24
+    ],
+    "rigid_1_11_minus_0_00_GHz": 15.075439999999999,
+    "serial_seconds": 4.125954875024036,
+    "parallel_seconds": 3.7007272080518305,
+    "workers": 4,
+    "speedup": 1.1149038129714124,
+    "maximum_serial_parallel_energy_difference_MHz": 0.0,
+    "hermiticity_error_MHz": 1.3015628661377063e-09,
+    "assembly_backends": [
+      "lock-cpp"
+    ],
+    "diagonalizer_backends": [
+      "scipy"
+    ]
+  },
+  "scientific_scope": {
+    "common_result": "identical rigid asymmetric-top limit and reproducible external reference runs",
+    "nonidentity_note": "XIAM, ERHAM, and LOCK use different finite effective/variational Hamiltonians; their higher-order parameters are not interchangeable",
+    "lock_novelty": [
+      "variational DVR treatment of one or two arbitrary LAM coordinates",
+      "coordinate-dependent rotational, distortion, dipole, and spin tensors",
+      "contraction over LAM functions for fine/hyperfine structure and intensities",
+      "parallel independent J and F blocks with serial-equivalence checks",
+      "compiled assembly, partial eigensolvers, matrix-free large-block path",
+      "one typed artifact model from QM surfaces through fit and prediction"
+    ],
+    "lock_robustness": [
+      "positive-definite kinetic and rotational metrics checked at input",
+      "Hamiltonian hermiticity reported",
+      "molecular-symmetry sectors and state parents retained",
+      "external downloads checksum pinned and temporary builds removed"
+    ]
+  },
+  "acceptance": {
+    "passed": true
+  }
+}

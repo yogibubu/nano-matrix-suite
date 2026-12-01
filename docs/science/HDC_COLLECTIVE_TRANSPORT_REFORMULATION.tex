@@ -1,0 +1,170 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\title{Collective composition by operator transport: derivation and scope}
+\author{Working derivation}
+\date{21 October 2026}
+\begin{document}
+\maketitle
+
+\section{Replace independent pair branches by one common connection}
+Let $K(s)$ be a specified smooth Hermitian operator on a fixed occupation
+support. The parameter $s$ describes an explicitly specified homotopy; it is
+not a resonance-selection threshold. On an interval where its spectrum is
+simple, write $\mathcal L_s X=[K(s),X]$. In the Hilbert--Schmidt inner
+product $\mathcal L_s$ is self-adjoint, with eigenvalues $E_a-E_b$.
+Define
+\begin{equation}
+ A(s)=-\mathcal L_s^+\dot K(s),\qquad
+ \dot U=A U,\qquad U(0)=I,
+ \label{eq:connection}
+\end{equation}
+where the superscript $+$ denotes the inverse on the nonzero commutator
+subspace, with zero action on the commutant. This is the parallel-transport
+connection for the spectral subspaces of the specified $K$. It is a standard
+spectral construction, not a new scalar HDC identity.
+
+For Hermitian $\dot K$, $A^\dagger=-A$. In an instantaneous eigenbasis,
+\[
+ A_{ba}=\frac{\dot K_{ba}}{E_a-E_b}\quad(a\ne b),\qquad A_{aa}=0.
+\]
+Indeed differentiating $K|a\rangle=E_a|a\rangle$ gives this off-diagonal
+matrix element. Therefore
+\[
+ P_a(s)=U(s)P_a(0)U(s)^\dagger,\qquad \dot P_a=[A,P_a].
+\]
+All channels share one $A$ and one $U$. Pair phases and pair-order branch
+choices are absent. Initial spectral projectors must be supplied, or known
+analytically, as they are for a nondegenerate diagonal harmonic seed.
+
+\section{An algebraic expression for the connection without characteristic roots}
+For $N$ simple levels put $M=N(N-1)/2$ and introduce
+\[
+ Q(x)=\prod_{a<b}\left[x-(E_a-E_b)^2\right]
+     =\sum_{j=0}^{M}q_jx^j.
+\]
+Its coefficients require no individual energy roots. For $k=1,\ldots,M$,
+\[
+ p_k=\tfrac12\Tr(\mathcal L^{2k})
+     =\sum_{a<b}(E_a-E_b)^{2k}.
+\]
+Newton identities recover the coefficients from these traces: with
+$Q(x)=x^M+c_1x^{M-1}+\cdots+c_M$ and $c_0=1$,
+\[
+ c_k=-\frac1k\sum_{r=1}^{k}c_{k-r}p_r,\qquad q_j=c_{M-j}.
+\]
+Since $q_0\ne0$ on the simple-spectrum domain,
+\begin{equation}
+ \mathcal L^+=-\frac{1}{q_0}
+       \sum_{j=1}^{M}q_j\mathcal L^{2j-1}.
+ \label{eq:inverse}
+\end{equation}
+To check this, apply the polynomial to a commutator eigenvalue $d$.
+At $d=0$ every odd power vanishes. At $d\ne0$, $Q(d^2)=0$ implies
+$-\sum_{j\ge1}q_jd^{2j-1}/q_0=1/d$.
+Equation~\eqref{eq:inverse} is an exact finite algebraic formula for $A$.
+It neither computes physical eigenvectors nor introduces a denominator cutoff.
+It is not a scalable numerical recommendation: the superoperator has dimension
+$N^2$, the polynomial degree grows quadratically, and coefficient evaluation
+becomes ill conditioned near degeneracies. The implementation is consequently
+a small-system research audit only.
+
+\section{Collective composition and the isolated pair}
+The exact composition is
+\[
+ U(s)=\mathcal P\exp\left[\int_0^s A(t)\,dt\right].
+\]
+A fixed finite approximation uses common Cayley factors,
+\[
+ U_{j+1}=\left(I-\tfrac h2A(s_{j+1/2})\right)^{-1}
+          \left(I+\tfrac h2A(s_{j+1/2})\right)U_j.
+\]
+Every factor is unitary. Its denominator is nonsingular for antihermitian $A$,
+and finite composition is continuous wherever $A$ is continuous. The step
+count controls numerical integration, not selection of physical interactions.
+This finite approximation has second-order integration error; it is not an
+exact stationary solution.
+
+For $K(s)=\left(\begin{smallmatrix}0&sg\\sg&d\end{smallmatrix}\right)$,
+$d>0$, $g$ real, all $A(s)$ commute and
+\[
+ A(s)=\frac{gd}{d^2+4s^2g^2}
+ \begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+ \int_0^1 A(s)ds=\tfrac12\arctan(2g/d)
+ \begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+\]
+The exact two-state DC rotation is recovered by analytic integration.
+For a complex coupling of constant phase the same result follows by a
+constant basis gauge. General multistate connections do not commute: replacing
+the path-ordered exponential by the exponential of its integral drops
+collective commutators and is not justified.
+
+\section{Continuity, real degeneracies, and properties}
+On a compact path with a positive minimum spectral separation, $A$ is smooth.
+Thus $U$, the transported projectors, and
+\[
+ O_{\mathrm{eff}}=U^\dagger O U,\qquad
+ S_{JI}=\Tr(P_J O\rho_I O^\dagger)
+\]
+are continuous. This is conditional on spectral separation of the requested
+subspaces; it is not a global smooth gauge for every individual eigenvector.
+
+For complete isolated multiplets $P_I$, transport the whole subspaces.
+The intercluster equation is
+\[
+ [K,A]=-\dot K+\sum_I P_I\dot K P_I,
+ \qquad P_I A P_I=0.
+\]
+It involves only intercluster separations. Internal degeneracies do not
+require individual state labels. The simple-spectrum polynomial audit does
+not implement this block extension. Cluster changes at actual gap closures
+and topologically necessary frame charts must be stated explicitly.
+
+For the previously failed rays $K(s;t)=D+stV_{\mathbf w}$,
+$D=\operatorname{diag}(4,3,2,1)$, all initial gaps are nonzero.
+Equation~\eqref{eq:connection} gives $A=O(t)$ uniformly in $s$, hence
+$U=I+O(t)$ and all projectors approach the same limits independently of
+$\mathbf w$. No artificial sorting or finite reversed-gap rotation remains.
+
+\section{Numerical audit}
+The fixed script \texttt{verify\_hdc\_collective\_transport.py} implements
+the trace polynomial and Cayley factors. A physical eigensolver is used only
+as an independent endpoint reference, never inside the transport.
+For the same three decoupling rays used in the failed composition, the
+between-ray projector span is $2.98137\times10^{-3}$,
+$2.98142\times10^{-6}$, and $2.98142\times10^{-9}$ at
+$t=10^{-3},10^{-6},10^{-9}$: the finite limiting discrepancy is removed.
+The maximum reference error at $10^{-9}$ is $9.54\times10^{-16}$.
+For a complex three-state example the projector errors at 32, 64, and 128
+steps are $1.384\times10^{-6}$, $3.459\times10^{-7}$, and
+$8.647\times10^{-8}$, consistent with second-order integration.
+Unitarity defects stay below $4.8\times10^{-15}$.
+These checks establish the stated transport properties on these gapped paths.
+
+\section{The outstanding algebraic HDC closure}
+The connection is algebraic in the entries of $K$ and $\dot K$. If these
+are occupation-number ladder expressions, its finite entries are algebraic
+in the same inputs. The solution $U$, however, still requires transport,
+and generally retains path ordering. This is not yet a static formula
+$M_{\Delta}(\mathbf n)$ evaluated without a path or a spectral calculation.
+Nor do supplied scalar HDC energies uniquely specify $K$ or its projectors.
+
+One can formally write $H_{\mathrm{eff}}=\sum_a E_a^{\mathrm{HDC}}P_a$.
+This leaves the prescribed energies intact, but does not derive the choice
+of $P_a$ from scalar HDCPT2. Choosing a mechanical parent $K$ is an additional
+model assumption; transport is then a different representation of its
+spectral problem, not a demonstrated computational shortcut.
+The verified reformulation therefore replaces ambiguous pair composition
+by a collective transport reference. A direct algebraic HDC residue closure
+remains a separate unsolved step. No production solver or scalar energy
+prescription is changed by this derivation.
+
+\paragraph{Mathematical background.}
+T. Kato, \emph{Perturbation Theory for Linear Operators}, second edition,
+Springer (1980), Chapter II, spectral projections and transformation functions.
+The common-projector transport is established mathematics. The trace-polynomial
+representation here is an elementary finite-dimensional consequence of
+functional calculus and Newton identities, not a claimed new HDC theory.
+\end{document}

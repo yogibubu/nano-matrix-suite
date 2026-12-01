@@ -1,0 +1,15 @@
+{
+  "$id": "matrix.lock.real_case_profile.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "matrix.lock.real_case_profile.v1",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "schema": {"const": "matrix.lock.real_case_profile.v1"},
+    "case_count": {"type": "integer", "minimum": 1},
+    "total_wall_seconds": {"type": "number", "minimum": 0},
+    "cases": {"type": "array", "minItems": 1},
+    "passed": {"type": "boolean"}
+  },
+  "required": ["schema", "case_count", "total_wall_seconds", "cases", "passed"]
+}

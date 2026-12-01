@@ -1,0 +1,370 @@
+% Research note. Not included in the submitted manuscript or production solver.
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,bm}
+\usepackage[margin=25mm]{geometry}
+\usepackage{hyperref}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\begin{document}
+\title{An environment-dressed two-stage ansatz for composing HDC pair functions}
+\author{}
+\date{21 October 2026}
+\maketitle
+
+\section{Definition of the approximation}
+Use one fixed orthonormal reference domain and a fixed set of allowed
+coupling channels. No channel is added or removed by a resonance threshold.
+Let $e_a$ be reference diagonal entries, $v_{ba}=g_{ab}e^{i\phi_{ab}}$ the
+mechanical couplings, and $s_{ab}=s_{\rm HDC}(|e_b-e_a|,g_{ab})\geq0$ the
+supplied finite pair displacements. Define a Hermitian pair-completed
+mechanical model $K$ by
+\begin{align}
+ K_{aa}&=e_a,\\
+ K_{ba}&=e^{i\phi_{ab}}
+       \sqrt{s_{ab}(|e_b-e_a|+s_{ab})},\qquad K_{ab}=K_{ba}^*.
+\end{align}
+This is the unchanged-diagonal pair-completion assumption derived in the
+companion note. It preserves the prescribed two-state energies for an
+isolated pair; its full many-state eigenvalues need not equal a supplied
+quadratic HDC energy polynomial. In the DC limit $K_{ba}=v_{ba}$ exactly.
+The original scalar HDC blending prescription is not rederived or silently
+changed by this ansatz.
+
+\subsection{Environmental pair Hamiltonian}
+For every outside state $k\ne a,b$ define
+\begin{align}
+ q_{abk}^2&=|K_{ak}|^2+|K_{bk}|^2,\\
+ f_{ak}^{(ab)}&=\frac{e_a-e_k}{(e_a-e_k)^2+4q_{abk}^2},\qquad
+ f_{bk}^{(ab)}=\frac{e_b-e_k}{(e_b-e_k)^2+4q_{abk}^2}.
+\end{align}
+A term with $q_{abk}=0$ contributes zero, without evaluating a $0/0$.
+Use these common two-channel denominators to form
+\begin{align}
+ \sigma_a^{(ab)}&=\sum_{k\ne a,b}|K_{ak}|^2 f_{ak}^{(ab)},\\
+ \sigma_b^{(ab)}&=\sum_{k\ne a,b}|K_{bk}|^2 f_{bk}^{(ab)},\\
+ \bar v_{ba}&=K_{ba}+\tfrac12\sum_{k\ne a,b}
+              K_{bk}K_{ka}(f_{ak}^{(ab)}+f_{bk}^{(ab)}),\\
+ \bar d_{ab}&=e_b-e_a+\sigma_b^{(ab)}-\sigma_a^{(ab)}.
+ \label{eq:environment}
+\end{align}
+This is a regularized second-order environmental pair Hamiltonian, not a
+new prescription for the polynomial HDC energies. Far from resonance it
+recovers the usual signed Van Vleck denominators and shared paths. The
+regulator is the real part of a resolvent with imaginary separation $2q$.
+Its scale comes from the avoided-crossing gap of the common-gap bright
+channel with coupling norm $q$; no fitted width is introduced. Choosing
+this real resolvent as an environmental preconditioner is an explicit
+approximation. It is not an exact HDC operator identity.
+
+Using both channels in $q$ matters: a denominator based only on $|K_{ak}|$
+can give a nonzero path-dependent limit to $K_{bk}K_{ka}f_{ak}$ when
+$K_{ak}\to0$ while $K_{bk}$ remains finite. The common norm avoids that
+particular singularity. Every environmental summand tends continuously
+to zero when both its coupling channels vanish.
+
+\subsection{Collective exposure in the first stage}
+Let $B_{ab}$ contain the two coupling rows from $a,b$ to the environment.
+If its two-by-two Gram matrix has entries $A,C;C^*,D$, its largest
+eigenvalue is the closed expression
+\begin{equation}
+ \ell_{ab}=\tfrac12[A+D+\sqrt{(A-D)^2+4|C|^2}].
+\end{equation}
+There is no many-state eigenvalue computation. Set
+\begin{align}
+ r_{ab}&=\sqrt{\bar d_{ab}^2+4|\bar v_{ba}|^2},\\
+ \eta_{ab}&=1-\frac{r_{ab}}{\sqrt{r_{ab}^2+4\ell_{ab}}},\\
+ G_{ab}^2&=|\bar v_{ba}|^2+\eta_{ab}\ell_{ab}.
+\end{align}
+For $\ell=0$, set $\eta=0$. The factor $\eta$ is twice the DC partner
+population for separation $r$ and collective coupling $\sqrt\ell$.
+It measures the exposure of the internal pair to the environment. This
+use of that population in a collective rotation is an additional ansatz,
+not a unique deduction from scalar HDC energies. It is dimensionless and
+contains no adjusted constant.
+
+For each pair $p=(a,b)$, $a<b$, define an embedded analytical rotation
+$R_p[K]$ with its nontrivial block
+\begin{equation}
+ R_p[K]=\begin{pmatrix}
+  \cos\theta_p&e^{-i\phi_p}\sin\theta_p\\
+  -e^{i\phi_p}\sin\theta_p&\cos\theta_p
+ \end{pmatrix}.
+\end{equation}
+In the first stage choose
+\begin{equation}
+ \boxed{\theta_p^{(1)}=\frac{|\bar v_{ba}|}{G_{ab}}
+       \tfrac12\operatorname{atan2}(2G_{ab},\bar d_{ab}),
+       \quad \phi_p=\arg\bar v_{ba}.}
+\end{equation}
+When $G>0$ and $\bar v=0$ the angle is zero; its phase is immaterial.
+For an isolated pair $G=|\bar v|=|K_{ba}|$, so the exact pair result
+is retained. At an embedded pair degeneracy, $\ell>0$ instead gives
+$G>0$: the rotation generator is proportional to $\bar v$ and has
+no isolated-pair direction singularity at $\bar d=\bar v=0$.
+In the previous frozen residual ansatz, the same environmental Hamiltonian
+\eqref{eq:environment}, evaluated on the residual matrix, with
+\begin{equation}
+ \theta_p^{(2)}=\tfrac12\operatorname{atan2}(2|\bar v_{ba}|,\bar d_{ab}).
+\end{equation}
+was used to correct the remaining links. This frozen version is retained
+as a numerical comparison, not as the improved default below.
+The half power below means the same rotation
+with half this analytical angle, not a matrix square-root computation.
+For a fixed pair order $p_1,\ldots,p_L$, write
+\begin{equation}
+ P_1[K]=R_{p_1}^{(1)}[K]^{1/2}\cdots R_{p_L}^{(1)}[K]^{1/2}
+       R_{p_L}^{(1)}[K]^{1/2}\cdots R_{p_1}^{(1)}[K]^{1/2}.
+ \label{eq:palindrome}
+\end{equation}
+The first-stage angles are all evaluated from the same frozen input $K$.
+
+\subsection{Feedback within a fixed residual sequence}
+The four-state loop reveals a significant limitation of freezing all
+residual angles: rotating one pair changes the couplings seen by the
+other pairs. Updating them requires no additional state, variational
+space, resonance threshold or convergence iteration.
+For the fixed sequence
+\begin{equation}
+ (q_1,\ldots,q_{2L})=(p_1,\ldots,p_L,p_L,\ldots,p_1)
+\end{equation}
+define $C_0=K_1$. For $q_r=(a,b)$ calculate the full analytical pair angle
+from the current common residual,
+\begin{equation}
+ \vartheta_r=\tfrac12\operatorname{atan2}
+        (2|(C_{r-1})_{ba}|,(C_{r-1})_{bb}-(C_{r-1})_{aa}),
+ \qquad \varphi_r=\arg(C_{r-1})_{ba},
+\end{equation}
+and let $T_r$ be its embedded two-state rotation. Then
+\begin{equation}
+ C_r=T_r^\dagger C_{r-1}T_r,\qquad
+ Q[K_1]=T_1\cdots T_{2L}.
+\end{equation}
+Each rotation eliminates its current target element; subsequent rotations
+can reintroduce it. The backward sequence accounts for that feedback.
+This is a fixed forward/backward Jacobi-type sequence, not a converged
+Jacobi eigenvalue calculation. It has exactly the same $2L$ residual gates
+as the previous frozen half-angle palindrome, but their angles are full
+current two-state angles.
+The improved ansatz is the finite composition
+\begin{equation}
+ \boxed{K_1=P_1[K]^\dagger K P_1[K],\qquad U=P_1[K]Q[K_1].}
+ \label{eq:ansatz}
+\end{equation}
+The second factor includes induced pairs on the same fixed domain. Its
+schedule is performed once, irrespective of the remaining residual. Thus
+the approximation still has two stages and $4L$ elementary gates, with no
+convergence loop or variational optimization.
+The elementary maps are standard Jacobi/Givens-type rotations. This is an
+approximate diagonalizing map constructed from explicit pair functions,
+not a claim that the collective spectral problem has been solved exactly.
+The first-stage symmetric product has the usual splitting rationale
+\cite{Strang1968}; the fixed two-stage composition is an ansatz.
+
+\section{Why the residual stage is needed}
+For a nondegenerate reference and couplings small compared with its gaps,
+let $K=H_0+\lambda V+\lambda^2W+O(\lambda^3)$. The pair map must have the
+VPT2 calibration $s(d,g)=g^2/d+O(g^4/d^3)$ at fixed $d>0$ so that the
+completed $K$ retains the mechanical coefficients through second order.
+Writing $U=\exp(\lambda S_1+\lambda^2S_2+\cdots)$ gives the required
+off-diagonal equations
+\begin{align}
+ (S_1)_{mn}&=-V_{mn}/(e_m-e_n),\\
+ (S_2)_{mn}&=-\frac{[W+[V_d,S_1]+\tfrac12[V_o,S_1]]_{mn}}{e_m-e_n}.
+ \label{eq:second}
+\end{align}
+The palindrome cancels the ordering commutator of two first-order
+generators. It therefore avoids an arbitrary second-order term caused
+solely by the order of the direct pair factors. It does not, by itself,
+supply the shared-path commutator in \eqref{eq:second}. The environmental
+off-diagonal term in \eqref{eq:environment} now supplies that commutator
+to its leading second order. At fixed nonzero gaps, $\ell=O(\lambda^2)$
+and $\eta=O(\lambda^2)$, so the collective exposure does not change
+second-order perturbative calibration.
+
+After the first stage, the remaining off-diagonal terms are higher than
+second order under these nondegenerate perturbative assumptions. The second
+stage uses the actual residual matrix elements and updates them after each
+gate. Its leading generator divides them by the reference gaps; the feedback
+does not spoil second-order perturbative matching.
+Consequently \eqref{eq:ansatz} recovers \eqref{eq:second} without
+classifying the intermediate pathways as resonant or nonresonant.
+This is a local perturbative statement at nonzero gaps, not a uniform
+accuracy assertion throughout a strong resonance network.
+
+For $H_0=\operatorname{diag}(0,2,5)$, $V_{01}=0.4$, $V_{12}=0.3$, the
+coefficient of the $2\leftarrow0$ source-projector element is
+$0.010\lambda^2$ with the original bare palindrome. The required second-order
+coefficient is $0.012\lambda^2$, including $(S_2)_{20}=0.002$.
+At $\lambda=0.01$ the environment-dressed first-stage coefficient divided
+by $\lambda^2$ is 0.011999836214814. After the residual stage it is
+0.011999895601095, as in the independent reference.
+
+\section{Closed occupation formula}
+The matrix notation above defines the map, but does not require building
+the entire harmonic state space to evaluate a transition. Each coupling
+is an explicit function of occupations:
+\begin{equation}
+ v_{\bm\delta}(\bm n)=
+ \sum_{\bm r-\bm q=\bm\delta}C_{\bm r\bm q}
+ \prod_i\frac{\sqrt{n_i!\,(n_i+\delta_i)!}}{(n_i-q_i)!},
+\end{equation}
+with zero terms when an annihilation cannot act. Gaps are differences of
+the chosen reference energy function at the two occupations.
+
+For a finite set of structural shifts, the occupation graph can be split
+into finitely many matching layers. For a canonical shift $\bm\delta$,
+choose its first nonzero component $\delta_i>0$. Color the edge
+$\bm n\to\bm n+\bm\delta$ by
+$\lfloor n_i/\delta_i\rfloor\bmod2$. Incoming and outgoing edges of
+this shift at the same vertex have opposite colors, so every layer is a
+direct sum of disjoint two-state rotations. Apply the palindrome to a
+fixed order of these layers. Boundaries simply remove edges leaving the
+fixed domain; they do not introduce a resonance threshold.
+
+For a circuit of finite depth $J$, its coefficients are finite path sums
+\begin{equation}
+ \boxed{U_{\bm m\bm n}=
+   \sum_{\bm n_1,\ldots,\bm n_{J-1}}
+   \prod_{j=1}^{J}(R_j)_{\bm n_j\bm n_{j-1}},\quad
+   \bm n_0=\bm n,\quad\bm n_J=\bm m.}
+ \label{eq:paths}
+\end{equation}
+Each layer gives at most two continuations of one path. All factors are
+explicit scalar functions of the intermediate occupations. The residual
+$K_1$ has the same finite path representation. Its induced shifts are
+obtained algebraically from the original shifts and circuit shifts, not
+from a state-specific spectral calculation. The finite feedback updates
+are unrolled by substituting these path expressions at the next gate;
+they do not require solving an implicit equation. Disjoint pairs in one
+matching layer can be updated in parallel: rotating another disjoint pair
+does not change their two-state submatrix. This construction can grow
+rapidly with the number of shifts. An efficient production compiler for
+these paths has not been implemented in the present small-matrix prototype.
+
+For an arbitrary property, including its electrical Taylor derivatives,
+the requested occupation-dependent amplitude is
+\begin{equation}
+ \boxed{M_{\bm\Delta}(\bm n)=
+  \sum_{\bm a,\bm b}U_{\bm a,\bm n+\bm\Delta}^*
+       O_{\bm a\bm b}U_{\bm b\bm n}.}
+ \label{eq:property}
+\end{equation}
+For each fixed circuit the sum has finite connected support. It includes
+interference before squaring. On two electronic surfaces use $U_f^\dagger
+O_{fi}U_i$. This is a closed algebraic approximation, conditional on the
+chosen reference domain, channel set, order and pair displacement functions.
+
+\section{Common operator and preserved energies}
+Each factor is unitary, hence $U^\dagger U=I$ exactly in exact arithmetic.
+For supplied polynomial HDC energies $E(\bm n)$ define
+\begin{equation}
+ H_{\rm eff}=U E(N) U^\dagger,\qquad O_{\rm eff}=U^\dagger O U.
+\end{equation}
+This makes the prescribed energies and the ansatz functions eigenpairs of
+one explicit effective operator. It does not make $H_{\rm eff}$ identical
+to the pair-completed mechanical $K$. The norm $\|H_{\rm eff}-K\|$ is a
+separate compatibility diagnostic and is not set to zero by changing the
+prescribed energies. At an isolated pair with its own prescribed pair
+energies it vanishes algebraically. For multiple interacting pairs this
+needs independent assessment.
+
+Exact isolated pairs and disjoint pairs factorize. A symmetry-adapted
+scalar Hamiltonian of the form $k_\Gamma\otimes I_{d_\Gamma}$ is treated
+by the same circuit on every irrep partner: the result is
+$u_\Gamma\otimes I_{d_\Gamma}$, also for non-Abelian irreps. Arbitrary
+rotations between symmetry partners are not allowed. The prototype accepts
+fixed declared sectors; it does not infer symmetry or coordinates.
+For curvilinear coordinates the reference functions must first be
+orthonormal with the correct metric. That metric is not provided by the
+pair ansatz itself.
+
+\section{Qualification and remaining boundary}
+The reproducible calculation is
+\begin{verbatim}
+python scripts/qualify_hdc_pair_composition.py \
+  --output docs/science/hdc_pair_composition_evidence.json
+\end{verbatim}
+It uses ten fixed two-, three- and four-state models, three weak-coupling
+scales and two continuity counterexamples. An independent eigensolver is
+used only in the qualification script. No molecular parameters or circuit
+depths are adjusted to improve individual examples.
+
+The largest unitary defect is $6.69\times10^{-16}$. The isolated and
+disjoint pairs recover their references to roundoff. The comparison is
+made with the previous environment-dressed frozen residual control, the
+same reference functions, two stages, the same gate count, and the same
+fixed source property in every model:
+\begin{center}
+\begin{tabular}{lrrrr}
+ &\multicolumn{2}{c}{Minimum projector fidelity}
+ &\multicolumn{2}{c}{Maximum line-probability error}\\
+ Model &Frozen&Feedback&Frozen&Feedback\\\hline
+ Resonant chain&0.999975&0.999999999&0.003783&0.00001457\\
+ Resonant star&0.996292&0.999999451&0.008891&0.00003452\\
+ Triangle&0.999535&0.999999984&0.012222&0.00005852\\
+ Complex triangle&0.999838&0.999999988&0.006710&0.00004243\\
+ Four-state loop&0.979599&0.999986047&0.105899&0.00213208
+\end{tabular}
+\end{center}
+The probability errors are absolute errors for the specified normalized
+source, not relative errors in weak bands. These are observed model
+results, not general accuracy bounds. In the four-state loop the maximum
+absolute line-probability error decreases by a factor 49.7, from 10.59
+to 0.2132 percentage points; this is not a bound on relative weak-band errors.
+Phase covariance holds to $7.27\times10^{-16}$ and the repeated-irrep
+partner factorization test is exact. Reversing the pair order in the
+resonant triangle changes the projector family by a Frobenius norm
+0.000252756 instead of 0.018665 for the frozen collective ansatz and
+0.135133 for the original bare ansatz. The residual order dependence
+is not zero.
+
+The global continuity counterexample must be retained. For
+\begin{equation}
+ K(\epsilon,d)=\begin{pmatrix}0&\epsilon&1\\
+                  \epsilon&d&0\\1&0&2\end{pmatrix},
+\end{equation}
+the full spectrum is nondegenerate at $(\epsilon,d)=(0,0)$, whereas the
+isolated $01$ rotation is undefined there. Along $\epsilon=t$, $d=ct$
+with $c=0,1,-1,10$, the maximum between-path difference of the bare
+two-stage projector families tends to 0.198213 as $t\to0$. At $t=10^{-9}$
+the dressed result is $6.68\times10^{-16}$ instead. The independent physical
+projector families also tend to the same limit.
+
+The second counterexample is a resonant star,
+\begin{equation}
+ K_\star(t,c)=\begin{pmatrix}0&0.3&0.4\\
+                         0.3&0&t\\0.4&t&ct\end{pmatrix}.
+\end{equation}
+At $t=0$ it has three distinct physical energies $-0.5,0,0.5$ but its
+isolated leaf pair has zero gap and coupling. For the same four slopes,
+the bare between-path projector span tends to 0.332872. The dressed span
+is $2.2267\times10^{-8}$ at $t=10^{-9}$ and decreases linearly with $t$,
+consistent with the physical span $2.23\times10^{-8}$. Environmental energy
+shifts alone do not fix this second counterexample; the collective exposure
+is needed. No branch or formula is selected on the identity of the model.
+
+These two previously failing limits now pass. They do not establish a
+global continuity theorem for every possible network. The residual stage
+could itself encounter an embedded pair degeneracy, and reversed-gap
+decoupling limits require a careful branch interpretation. Those are
+conditions for further mathematical analysis, not points certified by
+the two numerical scans. Increasing the number of stages until convergence
+would turn the construction into a Jacobi-type spectral algorithm and
+is not proposed as the requested closed-form solution.
+
+The present result is an improved unitary pair-composition ansatz with
+the correct shared second-order paths, finite analytical feedback, explicit
+algebraic occupation amplitudes, and two resolved embedded-pair continuity
+failures. Its remaining
+strong-network error, order dependence, support growth and energy compatibility
+remain visible in the qualification. The prototype has not replaced any
+production solver or been included as a completed result in the main manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{Strang1968} G. Strang, On the Construction and Comparison of
+Difference Schemes, SIAM J. Numer. Anal. \textbf{5}, 506--517 (1968),
+\href{https://doi.org/10.1137/0705041}{doi:10.1137/0705041}.
+\bibitem{Bloino2012} J. Bloino, M. Biczysko and V. Barone,
+J. Chem. Theory Comput. \textbf{8}, 1015--1036 (2012),
+\href{https://doi.org/10.1021/ct200814m}{doi:10.1021/ct200814m}.
+\end{thebibliography}
+\end{document}

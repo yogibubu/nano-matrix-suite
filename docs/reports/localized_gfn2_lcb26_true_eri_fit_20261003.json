@@ -1,0 +1,65 @@
+{
+  "schema": "matrix.localized_gfn2_true_eri_fit.v1",
+  "fit_data": "docs/reports/localized_gfn2_lcb26_bond_fit_data_20261003.json",
+  "eri_data": "docs/reports/localized_gfn2_lcb26_true_bond_eri_audit_20261003.json",
+  "model": "GFN2 plus -0.5 sqrt(lambda_A lambda_B) K(R)^2 / Delta(R)",
+  "eri_continuation": "log K(R)=log K_ref+(K'/K)_ref x+0.5[(K''/K)-(K'/K)^2]_ref x^2; reference ERI slopes use frozen bond orbitals renormalized at shifted geometry",
+  "gap_continuation": "Delta(R)=Delta_ref exp(g x), one fitted shared g",
+  "parameters": {
+    "scale_H": 0.2950405822525471,
+    "scale_C": 1.4616418489506897,
+    "scale_N": 0.5703447780124128,
+    "scale_O": 1.7597186423640854,
+    "gap_log_slope_per_bohr": -2.8791494672395234e-24
+  },
+  "adjustable_parameters": 5,
+  "train_cases": [
+    "LCB26:harmonic:water",
+    "LCB26:harmonic:ammonia",
+    "LCB26:harmonic:methane",
+    "LCB26:harmonic:acetylene",
+    "LCB26:harmonic:ethene",
+    "LCB26:harmonic:ethane",
+    "LCB26:harmonic:formaldehyde",
+    "LCB26:harmonic:formamide",
+    "LCB26:harmonic:acetic_acid",
+    "LCB26:harmonic:furan",
+    "LCB26:harmonic:benzene"
+  ],
+  "optimizer": {
+    "success": true,
+    "message": "`ftol` termination condition is satisfied.",
+    "evaluations": 11,
+    "cost": 7.768534565826038
+  },
+  "scores": {
+    "train": {
+      "cases": 11,
+      "mean_gradient_rms_before_hartree_per_bohr": 0.0051130297802097205,
+      "mean_gradient_rms_after_hartree_per_bohr": 0.0053194825634625045,
+      "stretch_curvature_rms_before_hartree_per_bohr2": 0.11418788685911925,
+      "stretch_curvature_rms_after_hartree_per_bohr2": 0.10411006176434157
+    },
+    "validation": {
+      "cases": 7,
+      "mean_gradient_rms_before_hartree_per_bohr": 0.00457849563721207,
+      "mean_gradient_rms_after_hartree_per_bohr": 0.005207082619874528,
+      "stretch_curvature_rms_before_hartree_per_bohr2": 0.11134540139470178,
+      "stretch_curvature_rms_after_hartree_per_bohr2": 0.09937463472058622
+    },
+    "external_validation": {
+      "cases": 1,
+      "mean_gradient_rms_before_hartree_per_bohr": 0.0029286490086289515,
+      "mean_gradient_rms_after_hartree_per_bohr": 0.004221209730559182,
+      "stretch_curvature_rms_before_hartree_per_bohr2": 0.10950553056545542,
+      "stretch_curvature_rms_after_hartree_per_bohr2": 0.0933152128033672
+    }
+  },
+  "selection_status": "rejected: held-out gradient RMS worsens and fitted gap slope reaches its bound; no optimized-geometry validation",
+  "limitations": [
+    "Only 11 harmonic training cases; no indexed geometry training cases have true ERI anchors.",
+    "The ERI is exact at reference but its radial continuation freezes orbital coefficients and exponents.",
+    "The gap derivative is fitted rather than an analytic GFN2 orbital response.",
+    "Only neutral singlet H,C,N,O systems near the reference geometry."
+  ]
+}

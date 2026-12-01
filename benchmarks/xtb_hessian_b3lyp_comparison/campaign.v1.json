@@ -1,0 +1,307 @@
+{
+  "schema": "matrix.benchmark.xtb_hessian_transferability_campaign.v1",
+  "title": "B3LYP/6-31+G* comparison for transferable LINK-XTB Hessian correction",
+  "reference_level": "B3LYP/6-31+G*",
+  "reference_target": "analytic harmonic Hessians at B3LYP/6-31+G* minima",
+  "explicit_exclusion": "experimental fundamentals are not fitting targets",
+  "entrypoint": "KEYMAKER",
+  "population_policy": {
+    "lcb26_library_records": "retain standard PBE0 CM5 charges and PBE0 Mayer bond orders unchanged",
+    "xtb_fit_descriptors": "use only SCC charges and Mayer bond orders from the same converged LINK-XTB state",
+    "external_qm_population_descriptors": "forbidden"
+  },
+  "coordinate_policy": {
+    "atom_order": "LCB26 order is immutable",
+    "orientation": "store optimized coordinates and analytic Hessian rotated into the parent LCB26 Cartesian frame",
+    "mapping_evidence": "each MP2 optimization starts from the exact LCB26 ordered geometry",
+    "off_diagonal_hessian_scaling": "geometric mean of the two diagonal primitive factors"
+  },
+  "fit_model": {
+    "hierarchy": [
+      "R/A/L/SOOP/D primitive-family baseline",
+      "continuous Mayer-XTB bond-order response",
+      "continuous SCC-charge response selected only if required by the molecule-level Pareto audit",
+      "registered comparison of X-H, H-X-H and moving-H SOOP indicators after the v3 plateau; retain at most one"
+    ],
+    "transferability": "atom-type-free frozen functional form with one elemental X-H role; application to a new molecule requires no reference Hessian, chemical-type lookup, or refit",
+    "geometry": "multiplicative stretches, bounded additive valence angles, periodic zero-preserving SOOP scaling",
+    "validation_split": "whole molecules; no primitive-level leakage",
+    "selection": "first validation plateau from five factors with two successive relative RMS gains <= 6% and mean assigned-mode overlap >= 0.85"
+  },
+  "cases": [
+    {
+      "id": "water",
+      "split": "train",
+      "lcb26_identifier": "LCB26:PCS2:water",
+      "geometry": "data/lcb26/geometries/PCS2/water.xyz",
+      "atoms": 3,
+      "coverage": [
+        "O-H",
+        "H-O-H"
+      ],
+      "harmonic_record": "benchmarks/xtb_hessian_b3lyp_comparison/records/water.json",
+      "status": "COMPLETE"
+    },
+    {
+      "id": "ammonia",
+      "split": "train",
+      "lcb26_identifier": "LCB26:PCS2:ammonia",
+      "geometry": "data/lcb26/geometries/PCS2/ammonia.xyz",
+      "atoms": 4,
+      "coverage": [
+        "N-H",
+        "pyramidal N"
+      ],
+      "harmonic_record": "benchmarks/xtb_hessian_b3lyp_comparison/records/ammonia.json",
+      "status": "COMPLETE"
+    },
+    {
+      "id": "methane",
+      "split": "train",
+      "lcb26_identifier": "LCB26:PCS2:methane",
+      "geometry": "data/lcb26/geometries/PCS2/methane.xyz",
+      "atoms": 5,
+      "coverage": [
+        "sp3 C-H"
+      ],
+      "harmonic_record": "benchmarks/xtb_hessian_b3lyp_comparison/records/methane.json",
+      "status": "COMPLETE"
+    },
+    {
+      "id": "acetylene",
+      "split": "train",
+      "lcb26_identifier": "LCB26:PCS2:acetylene",
+      "geometry": "data/lcb26/geometries/PCS2/acetylene.xyz",
+      "atoms": 4,
+      "coverage": [
+        "C triple bond",
+        "linear"
+      ],
+      "harmonic_record": "benchmarks/xtb_hessian_b3lyp_comparison/records/acetylene.json",
+      "status": "COMPLETE"
+    },
+    {
+      "id": "ethene",
+      "split": "train",
+      "lcb26_identifier": "LCB26:PCS2:ethene",
+      "geometry": "data/lcb26/geometries/PCS2/ethene.xyz",
+      "atoms": 6,
+      "coverage": [
+        "C double bond",
+        "sp2 C-H"
+      ],
+      "harmonic_record": "benchmarks/xtb_hessian_b3lyp_comparison/records/ethene.json",
+      "status": "COMPLETE"
+    },
+    {
+      "id": "ethane",
+      "split": "train",
+      "lcb26_identifier": "LCB26:PCS2:ethane",
+      "geometry": "data/lcb26/geometries/PCS2/ethane.xyz",
+      "atoms": 8,
+      "coverage": [
+        "C single bond",
+        "torsion"
+      ],
+      "harmonic_record": "benchmarks/xtb_hessian_b3lyp_comparison/records/ethane.json",
+      "status": "COMPLETE"
+    },
+    {
+      "id": "formaldehyde",
+      "split": "train",
+      "lcb26_identifier": "LCB26:PCS2:formaldehyde",
+      "geometry": "data/lcb26/geometries/PCS2/formaldehyde.xyz",
+      "atoms": 4,
+      "coverage": [
+        "C=O"
+      ],
+      "harmonic_record": "benchmarks/xtb_hessian_b3lyp_comparison/records/formaldehyde.json",
+      "status": "COMPLETE"
+    },
+    {
+      "id": "formamide",
+      "split": "train",
+      "lcb26_identifier": "LCB26:PCS2:formamide",
+      "geometry": "data/lcb26/geometries/PCS2/formamide.xyz",
+      "atoms": 6,
+      "coverage": [
+        "amide",
+        "C-N conjugation"
+      ],
+      "harmonic_record": "benchmarks/xtb_hessian_b3lyp_comparison/records/formamide.json",
+      "status": "COMPLETE"
+    },
+    {
+      "id": "acetic_acid",
+      "split": "train",
+      "lcb26_identifier": "LCB26:PCS2:acetic_acid",
+      "geometry": "data/lcb26/geometries/PCS2/acetic_acid.xyz",
+      "atoms": 8,
+      "coverage": [
+        "carboxylic acid",
+        "O-H"
+      ],
+      "harmonic_record": "benchmarks/xtb_hessian_b3lyp_comparison/records/acetic_acid.json",
+      "status": "COMPLETE"
+    },
+    {
+      "id": "furan",
+      "split": "train",
+      "lcb26_identifier": "LCB26:PCS2:furan",
+      "geometry": "data/lcb26/geometries/PCS2/furan.xyz",
+      "atoms": 9,
+      "coverage": [
+        "aromatic C/O ring",
+        "ring SOOP"
+      ],
+      "harmonic_record": "benchmarks/xtb_hessian_b3lyp_comparison/records/furan.json",
+      "status": "COMPLETE"
+    },
+    {
+      "id": "thiophene",
+      "split": "train",
+      "lcb26_identifier": "LCB26:PCS2:thiophene",
+      "geometry": "data/lcb26/geometries/PCS2/thiophene.xyz",
+      "atoms": 9,
+      "coverage": [
+        "aromatic C/S ring",
+        "ring SOOP"
+      ],
+      "harmonic_record": "benchmarks/xtb_hessian_b3lyp_comparison/records/thiophene.json",
+      "status": "COMPLETE"
+    },
+    {
+      "id": "dimethyl_sulfoxide",
+      "split": "train",
+      "lcb26_identifier": "LCB26:PCS2:dimethyl_sulfoxide",
+      "geometry": "data/lcb26/geometries/PCS2/dimethyl_sulfoxide.xyz",
+      "atoms": 10,
+      "coverage": [
+        "S=O",
+        "C-S"
+      ],
+      "harmonic_record": "benchmarks/xtb_hessian_b3lyp_comparison/records/dimethyl_sulfoxide.json",
+      "status": "COMPLETE"
+    },
+    {
+      "id": "benzene",
+      "split": "train",
+      "lcb26_identifier": "LCB26:PCS2:benzene",
+      "geometry": "data/lcb26/geometries/PCS2/benzene.xyz",
+      "atoms": 12,
+      "coverage": [
+        "aromatic C/C",
+        "degenerate modes"
+      ],
+      "harmonic_record": "benchmarks/xtb_hessian_b3lyp_comparison/records/benzene.json",
+      "status": "COMPLETE"
+    },
+    {
+      "id": "trans-acrolein",
+      "split": "validation",
+      "lcb26_identifier": "LCB26:PCS2:trans-acrolein",
+      "geometry": "data/lcb26/geometries/PCS2/trans-acrolein.xyz",
+      "atoms": 8,
+      "coverage": [
+        "conjugated C=C/C=O"
+      ],
+      "harmonic_record": "benchmarks/xtb_hessian_b3lyp_comparison/records/trans-acrolein.json",
+      "status": "COMPLETE"
+    },
+    {
+      "id": "butadiene",
+      "split": "validation",
+      "lcb26_identifier": "LCB26:PCS2:butadiene",
+      "geometry": "data/lcb26/geometries/PCS2/butadiene.xyz",
+      "atoms": 10,
+      "coverage": [
+        "conjugated diene",
+        "soft torsion"
+      ],
+      "harmonic_record": "benchmarks/xtb_hessian_b3lyp_comparison/records/butadiene.json",
+      "status": "COMPLETE"
+    },
+    {
+      "id": "imidazole",
+      "split": "validation",
+      "lcb26_identifier": "LCB26:PCS2:imidazole",
+      "geometry": "data/lcb26/geometries/PCS2/imidazole.xyz",
+      "atoms": 9,
+      "coverage": [
+        "two aromatic N types",
+        "N-H"
+      ],
+      "harmonic_record": "benchmarks/xtb_hessian_b3lyp_comparison/records/imidazole.json",
+      "status": "COMPLETE"
+    },
+    {
+      "id": "pyridine",
+      "split": "validation",
+      "lcb26_identifier": "LCB26:PCS2:pyridine",
+      "geometry": "data/lcb26/geometries/PCS2/pyridine.xyz",
+      "atoms": 11,
+      "coverage": [
+        "aromatic pyridinic N"
+      ],
+      "harmonic_record": "benchmarks/xtb_hessian_b3lyp_comparison/records/pyridine.json",
+      "status": "COMPLETE"
+    },
+    {
+      "id": "uracil",
+      "split": "validation",
+      "lcb26_identifier": "LCB26:PCS2:uracil",
+      "geometry": "data/lcb26/geometries/PCS2/uracil.xyz",
+      "atoms": 12,
+      "coverage": [
+        "pyrimidinedione heterocycle",
+        "two carbonyl environments",
+        "amide-like N-H",
+        "ring SOOP"
+      ],
+      "harmonic_record": "benchmarks/xtb_hessian_b3lyp_comparison/records/uracil.json",
+      "status": "COMPLETE"
+    },
+    {
+      "id": "phenol",
+      "split": "validation",
+      "lcb26_identifier": "LCB26:PCS2:phenol",
+      "geometry": "data/lcb26/geometries/PCS2/phenol.xyz",
+      "atoms": 13,
+      "coverage": [
+        "aromatic-to-OH transfer"
+      ],
+      "harmonic_record": "benchmarks/xtb_hessian_b3lyp_comparison/records/phenol.json",
+      "status": "COMPLETE"
+    },
+    {
+      "id": "isobutane",
+      "split": "validation",
+      "lcb26_identifier": "LCB26:PCS2:isobutane",
+      "geometry": "data/lcb26/geometries/PCS2/isobutane.xyz",
+      "atoms": 14,
+      "coverage": [
+        "branched sp3 carbon"
+      ],
+      "harmonic_record": "benchmarks/xtb_hessian_b3lyp_comparison/records/isobutane.json",
+      "status": "COMPLETE"
+    },
+    {
+      "id": "saccharin",
+      "split": "external_validation",
+      "lcb26_identifier": "LCB26:PL2:saccharin",
+      "geometry": "data/lcb26/geometries/PL2/saccharin.xyz",
+      "atoms": 17,
+      "coverage": [
+        "sulfonimide",
+        "carbonyl",
+        "aromatic ring"
+      ],
+      "harmonic_record": "benchmarks/xtb_hessian_b3lyp_comparison/records/saccharin.json",
+      "status": "COMPLETE"
+    }
+  ],
+  "keymaker_protocol": {
+    "id": "lcb26-b3lyp-harmonic.v1",
+    "sha256": "bebf8c1d04a8aed97fa52a3a700dcc3ade372db9c824ea960f919e6c067781fb"
+  }
+}

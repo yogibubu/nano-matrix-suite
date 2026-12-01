@@ -1,0 +1,2428 @@
+{
+  "schema": "matrix.lock.spectral_profile_result.v1",
+  "success": true,
+  "fit": {
+    "success": true,
+    "convergence": {
+      "criterion": "bounded_whitened_gauss_newton",
+      "classification": "converged",
+      "converged": true,
+      "joint_tolerance": 0.1,
+      "line_tolerance_sigma": 0.01,
+      "joint_correction_norm": 0.00021533662272179543,
+      "maximum_data_correction_sigma": 5.808090279721702e-05,
+      "predicted_chi_square_reduction": 4.6369861085228855e-08,
+      "rank": 5,
+      "parameter_count": 5,
+      "data_count": 246,
+      "augmented_row_count": 246,
+      "bounds_applied": false,
+      "linear_solver_success": true,
+      "parameter_step": [
+        -7.059969286166412e-09,
+        -3.8893186896695224e-09,
+        1.5977556732436655e-08,
+        -2.2257114528117306e-09,
+        -2.0554433039185675e-09
+      ],
+      "column_norms": [
+        23340.02527559467,
+        55720.07350977387,
+        2258.3492559832853,
+        40801.51454815368,
+        7842.193570679061
+      ],
+      "singular_values_equilibrated": [
+        1.326631580375738,
+        1.255884530503214,
+        0.9922717127935801,
+        0.6489211657266818,
+        0.5070511459942789
+      ],
+      "scope": "local linearized stationarity, not model adequacy or a global minimum"
+    },
+    "values": [
+      0.020000007060916283,
+      0.01000000388840695,
+      1.9999999840217184,
+      0.07000000222566825,
+      0.030000002055480098
+    ],
+    "rank": 5,
+    "active_paths": [
+      "R.offset.0.0",
+      "R.offset.1.1",
+      "profile.amplitude",
+      "profile.gaussian_sigma_MHz",
+      "profile.baseline"
+    ],
+    "iteration_trace": [
+      {
+        "evaluation": 2,
+        "accepted": true,
+        "objective_before": 177346.0370845407,
+        "objective_trial": 2417.259595637805,
+        "predicted_reduction": 175784.03094040614,
+        "actual_reduction": 174928.7774889029,
+        "ratio": 0.9951346351148747,
+        "step_norm": 0.16603561583948936,
+        "trust_radius": 1.0,
+        "next_trust_radius": 1.0,
+        "damping": 0.0,
+        "linear_solver": "svd_more_hebden_trust_region"
+      },
+      {
+        "evaluation": 3,
+        "accepted": true,
+        "objective_before": 2417.259595637805,
+        "objective_trial": 0.4973519647944429,
+        "predicted_reduction": 2416.69537279382,
+        "actual_reduction": 2416.7622436730107,
+        "ratio": 1.0000276703799509,
+        "step_norm": 0.01776659481199931,
+        "trust_radius": 1.0,
+        "next_trust_radius": 1.0,
+        "damping": 0.0,
+        "linear_solver": "svd_more_hebden_trust_region"
+      },
+      {
+        "evaluation": 4,
+        "accepted": true,
+        "objective_before": 0.4973519647944429,
+        "objective_trial": 2.3184931084897388e-08,
+        "predicted_reduction": 0.49735194396061244,
+        "actual_reduction": 0.4973519416095118,
+        "ratio": 0.9999999952727627,
+        "step_norm": 0.000256596579823816,
+        "trust_radius": 1.0,
+        "next_trust_radius": 1.0,
+        "damping": 0.0,
+        "linear_solver": "svd_more_hebden_trust_region"
+      }
+    ],
+    "chi_square": 4.6369862169794775e-08,
+    "data_chi_square": 4.6369862169794775e-08,
+    "covariance_scope": "full local correlated QM penalties retained under affine variable freezing",
+    "rms_signal": 2.7458723544546827e-08
+  },
+  "parameters": {
+    "R.offset.0.0": 0.020000007060916283,
+    "R.offset.1.1": 0.01000000388840695,
+    "profile.amplitude": 1.9999999840217184,
+    "profile.gaussian_sigma_MHz": 0.07000000222566825,
+    "profile.baseline": 0.030000002055480098
+  },
+  "channels": [
+    {
+      "id": "c0",
+      "frequency_MHz": 16.698386526565447,
+      "signal": 10.035368211364156,
+      "uncertainty": 0.002,
+      "role": "validation",
+      "calculated": 0.03536821337885344,
+      "residual": -9.999999997985302
+    },
+    {
+      "id": "c1",
+      "frequency_MHz": 16.726386526565445,
+      "signal": 0.035841648897198986,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.035841650908981726,
+      "residual": 2.011782740396484e-09
+    },
+    {
+      "id": "c2",
+      "frequency_MHz": 16.754386526565447,
+      "signal": 0.03638157968636259,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.03638158169499075,
+      "residual": 2.008628159633208e-09
+    },
+    {
+      "id": "c3",
+      "frequency_MHz": 16.782386526565446,
+      "signal": 0.037001291868030195,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.03700129387326794,
+      "residual": 2.0052377466828197e-09
+    },
+    {
+      "id": "c4",
+      "frequency_MHz": 16.810386526565445,
+      "signal": 0.03771763861479625,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.037717640616433956,
+      "residual": 2.0016377028087007e-09
+    },
+    {
+      "id": "c5",
+      "frequency_MHz": 16.838386526565447,
+      "signal": 0.03855228079673646,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.03855228279463027,
+      "residual": 1.9978938087250597e-09
+    },
+    {
+      "id": "c6",
+      "frequency_MHz": 16.866386526565446,
+      "signal": 0.039533482653880445,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.039533484648024364,
+      "residual": 1.994143919437086e-09
+    },
+    {
+      "id": "c7",
+      "frequency_MHz": 16.894386526565448,
+      "signal": 0.04069877298943299,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.04069877498009158,
+      "residual": 1.990658589356986e-09
+    },
+    {
+      "id": "c8",
+      "frequency_MHz": 16.922386526565447,
+      "signal": 0.04209901063326844,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.04209901262122835,
+      "residual": 1.9879599147398785e-09
+    },
+    {
+      "id": "c9",
+      "frequency_MHz": 16.950386526565445,
+      "signal": 0.04380483570388852,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.04380483769095982,
+      "residual": 1.9870713061087564e-09
+    },
+    {
+      "id": "c10",
+      "frequency_MHz": 16.978386526565448,
+      "signal": 0.045917435270412414,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.04591743726050508,
+      "residual": 1.9900926670479713e-09
+    },
+    {
+      "id": "c11",
+      "frequency_MHz": 17.006386526565446,
+      "signal": 0.048587810394005976,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.04858781239567092,
+      "residual": 2.0016649449061674e-09
+    },
+    {
+      "id": "c12",
+      "frequency_MHz": 17.034386526565445,
+      "signal": 0.05205466745089064,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.05205466948383103,
+      "residual": 2.0329403854768557e-09
+    },
+    {
+      "id": "c13",
+      "frequency_MHz": 17.062386526565447,
+      "signal": 0.05672722481547357,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.05672722692764802,
+      "residual": 2.1121744492313965e-09
+    },
+    {
+      "id": "c14",
+      "frequency_MHz": 17.090386526565446,
+      "signal": 0.06338064485543154,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.06338064716525613,
+      "residual": 2.309824581603337e-09
+    },
+    {
+      "id": "c15",
+      "frequency_MHz": 17.118386526565445,
+      "signal": 0.07362043480908892,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.07362043759380989,
+      "residual": 2.7847209677078766e-09
+    },
+    {
+      "id": "c16",
+      "frequency_MHz": 17.146386526565447,
+      "signal": 0.09090097477328932,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.09090097860341881,
+      "residual": 3.830129491344536e-09
+    },
+    {
+      "id": "c17",
+      "frequency_MHz": 17.174386526565446,
+      "signal": 0.1224025983528758,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.12240260416914,
+      "residual": 5.816264206370825e-09
+    },
+    {
+      "id": "c18",
+      "frequency_MHz": 17.202386526565448,
+      "signal": 0.18154804949287842,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.1815480583176388,
+      "residual": 8.824760366898943e-09
+    },
+    {
+      "id": "c19",
+      "frequency_MHz": 17.230386526565447,
+      "signal": 0.2893471726290632,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.2893471844923146,
+      "residual": 1.1863251436761146e-08
+    },
+    {
+      "id": "c20",
+      "frequency_MHz": 17.258386526565445,
+      "signal": 0.47053492290945165,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.4705349350317198,
+      "residual": 1.2122268133740732e-08
+    },
+    {
+      "id": "c21",
+      "frequency_MHz": 17.286386526565447,
+      "signal": 0.7403893085279096,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.7403893140739711,
+      "residual": 5.5460614989399915e-09
+    },
+    {
+      "id": "c22",
+      "frequency_MHz": 17.314386526565446,
+      "signal": 1.0841281567999526,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 1.0841281465427175,
+      "residual": -1.025723506131726e-08
+    },
+    {
+      "id": "c23",
+      "frequency_MHz": 17.342386526565445,
+      "signal": 1.4420045962345371,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 1.4420045640968011,
+      "residual": -3.213773602794845e-08
+    },
+    {
+      "id": "c24",
+      "frequency_MHz": 17.370386526565447,
+      "signal": 1.7188183660364091,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 1.7188183153780767,
+      "residual": -5.0658332417796714e-08
+    },
+    {
+      "id": "c25",
+      "frequency_MHz": 17.398386526565446,
+      "signal": 1.823663683388461,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 1.8236636280809777,
+      "residual": -5.5307483259880996e-08
+    },
+    {
+      "id": "c26",
+      "frequency_MHz": 17.426386526565445,
+      "signal": 1.718818366174264,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 1.7188183237178865,
+      "residual": -4.245637752475773e-08
+    },
+    {
+      "id": "c27",
+      "frequency_MHz": 17.454386526565447,
+      "signal": 1.442004596510247,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 1.4420045778920498,
+      "residual": -1.8618197206166087e-08
+    },
+    {
+      "id": "c28",
+      "frequency_MHz": 17.482386526565445,
+      "signal": 1.0841281572135175,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 1.0841281616884195,
+      "residual": 4.4749020045031784e-09
+    },
+    {
+      "id": "c29",
+      "frequency_MHz": 17.510386526565444,
+      "signal": 10.74038930907933,
+      "uncertainty": 0.002,
+      "role": "validation",
+      "calculated": 0.7403893272646408,
+      "residual": -9.999999981814689
+    },
+    {
+      "id": "c30",
+      "frequency_MHz": 17.538386526565446,
+      "signal": 0.47053492359872684,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.4705349448026966,
+      "residual": 2.1203969746697027e-08
+    },
+    {
+      "id": "c31",
+      "frequency_MHz": 17.566386526565445,
+      "signal": 0.289347173456194,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.28934719099855233,
+      "residual": 1.7542358343725084e-08
+    },
+    {
+      "id": "c32",
+      "frequency_MHz": 17.594386526565447,
+      "signal": 0.1815480504578548,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.1815480624908241,
+      "residual": 1.2032969315400877e-08
+    },
+    {
+      "id": "c33",
+      "frequency_MHz": 17.622386526565446,
+      "signal": 0.12240259945571842,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.12240260698720659,
+      "residual": 7.531488169232325e-09
+    },
+    {
+      "id": "c34",
+      "frequency_MHz": 17.650386526565445,
+      "signal": 0.09090097601398842,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.09090098076377662,
+      "residual": 4.749788201641181e-09
+    },
+    {
+      "id": "c35",
+      "frequency_MHz": 17.678386526565447,
+      "signal": 0.07362043618764491,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.07362043949574174,
+      "residual": 3.3080968242504838e-09
+    },
+    {
+      "id": "c36",
+      "frequency_MHz": 17.706386526565446,
+      "signal": 0.06338064637184487,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.06338064900782125,
+      "residual": 2.6359763816152793e-09
+    },
+    {
+      "id": "c37",
+      "frequency_MHz": 17.734386526565444,
+      "signal": 0.056727226469744714,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.056727228803627745,
+      "residual": 2.3338830312802372e-09
+    },
+    {
+      "id": "c38",
+      "frequency_MHz": 17.762386526565447,
+      "signal": 0.052054669243020164,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.05205467143680102,
+      "residual": 2.193780858361638e-09
+    },
+    {
+      "id": "c39",
+      "frequency_MHz": 17.790386526565445,
+      "signal": 0.04858781232399445,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.04858781444763163,
+      "residual": 2.1236371827715317e-09
+    },
+    {
+      "id": "c40",
+      "frequency_MHz": 17.818386526565444,
+      "signal": 0.04591743733826048,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.04591743942374503,
+      "residual": 2.0854845489415297e-09
+    },
+    {
+      "id": "c41",
+      "frequency_MHz": 17.846386526565446,
+      "signal": 0.043804837909596855,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.043804839972999735,
+      "residual": 2.06340287911555e-09
+    },
+    {
+      "id": "c42",
+      "frequency_MHz": 17.874386526565445,
+      "signal": 0.042099012976837755,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.042099015026991746,
+      "residual": 2.0501539910178224e-09
+    },
+    {
+      "id": "c43",
+      "frequency_MHz": 17.902386526565444,
+      "signal": 0.04069877547086405,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.04069877751295769,
+      "residual": 2.0420936400200596e-09
+    },
+    {
+      "id": "c44",
+      "frequency_MHz": 17.930386526565446,
+      "signal": 0.03953348527317409,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.039533487310394314,
+      "residual": 2.0372202258478467e-09
+    },
+    {
+      "id": "c45",
+      "frequency_MHz": 17.958386526565445,
+      "signal": 0.038552283553893514,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.03855228558825697,
+      "residual": 2.0343634554720325e-09
+    },
+    {
+      "id": "c46",
+      "frequency_MHz": 17.986386526565447,
+      "signal": 0.03771764150981763,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.037717643542625905,
+      "residual": 2.0328082758758192e-09
+    },
+    {
+      "id": "c47",
+      "frequency_MHz": 18.014386526565445,
+      "signal": 0.037001294900916845,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.037001296933020275,
+      "residual": 2.0321034299719543e-09
+    },
+    {
+      "id": "c48",
+      "frequency_MHz": 18.042386526565444,
+      "signal": 0.0363815828571155,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.036381584889072685,
+      "residual": 2.0319571858440355e-09
+    },
+    {
+      "id": "c49",
+      "frequency_MHz": 18.070386526565446,
+      "signal": 0.03584165220581919,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.03584165423799632,
+      "residual": 2.0321771279641077e-09
+    },
+    {
+      "id": "c50",
+      "frequency_MHz": 18.098386526565445,
+      "signal": 0.03536821481064493,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.03536821684327946,
+      "residual": 2.0326345329113593e-09
+    },
+    {
+      "id": "c51",
+      "frequency_MHz": 171.0833082596135,
+      "signal": 0.035371289824296395,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.03537129183025167,
+      "residual": 2.005955276884741e-09
+    },
+    {
+      "id": "c52",
+      "frequency_MHz": 171.11130825961348,
+      "signal": 0.035844733203118595,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.03584473520496556,
+      "residual": 2.0018469659710547e-09
+    },
+    {
+      "id": "c53",
+      "frequency_MHz": 171.1393082596135,
+      "signal": 0.03638466985525478,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.036384671852521075,
+      "residual": 1.9972662967937538e-09
+    },
+    {
+      "id": "c54",
+      "frequency_MHz": 171.1673082596135,
+      "signal": 0.03700438791715373,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.037004389909310986,
+      "residual": 1.992157258601246e-09
+    },
+    {
+      "id": "c55",
+      "frequency_MHz": 171.19530825961348,
+      "signal": 0.037720740561477326,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.037720742547942596,
+      "residual": 1.986465270054083e-09
+    },
+    {
+      "id": "c56",
+      "frequency_MHz": 171.22330825961348,
+      "signal": 0.038555388658368564,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.03855539063851493,
+      "residual": 1.98014636632049e-09
+    },
+    {
+      "id": "c57",
+      "frequency_MHz": 171.2513082596135,
+      "signal": 0.039536596447926044,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.039536598421112144,
+      "residual": 1.9731861006233586e-09
+    },
+    {
+      "id": "c58",
+      "frequency_MHz": 171.2793082596135,
+      "signal": 10.04070189273342,
+      "uncertainty": 0.002,
+      "role": "validation",
+      "calculated": 0.040701894699059146,
+      "residual": -9.999999998034362
+    },
+    {
+      "id": "c59",
+      "frequency_MHz": 171.30730825961348,
+      "signal": 0.04210213634479509,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.04210213830250707,
+      "residual": 1.957711985578481e-09
+    },
+    {
+      "id": "c60",
+      "frequency_MHz": 171.3353082596135,
+      "signal": 0.04380796740062264,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.043807969350576084,
+      "residual": 1.9499534417710684e-09
+    },
+    {
+      "id": "c61",
+      "frequency_MHz": 171.3633082596135,
+      "signal": 0.045920572970087475,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.045920574913800166,
+      "residual": 1.943712690799515e-09
+    },
+    {
+      "id": "c62",
+      "frequency_MHz": 171.39130825961348,
+      "signal": 0.048590954114426696,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.04859095605679534,
+      "residual": 1.942368640928116e-09
+    },
+    {
+      "id": "c63",
+      "frequency_MHz": 171.41930825961347,
+      "signal": 0.05205781720993109,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.05205781916468788,
+      "residual": 1.9547567869926397e-09
+    },
+    {
+      "id": "c64",
+      "frequency_MHz": 171.4473082596135,
+      "signal": 0.056730380631082426,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.056730382635495416,
+      "residual": 2.0044129897534013e-09
+    },
+    {
+      "id": "c65",
+      "frequency_MHz": 171.47530825961348,
+      "signal": 0.0633838067456196,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.06338380889693035,
+      "residual": 2.1513107545390042e-09
+    },
+    {
+      "id": "c66",
+      "frequency_MHz": 171.50330825961348,
+      "signal": 0.0736236027919405,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.07362360532230995,
+      "residual": 2.530369455633341e-09
+    },
+    {
+      "id": "c67",
+      "frequency_MHz": 171.53130825961347,
+      "signal": 0.09090414886695442,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.09090415225016568,
+      "residual": 3.383211266694275e-09
+    },
+    {
+      "id": "c68",
+      "frequency_MHz": 171.5593082596135,
+      "signal": 0.12240577857561603,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.12240578355837076,
+      "residual": 4.982754722715477e-09
+    },
+    {
+      "id": "c69",
+      "frequency_MHz": 171.58730825961348,
+      "signal": 0.1815512358629526,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.18155124312871376,
+      "residual": 7.265761159391815e-09
+    },
+    {
+      "id": "c70",
+      "frequency_MHz": 171.61530825961347,
+      "signal": 0.28935036516482393,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.28935037426838645,
+      "residual": 9.103562514933827e-09
+    },
+    {
+      "id": "c71",
+      "frequency_MHz": 171.6433082596135,
+      "signal": 0.4705381216295287,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.4705381293386769,
+      "residual": 7.709148208689953e-09
+    },
+    {
+      "id": "c72",
+      "frequency_MHz": 171.67130825961348,
+      "signal": 0.7403925134505961,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.7403925128548097,
+      "residual": -5.957864201988627e-10
+    },
+    {
+      "id": "c73",
+      "frequency_MHz": 171.69930825961347,
+      "signal": 1.0841313679438278,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 1.0841313505277423,
+      "residual": -1.7416085462684805e-08
+    },
+    {
+      "id": "c74",
+      "frequency_MHz": 171.72730825961347,
+      "signal": 1.4420078136182697,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 1.4420077749109237,
+      "residual": -3.8707345995092624e-08
+    },
+    {
+      "id": "c75",
+      "frequency_MHz": 171.75530825961349,
+      "signal": 1.7188215896789971,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 1.7188215350350413,
+      "residual": -5.464395580467851e-08
+    },
+    {
+      "id": "c76",
+      "frequency_MHz": 171.78330825961348,
+      "signal": 1.8236669133084866,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 1.8236668580009765,
+      "residual": -5.530751012727819e-08
+    },
+    {
+      "id": "c77",
+      "frequency_MHz": 171.81130825961347,
+      "signal": 1.7188216023907172,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 1.718821563919909,
+      "residual": -3.847080831675953e-08
+    },
+    {
+      "id": "c78",
+      "frequency_MHz": 171.8393082596135,
+      "signal": 1.442007839041859,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 1.4420078269932177,
+      "residual": -1.204864119586091e-08
+    },
+    {
+      "id": "c79",
+      "frequency_MHz": 171.86730825961348,
+      "signal": 1.0841314060795864,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 1.0841314177132853,
+      "residual": 1.1633698893120936e-08
+    },
+    {
+      "id": "c80",
+      "frequency_MHz": 171.89530825961347,
+      "signal": 0.7403925642989729,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.7403925886260793,
+      "residual": 2.43271063293804e-08
+    },
+    {
+      "id": "c81",
+      "frequency_MHz": 171.92330825961346,
+      "signal": 0.4705381851911228,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.4705382108081595,
+      "residual": 2.561703671410953e-08
+    },
+    {
+      "id": "c82",
+      "frequency_MHz": 171.95130825961348,
+      "signal": 0.28935044144038435,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.2893504617423782,
+      "residual": 2.030199386382492e-08
+    },
+    {
+      "id": "c83",
+      "frequency_MHz": 171.97930825961348,
+      "signal": 0.18155132485337802,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.18155133844529311,
+      "residual": 1.3591915093424944e-08
+    },
+    {
+      "id": "c84",
+      "frequency_MHz": 172.00730825961347,
+      "signal": 0.12240588028195497,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.12240588864689911,
+      "residual": 8.364944140137887e-09
+    },
+    {
+      "id": "c85",
+      "frequency_MHz": 172.0353082596135,
+      "signal": 0.09090426329040532,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.09090426848705842,
+      "residual": 5.1966530939528965e-09
+    },
+    {
+      "id": "c86",
+      "frequency_MHz": 172.06330825961348,
+      "signal": 0.0736237299338517,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.07362373349624665,
+      "residual": 3.5623949484753226e-09
+    },
+    {
+      "id": "c87",
+      "frequency_MHz": 172.09130825961347,
+      "signal": 10.06338394660749,
+      "uncertainty": 0.002,
+      "role": "validation",
+      "calculated": 0.06338394940192636,
+      "residual": -9.999999997205563
+    },
+    {
+      "id": "c88",
+      "frequency_MHz": 172.11930825961346,
+      "signal": 0.056730533214559176,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.05673053565615028,
+      "residual": 2.4415911029085358e-09
+    },
+    {
+      "id": "c89",
+      "frequency_MHz": 172.14730825961348,
+      "signal": 0.0520579825168131,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.05205798478872414,
+      "residual": 2.271911041240582e-09
+    },
+    {
+      "id": "c90",
+      "frequency_MHz": 172.17530825961347,
+      "signal": 0.04859113214666243,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.04859113432954249,
+      "residual": 2.182880064205417e-09
+    },
+    {
+      "id": "c91",
+      "frequency_MHz": 172.20330825961346,
+      "signal": 0.04592076372977555,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.04592076586158662,
+      "residual": 2.1318110679513502e-09
+    },
+    {
+      "id": "c92",
+      "frequency_MHz": 172.23130825961346,
+      "signal": 0.04380817089001189,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.0438081729904792,
+      "residual": 2.100467307031284e-09
+    },
+    {
+      "id": "c93",
+      "frequency_MHz": 172.25930825961348,
+      "signal": 0.042102352566284626,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.04210235464663312,
+      "residual": 2.08034849069616e-09
+    },
+    {
+      "id": "c94",
+      "frequency_MHz": 172.28730825961347,
+      "signal": 0.040702121689559584,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.040702123756619565,
+      "residual": 2.067059981514241e-09
+    },
+    {
+      "id": "c95",
+      "frequency_MHz": 172.31530825961346,
+      "signal": 0.03953683814141506,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.03953684019953975,
+      "residual": 2.0581246915063467e-09
+    },
+    {
+      "id": "c96",
+      "frequency_MHz": 172.34330825961348,
+      "signal": 0.03855564309205771,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.03855564514411525,
+      "residual": 2.0520575377824812e-09
+    },
+    {
+      "id": "c97",
+      "frequency_MHz": 172.37130825961347,
+      "signal": 0.03772100773836763,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.03772100978629489,
+      "residual": 2.047927258330695e-09
+    },
+    {
+      "id": "c98",
+      "frequency_MHz": 172.39930825961346,
+      "signal": 0.03700466784039691,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.037004669885527385,
+      "residual": 2.04513047469268e-09
+    },
+    {
+      "id": "c99",
+      "frequency_MHz": 172.42730825961345,
+      "signal": 0.036384962528153326,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.03638496457141891,
+      "residual": 2.04326558450596e-09
+    },
+    {
+      "id": "c100",
+      "frequency_MHz": 172.45530825961347,
+      "signal": 0.0358450386291259,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.035845040671185324,
+      "residual": 2.0420594243342194e-09
+    },
+    {
+      "id": "c101",
+      "frequency_MHz": 172.48330825961347,
+      "signal": 0.035371608007016817,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.03537161004833968,
+      "residual": 2.0413228607463196e-09
+    },
+    {
+      "id": "c102",
+      "frequency_MHz": 199.31080000000003,
+      "signal": 0.03537165059476454,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.03537165255676113,
+      "residual": 1.96199658603069e-09
+    },
+    {
+      "id": "c103",
+      "frequency_MHz": 199.33880000000002,
+      "signal": 0.03584508131056429,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.03584508326243178,
+      "residual": 1.951867487082204e-09
+    },
+    {
+      "id": "c104",
+      "frequency_MHz": 199.36680000000004,
+      "signal": 0.036385005303313116,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.036385007243408506,
+      "residual": 1.940095389896257e-09
+    },
+    {
+      "id": "c105",
+      "frequency_MHz": 199.39480000000003,
+      "signal": 0.03700471070930891,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.037004712635628524,
+      "residual": 1.926319610767724e-09
+    },
+    {
+      "id": "c106",
+      "frequency_MHz": 199.42280000000002,
+      "signal": 0.03772105070106273,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.03772105261114113,
+      "residual": 1.910078401001769e-09
+    },
+    {
+      "id": "c107",
+      "frequency_MHz": 199.45080000000002,
+      "signal": 0.03855568614856686,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.038555688039340646,
+      "residual": 1.8907737875384356e-09
+    },
+    {
+      "id": "c108",
+      "frequency_MHz": 199.47880000000004,
+      "signal": 0.03953688129176929,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.03953688315939291,
+      "residual": 1.867623618256875e-09
+    },
+    {
+      "id": "c109",
+      "frequency_MHz": 199.50680000000003,
+      "signal": 0.04070216493379,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.040702166773382994,
+      "residual": 1.8395929918257892e-09
+    },
+    {
+      "id": "c110",
+      "frequency_MHz": 199.53480000000002,
+      "signal": 0.0421023959044224,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.04210239770972278,
+      "residual": 1.805300381407804e-09
+    },
+    {
+      "id": "c111",
+      "frequency_MHz": 199.56280000000004,
+      "signal": 0.043808214322088264,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.04380821608498539,
+      "residual": 1.7628971268890403e-09
+    },
+    {
+      "id": "c112",
+      "frequency_MHz": 199.59080000000003,
+      "signal": 0.045920807255821844,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.04592080896576989,
+      "residual": 1.7099480442706039e-09
+    },
+    {
+      "id": "c113",
+      "frequency_MHz": 199.61880000000002,
+      "signal": 0.04859117576671003,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.04859117741017735,
+      "residual": 1.6434673205667494e-09
+    },
+    {
+      "id": "c114",
+      "frequency_MHz": 199.6468,
+      "signal": 0.05205802623089348,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.05205802779150008,
+      "residual": 1.560606602279968e-09
+    },
+    {
+      "id": "c115",
+      "frequency_MHz": 199.67480000000003,
+      "signal": 0.05673057702270386,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.05673057848380547,
+      "residual": 1.4611016146970357e-09
+    },
+    {
+      "id": "c116",
+      "frequency_MHz": 199.70280000000002,
+      "signal": 10.06338399050973,
+      "uncertainty": 0.002,
+      "role": "validation",
+      "calculated": 0.06338399186178478,
+      "residual": -9.999999998647944
+    },
+    {
+      "id": "c117",
+      "frequency_MHz": 199.73080000000002,
+      "signal": 0.0736237739302199,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.0736237751780239,
+      "residual": 1.2478039990160283e-09
+    },
+    {
+      "id": "c118",
+      "frequency_MHz": 199.7588,
+      "signal": 0.09090430738093287,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.09090430851046274,
+      "residual": 1.129529872412327e-09
+    },
+    {
+      "id": "c119",
+      "frequency_MHz": 199.78680000000003,
+      "signal": 0.1224059244666737,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.12240592524616459,
+      "residual": 7.794908885028207e-10
+    },
+    {
+      "id": "c120",
+      "frequency_MHz": 199.81480000000002,
+      "signal": 0.1815513691323198,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.18155136853616444,
+      "residual": -5.961553750655213e-10
+    },
+    {
+      "id": "c121",
+      "frequency_MHz": 199.8428,
+      "signal": 0.28935048581358125,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.28935048100013644,
+      "residual": -4.813444809403933e-09
+    },
+    {
+      "id": "c122",
+      "frequency_MHz": 199.87080000000003,
+      "signal": 0.4705382296586067,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.4705382151124767,
+      "residual": -1.4546130022718984e-08
+    },
+    {
+      "id": "c123",
+      "frequency_MHz": 199.89880000000002,
+      "signal": 0.740392608860776,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.7403925772917165,
+      "residual": -3.1569059477654093e-08
+    },
+    {
+      "id": "c124",
+      "frequency_MHz": 199.92680000000001,
+      "signal": 1.084131450735741,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 1.084131397217631,
+      "residual": -5.3518109943695436e-08
+    },
+    {
+      "id": "c125",
+      "frequency_MHz": 199.9548,
+      "signal": 1.4420078837923973,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 1.442007811954573,
+      "residual": -7.183782435582486e-08
+    },
+    {
+      "id": "c126",
+      "frequency_MHz": 199.98280000000003,
+      "signal": 1.7188216472356714,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 1.71882157249231,
+      "residual": -7.474336150004035e-08
+    },
+    {
+      "id": "c127",
+      "frequency_MHz": 200.01080000000002,
+      "signal": 1.8236669582478893,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 1.823666902940378,
+      "residual": -5.530751123750122e-08
+    },
+    {
+      "id": "c128",
+      "frequency_MHz": 200.0388,
+      "signal": 1.718821634712881,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 1.7188216163414771,
+      "residual": -1.8371403953665322e-08
+    },
+    {
+      "id": "c129",
+      "frequency_MHz": 200.06680000000003,
+      "signal": 1.442007858746667,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 1.4420078798285045,
+      "residual": 2.108183760896054e-08
+    },
+    {
+      "id": "c130",
+      "frequency_MHz": 200.09480000000002,
+      "signal": 1.084131413166771,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 1.0841314609024961,
+      "residual": 4.7735725150488406e-08
+    },
+    {
+      "id": "c131",
+      "frequency_MHz": 200.1228,
+      "signal": 0.7403925587681182,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.7403926140685002,
+      "residual": 5.530038205137089e-08
+    },
+    {
+      "id": "c132",
+      "frequency_MHz": 200.1508,
+      "signal": 0.4705381670416622,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.47053821491398,
+      "residual": 4.787231783209833e-08
+    },
+    {
+      "id": "c133",
+      "frequency_MHz": 200.17880000000002,
+      "signal": 0.28935041067160194,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.2893504448906059,
+      "residual": 3.421900396372024e-08
+    },
+    {
+      "id": "c134",
+      "frequency_MHz": 200.20680000000002,
+      "signal": 0.18155128146440794,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.18155130291824206,
+      "residual": 2.1453834125884086e-08
+    },
+    {
+      "id": "c135",
+      "frequency_MHz": 200.2348,
+      "signal": 0.1224058242717817,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.12240583683999162,
+      "residual": 1.2568209917240836e-08
+    },
+    {
+      "id": "c136",
+      "frequency_MHz": 200.26280000000003,
+      "signal": 0.09090419465786354,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.09090420210819977,
+      "residual": 7.450336236836108e-09
+    },
+    {
+      "id": "c137",
+      "frequency_MHz": 200.29080000000002,
+      "signal": 0.07362364867762616,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.07362365352258826,
+      "residual": 4.844962098182748e-09
+    },
+    {
+      "id": "c138",
+      "frequency_MHz": 200.3188,
+      "signal": 0.06338385272611508,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.0633838563198095,
+      "residual": 3.593694425374494e-09
+    },
+    {
+      "id": "c139",
+      "frequency_MHz": 200.3468,
+      "signal": 0.056730426706421005,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.056730429691324954,
+      "residual": 2.984903949010409e-09
+    },
+    {
+      "id": "c140",
+      "frequency_MHz": 200.37480000000002,
+      "signal": 0.052057863380146126,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.05205786604620895,
+      "residual": 2.6660628218988514e-09
+    },
+    {
+      "id": "c141",
+      "frequency_MHz": 200.4028,
+      "signal": 0.048591000379551635,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.048591002861334616,
+      "residual": 2.4817829805123814e-09
+    },
+    {
+      "id": "c142",
+      "frequency_MHz": 200.4308,
+      "signal": 0.04592061933015584,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.04592062169573296,
+      "residual": 2.36557711613683e-09
+    },
+    {
+      "id": "c143",
+      "frequency_MHz": 200.4588,
+      "signal": 0.04380801385566803,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.043808016143193206,
+      "residual": 2.2875251762255466e-09
+    },
+    {
+      "id": "c144",
+      "frequency_MHz": 200.48680000000002,
+      "signal": 0.04210218289485115,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.042102185127612775,
+      "residual": 2.2327616214234958e-09
+    },
+    {
+      "id": "c145",
+      "frequency_MHz": 200.5148,
+      "signal": 10.04070193937852,
+      "uncertainty": 0.002,
+      "role": "validation",
+      "calculated": 0.0407019415716282,
+      "residual": -9.999999997806892
+    },
+    {
+      "id": "c146",
+      "frequency_MHz": 200.5428,
+      "signal": 0.03953664318810477,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.03953664535179346,
+      "residual": 2.1636886865517013e-09
+    },
+    {
+      "id": "c147",
+      "frequency_MHz": 200.57080000000002,
+      "signal": 0.03855543549365942,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.038555437635091,
+      "residual": 2.1414315806711492e-09
+    },
+    {
+      "id": "c148",
+      "frequency_MHz": 200.5988,
+      "signal": 0.037720787491914265,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.037720789616229995,
+      "residual": 2.124315730267501e-09
+    },
+    {
+      "id": "c149",
+      "frequency_MHz": 200.6268,
+      "signal": 0.037004434942770795,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.03700443705374042,
+      "residual": 2.1109696282661794e-09
+    },
+    {
+      "id": "c150",
+      "frequency_MHz": 200.6548,
+      "signal": 0.03638471697608608,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.0363847190765241,
+      "residual": 2.1004380248990095e-09
+    },
+    {
+      "id": "c151",
+      "frequency_MHz": 200.68280000000001,
+      "signal": 0.03584478041919832,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.03584478251123876,
+      "residual": 2.092040436718623e-09
+    },
+    {
+      "id": "c152",
+      "frequency_MHz": 200.7108,
+      "signal": 0.03537133713565881,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.0353713392209419,
+      "residual": 2.0852830850959236e-09
+    },
+    {
+      "id": "c153",
+      "frequency_MHz": 312.8934255540469,
+      "signal": 0.03536841953023546,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.035368421433441766,
+      "residual": 1.9032063078294748e-09
+    },
+    {
+      "id": "c154",
+      "frequency_MHz": 312.92142555404695,
+      "signal": 0.03584185686157009,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.03584185874659108,
+      "residual": 1.885020986525099e-09
+    },
+    {
+      "id": "c155",
+      "frequency_MHz": 312.9494255540469,
+      "signal": 0.03638178744910669,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.036381789312733004,
+      "residual": 1.8636263157678634e-09
+    },
+    {
+      "id": "c156",
+      "frequency_MHz": 312.97742555404693,
+      "signal": 0.037001499429230526,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.037001501267484506,
+      "residual": 1.8382539795913644e-09
+    },
+    {
+      "id": "c157",
+      "frequency_MHz": 313.00542555404695,
+      "signal": 0.03771784597453485,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.03771784778243206,
+      "residual": 1.8078972138790839e-09
+    },
+    {
+      "id": "c158",
+      "frequency_MHz": 313.0334255540469,
+      "signal": 0.038552487955093376,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.03855248972631062,
+      "residual": 1.7712172423189898e-09
+    },
+    {
+      "id": "c159",
+      "frequency_MHz": 313.06142555404693,
+      "signal": 0.039533689610939296,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.039533691337343566,
+      "residual": 1.726404269541959e-09
+    },
+    {
+      "id": "c160",
+      "frequency_MHz": 313.0894255540469,
+      "signal": 0.040698979745272854,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.040698981416238636,
+      "residual": 1.670965782407663e-09
+    },
+    {
+      "id": "c161",
+      "frequency_MHz": 313.1174255540469,
+      "signal": 0.04209921718797346,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.04209921878936833,
+      "residual": 1.6013948708759607e-09
+    },
+    {
+      "id": "c162",
+      "frequency_MHz": 313.14542555404694,
+      "signal": 0.04380504205754043,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.04380504357017598,
+      "residual": 1.5126355445982398e-09
+    },
+    {
+      "id": "c163",
+      "frequency_MHz": 313.1734255540469,
+      "signal": 0.04591764142308815,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.04591764282027711,
+      "residual": 1.3971889617492295e-09
+    },
+    {
+      "id": "c164",
+      "frequency_MHz": 313.2014255540469,
+      "signal": 0.048588016345791366,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.048588017589344064,
+      "residual": 1.2435526983156642e-09
+    },
+    {
+      "id": "c165",
+      "frequency_MHz": 313.22942555404694,
+      "signal": 0.05205487320186798,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.05205487423511353,
+      "residual": 1.0332455446793176e-09
+    },
+    {
+      "id": "c166",
+      "frequency_MHz": 313.2574255540469,
+      "signal": 0.05672743036571436,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.0567274310998719,
+      "residual": 7.341575403163603e-10
+    },
+    {
+      "id": "c167",
+      "frequency_MHz": 313.2854255540469,
+      "signal": 0.06338085020502761,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.06338085048767533,
+      "residual": 2.826477246697934e-10
+    },
+    {
+      "id": "c168",
+      "frequency_MHz": 313.31342555404694,
+      "signal": 0.0736206399581272,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.07362063948983882,
+      "residual": -4.682883802953342e-10
+    },
+    {
+      "id": "c169",
+      "frequency_MHz": 313.3414255540469,
+      "signal": 0.09090117972181755,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.09090117783586782,
+      "residual": -1.8859497297185612e-09
+    },
+    {
+      "id": "c170",
+      "frequency_MHz": 313.3694255540469,
+      "signal": 0.12240280310102099,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.12240279825642247,
+      "residual": -4.844598514019971e-09
+    },
+    {
+      "id": "c171",
+      "frequency_MHz": 313.39742555404695,
+      "signal": 0.18154825404076055,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.1815482429251101,
+      "residual": -1.111565045563978e-08
+    },
+    {
+      "id": "c172",
+      "frequency_MHz": 313.4254255540469,
+      "signal": 0.28934737697658175,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.28934735354171837,
+      "residual": -2.343486338318712e-08
+    },
+    {
+      "id": "c173",
+      "frequency_MHz": 313.45342555404693,
+      "signal": 0.47053512705695266,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.47053508273250494,
+      "residual": -4.4324447723287363e-08
+    },
+    {
+      "id": "c174",
+      "frequency_MHz": 313.4814255540469,
+      "signal": 10.74038951247493,
+      "uncertainty": 0.002,
+      "role": "validation",
+      "calculated": 0.7403894394625711,
+      "residual": -10.000000073012359
+    },
+    {
+      "id": "c175",
+      "frequency_MHz": 313.5094255540469,
+      "signal": 1.084128360547199,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 1.0841282587233378,
+      "residual": -1.0182386112056463e-07
+    },
+    {
+      "id": "c176",
+      "frequency_MHz": 313.53742555404693,
+      "signal": 1.4420047997821144,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 1.4420046836145695,
+      "residual": -1.1616754491683423e-07
+    },
+    {
+      "id": "c177",
+      "frequency_MHz": 313.5654255540469,
+      "signal": 1.7188185693837712,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 1.7188184677467198,
+      "residual": -1.0163705144172752e-07
+    },
+    {
+      "id": "c178",
+      "frequency_MHz": 313.5934255540469,
+      "signal": 1.8236638865362094,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 1.8236638312287168,
+      "residual": -5.53074925857544e-08
+    },
+    {
+      "id": "c179",
+      "frequency_MHz": 313.62142555404694,
+      "signal": 1.718818569122169,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 1.7188185776444942,
+      "residual": 8.522325289916921e-09
+    },
+    {
+      "id": "c180",
+      "frequency_MHz": 313.6494255540469,
+      "signal": 1.442004799258909,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 1.442004864670511,
+      "residual": 6.541160213480168e-08
+    },
+    {
+      "id": "c181",
+      "frequency_MHz": 313.6774255540469,
+      "signal": 1.0841283597623905,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 1.0841284558039166,
+      "residual": 9.60415260653491e-08
+    },
+    {
+      "id": "c182",
+      "frequency_MHz": 313.70542555404694,
+      "signal": 0.7403895114285195,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.7403896081722556,
+      "residual": 9.674373613322018e-08
+    },
+    {
+      "id": "c183",
+      "frequency_MHz": 313.7334255540469,
+      "signal": 0.4705351257489364,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.4705352033996256,
+      "residual": 7.765068921194995e-08
+    },
+    {
+      "id": "c184",
+      "frequency_MHz": 313.7614255540469,
+      "signal": 0.2893473754069604,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.28934742824743553,
+      "residual": 5.2840475106563645e-08
+    },
+    {
+      "id": "c185",
+      "frequency_MHz": 313.7894255540469,
+      "signal": 0.1815482522095329,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.18154828418291336,
+      "residual": 3.197338044325093e-08
+    },
+    {
+      "id": "c186",
+      "frequency_MHz": 313.8174255540469,
+      "signal": 0.12240280100818586,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.12240281920053539,
+      "residual": 1.8192349529599916e-08
+    },
+    {
+      "id": "c187",
+      "frequency_MHz": 313.8454255540469,
+      "signal": 0.09090117736737346,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.09090118783323872,
+      "residual": 1.046586525776938e-08
+    },
+    {
+      "id": "c188",
+      "frequency_MHz": 313.8734255540469,
+      "signal": 0.07362063734207261,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.07362064390317621,
+      "residual": 6.56110360486295e-09
+    },
+    {
+      "id": "c189",
+      "frequency_MHz": 313.9014255540469,
+      "signal": 0.06338084732736068,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.06338085199051102,
+      "residual": 4.663150338091171e-09
+    },
+    {
+      "id": "c190",
+      "frequency_MHz": 313.92942555404693,
+      "signal": 0.05672742722643316,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.056727430938329965,
+      "residual": 3.711896803815229e-09
+    },
+    {
+      "id": "c191",
+      "frequency_MHz": 313.9574255540469,
+      "signal": 0.05205486980097038,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.052054872994442954,
+      "residual": 3.1934725766569194e-09
+    },
+    {
+      "id": "c192",
+      "frequency_MHz": 313.9854255540469,
+      "signal": 0.04858801268327505,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.04858801556502132,
+      "residual": 2.8817462721653087e-09
+    },
+    {
+      "id": "c193",
+      "frequency_MHz": 314.01342555404693,
+      "signal": 0.045917637498950614,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.045917640177335586,
+      "residual": 2.678384972143455e-09
+    },
+    {
+      "id": "c194",
+      "frequency_MHz": 314.0414255540469,
+      "signal": 0.04380503787177901,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.043805040409614464,
+      "residual": 2.5378354556737648e-09
+    },
+    {
+      "id": "c195",
+      "frequency_MHz": 314.0694255540469,
+      "signal": 0.0420992127405853,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.042099215177301155,
+      "residual": 2.4367158568683323e-09
+    },
+    {
+      "id": "c196",
+      "frequency_MHz": 314.09742555404694,
+      "signal": 0.04069897503625494,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.04069897739803832,
+      "residual": 2.3617833799782773e-09
+    },
+    {
+      "id": "c197",
+      "frequency_MHz": 314.1254255540469,
+      "signal": 0.039533684640288426,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.03953368694524517,
+      "residual": 2.3049567463018228e-09
+    },
+    {
+      "id": "c198",
+      "frequency_MHz": 314.1534255540469,
+      "signal": 0.03855248272280616,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.038552484983843,
+      "residual": 2.2610368369258005e-09
+    },
+    {
+      "id": "c199",
+      "frequency_MHz": 314.1814255540469,
+      "signal": 0.03771784048060773,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.03771784270715326,
+      "residual": 2.226545531280877e-09
+    },
+    {
+      "id": "c200",
+      "frequency_MHz": 314.2094255540469,
+      "signal": 0.03700149367365976,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.03700149587274374,
+      "residual": 2.199083977416638e-09
+    },
+    {
+      "id": "c201",
+      "frequency_MHz": 314.2374255540469,
+      "signal": 0.03638178143188837,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.03638178360884419,
+      "residual": 2.1769558239403963e-09
+    },
+    {
+      "id": "c202",
+      "frequency_MHz": 314.2654255540469,
+      "signal": 0.03584185058270012,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.03584185274163578,
+      "residual": 2.1589356621887212e-09
+    },
+    {
+      "id": "c203",
+      "frequency_MHz": 314.2934255540469,
+      "signal": 10.03536841298971,
+      "uncertainty": 0.002,
+      "role": "validation",
+      "calculated": 0.03536841513383166,
+      "residual": -9.999999997855879
+    },
+    {
+      "id": "c204",
+      "frequency_MHz": 499.32109999999994,
+      "signal": 0.03536812686473038,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.035368128776460755,
+      "residual": 1.9117303781679418e-09
+    },
+    {
+      "id": "c205",
+      "frequency_MHz": 499.34909999999996,
+      "signal": 0.03584156429676054,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.03584156619147284,
+      "residual": 1.8947123037182934e-09
+    },
+    {
+      "id": "c206",
+      "frequency_MHz": 499.3770999999999,
+      "signal": 0.036381494984890246,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.03638149685960207,
+      "residual": 1.8747118232798066e-09
+    },
+    {
+      "id": "c207",
+      "frequency_MHz": 499.40509999999995,
+      "signal": 0.03700120706550486,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.037001208916524544,
+      "residual": 1.8510196847509874e-09
+    },
+    {
+      "id": "c208",
+      "frequency_MHz": 499.43309999999997,
+      "signal": 0.03771755371119771,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.037717555533905836,
+      "residual": 1.822708123322414e-09
+    },
+    {
+      "id": "c209",
+      "frequency_MHz": 499.46109999999993,
+      "signal": 0.038552195792042596,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.03855219758058823,
+      "residual": 1.7885456310429149e-09
+    },
+    {
+      "id": "c210",
+      "frequency_MHz": 499.48909999999995,
+      "signal": 0.03953339754807281,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.039533399294944156,
+      "residual": 1.7468713489621202e-09
+    },
+    {
+      "id": "c211",
+      "frequency_MHz": 499.5170999999999,
+      "signal": 0.04069868778248865,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.040698689477892576,
+      "residual": 1.695403928358985e-09
+    },
+    {
+      "id": "c212",
+      "frequency_MHz": 499.54509999999993,
+      "signal": 0.04209892532516962,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.04209892695611404,
+      "residual": 1.630944414243718e-09
+    },
+    {
+      "id": "c213",
+      "frequency_MHz": 499.57309999999995,
+      "signal": 0.043804750294615155,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.04380475184351671,
+      "residual": 1.5489015556258146e-09
+    },
+    {
+      "id": "c214",
+      "frequency_MHz": 499.6010999999999,
+      "signal": 0.04591734975993968,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.04591735120244983,
+      "residual": 1.4425101529935702e-09
+    },
+    {
+      "id": "c215",
+      "frequency_MHz": 499.62909999999994,
+      "signal": 0.048587724782318036,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.04858772608381966,
+      "residual": 1.3015016217532427e-09
+    },
+    {
+      "id": "c216",
+      "frequency_MHz": 499.65709999999996,
+      "signal": 0.05205458173796822,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.052054582847628254,
+      "residual": 1.109660037468263e-09
+    },
+    {
+      "id": "c217",
+      "frequency_MHz": 499.6850999999999,
+      "signal": 0.05672713900128667,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.05672713984077596,
+      "residual": 8.394892905827511e-10
+    },
+    {
+      "id": "c218",
+      "frequency_MHz": 499.71309999999994,
+      "signal": 0.06338055893997058,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.06338055937756898,
+      "residual": 4.375984019588941e-10
+    },
+    {
+      "id": "c219",
+      "frequency_MHz": 499.74109999999996,
+      "signal": 0.07362034879233953,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.07362034857269897,
+      "residual": -2.196405557430836e-10
+    },
+    {
+      "id": "c220",
+      "frequency_MHz": 499.7690999999999,
+      "signal": 0.09090088865519795,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.0909008872061623,
+      "residual": -1.4490356553542583e-09
+    },
+    {
+      "id": "c221",
+      "frequency_MHz": 499.79709999999994,
+      "signal": 0.12240251213346835,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.12240250810374126,
+      "residual": -4.029727093679547e-09
+    },
+    {
+      "id": "c222",
+      "frequency_MHz": 499.82509999999996,
+      "signal": 0.18154796317217378,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.1815479535806824,
+      "residual": -9.59149137891302e-09
+    },
+    {
+      "id": "c223",
+      "frequency_MHz": 499.8530999999999,
+      "signal": 0.2893470862068599,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.28934706547003086,
+      "residual": -2.0736829031697823e-08
+    },
+    {
+      "id": "c224",
+      "frequency_MHz": 499.88109999999995,
+      "signal": 0.4705348363859946,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.4705347963760872,
+      "residual": -4.0009907387172916e-08
+    },
+    {
+      "id": "c225",
+      "frequency_MHz": 499.9090999999999,
+      "signal": 0.7403892219026365,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.7403891548949376,
+      "residual": -6.7007698834054e-08
+    },
+    {
+      "id": "c226",
+      "frequency_MHz": 499.93709999999993,
+      "signal": 1.0841280700734663,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 1.0841279752485566,
+      "residual": -9.48249097021403e-08
+    },
+    {
+      "id": "c227",
+      "frequency_MHz": 499.96509999999995,
+      "signal": 1.4420045094068434,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 1.4420043996621692,
+      "residual": -1.0974467423707779e-07
+    },
+    {
+      "id": "c228",
+      "frequency_MHz": 499.9930999999999,
+      "signal": 1.7188182791068616,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 1.7188181813664014,
+      "residual": -9.774046016985949e-08
+    },
+    {
+      "id": "c229",
+      "frequency_MHz": 500.02109999999993,
+      "signal": 1.8236635963575603,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 1.8236635410500708,
+      "residual": -5.5307489477129934e-08
+    },
+    {
+      "id": "c230",
+      "frequency_MHz": 500.04909999999995,
+      "signal": 1.71881827904168,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 1.7188182836674206,
+      "residual": 4.625740679387036e-09
+    },
+    {
+      "id": "c231",
+      "frequency_MHz": 500.0770999999999,
+      "signal": 1.4420045092764802,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 1.4420045682652172,
+      "residual": 5.898873700616036e-08
+    },
+    {
+      "id": "c232",
+      "frequency_MHz": 500.10509999999994,
+      "signal": 11.084128069877922,
+      "uncertainty": 0.002,
+      "role": "validation",
+      "calculated": 1.0841281589205005,
+      "residual": -9.99999991095742
+    },
+    {
+      "id": "c233",
+      "frequency_MHz": 500.13309999999996,
+      "signal": 0.7403892216419098,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.7403893123809884,
+      "residual": 9.073907858425656e-08
+    },
+    {
+      "id": "c234",
+      "frequency_MHz": 500.1610999999999,
+      "signal": 0.47053483606008617,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.47053490939623877,
+      "residual": 7.333615259508264e-08
+    },
+    {
+      "id": "c235",
+      "frequency_MHz": 500.18909999999994,
+      "signal": 0.2893470858157695,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.2893471359582142,
+      "residual": 5.0142444696366084e-08
+    },
+    {
+      "id": "c236",
+      "frequency_MHz": 500.2170999999999,
+      "signal": 0.1815479627159014,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.18154799316512668,
+      "residual": 3.044922528006033e-08
+    },
+    {
+      "id": "c237",
+      "frequency_MHz": 500.2450999999999,
+      "signal": 0.12240251161201393,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.12240252898949622,
+      "residual": 1.7377482286473622e-08
+    },
+    {
+      "id": "c238",
+      "frequency_MHz": 500.27309999999994,
+      "signal": 0.09090088806856138,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.09090089809751707,
+      "residual": 1.0028955693686115e-08
+    },
+    {
+      "id": "c239",
+      "frequency_MHz": 500.3010999999999,
+      "signal": 0.07362034814052067,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.07362035445298096,
+      "residual": 6.312460290591737e-09
+    },
+    {
+      "id": "c240",
+      "frequency_MHz": 500.3290999999999,
+      "signal": 0.06338055822296931,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.06338056273117361,
+      "residual": 4.508204295983198e-09
+    },
+    {
+      "id": "c241",
+      "frequency_MHz": 500.35709999999995,
+      "signal": 0.05672713821910282,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.056727141825672484,
+      "residual": 3.6065696609743902e-09
+    },
+    {
+      "id": "c242",
+      "frequency_MHz": 500.3850999999999,
+      "signal": 0.05205458089060164,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.0520545840076644,
+      "residual": 3.1170627606824652e-09
+    },
+    {
+      "id": "c243",
+      "frequency_MHz": 500.41309999999993,
+      "signal": 0.04858772386976854,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.048587726693570525,
+      "residual": 2.823801983908858e-09
+    },
+    {
+      "id": "c244",
+      "frequency_MHz": 500.44109999999995,
+      "signal": 0.045917348782207074,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.04591735141527547,
+      "residual": 2.6330683952635603e-09
+    },
+    {
+      "id": "c245",
+      "frequency_MHz": 500.4690999999999,
+      "signal": 0.04380474925169923,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.04380475175327332,
+      "residual": 2.5015740937051056e-09
+    },
+    {
+      "id": "c246",
+      "frequency_MHz": 500.49709999999993,
+      "signal": 0.04209892421707017,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.042098926624241084,
+      "residual": 2.4071709139872333e-09
+    },
+    {
+      "id": "c247",
+      "frequency_MHz": 500.52509999999995,
+      "signal": 0.04069868660920542,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.04069868894655527,
+      "residual": 2.3373498483914013e-09
+    },
+    {
+      "id": "c248",
+      "frequency_MHz": 500.5530999999999,
+      "signal": 0.039533396309605555,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.03953339859409985,
+      "residual": 2.2844942951238956e-09
+    },
+    {
+      "id": "c249",
+      "frequency_MHz": 500.58109999999994,
+      "signal": 0.03855219448839106,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.03855219673210423,
+      "residual": 2.24371316664973e-09
+    },
+    {
+      "id": "c250",
+      "frequency_MHz": 500.6090999999999,
+      "signal": 0.03771755234236161,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.03771755455410089,
+      "residual": 2.211739277835356e-09
+    },
+    {
+      "id": "c251",
+      "frequency_MHz": 500.6370999999999,
+      "signal": 0.037001205631483916,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.037001207817806823,
+      "residual": 2.186322907438143e-09
+    },
+    {
+      "id": "c252",
+      "frequency_MHz": 500.66509999999994,
+      "signal": 0.03638149348568415,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.03638149565155909,
+      "residual": 2.165874944670687e-09
+    },
+    {
+      "id": "c253",
+      "frequency_MHz": 500.6930999999999,
+      "signal": 0.035841562732368965,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.03584156488161794,
+      "residual": 2.1492489732377607e-09
+    },
+    {
+      "id": "c254",
+      "frequency_MHz": 500.7210999999999,
+      "signal": 0.035368125235152995,
+      "uncertainty": 0.002,
+      "role": "training",
+      "calculated": 0.035368127370755655,
+      "residual": 2.1356026599916866e-09
+    }
+  ],
+  "line_frequencies_MHz": [
+    17.39838652713115,
+    171.78330826072897,
+    200.0108000038881,
+    313.59342556164484,
+    500.02110000706034
+  ],
+  "line_strengths": [
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2
+  ],
+  "configuration_sha256": "9fb015856d4e4e4ecbebbd84f18470f7e51233ec61642374e706e055d6dcd8a3",
+  "scope": "native component list and isolated-line Voigt superposition; no line mixing, saturation or collision-induced coherence; held-out channels excluded from fitting"
+}

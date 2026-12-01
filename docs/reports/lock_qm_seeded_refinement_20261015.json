@@ -1,0 +1,1185 @@
+{
+  "schema": "matrix.lock.qm_seeded_refinement_report.v1",
+  "molecule": "2-methylfuran",
+  "source": {
+    "article_doi": "10.3390/molecules27113591",
+    "supplement_url": "https://mdpi-res.com/d_attachment/molecules/molecules-27-03591/article_deploy/molecules-27-03591-s001.zip",
+    "supplement_sha256": "ad2fed30652218eb05cb69259fdfffdc37e834fb0c813ecdcf4ab6b1a14a5e5e",
+    "member": "S3 linelist 2MF.pdf",
+    "member_sha256": "52ae4fb97ee33370bfa2e000583451138983b1f014d6df86708c51f027c6d12d"
+  },
+  "split": {
+    "rule": "every fourth source-order line held out",
+    "training": 39,
+    "validation": 14
+  },
+  "qm_seed": {
+    "schema": "matrix.lock.qm_seed.v1",
+    "molecule": "2-methylfuran",
+    "method": "B3LYP/aug-cc-pVTZ",
+    "source": {
+      "doi": "10.3390/molecules27113591",
+      "article_pdf_sha256": "cc31d976106c7658a804b4dba077deb0c299a68f8d3f447ead6d0ad49fcb6792",
+      "table": "Table 1 and Table 3"
+    },
+    "rotational_MHz": {
+      "A": 8871.678,
+      "B": 3548.74,
+      "C": 2575.2
+    },
+    "quartic_kHz": {
+      "Delta_J": 0.26076,
+      "Delta_JK": 1.3921,
+      "Delta_K": 0.991,
+      "delta_J": 0.071346,
+      "delta_K": 0.7186
+    },
+    "torsion": {
+      "F_MHz": 170257.0,
+      "rho": 0.0549,
+      "axis_angle_a_degree": 4.48,
+      "V3_cm-1": 376.12,
+      "V6_cm-1": -1.49
+    },
+    "fit_priors": {
+      "rotational_scale_sigma": 0.03,
+      "F_scale_sigma": 0.05,
+      "rho_scale_sigma": 0.1,
+      "V3_scale_sigma": 0.15,
+      "V6_scale_sigma": 6.0
+    },
+    "published_belgi_higher_order_cm-1": {
+      "k5": 0.0001363,
+      "Fv": -0.000168,
+      "c2": -4.835e-05,
+      "Delta_ab": -5.554e-06,
+      "Lv": 1.226e-07,
+      "Gv": -1.087e-06,
+      "k4": -0.0002702,
+      "Nv": 2.96e-05,
+      "HK": 3.5e-14
+    },
+    "published_belgi_higher_order_note": "comparison values from Supplementary Table S1; extended LOCK variables start from zero and are fitted only to the training subset"
+  },
+  "model": {
+    "description": "16-parameter one-dimensional DVR model with QM quartics and nine fitted higher-order torsion-rotation operators",
+    "grid_size": 48,
+    "fit_variables": [
+      {
+        "name": "A_scale",
+        "path": "R.0.0.scale",
+        "initial": 1.0,
+        "scale": 0.01,
+        "lower": 0.8,
+        "upper": 1.2,
+        "prior": {
+          "value": 1.0,
+          "sigma": 0.03
+        }
+      },
+      {
+        "name": "B_scale",
+        "path": "R.1.1.scale",
+        "initial": 1.0,
+        "scale": 0.01,
+        "lower": 0.8,
+        "upper": 1.2,
+        "prior": {
+          "value": 1.0,
+          "sigma": 0.03
+        }
+      },
+      {
+        "name": "C_scale",
+        "path": "R.2.2.scale",
+        "initial": 1.0,
+        "scale": 0.01,
+        "lower": 0.8,
+        "upper": 1.2,
+        "prior": {
+          "value": 1.0,
+          "sigma": 0.03
+        }
+      },
+      {
+        "name": "F_scale",
+        "path": "F.0.0.scale",
+        "initial": 1.0,
+        "scale": 0.03,
+        "lower": 0.8,
+        "upper": 1.2,
+        "prior": {
+          "value": 1.0,
+          "sigma": 0.05
+        }
+      },
+      {
+        "name": "rho_a_scale",
+        "path": "rho.0.0.scale",
+        "initial": 1.0,
+        "scale": 0.05,
+        "lower": 0.5,
+        "upper": 1.5,
+        "prior": {
+          "value": 1.0,
+          "sigma": 0.1
+        }
+      },
+      {
+        "name": "V3_scale",
+        "path": "potential.cos.3",
+        "initial": 1.0,
+        "scale": 0.05,
+        "lower": 0.5,
+        "upper": 1.5,
+        "multiplier": -5637896.965148,
+        "prior": {
+          "value": 1.0,
+          "sigma": 0.15
+        }
+      },
+      {
+        "name": "V6_scale",
+        "path": "potential.cos.6",
+        "initial": 1.0,
+        "scale": 1.0,
+        "lower": -10.0,
+        "upper": 10.0,
+        "multiplier": 22334.538121,
+        "prior": {
+          "value": 1.0,
+          "sigma": 6.0
+        }
+      },
+      {
+        "name": "k5_MHz",
+        "path": "R.one_minus_cos.3.0.0",
+        "initial": 0.0,
+        "scale": 2.0,
+        "lower": -20.0,
+        "upper": 20.0,
+        "prior": {
+          "value": 0.0,
+          "sigma": 10.0
+        }
+      },
+      {
+        "name": "Fv_MHz",
+        "path": "R.one_minus_cos.3.isotropic",
+        "initial": 0.0,
+        "scale": 2.0,
+        "lower": -20.0,
+        "upper": 20.0,
+        "prior": {
+          "value": 0.0,
+          "sigma": 10.0
+        }
+      },
+      {
+        "name": "c2_MHz",
+        "path": "R.one_minus_cos.3.b_minus_c",
+        "initial": 0.0,
+        "scale": 2.0,
+        "lower": -20.0,
+        "upper": 20.0,
+        "prior": {
+          "value": 0.0,
+          "sigma": 10.0
+        }
+      },
+      {
+        "name": "Nv_MHz",
+        "path": "R.one_minus_cos.6.isotropic",
+        "initial": 0.0,
+        "scale": 1.0,
+        "lower": -10.0,
+        "upper": 10.0,
+        "prior": {
+          "value": 0.0,
+          "sigma": 5.0
+        }
+      },
+      {
+        "name": "Delta_ab_MHz",
+        "path": "p2R.0.0.1.scale",
+        "initial": 0.0,
+        "scale": 0.1,
+        "lower": -2.0,
+        "upper": 2.0,
+        "prior": {
+          "value": 0.0,
+          "sigma": 1.0
+        }
+      },
+      {
+        "name": "Gv_MHz",
+        "path": "p2R.0.isotropic.scale",
+        "initial": 0.0,
+        "scale": 0.1,
+        "lower": -2.0,
+        "upper": 2.0,
+        "prior": {
+          "value": 0.0,
+          "sigma": 1.0
+        }
+      },
+      {
+        "name": "Lv_MHz",
+        "path": "pJ3.0.0.scale",
+        "initial": 0.0,
+        "scale": 0.01,
+        "lower": -0.2,
+        "upper": 0.2,
+        "prior": {
+          "value": 0.0,
+          "sigma": 0.1
+        }
+      },
+      {
+        "name": "k4_MHz",
+        "path": "lam_p4.0.scale",
+        "initial": 0.0,
+        "scale": 3.0,
+        "lower": -30.0,
+        "upper": 30.0,
+        "prior": {
+          "value": 0.0,
+          "sigma": 15.0
+        }
+      },
+      {
+        "name": "HK_microMHz",
+        "path": "sextic.3.scale",
+        "initial": 0.0,
+        "scale": 1.0,
+        "lower": -20.0,
+        "upper": 20.0,
+        "prior": {
+          "value": 0.0,
+          "sigma": 10.0
+        }
+      }
+    ],
+    "deliberate_omissions": [
+      "operators beyond the 16 active parameters on the selected low-J subset",
+      "an explicit numerical transformation of every BELGI-Cs RAM convention into the QM principal-axis frame",
+      "a fit of the complete 17894-line source table"
+    ]
+  },
+  "refinement": {
+    "fit_seconds": 7.399615208152682,
+    "initial_training": {
+      "count": 39,
+      "rms_residual_MHz": 213.62550869637252,
+      "maximum_absolute_residual_MHz": 1000.9384273659361
+    },
+    "final_training": {
+      "count": 39,
+      "rms_residual_MHz": 0.8181176268123186,
+      "maximum_absolute_residual_MHz": 2.685663205154924
+    },
+    "initial_validation": {
+      "count": 14,
+      "rms_residual_MHz": 414.0778773761557,
+      "maximum_absolute_residual_MHz": 1045.8859365865883
+    },
+    "final_validation": {
+      "count": 14,
+      "rms_residual_MHz": 2.000213098241238,
+      "maximum_absolute_residual_MHz": 4.245118597566034
+    },
+    "refined_parameters": {
+      "A_MHz": 8796.791256343045,
+      "B_MHz": 3544.7307640271138,
+      "C_MHz": 2566.2803907344965,
+      "F_MHz": 164147.43074359532,
+      "rho_a": 0.060759236350362726,
+      "V3_cm-1": 413.94505696321386,
+      "V6_cm-1": -9.433663029786034,
+      "k5_MHz": -19.98328247392384,
+      "Fv_MHz": -9.879424222090032,
+      "c2_MHz": -1.1941083913618202,
+      "Nv_MHz": -3.320331216035788,
+      "Delta_ab_MHz": 1.9992377024884762,
+      "Gv_MHz": 0.43999100651030104,
+      "Lv_MHz": -0.04900238321367627,
+      "k4_MHz": -12.97257534134954,
+      "HK_microMHz": -5.064273118916948
+    },
+    "boundary_variables": [
+      "k5_MHz",
+      "Delta_ab_MHz"
+    ],
+    "fit_result": {
+      "schema": "matrix.lock.lam_spectral_fit_result.v1",
+      "status": "converged",
+      "success": true,
+      "tracking": "labels",
+      "optimizer": {
+        "status": 3,
+        "message": "`xtol` termination condition is satisfied.",
+        "nfev": 11,
+        "njev": 11,
+        "cost": 1312.127213684469,
+        "optimality": 96890.00988201553
+      },
+      "variables": [
+        {
+          "name": "A_scale",
+          "path": "R.0.0.scale",
+          "value": 0.9915588974648364,
+          "multiplier": 1.0,
+          "physical_coefficient": 0.9915588974648364,
+          "standard_error": 2.534511463328759e-06,
+          "prior": {
+            "value": 1.0,
+            "sigma": 0.03
+          }
+        },
+        {
+          "name": "B_scale",
+          "path": "R.1.1.scale",
+          "value": 0.9988702367677299,
+          "multiplier": 1.0,
+          "physical_coefficient": 0.9988702367677299,
+          "standard_error": 3.1203591191665744e-06,
+          "prior": {
+            "value": 1.0,
+            "sigma": 0.03
+          }
+        },
+        {
+          "name": "C_scale",
+          "path": "R.2.2.scale",
+          "value": 0.9965363430935449,
+          "multiplier": 1.0,
+          "physical_coefficient": 0.9965363430935449,
+          "standard_error": 4.011169486404658e-06,
+          "prior": {
+            "value": 1.0,
+            "sigma": 0.03
+          }
+        },
+        {
+          "name": "F_scale",
+          "path": "F.0.0.scale",
+          "value": 0.9641156060754937,
+          "multiplier": 1.0,
+          "physical_coefficient": 0.9641156060754937,
+          "standard_error": 0.00330433851883376,
+          "prior": {
+            "value": 1.0,
+            "sigma": 0.05
+          }
+        },
+        {
+          "name": "rho_a_scale",
+          "path": "rho.0.0.scale",
+          "value": 1.1101174022554283,
+          "multiplier": 1.0,
+          "physical_coefficient": 1.1101174022554283,
+          "standard_error": 0.0011704161382808294,
+          "prior": {
+            "value": 1.0,
+            "sigma": 0.1
+          }
+        },
+        {
+          "name": "V3_scale",
+          "path": "potential.cos.3",
+          "value": 1.1005664600744811,
+          "multiplier": -5637896.965148,
+          "physical_coefficient": -6204880.305197595,
+          "standard_error": 0.004910531293254515,
+          "prior": {
+            "value": 1.0,
+            "sigma": 0.15
+          }
+        },
+        {
+          "name": "V6_scale",
+          "path": "potential.cos.6",
+          "value": 6.3313174696550565,
+          "multiplier": 22334.538121,
+          "physical_coefficient": 141407.05138216412,
+          "standard_error": 0.0005008498399397905,
+          "prior": {
+            "value": 1.0,
+            "sigma": 6.0
+          }
+        },
+        {
+          "name": "k5_MHz",
+          "path": "R.one_minus_cos.3.0.0",
+          "value": -19.98328247392384,
+          "multiplier": 1.0,
+          "physical_coefficient": -19.98328247392384,
+          "standard_error": 0.0004931221761098715,
+          "prior": {
+            "value": 0.0,
+            "sigma": 10.0
+          }
+        },
+        {
+          "name": "Fv_MHz",
+          "path": "R.one_minus_cos.3.isotropic",
+          "value": -9.879424222090032,
+          "multiplier": 1.0,
+          "physical_coefficient": -9.879424222090032,
+          "standard_error": 5.301457194861723e-05,
+          "prior": {
+            "value": 0.0,
+            "sigma": 10.0
+          }
+        },
+        {
+          "name": "c2_MHz",
+          "path": "R.one_minus_cos.3.b_minus_c",
+          "value": -1.1941083913618202,
+          "multiplier": 1.0,
+          "physical_coefficient": -1.1941083913618202,
+          "standard_error": 0.008512706642799413,
+          "prior": {
+            "value": 0.0,
+            "sigma": 10.0
+          }
+        },
+        {
+          "name": "Nv_MHz",
+          "path": "R.one_minus_cos.6.isotropic",
+          "value": -3.320331216035788,
+          "multiplier": 1.0,
+          "physical_coefficient": -3.320331216035788,
+          "standard_error": 9.637687287680983e-05,
+          "prior": {
+            "value": 0.0,
+            "sigma": 5.0
+          }
+        },
+        {
+          "name": "Delta_ab_MHz",
+          "path": "p2R.0.0.1.scale",
+          "value": 1.9992377024884762,
+          "multiplier": 1.0,
+          "physical_coefficient": 1.9992377024884762,
+          "standard_error": 0.0022256066335611677,
+          "prior": {
+            "value": 0.0,
+            "sigma": 1.0
+          }
+        },
+        {
+          "name": "Gv_MHz",
+          "path": "p2R.0.isotropic.scale",
+          "value": 0.43999100651030104,
+          "multiplier": 1.0,
+          "physical_coefficient": 0.43999100651030104,
+          "standard_error": 0.0012617529278956601,
+          "prior": {
+            "value": 0.0,
+            "sigma": 1.0
+          }
+        },
+        {
+          "name": "Lv_MHz",
+          "path": "pJ3.0.0.scale",
+          "value": -0.04900238321367627,
+          "multiplier": 1.0,
+          "physical_coefficient": -0.04900238321367627,
+          "standard_error": 0.013166299264929595,
+          "prior": {
+            "value": 0.0,
+            "sigma": 0.1
+          }
+        },
+        {
+          "name": "k4_MHz",
+          "path": "lam_p4.0.scale",
+          "value": -12.97257534134954,
+          "multiplier": 1.0,
+          "physical_coefficient": -12.97257534134954,
+          "standard_error": 0.00033005832058532884,
+          "prior": {
+            "value": 0.0,
+            "sigma": 15.0
+          }
+        },
+        {
+          "name": "HK_microMHz",
+          "path": "sextic.3.scale",
+          "value": -5.064273118916948,
+          "multiplier": 1.0,
+          "physical_coefficient": -5.064273118916948,
+          "standard_error": 4.876742718735268e-07,
+          "prior": {
+            "value": 0.0,
+            "sigma": 10.0
+          }
+        }
+      ],
+      "comparisons": [
+        {
+          "label": "3_12-3_03-A-vt1",
+          "observed_MHz": 9141.224,
+          "calculated_MHz": 9139.546939327382,
+          "calculated_minus_observed_MHz": -1.6770606726186088,
+          "standardized_residual": -16.770606726186088
+        },
+        {
+          "label": "3_12-3_03-E-vt0",
+          "observed_MHz": 9194.982,
+          "calculated_MHz": 9194.847524154466,
+          "calculated_minus_observed_MHz": -0.13447584553432534,
+          "standardized_residual": -1.3447584553432534
+        },
+        {
+          "label": "3_12-3_03-A-vt0",
+          "observed_MHz": 9197.058,
+          "calculated_MHz": 9196.924255267484,
+          "calculated_minus_observed_MHz": -0.13374473251678864,
+          "standardized_residual": -1.3374473251678864
+        },
+        {
+          "label": "7_26-6_33-A-vt0",
+          "observed_MHz": 10347.064,
+          "calculated_MHz": 10347.168210969307,
+          "calculated_minus_observed_MHz": 0.10421096930622298,
+          "standardized_residual": 1.0421096930622298
+        },
+        {
+          "label": "7_26-6_33-E-vt0",
+          "observed_MHz": 10351.164,
+          "calculated_MHz": 10350.930676053045,
+          "calculated_minus_observed_MHz": -0.23332394695535186,
+          "standardized_residual": -2.3332394695535186
+        },
+        {
+          "label": "1_11-0_00-A-vt1",
+          "observed_MHz": 11303.654,
+          "calculated_MHz": 11302.936274268664,
+          "calculated_minus_observed_MHz": -0.7177257313360315,
+          "standardized_residual": -7.177257313360315
+        },
+        {
+          "label": "1_11-0_00-A-vt0",
+          "observed_MHz": 11358.701,
+          "calculated_MHz": 11358.725889950292,
+          "calculated_minus_observed_MHz": 0.024889950293072616,
+          "standardized_residual": 0.24889950293072616
+        },
+        {
+          "label": "4_13-3_22-A-vt0",
+          "observed_MHz": 11744.432,
+          "calculated_MHz": 11744.733384700725,
+          "calculated_minus_observed_MHz": 0.3013847007241566,
+          "standardized_residual": 3.0138470072415657
+        },
+        {
+          "label": "4_13-3_22-E-vt0",
+          "observed_MHz": 11754.971,
+          "calculated_MHz": 11755.154759690631,
+          "calculated_minus_observed_MHz": 0.1837596906316321,
+          "standardized_residual": 1.837596906316321
+        },
+        {
+          "label": "4_13-4_04-E-vt0",
+          "observed_MHz": 12008.04,
+          "calculated_MHz": 12007.849931004923,
+          "calculated_minus_observed_MHz": -0.1900689950780361,
+          "standardized_residual": -1.900689950780361
+        },
+        {
+          "label": "4_13-4_04-A-vt0",
+          "observed_MHz": 12009.952,
+          "calculated_MHz": 12009.748722771648,
+          "calculated_minus_observed_MHz": -0.20327722835099848,
+          "standardized_residual": -2.032772283509985
+        },
+        {
+          "label": "4_13-4_04-E-vt1",
+          "observed_MHz": 12083.049,
+          "calculated_MHz": 12085.624548858032,
+          "calculated_minus_observed_MHz": 2.575548858030743,
+          "standardized_residual": 25.75548858030743
+        },
+        {
+          "label": "8_27-7_34-A-vt0",
+          "observed_MHz": 13418.087,
+          "calculated_MHz": 13417.876311258879,
+          "calculated_minus_observed_MHz": -0.21068874112097546,
+          "standardized_residual": -2.1068874112097546
+        },
+        {
+          "label": "3_03-2_12-A-vt0",
+          "observed_MHz": 13446.143,
+          "calculated_MHz": 13446.327391901985,
+          "calculated_minus_observed_MHz": 0.18439190198478173,
+          "standardized_residual": 1.8439190198478173
+        },
+        {
+          "label": "3_03-2_12-E-vt0",
+          "observed_MHz": 13448.462,
+          "calculated_MHz": 13448.626033206005,
+          "calculated_minus_observed_MHz": 0.16403320600511506,
+          "standardized_residual": 1.6403320600511506
+        },
+        {
+          "label": "3_03-2_12-E-vt1",
+          "observed_MHz": 13596.449,
+          "calculated_MHz": 13597.2295126291,
+          "calculated_minus_observed_MHz": 0.7805126290986664,
+          "standardized_residual": 7.805126290986664
+        },
+        {
+          "label": "5_23-5_14-A-vt1",
+          "observed_MHz": 14185.7,
+          "calculated_MHz": 14185.933493455872,
+          "calculated_minus_observed_MHz": 0.23349345587121206,
+          "standardized_residual": 2.3349345587121206
+        },
+        {
+          "label": "4_22-4_13-A-vt1",
+          "observed_MHz": 14200.428,
+          "calculated_MHz": 14200.95282293018,
+          "calculated_minus_observed_MHz": 0.5248229301796528,
+          "standardized_residual": 5.248229301796528
+        },
+        {
+          "label": "5_23-5_14-A-vt0",
+          "observed_MHz": 14311.508,
+          "calculated_MHz": 14311.443309387658,
+          "calculated_minus_observed_MHz": -0.06469061234201945,
+          "standardized_residual": -0.6469061234201945
+        },
+        {
+          "label": "4_22-4_13-E-vt0",
+          "observed_MHz": 14334.766,
+          "calculated_MHz": 14334.829203511123,
+          "calculated_minus_observed_MHz": 0.0632035111229925,
+          "standardized_residual": 0.632035111229925
+        },
+        {
+          "label": "4_22-4_13-A-vt0",
+          "observed_MHz": 14339.955,
+          "calculated_MHz": 14339.85567020299,
+          "calculated_minus_observed_MHz": -0.09932979701079603,
+          "standardized_residual": -0.9932979701079603
+        },
+        {
+          "label": "3_21-3_12-A-vt1",
+          "observed_MHz": 14825.255,
+          "calculated_MHz": 14825.922349030152,
+          "calculated_minus_observed_MHz": 0.6673490301527636,
+          "standardized_residual": 6.673490301527636
+        },
+        {
+          "label": "3_21-3_12-E-vt0",
+          "observed_MHz": 14971.188,
+          "calculated_MHz": 14971.316514875274,
+          "calculated_minus_observed_MHz": 0.1285148752740497,
+          "standardized_residual": 1.285148752740497
+        },
+        {
+          "label": "3_21-3_12-A-vt0",
+          "observed_MHz": 14974.537,
+          "calculated_MHz": 14974.441807111725,
+          "calculated_minus_observed_MHz": -0.09519288827505079,
+          "standardized_residual": -0.9519288827505079
+        },
+        {
+          "label": "6_24-6_15-E-vt0",
+          "observed_MHz": 15156.518,
+          "calculated_MHz": 15156.583915648982,
+          "calculated_minus_observed_MHz": 0.06591564898189972,
+          "standardized_residual": 0.6591564898189972
+        },
+        {
+          "label": "6_24-6_15-A-vt0",
+          "observed_MHz": 15160.899,
+          "calculated_MHz": 15160.841830204008,
+          "calculated_minus_observed_MHz": -0.057169795991285355,
+          "standardized_residual": -0.5716979599128535
+        },
+        {
+          "label": "4_22-4_13-E-vt1",
+          "observed_MHz": 15176.867,
+          "calculated_MHz": 15175.980778327212,
+          "calculated_minus_observed_MHz": -0.8862216727884515,
+          "standardized_residual": -8.862216727884515
+        },
+        {
+          "label": "2_20-2_11-A-vt1",
+          "observed_MHz": 15718.657,
+          "calculated_MHz": 15719.311331934296,
+          "calculated_minus_observed_MHz": 0.6543319342963514,
+          "standardized_residual": 6.543319342963514
+        },
+        {
+          "label": "5_14-5_05-A-vt1",
+          "observed_MHz": 15787.548,
+          "calculated_MHz": 15784.862336794846,
+          "calculated_minus_observed_MHz": -2.685663205154924,
+          "standardized_residual": -26.85663205154924
+        },
+        {
+          "label": "5_14-5_05-E-vt0",
+          "observed_MHz": 15844.731,
+          "calculated_MHz": 15844.467069739942,
+          "calculated_minus_observed_MHz": -0.2639302600582596,
+          "standardized_residual": -2.639302600582596
+        },
+        {
+          "label": "2_20-2_11-A-vt0",
+          "observed_MHz": 15873.604,
+          "calculated_MHz": 15873.506055526901,
+          "calculated_minus_observed_MHz": -0.09794447309832321,
+          "standardized_residual": -0.9794447309832321
+        },
+        {
+          "label": "2_20-2_11-E-vt0",
+          "observed_MHz": 15882.238,
+          "calculated_MHz": 15882.546141245402,
+          "calculated_minus_observed_MHz": 0.30814124540302146,
+          "standardized_residual": 3.0814124540302146
+        },
+        {
+          "label": "5_14-5_05-E-vt1",
+          "observed_MHz": 15894.624,
+          "calculated_MHz": 15896.786193522625,
+          "calculated_minus_observed_MHz": 2.162193522624875,
+          "standardized_residual": 21.621935226248752
+        },
+        {
+          "label": "2_12-1_01-E-vt1",
+          "observed_MHz": 16326.308,
+          "calculated_MHz": 16325.778381735086,
+          "calculated_minus_observed_MHz": -0.5296182649144612,
+          "standardized_residual": -5.296182649144612
+        },
+        {
+          "label": "2_12-1_01-A-vt1",
+          "observed_MHz": 16433.505,
+          "calculated_MHz": 16433.353348486125,
+          "calculated_minus_observed_MHz": -0.15165151387554943,
+          "standardized_residual": -1.5165151387554943
+        },
+        {
+          "label": "2_12-1_01-E-vt0",
+          "observed_MHz": 16487.376,
+          "calculated_MHz": 16487.502500882372,
+          "calculated_minus_observed_MHz": 0.12650088237205637,
+          "standardized_residual": 1.2650088237205637
+        },
+        {
+          "label": "7_25-7_16-A-vt1",
+          "observed_MHz": 16994.087,
+          "calculated_MHz": 16993.27667224221,
+          "calculated_minus_observed_MHz": -0.810327757790219,
+          "standardized_residual": -8.10327757790219
+        },
+        {
+          "label": "7_25-7_16-E-vt0",
+          "observed_MHz": 17081.438,
+          "calculated_MHz": 17081.59196397895,
+          "calculated_minus_observed_MHz": 0.15396397895165137,
+          "standardized_residual": 1.5396397895165137
+        },
+        {
+          "label": "7_25-7_16-A-vt0",
+          "observed_MHz": 17084.659,
+          "calculated_MHz": 17084.80664333678,
+          "calculated_minus_observed_MHz": 0.14764333677885588,
+          "standardized_residual": 1.4764333677885588
+        }
+      ],
+      "metrics": {
+        "observation_count": 39,
+        "free_parameter_count": 16,
+        "rank": 16,
+        "chi_square": 2624.254427368938,
+        "data_chi_square": 2610.334160073979,
+        "prior_chi_square": 13.9202672949596,
+        "prior_count": 16,
+        "data_rank": 16,
+        "augmented_rank": 16,
+        "rms_residual_MHz": 0.8181176268123186,
+        "maximum_absolute_residual_MHz": 2.685663205154924,
+        "hamiltonian_evaluations": 187
+      },
+      "singular_values_scaled": [
+        16287.781880405273,
+        12683.937801085593,
+        4677.624443955033,
+        3450.417198374931,
+        236.9296082683821,
+        113.36917833977455,
+        96.18582420163536,
+        34.137341818066844,
+        3.7031480440973223,
+        1.5285036888822565,
+        0.7949881583345667,
+        0.5722216806416167,
+        0.2759502013800763,
+        0.21433269583250059,
+        0.19910025744790016,
+        0.1002774433067284
+      ],
+      "covariance": [
+        [
+          6.4237483577448875e-12,
+          5.3963674522808606e-12,
+          5.386403433323923e-12,
+          -3.3097585616983144e-09,
+          -6.102815797670744e-10,
+          -4.8135246606081595e-09,
+          2.851912237529088e-10,
+          -1.230357736005159e-10,
+          -7.28987866408612e-11,
+          -2.950556486930786e-09,
+          -1.0669733370068224e-10,
+          5.515199706796876e-10,
+          -1.1415515951297456e-09,
+          -1.757567655642285e-08,
+          -9.64628264858349e-11,
+          -4.4643687061936025e-13
+        ],
+        [
+          5.396367452280739e-12,
+          9.736641032566e-12,
+          9.632755440693657e-12,
+          -2.3507085765347253e-09,
+          -6.136785767035997e-10,
+          -3.465743451585433e-09,
+          2.11206902518469e-10,
+          -1.529804559959674e-10,
+          -1.2945197578765426e-10,
+          -1.0378683216464361e-08,
+          -2.457167530692761e-10,
+          2.5163758289165297e-09,
+          -2.9002110798181048e-09,
+          -4.232054921061107e-09,
+          -1.22554301962909e-10,
+          9.323824474177008e-14
+        ],
+        [
+          5.386403433322058e-12,
+          9.63275544069243e-12,
+          1.60894806486638e-11,
+          -3.7760987634914e-09,
+          -8.489569094515225e-10,
+          -5.535327353999857e-09,
+          6.970070005482569e-10,
+          -7.437584292015327e-10,
+          -9.37928795720323e-11,
+          6.1957251389099504e-09,
+          -2.390081763016066e-10,
+          -1.8955470999838663e-09,
+          -3.6739060085734464e-09,
+          1.4610045646414255e-08,
+          -4.900406575787336e-10,
+          6.451507432952555e-13
+        ],
+        [
+          -3.309758561688802e-09,
+          -2.3507085765282935e-09,
+          -3.776098763487518e-09,
+          1.0918653047048485e-05,
+          3.320477826689313e-06,
+          1.6218388263620256e-05,
+          -1.582926967142814e-06,
+          1.4413563675962202e-06,
+          -2.724101967314346e-08,
+          -1.3863784652348158e-06,
+          -5.808340404958352e-08,
+          1.2619620783240064e-06,
+          -9.878934474017811e-07,
+          5.353825593890526e-07,
+          9.803494981547363e-07,
+          -4.959483548069625e-10
+        ],
+        [
+          -6.102815797635428e-10,
+          -6.136785767011432e-10,
+          -8.489569094494814e-10,
+          3.3204778266871653e-06,
+          1.3698739367482093e-06,
+          5.022024919648457e-06,
+          -4.773029385670157e-07,
+          4.313431437966306e-07,
+          -5.703923449154245e-09,
+          4.509136814474261e-07,
+          -1.4712635030508938e-08,
+          1.625750543947867e-07,
+          -3.028286073393072e-07,
+          6.698915290709872e-07,
+          2.9495492912180664e-07,
+          -1.4704806098292108e-10
+        ],
+        [
+          -4.813524660593866e-09,
+          -3.465743451575751e-09,
+          -5.53532735399387e-09,
+          1.6218388263619697e-05,
+          5.022024919651476e-06,
+          2.411331758203186e-05,
+          -2.3504512861044725e-06,
+          2.1395615655702552e-06,
+          -3.984444161669523e-08,
+          -1.845427486883276e-06,
+          -8.554325639643363e-08,
+          1.8203498459407961e-06,
+          -1.4677199189863872e-06,
+          9.033289406892922e-07,
+          1.4556176629998061e-06,
+          -7.363670353694482e-10
+        ],
+        [
+          2.8519122375371406e-10,
+          2.1120690251795452e-10,
+          6.970070005442566e-10,
+          -1.5829269671400755e-06,
+          -4.773029385665863e-07,
+          -2.3504512861005054e-06,
+          2.508505621677137e-07,
+          -2.421269975919897e-07,
+          8.510446751432778e-09,
+          9.795240389096004e-07,
+          1.2715915595875243e-08,
+          -3.877010176958888e-07,
+          1.5352511909936462e-07,
+          1.6847959117110355e-06,
+          -1.6268586924670195e-07,
+          1.2660949325974335e-10
+        ],
+        [
+          -1.2303577360122832e-10,
+          -1.529804559954714e-10,
+          -7.437584291977816e-10,
+          1.4413563675934862e-06,
+          4.31343143796173e-07,
+          2.1395615655662873e-06,
+          -2.4212699759217584e-07,
+          2.4316948057133515e-07,
+          -1.015668170430522e-08,
+          -1.1490165802901276e-06,
+          -1.3134801988979818e-08,
+          4.2262819726705545e-07,
+          -1.3852039529639179e-07,
+          -2.8636890035062244e-06,
+          1.625912030358656e-07,
+          -1.606784210919607e-10
+        ],
+        [
+          -7.289878664103521e-11,
+          -1.2945197578775402e-10,
+          -9.379287957218393e-11,
+          -2.7241019672678304e-08,
+          -5.7039234490169055e-09,
+          -3.984444161600539e-08,
+          8.510446751428801e-09,
+          -1.0156681704304357e-08,
+          2.8105448388951127e-09,
+          2.4104549342704666e-07,
+          4.84800157641542e-09,
+          -6.551319658421158e-08,
+          5.528857427337207e-08,
+          2.956418336449835e-07,
+          -6.406821354213641e-09,
+          9.024390471915988e-12
+        ],
+        [
+          -2.9505564869330836e-09,
+          -1.0378683216465859e-08,
+          6.195725138908712e-09,
+          -1.3863784652305326e-06,
+          4.5091368144835843e-07,
+          -1.8454274868770068e-06,
+          9.795240389161528e-07,
+          -1.1490165802962734e-06,
+          2.410454934271675e-07,
+          7.246617438636123e-05,
+          3.2861217375491787e-07,
+          -1.8799755159868334e-05,
+          1.1702548918740148e-06,
+          3.0345332155698306e-05,
+          -6.534094492864783e-07,
+          2.650430822958894e-10
+        ],
+        [
+          -1.0669733370064021e-10,
+          -2.457167530692727e-10,
+          -2.3900817630147183e-10,
+          -5.808340404997014e-08,
+          -1.4712635030637349e-08,
+          -8.554325639701075e-08,
+          1.2715915595987525e-08,
+          -1.3134801989085608e-08,
+          4.848001576420298e-09,
+          3.286121737552567e-07,
+          9.288501625512763e-09,
+          -9.084663217725651e-08,
+          1.1544143451820157e-07,
+          1.6923619005579257e-07,
+          -8.358388051208562e-09,
+          4.714791114371169e-12
+        ],
+        [
+          5.515199706795718e-10,
+          2.5163758289170702e-09,
+          -1.8955470999814956e-09,
+          1.2619620783221123e-06,
+          1.625750543945381e-07,
+          1.820349845938064e-06,
+          -3.8770101769758324e-07,
+          4.226281972685345e-07,
+          -6.551319658424706e-08,
+          -1.8799755159864797e-05,
+          -9.084663217711153e-08,
+          4.953324887351474e-06,
+          -3.980689656294444e-07,
+          -8.21101976285794e-06,
+          2.542385378378018e-07,
+          -1.252028702943232e-10
+        ],
+        [
+          -1.1415515951312808e-09,
+          -2.9002110798191735e-09,
+          -3.673906008574546e-09,
+          -9.878934473995179e-07,
+          -3.028286073387876e-07,
+          -1.4677199189830696e-06,
+          1.5352511909925868e-07,
+          -1.385203952963181e-07,
+          5.528857427341231e-08,
+          1.170254891874197e-06,
+          1.1544143451814847e-07,
+          -3.9806896562935387e-07,
+          1.5920204510532709e-06,
+          -5.093572705714141e-07,
+          -9.289060642088992e-08,
+          1.2456855906954244e-11
+        ],
+        [
+          -1.7575676556433804e-08,
+          -4.232054921069334e-09,
+          1.4610045646400372e-08,
+          5.353825594336163e-07,
+          6.698915290841353e-07,
+          9.033289407553834e-07,
+          1.6847959117337002e-06,
+          -2.8636890035272202e-06,
+          2.95641833644664e-07,
+          3.0345332155689114e-05,
+          1.6923619005536747e-07,
+          -8.211019762868855e-06,
+          -5.093572705757477e-07,
+          0.0001733514363336856,
+          -1.8246066369828932e-06,
+          5.931298019324292e-09
+        ],
+        [
+          -9.646282648675232e-11,
+          -1.225543019628115e-10,
+          -4.900406575766657e-10,
+          9.803494981543226e-07,
+          2.9495492912193973e-07,
+          1.4556176629992558e-06,
+          -1.6268586924701604e-07,
+          1.6259120303603495e-07,
+          -6.4068213542188064e-09,
+          -6.53409449282844e-07,
+          -8.358388051146749e-09,
+          2.542385378370423e-07,
+          -9.289060642108358e-08,
+          -1.824606636968388e-06,
+          1.089384949876077e-07,
+          -1.0639516601094381e-10
+        ],
+        [
+          -4.464368706191342e-13,
+          9.32382447415118e-14,
+          6.451507432938756e-13,
+          -4.959483548057262e-10,
+          -1.4704806098269185e-10,
+          -7.363670353676486e-10,
+          1.266094932605744e-10,
+          -1.6067842109266682e-10,
+          9.024390471909322e-12,
+          2.6504308229391206e-10,
+          4.714791114332148e-12,
+          -1.2520287029429794e-10,
+          1.245685590695782e-11,
+          5.931298019316812e-09,
+          -1.0639516601137566e-10,
+          2.378261954473746e-13
+        ]
+      ],
+      "assembly_backends": [
+        "lock-cpp"
+      ],
+      "diagonalizer_backends": [
+        "scipy"
+      ],
+      "parallelism": {
+        "workers": 4,
+        "jacobian_workers": 4,
+        "block_workers": 1,
+        "jacobian_scheme": "forward"
+      }
+    }
+  },
+  "performance": {
+    "compiled_backend": [
+      "lock-cpp"
+    ],
+    "fit_parallelism": {
+      "workers": 4,
+      "jacobian_workers": 4,
+      "block_workers": 1,
+      "jacobian_scheme": "forward"
+    },
+    "benchmark_J_range": [
+      0,
+      35
+    ],
+    "serial_seconds": 2.1457827498670667,
+    "parallel_seconds": 1.6685797499958426,
+    "serial_samples_seconds": [
+      2.184524416923523,
+      2.143370332894847,
+      2.1457827498670667
+    ],
+    "parallel_samples_seconds": [
+      1.6685797499958426,
+      1.6552707080263644,
+      1.6800495421048254
+    ],
+    "repeats": 3,
+    "workers": 4,
+    "speedup": 1.285993522258923,
+    "maximum_serial_parallel_energy_difference_MHz": 0.0,
+    "hermiticity_error_MHz": 1.4078554956298116e-09,
+    "algorithmic_acceleration": [
+      "dimensionless parameter multipliers improve trust-region conditioning",
+      "forward finite differences halve Hamiltonian solves relative to central differences",
+      "Jacobian columns and independent J blocks support parallel execution",
+      "Hamiltonian evaluations are cached and assembly uses the compiled C++ kernel"
+    ]
+  },
+  "scientific_interpretation": {
+    "result": "QM-to-experiment refinement lowers both training and unseen-line errors",
+    "qualification": "all nine published higher-order operator families are included; the residual remains above measurement accuracy because the example uses a small low-J subset and a direct PAS-to-DVR mapping rather than reproducing every BELGI-Cs convention",
+    "boundary_diagnostic": "parameters at a bound are retained and reported as evidence that the model or data span must be enlarged, rather than silently accepted as a spectroscopic fit",
+    "lock_advantages": [
+      "the same typed surface carries the QM potential, kinetic metric, rotation tensor, rho coupling, and distortion",
+      "p-alpha fourth-order, p-alpha-squared rotation, p-alpha rotational-cubic, coordinate-Fourier rotation, and Watson sextic terms share the contracted basis",
+      "Gaussian QM priors regularize weak directions while data and augmented ranks are reported separately",
+      "a deterministic holdout tests prediction instead of reporting training residuals alone",
+      "variational DVR state tracking continues into spin, hyperfine, intensity, and multi-LAM workflows",
+      "compiled assembly and two-level parallel scheduling preserve serial-equivalent eigenvalues"
+    ]
+  },
+  "acceptance": {
+    "passed": true
+  }
+}

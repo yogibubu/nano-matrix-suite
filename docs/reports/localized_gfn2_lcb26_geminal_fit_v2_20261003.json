@@ -1,0 +1,181 @@
+{
+  "schema": "matrix.localized_gfn2_lcb26_geminal_fit.v2",
+  "fit_data": "docs/reports/localized_gfn2_lcb26_bond_fit_data_20261003.json",
+  "previous_fit": "docs/reports/localized_gfn2_lcb26_geminal_fit_20261003.json",
+  "energy_per_bond": "-exp[-2 beta x^2] (a+b*x+c*x^2)^2 / (2 Delta_class(R)); x=R-Rmedian",
+  "gap_interpolation": "Delta_class(R)=Delta0_class exp[slope_class (R-Rmedian_class)]",
+  "fit_objective": {
+    "indexed_geometry_gradient_group_weight": 0.25,
+    "mp2_harmonic_gradient_group_weight": 1.0,
+    "mp2_harmonic_stretch_curvature_group_weight": 0.5,
+    "gradient_scale_hartree_per_bohr": 0.005,
+    "curvature_scale_hartree_per_bohr2": 0.02,
+    "shape_regularization": 0.01
+  },
+  "optimizer": {
+    "success": true,
+    "message": "`ftol` termination condition is satisfied.",
+    "evaluations": 104,
+    "cost": 0.3427677040366053
+  },
+  "beta_per_bohr2": 0.817113591926773,
+  "classes": {
+    "CC1": {
+      "training_bonds": 1130,
+      "gap_at_median_hartree": 0.6222773420154734,
+      "median_distance_bohr": 2.877521310646173,
+      "gap_log_slope_per_bohr": -1.2405088614445334,
+      "amplitude_a_hartree": 0.1573818326817971,
+      "linear_b_hartree_per_bohr": -0.08117295074331506,
+      "quadratic_c_hartree_per_bohr2": 0.11086792777861548
+    },
+    "CC2": {
+      "training_bonds": 628,
+      "gap_at_median_hartree": 0.8801463414494594,
+      "median_distance_bohr": 2.6265725031066247,
+      "gap_log_slope_per_bohr": -0.8137663592058497,
+      "amplitude_a_hartree": 0.10377235563264893,
+      "linear_b_hartree_per_bohr": 0.039516222356065375,
+      "quadratic_c_hartree_per_bohr2": -0.19307636643535453
+    },
+    "CC3": {
+      "training_bonds": 51,
+      "gap_at_median_hartree": 1.2487087248983622,
+      "median_distance_bohr": 2.2827910376122844,
+      "gap_log_slope_per_bohr": -2.0,
+      "amplitude_a_hartree": 0.18770488844024927,
+      "linear_b_hartree_per_bohr": 0.01300985313878861,
+      "quadratic_c_hartree_per_bohr2": -0.00147041709720917
+    },
+    "CH1": {
+      "training_bonds": 2207,
+      "gap_at_median_hartree": 0.6966128524683926,
+      "median_distance_bohr": 2.0585891401239493,
+      "gap_log_slope_per_bohr": -1.1233811328587453,
+      "amplitude_a_hartree": 0.2117553631590581,
+      "linear_b_hartree_per_bohr": -0.11006629641176173,
+      "quadratic_c_hartree_per_bohr2": 0.11222395846440576
+    },
+    "CN1": {
+      "training_bonds": 75,
+      "gap_at_median_hartree": 0.6635292465054263,
+      "median_distance_bohr": 2.7418604575067795,
+      "gap_log_slope_per_bohr": -1.1594417820179637,
+      "amplitude_a_hartree": 0.12507930737866788,
+      "linear_b_hartree_per_bohr": -0.02766922330281361,
+      "quadratic_c_hartree_per_bohr2": 0.03627668334464245
+    },
+    "CN2": {
+      "training_bonds": 185,
+      "gap_at_median_hartree": 0.8222487010007101,
+      "median_distance_bohr": 2.558575277404365,
+      "gap_log_slope_per_bohr": -1.1650788663878662,
+      "amplitude_a_hartree": 0.2171069197352154,
+      "linear_b_hartree_per_bohr": -0.0867992094552448,
+      "quadratic_c_hartree_per_bohr2": 0.09453626690196466
+    },
+    "CO1": {
+      "training_bonds": 256,
+      "gap_at_median_hartree": 0.6891880467035436,
+      "median_distance_bohr": 2.667560450663018,
+      "gap_log_slope_per_bohr": -1.4291164768034101,
+      "amplitude_a_hartree": 0.2763404857688949,
+      "linear_b_hartree_per_bohr": -0.1687603856205132,
+      "quadratic_c_hartree_per_bohr2": 0.2564907605433531
+    },
+    "CO2": {
+      "training_bonds": 114,
+      "gap_at_median_hartree": 1.124244846569487,
+      "median_distance_bohr": 2.282186843000839,
+      "gap_log_slope_per_bohr": -0.985499708151179,
+      "amplitude_a_hartree": 0.1016383971185241,
+      "linear_b_hartree_per_bohr": 0.1908275339476327,
+      "quadratic_c_hartree_per_bohr2": -0.5573818726280948
+    },
+    "HN1": {
+      "training_bonds": 129,
+      "gap_at_median_hartree": 0.6941088696703139,
+      "median_distance_bohr": 1.9033416601390019,
+      "gap_log_slope_per_bohr": -1.7363758737921353,
+      "amplitude_a_hartree": 0.4692448281294702,
+      "linear_b_hartree_per_bohr": -0.4070171626497852,
+      "quadratic_c_hartree_per_bohr2": 0.5170910239238843
+    },
+    "HO1": {
+      "training_bonds": 171,
+      "gap_at_median_hartree": 0.750857223431521,
+      "median_distance_bohr": 1.8178985692295793,
+      "gap_log_slope_per_bohr": -0.8331695098487688,
+      "amplitude_a_hartree": 0.10856246500902486,
+      "linear_b_hartree_per_bohr": -0.020281782470473804,
+      "quadratic_c_hartree_per_bohr2": -0.18247532581156017
+    },
+    "OO1": {
+      "training_bonds": 10,
+      "gap_at_median_hartree": 0.6100631977621205,
+      "median_distance_bohr": 2.5846734771405435,
+      "gap_log_slope_per_bohr": -1.4263509623837103,
+      "amplitude_a_hartree": 0.1979667934705232,
+      "linear_b_hartree_per_bohr": -0.04369759777086274,
+      "quadratic_c_hartree_per_bohr2": 0.16256578171686506
+    }
+  },
+  "excluded_classes": {
+    "NN1": 6,
+    "NO2": 5,
+    "NN2": 5,
+    "CN3": 4,
+    "NO1": 3
+  },
+  "scores": {
+    "train_geometry": {
+      "cases": 315,
+      "mean_gradient_rms_before_hartree_per_bohr": 0.004668419179214261,
+      "mean_gradient_rms_after_hartree_per_bohr": 0.004307831129194166,
+      "bond_projected_gradient_rms_before_hartree_per_bohr": 0.005137571014990164,
+      "bond_projected_gradient_rms_after_hartree_per_bohr": 0.005129793247350394,
+      "stretch_curvature_rms_before_hartree_per_bohr2": null,
+      "stretch_curvature_rms_after_hartree_per_bohr2": null,
+      "mean_cartesian_hessian_rms_before_hartree_per_bohr2": null,
+      "mean_cartesian_hessian_rms_after_hartree_per_bohr2": null
+    },
+    "train": {
+      "cases": 11,
+      "mean_gradient_rms_before_hartree_per_bohr": 0.0051130297802097205,
+      "mean_gradient_rms_after_hartree_per_bohr": 0.0017251364481864464,
+      "bond_projected_gradient_rms_before_hartree_per_bohr": 0.007088686211891979,
+      "bond_projected_gradient_rms_after_hartree_per_bohr": 0.0021251596755189465,
+      "stretch_curvature_rms_before_hartree_per_bohr2": 0.11418788685911925,
+      "stretch_curvature_rms_after_hartree_per_bohr2": 0.015852857058372426,
+      "mean_cartesian_hessian_rms_before_hartree_per_bohr2": 0.015307550297491595,
+      "mean_cartesian_hessian_rms_after_hartree_per_bohr2": 0.006534409094530758
+    },
+    "validation": {
+      "cases": 7,
+      "mean_gradient_rms_before_hartree_per_bohr": 0.00457849563721207,
+      "mean_gradient_rms_after_hartree_per_bohr": 0.00206051939185446,
+      "bond_projected_gradient_rms_before_hartree_per_bohr": 0.005202067039638177,
+      "bond_projected_gradient_rms_after_hartree_per_bohr": 0.00242479466997169,
+      "stretch_curvature_rms_before_hartree_per_bohr2": 0.11134540139470178,
+      "stretch_curvature_rms_after_hartree_per_bohr2": 0.024055903724710382,
+      "mean_cartesian_hessian_rms_before_hartree_per_bohr2": 0.011724034270163664,
+      "mean_cartesian_hessian_rms_after_hartree_per_bohr2": 0.00639206873502042
+    },
+    "external_validation": {
+      "cases": 1,
+      "mean_gradient_rms_before_hartree_per_bohr": 0.0029286490086289515,
+      "mean_gradient_rms_after_hartree_per_bohr": 0.0004523170816701595,
+      "bond_projected_gradient_rms_before_hartree_per_bohr": 0.0029016561654107223,
+      "bond_projected_gradient_rms_after_hartree_per_bohr": 0.00048422762420554153,
+      "stretch_curvature_rms_before_hartree_per_bohr2": 0.10950553056545542,
+      "stretch_curvature_rms_after_hartree_per_bohr2": 0.02105141461821155,
+      "mean_cartesian_hessian_rms_before_hartree_per_bohr2": 0.009370979125561323,
+      "mean_cartesian_hessian_rms_after_hartree_per_bohr2": 0.0050348942866289105
+    }
+  },
+  "limitations": [
+    "The gap remains a GFN2-derived class interpolant.",
+    "The functional form has more parameters and requires geometry-optimized held-out validation.",
+    "Only H,C,N,O neutral singlets are included."
+  ]
+}

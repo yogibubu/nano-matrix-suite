@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.calpgm_general_qualification.v1",
+  "type": "object",
+  "required": ["schema", "synthetic_spin_systems", "projection_types_covered", "matrix_cases", "maximum_hermiticity_error", "failures", "assigned_line_inventory", "native_coupled_solver", "passed"],
+  "properties": {
+    "schema": {"const": "matrix.lock.calpgm_general_qualification.v1"},
+    "synthetic_spin_systems": {"type": "array", "items": {"type": "array", "items": {"type": "integer", "minimum": 0}}},
+    "projection_types_covered": {"type": "array", "items": {"type": "integer", "minimum": 0, "maximum": 79}},
+    "matrix_cases": {"type": "integer", "minimum": 1},
+    "maximum_hermiticity_error": {"type": "number", "minimum": 0},
+    "failures": {"type": "array"},
+    "assigned_line_inventory": {
+      "type": "object",
+      "required": ["source", "aggregate_map_source", "records", "physical_transitions", "unique_aggregate_states", "aggregate_map_states", "quantum_numbers", "native_level_index_fit_available", "aggregate_nn_F_assignment_qualified", "native_fit_observations_built", "native_970_frequency_reproduction_qualified"],
+      "properties": {
+        "source": {"type": "string"},
+        "aggregate_map_source": {"type": "string"},
+        "records": {"type": "integer", "minimum": 1},
+        "physical_transitions": {"type": "integer", "minimum": 1},
+        "unique_aggregate_states": {"type": "integer", "minimum": 1},
+        "aggregate_map_states": {"type": "integer", "minimum": 1},
+        "quantum_numbers": {"type": "array", "items": {"type": "string"}},
+        "native_level_index_fit_available": {"type": "boolean"},
+        "aggregate_nn_F_assignment_qualified": {"type": "boolean"},
+        "native_fit_observations_built": {"type": "integer", "minimum": 1},
+        "native_970_frequency_reproduction_qualified": {"type": "boolean"},
+        "unresolved_feature_count": {"type": "integer", "minimum": 1},
+        "individual_component_metrics": {"type": "object"},
+        "spfit_blended_feature_metrics": {"type": "object"}
+      }
+    },
+    "native_coupled_solver": {
+      "type": "object",
+      "required": ["basis", "F_min", "F_max", "symmetry_partition", "unresolved_blends"],
+      "properties": {
+        "basis": {"type": "string"},
+        "F_min": {"type": "integer", "minimum": 0},
+        "F_max": {"type": "integer", "minimum": 0},
+        "symmetry_partition": {"type": "string"},
+        "unresolved_blends": {"type": "string"}
+      }
+    },
+    "passed": {"type": "boolean"}
+  }
+}

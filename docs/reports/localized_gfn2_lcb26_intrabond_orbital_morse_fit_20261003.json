@@ -1,0 +1,122 @@
+{
+  "schema": "matrix.localized_gfn2_lcb26_intrabond_orbital_morse_fit.v1",
+  "fit_data": "docs/reports/localized_gfn2_lcb26_bond_fit_data_20261003.json",
+  "model": "GFN2 reference plus intrabond -K(R)^2/[2 Delta_ref]",
+  "orbital_integral_anchor": "w_A w_B (eta_A+eta_B), on-site GFN2 transition-charge integral; inter-site monopole omitted after cancellation diagnostic",
+  "atomic_combination_rule": "geometric mean of atomic strengths",
+  "atomic_synthon_modulation": "sqrt(k_Za k_Zb) exp[0.5 c_q (abs(q_a)+abs(q_b))+0.5 c_d (d_a+d_b-2)]",
+  "bond_order_modulation": "Pauling B(R)^nu, B(R)=B_ref exp[-(R-R_ref)/(0.30 angstrom)]",
+  "radial_modulation": "f=(1+c)exp[-a(R-R0)]-c exp[-2a(R-R0)]; a=mean(a_Za,a_Zb); local near-equilibrium model",
+  "coefficient_names": [
+    "atomic_H",
+    "atomic_C",
+    "atomic_N",
+    "atomic_O",
+    "atomic_decay_H",
+    "atomic_decay_C",
+    "atomic_decay_N",
+    "atomic_decay_O",
+    "synthon_abs_charge",
+    "synthon_delocalization",
+    "bond_order_exponent",
+    "morse_shape"
+  ],
+  "coefficients": [
+    6.893967865421368,
+    3.328851363280733,
+    5.891750256859964,
+    9.99999999999419,
+    0.18698379230096335,
+    0.17204731695757094,
+    0.1468050815845768,
+    0.1493819751408075,
+    -0.25250003747888383,
+    0.05751473942161254,
+    -0.04595821671835256,
+    0.5530793186960138
+  ],
+  "adjustable_correction_parameters": 12,
+  "fit_objective": {
+    "indexed_gradient_group_weight": 0.25,
+    "harmonic_gradient_group_weight": 1.0,
+    "harmonic_curvature_group_weight": 0.5,
+    "gradient_scale_hartree_per_bohr": 0.005,
+    "curvature_scale_hartree_per_bohr2": 0.02,
+    "regularization": 0.002,
+    "bounds": [
+      [
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        -3.0,
+        -3.0,
+        -2.0,
+        -2.0
+      ],
+      [
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        3.0,
+        3.0,
+        2.0,
+        2.0
+      ]
+    ]
+  },
+  "optimizer": {
+    "success": true,
+    "message": "`ftol` termination condition is satisfied.",
+    "evaluations": 115,
+    "cost": 0.8404710982408082
+  },
+  "scores": {
+    "train_geometry": {
+      "cases": 315,
+      "mean_gradient_rms_before_hartree_per_bohr": 0.004668419179214261,
+      "mean_gradient_rms_after_hartree_per_bohr": 0.004153923377825345,
+      "mean_cartesian_hessian_rms_before_hartree_per_bohr2": null,
+      "mean_cartesian_hessian_rms_after_hartree_per_bohr2": null
+    },
+    "train": {
+      "cases": 11,
+      "mean_gradient_rms_before_hartree_per_bohr": 0.0051130297802097205,
+      "mean_gradient_rms_after_hartree_per_bohr": 0.002863475530752038,
+      "mean_cartesian_hessian_rms_before_hartree_per_bohr2": 0.015307550297491595,
+      "mean_cartesian_hessian_rms_after_hartree_per_bohr2": 0.006913590550285228
+    },
+    "validation": {
+      "cases": 7,
+      "mean_gradient_rms_before_hartree_per_bohr": 0.00457849563721207,
+      "mean_gradient_rms_after_hartree_per_bohr": 0.0028013314278053114,
+      "mean_cartesian_hessian_rms_before_hartree_per_bohr2": 0.011724034270163664,
+      "mean_cartesian_hessian_rms_after_hartree_per_bohr2": 0.006343033945943528
+    },
+    "external_validation": {
+      "cases": 1,
+      "mean_gradient_rms_before_hartree_per_bohr": 0.0029286490086289515,
+      "mean_gradient_rms_after_hartree_per_bohr": 0.0018750768783530394,
+      "mean_cartesian_hessian_rms_before_hartree_per_bohr2": 0.009370979125561323,
+      "mean_cartesian_hessian_rms_after_hartree_per_bohr2": 0.005046643966767989
+    }
+  },
+  "selection_status": "not selected; no accuracy gain over atomic Morse without orbital integral anchor",
+  "optimized_geometry_validation": "docs/reports/localized_gfn2_lcb26_optimized_validation_orbital_morse_20261003.json",
+  "optimized_force_constant_validation": "docs/reports/localized_gfn2_lcb26_orbital_morse_force_constants_20261003.json",
+  "limitations": [
+    "GFN2 nonlocal terms are unchanged.",
+    "Atomic synthons and local gap are frozen at the reference geometry.",
+    "The Morse-like coupling may grow under strong compression; use only near equilibrium.",
+    "H,C,N,O neutral singlets only; held-out set is exploratory, not blind."
+  ]
+}

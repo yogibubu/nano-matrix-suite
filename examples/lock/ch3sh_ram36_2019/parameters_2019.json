@@ -1,0 +1,6731 @@
+{
+  "schema": "matrix.lock.ch3sh_ram36_parameters.v1",
+  "source": "Zakharenko et al. 2019, Appendix Table A.1",
+  "doi": "10.1051/0004-6361/201935759",
+  "units": {
+    "spectroscopic_parameters": "cm-1",
+    "rho": "dimensionless"
+  },
+  "LOCK_model": {
+    "rho_sign_convention": "source F(p+rho*Pa)^2 mapped to LOCK F(p-rho*Pa)^2",
+    "base_parameters_cm-1": {
+      "F": 15.04062399,
+      "V3": 441.69136,
+      "rho": -0.6518557764,
+      "A": 3.4279249,
+      "B": 0.4320294,
+      "C": 0.4132203,
+      "D_ab": -0.007372015,
+      "k4": -0.001121789,
+      "V6": -1.9212,
+      "torsional_symmetry_order": 3
+    },
+    "higher_order_parameters": [
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "rho_m",
+        "value_MHz": -106.55463376202401,
+        "source_operator": "p_\\alpha ^3 P_a",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 1,
+            "p": 0,
+            "q": 0,
+            "r": 3,
+            "s": 0,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "F_J",
+        "value_MHz": -0.9277976990184001,
+        "source_operator": "p^2_{\\alpha} P^2",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 1,
+            "n": 0,
+            "p": 0,
+            "q": 0,
+            "r": 2,
+            "s": 0,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "F_K",
+        "value_MHz": -143.5931225497958,
+        "source_operator": "p^2_{\\alpha} P_a^2",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 2,
+            "p": 0,
+            "q": 0,
+            "r": 2,
+            "s": 0,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "F_ab",
+        "value_MHz": 0.6442539922420001,
+        "source_operator": "(1/2)p_\\alpha ^2\\{P_a{,}P_b\\}",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 1,
+            "p": 1,
+            "q": 0,
+            "r": 2,
+            "s": 0,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "F_bc",
+        "value_MHz": -1.9751526302871998,
+        "source_operator": "p^2_{\\alpha}(P_b^2-P_c^2)",
+        "contributions": [
+          {
+            "multiplier": -1.0,
+            "k": 0,
+            "n": 0,
+            "p": 0,
+            "q": 2,
+            "r": 2,
+            "s": 0,
+            "t": 0
+          },
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 0,
+            "p": 2,
+            "q": 0,
+            "r": 2,
+            "s": 0,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "V_3J",
+        "value_MHz": -61.8402289003744,
+        "source_operator": "P^2(1-\\cos 3\\alpha)",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 1,
+            "n": 0,
+            "p": 0,
+            "q": 0,
+            "r": 0,
+            "s": 0,
+            "t": 0
+          },
+          {
+            "multiplier": -1.0,
+            "k": 1,
+            "n": 0,
+            "p": 0,
+            "q": 0,
+            "r": 0,
+            "s": 1,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "V_3K",
+        "value_MHz": 218.17773869447083,
+        "source_operator": "P_a^2(1-\\cos 3\\alpha)",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 2,
+            "p": 0,
+            "q": 0,
+            "r": 0,
+            "s": 0,
+            "t": 0
+          },
+          {
+            "multiplier": -1.0,
+            "k": 0,
+            "n": 2,
+            "p": 0,
+            "q": 0,
+            "r": 0,
+            "s": 1,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "V_3bc",
+        "value_MHz": -2.4296080173694,
+        "source_operator": "(P_b^2-P_c^2)(1-\\cos 3\\alpha)",
+        "contributions": [
+          {
+            "multiplier": -1.0,
+            "k": 0,
+            "n": 0,
+            "p": 0,
+            "q": 2,
+            "r": 0,
+            "s": 0,
+            "t": 0
+          },
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 0,
+            "p": 0,
+            "q": 2,
+            "r": 0,
+            "s": 1,
+            "t": 0
+          },
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 0,
+            "p": 2,
+            "q": 0,
+            "r": 0,
+            "s": 0,
+            "t": 0
+          },
+          {
+            "multiplier": -1.0,
+            "k": 0,
+            "n": 0,
+            "p": 2,
+            "q": 0,
+            "r": 0,
+            "s": 1,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "V_3ab",
+        "value_MHz": 368.263256652452,
+        "source_operator": "(1/2)\\{P_a{,}P_b\\}(1-\\cos 3\\alpha)",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 1,
+            "p": 1,
+            "q": 0,
+            "r": 0,
+            "s": 0,
+            "t": 0
+          },
+          {
+            "multiplier": -1.0,
+            "k": 0,
+            "n": 1,
+            "p": 1,
+            "q": 0,
+            "r": 0,
+            "s": 1,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "D_3ac",
+        "value_MHz": 463.4731442188401,
+        "source_operator": "(1/2)\\{P_a{,}P_c\\}\\sin 3\\alpha",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 1,
+            "p": 0,
+            "q": 1,
+            "r": 0,
+            "s": 0,
+            "t": 1
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "D_3bc",
+        "value_MHz": -38.4783619843,
+        "source_operator": "(1/2)\\{P_b{,}P_c\\}\\sin 3\\alpha",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 0,
+            "p": 1,
+            "q": 1,
+            "r": 0,
+            "s": 0,
+            "t": 1
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "rho_J",
+        "value_MHz": -1.275768903566206,
+        "source_operator": "p_\\alpha P_aP^2",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 1,
+            "n": 1,
+            "p": 0,
+            "q": 0,
+            "r": 1,
+            "s": 0,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "rho_K",
+        "value_MHz": -88.6849346972638,
+        "source_operator": "p_\\alpha P_a^3",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 3,
+            "p": 0,
+            "q": 0,
+            "r": 1,
+            "s": 0,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "rho_bc",
+        "value_MHz": -2.5586686705384003,
+        "source_operator": "(1/2)\\{P_a{,}(P_b^2-P_c^2)\\}p_\\alpha",
+        "contributions": [
+          {
+            "multiplier": -1.0,
+            "k": 0,
+            "n": 1,
+            "p": 0,
+            "q": 2,
+            "r": 1,
+            "s": 0,
+            "t": 0
+          },
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 1,
+            "p": 2,
+            "q": 0,
+            "r": 1,
+            "s": 0,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "rho_ab",
+        "value_MHz": 0.6010538990442,
+        "source_operator": "(1/2)p_\\alpha \\{P_a^2{,}P_b\\}",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 2,
+            "p": 1,
+            "q": 0,
+            "r": 1,
+            "s": 0,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "minus_Delta_J",
+        "value_MHz": -0.016169177311473062,
+        "source_operator": "P^4",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 2,
+            "n": 0,
+            "p": 0,
+            "q": 0,
+            "r": 0,
+            "s": 0,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "minus_Delta_JK",
+        "value_MHz": -0.5351094514353141,
+        "source_operator": "P^2 P_a^2",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 1,
+            "n": 2,
+            "p": 0,
+            "q": 0,
+            "r": 0,
+            "s": 0,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "minus_Delta_K",
+        "value_MHz": -20.95644615421644,
+        "source_operator": "P_a^4",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 4,
+            "p": 0,
+            "q": 0,
+            "r": 0,
+            "s": 0,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "minus_2delta_J",
+        "value_MHz": -0.0013682377886891,
+        "source_operator": "P^2(P_b^2-P_c^2)",
+        "contributions": [
+          {
+            "multiplier": -1.0,
+            "k": 1,
+            "n": 0,
+            "p": 0,
+            "q": 2,
+            "r": 0,
+            "s": 0,
+            "t": 0
+          },
+          {
+            "multiplier": 1.0,
+            "k": 1,
+            "n": 0,
+            "p": 2,
+            "q": 0,
+            "r": 0,
+            "s": 0,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "minus_2delta_K",
+        "value_MHz": -0.65444393788942,
+        "source_operator": "(1/2)\\{P_a^2{,}(P_b^2-P_c^2)\\}",
+        "contributions": [
+          {
+            "multiplier": -1.0,
+            "k": 0,
+            "n": 2,
+            "p": 0,
+            "q": 2,
+            "r": 0,
+            "s": 0,
+            "t": 0
+          },
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 2,
+            "p": 2,
+            "q": 0,
+            "r": 0,
+            "s": 0,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "F_mm",
+        "value_MHz": -0.06258767145666001,
+        "source_operator": "p_\\alpha ^6",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 0,
+            "p": 0,
+            "q": 0,
+            "r": 6,
+            "s": 0,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "half_V_9",
+        "value_MHz": 89697.9034336,
+        "source_operator": "(1-\\cos 9\\alpha)",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 0,
+            "p": 0,
+            "q": 0,
+            "r": 0,
+            "s": 0,
+            "t": 0
+          },
+          {
+            "multiplier": -1.0,
+            "k": 0,
+            "n": 0,
+            "p": 0,
+            "q": 0,
+            "r": 0,
+            "s": 3,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "rho_mm",
+        "value_MHz": -0.23002475717424,
+        "source_operator": "p_\\alpha ^5 P_a",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 1,
+            "p": 0,
+            "q": 0,
+            "r": 5,
+            "s": 0,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "F_mJ",
+        "value_MHz": 0.00011200246230880001,
+        "source_operator": "p_\\alpha ^4P^2",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 1,
+            "n": 0,
+            "p": 0,
+            "q": 0,
+            "r": 4,
+            "s": 0,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "F_mK",
+        "value_MHz": -0.34148159720948,
+        "source_operator": "p_\\alpha ^4P_a^2",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 2,
+            "p": 0,
+            "q": 0,
+            "r": 4,
+            "s": 0,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "F_mbc",
+        "value_MHz": 0.001138012170568,
+        "source_operator": "p^4_{\\alpha}(P_b^2-P_c^2)",
+        "contributions": [
+          {
+            "multiplier": -1.0,
+            "k": 0,
+            "n": 0,
+            "p": 0,
+            "q": 2,
+            "r": 4,
+            "s": 0,
+            "t": 0
+          },
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 0,
+            "p": 2,
+            "q": 0,
+            "r": 4,
+            "s": 0,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "V_6J",
+        "value_MHz": -0.57410255707,
+        "source_operator": "P^2(1-\\cos 6\\alpha)",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 1,
+            "n": 0,
+            "p": 0,
+            "q": 0,
+            "r": 0,
+            "s": 0,
+            "t": 0
+          },
+          {
+            "multiplier": -1.0,
+            "k": 1,
+            "n": 0,
+            "p": 0,
+            "q": 0,
+            "r": 0,
+            "s": 2,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "V_6K",
+        "value_MHz": -6.623314774593999,
+        "source_operator": "P_a^2(1-\\cos 6\\alpha)",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 2,
+            "p": 0,
+            "q": 0,
+            "r": 0,
+            "s": 0,
+            "t": 0
+          },
+          {
+            "multiplier": -1.0,
+            "k": 0,
+            "n": 2,
+            "p": 0,
+            "q": 0,
+            "r": 0,
+            "s": 2,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "V_6bc",
+        "value_MHz": -1.938458033428,
+        "source_operator": "(P_b^2-P_c^2)(1-\\cos 6\\alpha)",
+        "contributions": [
+          {
+            "multiplier": -1.0,
+            "k": 0,
+            "n": 0,
+            "p": 0,
+            "q": 2,
+            "r": 0,
+            "s": 0,
+            "t": 0
+          },
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 0,
+            "p": 0,
+            "q": 2,
+            "r": 0,
+            "s": 2,
+            "t": 0
+          },
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 0,
+            "p": 2,
+            "q": 0,
+            "r": 0,
+            "s": 0,
+            "t": 0
+          },
+          {
+            "multiplier": -1.0,
+            "k": 0,
+            "n": 0,
+            "p": 2,
+            "q": 0,
+            "r": 0,
+            "s": 2,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "D_6ac",
+        "value_MHz": 9.385902275064002,
+        "source_operator": "(1/2)\\{P_a{,}P_c\\}\\sin 6\\alpha",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 1,
+            "p": 0,
+            "q": 1,
+            "r": 0,
+            "s": 0,
+            "t": 2
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "rho_mJ",
+        "value_MHz": 0.0002665454744078,
+        "source_operator": "p_\\alpha ^3P_aP^2",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 1,
+            "n": 1,
+            "p": 0,
+            "q": 0,
+            "r": 3,
+            "s": 0,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "rho_mK",
+        "value_MHz": -0.25763564255604005,
+        "source_operator": "p_\\alpha ^3P_a^3",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 3,
+            "p": 0,
+            "q": 0,
+            "r": 3,
+            "s": 0,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "rho_mbc",
+        "value_MHz": 0.0036124991189,
+        "source_operator": "(1/2)\\{P_a{,}(P_b^2-P_c^2)\\}p^3_\\alpha",
+        "contributions": [
+          {
+            "multiplier": -1.0,
+            "k": 0,
+            "n": 1,
+            "p": 0,
+            "q": 2,
+            "r": 3,
+            "s": 0,
+            "t": 0
+          },
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 1,
+            "p": 2,
+            "q": 0,
+            "r": 3,
+            "s": 0,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "F_JJ",
+        "value_MHz": 6.180221521670001e-06,
+        "source_operator": "p^2_{\\alpha} P^4",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 2,
+            "n": 0,
+            "p": 0,
+            "q": 0,
+            "r": 2,
+            "s": 0,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "F_JK",
+        "value_MHz": 0.0002860619634236,
+        "source_operator": "p^2_{\\alpha} P_a^2 P^2",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 1,
+            "n": 2,
+            "p": 0,
+            "q": 0,
+            "r": 2,
+            "s": 0,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "F_KK",
+        "value_MHz": -0.09963302549172003,
+        "source_operator": "p^2_{\\alpha} P_a^4",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 4,
+            "p": 0,
+            "q": 0,
+            "r": 2,
+            "s": 0,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "F_bcJ",
+        "value_MHz": -2.4529018913560004e-06,
+        "source_operator": "p^2_\\alpha P^2(P_b^2-P_c^2)",
+        "contributions": [
+          {
+            "multiplier": -1.0,
+            "k": 1,
+            "n": 0,
+            "p": 0,
+            "q": 2,
+            "r": 2,
+            "s": 0,
+            "t": 0
+          },
+          {
+            "multiplier": 1.0,
+            "k": 1,
+            "n": 0,
+            "p": 2,
+            "q": 0,
+            "r": 2,
+            "s": 0,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "F_bcK",
+        "value_MHz": 0.004436928378399999,
+        "source_operator": "(1/2)p^2_\\alpha \\{P_a^2{,}(P_b^2-P_c^2)\\}",
+        "contributions": [
+          {
+            "multiplier": -1.0,
+            "k": 0,
+            "n": 2,
+            "p": 0,
+            "q": 2,
+            "r": 2,
+            "s": 0,
+            "t": 0
+          },
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 2,
+            "p": 2,
+            "q": 0,
+            "r": 2,
+            "s": 0,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "F_b2c2",
+        "value_MHz": -5.21039292004e-06,
+        "source_operator": "(1/2)\\{P_b^2{,}P_c^2\\}p^2_{\\alpha}",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 0,
+            "p": 2,
+            "q": 2,
+            "r": 2,
+            "s": 0,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "V_3JJ",
+        "value_MHz": 0.00015421024247062,
+        "source_operator": "P^4(1-\\cos 3\\alpha)",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 2,
+            "n": 0,
+            "p": 0,
+            "q": 0,
+            "r": 0,
+            "s": 0,
+            "t": 0
+          },
+          {
+            "multiplier": -1.0,
+            "k": 2,
+            "n": 0,
+            "p": 0,
+            "q": 0,
+            "r": 0,
+            "s": 1,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "V_3JK",
+        "value_MHz": -0.007939703457672,
+        "source_operator": "P^2P_a^2(1-\\cos 3\\alpha)",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 1,
+            "n": 2,
+            "p": 0,
+            "q": 0,
+            "r": 0,
+            "s": 0,
+            "t": 0
+          },
+          {
+            "multiplier": -1.0,
+            "k": 1,
+            "n": 2,
+            "p": 0,
+            "q": 0,
+            "r": 0,
+            "s": 1,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "V_3KK",
+        "value_MHz": 0.013931655315718,
+        "source_operator": "P_a^4(1-\\cos 3\\alpha)",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 4,
+            "p": 0,
+            "q": 0,
+            "r": 0,
+            "s": 0,
+            "t": 0
+          },
+          {
+            "multiplier": -1.0,
+            "k": 0,
+            "n": 4,
+            "p": 0,
+            "q": 0,
+            "r": 0,
+            "s": 1,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "V_3abJ",
+        "value_MHz": 0.0003363371586302,
+        "source_operator": "(1/2)P^2\\{P_a{,}P_b\\}(1-\\cos 3\\alpha)",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 1,
+            "n": 1,
+            "p": 1,
+            "q": 0,
+            "r": 0,
+            "s": 0,
+            "t": 0
+          },
+          {
+            "multiplier": -1.0,
+            "k": 1,
+            "n": 1,
+            "p": 1,
+            "q": 0,
+            "r": 0,
+            "s": 1,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "V_3abK",
+        "value_MHz": -0.01422815005668,
+        "source_operator": "(1/2)\\{P_a^3{,}P_b\\}(1 - \\cos 3\\alpha)",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 3,
+            "p": 1,
+            "q": 0,
+            "r": 0,
+            "s": 0,
+            "t": 0
+          },
+          {
+            "multiplier": -1.0,
+            "k": 0,
+            "n": 3,
+            "p": 1,
+            "q": 0,
+            "r": 0,
+            "s": 1,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "V_3bcJ",
+        "value_MHz": 2.3000077377760002e-05,
+        "source_operator": "P^2(P_b^2-P_c^2)(1-\\cos 3\\alpha)",
+        "contributions": [
+          {
+            "multiplier": -1.0,
+            "k": 1,
+            "n": 0,
+            "p": 0,
+            "q": 2,
+            "r": 0,
+            "s": 0,
+            "t": 0
+          },
+          {
+            "multiplier": 1.0,
+            "k": 1,
+            "n": 0,
+            "p": 0,
+            "q": 2,
+            "r": 0,
+            "s": 1,
+            "t": 0
+          },
+          {
+            "multiplier": 1.0,
+            "k": 1,
+            "n": 0,
+            "p": 2,
+            "q": 0,
+            "r": 0,
+            "s": 0,
+            "t": 0
+          },
+          {
+            "multiplier": -1.0,
+            "k": 1,
+            "n": 0,
+            "p": 2,
+            "q": 0,
+            "r": 0,
+            "s": 1,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "V_3ab3",
+        "value_MHz": 0.0045091783607779995,
+        "source_operator": "(1/2)\\{P_a{,}P_b^3\\}\\cos 3\\alpha",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 1,
+            "p": 3,
+            "q": 0,
+            "r": 0,
+            "s": 1,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "V_3b2c2",
+        "value_MHz": 0.0001577807706454,
+        "source_operator": "(1/2)\\{P_b^2{,}P_c^2\\}\\cos 3\\alpha",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 0,
+            "p": 2,
+            "q": 2,
+            "r": 0,
+            "s": 1,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "D_3acJ",
+        "value_MHz": -0.008453547730684,
+        "source_operator": "(1/2)P^2\\{P_a{,}P_c\\}\\sin 3\\alpha",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 1,
+            "n": 1,
+            "p": 0,
+            "q": 1,
+            "r": 0,
+            "s": 0,
+            "t": 1
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "D_3acK",
+        "value_MHz": -0.011631947370399999,
+        "source_operator": "(1/2)\\{P_a^3{,}P_c\\}\\sin 3\\alpha",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 3,
+            "p": 0,
+            "q": 1,
+            "r": 0,
+            "s": 0,
+            "t": 1
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "D_3ac3",
+        "value_MHz": 0.004948674104206,
+        "source_operator": "(1/2)\\{P_a{,}P_c^3\\}sin 3\\alpha",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 1,
+            "p": 0,
+            "q": 3,
+            "r": 0,
+            "s": 0,
+            "t": 1
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "D_3bcbc",
+        "value_MHz": -0.00013705611802386,
+        "source_operator": "(1/2)(\\{P_b^3{,}P_c\\}-\\{P_b{,}P_c^3\\})\\sin 3\\alpha",
+        "contributions": [
+          {
+            "multiplier": -1.0,
+            "k": 0,
+            "n": 0,
+            "p": 1,
+            "q": 3,
+            "r": 0,
+            "s": 0,
+            "t": 1
+          },
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 0,
+            "p": 3,
+            "q": 1,
+            "r": 0,
+            "s": 0,
+            "t": 1
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "rho_JJ",
+        "value_MHz": 6.815181947714001e-06,
+        "source_operator": "p_\\alpha P_aP^4",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 2,
+            "n": 1,
+            "p": 0,
+            "q": 0,
+            "r": 1,
+            "s": 0,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "rho_JK",
+        "value_MHz": 0.00016269736695659998,
+        "source_operator": "p_\\alpha P_a^3 P^2",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 1,
+            "n": 3,
+            "p": 0,
+            "q": 0,
+            "r": 1,
+            "s": 0,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "rho_KK",
+        "value_MHz": -0.016338688961,
+        "source_operator": "p_\\alpha P_a^5",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 5,
+            "p": 0,
+            "q": 0,
+            "r": 1,
+            "s": 0,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "rho_bcK",
+        "value_MHz": 0.0024729879860419996,
+        "source_operator": "(1/2)\\{P_a^3{,}(P_b^2-P_c^2)\\}p_\\alpha",
+        "contributions": [
+          {
+            "multiplier": -1.0,
+            "k": 0,
+            "n": 3,
+            "p": 0,
+            "q": 2,
+            "r": 1,
+            "s": 0,
+            "t": 0
+          },
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 3,
+            "p": 2,
+            "q": 0,
+            "r": 1,
+            "s": 0,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "Phi_J",
+        "value_MHz": -7.674087339884e-09,
+        "source_operator": "P^6",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 3,
+            "n": 0,
+            "p": 0,
+            "q": 0,
+            "r": 0,
+            "s": 0,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "Phi_JK",
+        "value_MHz": 2.3746560598180003e-06,
+        "source_operator": "P^4 P_a^2",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 2,
+            "n": 2,
+            "p": 0,
+            "q": 0,
+            "r": 0,
+            "s": 0,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "Phi_KJ",
+        "value_MHz": 3.9707511062100006e-05,
+        "source_operator": "P^2P_a^4",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 1,
+            "n": 4,
+            "p": 0,
+            "q": 0,
+            "r": 0,
+            "s": 0,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "Phi_K",
+        "value_MHz": -0.000274609891528,
+        "source_operator": "P_a^6",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 6,
+            "p": 0,
+            "q": 0,
+            "r": 0,
+            "s": 0,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "two_phi_J",
+        "value_MHz": -3.4236298703599995e-09,
+        "source_operator": "P^4(P_b^2-P_c^2)",
+        "contributions": [
+          {
+            "multiplier": -1.0,
+            "k": 2,
+            "n": 0,
+            "p": 0,
+            "q": 2,
+            "r": 0,
+            "s": 0,
+            "t": 0
+          },
+          {
+            "multiplier": 1.0,
+            "k": 2,
+            "n": 0,
+            "p": 2,
+            "q": 0,
+            "r": 0,
+            "s": 0,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "two_phi_JK",
+        "value_MHz": 2.787470274484e-06,
+        "source_operator": "(1/2)P^2\\{P_a^2{,}(P_b^2-P_c^2)\\}",
+        "contributions": [
+          {
+            "multiplier": -1.0,
+            "k": 1,
+            "n": 2,
+            "p": 0,
+            "q": 2,
+            "r": 0,
+            "s": 0,
+            "t": 0
+          },
+          {
+            "multiplier": 1.0,
+            "k": 1,
+            "n": 2,
+            "p": 2,
+            "q": 0,
+            "r": 0,
+            "s": 0,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "two_phi_K",
+        "value_MHz": 0.0005150434428439999,
+        "source_operator": "(1/2)\\{P_a^4{,}(P_b^2-P_c^2)\\}",
+        "contributions": [
+          {
+            "multiplier": -1.0,
+            "k": 0,
+            "n": 4,
+            "p": 0,
+            "q": 2,
+            "r": 0,
+            "s": 0,
+            "t": 0
+          },
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 4,
+            "p": 2,
+            "q": 0,
+            "r": 0,
+            "s": 0,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "F_mmm",
+        "value_MHz": -0.0001684533821502,
+        "source_operator": "p_\\alpha ^8",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 0,
+            "p": 0,
+            "q": 0,
+            "r": 8,
+            "s": 0,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "half_V_12",
+        "value_MHz": -209749.7932397,
+        "source_operator": "(1-\\cos 12\\alpha)",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 0,
+            "p": 0,
+            "q": 0,
+            "r": 0,
+            "s": 0,
+            "t": 0
+          },
+          {
+            "multiplier": -1.0,
+            "k": 0,
+            "n": 0,
+            "p": 0,
+            "q": 0,
+            "r": 0,
+            "s": 4,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "rho_mmm",
+        "value_MHz": -0.0007713659944339999,
+        "source_operator": "p_\\alpha ^7 P_a",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 1,
+            "p": 0,
+            "q": 0,
+            "r": 7,
+            "s": 0,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "F_mmK",
+        "value_MHz": -0.001485171836932,
+        "source_operator": "p_\\alpha ^6P_a^2",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 2,
+            "p": 0,
+            "q": 0,
+            "r": 6,
+            "s": 0,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "F_mmbc",
+        "value_MHz": 3.49857798486e-08,
+        "source_operator": "p^6_\\alpha(P_b^2-P_c^2)",
+        "contributions": [
+          {
+            "multiplier": -1.0,
+            "k": 0,
+            "n": 0,
+            "p": 0,
+            "q": 2,
+            "r": 6,
+            "s": 0,
+            "t": 0
+          },
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 0,
+            "p": 2,
+            "q": 0,
+            "r": 6,
+            "s": 0,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "V_9J",
+        "value_MHz": 0.9653317147600001,
+        "source_operator": "P^2(1-\\cos 9\\alpha)",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 1,
+            "n": 0,
+            "p": 0,
+            "q": 0,
+            "r": 0,
+            "s": 0,
+            "t": 0
+          },
+          {
+            "multiplier": -1.0,
+            "k": 1,
+            "n": 0,
+            "p": 0,
+            "q": 0,
+            "r": 0,
+            "s": 3,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "V_9K",
+        "value_MHz": 6.77980643767,
+        "source_operator": "P_a^2(1-\\cos 9\\alpha)",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 2,
+            "p": 0,
+            "q": 0,
+            "r": 0,
+            "s": 0,
+            "t": 0
+          },
+          {
+            "multiplier": -1.0,
+            "k": 0,
+            "n": 2,
+            "p": 0,
+            "q": 0,
+            "r": 0,
+            "s": 3,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "V_9ab",
+        "value_MHz": 4.762802780246,
+        "source_operator": "(1/2)\\{P_a{,}P_b\\}(1-\\cos 9\\alpha)",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 1,
+            "p": 1,
+            "q": 0,
+            "r": 0,
+            "s": 0,
+            "t": 0
+          },
+          {
+            "multiplier": -1.0,
+            "k": 0,
+            "n": 1,
+            "p": 1,
+            "q": 0,
+            "r": 0,
+            "s": 3,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "V_9bc",
+        "value_MHz": 1.9582443356560002,
+        "source_operator": "(P_b^2-P_c^2)(1-\\cos 9\\alpha)",
+        "contributions": [
+          {
+            "multiplier": -1.0,
+            "k": 0,
+            "n": 0,
+            "p": 0,
+            "q": 2,
+            "r": 0,
+            "s": 0,
+            "t": 0
+          },
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 0,
+            "p": 0,
+            "q": 2,
+            "r": 0,
+            "s": 3,
+            "t": 0
+          },
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 0,
+            "p": 2,
+            "q": 0,
+            "r": 0,
+            "s": 0,
+            "t": 0
+          },
+          {
+            "multiplier": -1.0,
+            "k": 0,
+            "n": 0,
+            "p": 2,
+            "q": 0,
+            "r": 0,
+            "s": 3,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "D_9bc",
+        "value_MHz": 0.93835039354,
+        "source_operator": "(1/2)\\{P_b{,}P_c\\}\\sin 9\\alpha",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 0,
+            "p": 1,
+            "q": 1,
+            "r": 0,
+            "s": 0,
+            "t": 3
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "rho_mmK",
+        "value_MHz": -0.001546629290822,
+        "source_operator": "p_\\alpha ^5P_a^3",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 3,
+            "p": 0,
+            "q": 0,
+            "r": 5,
+            "s": 0,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "rho_6bc",
+        "value_MHz": -0.00707210408422,
+        "source_operator": "(1/2)\\{P_a{,}P_b{,}P_c{,}p_\\alpha{,} \\sin 6\\alpha\\}",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 1,
+            "p": 1,
+            "q": 1,
+            "r": 1,
+            "s": 0,
+            "t": 2
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "F_mKK",
+        "value_MHz": -0.00092635869522,
+        "source_operator": "p_\\alpha ^4P_a^4",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 4,
+            "p": 0,
+            "q": 0,
+            "r": 4,
+            "s": 0,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "F_mb2c2",
+        "value_MHz": -3.4416174178400003e-09,
+        "source_operator": "(1/2)\\{P_b^2{,}P_c^2\\}p^4_{\\alpha}",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 0,
+            "p": 2,
+            "q": 2,
+            "r": 4,
+            "s": 0,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "V_6JJ",
+        "value_MHz": -5.47720820766e-06,
+        "source_operator": "P^4(1-\\cos 6\\alpha)",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 2,
+            "n": 0,
+            "p": 0,
+            "q": 0,
+            "r": 0,
+            "s": 0,
+            "t": 0
+          },
+          {
+            "multiplier": -1.0,
+            "k": 2,
+            "n": 0,
+            "p": 0,
+            "q": 0,
+            "r": 0,
+            "s": 2,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "V_6JK",
+        "value_MHz": -0.0006193412389822001,
+        "source_operator": "P^2 P_a^2(1-\\cos 6\\alpha)",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 1,
+            "n": 2,
+            "p": 0,
+            "q": 0,
+            "r": 0,
+            "s": 0,
+            "t": 0
+          },
+          {
+            "multiplier": -1.0,
+            "k": 1,
+            "n": 2,
+            "p": 0,
+            "q": 0,
+            "r": 0,
+            "s": 2,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "V_6KK",
+        "value_MHz": 0.0010315858479780001,
+        "source_operator": "P_a^4(1-\\cos 6\\alpha)",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 4,
+            "p": 0,
+            "q": 0,
+            "r": 0,
+            "s": 0,
+            "t": 0
+          },
+          {
+            "multiplier": -1.0,
+            "k": 0,
+            "n": 4,
+            "p": 0,
+            "q": 0,
+            "r": 0,
+            "s": 2,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "V_6bcJ",
+        "value_MHz": 2.6846414613900003e-05,
+        "source_operator": "P^2(P_b^2-P_c^2)(1-\\cos 6\\alpha)",
+        "contributions": [
+          {
+            "multiplier": -1.0,
+            "k": 1,
+            "n": 0,
+            "p": 0,
+            "q": 2,
+            "r": 0,
+            "s": 0,
+            "t": 0
+          },
+          {
+            "multiplier": 1.0,
+            "k": 1,
+            "n": 0,
+            "p": 0,
+            "q": 2,
+            "r": 0,
+            "s": 2,
+            "t": 0
+          },
+          {
+            "multiplier": 1.0,
+            "k": 1,
+            "n": 0,
+            "p": 2,
+            "q": 0,
+            "r": 0,
+            "s": 0,
+            "t": 0
+          },
+          {
+            "multiplier": -1.0,
+            "k": 1,
+            "n": 0,
+            "p": 2,
+            "q": 0,
+            "r": 0,
+            "s": 2,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "V_6bcK",
+        "value_MHz": 0.001792459106382,
+        "source_operator": "(1/2)\\{P_a^2{,}(P_b^2-P_c^2)\\}(1-\\cos 6\\alpha)",
+        "contributions": [
+          {
+            "multiplier": -1.0,
+            "k": 0,
+            "n": 2,
+            "p": 0,
+            "q": 2,
+            "r": 0,
+            "s": 0,
+            "t": 0
+          },
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 2,
+            "p": 0,
+            "q": 2,
+            "r": 0,
+            "s": 2,
+            "t": 0
+          },
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 2,
+            "p": 2,
+            "q": 0,
+            "r": 0,
+            "s": 0,
+            "t": 0
+          },
+          {
+            "multiplier": -1.0,
+            "k": 0,
+            "n": 2,
+            "p": 2,
+            "q": 0,
+            "r": 0,
+            "s": 2,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "D_6acJ",
+        "value_MHz": 0.00013640556839,
+        "source_operator": "(1/2)P^2\\{P_a{,}P_c\\}\\sin 6\\alpha",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 1,
+            "n": 1,
+            "p": 0,
+            "q": 1,
+            "r": 0,
+            "s": 0,
+            "t": 2
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "D_6acK",
+        "value_MHz": -0.0027281113677999997,
+        "source_operator": "(1/2)\\{P_a^3{,}P_c\\}\\sin 6\\alpha",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 3,
+            "p": 0,
+            "q": 1,
+            "r": 0,
+            "s": 0,
+            "t": 2
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "D_6bcJ",
+        "value_MHz": 6.787301249120001e-06,
+        "source_operator": "(1/2)P^2\\{P_b{,}P_c\\}\\sin 6\\alpha",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 1,
+            "n": 0,
+            "p": 1,
+            "q": 1,
+            "r": 0,
+            "s": 0,
+            "t": 2
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "D_3bcmK",
+        "value_MHz": 8.99377374e-06,
+        "source_operator": "(1/2)\\{P_a^2{,}P_b{,}P_c{,}p_\\alpha^2{,}\\sin 3\\alpha\\}",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 2,
+            "p": 1,
+            "q": 1,
+            "r": 2,
+            "s": 0,
+            "t": 1
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "rho_mJJ",
+        "value_MHz": -4.811668950900001e-10,
+        "source_operator": "p_\\alpha ^3P_aP^4",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 2,
+            "n": 1,
+            "p": 0,
+            "q": 0,
+            "r": 3,
+            "s": 0,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "rho_mKK",
+        "value_MHz": -0.000306987476992,
+        "source_operator": "p_\\alpha ^3P_a^5",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 5,
+            "p": 0,
+            "q": 0,
+            "r": 3,
+            "s": 0,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "F_JJJ",
+        "value_MHz": 6.33461463754e-12,
+        "source_operator": "p^2_{\\alpha} P^6",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 3,
+            "n": 0,
+            "p": 0,
+            "q": 0,
+            "r": 2,
+            "s": 0,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "F_KKK",
+        "value_MHz": -4.56284121076e-05,
+        "source_operator": "p^2_{\\alpha} P_a^6",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 6,
+            "p": 0,
+            "q": 0,
+            "r": 2,
+            "s": 0,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "V_3JJJ",
+        "value_MHz": -5.52817292552e-10,
+        "source_operator": "P^6(1-\\cos 3\\alpha)",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 3,
+            "n": 0,
+            "p": 0,
+            "q": 0,
+            "r": 0,
+            "s": 0,
+            "t": 0
+          },
+          {
+            "multiplier": -1.0,
+            "k": 3,
+            "n": 0,
+            "p": 0,
+            "q": 0,
+            "r": 0,
+            "s": 1,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "V_3JJK",
+        "value_MHz": 4.6018142303e-08,
+        "source_operator": "P^4P_a^2(1-\\cos 3\\alpha)",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 2,
+            "n": 2,
+            "p": 0,
+            "q": 0,
+            "r": 0,
+            "s": 0,
+            "t": 0
+          },
+          {
+            "multiplier": -1.0,
+            "k": 2,
+            "n": 2,
+            "p": 0,
+            "q": 0,
+            "r": 0,
+            "s": 1,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "V_3bcJJ",
+        "value_MHz": 3.9392728981199995e-09,
+        "source_operator": "P^4(P_b^2-P_c^2)(1-\\cos 3\\alpha)",
+        "contributions": [
+          {
+            "multiplier": -1.0,
+            "k": 2,
+            "n": 0,
+            "p": 0,
+            "q": 2,
+            "r": 0,
+            "s": 0,
+            "t": 0
+          },
+          {
+            "multiplier": 1.0,
+            "k": 2,
+            "n": 0,
+            "p": 0,
+            "q": 2,
+            "r": 0,
+            "s": 1,
+            "t": 0
+          },
+          {
+            "multiplier": 1.0,
+            "k": 2,
+            "n": 0,
+            "p": 2,
+            "q": 0,
+            "r": 0,
+            "s": 0,
+            "t": 0
+          },
+          {
+            "multiplier": -1.0,
+            "k": 2,
+            "n": 0,
+            "p": 2,
+            "q": 0,
+            "r": 0,
+            "s": 1,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "V_3bcJK",
+        "value_MHz": -1.064862810816e-07,
+        "source_operator": "(1/2)P^2\\{P_a^2{,}(P_b^2-P_c^2)\\}(1-\\cos 3\\alpha)",
+        "contributions": [
+          {
+            "multiplier": -1.0,
+            "k": 1,
+            "n": 2,
+            "p": 0,
+            "q": 2,
+            "r": 0,
+            "s": 0,
+            "t": 0
+          },
+          {
+            "multiplier": 1.0,
+            "k": 1,
+            "n": 2,
+            "p": 0,
+            "q": 2,
+            "r": 0,
+            "s": 1,
+            "t": 0
+          },
+          {
+            "multiplier": 1.0,
+            "k": 1,
+            "n": 2,
+            "p": 2,
+            "q": 0,
+            "r": 0,
+            "s": 0,
+            "t": 0
+          },
+          {
+            "multiplier": -1.0,
+            "k": 1,
+            "n": 2,
+            "p": 2,
+            "q": 0,
+            "r": 0,
+            "s": 1,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "V_3b6c6",
+        "value_MHz": 4.320009319780001e-09,
+        "source_operator": "(P_b^6-P_c^6)\\cos 3\\alpha",
+        "contributions": [
+          {
+            "multiplier": -1.0,
+            "k": 0,
+            "n": 0,
+            "p": 0,
+            "q": 6,
+            "r": 0,
+            "s": 1,
+            "t": 0
+          },
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 0,
+            "p": 6,
+            "q": 0,
+            "r": 0,
+            "s": 1,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "D_3acKK",
+        "value_MHz": 1.6638481419e-05,
+        "source_operator": "(1/2)\\{P_a^5{,}P_c\\}\\sin 3\\alpha",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 5,
+            "p": 0,
+            "q": 1,
+            "r": 0,
+            "s": 0,
+            "t": 1
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "D_3bcJJ",
+        "value_MHz": 3.6844493088199996e-09,
+        "source_operator": "(1/2)P^4\\{P_b{,}P_c\\}\\sin 3\\alpha",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 2,
+            "n": 0,
+            "p": 1,
+            "q": 1,
+            "r": 0,
+            "s": 0,
+            "t": 1
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "D_3b3c3",
+        "value_MHz": -7.00315181888e-09,
+        "source_operator": "(1/2)\\{P_b^3{,}P_c^3\\}\\sin 3\\alpha",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 0,
+            "p": 3,
+            "q": 3,
+            "r": 0,
+            "s": 0,
+            "t": 1
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "D_3bcbc6",
+        "value_MHz": 1.6203782354900001e-09,
+        "source_operator": "(1/2)(\\{P_b^5{,}P_c\\}-\\{P_b{,}P_c^5\\})\\sin 3\\alpha",
+        "contributions": [
+          {
+            "multiplier": -1.0,
+            "k": 0,
+            "n": 0,
+            "p": 1,
+            "q": 5,
+            "r": 0,
+            "s": 0,
+            "t": 1
+          },
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 0,
+            "p": 5,
+            "q": 1,
+            "r": 0,
+            "s": 0,
+            "t": 1
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "rho_abJK",
+        "value_MHz": 8.154354857600001e-09,
+        "source_operator": "(1/2)p_\\alpha \\{P_a^4{,}P_b\\}P^2",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 1,
+            "n": 4,
+            "p": 1,
+            "q": 0,
+            "r": 1,
+            "s": 0,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "L_J",
+        "value_MHz": -4.718733288920001e-14,
+        "source_operator": "P^8",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 4,
+            "n": 0,
+            "p": 0,
+            "q": 0,
+            "r": 0,
+            "s": 0,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "L_K",
+        "value_MHz": 4.12814214666e-07,
+        "source_operator": "P_a^8",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 8,
+            "p": 0,
+            "q": 0,
+            "r": 0,
+            "s": 0,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "V_12J",
+        "value_MHz": -4.06518573048,
+        "source_operator": "P^2(1-\\cos 12\\alpha)",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 1,
+            "n": 0,
+            "p": 0,
+            "q": 0,
+            "r": 0,
+            "s": 0,
+            "t": 0
+          },
+          {
+            "multiplier": -1.0,
+            "k": 1,
+            "n": 0,
+            "p": 0,
+            "q": 0,
+            "r": 0,
+            "s": 4,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "V_12bc",
+        "value_MHz": -1.8497194658600002,
+        "source_operator": "(P_b^2-P_c^2)(1-\\cos 12\\alpha)",
+        "contributions": [
+          {
+            "multiplier": -1.0,
+            "k": 0,
+            "n": 0,
+            "p": 0,
+            "q": 2,
+            "r": 0,
+            "s": 0,
+            "t": 0
+          },
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 0,
+            "p": 0,
+            "q": 2,
+            "r": 0,
+            "s": 4,
+            "t": 0
+          },
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 0,
+            "p": 2,
+            "q": 0,
+            "r": 0,
+            "s": 0,
+            "t": 0
+          },
+          {
+            "multiplier": -1.0,
+            "k": 0,
+            "n": 0,
+            "p": 2,
+            "q": 0,
+            "r": 0,
+            "s": 4,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "D_12ac",
+        "value_MHz": -10.444769236720001,
+        "source_operator": "(1/2)\\{P_a{,}P_c\\}\\sin 12\\alpha",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 1,
+            "p": 0,
+            "q": 1,
+            "r": 0,
+            "s": 0,
+            "t": 4
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "D_12bc",
+        "value_MHz": -7.446844656720001,
+        "source_operator": "(1/2)\\{P_b{,}P_c\\}\\sin 12\\alpha",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 0,
+            "p": 1,
+            "q": 1,
+            "r": 0,
+            "s": 0,
+            "t": 4
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "rho_9bc",
+        "value_MHz": -0.11407103026900002,
+        "source_operator": "(1/2)\\{P_a{,}P_b{,}P_c{,}p_\\alpha{,} \\sin 9\\alpha\\}",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 1,
+            "p": 1,
+            "q": 1,
+            "r": 1,
+            "s": 0,
+            "t": 3
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "V_9JJ",
+        "value_MHz": 3.0368975995400006e-05,
+        "source_operator": "P^4(1-\\cos 9\\alpha)",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 2,
+            "n": 0,
+            "p": 0,
+            "q": 0,
+            "r": 0,
+            "s": 0,
+            "t": 0
+          },
+          {
+            "multiplier": -1.0,
+            "k": 2,
+            "n": 0,
+            "p": 0,
+            "q": 0,
+            "r": 0,
+            "s": 3,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "D_9bcK",
+        "value_MHz": -0.09167653365640002,
+        "source_operator": "(1/2)\\{P_a^2{,}P_b{,}P_c\\}\\sin 9\\alpha",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 2,
+            "p": 1,
+            "q": 1,
+            "r": 0,
+            "s": 0,
+            "t": 3
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "V_6JJJ",
+        "value_MHz": -1.6368668206800003e-10,
+        "source_operator": "P^6(1-\\cos 6\\alpha)",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 3,
+            "n": 0,
+            "p": 0,
+            "q": 0,
+            "r": 0,
+            "s": 0,
+            "t": 0
+          },
+          {
+            "multiplier": -1.0,
+            "k": 3,
+            "n": 0,
+            "p": 0,
+            "q": 0,
+            "r": 0,
+            "s": 2,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "V_6bcJJ",
+        "value_MHz": -4.46390969962e-10,
+        "source_operator": "P^4(P_b^2-P_c^2)(1-\\cos 6\\alpha)",
+        "contributions": [
+          {
+            "multiplier": -1.0,
+            "k": 2,
+            "n": 0,
+            "p": 0,
+            "q": 2,
+            "r": 0,
+            "s": 0,
+            "t": 0
+          },
+          {
+            "multiplier": 1.0,
+            "k": 2,
+            "n": 0,
+            "p": 0,
+            "q": 2,
+            "r": 0,
+            "s": 2,
+            "t": 0
+          },
+          {
+            "multiplier": 1.0,
+            "k": 2,
+            "n": 0,
+            "p": 2,
+            "q": 0,
+            "r": 0,
+            "s": 0,
+            "t": 0
+          },
+          {
+            "multiplier": -1.0,
+            "k": 2,
+            "n": 0,
+            "p": 2,
+            "q": 0,
+            "r": 0,
+            "s": 2,
+            "t": 0
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "D_3acJJJ",
+        "value_MHz": 6.1757246348e-12,
+        "source_operator": "(1/2)P^6\\{P_a{,}P_c\\}\\sin 3\\alpha",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 3,
+            "n": 1,
+            "p": 0,
+            "q": 1,
+            "r": 0,
+            "s": 0,
+            "t": 1
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "D_3bcKKK",
+        "value_MHz": -3.70843270546e-08,
+        "source_operator": "(1/2)\\{P_a^6{,}P_b{,}P_c\\}\\sin 3\\alpha",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 6,
+            "p": 1,
+            "q": 1,
+            "r": 0,
+            "s": 0,
+            "t": 1
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "D_12acK",
+        "value_MHz": 0.00651449011234,
+        "source_operator": "(1/2)\\{P_a^3{,}P_c\\}\\sin 12\\alpha",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 3,
+            "p": 0,
+            "q": 1,
+            "r": 0,
+            "s": 0,
+            "t": 4
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "D_12bcK",
+        "value_MHz": 0.05165424051340001,
+        "source_operator": "(1/2)\\{P_a^2{,}P_b{,}P_c\\}\\sin 12\\alpha",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 2,
+            "p": 1,
+            "q": 1,
+            "r": 0,
+            "s": 0,
+            "t": 4
+          }
+        ]
+      },
+      {
+        "schema": "matrix.lock.ram36_operator_parameter.v1",
+        "name": "D_6bcKKK",
+        "value_MHz": 1.7597817284599998e-08,
+        "source_operator": "(1/2)\\{P_a^6{,}P_b{,}P_c\\}\\sin 6\\alpha",
+        "contributions": [
+          {
+            "multiplier": 1.0,
+            "k": 0,
+            "n": 6,
+            "p": 1,
+            "q": 1,
+            "r": 0,
+            "s": 0,
+            "t": 2
+          }
+        ]
+      }
+    ]
+  },
+  "parameters": [
+    {
+      "order": {
+        "total": 2,
+        "torsional": 2,
+        "rotational": 0
+      },
+      "parameter_latex": "F",
+      "value_cm-1": 15.04062399,
+      "uncertainty_cm-1": 5.4e-07,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "F",
+      "source_operator": "p_\\alpha^2",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 0,
+          "p": 0,
+          "q": 0,
+          "r": 2,
+          "s": 0,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 2,
+        "torsional": 2,
+        "rotational": 0
+      },
+      "parameter_latex": "(1/2)V_3",
+      "value_cm-1": 220.84568,
+      "uncertainty_cm-1": 0.00012000000000000002,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "half_V_3",
+      "source_operator": "(1-\\cos 3\\alpha)",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 0,
+          "p": 0,
+          "q": 0,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        },
+        {
+          "multiplier": -1.0,
+          "k": 0,
+          "n": 0,
+          "p": 0,
+          "q": 0,
+          "r": 0,
+          "s": 1,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 2,
+        "torsional": 1,
+        "rotational": 1
+      },
+      "parameter_latex": "\\rho",
+      "value_cm-1": 0.6518557764,
+      "uncertainty_cm-1": 1.1000000000000001e-09,
+      "coefficient_units": "dimensionless",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "rho",
+      "source_operator": "p_\\alpha P_a",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 1,
+          "p": 0,
+          "q": 0,
+          "r": 1,
+          "s": 0,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 2,
+        "torsional": 0,
+        "rotational": 2
+      },
+      "parameter_latex": "A",
+      "value_cm-1": 3.4279249,
+      "uncertainty_cm-1": 1.6999999999999998e-06,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "A",
+      "source_operator": "P_a^2",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 2,
+          "p": 0,
+          "q": 0,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 2,
+        "torsional": 0,
+        "rotational": 2
+      },
+      "parameter_latex": "B",
+      "value_cm-1": 0.4320294,
+      "uncertainty_cm-1": 3.2e-06,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "B",
+      "source_operator": "P_b^2",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 0,
+          "p": 2,
+          "q": 0,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 2,
+        "torsional": 0,
+        "rotational": 2
+      },
+      "parameter_latex": "C",
+      "value_cm-1": 0.4132203,
+      "uncertainty_cm-1": 2.1e-06,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "C",
+      "source_operator": "P_c^2",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 0,
+          "p": 0,
+          "q": 2,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 2,
+        "torsional": 0,
+        "rotational": 2
+      },
+      "parameter_latex": "2D_{ab}",
+      "value_cm-1": -0.01474403,
+      "uncertainty_cm-1": 8.4e-07,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "two_D_ab",
+      "source_operator": "(1/2)\\{P_a{,}P_b\\}",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 1,
+          "p": 1,
+          "q": 0,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 4,
+        "torsional": 4,
+        "rotational": 0
+      },
+      "parameter_latex": "F_m",
+      "value_cm-1": -0.001121789,
+      "uncertainty_cm-1": 2.2000000000000002e-08,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "F_m",
+      "source_operator": "p_\\alpha ^4",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 0,
+          "p": 0,
+          "q": 0,
+          "r": 4,
+          "s": 0,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 4,
+        "torsional": 4,
+        "rotational": 0
+      },
+      "parameter_latex": "(1/2)V_6",
+      "value_cm-1": -0.9606,
+      "uncertainty_cm-1": 0.00059,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "half_V_6",
+      "source_operator": "(1-\\cos 6\\alpha)",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 0,
+          "p": 0,
+          "q": 0,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        },
+        {
+          "multiplier": -1.0,
+          "k": 0,
+          "n": 0,
+          "p": 0,
+          "q": 0,
+          "r": 0,
+          "s": 2,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 4,
+        "torsional": 3,
+        "rotational": 1
+      },
+      "parameter_latex": "\\rho_m",
+      "value_cm-1": -0.0035542800000000004,
+      "uncertainty_cm-1": 6.000000000000001e-08,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "rho_m",
+      "source_operator": "p_\\alpha ^3 P_a",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 1,
+          "p": 0,
+          "q": 0,
+          "r": 3,
+          "s": 0,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 4,
+        "torsional": 2,
+        "rotational": 2
+      },
+      "parameter_latex": "F_J",
+      "value_cm-1": -3.0948e-05,
+      "uncertainty_cm-1": 2.7999999999999996e-10,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "F_J",
+      "source_operator": "p^2_{\\alpha} P^2",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 1,
+          "n": 0,
+          "p": 0,
+          "q": 0,
+          "r": 2,
+          "s": 0,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 4,
+        "torsional": 2,
+        "rotational": 2
+      },
+      "parameter_latex": "F_K",
+      "value_cm-1": -0.004789751,
+      "uncertainty_cm-1": 6.2e-08,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "F_K",
+      "source_operator": "p^2_{\\alpha} P_a^2",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 2,
+          "p": 0,
+          "q": 0,
+          "r": 2,
+          "s": 0,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 4,
+        "torsional": 2,
+        "rotational": 2
+      },
+      "parameter_latex": "F_{ab}",
+      "value_cm-1": 2.1490000000000003e-05,
+      "uncertainty_cm-1": 9.000000000000001e-08,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "F_ab",
+      "source_operator": "(1/2)p_\\alpha ^2\\{P_a{,}P_b\\}",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 1,
+          "p": 1,
+          "q": 0,
+          "r": 2,
+          "s": 0,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 4,
+        "torsional": 2,
+        "rotational": 2
+      },
+      "parameter_latex": "F_{bc}",
+      "value_cm-1": -6.5884e-05,
+      "uncertainty_cm-1": 8.2e-08,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "F_bc",
+      "source_operator": "p^2_{\\alpha}(P_b^2-P_c^2)",
+      "contributions": [
+        {
+          "multiplier": -1.0,
+          "k": 0,
+          "n": 0,
+          "p": 0,
+          "q": 2,
+          "r": 2,
+          "s": 0,
+          "t": 0
+        },
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 0,
+          "p": 2,
+          "q": 0,
+          "r": 2,
+          "s": 0,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 4,
+        "torsional": 2,
+        "rotational": 2
+      },
+      "parameter_latex": "V_{3J}",
+      "value_cm-1": -0.002062768,
+      "uncertainty_cm-1": 5.3000000000000005e-08,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "V_3J",
+      "source_operator": "P^2(1-\\cos 3\\alpha)",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 1,
+          "n": 0,
+          "p": 0,
+          "q": 0,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        },
+        {
+          "multiplier": -1.0,
+          "k": 1,
+          "n": 0,
+          "p": 0,
+          "q": 0,
+          "r": 0,
+          "s": 1,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 4,
+        "torsional": 2,
+        "rotational": 2
+      },
+      "parameter_latex": "V_{3K}",
+      "value_cm-1": 0.007277626000000001,
+      "uncertainty_cm-1": 3.9000000000000005e-08,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "V_3K",
+      "source_operator": "P_a^2(1-\\cos 3\\alpha)",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 2,
+          "p": 0,
+          "q": 0,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        },
+        {
+          "multiplier": -1.0,
+          "k": 0,
+          "n": 2,
+          "p": 0,
+          "q": 0,
+          "r": 0,
+          "s": 1,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 4,
+        "torsional": 2,
+        "rotational": 2
+      },
+      "parameter_latex": "V_{3bc}",
+      "value_cm-1": -8.1043e-05,
+      "uncertainty_cm-1": 3.8e-08,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "V_3bc",
+      "source_operator": "(P_b^2-P_c^2)(1-\\cos 3\\alpha)",
+      "contributions": [
+        {
+          "multiplier": -1.0,
+          "k": 0,
+          "n": 0,
+          "p": 0,
+          "q": 2,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        },
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 0,
+          "p": 0,
+          "q": 2,
+          "r": 0,
+          "s": 1,
+          "t": 0
+        },
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 0,
+          "p": 2,
+          "q": 0,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        },
+        {
+          "multiplier": -1.0,
+          "k": 0,
+          "n": 0,
+          "p": 2,
+          "q": 0,
+          "r": 0,
+          "s": 1,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 4,
+        "torsional": 2,
+        "rotational": 2
+      },
+      "parameter_latex": "V_{3ab}",
+      "value_cm-1": 0.01228394,
+      "uncertainty_cm-1": 3.7e-07,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "V_3ab",
+      "source_operator": "(1/2)\\{P_a{,}P_b\\}(1-\\cos 3\\alpha)",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 1,
+          "p": 1,
+          "q": 0,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        },
+        {
+          "multiplier": -1.0,
+          "k": 0,
+          "n": 1,
+          "p": 1,
+          "q": 0,
+          "r": 0,
+          "s": 1,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 4,
+        "torsional": 2,
+        "rotational": 2
+      },
+      "parameter_latex": "D_{3ac}",
+      "value_cm-1": 0.015459800000000003,
+      "uncertainty_cm-1": 3e-06,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "D_3ac",
+      "source_operator": "(1/2)\\{P_a{,}P_c\\}\\sin 3\\alpha",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 1,
+          "p": 0,
+          "q": 1,
+          "r": 0,
+          "s": 0,
+          "t": 1
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 4,
+        "torsional": 2,
+        "rotational": 2
+      },
+      "parameter_latex": "D_{3bc}",
+      "value_cm-1": -0.0012835,
+      "uncertainty_cm-1": 2.7e-06,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "D_3bc",
+      "source_operator": "(1/2)\\{P_b{,}P_c\\}\\sin 3\\alpha",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 0,
+          "p": 1,
+          "q": 1,
+          "r": 0,
+          "s": 0,
+          "t": 1
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 4,
+        "torsional": 1,
+        "rotational": 3
+      },
+      "parameter_latex": "\\rho_J",
+      "value_cm-1": -4.255507e-05,
+      "uncertainty_cm-1": 3.8e-10,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "rho_J",
+      "source_operator": "p_\\alpha P_aP^2",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 1,
+          "n": 1,
+          "p": 0,
+          "q": 0,
+          "r": 1,
+          "s": 0,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 4,
+        "torsional": 1,
+        "rotational": 3
+      },
+      "parameter_latex": "\\rho_K",
+      "value_cm-1": -0.002958211,
+      "uncertainty_cm-1": 2.9e-08,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "rho_K",
+      "source_operator": "p_\\alpha P_a^3",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 3,
+          "p": 0,
+          "q": 0,
+          "r": 1,
+          "s": 0,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 4,
+        "torsional": 1,
+        "rotational": 3
+      },
+      "parameter_latex": "\\rho_{bc}",
+      "value_cm-1": -8.534800000000001e-05,
+      "uncertainty_cm-1": 8e-08,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "rho_bc",
+      "source_operator": "(1/2)\\{P_a{,}(P_b^2-P_c^2)\\}p_\\alpha",
+      "contributions": [
+        {
+          "multiplier": -1.0,
+          "k": 0,
+          "n": 1,
+          "p": 0,
+          "q": 2,
+          "r": 1,
+          "s": 0,
+          "t": 0
+        },
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 1,
+          "p": 2,
+          "q": 0,
+          "r": 1,
+          "s": 0,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 4,
+        "torsional": 1,
+        "rotational": 3
+      },
+      "parameter_latex": "\\rho_{ab}",
+      "value_cm-1": 2.0049e-05,
+      "uncertainty_cm-1": 8.6e-08,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "rho_ab",
+      "source_operator": "(1/2)p_\\alpha \\{P_a^2{,}P_b\\}",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 2,
+          "p": 1,
+          "q": 0,
+          "r": 1,
+          "s": 0,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 4,
+        "torsional": 0,
+        "rotational": 4
+      },
+      "parameter_latex": "-\\Delta_J",
+      "value_cm-1": -5.393457e-07,
+      "uncertainty_cm-1": 8.9e-12,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "minus_Delta_J",
+      "source_operator": "P^4",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 2,
+          "n": 0,
+          "p": 0,
+          "q": 0,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 4,
+        "torsional": 0,
+        "rotational": 4
+      },
+      "parameter_latex": "-\\Delta_{JK}",
+      "value_cm-1": -1.784933e-05,
+      "uncertainty_cm-1": 2.2999999999999998e-10,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "minus_Delta_JK",
+      "source_operator": "P^2 P_a^2",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 1,
+          "n": 2,
+          "p": 0,
+          "q": 0,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 4,
+        "torsional": 0,
+        "rotational": 4
+      },
+      "parameter_latex": "-\\Delta_K",
+      "value_cm-1": -0.0006990318,
+      "uncertainty_cm-1": 5.6000000000000005e-09,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "minus_Delta_K",
+      "source_operator": "P_a^4",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 4,
+          "p": 0,
+          "q": 0,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 4,
+        "torsional": 0,
+        "rotational": 4
+      },
+      "parameter_latex": "-2\\delta_J",
+      "value_cm-1": -4.5639499999999997e-08,
+      "uncertainty_cm-1": 1.5e-12,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "minus_2delta_J",
+      "source_operator": "P^2(P_b^2-P_c^2)",
+      "contributions": [
+        {
+          "multiplier": -1.0,
+          "k": 1,
+          "n": 0,
+          "p": 0,
+          "q": 2,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        },
+        {
+          "multiplier": 1.0,
+          "k": 1,
+          "n": 0,
+          "p": 2,
+          "q": 0,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 4,
+        "torsional": 0,
+        "rotational": 4
+      },
+      "parameter_latex": "-2\\delta_K",
+      "value_cm-1": -2.18299e-05,
+      "uncertainty_cm-1": 4e-09,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "minus_2delta_K",
+      "source_operator": "(1/2)\\{P_a^2{,}(P_b^2-P_c^2)\\}",
+      "contributions": [
+        {
+          "multiplier": -1.0,
+          "k": 0,
+          "n": 2,
+          "p": 0,
+          "q": 2,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        },
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 2,
+          "p": 2,
+          "q": 0,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 6,
+        "torsional": 6,
+        "rotational": 0
+      },
+      "parameter_latex": "F_{mm}",
+      "value_cm-1": -2.0877000000000004e-06,
+      "uncertainty_cm-1": 1.2e-09,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "F_mm",
+      "source_operator": "p_\\alpha ^6",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 0,
+          "p": 0,
+          "q": 0,
+          "r": 6,
+          "s": 0,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 6,
+        "torsional": 6,
+        "rotational": 0
+      },
+      "parameter_latex": "(1/2)V_9",
+      "value_cm-1": 2.992,
+      "uncertainty_cm-1": 0.0025,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "half_V_9",
+      "source_operator": "(1-\\cos 9\\alpha)",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 0,
+          "p": 0,
+          "q": 0,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        },
+        {
+          "multiplier": -1.0,
+          "k": 0,
+          "n": 0,
+          "p": 0,
+          "q": 0,
+          "r": 0,
+          "s": 3,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 6,
+        "torsional": 5,
+        "rotational": 1
+      },
+      "parameter_latex": "\\rho_{mm}",
+      "value_cm-1": -7.6728e-06,
+      "uncertainty_cm-1": 4.9e-09,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "rho_mm",
+      "source_operator": "p_\\alpha ^5 P_a",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 1,
+          "p": 0,
+          "q": 0,
+          "r": 5,
+          "s": 0,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 6,
+        "torsional": 4,
+        "rotational": 2
+      },
+      "parameter_latex": "F_{mJ}",
+      "value_cm-1": 3.736e-09,
+      "uncertainty_cm-1": 2.7e-11,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "F_mJ",
+      "source_operator": "p_\\alpha ^4P^2",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 1,
+          "n": 0,
+          "p": 0,
+          "q": 0,
+          "r": 4,
+          "s": 0,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 6,
+        "torsional": 4,
+        "rotational": 2
+      },
+      "parameter_latex": "F_{mK}",
+      "value_cm-1": -1.13906e-05,
+      "uncertainty_cm-1": 8.3e-09,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "F_mK",
+      "source_operator": "p_\\alpha ^4P_a^2",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 2,
+          "p": 0,
+          "q": 0,
+          "r": 4,
+          "s": 0,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 6,
+        "torsional": 4,
+        "rotational": 2
+      },
+      "parameter_latex": "F_{mbc}",
+      "value_cm-1": 3.796e-08,
+      "uncertainty_cm-1": 7.6e-10,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "F_mbc",
+      "source_operator": "p^4_{\\alpha}(P_b^2-P_c^2)",
+      "contributions": [
+        {
+          "multiplier": -1.0,
+          "k": 0,
+          "n": 0,
+          "p": 0,
+          "q": 2,
+          "r": 4,
+          "s": 0,
+          "t": 0
+        },
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 0,
+          "p": 2,
+          "q": 0,
+          "r": 4,
+          "s": 0,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 6,
+        "torsional": 4,
+        "rotational": 2
+      },
+      "parameter_latex": "V_{6J}",
+      "value_cm-1": -1.915e-05,
+      "uncertainty_cm-1": 2.6e-07,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "V_6J",
+      "source_operator": "P^2(1-\\cos 6\\alpha)",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 1,
+          "n": 0,
+          "p": 0,
+          "q": 0,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        },
+        {
+          "multiplier": -1.0,
+          "k": 1,
+          "n": 0,
+          "p": 0,
+          "q": 0,
+          "r": 0,
+          "s": 2,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 6,
+        "torsional": 4,
+        "rotational": 2
+      },
+      "parameter_latex": "V_{6K}",
+      "value_cm-1": -0.00022093,
+      "uncertainty_cm-1": 1.3e-07,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "V_6K",
+      "source_operator": "P_a^2(1-\\cos 6\\alpha)",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 2,
+          "p": 0,
+          "q": 0,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        },
+        {
+          "multiplier": -1.0,
+          "k": 0,
+          "n": 2,
+          "p": 0,
+          "q": 0,
+          "r": 0,
+          "s": 2,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 6,
+        "torsional": 4,
+        "rotational": 2
+      },
+      "parameter_latex": "V_{6bc}",
+      "value_cm-1": -6.466e-05,
+      "uncertainty_cm-1": 2.6e-07,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "V_6bc",
+      "source_operator": "(P_b^2-P_c^2)(1-\\cos 6\\alpha)",
+      "contributions": [
+        {
+          "multiplier": -1.0,
+          "k": 0,
+          "n": 0,
+          "p": 0,
+          "q": 2,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        },
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 0,
+          "p": 0,
+          "q": 2,
+          "r": 0,
+          "s": 2,
+          "t": 0
+        },
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 0,
+          "p": 2,
+          "q": 0,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        },
+        {
+          "multiplier": -1.0,
+          "k": 0,
+          "n": 0,
+          "p": 2,
+          "q": 0,
+          "r": 0,
+          "s": 2,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 6,
+        "torsional": 4,
+        "rotational": 2
+      },
+      "parameter_latex": "D_{6ac}",
+      "value_cm-1": 0.00031308000000000003,
+      "uncertainty_cm-1": 9.1e-07,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "D_6ac",
+      "source_operator": "(1/2)\\{P_a{,}P_c\\}\\sin 6\\alpha",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 1,
+          "p": 0,
+          "q": 1,
+          "r": 0,
+          "s": 0,
+          "t": 2
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 6,
+        "torsional": 3,
+        "rotational": 3
+      },
+      "parameter_latex": "\\rho_{mJ}",
+      "value_cm-1": 8.891e-09,
+      "uncertainty_cm-1": 7e-11,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "rho_mJ",
+      "source_operator": "p_\\alpha ^3P_aP^2",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 1,
+          "n": 1,
+          "p": 0,
+          "q": 0,
+          "r": 3,
+          "s": 0,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 6,
+        "torsional": 3,
+        "rotational": 3
+      },
+      "parameter_latex": "\\rho_{mK}",
+      "value_cm-1": -8.5938e-06,
+      "uncertainty_cm-1": 7.6e-09,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "rho_mK",
+      "source_operator": "p_\\alpha ^3P_a^3",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 3,
+          "p": 0,
+          "q": 0,
+          "r": 3,
+          "s": 0,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 6,
+        "torsional": 3,
+        "rotational": 3
+      },
+      "parameter_latex": "\\rho_{mbc}",
+      "value_cm-1": 1.205e-07,
+      "uncertainty_cm-1": 2.1e-09,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "rho_mbc",
+      "source_operator": "(1/2)\\{P_a{,}(P_b^2-P_c^2)\\}p^3_\\alpha",
+      "contributions": [
+        {
+          "multiplier": -1.0,
+          "k": 0,
+          "n": 1,
+          "p": 0,
+          "q": 2,
+          "r": 3,
+          "s": 0,
+          "t": 0
+        },
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 1,
+          "p": 2,
+          "q": 0,
+          "r": 3,
+          "s": 0,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 6,
+        "torsional": 2,
+        "rotational": 4
+      },
+      "parameter_latex": "F_{JJ}",
+      "value_cm-1": 2.0615e-10,
+      "uncertainty_cm-1": 3.6e-13,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "F_JJ",
+      "source_operator": "p^2_{\\alpha} P^4",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 2,
+          "n": 0,
+          "p": 0,
+          "q": 0,
+          "r": 2,
+          "s": 0,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 6,
+        "torsional": 2,
+        "rotational": 4
+      },
+      "parameter_latex": "F_{JK}",
+      "value_cm-1": 9.542e-09,
+      "uncertainty_cm-1": 6.7e-11,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "F_JK",
+      "source_operator": "p^2_{\\alpha} P_a^2 P^2",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 1,
+          "n": 2,
+          "p": 0,
+          "q": 0,
+          "r": 2,
+          "s": 0,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 6,
+        "torsional": 2,
+        "rotational": 4
+      },
+      "parameter_latex": "F_{KK}",
+      "value_cm-1": -3.3234000000000007e-06,
+      "uncertainty_cm-1": 4.1e-09,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "F_KK",
+      "source_operator": "p^2_{\\alpha} P_a^4",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 4,
+          "p": 0,
+          "q": 0,
+          "r": 2,
+          "s": 0,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 6,
+        "torsional": 2,
+        "rotational": 4
+      },
+      "parameter_latex": "F_{bcJ}",
+      "value_cm-1": -8.182000000000001e-11,
+      "uncertainty_cm-1": 4.5e-13,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "F_bcJ",
+      "source_operator": "p^2_\\alpha P^2(P_b^2-P_c^2)",
+      "contributions": [
+        {
+          "multiplier": -1.0,
+          "k": 1,
+          "n": 0,
+          "p": 0,
+          "q": 2,
+          "r": 2,
+          "s": 0,
+          "t": 0
+        },
+        {
+          "multiplier": 1.0,
+          "k": 1,
+          "n": 0,
+          "p": 2,
+          "q": 0,
+          "r": 2,
+          "s": 0,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 6,
+        "torsional": 2,
+        "rotational": 4
+      },
+      "parameter_latex": "F_{bcK}",
+      "value_cm-1": 1.4799999999999998e-07,
+      "uncertainty_cm-1": 2e-09,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "F_bcK",
+      "source_operator": "(1/2)p^2_\\alpha \\{P_a^2{,}(P_b^2-P_c^2)\\}",
+      "contributions": [
+        {
+          "multiplier": -1.0,
+          "k": 0,
+          "n": 2,
+          "p": 0,
+          "q": 2,
+          "r": 2,
+          "s": 0,
+          "t": 0
+        },
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 2,
+          "p": 2,
+          "q": 0,
+          "r": 2,
+          "s": 0,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 6,
+        "torsional": 2,
+        "rotational": 4
+      },
+      "parameter_latex": "F_{b2c2}",
+      "value_cm-1": -1.738e-10,
+      "uncertainty_cm-1": 1.4e-12,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "F_b2c2",
+      "source_operator": "(1/2)\\{P_b^2{,}P_c^2\\}p^2_{\\alpha}",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 0,
+          "p": 2,
+          "q": 2,
+          "r": 2,
+          "s": 0,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 6,
+        "torsional": 2,
+        "rotational": 4
+      },
+      "parameter_latex": "V_{3JJ}",
+      "value_cm-1": 5.1439e-09,
+      "uncertainty_cm-1": 2.9e-12,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "V_3JJ",
+      "source_operator": "P^4(1-\\cos 3\\alpha)",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 2,
+          "n": 0,
+          "p": 0,
+          "q": 0,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        },
+        {
+          "multiplier": -1.0,
+          "k": 2,
+          "n": 0,
+          "p": 0,
+          "q": 0,
+          "r": 0,
+          "s": 1,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 6,
+        "torsional": 2,
+        "rotational": 4
+      },
+      "parameter_latex": "V_{3JK}",
+      "value_cm-1": -2.6484000000000003e-07,
+      "uncertainty_cm-1": 1.3999999999999998e-10,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "V_3JK",
+      "source_operator": "P^2P_a^2(1-\\cos 3\\alpha)",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 1,
+          "n": 2,
+          "p": 0,
+          "q": 0,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        },
+        {
+          "multiplier": -1.0,
+          "k": 1,
+          "n": 2,
+          "p": 0,
+          "q": 0,
+          "r": 0,
+          "s": 1,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 6,
+        "torsional": 2,
+        "rotational": 4
+      },
+      "parameter_latex": "V_{3KK}",
+      "value_cm-1": 4.6471e-07,
+      "uncertainty_cm-1": 3.0999999999999996e-10,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "V_3KK",
+      "source_operator": "P_a^4(1-\\cos 3\\alpha)",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 4,
+          "p": 0,
+          "q": 0,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        },
+        {
+          "multiplier": -1.0,
+          "k": 0,
+          "n": 4,
+          "p": 0,
+          "q": 0,
+          "r": 0,
+          "s": 1,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 6,
+        "torsional": 2,
+        "rotational": 4
+      },
+      "parameter_latex": "V_{3abJ}",
+      "value_cm-1": 1.1219e-08,
+      "uncertainty_cm-1": 5.7e-11,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "V_3abJ",
+      "source_operator": "(1/2)P^2\\{P_a{,}P_b\\}(1-\\cos 3\\alpha)",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 1,
+          "n": 1,
+          "p": 1,
+          "q": 0,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        },
+        {
+          "multiplier": -1.0,
+          "k": 1,
+          "n": 1,
+          "p": 1,
+          "q": 0,
+          "r": 0,
+          "s": 1,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 6,
+        "torsional": 2,
+        "rotational": 4
+      },
+      "parameter_latex": "V_{3abK}",
+      "value_cm-1": -4.746e-07,
+      "uncertainty_cm-1": 3.7e-09,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "V_3abK",
+      "source_operator": "(1/2)\\{P_a^3{,}P_b\\}(1 - \\cos 3\\alpha)",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 3,
+          "p": 1,
+          "q": 0,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        },
+        {
+          "multiplier": -1.0,
+          "k": 0,
+          "n": 3,
+          "p": 1,
+          "q": 0,
+          "r": 0,
+          "s": 1,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 6,
+        "torsional": 2,
+        "rotational": 4
+      },
+      "parameter_latex": "V_{3bcJ}",
+      "value_cm-1": 7.672e-10,
+      "uncertainty_cm-1": 1.6e-12,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "V_3bcJ",
+      "source_operator": "P^2(P_b^2-P_c^2)(1-\\cos 3\\alpha)",
+      "contributions": [
+        {
+          "multiplier": -1.0,
+          "k": 1,
+          "n": 0,
+          "p": 0,
+          "q": 2,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        },
+        {
+          "multiplier": 1.0,
+          "k": 1,
+          "n": 0,
+          "p": 0,
+          "q": 2,
+          "r": 0,
+          "s": 1,
+          "t": 0
+        },
+        {
+          "multiplier": 1.0,
+          "k": 1,
+          "n": 0,
+          "p": 2,
+          "q": 0,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        },
+        {
+          "multiplier": -1.0,
+          "k": 1,
+          "n": 0,
+          "p": 2,
+          "q": 0,
+          "r": 0,
+          "s": 1,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 6,
+        "torsional": 2,
+        "rotational": 4
+      },
+      "parameter_latex": "V_{3ab3}",
+      "value_cm-1": 1.5040999999999998e-07,
+      "uncertainty_cm-1": 1.9999999999999998e-10,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "V_3ab3",
+      "source_operator": "(1/2)\\{P_a{,}P_b^3\\}\\cos 3\\alpha",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 1,
+          "p": 3,
+          "q": 0,
+          "r": 0,
+          "s": 1,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 6,
+        "torsional": 2,
+        "rotational": 4
+      },
+      "parameter_latex": "V_{3b2c2}",
+      "value_cm-1": 5.263e-09,
+      "uncertainty_cm-1": 3e-11,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "V_3b2c2",
+      "source_operator": "(1/2)\\{P_b^2{,}P_c^2\\}\\cos 3\\alpha",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 0,
+          "p": 2,
+          "q": 2,
+          "r": 0,
+          "s": 1,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 6,
+        "torsional": 2,
+        "rotational": 4
+      },
+      "parameter_latex": "D_{3acJ}",
+      "value_cm-1": -2.8198e-07,
+      "uncertainty_cm-1": 3.8e-10,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "D_3acJ",
+      "source_operator": "(1/2)P^2\\{P_a{,}P_c\\}\\sin 3\\alpha",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 1,
+          "n": 1,
+          "p": 0,
+          "q": 1,
+          "r": 0,
+          "s": 0,
+          "t": 1
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 6,
+        "torsional": 2,
+        "rotational": 4
+      },
+      "parameter_latex": "D_{3acK}",
+      "value_cm-1": -3.88e-07,
+      "uncertainty_cm-1": 6.4e-09,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "D_3acK",
+      "source_operator": "(1/2)\\{P_a^3{,}P_c\\}\\sin 3\\alpha",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 3,
+          "p": 0,
+          "q": 1,
+          "r": 0,
+          "s": 0,
+          "t": 1
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 6,
+        "torsional": 2,
+        "rotational": 4
+      },
+      "parameter_latex": "D_{3ac3}",
+      "value_cm-1": 1.6506999999999998e-07,
+      "uncertainty_cm-1": 2.4999999999999996e-10,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "D_3ac3",
+      "source_operator": "(1/2)\\{P_a{,}P_c^3\\}sin 3\\alpha",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 1,
+          "p": 0,
+          "q": 3,
+          "r": 0,
+          "s": 0,
+          "t": 1
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 6,
+        "torsional": 2,
+        "rotational": 4
+      },
+      "parameter_latex": "D_{3bcbc}",
+      "value_cm-1": -4.571700000000001e-09,
+      "uncertainty_cm-1": 5.1000000000000005e-12,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "D_3bcbc",
+      "source_operator": "(1/2)(\\{P_b^3{,}P_c\\}-\\{P_b{,}P_c^3\\})\\sin 3\\alpha",
+      "contributions": [
+        {
+          "multiplier": -1.0,
+          "k": 0,
+          "n": 0,
+          "p": 1,
+          "q": 3,
+          "r": 0,
+          "s": 0,
+          "t": 1
+        },
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 0,
+          "p": 3,
+          "q": 1,
+          "r": 0,
+          "s": 0,
+          "t": 1
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 6,
+        "torsional": 1,
+        "rotational": 5
+      },
+      "parameter_latex": "\\rho_{JJ}",
+      "value_cm-1": 2.2733000000000003e-10,
+      "uncertainty_cm-1": 3.1e-13,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "rho_JJ",
+      "source_operator": "p_\\alpha P_aP^4",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 2,
+          "n": 1,
+          "p": 0,
+          "q": 0,
+          "r": 1,
+          "s": 0,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 6,
+        "torsional": 1,
+        "rotational": 5
+      },
+      "parameter_latex": "\\rho_{JK}",
+      "value_cm-1": 5.4269999999999996e-09,
+      "uncertainty_cm-1": 2.9e-11,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "rho_JK",
+      "source_operator": "p_\\alpha P_a^3 P^2",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 1,
+          "n": 3,
+          "p": 0,
+          "q": 0,
+          "r": 1,
+          "s": 0,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 6,
+        "torsional": 1,
+        "rotational": 5
+      },
+      "parameter_latex": "\\rho_{KK}",
+      "value_cm-1": -5.45e-07,
+      "uncertainty_cm-1": 1.3e-09,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "rho_KK",
+      "source_operator": "p_\\alpha P_a^5",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 5,
+          "p": 0,
+          "q": 0,
+          "r": 1,
+          "s": 0,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 6,
+        "torsional": 1,
+        "rotational": 5
+      },
+      "parameter_latex": "\\rho_{bcK}",
+      "value_cm-1": 8.248999999999999e-08,
+      "uncertainty_cm-1": 8.5e-10,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "rho_bcK",
+      "source_operator": "(1/2)\\{P_a^3{,}(P_b^2-P_c^2)\\}p_\\alpha",
+      "contributions": [
+        {
+          "multiplier": -1.0,
+          "k": 0,
+          "n": 3,
+          "p": 0,
+          "q": 2,
+          "r": 1,
+          "s": 0,
+          "t": 0
+        },
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 3,
+          "p": 2,
+          "q": 0,
+          "r": 1,
+          "s": 0,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 6,
+        "torsional": 0,
+        "rotational": 6
+      },
+      "parameter_latex": "\\Phi_J",
+      "value_cm-1": -2.5598e-13,
+      "uncertainty_cm-1": 6.100000000000001e-16,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "Phi_J",
+      "source_operator": "P^6",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 3,
+          "n": 0,
+          "p": 0,
+          "q": 0,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 6,
+        "torsional": 0,
+        "rotational": 6
+      },
+      "parameter_latex": "\\Phi_{JK}",
+      "value_cm-1": 7.921e-11,
+      "uncertainty_cm-1": 1.3e-13,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "Phi_JK",
+      "source_operator": "P^4 P_a^2",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 2,
+          "n": 2,
+          "p": 0,
+          "q": 0,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 6,
+        "torsional": 0,
+        "rotational": 6
+      },
+      "parameter_latex": "\\Phi_{KJ}",
+      "value_cm-1": 1.3245000000000001e-09,
+      "uncertainty_cm-1": 4.5e-12,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "Phi_KJ",
+      "source_operator": "P^2P_a^4",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 1,
+          "n": 4,
+          "p": 0,
+          "q": 0,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 6,
+        "torsional": 0,
+        "rotational": 6
+      },
+      "parameter_latex": "\\Phi_K",
+      "value_cm-1": -9.16e-09,
+      "uncertainty_cm-1": 1.8e-10,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "Phi_K",
+      "source_operator": "P_a^6",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 6,
+          "p": 0,
+          "q": 0,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 6,
+        "torsional": 0,
+        "rotational": 6
+      },
+      "parameter_latex": "2\\phi_J",
+      "value_cm-1": -1.1419999999999998e-13,
+      "uncertainty_cm-1": 1e-15,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "two_phi_J",
+      "source_operator": "P^4(P_b^2-P_c^2)",
+      "contributions": [
+        {
+          "multiplier": -1.0,
+          "k": 2,
+          "n": 0,
+          "p": 0,
+          "q": 2,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        },
+        {
+          "multiplier": 1.0,
+          "k": 2,
+          "n": 0,
+          "p": 2,
+          "q": 0,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 6,
+        "torsional": 0,
+        "rotational": 6
+      },
+      "parameter_latex": "2\\phi_{JK}",
+      "value_cm-1": 9.298e-11,
+      "uncertainty_cm-1": 4e-13,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "two_phi_JK",
+      "source_operator": "(1/2)P^2\\{P_a^2{,}(P_b^2-P_c^2)\\}",
+      "contributions": [
+        {
+          "multiplier": -1.0,
+          "k": 1,
+          "n": 2,
+          "p": 0,
+          "q": 2,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        },
+        {
+          "multiplier": 1.0,
+          "k": 1,
+          "n": 2,
+          "p": 2,
+          "q": 0,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 6,
+        "torsional": 0,
+        "rotational": 6
+      },
+      "parameter_latex": "2\\phi_K",
+      "value_cm-1": 1.718e-08,
+      "uncertainty_cm-1": 1.9999999999999998e-10,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "two_phi_K",
+      "source_operator": "(1/2)\\{P_a^4{,}(P_b^2-P_c^2)\\}",
+      "contributions": [
+        {
+          "multiplier": -1.0,
+          "k": 0,
+          "n": 4,
+          "p": 0,
+          "q": 2,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        },
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 4,
+          "p": 2,
+          "q": 0,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 8,
+        "torsional": 8,
+        "rotational": 0
+      },
+      "parameter_latex": "F_{mmm}",
+      "value_cm-1": -5.619e-09,
+      "uncertainty_cm-1": 4.7e-11,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "F_mmm",
+      "source_operator": "p_\\alpha ^8",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 0,
+          "p": 0,
+          "q": 0,
+          "r": 8,
+          "s": 0,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 8,
+        "torsional": 8,
+        "rotational": 0
+      },
+      "parameter_latex": "(1/2)V_{12}",
+      "value_cm-1": -6.9965,
+      "uncertainty_cm-1": 0.0061,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "half_V_12",
+      "source_operator": "(1-\\cos 12\\alpha)",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 0,
+          "p": 0,
+          "q": 0,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        },
+        {
+          "multiplier": -1.0,
+          "k": 0,
+          "n": 0,
+          "p": 0,
+          "q": 0,
+          "r": 0,
+          "s": 4,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 8,
+        "torsional": 7,
+        "rotational": 1
+      },
+      "parameter_latex": "\\rho_{mmm}",
+      "value_cm-1": -2.5729999999999996e-08,
+      "uncertainty_cm-1": 2.4e-10,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "rho_mmm",
+      "source_operator": "p_\\alpha ^7 P_a",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 1,
+          "p": 0,
+          "q": 0,
+          "r": 7,
+          "s": 0,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 8,
+        "torsional": 6,
+        "rotational": 2
+      },
+      "parameter_latex": "F_{mmK}",
+      "value_cm-1": -4.954e-08,
+      "uncertainty_cm-1": 4.999999999999999e-10,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "F_mmK",
+      "source_operator": "p_\\alpha ^6P_a^2",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 2,
+          "p": 0,
+          "q": 0,
+          "r": 6,
+          "s": 0,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 8,
+        "torsional": 6,
+        "rotational": 2
+      },
+      "parameter_latex": "F_{mmbc}",
+      "value_cm-1": 1.167e-12,
+      "uncertainty_cm-1": 3.0000000000000005e-14,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "F_mmbc",
+      "source_operator": "p^6_\\alpha(P_b^2-P_c^2)",
+      "contributions": [
+        {
+          "multiplier": -1.0,
+          "k": 0,
+          "n": 0,
+          "p": 0,
+          "q": 2,
+          "r": 6,
+          "s": 0,
+          "t": 0
+        },
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 0,
+          "p": 2,
+          "q": 0,
+          "r": 6,
+          "s": 0,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 8,
+        "torsional": 6,
+        "rotational": 2
+      },
+      "parameter_latex": "V_{9J}",
+      "value_cm-1": 3.2200000000000003e-05,
+      "uncertainty_cm-1": 1.1e-06,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "V_9J",
+      "source_operator": "P^2(1-\\cos 9\\alpha)",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 1,
+          "n": 0,
+          "p": 0,
+          "q": 0,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        },
+        {
+          "multiplier": -1.0,
+          "k": 1,
+          "n": 0,
+          "p": 0,
+          "q": 0,
+          "r": 0,
+          "s": 3,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 8,
+        "torsional": 6,
+        "rotational": 2
+      },
+      "parameter_latex": "V_{9K}",
+      "value_cm-1": 0.00022615,
+      "uncertainty_cm-1": 2.9000000000000003e-07,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "V_9K",
+      "source_operator": "P_a^2(1-\\cos 9\\alpha)",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 2,
+          "p": 0,
+          "q": 0,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        },
+        {
+          "multiplier": -1.0,
+          "k": 0,
+          "n": 2,
+          "p": 0,
+          "q": 0,
+          "r": 0,
+          "s": 3,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 8,
+        "torsional": 6,
+        "rotational": 2
+      },
+      "parameter_latex": "V_{9ab}",
+      "value_cm-1": 0.00015887,
+      "uncertainty_cm-1": 3.9e-07,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "V_9ab",
+      "source_operator": "(1/2)\\{P_a{,}P_b\\}(1-\\cos 9\\alpha)",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 1,
+          "p": 1,
+          "q": 0,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        },
+        {
+          "multiplier": -1.0,
+          "k": 0,
+          "n": 1,
+          "p": 1,
+          "q": 0,
+          "r": 0,
+          "s": 3,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 8,
+        "torsional": 6,
+        "rotational": 2
+      },
+      "parameter_latex": "V_{9bc}",
+      "value_cm-1": 6.532e-05,
+      "uncertainty_cm-1": 8.900000000000001e-07,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "V_9bc",
+      "source_operator": "(P_b^2-P_c^2)(1-\\cos 9\\alpha)",
+      "contributions": [
+        {
+          "multiplier": -1.0,
+          "k": 0,
+          "n": 0,
+          "p": 0,
+          "q": 2,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        },
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 0,
+          "p": 0,
+          "q": 2,
+          "r": 0,
+          "s": 3,
+          "t": 0
+        },
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 0,
+          "p": 2,
+          "q": 0,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        },
+        {
+          "multiplier": -1.0,
+          "k": 0,
+          "n": 0,
+          "p": 2,
+          "q": 0,
+          "r": 0,
+          "s": 3,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 8,
+        "torsional": 6,
+        "rotational": 2
+      },
+      "parameter_latex": "D_{9bc}",
+      "value_cm-1": 3.13e-05,
+      "uncertainty_cm-1": 1.6999999999999998e-06,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "D_9bc",
+      "source_operator": "(1/2)\\{P_b{,}P_c\\}\\sin 9\\alpha",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 0,
+          "p": 1,
+          "q": 1,
+          "r": 0,
+          "s": 0,
+          "t": 3
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 8,
+        "torsional": 5,
+        "rotational": 3
+      },
+      "parameter_latex": "\\rho_{mmK}",
+      "value_cm-1": -5.159e-08,
+      "uncertainty_cm-1": 5.899999999999999e-10,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "rho_mmK",
+      "source_operator": "p_\\alpha ^5P_a^3",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 3,
+          "p": 0,
+          "q": 0,
+          "r": 5,
+          "s": 0,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 8,
+        "torsional": 5,
+        "rotational": 3
+      },
+      "parameter_latex": "\\rho_{6bc}",
+      "value_cm-1": -2.359e-07,
+      "uncertainty_cm-1": 9.4e-09,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "rho_6bc",
+      "source_operator": "(1/2)\\{P_a{,}P_b{,}P_c{,}p_\\alpha{,} \\sin 6\\alpha\\}",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 1,
+          "p": 1,
+          "q": 1,
+          "r": 1,
+          "s": 0,
+          "t": 2
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 8,
+        "torsional": 4,
+        "rotational": 4
+      },
+      "parameter_latex": "F_{mKK}",
+      "value_cm-1": -3.09e-08,
+      "uncertainty_cm-1": 4.1e-10,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "F_mKK",
+      "source_operator": "p_\\alpha ^4P_a^4",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 4,
+          "p": 0,
+          "q": 0,
+          "r": 4,
+          "s": 0,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 8,
+        "torsional": 4,
+        "rotational": 4
+      },
+      "parameter_latex": "F_{mb2c2}",
+      "value_cm-1": -1.148e-13,
+      "uncertainty_cm-1": 6e-15,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "F_mb2c2",
+      "source_operator": "(1/2)\\{P_b^2{,}P_c^2\\}p^4_{\\alpha}",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 0,
+          "p": 2,
+          "q": 2,
+          "r": 4,
+          "s": 0,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 8,
+        "torsional": 4,
+        "rotational": 4
+      },
+      "parameter_latex": "V_{6JJ}",
+      "value_cm-1": -1.827e-10,
+      "uncertainty_cm-1": 7.8e-12,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "V_6JJ",
+      "source_operator": "P^4(1-\\cos 6\\alpha)",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 2,
+          "n": 0,
+          "p": 0,
+          "q": 0,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        },
+        {
+          "multiplier": -1.0,
+          "k": 2,
+          "n": 0,
+          "p": 0,
+          "q": 0,
+          "r": 0,
+          "s": 2,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 8,
+        "torsional": 4,
+        "rotational": 4
+      },
+      "parameter_latex": "V_{6JK}",
+      "value_cm-1": -2.0659e-08,
+      "uncertainty_cm-1": 6.9e-11,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "V_6JK",
+      "source_operator": "P^2 P_a^2(1-\\cos 6\\alpha)",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 1,
+          "n": 2,
+          "p": 0,
+          "q": 0,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        },
+        {
+          "multiplier": -1.0,
+          "k": 1,
+          "n": 2,
+          "p": 0,
+          "q": 0,
+          "r": 0,
+          "s": 2,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 8,
+        "torsional": 4,
+        "rotational": 4
+      },
+      "parameter_latex": "V_{6KK}",
+      "value_cm-1": 3.441e-08,
+      "uncertainty_cm-1": 3.0999999999999996e-10,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "V_6KK",
+      "source_operator": "P_a^4(1-\\cos 6\\alpha)",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 4,
+          "p": 0,
+          "q": 0,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        },
+        {
+          "multiplier": -1.0,
+          "k": 0,
+          "n": 4,
+          "p": 0,
+          "q": 0,
+          "r": 0,
+          "s": 2,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 8,
+        "torsional": 4,
+        "rotational": 4
+      },
+      "parameter_latex": "V_{6bcJ}",
+      "value_cm-1": 8.955000000000001e-10,
+      "uncertainty_cm-1": 2.6000000000000002e-12,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "V_6bcJ",
+      "source_operator": "P^2(P_b^2-P_c^2)(1-\\cos 6\\alpha)",
+      "contributions": [
+        {
+          "multiplier": -1.0,
+          "k": 1,
+          "n": 0,
+          "p": 0,
+          "q": 2,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        },
+        {
+          "multiplier": 1.0,
+          "k": 1,
+          "n": 0,
+          "p": 0,
+          "q": 2,
+          "r": 0,
+          "s": 2,
+          "t": 0
+        },
+        {
+          "multiplier": 1.0,
+          "k": 1,
+          "n": 0,
+          "p": 2,
+          "q": 0,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        },
+        {
+          "multiplier": -1.0,
+          "k": 1,
+          "n": 0,
+          "p": 2,
+          "q": 0,
+          "r": 0,
+          "s": 2,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 8,
+        "torsional": 4,
+        "rotational": 4
+      },
+      "parameter_latex": "V_{6bcK}",
+      "value_cm-1": 5.979e-08,
+      "uncertainty_cm-1": 9.7e-10,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "V_6bcK",
+      "source_operator": "(1/2)\\{P_a^2{,}(P_b^2-P_c^2)\\}(1-\\cos 6\\alpha)",
+      "contributions": [
+        {
+          "multiplier": -1.0,
+          "k": 0,
+          "n": 2,
+          "p": 0,
+          "q": 2,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        },
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 2,
+          "p": 0,
+          "q": 2,
+          "r": 0,
+          "s": 2,
+          "t": 0
+        },
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 2,
+          "p": 2,
+          "q": 0,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        },
+        {
+          "multiplier": -1.0,
+          "k": 0,
+          "n": 2,
+          "p": 2,
+          "q": 0,
+          "r": 0,
+          "s": 2,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 8,
+        "torsional": 4,
+        "rotational": 4
+      },
+      "parameter_latex": "D_{6acJ}",
+      "value_cm-1": 4.55e-09,
+      "uncertainty_cm-1": 2.2e-10,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "D_6acJ",
+      "source_operator": "(1/2)P^2\\{P_a{,}P_c\\}\\sin 6\\alpha",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 1,
+          "n": 1,
+          "p": 0,
+          "q": 1,
+          "r": 0,
+          "s": 0,
+          "t": 2
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 8,
+        "torsional": 4,
+        "rotational": 4
+      },
+      "parameter_latex": "D_{6acK}",
+      "value_cm-1": -9.1e-08,
+      "uncertainty_cm-1": 2.3e-09,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "D_6acK",
+      "source_operator": "(1/2)\\{P_a^3{,}P_c\\}\\sin 6\\alpha",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 3,
+          "p": 0,
+          "q": 1,
+          "r": 0,
+          "s": 0,
+          "t": 2
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 8,
+        "torsional": 4,
+        "rotational": 4
+      },
+      "parameter_latex": "D_{6bcJ}",
+      "value_cm-1": 2.2640000000000001e-10,
+      "uncertainty_cm-1": 9e-12,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "D_6bcJ",
+      "source_operator": "(1/2)P^2\\{P_b{,}P_c\\}\\sin 6\\alpha",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 1,
+          "n": 0,
+          "p": 1,
+          "q": 1,
+          "r": 0,
+          "s": 0,
+          "t": 2
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 8,
+        "torsional": 4,
+        "rotational": 4
+      },
+      "parameter_latex": "D_{3bcmK}",
+      "value_cm-1": 3e-10,
+      "uncertainty_cm-1": 2e-11,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "D_3bcmK",
+      "source_operator": "(1/2)\\{P_a^2{,}P_b{,}P_c{,}p_\\alpha^2{,}\\sin 3\\alpha\\}",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 2,
+          "p": 1,
+          "q": 1,
+          "r": 2,
+          "s": 0,
+          "t": 1
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 8,
+        "torsional": 3,
+        "rotational": 5
+      },
+      "parameter_latex": "\\rho_{mJJ}",
+      "value_cm-1": -1.6050000000000002e-14,
+      "uncertainty_cm-1": 8.300000000000001e-16,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "rho_mJJ",
+      "source_operator": "p_\\alpha ^3P_aP^4",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 2,
+          "n": 1,
+          "p": 0,
+          "q": 0,
+          "r": 3,
+          "s": 0,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 8,
+        "torsional": 3,
+        "rotational": 5
+      },
+      "parameter_latex": "\\rho_{mKK}",
+      "value_cm-1": -1.024e-08,
+      "uncertainty_cm-1": 1.6e-10,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "rho_mKK",
+      "source_operator": "p_\\alpha ^3P_a^5",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 5,
+          "p": 0,
+          "q": 0,
+          "r": 3,
+          "s": 0,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 8,
+        "torsional": 2,
+        "rotational": 6
+      },
+      "parameter_latex": "F_{JJJ}",
+      "value_cm-1": 2.113e-16,
+      "uncertainty_cm-1": 4.9999999999999996e-18,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "F_JJJ",
+      "source_operator": "p^2_{\\alpha} P^6",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 3,
+          "n": 0,
+          "p": 0,
+          "q": 0,
+          "r": 2,
+          "s": 0,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 8,
+        "torsional": 2,
+        "rotational": 6
+      },
+      "parameter_latex": "F_{KKK}",
+      "value_cm-1": -1.5220000000000001e-09,
+      "uncertainty_cm-1": 3e-11,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "F_KKK",
+      "source_operator": "p^2_{\\alpha} P_a^6",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 6,
+          "p": 0,
+          "q": 0,
+          "r": 2,
+          "s": 0,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 8,
+        "torsional": 2,
+        "rotational": 6
+      },
+      "parameter_latex": "V_{3JJJ}",
+      "value_cm-1": -1.844e-14,
+      "uncertainty_cm-1": 2.9000000000000003e-16,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "V_3JJJ",
+      "source_operator": "P^6(1-\\cos 3\\alpha)",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 3,
+          "n": 0,
+          "p": 0,
+          "q": 0,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        },
+        {
+          "multiplier": -1.0,
+          "k": 3,
+          "n": 0,
+          "p": 0,
+          "q": 0,
+          "r": 0,
+          "s": 1,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 8,
+        "torsional": 2,
+        "rotational": 6
+      },
+      "parameter_latex": "V_{3JJK}",
+      "value_cm-1": 1.5349999999999998e-12,
+      "uncertainty_cm-1": 1.9e-14,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "V_3JJK",
+      "source_operator": "P^4P_a^2(1-\\cos 3\\alpha)",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 2,
+          "n": 2,
+          "p": 0,
+          "q": 0,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        },
+        {
+          "multiplier": -1.0,
+          "k": 2,
+          "n": 2,
+          "p": 0,
+          "q": 0,
+          "r": 0,
+          "s": 1,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 8,
+        "torsional": 2,
+        "rotational": 6
+      },
+      "parameter_latex": "V_{3bcJJ}",
+      "value_cm-1": 1.3139999999999998e-13,
+      "uncertainty_cm-1": 1.1e-15,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "V_3bcJJ",
+      "source_operator": "P^4(P_b^2-P_c^2)(1-\\cos 3\\alpha)",
+      "contributions": [
+        {
+          "multiplier": -1.0,
+          "k": 2,
+          "n": 0,
+          "p": 0,
+          "q": 2,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        },
+        {
+          "multiplier": 1.0,
+          "k": 2,
+          "n": 0,
+          "p": 0,
+          "q": 2,
+          "r": 0,
+          "s": 1,
+          "t": 0
+        },
+        {
+          "multiplier": 1.0,
+          "k": 2,
+          "n": 0,
+          "p": 2,
+          "q": 0,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        },
+        {
+          "multiplier": -1.0,
+          "k": 2,
+          "n": 0,
+          "p": 2,
+          "q": 0,
+          "r": 0,
+          "s": 1,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 8,
+        "torsional": 2,
+        "rotational": 6
+      },
+      "parameter_latex": "V_{3bcJK}",
+      "value_cm-1": -3.552e-12,
+      "uncertainty_cm-1": 7.1e-14,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "V_3bcJK",
+      "source_operator": "(1/2)P^2\\{P_a^2{,}(P_b^2-P_c^2)\\}(1-\\cos 3\\alpha)",
+      "contributions": [
+        {
+          "multiplier": -1.0,
+          "k": 1,
+          "n": 2,
+          "p": 0,
+          "q": 2,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        },
+        {
+          "multiplier": 1.0,
+          "k": 1,
+          "n": 2,
+          "p": 0,
+          "q": 2,
+          "r": 0,
+          "s": 1,
+          "t": 0
+        },
+        {
+          "multiplier": 1.0,
+          "k": 1,
+          "n": 2,
+          "p": 2,
+          "q": 0,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        },
+        {
+          "multiplier": -1.0,
+          "k": 1,
+          "n": 2,
+          "p": 2,
+          "q": 0,
+          "r": 0,
+          "s": 1,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 8,
+        "torsional": 2,
+        "rotational": 6
+      },
+      "parameter_latex": "V_{3b6c6}",
+      "value_cm-1": 1.441e-13,
+      "uncertainty_cm-1": 1.1e-15,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "V_3b6c6",
+      "source_operator": "(P_b^6-P_c^6)\\cos 3\\alpha",
+      "contributions": [
+        {
+          "multiplier": -1.0,
+          "k": 0,
+          "n": 0,
+          "p": 0,
+          "q": 6,
+          "r": 0,
+          "s": 1,
+          "t": 0
+        },
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 0,
+          "p": 6,
+          "q": 0,
+          "r": 0,
+          "s": 1,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 8,
+        "torsional": 2,
+        "rotational": 6
+      },
+      "parameter_latex": "D_{3acKK}",
+      "value_cm-1": 5.55e-10,
+      "uncertainty_cm-1": 2.5e-11,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "D_3acKK",
+      "source_operator": "(1/2)\\{P_a^5{,}P_c\\}\\sin 3\\alpha",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 5,
+          "p": 0,
+          "q": 1,
+          "r": 0,
+          "s": 0,
+          "t": 1
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 8,
+        "torsional": 2,
+        "rotational": 6
+      },
+      "parameter_latex": "D_{3bcJJ}",
+      "value_cm-1": 1.2289999999999999e-13,
+      "uncertainty_cm-1": 1.8e-15,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "D_3bcJJ",
+      "source_operator": "(1/2)P^4\\{P_b{,}P_c\\}\\sin 3\\alpha",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 2,
+          "n": 0,
+          "p": 1,
+          "q": 1,
+          "r": 0,
+          "s": 0,
+          "t": 1
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 8,
+        "torsional": 2,
+        "rotational": 6
+      },
+      "parameter_latex": "D_{3b3c3}",
+      "value_cm-1": -2.336e-13,
+      "uncertainty_cm-1": 2.4e-15,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "D_3b3c3",
+      "source_operator": "(1/2)\\{P_b^3{,}P_c^3\\}\\sin 3\\alpha",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 0,
+          "p": 3,
+          "q": 3,
+          "r": 0,
+          "s": 0,
+          "t": 1
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 8,
+        "torsional": 2,
+        "rotational": 6
+      },
+      "parameter_latex": "D_{3bcbc6}",
+      "value_cm-1": 5.405e-14,
+      "uncertainty_cm-1": 5.1e-16,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "D_3bcbc6",
+      "source_operator": "(1/2)(\\{P_b^5{,}P_c\\}-\\{P_b{,}P_c^5\\})\\sin 3\\alpha",
+      "contributions": [
+        {
+          "multiplier": -1.0,
+          "k": 0,
+          "n": 0,
+          "p": 1,
+          "q": 5,
+          "r": 0,
+          "s": 0,
+          "t": 1
+        },
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 0,
+          "p": 5,
+          "q": 1,
+          "r": 0,
+          "s": 0,
+          "t": 1
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 8,
+        "torsional": 1,
+        "rotational": 7
+      },
+      "parameter_latex": "\\rho_{abJK}",
+      "value_cm-1": 2.72e-13,
+      "uncertainty_cm-1": 1.2000000000000001e-14,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "rho_abJK",
+      "source_operator": "(1/2)p_\\alpha \\{P_a^4{,}P_b\\}P^2",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 1,
+          "n": 4,
+          "p": 1,
+          "q": 0,
+          "r": 1,
+          "s": 0,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 8,
+        "torsional": 0,
+        "rotational": 8
+      },
+      "parameter_latex": "L_J",
+      "value_cm-1": -1.5740000000000003e-18,
+      "uncertainty_cm-1": 7.299999999999999e-20,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "L_J",
+      "source_operator": "P^8",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 4,
+          "n": 0,
+          "p": 0,
+          "q": 0,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 8,
+        "torsional": 0,
+        "rotational": 8
+      },
+      "parameter_latex": "L_K",
+      "value_cm-1": 1.377e-11,
+      "uncertainty_cm-1": 6.1e-13,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "L_K",
+      "source_operator": "P_a^8",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 8,
+          "p": 0,
+          "q": 0,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 10,
+        "torsional": 8,
+        "rotational": 2
+      },
+      "parameter_latex": "V_{12J}",
+      "value_cm-1": -0.0001356,
+      "uncertainty_cm-1": 2.7e-06,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "V_12J",
+      "source_operator": "P^2(1-\\cos 12\\alpha)",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 1,
+          "n": 0,
+          "p": 0,
+          "q": 0,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        },
+        {
+          "multiplier": -1.0,
+          "k": 1,
+          "n": 0,
+          "p": 0,
+          "q": 0,
+          "r": 0,
+          "s": 4,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 10,
+        "torsional": 8,
+        "rotational": 2
+      },
+      "parameter_latex": "V_{12bc}",
+      "value_cm-1": -6.170000000000001e-05,
+      "uncertainty_cm-1": 2.7e-06,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "V_12bc",
+      "source_operator": "(P_b^2-P_c^2)(1-\\cos 12\\alpha)",
+      "contributions": [
+        {
+          "multiplier": -1.0,
+          "k": 0,
+          "n": 0,
+          "p": 0,
+          "q": 2,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        },
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 0,
+          "p": 0,
+          "q": 2,
+          "r": 0,
+          "s": 4,
+          "t": 0
+        },
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 0,
+          "p": 2,
+          "q": 0,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        },
+        {
+          "multiplier": -1.0,
+          "k": 0,
+          "n": 0,
+          "p": 2,
+          "q": 0,
+          "r": 0,
+          "s": 4,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 10,
+        "torsional": 8,
+        "rotational": 2
+      },
+      "parameter_latex": "D_{12ac}",
+      "value_cm-1": -0.0003484,
+      "uncertainty_cm-1": 1e-06,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "D_12ac",
+      "source_operator": "(1/2)\\{P_a{,}P_c\\}\\sin 12\\alpha",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 1,
+          "p": 0,
+          "q": 1,
+          "r": 0,
+          "s": 0,
+          "t": 4
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 10,
+        "torsional": 8,
+        "rotational": 2
+      },
+      "parameter_latex": "D_{12bc}",
+      "value_cm-1": -0.0002484,
+      "uncertainty_cm-1": 5.0999999999999995e-06,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "D_12bc",
+      "source_operator": "(1/2)\\{P_b{,}P_c\\}\\sin 12\\alpha",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 0,
+          "p": 1,
+          "q": 1,
+          "r": 0,
+          "s": 0,
+          "t": 4
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 10,
+        "torsional": 7,
+        "rotational": 3
+      },
+      "parameter_latex": "\\rho_{9bc}",
+      "value_cm-1": -3.8050000000000004e-06,
+      "uncertainty_cm-1": 8.700000000000001e-08,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "rho_9bc",
+      "source_operator": "(1/2)\\{P_a{,}P_b{,}P_c{,}p_\\alpha{,} \\sin 9\\alpha\\}",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 1,
+          "p": 1,
+          "q": 1,
+          "r": 1,
+          "s": 0,
+          "t": 3
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 10,
+        "torsional": 6,
+        "rotational": 4
+      },
+      "parameter_latex": "V_{9JJ}",
+      "value_cm-1": 1.0130000000000001e-09,
+      "uncertainty_cm-1": 1.4e-11,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "V_9JJ",
+      "source_operator": "P^4(1-\\cos 9\\alpha)",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 2,
+          "n": 0,
+          "p": 0,
+          "q": 0,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        },
+        {
+          "multiplier": -1.0,
+          "k": 2,
+          "n": 0,
+          "p": 0,
+          "q": 0,
+          "r": 0,
+          "s": 3,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 10,
+        "torsional": 6,
+        "rotational": 4
+      },
+      "parameter_latex": "D_{9bcK}",
+      "value_cm-1": -3.0580000000000006e-06,
+      "uncertainty_cm-1": 5.8e-08,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "D_9bcK",
+      "source_operator": "(1/2)\\{P_a^2{,}P_b{,}P_c\\}\\sin 9\\alpha",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 2,
+          "p": 1,
+          "q": 1,
+          "r": 0,
+          "s": 0,
+          "t": 3
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 10,
+        "torsional": 4,
+        "rotational": 6
+      },
+      "parameter_latex": "V_{6JJJ}",
+      "value_cm-1": -5.46e-15,
+      "uncertainty_cm-1": 3.4e-16,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "V_6JJJ",
+      "source_operator": "P^6(1-\\cos 6\\alpha)",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 3,
+          "n": 0,
+          "p": 0,
+          "q": 0,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        },
+        {
+          "multiplier": -1.0,
+          "k": 3,
+          "n": 0,
+          "p": 0,
+          "q": 0,
+          "r": 0,
+          "s": 2,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 10,
+        "torsional": 4,
+        "rotational": 6
+      },
+      "parameter_latex": "V_{6bcJJ}",
+      "value_cm-1": -1.489e-14,
+      "uncertainty_cm-1": 6.000000000000001e-16,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "V_6bcJJ",
+      "source_operator": "P^4(P_b^2-P_c^2)(1-\\cos 6\\alpha)",
+      "contributions": [
+        {
+          "multiplier": -1.0,
+          "k": 2,
+          "n": 0,
+          "p": 0,
+          "q": 2,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        },
+        {
+          "multiplier": 1.0,
+          "k": 2,
+          "n": 0,
+          "p": 0,
+          "q": 2,
+          "r": 0,
+          "s": 2,
+          "t": 0
+        },
+        {
+          "multiplier": 1.0,
+          "k": 2,
+          "n": 0,
+          "p": 2,
+          "q": 0,
+          "r": 0,
+          "s": 0,
+          "t": 0
+        },
+        {
+          "multiplier": -1.0,
+          "k": 2,
+          "n": 0,
+          "p": 2,
+          "q": 0,
+          "r": 0,
+          "s": 2,
+          "t": 0
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 10,
+        "torsional": 2,
+        "rotational": 8
+      },
+      "parameter_latex": "D_{3acJJJ}",
+      "value_cm-1": 2.06e-16,
+      "uncertainty_cm-1": 1.3000000000000002e-17,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "D_3acJJJ",
+      "source_operator": "(1/2)P^6\\{P_a{,}P_c\\}\\sin 3\\alpha",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 3,
+          "n": 1,
+          "p": 0,
+          "q": 1,
+          "r": 0,
+          "s": 0,
+          "t": 1
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 10,
+        "torsional": 2,
+        "rotational": 8
+      },
+      "parameter_latex": "D_{3bcKKK}",
+      "value_cm-1": -1.2369999999999999e-12,
+      "uncertainty_cm-1": 3.8e-14,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "D_3bcKKK",
+      "source_operator": "(1/2)\\{P_a^6{,}P_b{,}P_c\\}\\sin 3\\alpha",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 6,
+          "p": 1,
+          "q": 1,
+          "r": 0,
+          "s": 0,
+          "t": 1
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 12,
+        "torsional": 8,
+        "rotational": 4
+      },
+      "parameter_latex": "D_{12acK}",
+      "value_cm-1": 2.173e-07,
+      "uncertainty_cm-1": 5.8e-09,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "D_12acK",
+      "source_operator": "(1/2)\\{P_a^3{,}P_c\\}\\sin 12\\alpha",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 3,
+          "p": 0,
+          "q": 1,
+          "r": 0,
+          "s": 0,
+          "t": 4
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 12,
+        "torsional": 8,
+        "rotational": 4
+      },
+      "parameter_latex": "D_{12bcK}",
+      "value_cm-1": 1.7230000000000003e-06,
+      "uncertainty_cm-1": 4.7000000000000004e-08,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "D_12bcK",
+      "source_operator": "(1/2)\\{P_a^2{,}P_b{,}P_c\\}\\sin 12\\alpha",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 2,
+          "p": 1,
+          "q": 1,
+          "r": 0,
+          "s": 0,
+          "t": 4
+        }
+      ]
+    },
+    {
+      "order": {
+        "total": 12,
+        "torsional": 4,
+        "rotational": 8
+      },
+      "parameter_latex": "D_{6bcKKK}",
+      "value_cm-1": 5.869999999999999e-13,
+      "uncertainty_cm-1": 2.6000000000000003e-14,
+      "coefficient_units": "cm-1",
+      "symmetry_allowed_Cs_ab": true,
+      "name": "D_6bcKKK",
+      "source_operator": "(1/2)\\{P_a^6{,}P_b{,}P_c\\}\\sin 6\\alpha",
+      "contributions": [
+        {
+          "multiplier": 1.0,
+          "k": 0,
+          "n": 6,
+          "p": 1,
+          "q": 1,
+          "r": 0,
+          "s": 0,
+          "t": 2
+        }
+      ]
+    }
+  ],
+  "acceptance": {
+    "published_parameter_count": true,
+    "unique_parameter_names": true,
+    "all_operators_parsed": true,
+    "all_terms_Cs_allowed": true,
+    "maximum_order_12": true,
+    "LOCK_core_plus_higher_count": true
+  },
+  "passed": true
+}

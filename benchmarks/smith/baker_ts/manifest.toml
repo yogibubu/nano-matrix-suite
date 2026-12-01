@@ -1,0 +1,193 @@
+schema = "matrix.benchmark.baker_ts.v1"
+title = "Baker transition-state benchmark"
+source_repository = "https://github.com/eljost/pysisyphus.git"
+source_commit = "a4ce10dd6d7fdcb3d813f1c730eb365d29041999"
+source_directory = "pysisyphus/geom_library/baker_ts"
+license = "GPL-3.0"
+geometry_units = "angstrom"
+transition_state_source = "single_geometry"
+exclude_downhill_variants = true
+
+[[cases]]
+id = 1
+name = "hcn"
+geometry = "geometries/01_hcn.xyz"
+charge = 0
+multiplicity = 1
+
+[[cases]]
+id = 2
+name = "hcch"
+geometry = "geometries/02_hcch.xyz"
+charge = 0
+multiplicity = 1
+
+[[cases]]
+id = 3
+name = "h2co"
+geometry = "geometries/03_h2co.xyz"
+charge = 0
+multiplicity = 1
+
+[[cases]]
+id = 4
+name = "ch3o"
+geometry = "geometries/04_ch3o.xyz"
+charge = 0
+multiplicity = 2
+
+[[cases]]
+id = 5
+name = "cyclopropyl"
+geometry = "geometries/05_cyclopropyl.xyz"
+charge = 0
+multiplicity = 2
+
+[[cases]]
+id = 6
+name = "bicyclobutane"
+geometry = "geometries/06_bicyclobutane.xyz"
+charge = 0
+multiplicity = 1
+
+[[cases]]
+id = 7
+name = "bicyclobutane"
+geometry = "geometries/07_bicyclobutane.xyz"
+charge = 0
+multiplicity = 1
+
+[[cases]]
+id = 8
+name = "formyloxyethyl"
+geometry = "geometries/08_formyloxyethyl.xyz"
+charge = 0
+multiplicity = 2
+
+[[cases]]
+id = 9
+name = "parentdieslalder"
+geometry = "geometries/09_parentdieslalder.xyz"
+charge = 0
+multiplicity = 1
+
+[[cases]]
+id = 10
+name = "tetrazine"
+geometry = "geometries/10_tetrazine.xyz"
+charge = 0
+multiplicity = 1
+geometry_source = "prior_search"
+geometry_protocol = "near_ts_seed"
+benchmark_marker = "*"
+benchmark_scope = "optimization_from_near_ts_basin"
+
+[[cases]]
+id = 11
+name = "trans_butadiene"
+geometry = "geometries/11_trans_butadiene.xyz"
+charge = 0
+multiplicity = 1
+geometry_protocol = "central_torsion_130"
+central_torsion_atoms = [3, 1, 2, 4]
+central_torsion_degrees = 130.0
+benchmark_marker = "*"
+benchmark_scope = "optimization_from_near_ts_basin"
+
+[[cases]]
+id = 12
+name = "ethane_h2_abstraction"
+geometry = "geometries/12_ethane_h2_abstraction.xyz"
+charge = 0
+multiplicity = 1
+
+[[cases]]
+id = 13
+name = "hf_abstraction"
+geometry = "geometries/13_hf_abstraction.xyz"
+charge = 0
+multiplicity = 1
+
+[[cases]]
+id = 14
+name = "vinyl_alcohol"
+geometry = "geometries/14_vinyl_alcohol.xyz"
+charge = 0
+multiplicity = 1
+
+[[cases]]
+id = 15
+name = "hocl"
+geometry = "geometries/15_hocl.xyz"
+charge = 0
+multiplicity = 1
+
+[[cases]]
+id = 16
+name = "h2po4_anion"
+geometry = "geometries/16_h2po4_anion.xyz"
+charge = -1
+multiplicity = 1
+
+[[cases]]
+id = 17
+name = "claisen"
+geometry = "geometries/17_claisen.xyz"
+charge = 0
+multiplicity = 1
+
+[[cases]]
+id = 18
+name = "silyene_insertion"
+geometry = "geometries/18_silyene_insertion.xyz"
+charge = 0
+multiplicity = 1
+
+[[cases]]
+id = 19
+name = "hnccs"
+geometry = "geometries/19_hnccs.xyz"
+charge = 0
+multiplicity = 1
+
+[[cases]]
+id = 20
+name = "hconh3_cation"
+geometry = "geometries/20_hconh3_cation.xyz"
+charge = 1
+multiplicity = 1
+
+[[cases]]
+id = 21
+name = "acrolein_rot"
+geometry = "geometries/21_acrolein_rot.xyz"
+charge = 0
+multiplicity = 1
+
+[[cases]]
+id = 22
+name = "hconhoh"
+geometry = "geometries/22_hconhoh.xyz"
+charge = 0
+multiplicity = 1
+
+[[cases]]
+id = 23
+name = "hcn_h2"
+geometry = "geometries/23_hcn_h2.xyz"
+charge = 0
+multiplicity = 1
+
+[[cases]]
+id = 24
+name = "h2cnh"
+geometry = "geometries/24_h2cnh.xyz"
+charge = 0
+multiplicity = 1
+
+[[cases]]
+id = 25
+name = "hcnh2"
+geometry = "geometries/25_hcnh2.xyz"
+charge = 0
+multiplicity = 1

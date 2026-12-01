@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.ram36_fit_validation.v1",
+  "type": "object",
+  "required": ["schema", "fit", "restart_maximum_prediction_difference_MHz", "acceptance", "passed"],
+  "properties": {
+    "schema": {"const": "matrix.lock.ram36_fit_validation.v1"},
+    "fit": {"$ref": "matrix.lock.ram36_fit_result.v1.json"},
+    "restart_maximum_prediction_difference_MHz": {"type": "number", "minimum": 0},
+    "acceptance": {"type": "object", "additionalProperties": {"type": "boolean"}},
+    "passed": {"type": "boolean"}
+  }
+}

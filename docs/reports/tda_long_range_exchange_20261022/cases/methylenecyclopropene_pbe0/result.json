@@ -1,0 +1,504 @@
+{
+  "case": "methylenecyclopropene_pbe0",
+  "partition": "holdout",
+  "ax_ground": 0.25,
+  "a_sr": 0.225,
+  "a_lr": 1.0,
+  "targets": [
+    {
+      "metadata_index": 0,
+      "state": "^1B_2",
+      "family": "ppi",
+      "type": "ppi",
+      "tbe_ev": 4.28,
+      "ordinal_in_family": 1,
+      "reference_root": 1,
+      "eligible_roots": [
+        1
+      ],
+      "resolved": true,
+      "descriptor": {
+        "hole_atom_populations": [
+          0.2852870838839622,
+          0.4081424035575457,
+          0.09855397548823243,
+          0.09855397548775352,
+          0.009460010541357549,
+          0.009460010541298173,
+          0.045271270249933514,
+          0.045271270249918116
+        ],
+        "particle_atom_populations": [
+          0.08408683098270758,
+          0.003074845094802791,
+          0.3823150628925362,
+          0.3823150628929623,
+          0.0731873851437385,
+          0.07318738514382805,
+          0.0009167139247247479,
+          0.0009167139246987671
+        ],
+        "centroid_separation_angstrom": 1.668145320258075,
+        "hole_parity": -0.9901448666012289,
+        "particle_parity": -0.9901448666012286,
+        "character": "pi_to_pi",
+        "centroid_distance_au": 3.227362960055694,
+        "hole_variance_bohr2": 8.946612028766463,
+        "particle_variance_bohr2": 11.3820953964838,
+        "leading_configurations": [
+          {
+            "occupied": 13,
+            "virtual": 14,
+            "weight": 0.9916719110281266
+          },
+          {
+            "occupied": 10,
+            "virtual": 14,
+            "weight": 0.0014440841466036838
+          },
+          {
+            "occupied": 13,
+            "virtual": 40,
+            "weight": 0.0006667138131229522
+          },
+          {
+            "occupied": 12,
+            "virtual": 32,
+            "weight": 0.0006603337042106729
+          },
+          {
+            "occupied": 11,
+            "virtual": 33,
+            "weight": 0.0003784378035794636
+          }
+        ]
+      },
+      "symmetry": {
+        "irrep": "B2",
+        "irrep_weight": 1.0000000000000018,
+        "orbital_purity": 1.0000000000000004,
+        "reliable": true
+      },
+      "baseline_root": 1,
+      "baseline_error_ev": -0.34009172867947113
+    },
+    {
+      "metadata_index": 1,
+      "state": "^1B_1",
+      "family": "rydberg",
+      "type": "p3s",
+      "tbe_ev": 5.44,
+      "ordinal_in_family": 1,
+      "reference_root": 2,
+      "eligible_roots": [
+        2,
+        3,
+        7,
+        9,
+        12,
+        14,
+        17,
+        20,
+        28
+      ],
+      "resolved": true,
+      "descriptor": {
+        "hole_atom_populations": [
+          0.27911703575338065,
+          0.40131359242192927,
+          0.10514469966893147,
+          0.10514469966842893,
+          0.009984141608295083,
+          0.009984141608234742,
+          0.044655844635407504,
+          0.044655844635391365
+        ],
+        "particle_atom_populations": [
+          0.030962884592275933,
+          0.05837455653093375,
+          0.040773238681554316,
+          0.0407732386822887,
+          0.16424595016856355,
+          0.16424595017250967,
+          0.25031209058684945,
+          0.2503120905850274
+        ],
+        "centroid_separation_angstrom": 0.08916640606622053,
+        "hole_parity": -0.9999999999999994,
+        "particle_parity": 0.999999999999997,
+        "character": "other_or_mixed",
+        "centroid_distance_au": 0.07634326323741147,
+        "hole_variance_bohr2": 9.154964889367097,
+        "particle_variance_bohr2": 63.97797940802503,
+        "leading_configurations": [
+          {
+            "occupied": 13,
+            "virtual": 15,
+            "weight": 0.7388080079019325
+          },
+          {
+            "occupied": 13,
+            "virtual": 17,
+            "weight": 0.25191057868655237
+          },
+          {
+            "occupied": 13,
+            "virtual": 20,
+            "weight": 0.004476216756654586
+          },
+          {
+            "occupied": 10,
+            "virtual": 17,
+            "weight": 0.001954864704049777
+          },
+          {
+            "occupied": 13,
+            "virtual": 24,
+            "weight": 0.000977249628097427
+          }
+        ]
+      },
+      "symmetry": {
+        "irrep": "B1",
+        "irrep_weight": 0.9999999999999993,
+        "orbital_purity": 0.9999999999999887,
+        "reliable": true
+      },
+      "baseline_root": 2,
+      "baseline_error_ev": -0.8511316843858836
+    }
+  ],
+  "nvirtual": 122,
+  "roots_requested": 14,
+  "trials": [
+    {
+      "omega_bohr_inverse": 0.0,
+      "targets": [
+        {
+          "metadata_index": 0,
+          "resolved": true,
+          "match": {
+            "root": 1,
+            "reference_root": 1,
+            "overlap": 0.9999863939508585,
+            "two_sided_margin": 0.9958918992747838,
+            "reliable": true,
+            "difference_ev": 0.1622869904706703
+          },
+          "energy_ev": 4.102195261791199,
+          "error_ev": -0.17780473820880083
+        },
+        {
+          "metadata_index": 1,
+          "resolved": true,
+          "match": {
+            "root": 2,
+            "reference_root": 2,
+            "overlap": 0.9969719967350732,
+            "two_sided_margin": 0.9198396491687374,
+            "reliable": true,
+            "difference_ev": 0.16336734161834787
+          },
+          "energy_ev": 4.752235657232465,
+          "error_ev": -0.6877643427675357
+        }
+      ],
+      "max_residual_hartree": 4.01723474407116e-12,
+      "constant_identity_max_error_hartree": 1.7763568394002505e-15,
+      "effective_exchange_min_eigenvalue_hartree": 0.013304077485531545,
+      "onsite_exchange_fractions": [
+        0.225,
+        0.225,
+        0.225,
+        0.225,
+        0.225,
+        0.225,
+        0.225,
+        0.225
+      ],
+      "negative_root_count": 0
+    },
+    {
+      "omega_bohr_inverse": 0.005,
+      "targets": [
+        {
+          "metadata_index": 0,
+          "resolved": true,
+          "match": {
+            "root": 1,
+            "reference_root": 1,
+            "overlap": 0.9999863997895377,
+            "two_sided_margin": 0.9958927264224058,
+            "reliable": true,
+            "difference_ev": 0.04332979931433201
+          },
+          "energy_ev": 3.983238070634861,
+          "error_ev": -0.2967619293651391
+        },
+        {
+          "metadata_index": 1,
+          "resolved": true,
+          "match": {
+            "root": 2,
+            "reference_root": 2,
+            "overlap": 0.996973732251894,
+            "two_sided_margin": 0.9198634465158947,
+            "reliable": true,
+            "difference_ev": 0.044412284907482835
+          },
+          "energy_ev": 4.6332806005216,
+          "error_ev": -0.8067193994784008
+        }
+      ],
+      "max_residual_hartree": 4.069636308962111e-12,
+      "constant_identity_max_error_hartree": null,
+      "effective_exchange_min_eigenvalue_hartree": 0.013316141285415323,
+      "onsite_exchange_fractions": [
+        0.2353619432121126,
+        0.2353619432121126,
+        0.2353619432121126,
+        0.2353619432121126,
+        0.23425173932783103,
+        0.23425173932783103,
+        0.23425173932783103,
+        0.23425173932783103
+      ],
+      "negative_root_count": 0
+    },
+    {
+      "omega_bohr_inverse": 0.01,
+      "targets": [
+        {
+          "metadata_index": 0,
+          "resolved": true,
+          "match": {
+            "root": 1,
+            "reference_root": 1,
+            "overlap": 0.9999864405712016,
+            "two_sided_margin": 0.9958985094666118,
+            "reliable": true,
+            "difference_ev": -0.07548497601831583
+          },
+          "energy_ev": 3.8644232953022133,
+          "error_ev": -0.41557670469778696
+        },
+        {
+          "metadata_index": 1,
+          "resolved": true,
+          "match": {
+            "root": 2,
+            "reference_root": 2,
+            "overlap": 0.9969858487358755,
+            "two_sided_margin": 0.9200297649535663,
+            "reliable": true,
+            "difference_ev": -0.07438759566165487
+          },
+          "energy_ev": 4.514480719952462,
+          "error_ev": -0.9255192800475385
+        }
+      ],
+      "max_residual_hartree": 3.995015676840576e-12,
+      "constant_identity_max_error_hartree": null,
+      "effective_exchange_min_eigenvalue_hartree": 0.013326371467079762,
+      "onsite_exchange_fractions": [
+        0.2457209769828734,
+        0.2457209769828734,
+        0.2457209769828734,
+        0.2457209769828734,
+        0.24350140774039203,
+        0.24350140774039203,
+        0.24350140774039203,
+        0.24350140774039203
+      ],
+      "negative_root_count": 0
+    },
+    {
+      "omega_bohr_inverse": 0.02,
+      "targets": [
+        {
+          "metadata_index": 0,
+          "resolved": true,
+          "match": {
+            "root": 1,
+            "reference_root": 1,
+            "overlap": 0.9999867629284483,
+            "two_sided_margin": 0.9959445594419304,
+            "reliable": true,
+            "difference_ev": -0.3121217724002423
+          },
+          "energy_ev": 3.627786498920287,
+          "error_ev": -0.6522135010797134
+        },
+        {
+          "metadata_index": 1,
+          "resolved": true,
+          "match": {
+            "root": 2,
+            "reference_root": 2,
+            "overlap": 0.9970813629752121,
+            "two_sided_margin": 0.921351929840029,
+            "reliable": true,
+            "difference_ev": -0.31090691649529045
+          },
+          "energy_ev": 4.277961399118826,
+          "error_ev": -1.162038600881174
+        }
+      ],
+      "max_residual_hartree": 3.9390429627289556e-12,
+      "constant_identity_max_error_hartree": null,
+      "effective_exchange_min_eigenvalue_hartree": 0.013342858602584873,
+      "onsite_exchange_fractions": [
+        0.2664186931346254,
+        0.2664186931346254,
+        0.2664186931346254,
+        0.2664186931346254,
+        0.26198625650043517,
+        0.26198625650043517,
+        0.26198625650043517,
+        0.26198625650043517
+      ],
+      "negative_root_count": 0
+    },
+    {
+      "omega_bohr_inverse": 0.05,
+      "targets": [
+        {
+          "metadata_index": 0,
+          "resolved": true,
+          "match": {
+            "root": 1,
+            "reference_root": 1,
+            "overlap": 0.9999914168577116,
+            "two_sided_margin": 0.9966914975187172,
+            "reliable": true,
+            "difference_ev": -1.0043284374207992
+          },
+          "energy_ev": 2.93557983389973,
+          "error_ev": -1.3444201661002704
+        },
+        {
+          "metadata_index": 1,
+          "resolved": true,
+          "match": {
+            "root": 2,
+            "reference_root": 2,
+            "overlap": 0.9984086751372795,
+            "two_sided_margin": 0.9424621539317047,
+            "reliable": true,
+            "difference_ev": -1.0013980414245904
+          },
+          "energy_ev": 3.5874702741895264,
+          "error_ev": -1.852529725810474
+        }
+      ],
+      "max_residual_hartree": 3.5667856819907904e-12,
+      "constant_identity_max_error_hartree": null,
+      "effective_exchange_min_eigenvalue_hartree": 0.01337761617703301,
+      "onsite_exchange_fractions": [
+        0.3281413092225878,
+        0.3281413092225878,
+        0.3281413092225878,
+        0.3281413092225878,
+        0.3171767909178882,
+        0.3171767909178882,
+        0.3171767909178882,
+        0.3171767909178882
+      ],
+      "negative_root_count": 0
+    },
+    {
+      "omega_bohr_inverse": 0.1,
+      "targets": [
+        {
+          "metadata_index": 0,
+          "resolved": true,
+          "match": {
+            "root": 1,
+            "reference_root": 1,
+            "overlap": 0.9999954888339783,
+            "two_sided_margin": 0.99828801047607,
+            "reliable": true,
+            "difference_ev": -2.0444697340009035
+          },
+          "energy_ev": 1.8954385373196256,
+          "error_ev": -2.3845614626803746
+        },
+        {
+          "metadata_index": 1,
+          "resolved": true,
+          "match": {
+            "root": 2,
+            "reference_root": 2,
+            "overlap": 0.9974518093944872,
+            "two_sided_margin": 0.9267727446672482,
+            "reliable": true,
+            "difference_ev": -2.0371465221501186
+          },
+          "energy_ev": 2.551721793463998,
+          "error_ev": -2.888278206536002
+        }
+      ],
+      "max_residual_hartree": 9.542393592702566e-13,
+      "constant_identity_max_error_hartree": null,
+      "effective_exchange_min_eigenvalue_hartree": 0.013438317540430789,
+      "onsite_exchange_fractions": [
+        0.4284330047959765,
+        0.4284330047959765,
+        0.4284330047959765,
+        0.4284330047959765,
+        0.4073167099669062,
+        0.4073167099669062,
+        0.4073167099669062,
+        0.4073167099669062
+      ],
+      "negative_root_count": 0
+    },
+    {
+      "omega_bohr_inverse": 0.2,
+      "targets": [
+        {
+          "metadata_index": 0,
+          "resolved": true,
+          "match": {
+            "root": 1,
+            "reference_root": 1,
+            "overlap": 0.9992118168458396,
+            "two_sided_margin": 0.969112329757599,
+            "reliable": true,
+            "difference_ev": -3.515614871080288
+          },
+          "energy_ev": 0.424293400240241,
+          "error_ev": -3.8557065997597593
+        },
+        {
+          "metadata_index": 1,
+          "resolved": true,
+          "match": {
+            "root": 2,
+            "reference_root": 2,
+            "overlap": 0.9010047035545988,
+            "two_sided_margin": 0.4738333052930892,
+            "reliable": true,
+            "difference_ev": -3.595463199604292
+          },
+          "energy_ev": 0.9934051160098247,
+          "error_ev": -4.446594883990175
+        }
+      ],
+      "max_residual_hartree": 8.770571468483739e-13,
+      "constant_identity_max_error_hartree": null,
+      "effective_exchange_min_eigenvalue_hartree": 0.013819841020788346,
+      "onsite_exchange_fractions": [
+        0.6104414476430406,
+        0.6104414476430406,
+        0.6104414476430406,
+        0.6104414476430406,
+        0.5741280582265298,
+        0.5741280582265298,
+        0.5741280582265298,
+        0.5741280582265298
+      ],
+      "negative_root_count": 0
+    }
+  ]
+}

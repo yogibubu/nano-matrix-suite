@@ -1,0 +1,497 @@
+\documentclass[journal=jctcce,manuscript=suppinfo]{achemso}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{booktabs,tabularx,longtable}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Supporting Information: Curvilinear Working Coordinates for General Molecular Rings},
+  pdfauthor={Vincenzo Barone}
+}
+
+\newcommand{\sonic}{\textsc{Sonic}}
+
+\title{Supporting Information: Curvilinear Working Coordinates for General
+Molecular Rings}
+\author{Vincenzo Barone}
+\affiliation{National Interuniversity Consortium for Materials Science and
+Technology (INSTM), via G. Giusti 9, 50121 Firenze, Italy}
+\email{vincebarone52@gmail.com}
+
+\begin{document}
+\maketitle
+
+\section{Scope and reproducibility contract}
+
+This Supporting Information reports the complete acceptance protocol behind
+the main text.  No geometry was excluded after inspection and no
+coordinate-family-specific displacement or tolerance was introduced.  The
+frozen protocol is stored as
+\path{benchmarks/smith/ring_validation/protocol.json}; its Secure Hash
+Algorithm 256-bit (SHA-256) digest is
+\texttt{ea59bd337e17fd21\allowbreak 3ac94d040e588873\allowbreak
+bee15355a2094b47\allowbreak 6cdb1c9337ea106d}.
+Every numerical result is accompanied by comma-separated value (CSV) records
+and a JavaScript Object Notation (JSON) summary.
+
+The working basis is the Symmetry-Oriented Non-redundant Internal Coordinates
+(SONIC) set constructed automatically from the perceived molecular topology.
+Cremer--Pople (CP) components supply the canonical descriptor and Cyclic
+Height-Averaged Ring Modes (CHARM) the smooth height-based working chart.
+
+All electronic-structure calculations were invoked through a common
+backend-neutral interface.  Preliminary optimizations, paths and
+the compact Hessian screen used geometry, frequency and noncovalent-interaction
+extended tight-binding (GFN2-xTB) in xTB 6.7.1.  The four-landmark vertical
+gate used ORCA 6.1.1 at second-order M{\o}ller--Plesset perturbation theory
+(MP2) with the correlation-consistent polarized valence triple-zeta
+(cc-pVTZ) basis.  Stationary-point optimizations and harmonic frequencies used
+MP2/cc-pVTZ through the common Gaussian adapter.  All stationary-point
+optimizations and frequency calculations used Gaussian 16 Revision C.01.
+Optimizations and frequencies were separate jobs; each optimized
+geometry was projected explicitly onto its complete target point group before
+the frequency calculation.
+
+The public workflow accepts Simplified Molecular Input Line Entry System
+(SMILES) or Cartesian XYZ input.  It then perceives connectivity and cycles,
+orders the ring graph, selects the coupled block, reconstructs the target and
+runs the graph and orientation gates automatically.  SMILES benchmark inputs
+were converted with RDKit 2026.03.3: explicit hydrogens, Experimental-Torsion
+Knowledge Distance Geometry (ETKDGv3) with random seed 61453 and at most 200
+Universal Force Field (UFF) iterations.
+They are reproducible geometry/topology test structures, not
+electronic-structure minima.  Constrained reconstructions used SciPy 1.17.1
+and NumPy 2.4.2 under Python 3.13.11.  Every workflow manifest records the
+checked-out software-package versions, these external versions, portable paths,
+input provenance and SHA-256 checksums of source and reconstructed geometry.
+The [6]helicene benchmark instead uses an XYZ geometry derived from its
+PubChem three-dimensional conformer because ordinary SMILES does not select a
+helical enantiomer; no later step differs from the SMILES workflow.
+
+\begin{table}[htbp]
+\centering
+\caption{Machine-executed validation gates.}
+\small
+\begin{tabularx}{\linewidth}{@{}XrrX@{}}
+\toprule
+Gate & Systems/sizes & Cases & Result \\
+\midrule
+Analytic derivatives, active charts & $N=4$--16 & 39 & 39/39 pass \\
+Deprecated torsional control & $N=4$--16 & 13 & full rank; conditioning reported \\
+General topology & 7 systems & 21 & 21/21 pass \\
+Conditioning and coupling & 288 geometries & 1440 & all active charts retain rank \\
+Selective back-transformation & 15 systems & 75 & 75/75 pass \\
+External CP reconstruction & 2 systems & 16 & 16/16 pass \\
+Complete substituent transport & 7 systems & 7 & 7/7 pass \\
+Coupled polycyclic reconstruction & 3 systems & 3 & 3/3 pass \\
+Substituted polycyclic reconstruction & 2 systems & 2 & 2/2 pass \\
+Steroid polycyclic series & 5 systems & 10 & 10/10 pass \\
+Extended SMILES/XYZ inputs & 5 systems & 6 & 6/6 pass \\
+Hessian locality & 30 Hessians & 150 & screen complete \\
+MP2 stationary points & 4 landmarks & 4 & expected indices in all cases \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Analytic derivatives and rigid-motion covariance}
+
+Balanced flaps, CHARM and local-$U$ retain rank $N-3$ for
+every distorted monocycle from $N=4$ through 16.  Production derivatives are
+analytic; numerical differences are used only as an independent test reference.
+
+\begin{table}[htbp]
+\centering
+\caption{Maximum derivative and covariance errors.}
+\begin{tabular}{lr}
+\toprule
+Quantity & Maximum absolute discrepancy \\
+\midrule
+Analytic $B$ versus Cartesian differences & $3.7586\times10^{-10}$ \\
+Analytic $B'$ versus differences of analytic $B$ & $6.3844\times10^{-10}$ \\
+Rotational covariance of $B$ & $1.5988\times10^{-14}$ \\
+Rotational covariance of $B'$ & $2.6291\times10^{-13}$ \\
+Coordinate value after translation & $1.4156\times10^{-15}$ \\
+Coordinate value after rotation & $3.3307\times10^{-15}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The endocyclic-dihedral Fourier control remains differentiable and full rank
+from $N=4$ through 16 after replacing the former size-specific harmonic map by
+the general cosine/sine ordering.  It remains deprecated because its
+endocyclic-bond torsions are retained only for continuity and become poorly
+conditioned for large rings.  The rank gate and explicit balanced-flap
+fallback remain available for genuinely deficient inputs; serialized legacy
+restart definitions remain unchanged.
+
+\section{General ring topology}
+
+The topology corpus contains monocyclic five- and six-membered rings, fused
+azulene and decalin, spiro[4.5]decane, bridged norbornane and cubane.  The
+topology analysis constructs canonical elementary-cycle domains and exposes
+their label-preserving automorphisms.  The coordinate constructor generates
+per-cycle candidates and then applies global rank reduction.  All 21 active-family cases reach the
+target rank without duplicate shared motion.  Cubane correctly retains no
+independent monocyclic puckering row after global cage reduction.  This
+corpus samples the distinct shared-edge, shared-vertex, bridged-path and cage
+operations; it is a proof of concept rather than a size-scaling survey of
+large, densely polycyclic graphs.
+
+\section{Conditioning and derivative coupling}
+
+Twenty-four geometries were generated for each $N=5$--16 by varying radial
+dimensions, phase and a secondary puckering harmonic while preserving the
+same ordered topology.  Condition numbers use only the nonzero singular
+values of the $(N-3)\times3N$ Wilson block.
+
+\begin{table}[htbp]
+\centering
+\caption{Median Wilson-block condition number.}
+\begin{tabular}{lrrrr}
+\toprule
+Coordinate model & $N=5$ & $N=6$ & $N=7$ & $N=8$ \\
+\midrule
+Balanced triangular flap & 1.370 & 1.091 & 2.260 & 2.912 \\
+Cartesian Cremer--Pople & 1.000 & 1.000 & 1.000 & 1.000 \\
+CHARM & 1.044 & 1.984 & 1.439 & 1.679 \\
+Local-$U$ Fourier & 1.050 & 1.752 & 2.248 & 3.255 \\
+Legacy torsion Fourier & 1.087 & 1.807 & 2.386 & 3.477 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The four exactly unit CP values are a construction identity, not a fitted or
+rounded numerical result.  After removal of the plane-translation and tilt
+components, the retained Cartesian CP rows form an orthonormal real Fourier
+basis of the height subspace; all their nonzero singular values are therefore
+equal and the Wilson-block condition number is exactly one.
+
+\begin{table}[htbp]
+\centering
+\caption{Median puckering-row coupling to ring stretches and bends.}
+\begin{tabular}{lrrrr}
+\toprule
+Coordinate model & $N=5$ & $N=6$ & $N=7$ & $N=8$ \\
+\midrule
+Balanced triangular flap & 0.107 & 0.096 & 0.093 & 0.086 \\
+Cartesian Cremer--Pople & 0.121 & 0.122 & 0.117 & 0.111 \\
+CHARM & 0.121 & 0.116 & 0.129 & 0.108 \\
+Local-$U$ Fourier & 0.095 & 0.091 & 0.101 & 0.108 \\
+Legacy torsion Fourier & 0.081 & 0.081 & 0.087 & 0.090 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Complete records are stored as \path{samples.csv} in
+\path{benchmarks/smith/ring_validation/results/conditioning/}.
+
+\section{Matched back-transformations}
+
+The corpus comprises cyclopentane, tetrahydrofuran, cyclohexane, oxane,
+cycloheptane, cyclooctane, cyclononane, cyclodecane, cyclododecane,
+cyclohexadecane, azulene, decalin, spiro[4.5]decane, norbornane and cubane.  A
+deterministic displacement was projected out of rigid translations and
+rotations and scaled to a Cartesian root-mean-square displacement of
+0.04~\AA.  Each family received targets evaluated on that identical displaced
+geometry.  Only the involved ring rows of $B$ entered the nonlinear solve;
+the remaining rows were not updated.  The 70 nonzero-row cases converged in
+two iterations for CP and three for the curvilinear charts.  The five cubane
+controls contain no independent puckering row after global reduction.  The
+largest active-coordinate residual was $8.49\times10^{-10}$.
+
+\section{External reconstruction benchmark}
+
+The executable comparison reproduces the 11 cyclooctane points in Table~III
+of Lema-Saavedra and Fern\'andez-Ramos and their ring reconstruction algorithm
+(RRA).  The present reconstruction converged
+at every point with maximum CP and bond-length residuals of
+$1.74\times10^{-10}$ and $4.18\times10^{-11}$~\AA{}, respectively.  The six
+boat--boat root-mean-square (RMS) angle changes agree with the published RRA values within
+0.06$^{\circ}$.  For the five chair targets, the published/present RMS pairs
+in order of increasing $Q$ are 13.6/13.54, 9.5/9.24, 4.4/3.15, 5.6/4.62 and
+14.2/13.98 degrees.  The complete values, including maximum angle changes,
+are in
+\path{benchmarks/smith/ring_reconstruction_comparison/results/cyclooctane_table_iii.csv}.
+
+The generic unequal-bond check uses the LCB25 cyclohexene reference.  All five
+scaled CP targets converged; its 1.3357~\AA{} C=C bond and the remaining
+reference lengths were preserved with maximum error
+$2.88\times10^{-11}$~\AA{}.  These results are stored in
+\path{benchmarks/smith/ring_reconstruction_comparison/results/cyclohexene_rigid_bond.csv}.
+
+\section{Complete substituent transport}
+
+\begin{sloppypar}
+The production workflow was applied to methyl\-cyclohexane,
+1,1-dimethyl\-cyclohexane, 2-methyl\-oxane and spiro[4.5]decane after scaling the
+complete reference CP vector by 1.06.  These cases test, respectively, one
+heavy substituent, two geminal heavy substituents, a substituted oxygen
+heterocycle and transport of an entire mono-anchor spiro ring.  All four
+reconstructions passed the final independent graph comparison.  The
+maximum anchor--component rigidity error was $1.78\times10^{-15}$~\AA{}, the
+maximum CP residual was $7.43\times10^{-12}$~\AA{} and the maximum molecular-bond
+error was $7.81\times10^{-13}$~\AA{}.  Input SMILES and reconstructed
+Cartesian XYZ-format files and complete manifests are in the
+\path{benchmarks/smith/}\allowbreak\path{substituent_repositioning/}
+directory.  The benchmark is regenerated with
+\end{sloppypar}
+\begin{verbatim}
+python benchmarks/smith/substituent_repositioning/run_validation.py
+\end{verbatim}
+
+The explicit substituted systems in Table~IV of Lema-Saavedra and
+Fern\'andez-Ramos were tested separately: 3R,5S-dichloro-1,2-dithiolane,
+3S,5S-dichloro-1,2-dithiolane and 3S-chloro-1,2-dithiolane.  One published
+$(q_2,\phi_2)$ pair for each system was converted without a fitted phase.
+Table~IV uses International Union of Pure and Applied Chemistry (IUPAC) order
+S1--S2--C3--C4--C5, which is exactly the canonical
+order for these inputs.  Its
+$z_j\propto\cos[\phi_2+4\pi(j-1)/5]$ convention maps to the present components
+$(q_2\cos\phi_2,-q_2\sin\phi_2)$.  All three targets pass.  The maximum
+CP residual, molecular-bond error and substituent rigidity error are
+$3.96\times10^{-12}$, $5.04\times10^{-12}$ and
+$4.44\times10^{-16}$~\AA{}, respectively.  The oriented-volume sign is
+preserved at all five chlorinated stereocenters, and the production workflow
+gate independently preserves every nonplanar four-coordinate center.  Inputs,
+geometries and manifests are under
+\path{benchmarks/smith/rra_substituted_cases/}.
+
+\section{Coupled polycyclic reconstruction}
+
+Azulene, decalin and norbornane test fused aromatic, fused saturated and
+bridged topologies, respectively.  A deterministic Cartesian CP displacement
+of norm 0.04~\AA{} was added to the first ring in each connected block.
+The solver varied every ring-system atom simultaneously, constrained every
+internal block bond to its reference length and minimized the squared changes
+of all block valence angles.  All three calculations passed the final complete
+independent graph comparison.  The maximum CP residual and molecular-bond error
+were $7.82\times10^{-12}$ and $1.81\times10^{-12}$~\AA{}, respectively; the
+largest angle change was 1.48$^{\circ}$.  The executable record is under
+\path{benchmarks/smith/polycyclic_reconstruction/}.
+
+The coupled and transport operations were then composed for stereochemically
+specified methyl-decalin and chloro-norbornane.  These fused and bridged
+systems each contain one heavy mono-anchor substituent outside the connected
+ring block.  Both pass the same 0.04~\AA{} target displacement.  The maximum
+CP residual, molecular-bond error and substituent-rigidity error are
+$7.84\times10^{-12}$, $1.83\times10^{-12}$ and
+$4.44\times10^{-16}$~\AA{}, respectively.  The signed tetrahedral volume is
+retained at all six stereocenters specified in the input SMILES.  Inputs,
+reconstructed geometries, complete manifests and the aggregate acceptance
+record are in
+\path{benchmarks/smith/substituted_polycyclic_reconstruction/}.
+
+\section{Steroid hormone series}
+
+The isomeric SMILES records for 17$\beta$-estradiol, testosterone,
+progesterone, cortisol and aldosterone were obtained from PubChem CIDs 5757,
+6013, 5994, 5754 and 5839, respectively.  Every structure contains four fused
+rings of sizes 6--6--6--5.  The graph procedure identifies the terminal
+five-membered D ring, follows its unique fused edge to ring C and then selects
+the adjacent six-membered B ring; no molecule-specific ring index is stored.
+
+The deterministic 0.04~\AA{} CP displacement was applied independently to D5
+and B6.  All ten complete reconstructions pass.  The evaluation counts are
+47/46, 44/44, 51/49, 46/39 and 45/50 for estradiol, testosterone,
+progesterone, cortisol and aldosterone (D5/B6), respectively.  Across the
+series, the maximum CP residual is $4.78\times10^{-12}$~\AA{}, the largest
+molecular-bond error is $7.32\times10^{-13}$~\AA{} and the maximum block-angle
+RMS is 0.420$^{\circ}$.  Complete inputs, reconstructed geometries, workflow
+manifests and the aggregate acceptance record are in
+\path{benchmarks/smith/steroid_polycyclic_reconstruction/}.
+
+\section{Crown ethers and [6]helicene}
+
+The crown-ether inputs are PubChem SMILES for 12-crown-4, 15-crown-5,
+18-crown-6 and 21-crown-7 (CIDs 9269, 36336, 28557 and 93160).  Their ring
+sizes are perceived as 12, 15, 18 and 21 without supplied cycle indices.  All
+four 0.04~\AA{} CP reconstructions pass in 40, 47, 47 and 46 evaluations.  The
+maximum CP residual, molecular-bond error and angle RMS are
+$4.24\times10^{-12}$~\AA{}, $9.69\times10^{-13}$~\AA{} and
+0.419$^{\circ}$.
+
+The [6]helicene input is an XYZ conversion of the PubChem CID 98863
+three-dimensional conformer; the original SDF and its checksum are retained.
+The perceived graph contains six edge-sharing six-membered cycles and 26 ring
+atoms.  Graph adjacency selects one terminal and one internal target.  Both
+reconstructions pass, requiring 54 and 47 evaluations, and preserve the sign
+of the terminal-plane helicity scalar.  Inputs, outputs, manifests and the
+aggregate record are under
+\path{benchmarks/smith/extended_ring_reconstruction/}.
+
+\section{Large biological ring systems}
+
+PubChem isomeric SMILES for paclitaxel, vancomycin, rifampicin and
+erythromycin (CIDs 36314, 14969, 135398735 and 12560) were processed through
+the same input-only workflow.  The deterministic target rule chooses the
+largest perceived ring, then maximizes edge-sharing ring adjacency and finally
+uses canonical atom order.  A complete Cartesian CP displacement of norm
+0.02~\AA{} was applied.
+
+All four cases pass.  Paclitaxel contains 113 atoms and seven perceived rings;
+its selected eight-membered ring belongs to a four-ring connected block.
+Vancomycin contains 176 atoms and ten perceived rings, with a selected
+16-membered ring sharing edges with four neighbors.  Rifampicin contains 117
+atoms and a selected 24-membered ansa ring, while erythromycin contains 118
+atoms and a selected 14-membered macrolide.  Their evaluation counts are 7,
+200, 200 and 8, respectively.  CP residuals span
+$3.49\times10^{-12}$--$9.45\times10^{-12}$~\AA{}, the maximum complete-
+molecule bond error is $1.03\times10^{-10}$~\AA{} and every graph and
+stereochemical audit passes.  The two 200-evaluation cases satisfy the
+acceptance thresholds at the configured cap.
+
+The solver uses the analytic Cartesian Jacobian of the complete CP vector,
+analytic bond and angle rows, centroid and Eckart gauges, a whole-block linear
+predictor and constraint-weight continuation from $10^3$ to $10^5$.  The
+aggregate record and complete reconstructed geometries are under
+\path{benchmarks/smith/biological_polycycle_reconstruction/}.
+
+For erythromycin, a companion GFN2-xTB gradient and Hessian were transformed
+with the analytic Wilson matrix and sparse analytic $B'$ correction.  The
+definition has 348 independent coordinates, including 17 ring-puckering rows;
+the curvature-correction norm is 41.212 and the normalized ring--skeleton
+coupling RMS is 0.0852.  Serial and eight-worker Wilson matrices are
+numerically identical.  This is an integration and locality diagnostic, not a
+claim of transferable force-field parameters.
+
+\section{Compact Hessian-locality screen}
+
+Thirty analytic GFN2-xTB Hessians and matching gradients were evaluated at a
+reference and an identically displaced geometry for the 15-system corpus.  At
+displaced geometries the internal Hessian transformation includes the
+analytic $B'$ gradient-curvature term.
+
+\begin{table}[htbp]
+\centering
+\caption{Median locality metrics for 28 nonzero ring blocks.}
+\begin{tabular}{lrrr}
+\toprule
+Family & Coupling RMS & Fraction for 99\% & Ring support \\
+\midrule
+Cremer--Pople & 0.3074 & 0.372 & 6.17 \\
+Balanced flap & 0.0886 & 0.421 & 4.00 \\
+CHARM & 0.1119 & 0.447 & 6.17 \\
+Local-$U$ & 0.1013 & 0.458 & 6.17 \\
+Legacy dihedral & 0.0715 & 0.508 & 6.17 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Among active, nondeprecated charts, balanced flaps have the smallest median
+normalized coupling and the only strictly four-atom support, but do not
+minimize the fraction of coefficients needed to recover 99\% of the
+coupling-block norm.  This supports structural locality, not quantitative
+force-field transferability.
+
+\section{ZAFF ring force-field contract}
+
+New ZAFF fields use CHARM as the native ring-puckering block, while SMITH
+retains balanced triangular flaps as the default optimization chart and CP
+Cartesian components remain sampling descriptors.  Five- and six-membered
+ZAFF surfaces use real Fourier functions on $S^1$ and real spherical
+harmonics on $S^2$, respectively.  For larger rings the dimension-first
+contract requires real hyperspherical functions on $S^{N-4}$ and an
+independently validated provider chart.
+
+The production surface combines inverse-radial angular terms with a positive
+$Q^2\exp(\beta Q^2)$ confinement.  A degree-eight unconstrained Cartesian
+polynomial is retained only as an xTB diagnostic and is not a parameter
+source.  Before insertion into the force field, the surface value, gradient
+and Hessian at the reference structure are removed analytically.  Pole-safe
+TEAM+ valence--ring couplings are fitted and promoted only by complete
+Cartesian energy/gradient/Hessian validation.
+
+For oxane, three MP2/cc-pVTZ Hessian landmarks place the two chair poles at
+0.0000 and 1.8280~kcal~mol$^{-1}$ and the equatorial point at
+10.1402~kcal~mol$^{-1}$.  The selected five-function angular design has rank
+five and condition number 4.75.  Full-field validation promotes one
+antisymmetric angle--ring coupling for oxane and rejects the candidate C--H
+stretch--ring term; no transferability claim is made.
+
+\section{Cyclohexane path and oxolane pseudorotation}
+
+The cyclohexane inversion contains 25 unique images.  Both balanced-flap and
+CHARM SONIC paths converged without a failed image.  The
+respective electronic-evaluation counts were 203 and 212; maximum ring-block
+condition numbers were 1.168 and 1.948.  Relative GFN2-xTB landmark energies
+for balanced flaps were 11.051, 5.303 and 6.383~kcal~mol$^{-1}$ for half-chair,
+twist-boat and boat.  The corresponding height-chart values were 11.045,
+5.286 and 6.375~kcal~mol$^{-1}$.
+
+For oxolane, a nine-image sequence including the closing image traces a full
+metric-circular pseudorotation.  Both charts completed every image.  Maximum
+condition numbers were 1.501 for flaps and 1.107 for heights; closure ring
+residuals were $1.2\times10^{-10}$ and $1.1\times10^{-15}$~\AA, respectively.
+The reflection-pair energy mismatches were 0.025 and
+$8.8\times10^{-7}$~kcal~mol$^{-1}$.  The flap value is about 2\% of its
+1.230~kcal~mol$^{-1}$ vertical span: small on an energetic scale, but clearly
+resolved above numerical closure error.  It measures the finite-amplitude
+inequivalence introduced by one minimal triangulation; the height chart is
+reflection-equivariant to numerical precision.
+
+\section{MP2/cc-pVTZ stationary points}
+
+PG denotes point group; $\Delta E$ and $\tilde\nu_{\min}$ are reported in
+kcal~mol$^{-1}$ and cm$^{-1}$, respectively.
+
+\begin{table}[htbp]
+\centering
+\caption{MP2/cc-pVTZ stationary points after symmetry projection.}
+\begin{tabular}{llrrrrr}
+\toprule
+Structure & PG & Steps & $\Delta E$ & $\tilde\nu_{\min}$ &
+$\eta_{\rm flap}$ & $\eta_{\rm height}$ \\
+\midrule
+Chair & $D_{3d}$ & 3 & 0.000 & 235.39 & -- & -- \\
+Twist-boat & $D_2$ & 4 & 6.160 & 136.77 & -- & -- \\
+Boat & $C_{2v}$ & 3 & 7.681 & $-121.26$ & 0.415 & 0.379 \\
+Half-chair & $C_2$ & 3 & 12.448 & $-244.43$ & 0.382 & 0.361 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The chair and twist-boat are minima.  Boat and half-chair are first-order
+saddles.  For a normalized mass-weighted imaginary mode $\bm e$, the reported
+ring content is
+\begin{align}
+ \eta&=\bm e^{\mathsf T}\bm A^{\mathsf T}
+ (\bm A\bm A^{\mathsf T})^+\bm A\bm e,\\
+ \bm A&=\bm B_{\rm ring}\bm M^{-1/2}.
+\end{align}
+Both ring blocks have rank three.  The complete frequency logs, projected
+geometries and formatted checkpoints are indexed by
+\path{benchmarks/smith/ring_qm_gate/stationary_summary.json}.
+
+\section{Reproduction commands}
+
+From the repository root, the coordinate-only validation is regenerated with:
+\begin{footnotesize}
+\begin{verbatim}
+python benchmarks/smith/ring_validation/prepare_reference_geometries.py
+python benchmarks/smith/ring_validation/run_derivative_gate.py
+python benchmarks/smith/ring_validation/run_topology_gate.py
+python tools/analysis/analyze_ring_coordinate_models.py \
+  --output benchmarks/smith/ring_validation/results/conditioning
+python benchmarks/smith/ring_validation/run_backtransformation_gate.py
+python benchmarks/smith/ring_validation/run_hessian_locality_gate.py
+python benchmarks/smith/ring_reconstruction_comparison/run_comparison.py
+python benchmarks/smith/substituent_repositioning/run_validation.py
+python benchmarks/smith/rra_substituted_cases/run_validation.py
+python benchmarks/smith/polycyclic_reconstruction/run_validation.py
+python benchmarks/smith/substituted_polycyclic_reconstruction/run_validation.py
+python benchmarks/smith/steroid_polycyclic_reconstruction/run_validation.py
+python benchmarks/smith/extended_ring_reconstruction/run_validation.py
+python benchmarks/smith/biological_polycycle_reconstruction/run_validation.py
+python benchmarks/smith/biological_polycycle_reconstruction/\
+  analyze_hessian_locality.py --workers 8
+python tools/zaff/zaff_promote_team_plus_ring.py \
+  benchmarks/zaff/ring_puckering/oxane/mp2_ccpvtz_landmarks \
+  benchmarks/zaff/ring_puckering/oxane/mp2_ccpvtz_radial_chair
+\end{verbatim}
+\end{footnotesize}
+
+The Hessian-locality command requires xTB 6.7.1; the external reconstruction
+benchmark is electronic-structure independent.  The MP2 jobs are not repeated
+by this script; their input, output, projected geometries and checksums are retained in
+\path{benchmarks/smith/ring_qm_gate/}.
+
+\end{document}

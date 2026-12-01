@@ -1,0 +1,65 @@
+{
+  "schema": "matrix.keymaker.intent-benchmark.v1",
+  "cases": [
+    {
+      "id": "sonic-english",
+      "category": "equivalent-english",
+      "request": {
+        "objective": "Construct SONIC coordinates",
+        "desired_result": "A human-readable coordinate definition",
+        "starting_point": "An XYZ structure",
+        "validation": "Full rank and displacement checks"
+      },
+      "expected_status": "ready",
+      "expected_recipe": "structure_to_sonic"
+    },
+    {
+      "id": "optimization-italian",
+      "category": "equivalent-italian",
+      "request": {
+        "objective": "Ottimizza la geometria molecolare",
+        "desired_result": "Un minimo convergente",
+        "starting_point": "water.xyz",
+        "validation": "Gradiente e topologia"
+      },
+      "expected_status": "ready",
+      "expected_recipe": "geometry_optimization"
+    },
+    {
+      "id": "ambiguous-hessian",
+      "category": "ambiguous",
+      "request": {
+        "objective": "Calculate a Hessian",
+        "desired_result": "An accurate Hessian",
+        "starting_point": "An equilibrium structure",
+        "validation": "Numerical symmetry"
+      },
+      "expected_status": "needs_clarification",
+      "expected_recipe": ""
+    },
+    {
+      "id": "empty-request",
+      "category": "underspecified",
+      "request": {
+        "objective": "",
+        "desired_result": "",
+        "starting_point": "",
+        "validation": ""
+      },
+      "expected_status": "needs_clarification",
+      "expected_recipe": ""
+    },
+    {
+      "id": "unsupported-nmr",
+      "category": "unsupported",
+      "request": {
+        "objective": "Predict an NMR spectrum",
+        "desired_result": "NMR spectrum",
+        "starting_point": "water.xyz",
+        "validation": "Compare with experiment"
+      },
+      "expected_status": "unsupported",
+      "expected_recipe": ""
+    }
+  ]
+}

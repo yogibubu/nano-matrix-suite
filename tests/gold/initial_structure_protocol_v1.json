@@ -1,0 +1,40 @@
+{
+  "schema": "matrix.oracle.initial_structure_gold.v1",
+  "protocol_revision": "weighted-b-lcb26-audited-ring-fallback-zaff-exocyclic-r5-2026-08",
+  "acceptance_limits": {
+    "ring_bond_change_angstrom": 0.002,
+    "ring_angle_change_degrees": 0.2,
+    "ring_endocyclic_dihedral_change_degrees": 0.2
+  },
+  "cases": [
+    {"name": "glycine", "smiles": "NCC(=O)O", "ring_donors": []},
+    {"name": "alanine", "smiles": "CC(N)C(=O)O", "ring_donors": []},
+    {"name": "valine", "smiles": "CC(C)[C@@H](N)C(=O)O", "ring_donors": []},
+    {"name": "phenylalanine", "smiles": "N[C@@H](Cc1ccccc1)C(=O)O", "ring_donors": ["LCB26:PCS2:benzene"]},
+    {"name": "tryptophan", "smiles": "N[C@@H](Cc1c[nH]c2ccccc12)C(=O)O", "ring_donors": ["LCB26:PCS2:indole"]},
+    {"name": "ethanol", "smiles": "CCO", "ring_donors": []},
+    {"name": "dimethyl_ether", "smiles": "COC", "ring_donors": []},
+    {"name": "acetic_acid", "smiles": "CC(=O)O", "ring_donors": []},
+    {"name": "cyclopropane", "smiles": "C1CC1", "ring_donors": ["LCB26:PCS2:cyclopropane"], "ring_class": "SATURATED"},
+    {"name": "cyclobutane", "smiles": "C1CCC1", "ring_donors": ["LCB26:PCS2:cyclobutane"], "ring_class": "SATURATED"},
+    {"name": "cyclopentane", "smiles": "C1CCCC1", "ring_donors": ["LCB26:PCS2:cyclopentane_c2"], "ring_class": "SATURATED"},
+    {"name": "cyclohexane", "smiles": "C1CCCCC1", "ring_donors": ["LCB26:PCS2:cyclohexane"], "ring_class": "SATURATED"},
+    {"name": "cycloheptane", "smiles": "C1CCCCCC1", "ring_donors": ["LCB26:PCS2:cycloheptane"], "ring_class": "SATURATED"},
+    {"name": "cyclopentene", "smiles": "C1=CCCC1", "ring_donors": ["LCB26:PCS2:cyclopentene"], "ring_class": "LOCALLY_UNSATURATED"},
+    {"name": "cyclohexene", "smiles": "C1=CCCCC1", "ring_donors": ["LCB26:PCS2:cyclohexene"], "ring_class": "LOCALLY_UNSATURATED"},
+    {"name": "benzene", "smiles": "c1ccccc1", "ring_donors": ["LCB26:PCS2:benzene"], "ring_class": "DELOCALIZED_OR_MULTIPLY_UNSATURATED"},
+    {"name": "pyridine", "smiles": "n1ccccc1", "ring_donors": ["LCB26:PCS2:pyridine"], "ring_class": "DELOCALIZED_OR_MULTIPLY_UNSATURATED"},
+    {"name": "pyrrole", "smiles": "c1cc[nH]c1", "ring_donors": ["LCB26:PCS2:pyrrole"], "ring_class": "DELOCALIZED_OR_MULTIPLY_UNSATURATED"},
+    {"name": "furan", "smiles": "o1cccc1", "ring_donors": ["LCB26:PCS2:furan"], "ring_class": "DELOCALIZED_OR_MULTIPLY_UNSATURATED"},
+    {"name": "thiophene", "smiles": "s1cccc1", "ring_donors": ["LCB26:PCS2:thiophene"], "ring_class": "DELOCALIZED_OR_MULTIPLY_UNSATURATED"},
+    {"name": "indole", "smiles": "c1ccc2[nH]ccc2c1", "ring_donors": ["LCB26:PCS2:indole"], "ring_class": "DELOCALIZED_OR_MULTIPLY_UNSATURATED"},
+    {"name": "naphthalene", "smiles": "c1ccc2ccccc2c1", "ring_donors": ["LCB26:PCS2:naphthalene"], "ring_class": "DELOCALIZED_OR_MULTIPLY_UNSATURATED"},
+    {"name": "quinoline", "smiles": "c1ccc2ncccc2c1", "ring_donors": ["LCB26:PCS2:quinoline"], "ring_class": "DELOCALIZED_OR_MULTIPLY_UNSATURATED"},
+    {"name": "toluene", "smiles": "Cc1ccccc1", "ring_donors": ["LCB26:PCS2:benzene"]},
+    {"name": "ethylbenzene", "smiles": "CCc1ccccc1", "ring_donors": ["LCB26:PCS2:benzene"]},
+    {"name": "anisole", "smiles": "COc1ccccc1", "ring_donors": ["LCB26:PCS2:benzene"]},
+    {"name": "cyclohexanol", "smiles": "OC1CCCCC1", "ring_donors": ["LCB26:PCS2:cyclohexane"], "ring_class": "SATURATED"},
+    {"name": "norbornane", "smiles": "C1CC2CCC1C2", "ring_donors": ["LCB26:PCS2:norbornane"], "ring_class": "SATURATED"},
+    {"name": "decalin_local_type_fallback", "smiles": "C1CCC2CCCCC2C1", "ring_donors": [], "ring_class": "SATURATED", "expected_fallback": "LCB26_LOCAL_PRIMITIVES_WEIGHTED_B"}
+  ]
+}

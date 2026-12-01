@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.calpgm_aggregate_map.v1",
+  "type": "object",
+  "required": ["schema", "source", "itot_basis", "vibrational_options", "entries", "unique_state_count"],
+  "properties": {
+    "schema": {"const": "matrix.lock.calpgm_aggregate_map.v1"},
+    "source": {"type": "string"},
+    "itot_basis": {"type": "boolean"},
+    "vibrational_options": {"type": "array", "items": {"type": "object"}},
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["block", "weight", "wang_symmetry", "vibration", "nn", "offsets_relative_to_F", "N_minus_F", "intermediate_angular_momenta_minus_F"],
+        "properties": {
+          "block": {"type": "integer", "minimum": 1},
+          "weight": {"type": "integer"},
+          "wang_symmetry": {"type": "string", "minLength": 1},
+          "vibration": {"type": "integer", "minimum": 0},
+          "nn": {"type": "integer", "minimum": 0},
+          "offsets_relative_to_F": {"type": "array", "minItems": 1, "items": {"type": "number"}},
+          "N_minus_F": {"type": "number"},
+          "intermediate_angular_momenta_minus_F": {"type": "array", "items": {"type": "number"}},
+          "nuclear_permutation_symmetry": {"type": "integer"},
+          "I_tot": {"type": "number", "minimum": 0}
+        }
+      }
+    },
+    "unique_state_count": {"type": "integer", "minimum": 1}
+  }
+}

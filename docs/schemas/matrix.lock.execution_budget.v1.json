@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "$id": "matrix.lock.execution_budget.v1",
+  "required": [
+    "schema",
+    "workers",
+    "memory_budget_bytes",
+    "waves"
+  ],
+  "properties": {
+    "schema": {
+      "const": "matrix.lock.execution_budget.v1"
+    },
+    "workers": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "memory_budget_bytes": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "waves": {
+      "type": "array"
+    }
+  }
+}

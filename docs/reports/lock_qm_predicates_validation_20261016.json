@@ -1,0 +1,50 @@
+{
+  "schema": "matrix.lock.qm_predicates_validation.v1",
+  "status": "pass",
+  "molecule": "2-methylfuran",
+  "qm_method": "B3LYP/aug-cc-pVTZ",
+  "qm_provenance": {
+    "doi": "10.3390/molecules27113591",
+    "article_pdf_sha256": "cc31d976106c7658a804b4dba077deb0c299a68f8d3f447ead6d0ad49fcb6792",
+    "table": "Table 1 and Table 3"
+  },
+  "experimental_provenance": {
+    "article_doi": "10.3390/molecules27113591",
+    "supplement_url": "https://mdpi-res.com/d_attachment/molecules/molecules-27-03591/article_deploy/molecules-27-03591-s001.zip",
+    "supplement_sha256": "ad2fed30652218eb05cb69259fdfffdc37e834fb0c813ecdcf4ab6b1a14a5e5e",
+    "member": "S3 linelist 2MF.pdf",
+    "member_sha256": "52ae4fb97ee33370bfa2e000583451138983b1f014d6df86708c51f027c6d12d"
+  },
+  "seed_sha256": "3a48359716a6a109f137e02204cd3326236fc12e0096e1c7b0542b403003a095",
+  "observations_sha256": "b18983d96023faefeea4fc49969033e18466c69a39cf1d63a0d7b441c3233617",
+  "fitted_parameter_count": 7,
+  "expanded_predicate_count": 7,
+  "expanded_predicate_paths": [
+    "R.0.0.scale",
+    "R.1.1.scale",
+    "R.2.2.scale",
+    "F.0.0.scale",
+    "rho.0.0.scale",
+    "potential.cos.3",
+    "potential.cos.6"
+  ],
+  "predicate_sources": [
+    "QM Fourier surface",
+    "QM internal-axis analysis",
+    "equilibrium QM inertia tensor",
+    "relaxed QM torsional scan"
+  ],
+  "training_observations": 37,
+  "validation_observations": 16,
+  "deterministic_split": true,
+  "request_qm_seed_sha256": "1b526a62ea254bc5ed44062a61b3bb35435816e5c23bfa4529978d83fb1731ae",
+  "fit_options": {
+    "jacobian_scheme": "analytic",
+    "tracking": "overlap",
+    "loss": "soft_l1",
+    "workers": 4,
+    "jacobian_workers": 4,
+    "block_workers": 1
+  },
+  "scope": "real B3LYP/aug-cc-pVTZ rotational, torsional-metric, rho and Fourier-surface values expanded to exact LOCK paths before fitting the published 2-methylfuran line subset"
+}

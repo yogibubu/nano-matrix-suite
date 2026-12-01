@@ -1,0 +1,295 @@
+{
+  "status": "complete",
+  "scope": "same geometries, fragment references, embedding, cutoffs, and parameter values; compares only CT grouping",
+  "orbital_group_model": "energy-clustered individual localized occupied/virtual blocks",
+  "occupation_block_model": "one complete occupied and virtual subspace block per fragment pair and direction",
+  "not_certified": [
+    "agreement of either CT model with full-molecule GFN2-xTB",
+    "transferability beyond the listed geometries",
+    "performance or scaling"
+  ],
+  "systems": [
+    {
+      "name": "water_dimer",
+      "atoms": 6,
+      "fragments": 2,
+      "orbital_group_channels": 16,
+      "occupation_block_channels": 2,
+      "orbital_group_ct_energy_hartree": -0.0009386685051536946,
+      "occupation_block_ct_energy_hartree": -0.0007887681169542825,
+      "block_minus_orbital_ct_energy_hartree": 0.00014990038819941208,
+      "ct_gradient_delta_max_hartree_per_bohr": 0.002913118517450044,
+      "ct_gradient_delta_rms_hartree_per_bohr": 0.0011458326017955635,
+      "finite_difference_checks": {
+        "orbital_groups": [
+          {
+            "atom_zero_based": 1,
+            "axis": "x",
+            "step_angstrom": 0.0001,
+            "analytic_hartree_per_bohr": -0.0056572179791445866,
+            "finite_difference_hartree_per_bohr": -0.005657207918927492,
+            "absolute_error_hartree_per_bohr": 1.006021709427235e-08
+          },
+          {
+            "atom_zero_based": 0,
+            "axis": "y",
+            "step_angstrom": 0.0001,
+            "analytic_hartree_per_bohr": 0.00012554335061928996,
+            "finite_difference_hartree_per_bohr": 0.00012555136309066434,
+            "absolute_error_hartree_per_bohr": 8.012471374373945e-09
+          },
+          {
+            "atom_zero_based": 2,
+            "axis": "y",
+            "step_angstrom": 0.0001,
+            "analytic_hartree_per_bohr": -3.1599357625947384e-05,
+            "finite_difference_hartree_per_bohr": -3.1610456155600106e-05,
+            "absolute_error_hartree_per_bohr": 1.1098529652722581e-08
+          }
+        ],
+        "occupation_blocks": [
+          {
+            "atom_zero_based": 1,
+            "axis": "x",
+            "step_angstrom": 0.0001,
+            "analytic_hartree_per_bohr": -0.003002518520284957,
+            "finite_difference_hartree_per_bohr": -0.003002509619759901,
+            "absolute_error_hartree_per_bohr": 8.900525056126235e-09
+          },
+          {
+            "atom_zero_based": 0,
+            "axis": "y",
+            "step_angstrom": 0.0001,
+            "analytic_hartree_per_bohr": 0.0020846316242087272,
+            "finite_difference_hartree_per_bohr": 0.0020846387422859985,
+            "absolute_error_hartree_per_bohr": 7.118077271269646e-09
+          },
+          {
+            "atom_zero_based": 2,
+            "axis": "y",
+            "step_angstrom": 0.0001,
+            "analytic_hartree_per_bohr": -0.001991850841636368,
+            "finite_difference_hartree_per_bohr": -0.001991860480446634,
+            "absolute_error_hartree_per_bohr": 9.638810266002912e-09
+          }
+        ]
+      }
+    },
+    {
+      "name": "ammonia_water",
+      "atoms": 7,
+      "fragments": 2,
+      "orbital_group_channels": 14,
+      "occupation_block_channels": 2,
+      "orbital_group_ct_energy_hartree": -0.0003137538424637803,
+      "occupation_block_ct_energy_hartree": -0.0002517671436900701,
+      "block_minus_orbital_ct_energy_hartree": 6.198669877371021e-05,
+      "ct_gradient_delta_max_hartree_per_bohr": 0.0018652421050142478,
+      "ct_gradient_delta_rms_hartree_per_bohr": 0.0005790423382623615,
+      "finite_difference_checks": {
+        "orbital_groups": [
+          {
+            "atom_zero_based": 1,
+            "axis": "x",
+            "step_angstrom": 0.0001,
+            "analytic_hartree_per_bohr": -0.0024284091260460645,
+            "finite_difference_hartree_per_bohr": -0.002428409216866604,
+            "absolute_error_hartree_per_bohr": 9.082053945702606e-11
+          },
+          {
+            "atom_zero_based": 2,
+            "axis": "y",
+            "step_angstrom": 0.0001,
+            "analytic_hartree_per_bohr": -1.1717065412247098e-05,
+            "finite_difference_hartree_per_bohr": -1.1717010785541996e-05,
+            "absolute_error_hartree_per_bohr": 5.462670510130352e-11
+          },
+          {
+            "atom_zero_based": 0,
+            "axis": "z",
+            "step_angstrom": 0.0001,
+            "analytic_hartree_per_bohr": 5.657620013522472e-05,
+            "finite_difference_hartree_per_bohr": 5.657608822597936e-05,
+            "absolute_error_hartree_per_bohr": 1.1190924535930133e-10
+          }
+        ],
+        "occupation_blocks": [
+          {
+            "atom_zero_based": 1,
+            "axis": "x",
+            "step_angstrom": 0.0001,
+            "analytic_hartree_per_bohr": -0.0008940796624192777,
+            "finite_difference_hartree_per_bohr": -0.000894079589495559,
+            "absolute_error_hartree_per_bohr": 7.292371871289727e-11
+          },
+          {
+            "atom_zero_based": 2,
+            "axis": "y",
+            "step_angstrom": 0.0001,
+            "analytic_hartree_per_bohr": -0.0005726052894661645,
+            "finite_difference_hartree_per_bohr": -0.000572605218782272,
+            "absolute_error_hartree_per_bohr": 7.068389244139356e-11
+          },
+          {
+            "atom_zero_based": 0,
+            "axis": "z",
+            "step_angstrom": 0.0001,
+            "analytic_hartree_per_bohr": 0.0005499029106864267,
+            "finite_difference_hartree_per_bohr": 0.0005499028407439203,
+            "absolute_error_hartree_per_bohr": 6.994250632223059e-11
+          }
+        ]
+      }
+    },
+    {
+      "name": "ethane_oracle_cut",
+      "atoms": 8,
+      "fragments": 2,
+      "orbital_group_channels": 8,
+      "occupation_block_channels": 2,
+      "orbital_group_ct_energy_hartree": -0.019541495958148938,
+      "occupation_block_ct_energy_hartree": -0.01793436206883952,
+      "block_minus_orbital_ct_energy_hartree": 0.001607133889309418,
+      "ct_gradient_delta_max_hartree_per_bohr": 0.009052063045306237,
+      "ct_gradient_delta_rms_hartree_per_bohr": 0.005237198072340239,
+      "finite_difference_checks": {
+        "orbital_groups": [
+          {
+            "atom_zero_based": 0,
+            "axis": "y",
+            "step_angstrom": 0.0001,
+            "analytic_hartree_per_bohr": 1.1765854312619731e-07,
+            "finite_difference_hartree_per_bohr": 0.00039262160105407875,
+            "absolute_error_hartree_per_bohr": 0.0003925039425109526
+          },
+          {
+            "atom_zero_based": 2,
+            "axis": "y",
+            "step_angstrom": 0.0001,
+            "analytic_hartree_per_bohr": -0.006627040243583251,
+            "finite_difference_hartree_per_bohr": -0.006794607845483033,
+            "absolute_error_hartree_per_bohr": 0.00016756760189978216
+          }
+        ],
+        "occupation_blocks": [
+          {
+            "atom_zero_based": 0,
+            "axis": "y",
+            "step_angstrom": 0.0001,
+            "analytic_hartree_per_bohr": -6.046248237620049e-17,
+            "finite_difference_hartree_per_bohr": 5.250180884343188e-10,
+            "absolute_error_hartree_per_bohr": 5.250181488968013e-10
+          },
+          {
+            "atom_zero_based": 2,
+            "axis": "y",
+            "step_angstrom": 0.0001,
+            "analytic_hartree_per_bohr": -0.01420686207788119,
+            "finite_difference_hartree_per_bohr": -0.014206861757987846,
+            "absolute_error_hartree_per_bohr": 3.198933444525931e-10
+          }
+        ]
+      }
+    },
+    {
+      "name": "ethane_asymmetric_oracle_cut",
+      "atoms": 8,
+      "fragments": 2,
+      "orbital_group_channels": 28,
+      "occupation_block_channels": 2,
+      "orbital_group_ct_energy_hartree": -0.019892142653231124,
+      "occupation_block_ct_energy_hartree": -0.019795845985204646,
+      "block_minus_orbital_ct_energy_hartree": 9.629666802647707e-05,
+      "ct_gradient_delta_max_hartree_per_bohr": 0.009637920741237281,
+      "ct_gradient_delta_rms_hartree_per_bohr": 0.0051820520937116464,
+      "finite_difference_checks": {
+        "orbital_groups": [
+          {
+            "atom_zero_based": 5,
+            "axis": "y",
+            "step_angstrom": 0.0001,
+            "analytic_hartree_per_bohr": -0.008335191315158655,
+            "finite_difference_hartree_per_bohr": -0.00833520893509514,
+            "absolute_error_hartree_per_bohr": 1.7619936485552268e-08
+          },
+          {
+            "atom_zero_based": 3,
+            "axis": "z",
+            "step_angstrom": 0.0001,
+            "analytic_hartree_per_bohr": -0.004192135467533719,
+            "finite_difference_hartree_per_bohr": -0.004192141618427583,
+            "absolute_error_hartree_per_bohr": 6.150893864555196e-09
+          },
+          {
+            "atom_zero_based": 2,
+            "axis": "y",
+            "step_angstrom": 0.0001,
+            "analytic_hartree_per_bohr": -0.007250418833900491,
+            "finite_difference_hartree_per_bohr": -0.00725041213765104,
+            "absolute_error_hartree_per_bohr": 6.6962494507660786e-09
+          }
+        ],
+        "occupation_blocks": [
+          {
+            "atom_zero_based": 5,
+            "axis": "y",
+            "step_angstrom": 0.0001,
+            "analytic_hartree_per_bohr": -0.015325594327346008,
+            "finite_difference_hartree_per_bohr": -0.015325608113747637,
+            "absolute_error_hartree_per_bohr": 1.3786401629675704e-08
+          },
+          {
+            "atom_zero_based": 3,
+            "axis": "z",
+            "step_angstrom": 0.0001,
+            "analytic_hartree_per_bohr": -0.013830056208770999,
+            "finite_difference_hartree_per_bohr": -0.01383006219834252,
+            "absolute_error_hartree_per_bohr": 5.989571521050618e-09
+          },
+          {
+            "atom_zero_based": 2,
+            "axis": "y",
+            "step_angstrom": 0.0001,
+            "analytic_hartree_per_bohr": -0.013444885333218881,
+            "finite_difference_hartree_per_bohr": -0.013444883973660405,
+            "absolute_error_hartree_per_bohr": 1.3595584762160495e-09
+          }
+        ]
+      }
+    },
+    {
+      "name": "glycine12_embedded",
+      "atoms": 87,
+      "fragments": 7,
+      "orbital_group_channels": 5400,
+      "occupation_block_channels": 22,
+      "orbital_group_ct_energy_hartree": -0.07771959872933984,
+      "occupation_block_ct_energy_hartree": -0.03325351926690065,
+      "block_minus_orbital_ct_energy_hartree": 0.04446607946243919,
+      "ct_gradient_delta_max_hartree_per_bohr": 0.009641648059267368,
+      "ct_gradient_delta_rms_hartree_per_bohr": 0.0020236020952837104,
+      "finite_difference_checks": {
+        "orbital_groups": [
+          {
+            "atom_zero_based": 14,
+            "axis": "x",
+            "step_angstrom": 0.0001,
+            "analytic_hartree_per_bohr": 0.012353901892686918,
+            "finite_difference_hartree_per_bohr": 0.012354056017132825,
+            "absolute_error_hartree_per_bohr": 1.5412444590717778e-07
+          }
+        ],
+        "occupation_blocks": [
+          {
+            "atom_zero_based": 14,
+            "axis": "x",
+            "step_angstrom": 0.0001,
+            "analytic_hartree_per_bohr": 0.009229369698604195,
+            "finite_difference_hartree_per_bohr": 0.009229431139650484,
+            "absolute_error_hartree_per_bohr": 6.14410462888848e-08
+          }
+        ]
+      }
+    }
+  ]
+}

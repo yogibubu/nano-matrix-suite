@@ -1,0 +1,31 @@
+{
+  "$id": "matrix.lock.model_selection.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": true,
+  "properties": {
+    "candidates": {
+      "minItems": 1,
+      "type": "array"
+    },
+    "reason": {
+      "type": "string"
+    },
+    "schema": {
+      "const": "matrix.lock.model_selection.v1"
+    },
+    "selected": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "selected",
+    "reason",
+    "candidates"
+  ],
+  "title": "matrix.lock.model_selection.v1",
+  "type": "object"
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.smith.curvilinear_tunneling_manifold.v1",
+  "title": "SMITH multidimensional curvilinear tunneling manifold",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema", "labels", "coordinates", "coordinate_kind", "periodic",
+    "geometries_angstrom", "energies_hartree", "atom_masses_amu",
+    "kinetic_metric", "center_indices", "metadata"
+  ],
+  "properties": {
+    "schema": {"const": "matrix.smith.curvilinear_tunneling_manifold.v1"},
+    "labels": {"type": "array", "minItems": 2, "maxItems": 4, "items": {"type": "string"}, "uniqueItems": true},
+    "coordinates": {"type": "array", "minItems": 2, "maxItems": 4, "items": {"type": "array", "minItems": 3, "items": {"type": "number"}}},
+    "coordinate_kind": {"const": "curvilinear_mass_manifold"},
+    "periodic": {"const": false},
+    "geometries_angstrom": {"type": "array"},
+    "energies_hartree": {"type": "array"},
+    "atom_masses_amu": {"type": "array", "minItems": 2, "items": {"type": "number", "exclusiveMinimum": 0}},
+    "kinetic_metric": {"type": "array"},
+    "center_indices": {"type": "array", "minItems": 2, "maxItems": 4, "items": {"type": "integer", "minimum": 0}},
+    "metadata": {"type": ["object", "null"]}
+  }
+}

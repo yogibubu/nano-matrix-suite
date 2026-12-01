@@ -1,0 +1,58 @@
+{
+  "schema": "matrix.architect.h2o2_even_torsion_fourier.v1",
+  "electronic_level": "G16.C02 B3LYP/6-31G(d), rigid torsion at fixed other internals",
+  "fit_angles_degree": [
+    0,
+    60,
+    120,
+    180
+  ],
+  "minimum_angle_degree": 117.24831425814011,
+  "harmonic_order": 6,
+  "curvature_angle_degree": 119.99999999999999,
+  "curvature_note": "The saved analytic Hessian is at 120 degrees, not at the exact reference minimum.",
+  "fit_coefficients_hartree": {
+    "harmonics": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "constant_hartree": -0.00421496570571119,
+    "cosine_coefficients_hartree": [
+      0.0008341658318976938,
+      0.0029738438960839417,
+      0.0003247446685265716,
+      5.003874091567388e-05,
+      2.0227375082975958e-05,
+      1.1945193204333007e-05
+    ],
+    "sine_coefficients_hartree": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "coordinate_scale_dq_dphi": 1.0,
+    "coordinate_period": 6.283185307179586,
+    "rmse_hartree": 3.051054129237425e-08,
+    "maximum_residual_hartree": 4.824364556368227e-08,
+    "local_gradient": 0.0,
+    "local_quadratic": -0.017388574620053776,
+    "local_cubic": -0.0,
+    "local_quartic": 0.11565298381398113
+  },
+  "raw_qm_fifth_harmonic_held_out_energy_max_cm_1": 2.43045199969721,
+  "raw_qm_fifth_harmonic_held_out_energy_rmse_cm_1": 1.217840541608084,
+  "nonbonded_model": "frozen CM5 Gaussian electrostatics plus damped UFF Exp-PE",
+  "symmetry_reflection_max_cm_1": 1.3099472820300662e-07,
+  "held_out_count": 20,
+  "held_out_energy_max_cm_1": 1.983147903952969,
+  "held_out_energy_rmse_cm_1": 0.9548435750403425,
+  "held_out_phase_gradient_max_hartree_per_radian": 2.7656539377315416e-05,
+  "interpretation": "Existing 24-point G16 scan validates a five-point symmetric Fourier fit to the residual QM minus frozen electrostatic and van der Waals surface. The sixth harmonic is constrained by the saved analytic curvature at 120 degrees; an exact-minimum curvature is needed for the production fit. Other ZAFF internal coordinates remain fixed in this rigid-torsion check."
+}

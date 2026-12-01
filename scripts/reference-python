@@ -1,0 +1,13 @@
+#!/bin/sh
+# Run against this checkout; never import MATRIX code from another checkout.
+set -eu
+reference_root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+reference_sources=$(find "$reference_root/packages" -mindepth 2 -maxdepth 2 -type d -name src -print | sort | paste -sd: -)
+export PYTHONPATH="$reference_sources:$reference_root"
+reference_python="$reference_root/.venv/bin/python"
+if [ -d "$reference_root/.venv" ]; then
+    reference_venv=$(CDPATH= cd -P -- "$reference_root/.venv" && pwd)
+    reference_python="$reference_venv/bin/python"
+fi
+if [ ! -x "$reference_python" ]; then reference_python=python3; fi
+exec "${MATRIX_REFERENCE_PYTHON:-$reference_python}" "$@"

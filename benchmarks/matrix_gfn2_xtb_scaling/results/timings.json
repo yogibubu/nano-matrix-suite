@@ -1,0 +1,198 @@
+{
+  "protocol": "energy+analytic gradient; one thread; warm libraries; median wall time",
+  "matrix_scope": "resident evaluation, constructor excluded, fresh density per sample",
+  "matrix_cold_scope": "first resident evaluation for each fresh calculator after module import; constructor excluded",
+  "xtb_scope": "native xtb executable end-to-end invocation",
+  "repeats": 3,
+  "host": "laptop.example.invalid",
+  "xtb_executable": "/opt/miniconda3/envs/xtb/bin/xtb",
+  "xtb_version_banner": "-----------------------------------------------------------      \n     |                   =====================                   |     \n     |                           x T B                           |     \n     |                   =====================                   |     \n     |                         S. Grimme                         |     \n     |          Mulliken Center for Theoretical Chemistry        |     \n     |                    University of Bonn                     |     \n      -----------------------------------------------------------      \n\n   * xtb version 6.7.1 (edcfbbe) compiled by 'runner@sat12-gn217-0cbadaec-b866-44ae-a866-732403219ae3-6E01A8DFFD18.local' on 2026-06-10",
+  "records": [
+    {
+      "system": "methane",
+      "xyz": "benchmarks/matrix_gfn2_xtb_scaling/geometries/c1.xyz",
+      "atoms": 5,
+      "orbitals": 8,
+      "matrix_seconds": [
+        0.005031458,
+        0.004707083,
+        0.0044935
+      ],
+      "matrix_cold_seconds": 0.006707500000000001,
+      "xtb_seconds": [
+        0.013028125000000002,
+        0.012849583000000001,
+        0.012022000000000001
+      ],
+      "matrix_iterations": [
+        14,
+        14,
+        14
+      ],
+      "matrix_median_seconds": 0.004707083,
+      "xtb_median_seconds": 0.012849583000000001
+    },
+    {
+      "system": "ethane",
+      "xyz": "benchmarks/matrix_gfn2_xtb_scaling/geometries/c2.xyz",
+      "atoms": 8,
+      "orbitals": 14,
+      "matrix_seconds": [
+        0.004070875,
+        0.003999,
+        0.0040566660000000004
+      ],
+      "matrix_cold_seconds": 0.005181334,
+      "xtb_seconds": [
+        0.012644083,
+        0.012324833,
+        0.011875042
+      ],
+      "matrix_iterations": [
+        9,
+        9,
+        9
+      ],
+      "matrix_median_seconds": 0.0040566660000000004,
+      "xtb_median_seconds": 0.012324833
+    },
+    {
+      "system": "n-butane",
+      "xyz": "benchmarks/matrix_gfn2_xtb_scaling/geometries/c4.xyz",
+      "atoms": 14,
+      "orbitals": 26,
+      "matrix_seconds": [
+        0.005536542,
+        0.005458458,
+        0.005399
+      ],
+      "matrix_cold_seconds": 0.008210959,
+      "xtb_seconds": [
+        0.013358042,
+        0.014069125,
+        0.013949583000000002
+      ],
+      "matrix_iterations": [
+        9,
+        9,
+        9
+      ],
+      "matrix_median_seconds": 0.005458458,
+      "xtb_median_seconds": 0.013949583000000002
+    },
+    {
+      "system": "n-hexane",
+      "xyz": "benchmarks/matrix_gfn2_xtb_scaling/geometries/c6.xyz",
+      "atoms": 20,
+      "orbitals": 38,
+      "matrix_seconds": [
+        0.007901917000000001,
+        0.007863292000000001,
+        0.007982625
+      ],
+      "matrix_cold_seconds": 0.012422625000000001,
+      "xtb_seconds": [
+        0.016276291000000002,
+        0.015957917000000002,
+        0.016259208
+      ],
+      "matrix_iterations": [
+        10,
+        10,
+        10
+      ],
+      "matrix_median_seconds": 0.007901917000000001,
+      "xtb_median_seconds": 0.016259208
+    },
+    {
+      "system": "n-octane",
+      "xyz": "benchmarks/matrix_gfn2_xtb_scaling/geometries/c8.xyz",
+      "atoms": 26,
+      "orbitals": 50,
+      "matrix_seconds": [
+        0.011003667,
+        0.011065709,
+        0.011019875
+      ],
+      "matrix_cold_seconds": 0.017820333,
+      "xtb_seconds": [
+        0.018853625000000002,
+        0.01940625,
+        0.019388834
+      ],
+      "matrix_iterations": [
+        10,
+        10,
+        10
+      ],
+      "matrix_median_seconds": 0.011019875,
+      "xtb_median_seconds": 0.019388834
+    },
+    {
+      "system": "n-decane",
+      "xyz": "benchmarks/matrix_gfn2_xtb_scaling/geometries/c10.xyz",
+      "atoms": 32,
+      "orbitals": 62,
+      "matrix_seconds": [
+        0.014956375000000001,
+        0.014637167000000001,
+        0.014862375
+      ],
+      "matrix_cold_seconds": 0.024535500000000002,
+      "xtb_seconds": [
+        0.023377208,
+        0.023380417,
+        0.022949834000000002
+      ],
+      "matrix_iterations": [
+        10,
+        10,
+        10
+      ],
+      "matrix_median_seconds": 0.014862375,
+      "xtb_median_seconds": 0.023377208
+    },
+    {
+      "system": "n-dodecane",
+      "xyz": "benchmarks/matrix_gfn2_xtb_scaling/geometries/c12.xyz",
+      "atoms": 38,
+      "orbitals": 74,
+      "matrix_seconds": [
+        0.020092542,
+        0.019223209,
+        0.019074625
+      ],
+      "matrix_cold_seconds": 0.032055167,
+      "xtb_seconds": [
+        0.026568583000000003,
+        0.026628792000000002,
+        0.026281917000000002
+      ],
+      "matrix_iterations": [
+        10,
+        10,
+        10
+      ],
+      "matrix_median_seconds": 0.019223209,
+      "xtb_median_seconds": 0.026568583000000003
+    }
+  ],
+  "thread_scaling": [
+    {
+      "threads": 1,
+      "matrix_seconds": 0.020692958
+    },
+    {
+      "threads": 2,
+      "matrix_seconds": 0.015596375
+    },
+    {
+      "threads": 4,
+      "matrix_seconds": 0.016297864750000002
+    },
+    {
+      "threads": 8,
+      "matrix_seconds": 0.0171433855
+    }
+  ]
+}

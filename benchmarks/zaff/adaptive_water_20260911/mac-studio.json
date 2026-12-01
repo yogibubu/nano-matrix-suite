@@ -1,0 +1,703 @@
+{
+  "host": "mac-studio.example.invalid",
+  "python": "3.12.13",
+  "code_commit": "c91a7ced595d99ac30899ac81b29bff19fe52fcd",
+  "driver_sha256": "aa9be3407cb65796eb4bc96d401b11ebbb9a46e4aa1593de0216adfe2dc75efd",
+  "input_sha256": "70d4f119457364bf8204a733f69c74f8dcf3d76b66eb7a19636dbc3d966867fa",
+  "threadpools": [],
+  "convergence": {
+    "gradient_l2_hartree_per_bohr": 0.001,
+    "energy_change_hartree": 5e-06,
+    "profile": "geometry_seed",
+    "max_steps": 120
+  },
+  "runs": [
+    {
+      "case": "mild",
+      "method": "GFN-FF/SYCART",
+      "converged": true,
+      "iterations": 6,
+      "evaluations": 8,
+      "setup_seconds": 0.01621362497098744,
+      "optimization_seconds": 0.005374209024012089,
+      "evaluation_seconds": 0.0023165405727922916,
+      "initial_energy": -0.31679789774490025,
+      "initial_gradient_norm": 0.13056205030007031,
+      "final_energy": -0.32765608217044706,
+      "final_gradient_norm": 0.00018471142045946228,
+      "final_xyz_angstrom": [
+        [
+          0.07059103428478174,
+          0.0030555280619400313,
+          -6.9511942616240605e-19
+        ],
+        [
+          1.0402481249460347,
+          -0.045966381685336996,
+          1.5422495884489052e-18
+        ],
+        [
+          -0.15170208618386535,
+          0.948021162230227,
+          3.315184229735985e-18
+        ]
+      ],
+      "parity": null,
+      "history": [
+        {
+          "iteration": 1,
+          "energy": -0.3248296990428867,
+          "delta_energy": -0.008031801297986474,
+          "gradient_cartesian_l2": 0.05185871142457892,
+          "evaluations": 3
+        },
+        {
+          "iteration": 2,
+          "energy": -0.32525000580686425,
+          "delta_energy": -0.0004203067639775293,
+          "gradient_cartesian_l2": 0.049330556583205364,
+          "evaluations": 4
+        },
+        {
+          "iteration": 3,
+          "energy": -0.32720783437495393,
+          "delta_energy": -0.001957828568089681,
+          "gradient_cartesian_l2": 0.01244753034953493,
+          "evaluations": 5
+        },
+        {
+          "iteration": 4,
+          "energy": -0.32759579639707676,
+          "delta_energy": -0.00038796202212282305,
+          "gradient_cartesian_l2": 0.006184339841551545,
+          "evaluations": 6
+        },
+        {
+          "iteration": 5,
+          "energy": -0.327655188486684,
+          "delta_energy": -5.93920896072575e-05,
+          "gradient_cartesian_l2": 0.0012639936273334327,
+          "evaluations": 7
+        },
+        {
+          "iteration": 6,
+          "energy": -0.32765608217044706,
+          "delta_energy": -8.936837630479921e-07,
+          "gradient_cartesian_l2": 0.00018471142045946228,
+          "evaluations": 8
+        }
+      ]
+    },
+    {
+      "case": "mild",
+      "method": "ZAFF/SYCART-reference",
+      "converged": true,
+      "iterations": 5,
+      "evaluations": 6,
+      "setup_seconds": 0.021337958984076977,
+      "optimization_seconds": 0.0059209580067545176,
+      "evaluation_seconds": 0.0034937497694045305,
+      "initial_energy": -0.22623412962002554,
+      "initial_gradient_norm": 0.14958728208654948,
+      "final_energy": -0.24754539046173468,
+      "final_gradient_norm": 3.034733158502613e-06,
+      "final_xyz_angstrom": [
+        [
+          0.10511253502621891,
+          0.04264900760282251,
+          2.1441806173341018e-18
+        ],
+        [
+          1.035420934442793,
+          -0.07264270559079429,
+          9.973086980469322e-19
+        ],
+        [
+          -0.18139639642206107,
+          0.9351040065948012,
+          4.446722098286258e-18
+        ]
+      ],
+      "parity": {
+        "energy_error": 2.7755575615628914e-17,
+        "gradient_error": 2.42861286636753e-16,
+        "hvp_error": 1.3019613165354826e-11
+      },
+      "history": [
+        {
+          "iteration": 1,
+          "energy": -0.24436356289713596,
+          "delta_energy": -0.01812943327711042,
+          "gradient_cartesian_l2": 0.07267142636661852,
+          "evaluations": 2
+        },
+        {
+          "iteration": 2,
+          "energy": -0.24705272846251253,
+          "delta_energy": -0.0026891655653765723,
+          "gradient_cartesian_l2": 0.034820758724255954,
+          "evaluations": 3
+        },
+        {
+          "iteration": 3,
+          "energy": -0.24753380889792012,
+          "delta_energy": -0.0004810804354075937,
+          "gradient_cartesian_l2": 0.004987632339707999,
+          "evaluations": 4
+        },
+        {
+          "iteration": 4,
+          "energy": -0.24754535163623562,
+          "delta_energy": -1.1542738315495349e-05,
+          "gradient_cartesian_l2": 0.00029115843426982753,
+          "evaluations": 5
+        },
+        {
+          "iteration": 5,
+          "energy": -0.24754539046173468,
+          "delta_energy": -3.882549906575328e-08,
+          "gradient_cartesian_l2": 3.034733158502613e-06,
+          "evaluations": 6
+        }
+      ]
+    },
+    {
+      "case": "mild",
+      "method": "ZAFF/SONIC",
+      "converged": true,
+      "iterations": 4,
+      "evaluations": 5,
+      "setup_seconds": 0.03789041703566909,
+      "optimization_seconds": 0.01768058305606246,
+      "evaluation_seconds": 0.01682883407920599,
+      "initial_energy": -0.22623412962002554,
+      "initial_gradient_norm": 0.14958728208654942,
+      "final_energy": -0.24754537514086047,
+      "final_gradient_norm": 0.0001867493220920018,
+      "final_xyz_angstrom": [
+        [
+          0.10504345300238493,
+          0.04263813649858636,
+          1.7063925317441677e-18
+        ],
+        [
+          1.0354747789850764,
+          -0.07262978931993276,
+          1.7063925317441667e-18
+        ],
+        [
+          -0.18138115894051096,
+          0.9351019614281757,
+          1.706392531744165e-18
+        ]
+      ],
+      "parity": {
+        "energy_error": 2.7755575615628914e-17,
+        "gradient_error": 2.42861286636753e-16,
+        "hvp_error": 1.3019613165354826e-11
+      },
+      "history": [
+        {
+          "iteration": 1,
+          "energy": -0.2450326791965043,
+          "delta_energy": -0.01879854957647875,
+          "gradient_cartesian_l2": 0.06612883012965877,
+          "evaluations": 2
+        },
+        {
+          "iteration": 2,
+          "energy": -0.24736130523827132,
+          "delta_energy": -0.0023286260417670346,
+          "gradient_cartesian_l2": 0.013540928902776233,
+          "evaluations": 3
+        },
+        {
+          "iteration": 3,
+          "energy": -0.2475411351537323,
+          "delta_energy": -0.00017982991546097726,
+          "gradient_cartesian_l2": 0.0030922857758048407,
+          "evaluations": 4
+        },
+        {
+          "iteration": 4,
+          "energy": -0.24754537514086047,
+          "delta_energy": -4.239987128173972e-06,
+          "gradient_cartesian_l2": 0.0001867493220920018,
+          "evaluations": 5
+        }
+      ]
+    },
+    {
+      "case": "stretched",
+      "method": "GFN-FF/SYCART",
+      "converged": true,
+      "iterations": 6,
+      "evaluations": 7,
+      "setup_seconds": 0.0037518751341849566,
+      "optimization_seconds": 0.004796624882146716,
+      "evaluation_seconds": 0.0018801677506417036,
+      "initial_energy": -0.2922192153780241,
+      "initial_gradient_norm": 0.19071901592785295,
+      "final_energy": -0.32765610178607696,
+      "final_gradient_norm": 1.0490546526398422e-05,
+      "final_xyz_angstrom": [
+        [
+          0.0181676537653612,
+          -0.0010355868330681705,
+          9.310571026629953e-17
+        ],
+        [
+          0.9847554610437426,
+          0.08878304246773146,
+          -5.839506347648685e-17
+        ],
+        [
+          -0.33662635929774215,
+          0.9025574505547868,
+          -3.471064678981312e-17
+        ]
+      ],
+      "parity": null,
+      "history": [
+        {
+          "iteration": 1,
+          "energy": -0.3232471828336723,
+          "delta_energy": -0.03102796745564823,
+          "gradient_cartesian_l2": 0.050806093713334076,
+          "evaluations": 2
+        },
+        {
+          "iteration": 2,
+          "energy": -0.32648495433023234,
+          "delta_energy": -0.0032377714965600157,
+          "gradient_cartesian_l2": 0.035792511094582334,
+          "evaluations": 3
+        },
+        {
+          "iteration": 3,
+          "energy": -0.3270604423408775,
+          "delta_energy": -0.0005754880106451643,
+          "gradient_cartesian_l2": 0.030118228290485452,
+          "evaluations": 4
+        },
+        {
+          "iteration": 4,
+          "energy": -0.32759770515780406,
+          "delta_energy": -0.0005372628169265647,
+          "gradient_cartesian_l2": 0.005772292748999844,
+          "evaluations": 5
+        },
+        {
+          "iteration": 5,
+          "energy": -0.3276559703725805,
+          "delta_energy": -5.826521477642066e-05,
+          "gradient_cartesian_l2": 0.0004309726650241612,
+          "evaluations": 6
+        },
+        {
+          "iteration": 6,
+          "energy": -0.32765610178607696,
+          "delta_energy": -1.3141349647360911e-07,
+          "gradient_cartesian_l2": 1.0490546526398422e-05,
+          "evaluations": 7
+        }
+      ]
+    },
+    {
+      "case": "stretched",
+      "method": "ZAFF/SYCART-reference",
+      "converged": true,
+      "iterations": 5,
+      "evaluations": 6,
+      "setup_seconds": 0.019950916059315205,
+      "optimization_seconds": 0.0059019578620791435,
+      "evaluation_seconds": 0.003473082324489951,
+      "initial_energy": -0.19968531589363067,
+      "initial_gradient_norm": 0.1957720706669006,
+      "final_energy": -0.24754517277929242,
+      "final_gradient_norm": 0.0003110691714326494,
+      "final_xyz_angstrom": [
+        [
+          0.045720359987393294,
+          0.043237480287024004,
+          9.656633216819761e-17
+        ],
+        [
+          0.9829041484443295,
+          0.060084384038050484,
+          -6.056553438585912e-17
+        ],
+        [
+          -0.36232775292036173,
+          0.8869830418643762,
+          -3.600079778233868e-17
+        ]
+      ],
+      "parity": {
+        "energy_error": 0.0,
+        "gradient_error": 5.551115123125783e-17,
+        "hvp_error": 1.6463871932437257e-11
+      },
+      "history": [
+        {
+          "iteration": 1,
+          "energy": -0.2398143918219209,
+          "delta_energy": -0.040129075928290237,
+          "gradient_cartesian_l2": 0.09756920391545419,
+          "evaluations": 2
+        },
+        {
+          "iteration": 2,
+          "energy": -0.2448445960272344,
+          "delta_energy": -0.005030204205313499,
+          "gradient_cartesian_l2": 0.07348389787253355,
+          "evaluations": 3
+        },
+        {
+          "iteration": 3,
+          "energy": -0.24742170071047623,
+          "delta_energy": -0.002577104683241821,
+          "gradient_cartesian_l2": 0.015093803504793972,
+          "evaluations": 4
+        },
+        {
+          "iteration": 4,
+          "energy": -0.24754354649971078,
+          "delta_energy": -0.00012184578923454814,
+          "gradient_cartesian_l2": 0.0013710055817646324,
+          "evaluations": 5
+        },
+        {
+          "iteration": 5,
+          "energy": -0.24754517277929242,
+          "delta_energy": -1.6262795816401887e-06,
+          "gradient_cartesian_l2": 0.0003110691714326494,
+          "evaluations": 6
+        }
+      ]
+    },
+    {
+      "case": "stretched",
+      "method": "ZAFF/SONIC",
+      "converged": true,
+      "iterations": 5,
+      "evaluations": 6,
+      "setup_seconds": 0.019718166906386614,
+      "optimization_seconds": 0.02342225005850196,
+      "evaluation_seconds": 0.022347083780914545,
+      "initial_energy": -0.19968531589363064,
+      "initial_gradient_norm": 0.19577207066690064,
+      "final_energy": -0.24754538482358893,
+      "final_gradient_norm": 9.572096343010482e-05,
+      "final_xyz_angstrom": [
+        [
+          0.04586771413913107,
+          0.043492156063406714,
+          4.789597766616729e-19
+        ],
+        [
+          0.9831963150496368,
+          0.05974219738210643,
+          4.789597766616728e-19
+        ],
+        [
+          -0.36276727367740685,
+          0.8870705527439375,
+          4.789597766616728e-19
+        ]
+      ],
+      "parity": {
+        "energy_error": 0.0,
+        "gradient_error": 5.551115123125783e-17,
+        "hvp_error": 1.6463871932437257e-11
+      },
+      "history": [
+        {
+          "iteration": 1,
+          "energy": -0.2371377823472291,
+          "delta_energy": -0.037452466453598454,
+          "gradient_cartesian_l2": 0.11129614981886377,
+          "evaluations": 2
+        },
+        {
+          "iteration": 2,
+          "energy": -0.2474471533575579,
+          "delta_energy": -0.010309371010328805,
+          "gradient_cartesian_l2": 0.015149457559426,
+          "evaluations": 3
+        },
+        {
+          "iteration": 3,
+          "energy": -0.24753051316171432,
+          "delta_energy": -8.33598041564132e-05,
+          "gradient_cartesian_l2": 0.006153542604142057,
+          "evaluations": 4
+        },
+        {
+          "iteration": 4,
+          "energy": -0.24754487363967745,
+          "delta_energy": -1.4360477963132334e-05,
+          "gradient_cartesian_l2": 0.0010608567606065875,
+          "evaluations": 5
+        },
+        {
+          "iteration": 5,
+          "energy": -0.24754538482358893,
+          "delta_energy": -5.111839114779748e-07,
+          "gradient_cartesian_l2": 9.572096343010482e-05,
+          "evaluations": 6
+        }
+      ]
+    },
+    {
+      "case": "asymmetric",
+      "method": "GFN-FF/SYCART",
+      "converged": true,
+      "iterations": 7,
+      "evaluations": 8,
+      "setup_seconds": 0.0035972080659121275,
+      "optimization_seconds": 0.005485041067004204,
+      "evaluation_seconds": 0.0020577898249030113,
+      "initial_energy": -0.2631015719592913,
+      "initial_gradient_norm": 0.3932445666285028,
+      "final_energy": -0.3276560676411426,
+      "final_gradient_norm": 0.0002250727841490758,
+      "final_xyz_angstrom": [
+        [
+          -0.03401452437417521,
+          0.1565178170804289,
+          4.786704575973646e-18
+        ],
+        [
+          0.9058086825591131,
+          -0.08594489305035628,
+          -1.647672925723473e-17
+        ],
+        [
+          -0.06206119556960227,
+          1.1267312827117884,
+          -4.403529403536028e-18
+        ]
+      ],
+      "parity": null,
+      "history": [
+        {
+          "iteration": 1,
+          "energy": -0.30512710306457735,
+          "delta_energy": -0.04202553110528606,
+          "gradient_cartesian_l2": 0.16562951454163594,
+          "evaluations": 2
+        },
+        {
+          "iteration": 2,
+          "energy": -0.31994725389428386,
+          "delta_energy": -0.014820150829706502,
+          "gradient_cartesian_l2": 0.07056214955410378,
+          "evaluations": 3
+        },
+        {
+          "iteration": 3,
+          "energy": -0.32392730197224195,
+          "delta_energy": -0.003980048077958098,
+          "gradient_cartesian_l2": 0.0509939492232689,
+          "evaluations": 4
+        },
+        {
+          "iteration": 4,
+          "energy": -0.32722998968754785,
+          "delta_energy": -0.0033026877153058964,
+          "gradient_cartesian_l2": 0.021740202045857242,
+          "evaluations": 5
+        },
+        {
+          "iteration": 5,
+          "energy": -0.32764378347824896,
+          "delta_energy": -0.00041379379070111133,
+          "gradient_cartesian_l2": 0.00459830932506276,
+          "evaluations": 6
+        },
+        {
+          "iteration": 6,
+          "energy": -0.32765577354747466,
+          "delta_energy": -1.1990069225698008e-05,
+          "gradient_cartesian_l2": 0.000725334421131965,
+          "evaluations": 7
+        },
+        {
+          "iteration": 7,
+          "energy": -0.3276560676411426,
+          "delta_energy": -2.9409366791854907e-07,
+          "gradient_cartesian_l2": 0.0002250727841490758,
+          "evaluations": 8
+        }
+      ]
+    },
+    {
+      "case": "asymmetric",
+      "method": "ZAFF/SYCART-reference",
+      "converged": true,
+      "iterations": 7,
+      "evaluations": 8,
+      "setup_seconds": 0.01980291702784598,
+      "optimization_seconds": 0.008049957919865847,
+      "evaluation_seconds": 0.0046652068849653006,
+      "initial_energy": -0.17280956211990892,
+      "initial_gradient_norm": 0.33557238278852825,
+      "final_energy": -0.24754539007273707,
+      "final_gradient_norm": 2.1407956847638974e-05,
+      "final_xyz_angstrom": [
+        [
+          0.005024863905361757,
+          0.19174806551003262,
+          4.8630409225451985e-18
+        ],
+        [
+          0.8893778229478116,
+          -0.11922439589320362,
+          -1.6216688380936048e-17
+        ],
+        [
+          -0.08466972423783876,
+          1.1247805371250363,
+          -5.146603847885863e-19
+        ]
+      ],
+      "parity": {
+        "energy_error": 2.7755575615628914e-17,
+        "gradient_error": 1.6653345369377348e-16,
+        "hvp_error": 1.934041121698371e-11
+      },
+      "history": [
+        {
+          "iteration": 1,
+          "energy": -0.21366680256301357,
+          "delta_energy": -0.04085724044310465,
+          "gradient_cartesian_l2": 0.17898587398684204,
+          "evaluations": 2
+        },
+        {
+          "iteration": 2,
+          "energy": -0.24192856749129515,
+          "delta_energy": -0.028261764928281585,
+          "gradient_cartesian_l2": 0.09189106281193542,
+          "evaluations": 3
+        },
+        {
+          "iteration": 3,
+          "energy": -0.24425610001824588,
+          "delta_energy": -0.0023275325269507263,
+          "gradient_cartesian_l2": 0.09180986669443841,
+          "evaluations": 4
+        },
+        {
+          "iteration": 4,
+          "energy": -0.2470793156929912,
+          "delta_energy": -0.002823215674745333,
+          "gradient_cartesian_l2": 0.029237345392555295,
+          "evaluations": 5
+        },
+        {
+          "iteration": 5,
+          "energy": -0.24746531002627215,
+          "delta_energy": -0.00038599433328093125,
+          "gradient_cartesian_l2": 0.012055193956171984,
+          "evaluations": 6
+        },
+        {
+          "iteration": 6,
+          "energy": -0.2475452148678493,
+          "delta_energy": -7.990484157716082e-05,
+          "gradient_cartesian_l2": 0.0006186584544701187,
+          "evaluations": 7
+        },
+        {
+          "iteration": 7,
+          "energy": -0.24754539007273707,
+          "delta_energy": -1.7520488776456844e-07,
+          "gradient_cartesian_l2": 2.1407956847638974e-05,
+          "evaluations": 8
+        }
+      ]
+    },
+    {
+      "case": "asymmetric",
+      "method": "ZAFF/SONIC",
+      "converged": true,
+      "iterations": 6,
+      "evaluations": 7,
+      "setup_seconds": 0.019742291886359453,
+      "optimization_seconds": 0.027527958853170276,
+      "evaluation_seconds": 0.026225372916087508,
+      "initial_energy": -0.17280956211990886,
+      "initial_gradient_norm": 0.3355723827885284,
+      "final_energy": -0.24754539034946083,
+      "final_gradient_norm": 1.1344582506876402e-05,
+      "final_xyz_angstrom": [
+        [
+          0.005026759424394604,
+          0.19175432786516,
+          -1.7530916983785614e-18
+        ],
+        [
+          0.8893709743852433,
+          -0.11921717154211856,
+          -1.7530916983785614e-18
+        ],
+        [
+          -0.08466477119430298,
+          1.1247670504188243,
+          -1.7530916983785606e-18
+        ]
+      ],
+      "parity": {
+        "energy_error": 2.7755575615628914e-17,
+        "gradient_error": 1.6653345369377348e-16,
+        "hvp_error": 1.934041121698371e-11
+      },
+      "history": [
+        {
+          "iteration": 1,
+          "energy": -0.21414908016920747,
+          "delta_energy": -0.04133951804929861,
+          "gradient_cartesian_l2": 0.17795496936842084,
+          "evaluations": 2
+        },
+        {
+          "iteration": 2,
+          "energy": -0.24025992521242057,
+          "delta_energy": -0.026110845043213093,
+          "gradient_cartesian_l2": 0.09916071338555887,
+          "evaluations": 3
+        },
+        {
+          "iteration": 3,
+          "energy": -0.24659399895244757,
+          "delta_energy": -0.0063340737400270075,
+          "gradient_cartesian_l2": 0.019586286819111568,
+          "evaluations": 4
+        },
+        {
+          "iteration": 4,
+          "energy": -0.24746667786640633,
+          "delta_energy": -0.0008726789139587576,
+          "gradient_cartesian_l2": 0.011638168688102545,
+          "evaluations": 5
+        },
+        {
+          "iteration": 5,
+          "energy": -0.24754469364365336,
+          "delta_energy": -7.801577724703135e-05,
+          "gradient_cartesian_l2": 0.0010442313836858696,
+          "evaluations": 6
+        },
+        {
+          "iteration": 6,
+          "energy": -0.24754539034946083,
+          "delta_energy": -6.967058074625054e-07,
+          "gradient_cartesian_l2": 1.1344582506876402e-05,
+          "evaluations": 7
+        }
+      ]
+    }
+  ]
+}

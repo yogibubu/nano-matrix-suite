@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.external_calpgm_sources.v1",
+  "title": "Frozen external CALPGM source manifest",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["schema", "system", "provider", "files", "data_role"],
+  "properties": {
+    "schema": {"const": "matrix.lock.external_calpgm_sources.v1"},
+    "system": {"type": "string", "minLength": 1},
+    "provider": {"type": "string", "minLength": 1},
+    "files": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["url", "sha256", "bytes"],
+        "properties": {
+          "url": {"type": "string", "format": "uri"},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "bytes": {"type": "integer", "minimum": 1}
+        }
+      }
+    },
+    "data_role": {"type": "object", "minProperties": 1}
+  }
+}

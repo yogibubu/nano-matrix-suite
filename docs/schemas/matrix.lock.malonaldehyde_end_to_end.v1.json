@@ -1,0 +1,21 @@
+{
+  "$id": "matrix.lock.malonaldehyde_end_to_end.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "matrix.lock.malonaldehyde_end_to_end.v1",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "schema": {"const": "matrix.lock.malonaldehyde_end_to_end.v1"},
+    "system": {"type": "string"},
+    "source_pes": {"type": "object"},
+    "reproduction": {"type": "object"},
+    "checks": {"type": "object"},
+    "selection": {"type": "object"},
+    "artifacts": {"type": "object"},
+    "passed": {"type": "boolean"}
+  },
+  "required": [
+    "schema", "system", "source_pes", "reproduction", "checks",
+    "selection", "artifacts", "passed"
+  ]
+}

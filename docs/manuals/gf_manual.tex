@@ -1,0 +1,908 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{amsmath}
+\usepackage{siunitx}
+
+\hypersetup{
+  hidelinks,
+  pdftitle={TRINITY Harmonic Manual},
+  pdfauthor={ORACLE Development Team}
+}
+
+\definecolor{ORACLEBlue}{HTML}{245C73}
+\definecolor{ORACLESlate}{HTML}{4A5561}
+\definecolor{ORACLEGold}{HTML}{C88A2D}
+\definecolor{ORACLEBg}{HTML}{F7F8F6}
+\emergencystretch=2em
+
+\lstdefinestyle{oracle}{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  frame=single,
+  rulecolor=\color{ORACLESlate!45},
+  backgroundcolor=\color{ORACLEBg},
+  xleftmargin=0.5em,
+  xrightmargin=0.5em
+}
+
+\newcommand{\program}{\texttt{TRINITY}}
+\newcommand{\oracle}{\texttt{ORACLE}}
+\newcommand{\gicforge}{\texttt{GICForge}}
+\newcommand{\bohr}{\text{bohr}}
+
+\title{\textbf{TRINITY Harmonic Manual}\\
+\large Wilson GF analysis, internal-coordinate force constants and large-amplitude diagnostics in MATRIX}
+\author{ORACLE Development Notes}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\program{} (Torsional and Rovibrational Internal-coordinate Network for
+Integrated Theoretical spectroscopY) is the MATRIX vibrational workflow that transforms a Cartesian harmonic
+Hessian into an internal-coordinate Wilson GF problem, solves the harmonic
+vibrational eigenproblem and reports frequencies, internal force constants,
+normal modes and potential-energy distributions (PEDs).  The production path
+uses a frozen non-redundant \gicforge{} definition, so vibrational analysis,
+Gaussian input generation and structural refinement can share the same
+coordinate model.  This manual describes the theory, input contracts, command
+line and GUI workflows, Pulay-style scaling, output files and validation rules.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Purpose}
+
+The TRINITY harmonic module answers a specific question: given a Cartesian Hessian and a
+non-redundant internal-coordinate basis, what are the harmonic frequencies,
+normal modes, internal force constants and coordinate contributions in that
+basis?  It is deliberately separate from VPT2/VCI.  VPT2/VCI works in
+normal-coordinate quartic force fields; TRINITY works with a Cartesian Hessian,
+a Wilson B matrix and a non-redundant coordinate model.
+
+The preferred production workflow is \texttt{gic-gf}.  It reads a frozen
+\gicforge{} schema and a Gaussian FCHK Hessian adapter, evaluates the same GICs
+on the Hessian geometry or on an optional external geometry, transforms the
+Cartesian Hessian to the GIC basis and solves Wilson GF.  A simpler diagnostic
+workflow, \texttt{gf}, reads an FCHK file and generates a MATRIX GIC basis with
+the bundled perception tools on the fly; it is useful for quick checks but does
+not provide the same cross-module coordinate identity as a frozen
+\gicforge{} schema.
+
+\section{Theoretical Background}
+
+Let \(x\) be the \(3N\)-dimensional Cartesian coordinate vector, \(F_x\) the
+Cartesian harmonic Hessian in \(E_h/\bohr^2\), and \(m_i\) the atomic masses in
+amu.  For a non-redundant internal coordinate vector \(q\), the linearized
+relation between Cartesian and internal displacements is
+\[
+  dq = B\,dx ,
+\]
+where \(B=\partial q/\partial x\) is the Wilson B matrix.  The kinetic-energy
+matrix in internal coordinates is
+\[
+  G = B\,M^{-1}\,B^T ,
+\]
+where \(M^{-1}\) is the diagonal Cartesian inverse-mass matrix with each atomic
+mass repeated for \(x,y,z\).
+
+The internal-coordinate Cartesian backtransform used by the code is
+\[
+  A = M^{-1} B^T G^+ ,
+\]
+where \(G^+\) is the numerical inverse or pseudoinverse of \(G\).  The internal
+force-constant matrix is then
+\[
+  F_q = A^T F_x A .
+\]
+The matrix is explicitly symmetrized before the GF solution.  If Pulay-style
+diagonal scaling factors \(s_i\) are supplied, the scaled internal Hessian is
+\[
+  (F_q^\mathrm{scaled})_{ij}
+  =
+  (F_q)_{ij}\sqrt{s_i s_j}.
+\]
+This preserves symmetry and applies off-diagonal scaling as the geometric mean
+of the two diagonal factors.
+
+When a geometry correction is requested for the kinetic-energy metric, TRINITY
+keeps two Wilson matrices.  The Cartesian Hessian from an external electronic
+structure calculation is transformed with \(B_F\), evaluated at the Hessian
+source geometry:
+\[
+  G_F = B_F M^{-1} B_F^T,\qquad
+  A_F = M^{-1} B_F^T G_F^+,\qquad
+  F_q = A_F^T F_x A_F .
+\]
+The Wilson GF problem is then solved with the metric matrix
+\[
+  G = B_G M^{-1} B_G^T ,
+\]
+where \(B_G\) may be evaluated at the corrected geometry.  With no geometry
+correction \(B_F=B_G\), recovering the ordinary formulation.
+
+\subsection{Automatic CV Geometry Correction}
+
+The option \texttt{matrix gf --cv-correction} applies the shared
+\texttt{matrix\_smith} CV-radial geometry correction before constructing the
+metric \(B_G\) and \(G\) matrices.  Bond-length primitive targets are corrected
+with a Gaussian weight centered at the sum of covalent radii.  The default
+width is \(1.3(R_A^{\mathrm{cov}}+R_B^{\mathrm{cov}})\) and the default weight
+threshold is 0.9.  Atom pairs far from the covalent-radius sum therefore make
+no contribution, so the correction is local without requiring a separate
+bond-identification pass.
+
+The geometry transformer uses one a posteriori CV-radial model: the Gaussian
+locality factor multiplies the radius-aware period-line atomic amplitude
+\(\alpha_A+\alpha_B\).  There is no alternative calibration or model selector
+in the library, CLI, or GUI.  The explicit CV-radial bond-class displacement
+table is retained only as calibration and diagnostic data: those class
+parameters represent a local-response limit tied to MP2-FC information and are
+not used as a posteriori geometry-correction amplitudes.  When class labels
+are needed for reporting or validation, ORACLE topology, bond orders, synthons
+and effective atomic numbers provide the chemically resolved context; the
+metric correction itself is always the same Gaussian posterior model.
+
+The correction is applied at the primitive bond-length level and then projected
+through the frozen SONIC coefficient matrix before the existing SMITH
+internal-to-Cartesian backtransform is used.  This is essential for
+symmetry-adapted rows: equivalent bonds in rings, local SALCs and groups such
+as \(XY_3\) may enter one or more SONIC coordinates with coefficients different
+from unity.  The resulting Cartesian structure is used only to evaluate
+\(B_G\) and \(G\); the Cartesian Hessian transformation still uses \(B_F\) at
+the original Hessian geometry.
+
+\subsection{Diagonal High-Level Multilevel Scaling}
+
+The same scaling machinery is used by the diagonal high-level multilevel
+workflow.  Given a lower-level internal force-constant matrix \(F_q^{LL}\) and
+high-level diagonal curvatures \(d_i^{HL}\) in the same frozen SONIC basis, the
+code constructs
+\[
+  s_i = \frac{d_i^{HL}}{(F_q^{LL})_{ii}}
+\]
+and then applies the existing congruence transformation
+\[
+  F_q^\mathrm{eff}=S F_q^{LL} S,\qquad S_{ii}=\sqrt{s_i}.
+\]
+The diagonal of \(F_q^\mathrm{eff}\) is therefore exactly the supplied
+high-level diagonal.  The geometric mean is the congruence default, but it is
+not assumed to be universally optimal for the residual off-diagonal terms.
+The \texttt{off\_diagonal\_scaling} option also supports leaving them at L0 or
+using the harmonic, arithmetic, or RMS mean of the two local factors.  When
+irrep labels are supplied, cross-irrep elements are set exactly to zero in both
+\(F\) and \(G\) before any diagonalization or scaling.  This is a general
+representation-block projection, independent of molecule and point group; it
+also prevents accidental mixing of exactly degenerate modes belonging to
+different irreps.  The public API functions
+\texttt{diagonal\_high\_level\_scaling},
+\texttt{frequency\_error\_metrics} and
+\texttt{mode\_overlap\_diagnostics} expose this workflow for manuscript and
+benchmark scripts.  They reuse the TRINITY solver and do not introduce a
+separate vibrational diagonalizer.
+
+The reverse, mode-first construction is exposed by
+\texttt{mode\_first\_sonic\_coupling\_selection}.  L1 diagonal curvatures are
+acquired along the symmetry-blocked L0 eigenvectors and transformed back to
+the persistent SONIC basis.  Two uses are deliberately kept separate.  For
+sparse exact acquisition, the reconstructed SONIC off-diagonals are compared
+with the symmetry-projected but otherwise unscaled L0 elements.  The default
+\texttt{ranking\_strategy="discrepancy"} orders their absolute differences;
+the optional \texttt{"pt2"} strategy orders the squared discrepancy divided by
+the diagonal separation.  In the
+no-acquisition inverse branch, the implied SONIC diagonal factors are instead
+used to scale the residual L0 off-diagonals with the selected mean before a
+new diagonalization.  The scaling choice therefore changes only this inverse
+field and never the sparse-pair ranking.
+
+Mode identity in this construction is attached to the L0 eigenvector on which
+each L1 curvature was acquired; L1 curvatures are never sorted by magnitude.
+The result reports every pair whose curvature ordering reverses between L0 and
+L1.  Such inversions are rejected by default because they can reveal a mode
+assignment error; a caller may accept them explicitly only after an overlap
+audit establishes a physical crossing.  All eigensystems are formed irrep by
+irrep, so degeneracy between different representations cannot itself create an
+apparent inversion.
+
+\subsection{Adaptive Multilevel Hessian Refinement}
+
+The diagonal high-level model is also the starting point for adaptive
+multilevel refinement.  The public function
+\texttt{adaptive\_multilevel\_refinement} receives the lower-level
+force-constant matrix, the fixed \(G\) matrix, the high-level diagonal
+curvatures and SONIC coordinate metadata.  It first constructs the diagonal
+high-level approximation above, diagonalizes it with the ordinary Wilson GF
+solver and then ranks only admissible off-diagonal elements for possible
+high-level acquisition.
+
+Symmetry is a hard constraint rather than a ranking term.  If two coordinates
+carry different non-empty irreducible-representation labels, their coupling is
+set exactly to zero before residual scaling and excluded before scoring.
+Coordinates assigned to different non-empty
+disconnected fragments are excluded in the same way.  Ring-puckering and
+ring-deformation couplings are admitted only when the ring identifier or the
+coordinate-neighbor graph supports the dependency.  The coordinate basis is
+checked before refinement by the eigenvalue ratio of the supplied \(G\) matrix;
+refinement aborts if the basis is below the requested conditioning threshold.
+
+Each remaining candidate receives a configurable benefit/cost score combining
+the diagonal correction magnitude, lower-level coupling strength,
+normal-frequency proximity, shared family, fragment, ring and synthon labels,
+topological proximity and Wilson-row similarity.  The default cost model treats
+off-diagonal acquisitions as more expensive than diagonal curvatures and applies
+discounts for same-family or same-fragment pairs.  Candidate ordering therefore
+maximizes expected benefit per unit cost, not raw coupling magnitude.
+
+The alternative \texttt{ranking\_strategy="pt2"} uses the explicit
+second-order priority
+\[
+ \eta_{ij}=\frac{|\widetilde F_{ij}|^2}
+ {\max\left(|F^{HL}_{ii}-F^{HL}_{jj}|,
+ \epsilon\max_k|F^{HL}_{kk}|\right)},
+\]
+where \(\widetilde F_{ij}\) is the diagonally rescaled lower-level coupling.
+The relative floor protects exact and near degeneracies, which should receive
+high priority rather than create a numerical singularity.  When only a small
+set of pairs exceeds the chosen accuracy target and its acquisition cost is
+below that of the updated-mode diagonal curvatures, those exact high-level
+off-diagonals can replace the second normal-mode diagonal pass.  A dense
+selected block instead favors retaining the complete updated-mode pass.  The
+score supplies an ordering; MATRIX does not impose a universal threshold.
+
+When a complete high-level Hessian is supplied, it is used only as a validation
+and selected-element acquisition oracle: selected \(F_{ij}^{HL}\) elements
+replace their current values, the GF problem is solved again and a global
+objective is evaluated.  The objective can combine RMS frequency error,
+mode-overlap error, Hessian RMS error and computational cost.  If the objective
+worsens, the batch is rolled back.  Stopping criteria include RMS and maximum
+frequency error, minimum mode overlap, total budget, maximum cycles and minimum
+benefit/cost.  If no complete high-level Hessian is supplied, the routine
+returns the ranked acquisition list and the diagonal model without pretending
+that off-diagonal information has been computed.
+
+Validation against a complete high-level Hessian is provided by the adaptive
+validation helper.  It reports Hessian RMS error, frequency RMS/maximum/mean
+errors, a MAC matrix, deterministic mode-overlap assignments and the RMS
+harmonic eigenvalue difference.  The electronic-structure program is therefore
+external to the adaptive layer: it only needs to provide diagonal curvatures
+and, when requested by the ranking, selected off-diagonal Hessian elements.
+
+Production acquisition can now be driven by the LINK scan service.  TRINITY
+first examines the L0 Hessian after transformation to the working SONIC or
+concordant-mode basis.  Weakly coupled coordinates are assigned to energy scans,
+which provide the second derivative along that coordinate at the lower cost.
+Coordinates that cover strong normalized off-diagonal couplings are assigned to
+gradient scans, but the threshold is raised when gradients are much more
+expensive than energies; a greedy cover avoids requesting two gradient scans
+when one gradient column already supplies the required coupling.  Finite
+differences of Cartesian gradients are projected on the full coordinate basis,
+so one scan supplies the diagonal element of the scanned coordinate and the
+selected off-diagonal couplings to the other coordinates.  In a SONIC basis,
+TRINITY forms the ratio between the acquired high-level diagonal elements and
+the low-level diagonal elements, applies the existing geometric-mean
+off-diagonal reconstruction, and then overwrites any off-diagonal elements that
+were obtained explicitly from gradient scans.  In a concordant-mode basis, the
+same derivative acquisition returns the force constants directly in that basis
+and no Wilson \(G\)-matrix step is implied.  Finite-difference steps are selected
+per coordinate from the stability of derivative estimates over candidate step
+sizes.  When the final Wilson metric is requested from a CV-corrected geometry,
+the acquired force field is kept in the frozen coordinate basis while \(B\),
+\(G\), GF and PED are evaluated with the corrected metric geometry.
+
+The same scan contract can either call an arbitrary JSON point evaluator or a
+built-in MATRIX adapter for a supported electronic-structure code.  For example:
+
+\begin{lstlisting}[style=oracle]
+matrix link scan-run water.xyzin \
+  --run-dir scans/oh1-hf \
+  --coordinate-kind sonic \
+  --coordinate S1 \
+  --step 0.01 \
+  --points-each-side 1 \
+  --backend gaussian \
+  --route "#p HF/STO-3G Force"
+\end{lstlisting}
+
+The command writes displaced point directories, per-point
+\texttt{point.json} files, a \texttt{link\_point\_results.jsonl} log, the
+scan manifest and \texttt{link\_finite\_difference\_derivatives.json}.
+Energy-only scans use the fitted second energy derivative for the diagonal L1
+curvature.  Gradient scans additionally store finite differences of Cartesian
+gradients; their first derivatives supply the selected force-constant column
+and their second derivatives can be projected and saved as semidiagonal
+\(F_{jii}\) data for VPT2-oriented workflows.
+
+For controlled method development, \texttt{adaptive\_convergence\_scan} accepts
+complete lower- and high-level Hessians in the same representation and replaces
+prefixes of the ranked off-diagonal list by their high-level values.  This gives
+a reproducible convergence curve from the diagonal geometric-mean model to the
+full high-level Hessian.  The same routine can be applied in Cartesian
+normal-mode space, in the SONIC coordinate basis, or in the eigenvector basis of
+\(G^{1/2}FG^{1/2}\).  The companion diagnostic
+\texttt{geometric\_off\_diagonal\_diagnostics} quantifies whether the
+geometric-mean approximation to off-diagonal scaling is itself accurate by
+reporting off-diagonal RMS error, relative RMS error and correlation against the
+full high-level matrix.
+
+The Wilson GF eigenproblem is solved in symmetric form.  Since \(G\) is
+positive definite for a valid non-redundant basis, the code diagonalizes
+\[
+  G^{1/2} F_q G^{1/2}.
+\]
+The eigenvalues are converted to signed harmonic frequencies in cm\(^{-1}\).
+Negative eigenvalues are retained as negative frequencies and therefore expose
+transition-state or instability directions rather than being silently clipped.
+
+The internal normal modes are back-expressed in the GIC basis, and the
+potential-energy distribution for coordinate \(i\) in mode \(k\) is evaluated
+from the mode vector \(l_k\) as
+\[
+  \mathrm{PED}_{ik}
+  =
+  100\,
+  \frac{|l_{ik}(F_q l_k)_i|}
+       {\sum_j |l_{jk}(F_q l_k)_j|}.
+\]
+The absolute-value normalization makes the PED table robust for coupled modes
+with positive and negative cross terms, while retaining the relative
+coordinate contribution pattern.
+
+\subsection{Large-amplitude GIC subspaces}
+
+TRINITY does not identify torsions by projecting Cartesian normal modes.  The
+large-amplitude coordinates are already part of the frozen non-redundant GIC
+basis supplied by SMITH/SONIC.  TRINITY therefore treats torsions, ring puckering,
+butterfly, out-of-plane, linear-bend and special fragment/centre coordinates
+as ordinary rows and columns of the same internal-coordinate \(F\) and \(G\)
+matrices.
+
+For diagnostics and later anharmonic workflows, TRINITY extracts the
+corresponding SONIC subsets.  The rule is general: after a SONIC coordinate or a
+typed SONIC block \(S\) has been selected, the block force constants \(F_{SS}\)
+and the covariant metric block \((G^{-1})_{SS}\) are the reference data for the
+large-amplitude branch.  The default projected frequency diagnostic solves the
+selected Wilson problem with \(F_{SS}\) and the constrained metric
+\([(G^{-1})_{SS}]^{-1}\).  For ordinary torsions this is the harmonic
+approximation directly comparable to the projected frequencies used by
+Truhlar-type multistructural torsional analyses, but the selected subspace is
+generated automatically from a non-redundant SONIC contract rather than from a
+manually chosen redundant list.  The same block machinery applies to ring
+puckering, butterfly, out-of-plane, linear-bend and protected special
+coordinates whenever their periodicity or boundary conditions are defined.  No
+new coordinates are generated and no Cartesian normal-mode projection is
+performed.  The report also gives the largest \(F\) and \(G\) couplings between
+each selected subspace and the remaining coordinates, plus the total
+large-amplitude contribution to every GF mode.  These diagnostics decide
+whether a one-dimensional, coupled multidimensional, DVR or perturbative
+treatment is appropriate downstream.
+The operational isolation test uses both matrices: a large-amplitude subspace
+is independent only when the relative off-subspace coupling is small in \(F\)
+and in \(G\).  MATRIX therefore reports the two values separately and also
+exports \(\max(F_{\mathrm{rel}},G_{\mathrm{rel}})\) as the combined
+\texttt{FG} diagnostic used by downstream rotor/DVR planning.
+
+The block frequency model is explicit.  The default \texttt{projected} model uses
+\([(G^{-1})_{SS}]^{-1}\) and is the correct small-amplitude torsional comparison to
+projected redundant-coordinate protocols.  The \texttt{full} model solves
+the isolated coupled subspace problem \(G_{SS}F_{SS}\) and is retained as a
+SONIC subspace diagnostic.  The \texttt{diagonal-g} model keeps the same force block but
+zeros kinetic couplings in \(G_{SS}\).  The \texttt{separate} model uses only
+the individual products \(G_{ii}F_{ii}\).  These two reduced models are useful
+for quantitative comparison with torsional protocols that treat each dihedral
+as a separate one-dimensional rotor rather than a coupled internal-coordinate
+subspace.
+
+\subsection{Normal-mode and local-mode classes}
+
+The GF output now records a zero-order anharmonic model for each GIC.  The
+classification is intentionally chemical and conservative.  Coordinates whose
+diagonal anharmonicity is expected to be smaller than the harmonic
+off-diagonal couplings remain in the coupled harmonic normal-mode space and are
+the natural input for VPT2/VCI.  Coordinates whose diagonal anharmonicity is
+expected to dominate their harmonic coupling are tagged as local-mode
+candidates for VSCF or one-/low-dimensional DVR, with the residual coupling to
+normal coordinates treated perturbatively when the \(F/G\) diagnostics support
+that approximation.
+
+The default local classes are unsymmetrized X--H stretches selected by SMITH,
+out-of-plane coordinates, ring puckering/ring-butterfly coordinates and
+torsions around single bonds.  Torsional assignment uses the frozen topology
+and bond-order threshold: high bond-order central bonds are kept in the
+normal-mode/VPT2 class, while unknown bond orders are marked pending rather
+than silently converted to hindered rotors.  Ring-puckering coordinates already
+contain the SMITH relative bond-order weighting of their endocyclic dihedrals;
+GF also marks ring-puckering and butterfly blocks as stiffened only when the
+source dihedral central bonds show an internal bond-order contrast.  Uniform
+aromatic or uniformly high-order rings therefore remain unweighted ring modes.
+The force constants and subsequent DVR/VSCF planning see the same relative
+rigidity consistently.
+X--H stretches are not forced into the local class by TRINITY itself; the choice belongs to SMITH through
+\texttt{XH\_STRETCH\_POLICY}, \texttt{LOCAL\_XH\_BONDS} and
+\texttt{LOCAL\_XH\_CLASSES}.  This lets the user keep all X--H stretches
+symmetry-adapted, keep all of them local, or keep only selected \texttt{XH},
+\texttt{XH2} or \texttt{XH3} geminal groups local.
+
+When SMITH marks X--H stretches as local, TRINITY groups them by the heavy atom in the
+frozen topology.  A single X--H stretch gives a one-dimensional local block.
+Two or three equivalent/geminal stretches attached to the same heavy atom give
+an \texttt{XH2} or \texttt{XH3} coupled local block, so their strong geminal
+harmonic couplings are retained inside \(F_{SS}\) and \(G_{SS}\).  Couplings
+between that local block and the normal-mode subspace are still diagnosed with
+the same \(F/G\) criteria and are intended for perturbative treatment only when
+small.
+
+The reference mass-metric data used to plan the DVR branch are not recomputed
+from a separate rotor geometry algorithm.  Since the GF calculation already
+owns the Wilson \(G\) matrix in the final non-redundant GIC basis, MATRIX
+inverts that global equilibrium matrix once and keeps \(G^{-1}\) as a reference
+covariant metric.  The DVR plan records
+\((G^{-1})_{ii}\) for each large-amplitude coordinate.  For angular coordinates
+this is the effective reduced moment in the current GIC metric.  A one-term
+Fourier bootstrap is then fixed by the current minimum, the local second
+derivative and an a priori periodicity.  For coupled large-amplitude treatments
+MATRIX stores the full selected block \(G^{-1}_{SS}\), not only its diagonal,
+because the multidimensional DVR coordinate coupling starts from the
+off-diagonal metric elements.
+This exported block is not the final kinetic operator for a large-amplitude
+DVR.  Along a scan or grid the B matrix, \(G(Q)\), its inverse
+\(g(Q)=G(Q)^{-1}\), and \(\det g(Q)\) generally depend on the
+large-amplitude coordinates \(Q\).  Because \(G(Q)\) does not commute with the
+momentum operators, a rigorous quantum DVR must use a Hermitian curvilinear
+operator, for example the Laplace--Beltrami/Podolsky form, including the metric
+determinant and the associated pseudopotential or derivative terms.  A
+production DVR must therefore either recompute the selected metric and
+determinant at each grid geometry or use an explicit derivative expansion of
+the metric.  The GF export is the equilibrium reference used for planning,
+diagnostics, one-dimensional bootstrap estimates and consistency checks.
+Every torsional, ring-puckering, butterfly, out-of-plane, linear-bend and
+special coordinate is retained as a candidate.  The local one-coordinate GF
+frequency marks whether the candidate is active; by default the CLI uses
+\texttt{250 cm-1}, configurable with
+\texttt{--large-amplitude-frequency-cutoff-cm}.  Coordinates above the cutoff
+are written as excluded candidates rather than removed from the diagnostics.
+
+For ordinary torsions, SMITH now freezes an initial periodicity and barrier
+record from the topology and synthon information for downstream consumption.
+When the force matrix becomes available, TRINITY/GF independently validates the
+periodicity and replaces the topology-only barrier seed.  The central bond is taken from the torsional
+primitive, high-order central bonds are excluded from hindered-rotor treatment,
+and the periodicity is inferred from the equivalence classes of the
+substituents around the central bond.  Substituents are first required to have
+the same atomic number and are then clustered by the frozen synthon
+\(Z_\mathrm{eff}\) column within the stored tolerance; if no \(Z_\mathrm{eff}\)
+is available, the discrete synthon signature is used as a fallback.  The
+torsional period is the least common multiple of the largest equivalent
+substituent multiplicities on the two sides of the central bond.  If the
+coordinate is isolated according to the combined \(F/G\) coupling diagnostic,
+the local curvature gives the one-term Fourier estimate
+\[
+  V(\phi) = A\,[1-\cos(n(\phi-\phi_0))], \qquad
+  A = F_{\phi\phi}/n^2,
+\]
+with \(n\) the inferred periodicity and \(\phi_0\) the current minimum.  If the
+combined coupling is too large, TRINITY writes a coupled DVR recommendation
+instead of a one-dimensional assignment while still retaining the local
+periodicity and Fourier seed as diagnostics.  The same fields define a
+Schlegel/Ayala-style hindered-rotor record: central bond, periodicity, symmetry
+number, multiplicity, local barrier and the default \(20\) kcal mol\(^{-1}\)
+cutoff.  Unlike redundant-internal-coordinate hindered-rotor workflows, these
+data are derived from the frozen SONIC row and topology rather than from
+user-supplied rotor cards.  The grid calculation itself is delegated
+to the existing MATRIX \texttt{matrix-dvr} workflow, including the vendored
+puckering DVR backend when the selected coordinate is a ring-puckering path.
+Ring-puckering and other local SONIC coordinates follow the same logic once a
+periodicity, grid interval or boundary condition has been supplied by topology,
+symmetry or user input; their \(F_{SS}\) and \(G^{-1}_{SS}\) blocks are already
+available from the same TRINITY analysis.
+
+\section{Input Contracts}
+
+\subsection{Cartesian Hessian}
+
+The canonical internal object is \texttt{matrix\_gf.HessianInput}.  It stores
+atomic numbers, Cartesian coordinates in bohr, atomic masses in amu, a full
+symmetric Cartesian Hessian in \(E_h/\bohr^2\), optional harmonic frequencies
+from the source adapter and provenance metadata.  The preferred full file
+adapter is Gaussian FCHK/FCH.  Gaussian log files can also be promoted when the
+Cartesian force-constant matrix is printed in the output.  ORCA printed Hessian
+outputs, Molpro frequency outputs and CFOUR \texttt{FCMFINAL}/\texttt{GRD}
+pairs are also normalized to the same object, so TRINITY analysis is not tied to
+Gaussian.
+
+The FCHK file must contain:
+
+\begin{itemize}
+  \item atomic numbers;
+  \item current Cartesian coordinates;
+  \item atomic masses;
+  \item Cartesian force constants;
+  \item harmonic frequencies when available.
+\end{itemize}
+
+\noindent
+The Gaussian log adapter reads only normalized QM output data: the archive
+geometry, printed Cartesian Hessian, harmonic frequencies and printed normal
+coordinates when available.  It writes the shared \texttt{\#CARTESIAN\_HESSIAN}
+and \texttt{\#NORMAL\_MODES} sections.  TRINITY itself does not parse Gaussian
+text, does not read a Z-matrix and does not import a ReadAllGIC block from a
+\texttt{.gjf} file.
+
+\subsection{Frozen GIC Definition}
+
+The production branch reads a \texttt{oracle.gic.definition.v1} JSON schema
+created by \texttt{gic-define}.  The schema contains primitive coordinates, the
+GIC coefficient matrix, labels, names, irreducible representations, point group,
+symmetrization flag and the Gaussian-readable GIC block.  TRINITY evaluates that
+frozen definition; it does not rerun topology perception, pruning or symmetry
+assignment for the coordinate basis.  PES acquisition is a separate layer:
+LINK freezes a transient basis in \texttt{retained\_group} (default \(C_1\)),
+then ORACLE assigns and projects the instantaneous Cartesian symmetry of every
+scan point solely for the electronic calculation.  That pointwise assignment
+never changes the GIC/SONIC labels used for finite differences.
+
+The atom count in the schema and in the FCHK input must agree.  If an optional
+geometry is supplied for the B matrix, it must describe the same atom ordering
+and the same topology.  Coordinates supplied through \texttt{--geometry} are in
+angstrom and are converted internally to bohr before B-matrix evaluation.
+
+\section{Command-Line Workflows}
+
+\subsection{Quick FCHK workflow}
+
+The quick workflow builds a MATRIX GIC basis directly from the FCHK geometry:
+
+\begin{lstlisting}[style=oracle]
+matrix gf \
+  --fchk working/gauin.fchk \
+  --out working/gf_ped_report.txt \
+  --csv-dir working/gf_csv
+\end{lstlisting}
+
+\noindent
+This branch is useful for diagnostics.  Because the GICs are generated inside
+the GF run, it should not be used when the analysis must be identical to a
+previous Gaussian input, refinement workflow or GICForge manifest.
+
+\subsection{Frozen-GIC production workflow}
+
+The production workflow first freezes the coordinate model and then runs TRINITY:
+
+\begin{lstlisting}[style=oracle]
+matrix gic-define \
+  --geometry parent.xyz \
+  --out working/gic_definition.json \
+  --gaussian-out working/gauin
+
+matrix gic-gf \
+  --schema working/gic_definition.json \
+  --fchk working/gauin.fchk \
+  --out working/gic_gf_ped_report.txt \
+  --csv-dir working/gic_gf_csv
+\end{lstlisting}
+
+\noindent
+If the B matrix must be evaluated on a geometry different from the FCHK
+geometry, pass:
+
+\begin{lstlisting}[style=oracle]
+matrix gic-gf \
+  --schema working/gic_definition.json \
+  --fchk working/gauin.fchk \
+  --geometry working/current.xyz \
+  --out working/gic_gf_ped_report.txt
+\end{lstlisting}
+
+\noindent
+This is useful for controlled diagnostics, but production vibrational analysis
+should normally evaluate the B matrix on the same equilibrium geometry used for
+the Hessian.
+
+\subsection{Gaussian ReadAllGIC log workflow}
+
+For a Gaussian job run from MATRIX-generated symmetrized GICs, keep the
+coordinate definition and the QM result separate, but start the post-run
+analysis from the optimized Gaussian log.  This gives MATRIX the final
+geometry, not the initial geometry from the \texttt{.gjf} input.  The GICs are
+rebuilt and stored by SMITH from that final log geometry; the same
+Gaussian log then contributes Hessian and normal-mode data:
+
+\begin{lstlisting}[style=oracle]
+matrix link preprocess pyrrole.log pyrrole.xyzin --source-kind gaussian
+matrix validate pyrrole.xyzin
+matrix smith build pyrrole.xyzin --symmetrize
+matrix gaussian promote-log-hessian pyrrole.log pyrrole.xyzin
+matrix gf --xyzin pyrrole.xyzin --symmetry-blocks
+\end{lstlisting}
+
+\noindent
+The \texttt{pyrrole.gjf} ReadAllGIC block is therefore not treated as an input
+GIC definition, and its initial Cartesian/Z-matrix geometry is not used for the
+post-optimization TRINITY analysis.  This prevents TRINITY from depending on
+coordinates that might have been edited, reordered or generated by a different
+Gaussian-side tool.  The only accepted GIC source is the MATRIX \texttt{\#GIC}
+section produced by SMITH from the final log geometry.
+
+\noindent
+Gaussian log Hessians are stored after Gaussian restores the axes to the
+archive/original frame.  The MATRIX log adapter uses that archive geometry for
+\texttt{\#CARTESIAN\_HESSIAN}, not the last \texttt{Standard orientation}
+table.  When Gaussian prints normal coordinates, \texttt{promote-log-hessian}
+also writes \texttt{\#NORMAL\_MODES} and rotates those printed mode vectors to
+the archive/original frame when the geometry fit is unambiguous.  Add
+\texttt{--no-normal-modes} if only the Hessian section should be refreshed.
+
+\noindent
+The TRINITY report includes two diagnostics for this workflow:
+
+\begin{itemize}
+  \item a geometry check reporting raw and optimally aligned RMS/max
+  differences between the frozen \texttt{\#GIC} reference geometry and the
+  Hessian geometry;
+  \item a frequency check reporting mode-by-mode, RMS and maximum differences
+  between MATRIX GF frequencies and the harmonic frequencies stored by the
+  source adapter.
+\end{itemize}
+
+\noindent
+If \texttt{--symmetry-blocks} is requested, TRINITY first checks whether the
+internal \(F\) and \(G\) matrices are block diagonal in the stored irrep labels.
+When off-block couplings are larger than numerical roundoff, TRINITY stops with
+an error: symmetry blocks from correctly symmetrized GICs must not couple
+different irreps.  Such a failure is therefore a SMITH/projector regression to
+fix upstream, not a GF option to bypass.  PED columns are normalized to 100\%
+for every solved mode.
+
+\section{Pulay-Style Scaling}
+
+TRINITY accepts optional diagonal scaling factors in the GIC basis.  Scaling is
+applied after transformation of the Cartesian Hessian to internal coordinates
+and before the Wilson GF eigenproblem.  A scaling file is line-oriented text or
+CSV:
+
+\begin{lstlisting}[style=oracle]
+# selector factor
+default 1.000
+GIC003 0.980
+A1Str0001,0.995
+5=1.020
+class CH_stretches 0.970 R(1,6)|R(2,7)|R(3,8)
+\end{lstlisting}
+
+\noindent
+Selectors may be:
+
+\begin{itemize}
+  \item \texttt{default}, \texttt{all} or \texttt{*};
+  \item a one-based index such as \texttt{5};
+  \item a \texttt{GICnnn} label;
+  \item an exact GIC name;
+  \item an exact label;
+  \item an unambiguous substring of a name or label.
+\end{itemize}
+
+\noindent
+Inline records are supplied with repeated \texttt{--scale} options:
+
+\begin{lstlisting}[style=oracle]
+matrix gf \
+  --xyzin working/molecule.xyzin \
+  --fchk working/gauin.fchk \
+  --scale-file working/pulay_scale.txt \
+  --scale "GIC003=0.980" \
+  --scale "default=1.000" \
+  --scale-class "CH_stretches:0.970:R(1,6)|R(2,7)|R(3,8)"
+\end{lstlisting}
+
+\noindent
+Class records reuse the semiexperimental-fit idea of named parameter classes,
+but apply it to diagonal Pulay factors in the frozen GIC basis.  A class has a
+name, one factor and one or more case-insensitive label/name patterns separated
+by \texttt{|}.  Patterns in a class may deliberately match several GICs.  MATRIX
+rejects the class if it matches no GIC or if the matched GICs mix coordinate
+families such as stretches, bends, torsions, out-of-plane coordinates, ring
+puckering coordinates or special fragment/center coordinates.  This prevents a
+chemically motivated scale factor from silently spanning unrelated internal
+coordinate types.  Scaling factors must be non-negative.  Ambiguous or
+unmatched ordinary selectors remain fatal errors because silent scaling of the
+wrong coordinate would invalidate the PED interpretation.
+
+\noindent
+Before running GF, the resolved assignments can be inspected without reading an
+Hessian and without modifying the xyzin file:
+
+\begin{lstlisting}[style=oracle]
+matrix gf \
+  --xyzin working/molecule.xyzin \
+  --scale-file working/pulay_scale.txt \
+  --scale-class "CH_stretches:0.970:R(1,6)|R(2,7)|R(3,8)" \
+  --scale-preview
+\end{lstlisting}
+
+\noindent
+The preview lists every scaling rule, its matched GICs, the detected coordinate
+family and the final factor assigned to each GIC after later rules override
+earlier ones.
+
+\section{Non-Bonded Hessian Subtraction and Local Models}
+
+TRINITY may subtract model electrostatic and van der Waals contributions in
+its frozen, non-redundant SONIC basis:
+
+\begin{lstlisting}[style=oracle]
+matrix gf \
+  --fchk working/gauin.fchk \
+  --xyzin working/xyzin \
+  --subtract-electrostatic \
+  --subtract-uff-vdw \
+  --nonbonded-14-scale 0.5 \
+  --local
+\end{lstlisting}
+
+\noindent
+The shared chemistry service evaluates energy, gradient and Hessian from the
+same radial pair potential. For unit vector
+$\mathbf e=(\mathbf x_i-\mathbf x_j)/r$, the analytic chain rule gives
+$\nabla_iV=V'(r)\mathbf e$ and
+$\mathbf H_{ii}=V''(r)\mathbf e\mathbf e^T+
+[V'(r)/r](\mathbf I-\mathbf e\mathbf e^T)$; no numerical derivatives are used.
+TRINITY transforms the QM Hessian and this correction independently to SONIC,
+then subtracts the two SONIC matrices. ARCHITECT owns the corresponding PIC or
+local-SONIC force-field construction; ORACLE supplies only perception, PIC and
+the primitive Wilson matrix. Charge
+vectors promoted with a QM Hessian are stored directly in
+\texttt{\#CARTESIAN\_HESSIAN}. Only a complete CM5 vector is accepted from
+that section; Mulliken or other population analyses are not alternate models.
+Otherwise the canonical \texttt{\#SYNTHONS} vector is used, which contains CM5
+at the paired QM level and the ORACLE electronegativity estimate at the
+geometry-only level. TRINITY does not reparse external QM
+text during the GF calculation.
+
+The van der Waals correction uses the complete UFF $x_i$ and $D_i$ parameter
+table from H through Lr (Rappe et al., JACS 114, 10024 (1992),
+DOI:10.1021/ja00051a040). Unsupported later element pairs fail explicitly
+rather than silently using zeros.
+
+Both electrostatic and UFF-vdW corrections use the same topological pair
+policy: 1-2 and 1-3 pairs are excluded, 1-4 pairs are included with
+\texttt{--nonbonded-14-scale} (default 0.5), and pairs beyond 1-4 are included
+with full weight.  Disconnected inter-fragment pairs are treated as beyond
+1-4.
+
+The optional \texttt{--local} model is applied after SONIC subtraction. It keeps diagonal primitive
+terms and local bonded couplings while zeroing non-local internal
+force-constant terms.
+
+\section{Output Files}
+
+\begin{longtable}{@{}p{0.34\linewidth}p{0.56\linewidth}@{}}
+\toprule
+Output & Meaning \\
+\midrule
+\endhead
+\texttt{gf\_ped\_report.txt} & Human-readable report for the quick
+\texttt{gf} workflow. \\
+\texttt{gic\_gf\_ped\_report.txt} & Human-readable report for the frozen-GIC
+production workflow. \\
+\texttt{gf\_manifest.json} & Run manifest for the quick workflow. \\
+\texttt{gic\_gf\_manifest.json} & Run manifest recording FCHK, schema,
+optional geometry, scaling input and output files. \\
+\texttt{\detokenize{*_frequencies.csv}} & Mode index and frequency in cm\(^{-1}\). \\
+\texttt{\detokenize{*_frequency_comparison.csv}} & Optional GF-vs-source
+frequency comparison written when the source adapter provides harmonic
+frequencies. \\
+\texttt{\detokenize{*_gic_labels.csv}} & GIC index, name, irrep,
+coordinate family, anharmonic class, zero-order model, cross-coupling policy
+and coordinate label. \\
+\texttt{\detokenize{*_ped.csv}} & Potential-energy distribution, rows as GICs and columns
+as modes. \\
+\texttt{\detokenize{*_normal_modes.csv}} & Internal-coordinate normal-mode vectors. \\
+\texttt{\detokenize{*_force_constants.csv}} & Internal-coordinate force-constant matrix
+after optional scaling. \\
+\texttt{\detokenize{*_g_matrix.csv}} & Wilson G matrix in the same GIC order. \\
+\texttt{\detokenize{*_g_inverse.csv}} & Equilibrium reference inverse Wilson
+\(G^{-1}\) matrix in the same non-redundant GIC order; large-amplitude DVR setup
+uses this table for planning, but production grids must recompute \(G(Q)\),
+\(g(Q)\), \(\det g(Q)\) and the Podolsky/metric-derivative terms. \\
+\texttt{\detokenize{*_large_amplitude_}}\newline
+\texttt{\detokenize{coordinates.csv}} & Large-amplitude GIC
+selection with family labels, anharmonic class, local one-coordinate GF
+frequency and active/excluded status. \\
+\texttt{\detokenize{*_large_amplitude_}}\newline
+\texttt{\detokenize{blocks.csv}} & Mono- and
+poly-dimensional direct \(F/G\) subspace frequencies, anharmonic class and
+coupling diagnostics, including the combined
+\(\max(F_{\mathrm{rel}},G_{\mathrm{rel}})\) criterion and the selected
+\(G^{-1}_{SS}\) block used by multidimensional DVR planning at the reference
+geometry. \\
+\texttt{\detokenize{*_large_amplitude_}}\newline
+\texttt{\detokenize{g_inverse_blocks.csv}} & Long-form
+row/column table of the same \(G^{-1}_{SS}\) blocks, convenient for numerical
+audit and downstream readers; values are equilibrium references. \\
+\texttt{\detokenize{*_large_amplitude_}}\newline
+\texttt{\detokenize{mode_ped.csv}} & Total large-amplitude
+PED contribution for each GF mode. \\
+\texttt{\detokenize{*_large_amplitude_}}\newline
+\texttt{\detokenize{dvr_plan.csv}} & DVR-planning
+large-amplitude table with status, \(F/G\) coupling diagnostic, torsional
+periodicity, rotor symmetry number, multiplicity, local barrier, minimum
+position, \((G^{-1})_{ii}\), and one-term Fourier estimate when a 1D treatment
+is justified or a coupled DVR block is recommended. \\
+\bottomrule
+\end{longtable}
+
+The text report begins with the Hessian source, coordinate source, point group,
+symmetrization flag and GIC count.  When available, it then prints geometry and
+frequency diagnostics before the frequencies, GIC labels and PED matrix.  In
+the frozen-GIC workflow, labels and irreps are those stored or evaluated from
+the \gicforge{} schema.
+
+\section{GUI Workflow}
+
+The advanced GUI exposes TRINITY through the dedicated \texttt{TRINITY harmonic} window.
+The window reads a Cartesian Hessian FCHK/FCH file, an optional frozen GIC
+definition, an optional B-matrix geometry and optional Pulay scaling records.
+It displays the text report and can export the same CSV tables written by the
+CLI.
+
+The dashboard also exposes a \texttt{GIC Definition / B Matrix / TRINITY}
+workflow.  The intended sequence is:
+
+\begin{enumerate}
+  \item define or load a frozen GIC schema;
+  \item select the FCHK Hessian;
+  \item optionally select a current geometry for B evaluation;
+  \item optionally supply Pulay scaling;
+  \item run TRINITY and export report/CSV tables.
+\end{enumerate}
+
+\section{Validation and Failure Policy}
+
+TRINITY must fail rather than continue when the mathematical model is invalid.
+Fatal conditions include:
+
+\begin{itemize}
+  \item FCHK missing masses, Cartesian coordinates or Cartesian force constants;
+  \item non-symmetric Cartesian Hessian;
+  \item schema atom count different from the Hessian input atom count;
+  \item B matrix dimension inconsistent with the Hessian;
+  \item non-positive-definite Wilson G matrix for the selected coordinates;
+  \item non-negligible \(F/G\) couplings between different irreps when
+  \texttt{--symmetry-blocks} is requested;
+  \item negative Pulay scaling factor;
+  \item ambiguous or unmatched Pulay selector.
+\end{itemize}
+
+\noindent
+A negative vibrational eigenvalue is not a fatal error by itself.  It is
+reported as a negative frequency because it may represent a transition-state
+direction or an instability in the supplied Hessian/geometry combination.
+
+\section{Relation to Other Workflows}
+
+\gicforge{} owns coordinate construction, pruning and symmetry labels.
+TRINITY consumes that frozen coordinate model and performs harmonic vibrational
+linear algebra.  The same coordinate model can also be consumed by
+semiexperimental refinement codes.  VPT2/VCI is a separate workflow based on
+normal-coordinate cubic and quartic force fields and should not be confused
+with GIC-based Wilson TRINITY.
+
+This separation is intentional.  A coordinate definition can be generated once,
+used to prepare Gaussian input, reused for semiexperimental refinement, and
+then reused again for TRINITY analysis of the Cartesian Hessian.  When the same
+schema is used throughout, coordinate labels, symmetry species, B matrices and
+PED assignments remain auditable across modules.
+
+\end{document}

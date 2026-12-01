@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.lock.ram36_operator_term.v1",
+  "title": "LOCK RAM36-style operator term",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "coefficient_MHz", "k", "n", "p", "q", "r", "s", "t", "label"],
+  "properties": {
+    "schema": {"const": "matrix.lock.ram36_operator_term.v1"},
+    "coefficient_MHz": {"type": "number"},
+    "k": {"type": "integer", "minimum": 0},
+    "n": {"type": "integer", "minimum": 0},
+    "p": {"type": "integer", "minimum": 0},
+    "q": {"type": "integer", "minimum": 0},
+    "r": {"type": "integer", "minimum": 0},
+    "s": {"type": "integer", "minimum": 0},
+    "t": {"type": "integer", "minimum": 0},
+    "label": {"type": "string"}
+  },
+  "allOf": [
+    {
+      "not": {
+        "properties": {"s": {"minimum": 1}, "t": {"minimum": 1}},
+        "required": ["s", "t"]
+      }
+    }
+  ]
+}
