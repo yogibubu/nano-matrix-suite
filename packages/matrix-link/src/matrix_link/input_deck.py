@@ -42,6 +42,10 @@ class OptimizationInputDeck:
     initial_hessian_path: Path | None = None
     ellipsoidal_cpcm_path: Path | None = None
     force_field_path: Path | None = None
+    constraint_path: Path | None = None
+    stationary_point: str = "minimum"
+    gradient_tolerance: float = OptimizerSettings.gradient_tolerance
+    step_tolerance: float = OptimizerSettings.step_tolerance
 
 
 def read_optimization_input(path: Path | str) -> OptimizationInputDeck:
@@ -49,7 +53,8 @@ def read_optimization_input(path: Path | str) -> OptimizationInputDeck:
 
     Supported MATRIX link-zero keys are ``%Backend``, ``%Executable``,
     ``%MaxSteps``, ``%TrustRadius``, ``%MaxTrustRadius`` and
-    ``%EllipsoidalCPCM``.  The latter points to a JSON cavity/charge
+    ``%Constraints``, ``%StationaryPoint`` and ``%EllipsoidalCPCM``.
+    ``%EllipsoidalCPCM`` points to a JSON cavity/charge
     specification and transparently turns the requested vacuum backend into
     a ``linear_composite`` surface (vacuum + analytic ellipsoidal ASC CPCM).
     The molecular specification is either ordinary Cartesian rows or one
@@ -245,6 +250,13 @@ def read_optimization_input(path: Path | str) -> OptimizationInputDeck:
             if options.get("ellipsoidalcpcm")
             else None
         ),
+        constraint_path=(
+            target.parent / Path(options["constraints"]).expanduser()
+            if options.get("constraints") else None
+        ),
+        stationary_point=options.get("stationarypoint", "minimum").lower(),
+        gradient_tolerance=float(options.get("gradienttolerance", OptimizerSettings.gradient_tolerance)),
+        step_tolerance=float(options.get("steptolerance", OptimizerSettings.step_tolerance)),
         force_field_path=(
             Path(options["forcefield"]).expanduser()
             if options.get("forcefield") else None
@@ -256,10 +268,16 @@ def run_optimization_input(
     path: Path | str,
     *,
     run_dir: Path | str,
+    constraint_path_override: Path | None = None,
+    cartesian_seed: np.ndarray | None = None,
 ) -> OptimizerResult:
     """Translate a public input deck into MATRIX state and run LINK."""
 
     deck = read_optimization_input(path)
+    if constraint_path_override is not None:
+        from dataclasses import replace
+
+        deck = replace(deck, constraint_path=Path(constraint_path_override).resolve())
     root = Path(run_dir).resolve()
     root.mkdir(parents=True, exist_ok=True)
     xyz = root / "input.xyz"
@@ -278,6 +296,11 @@ def run_optimization_input(
         assert deck.coordinates_angstrom is not None
         atoms = deck.atoms
         coordinates = deck.coordinates_angstrom
+        if cartesian_seed is not None:
+            seed = np.asarray(cartesian_seed, dtype=float)
+            if seed.shape != coordinates.shape or not np.all(np.isfinite(seed)):
+                raise ValueError("Invalid Cartesian scan seed")
+            coordinates = seed
     from matrix_chem import principal_axis_orientation
 
     # A single ellipsoidal boundary and its finite cluster share one body-fixed
@@ -293,7 +316,18 @@ def run_optimization_input(
     xyzin = root / "input.xyzin"
     from matrix_chem import preprocess_to_enriched_xyz, write_validation_section
 
-    preprocess_to_enriched_xyz(xyz, xyzin)
+    constrained_ts = deck.constraint_path is not None and deck.stationary_point == "transition_state"
+    expressive_constraints = False
+    if deck.constraint_path is not None:
+        with deck.constraint_path.open(encoding="utf-8") as source:
+            expressive_constraints = source.readline().strip() == "coordinates version 1"
+        if expressive_constraints:
+            from .internal_constraints import read_constraint_spec
+
+            read_constraint_spec(deck.constraint_path, len(atoms))
+    preprocess_to_enriched_xyz(
+        xyz, xyzin, cartesian_symmetrization="retain" if constrained_ts or expressive_constraints else "apply",
+    )
     fragmented = _topology_component_count(xyzin) > 1
     if fragmented:
         from matrix_fragments import write_fragment_build_section
@@ -310,7 +344,7 @@ def run_optimization_input(
         from matrix_smith import write_gicforge_build_sections
 
         write_gicforge_build_sections(
-            xyzin, symmetrize=True, out_of_plane_model="soop"
+            xyzin, symmetrize=not constrained_ts, out_of_plane_model="soop"
         )
     if deck.backend in {
         "gfn2_zaff_composite", "gfn2-zaff", "gfn2_zaff",
@@ -439,6 +473,7 @@ def run_optimization_input(
         xyzin,
         run_dir=root / "optimizer",
         coordinate_kind=deck.coordinate_kind,
+        constraints=deck.constraint_path,
         allow_non_sonic_coordinates=(deck.coordinate_kind in {"cartesian", "sycart"}),
         coordinate_model=coordinate_model,
         backend=backend,
@@ -448,6 +483,9 @@ def run_optimization_input(
             max_trust_radius=deck.max_trust_radius,
             include_cv_exponential_field=deck.include_cv_exponential_field,
             canonical_body_frame=(deck.ellipsoidal_cpcm_path is not None),
+            stationary_point=deck.stationary_point,
+            gradient_tolerance=deck.gradient_tolerance,
+            step_tolerance=deck.step_tolerance,
         ),
         initial_hessian=initial_hessian,
         initial_hessian_source=initial_hessian_source,

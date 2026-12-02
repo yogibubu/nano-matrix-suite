@@ -4136,6 +4136,7 @@ def _run_mrcc_scan_point(
         derivatives_in_point_frame=(
             gradient_frame == "input_orientation"
         ),
+        mrcc_standard_frame=(gradient_frame == "standard_orientation"),
     )
 
 
@@ -5187,6 +5188,7 @@ def _point_result_from_parsed(
     execution: Mapping[str, object] | None = None,
     *,
     derivatives_in_point_frame: bool = False,
+    mrcc_standard_frame: bool = False,
 ) -> PointEvaluationResult:
     normal = bool(getattr(parsed, "normal_termination", True))
     if not normal:
@@ -5201,9 +5203,23 @@ def _point_result_from_parsed(
         if returned.shape != point.coordinates_angstrom.shape:
             raise RuntimeError(f"{source} returned incompatible Cartesian coordinates")
         rotation = kabsch_rotation(returned, point.coordinates_angstrom)
+        if mrcc_standard_frame:
+            # MRCC may report a left-handed set of standard axes. Permit an
+            # improper map only when it reproduces the indexed input geometry
+            # and the proper map demonstrably fails to do so.
+            moving = returned - returned.mean(axis=0)
+            reference = point.coordinates_angstrom - point.coordinates_angstrom.mean(axis=0)
+            if np.max(np.abs(moving @ rotation - reference)) > 1.e-6:
+                left, _, right = np.linalg.svd(moving.T @ reference)
+                orthogonal = left @ right
+                if np.max(np.abs(moving @ orthogonal - reference)) <= 1.e-6:
+                    rotation = orthogonal
         if gradient is not None and not derivatives_in_point_frame:
             gradient, hessian = rotate_cartesian_derivatives(gradient, rotation, hessian)
-        displacement = aligned_cartesian_displacement(point.coordinates_angstrom, returned)
+        if mrcc_standard_frame:
+            displacement = moving @ rotation - reference
+        else:
+            displacement = aligned_cartesian_displacement(point.coordinates_angstrom, returned)
         alignment_rms = float(np.sqrt(np.mean(np.sum(displacement * displacement, axis=1))))
     return PointEvaluationResult(
         point_index=point.index,

@@ -1566,10 +1566,13 @@ class GeometryEvaluationService:
                 else {"dense_rfo"}
             )
             if (
-                self.settings.stationary_point != "minimum"
+                (
+                    self.settings.stationary_point != "minimum"
+                    and coordinate_model.kind != "constrained_sonic"
+                )
                 or self.settings.step_model not in allowed_step_models
             ):
-                raise ValueError("simple charts require a minimum and a qualified dense step model")
+                raise ValueError("simple charts require a qualified task and step model")
             if self.settings.fixed_atoms or self.settings.rigid_reference_groups:
                 raise ValueError("partial constraints are not yet qualified for simple charts")
         self.pes_exploration_policy = pes_exploration_policy
@@ -5530,7 +5533,7 @@ class GeometryEvaluationService:
         realized_q = (
             vector.copy()
             if direct_q_is_exact
-            or self.coordinate_model.kind not in {"sonic", "typed_onic", "simple_redundant"}
+            or self.coordinate_model.kind not in {"sonic", "typed_onic", "simple_redundant", "constrained_sonic"}
             else self.actual_q(coords)
         )
         evaluation = OptimizerEvaluation(
@@ -5966,7 +5969,7 @@ class GeometryEvaluationService:
         ).reshape(-1)
         if bool(getattr(self.settings, "freeze_inactive_sonic", False)) and getattr(
             self.coordinate_model, "kind", ""
-        ) in {"sonic", "typed_onic"}:
+        ) in {"sonic", "typed_onic", "constrained_sonic"}:
             gradient = self.project_cartesian_to_active_tangent(gradient, coordinates_angstrom)
         return float(np.max(np.linalg.norm(gradient.reshape(-1, 3), axis=1)))
 
@@ -6106,7 +6109,7 @@ class GeometryEvaluationService:
             realized_q = (
                 np.asarray(vector, dtype=float).copy()
                 if direct_batch_q_is_exact
-                or self.coordinate_model.kind not in {"sonic", "typed_onic"}
+                or self.coordinate_model.kind not in {"sonic", "typed_onic", "constrained_sonic"}
                 else self.actual_q(coords)
             )
             evaluation = OptimizerEvaluation(
@@ -7145,6 +7148,12 @@ def _validate_transition_state_task_model(model: OptimizerCoordinateModel) -> No
 
 def _require_sonic_optimizer_model(model: OptimizerCoordinateModel) -> None:
     """Accept only coordinate models with a qualified internal/TR-free map."""
+    if model.kind == "constrained_sonic":
+        from .internal_constraints import ConstrainedSonicChart
+
+        if not isinstance(model.simple_chart_runtime, ConstrainedSonicChart):
+            raise ValueError("Constrained SONIC requires an internal constraint chart")
+        return
     if model.kind in {"simple_redundant", "simple_delocalized", "hessian_modes"}:
         if model.sparse_simple_runtime is not None or model.sycart_matrix_free_runtime is not None:
             return
@@ -8066,6 +8075,13 @@ def _optimizer_cache_contract(
         "pes_exploration": model.pes_exploration,
         "retained_group": model.retained_group,
     }
+    if model.kind == "constrained_sonic":
+        runtime = model.simple_chart_runtime
+        model_identity["internal_constraints"] = [
+            (asdict(primitive), float(target)) if runtime.expressive
+            else (primitive.kind, primitive.atoms, float(target))
+            for primitive, target in zip(runtime.constraints, runtime.targets, strict=True)
+        ]
     source = Path(xyzin_path).expanduser().resolve()
     composite_field_sha256 = ""
     if backend is not None and _normalized_backend_name(backend.name) == "gfn2_zaff_composite":
@@ -9945,6 +9961,7 @@ def optimize_geometry(
     coordinate_kind: str = "sonic",
     allow_non_sonic_coordinates: bool = False,
     coordinates: Sequence[str] = (),
+    constraints: Path | str | None = None,
     engine_command: str = "",
     backend: QMScanBackend | None = None,
     settings: OptimizerSettings | None = None,
@@ -9984,6 +10001,28 @@ def optimize_geometry(
             raise TypeError("chart_lifecycle_controller must be a ChartLifecycleController")
     root = Path(run_dir).expanduser().resolve()
     root.mkdir(parents=True, exist_ok=True)
+    if constraints is not None:
+        if (
+            coordinate_kind.lower() != "sonic"
+            or settings.step_model != "dense_rfo"
+            or coordinate_model is not None
+            or evaluation_service is not None
+            or coordinates
+            or chart_lifecycle_controller is not None
+            or frozen_chart_reference is not None
+            or representation_request is not None
+            or settings.fixed_atoms
+            or settings.rigid_reference_groups
+            or (settings.stationary_point == "minimum" and settings.compute_final_hessian)
+            or settings.verify_irc
+            or initial_hessian is not None
+            or initial_matrix_free_hessian_action is not None
+            or initial_matrix_free_inverse_hessian_action is not None
+        ):
+            raise ValueError("Internal constraints require an automatic dense SONIC chart and a compatible Hessian policy")
+        if settings.stationary_point == "transition_state" and not settings.prefer_analytic_gradient:
+            raise ValueError("Constrained SONIC transition states require analytic electronic gradients")
+        allow_native_sycart = False
     if allow_native_sycart and _native_sycart_matrix_gfn2_is_eligible(
         coordinate_model=coordinate_model,
         coordinate_kind=coordinate_kind,
@@ -10033,6 +10072,11 @@ def optimize_geometry(
         replay_audit = frozen_chart_reference.validate(xyzin_path)
         replay_audit.write(root / "frozen_chart_replay.json")
         frozen_chart_replay = replay_audit.to_json()
+    constraint_spec = None
+    if constraints is not None:
+        from .internal_constraints import read_constraint_spec
+
+        constraint_spec = read_constraint_spec(constraints, len(read_xyzin_geometry(xyzin_path).atoms))
     complete_model = coordinate_model or coordinate_model_from_xyzin(
         xyzin_path,
         kind=coordinate_kind,
@@ -10047,12 +10091,17 @@ def optimize_geometry(
         matrix_free=(
             settings.stationary_point == "minimum"
             and not coordinates
+            and constraints is None
             and str(coordinate_kind).strip().lower().replace("-", "_")
             in {"sonic", "sycart", "cartesian_symmetry", "simple_redundant", "hessian_modes"}
             and settings.step_model != "dense_rfo"
         ),
         pair_error_tolerance=settings.initial_hessian_pair_tolerance,
     )
+    if constraints is not None:
+        from .internal_constraints import constrained_sonic_model
+
+        complete_model = constrained_sonic_model(xyzin_path, complete_model, constraints, spec=constraint_spec)
     if not bool(allow_non_sonic_coordinates):
         _require_sonic_optimizer_model(complete_model)
     if settings.stationary_point == "transition_state":
@@ -10126,7 +10175,7 @@ def optimize_geometry(
     if (
         chart_lifecycle_controller is not None
         or frozen_chart_reference is not None
-        or settings.stationary_point == "transition_state"
+        or (settings.stationary_point == "transition_state" and constraints is None)
     ):
         # The immutable replay certifies the complete frozen SMITH chart, but
         # Gaussian ReadAllGIC optimizes only the totally symmetric block when
@@ -10523,6 +10572,9 @@ def optimize_geometry(
     )
     service.accept_electronic_state(current)
     service.initialize_coordinate_projector(q, current.coordinates_angstrom)
+    if model.kind == "constrained_sonic" and settings.stationary_point == "transition_state":
+        hessian = _constrained_gradient_hessian(service, current, q, tag="initial")
+        hessian_source = "constrained electronic gradient differences"
     energy_noise_estimate = 0.0
     energy_noise_energies: tuple[float, ...] = (current.energy_hartree,)
     if settings.energy_noise_samples:
@@ -12276,6 +12328,8 @@ def optimize_geometry(
         if exact_final_hessian and final_frequencies_cm
         else active_hessian_index
     )
+    if model.kind == "constrained_sonic" and irc_verification is not None:
+        final_hessian_index = int(irc_verification["negative_curvatures"])
     final_hessian_kind = "exact" if exact_final_hessian else "approximate"
     # A first-order saddle is not a valid TS unless the model retains exactly
     # one downhill direction.  For minima, however, a quasi-Newton Hessian can
@@ -14544,6 +14598,73 @@ def optimizer_result_to_json(result: OptimizerResult) -> dict[str, object]:
     }
 
 
+def _constrained_gradient_hessian(
+    service: GeometryEvaluationService,
+    current: OptimizerEvaluation,
+    q: np.ndarray,
+    *,
+    tag: str,
+) -> np.ndarray:
+    """Differentiate the pulled-back gradient on the same constraint surface."""
+    runtime = service.coordinate_model.simple_chart_runtime
+    xyz = current.coordinates_angstrom
+    metric = service.optimizer_metric(xyz)
+    hessian = np.empty((len(q), len(q)))
+    for column, step in enumerate(1.e-3 / np.sqrt(np.diag(metric))):
+        gradients = []
+        for sign, side in ((1, "plus"), (-1, "minus")):
+            displaced = q.copy()
+            displaced[column] += sign * step
+            realized, _ = runtime.realize(displaced, xyz)
+            point = service.evaluate(
+                displaced,
+                tag=f"{tag}-hessian-{side}-{column + 1}",
+                use_cache=False,
+                persist_cache=False,
+                requested_properties=("energy", "gradient"),
+                realized_coordinates_angstrom=realized,
+            )
+            gradient = point.gradient_hartree_per_bohr
+            if gradient is None or not np.all(np.isfinite(gradient)):
+                raise RuntimeError("Missing or nonfinite electronic gradient for constrained Hessian")
+            gradients.append(service.optimizer_covector_from_cartesian(gradient, point.coordinates_angstrom))
+        hessian[:, column] = (gradients[0] - gradients[1]) / (2 * step)
+    return (hessian + hessian.T) / 2
+
+
+def _validate_constrained_transition_state(service, current, q, settings, tracked_mode, root):
+    hessian = _constrained_gradient_hessian(service, current, q, tag="final")
+    xyz = current.coordinates_angstrom
+    physical, inverse_sqrt = _orthonormal_optimizer_hessian(hessian, service.optimizer_metric(xyz), settings)
+    eigenvalues, modes = np.linalg.eigh(physical)
+    negative = int(np.count_nonzero(eigenvalues < -1.e-6))
+    overlap = 1.0
+    if tracked_mode is not None:
+        direction = service.coordinate_directions(xyz).T @ inverse_sqrt @ modes[:, 0]
+        direction /= np.linalg.norm(direction)
+        rotation = kabsch_rotation(tracked_mode.coordinates_angstrom, xyz)
+        previous = (tracked_mode.cartesian_vector.reshape((-1, 3)) @ rotation).reshape(-1)
+        overlap = abs(float(direction @ previous / np.linalg.norm(previous)))
+    validation = {
+        "exact_hessian": True,
+        "constrained_index_one": negative == 1 and np.all(np.abs(eigenvalues) > 1.e-6).item(),
+        "exact_mode_overlap": overlap >= settings.transition_mode_overlap_threshold,
+        "irc": True,
+    }
+    report = {
+        "schema": TRANSITION_STATE_VALIDATION_SCHEMA,
+        "status": "constrained_tangent_validation",
+        "hessian_space": "constrained_tangent",
+        "exact_cartesian_hessian": False,
+        "derivative_method": "central differences of analytic gradients on the constraint surface",
+        "curvatures_hartree_per_bohr2": eigenvalues.tolist(),
+        "negative_curvatures": negative,
+        "tracked_mode_overlap": overlap,
+    }
+    _atomic_json_write(root / "final_constrained_hessian.json", report)
+    return hessian, True, None, (), report, None, validation
+
+
 def _validate_final_transition_state(
     service: GeometryEvaluationService,
     current: OptimizerEvaluation,
@@ -14564,6 +14685,9 @@ def _validate_final_transition_state(
     dict[str, bool],
 ]:
     """Require an exact first-order saddle and verify both IRC branches."""
+
+    if model.kind == "constrained_sonic":
+        return _validate_constrained_transition_state(service, current, q, settings, tracked_mode, root)
 
     validation = {
         "exact_hessian": not settings.require_exact_final_hessian,
