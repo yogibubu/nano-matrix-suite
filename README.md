@@ -50,6 +50,10 @@ for desktop setup and external backends.
 packages and verification. [Scientific data and checksums](docs/SCIENTIFIC_DATA.md)
 describes the archived inputs. A normal installation uses the bundled fixtures.
 
+The [release replay examples](examples/released_replays/README.md) reproduce
+formaldehyde rovibrational absorption and water photoelectron lines from
+archived inputs using the installed packages.
+
 ## Initial Scope
 
 The integrated suite contains 43 version-synchronized component packages, plus three research packages (46 source packages in total).
