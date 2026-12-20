@@ -1,0 +1,62 @@
+{
+  "schema": "matrix.keymaker.protocol_manifest.v1",
+  "protocol_id": "trinity-lock-thermal-absorption.v1",
+  "manifest_version": "1.0.0",
+  "status": "approved",
+  "owner_operation": "rovib",
+  "entrypoint": "KEYMAKER",
+  "title": "TRINITY to LOCK thermal rovibrational absorption",
+  "summary": "Reuse acquired TRINITY fields and coherent moments in a coupled LOCK calculation of thermal P/Q/R lines and measured line or band ratios. Registration is not experimental validation.",
+  "calculation_protocol": "spectroscopy.rotational.v1",
+  "aliases": [
+    "thermal_rovibrational_absorption"
+  ],
+  "dependencies": [],
+  "routes": [
+    {
+      "menu": "prediction_assignment",
+      "action": "lock.thermal_rovibrational_absorption",
+      "option_equals": {}
+    }
+  ],
+  "inputs": [
+    {
+      "name": "bundle",
+      "schema": "matrix.trinity.lock_thermal_bundle.v1",
+      "required": true
+    },
+    {
+      "name": "request",
+      "schema": "matrix.keymaker.thermal_rovibrational_request.v1",
+      "required": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "result",
+      "schema": "matrix.lock.thermal_rovibrational_result.v1",
+      "required": true
+    },
+    {
+      "name": "lines",
+      "schema": "matrix.lock.thermal_lines.v1",
+      "required": true
+    }
+  ],
+  "gates": [
+    "Frozen common coordinate frame, field hashes, isotope identity, dipole and full mixed-group matrix elements supplied by TRINITY",
+    "Explicit Coriolis requires deperturbed rotational tensors; no alpha/explicit double counting",
+    "Calculated populations only; full asymmetric-top endpoint transforms, P/Q/R branches and compatible nuclear spin sectors",
+    "Qualified remote host identity and explicit memory budget checked before diagonalization",
+    "Resume complete J checkpoints with matching frozen Hamiltonian, dipoles and kernels; expand J without restarting completed blocks",
+    "Report finite-domain partition sum and top-shell population; compare expanded J and vibrational domains before a convergence claim",
+    "Measured ratios select explicit endpoints or windows; unresolved lines are summed and parent purity reported"
+  ],
+  "implementation": {
+    "owner_api": "matrix_rovib.thermal_rovibrational_workflow",
+    "action": "run_thermal_rovibrational_workflow"
+  },
+  "coordinate_policy": "ORACLE identities and masses, SMITH/GF coordinates, and TRINITY force/metric/dipole tensors remain in one phase-consistent representation; both dipole endpoints are transformed before LOCK.",
+  "backend_policy": "Consume saved fields only; no implicit electronic acquisition, empirical population substitution, refit, laptop production calculation or cascade restart.",
+  "change_policy": "new_version_and_explicit_approval"
+}

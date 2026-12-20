@@ -220,6 +220,20 @@ matrix-gui --coverage-report
 matrix-keymaker --host-snapshot-json
 ```
 
+The protocol catalog is available separately from the package registry.
+Use `matrix-keymaker --list-protocols` to list the approved protocols and
+`matrix-keymaker --explain-protocol <id>` to inspect a protocol before use.
+
+| Workflow | Command |
+| --- | --- |
+| LINK DPCS3 optimization and BDPCS3 correction | `matrix-keymaker --link-dpcs3-bdpcs3 request.json` |
+| BDPCS3 correction of a saved DPCS3 geometry | `matrix link bdpcs3 input.xyz --out corrected.xyz` |
+| LOCK composite rotational input | `matrix-keymaker --assemble-composite-rotational-input request.json` |
+| Thermal rovibrational absorption from a saved TRINITY bundle | `matrix-keymaker --thermal-rovibrational request.json` |
+| TRINITY radiative cascade with checkpoint reuse | `matrix-keymaker --radiative-cascade request.json` |
+| SPARKS continuum response | `matrix-keymaker --sparks-response --help` |
+| SPARKS fixed-photon photoelectron spectrum | `matrix-keymaker --sparks-photoelectron --help` |
+
 Runtime availability is derived separately from the active environment:
 installed source, external programs and configured remote candidates are
 different facts. ORACLE Linux and MAC-STUDIO ARM64 require live, commit- and

@@ -1,0 +1,46 @@
+{
+  "schema": "matrix.keymaker.protocol_manifest.v1",
+  "protocol_id": "sparks-continuum-response.v1",
+  "manifest_version": "1.0.0",
+  "status": "approved",
+  "owner_operation": "sparks",
+  "entrypoint": "KEYMAKER",
+  "title": "Screen a saved continuum response",
+  "summary": "Solve the screened linear response from saved response matrices and retain the phases of any contracted vertices.",
+  "calculation_protocol": "spectroscopy.continuum_response.v1",
+  "aliases": [],
+  "dependencies": [],
+  "routes": [
+    {
+      "menu": "prediction_assignment",
+      "action": "sparks.continuum_response",
+      "option_equals": {}
+    }
+  ],
+  "inputs": [
+    {
+      "name": "response_npz",
+      "schema": "npz",
+      "required": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "screened_response_npz",
+      "schema": "npz",
+      "required": true
+    }
+  ],
+  "gates": [
+    "Require the stored response, interaction kernel, external potential and operator basis identity.",
+    "Retain the backward error, operator basis identity and source fingerprint in the output.",
+    "Run on a qualified compute host and write a new output file."
+  ],
+  "implementation": {
+    "owner_api": "matrix_sparks.response_cli",
+    "action": "main"
+  },
+  "coordinate_policy": "Preserve the operator basis identity supplied with the response and potential vertices.",
+  "backend_policy": "Reuse the supplied electronic data. The SPARKS owner enforces the compute-host policy.",
+  "change_policy": "new_version_and_explicit_approval"
+}

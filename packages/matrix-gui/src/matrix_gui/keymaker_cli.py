@@ -494,6 +494,15 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--zaff-contact-field",type=Path,metavar="REQUEST_JSON",help="Construct or qualify a conservative saved-data contact field")
     parser.add_argument("--zaff-single-hole-reference",type=Path,metavar="REQUEST_JSON",help="Qualify fixed-geometry single-hole references with finite orbital searches")
     parser.add_argument("--bane-qualified-capture",type=Path,metavar="REQUEST_JSON",help="Integrate a qualified complete capture field")
+    sparks = parser.add_mutually_exclusive_group()
+    sparks.add_argument(
+        "--sparks-response", nargs=argparse.REMAINDER, metavar="ARGS",
+        help="Screen a saved continuum response with SPARKS (pass --help for its arguments)",
+    )
+    sparks.add_argument(
+        "--sparks-photoelectron", nargs=argparse.REMAINDER, metavar="ARGS",
+        help="Compute photoelectron lines from saved operators (pass --help for its arguments)",
+    )
     parser.add_argument("--zaff-positive-transverse", type=Path, metavar="REQUEST_JSON", help="Fit a five-Hessian positive native SAM response")
     parser.add_argument("--zaff4-internal-fit", type=Path, metavar="REQUEST_JSON", help="Fit internal quartics, complete asymptotics and regularize spurious native minima before normal modes")
     parser.add_argument("--kinetics-complete-crp", type=Path, metavar="REQUEST_JSON", help="Assemble and qualify the immutable complete E,J CRP protocol")
@@ -501,6 +510,25 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--epoc-solvent-td", type=Path, metavar="REQUEST_JSON", help="Select TDA-DFT or full TD-DFT nonequilibrium solvent absorption")
     parser.add_argument("--epoc-solvent-scf", type=Path, metavar="REQUEST_JSON", help="Run approved ellipsoidal solvent SCF with an explicit electronic method and basis")
     parser.add_argument("--native-pes-variational", type=Path, metavar="REQUEST_JSON", help="Qualify a local state using complete native ZAFF potential grids")
+    parser.add_argument("--link-dpcs3-bdpcs3", type=Path, metavar="REQUEST_JSON",
+                        help="Run the approved DPCS3 optimization and BDPCS3 correction")
+    parser.add_argument("--radiative-cascade", type=Path, metavar="REQUEST_JSON",
+                        help="Resume a registered radiative cascade")
+    parser.add_argument("--thermal-rovibrational", type=Path, metavar="REQUEST_JSON",
+                        help="Calculate thermal rovibrational absorption from a saved TRINITY bundle")
+    parser.add_argument("--lock-cut-pruning", type=Path, nargs=2, metavar=("REQUEST_JSON", "OUTPUT_DIR"),
+                        help="Qualify LOCK cut-product pruning on a frozen surface")
+    parser.add_argument("--trinity-nonpolynomial-kinetic", type=Path, metavar="REQUEST_JSON",
+                        help="Freeze a TRINITY nonpolynomial kinetic plan")
+    parser.add_argument("--trinity-hw-h31", type=Path, metavar="REQUEST_JSON",
+                        help="Freeze a TRINITY Herman–Wallis and H31 qualification plan")
+    parser.add_argument("--trinity-intensity-convergence", type=Path, nargs=2, metavar=("PLAN_JSON", "EVIDENCE_JSON"),
+                        help="Qualify convergence from saved TRINITY intensity evidence")
+    parser.add_argument(
+        "--assemble-composite-rotational-input",
+        type=Path,
+        help="Assemble the approved BDPCS3 plus B3LYP rotational input from a JSON request",
+    )
     parser.add_argument(
         "--list-protocols",
         action="store_true",
@@ -606,8 +634,75 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _run_saved_rovibrational_protocol(args: argparse.Namespace) -> int:
+    from importlib import import_module
+    from matrix_core import resolve_keymaker_protocol
+
+    if args.lock_cut_pruning:
+        protocol_id = "lock-lam-cut-pruning.v1"
+        request, outdir = args.lock_cut_pruning
+    elif args.trinity_nonpolynomial_kinetic:
+        protocol_id = "trinity-nonpolynomial-kinetic.v1"
+        request = args.trinity_nonpolynomial_kinetic
+    elif args.trinity_hw_h31:
+        protocol_id = "trinity-perturbative-hw-h31.v1"
+        request = args.trinity_hw_h31
+    else:
+        protocol_id = "trinity-rovibrational-intensity-convergence.v1"
+        request, evidence_path = args.trinity_intensity_convergence
+
+    try:
+        protocol = resolve_keymaker_protocol(protocol_id)
+        if protocol.status != "approved":
+            raise RuntimeError(f"Protocol {protocol_id} is unavailable for new work")
+        execute = getattr(import_module(protocol.owner_api), protocol.action)
+        if args.lock_cut_pruning:
+            report = execute(request, outdir=outdir)
+        else:
+            payload = json.loads(request.read_text(encoding="utf-8"))
+            if args.trinity_intensity_convergence:
+                evidence = json.loads(evidence_path.read_text(encoding="utf-8"))
+                report = execute(payload, evidence, protocol_sha256=protocol.sha256)
+            else:
+                report = execute(payload)
+    except (ImportError, OSError, ValueError, RuntimeError, TypeError, KeyError) as error:
+        print(f"Keymaker {protocol_id}: {error}", file=sys.stderr)
+        return 2
+    print(json.dumps(report, indent=2))
+    if args.lock_cut_pruning:
+        return 0 if report["passed"] else 1
+    if args.trinity_intensity_convergence:
+        return 0 if report["numerical_model_accepted"] else 1
+    return 0
+
+
 def run(argv: list[str] | None = None) -> int:
-    args = build_parser().parse_args(argv)
+    arguments = sys.argv[1:] if argv is None else argv
+    args = build_parser().parse_args(arguments)
+    if args.sparks_response is not None or args.sparks_photoelectron is not None:
+        from importlib import import_module
+        from matrix_core import load_keymaker_protocol_library
+
+        if arguments[0] not in {"--sparks-response", "--sparks-photoelectron"}:
+            print("Keymaker SPARKS: put the operation before its arguments", file=sys.stderr)
+            return 2
+        if args.sparks_response is not None:
+            action = "sparks.continuum_response"
+            owner_api = "matrix_sparks.response_cli"
+            owner_args = args.sparks_response
+        else:
+            action = "sparks.photoelectron"
+            owner_api = "matrix_sparks.photoelectron_cli"
+            owner_args = args.sparks_photoelectron
+        try:
+            protocol = load_keymaker_protocol_library().resolve_action("prediction_assignment", action)
+            if protocol.status != "approved" or (protocol.owner_api, protocol.action) != (owner_api, "main"):
+                raise RuntimeError("SPARKS protocol owner mismatch")
+            execute = import_module(owner_api).main
+            return int(execute(owner_args) or 0)
+        except (ImportError, OSError, ValueError, KeyError, RuntimeError) as error:
+            print(f"Keymaker SPARKS: {error}", file=sys.stderr)
+            return 2
     if args.photophysical_rate_request:
         from matrix_core import load_keymaker_protocol_library
         from matrix_trinity import photophysical_protocols as owner
@@ -648,12 +743,49 @@ def run(argv: list[str] | None = None) -> int:
         args.canonical_morpheus_computed, args.canonical_status,
     )
     if sum((bool(args.zaff_single_hole_reference),bool(args.qualify_xh_spectrum),bool(args.xh_radial_profiles),bool(args.zaff_incremental_fit),bool(args.zaff_contact_field),bool(args.bane_qualified_capture),bool(args.kinetics_complete_crp), bool(args.kinetics_tunneling), bool(args.kinetics_molecular_qualification), bool(args.epoc_solvent_td), bool(args.epoc_solvent_scf), bool(args.zaff_positive_transverse), bool(args.zaff4_internal_fit), bool(args.zaff4_nonlocal_fit), bool(args.zaff4_prune_couplings), bool(args.zaff4_native_fit), bool(args.native_pes_variational), bool(args.trinity_isotope_acquire), bool(args.trinity_isotope_field_request), bool(args.trinity_chart_evidence_check),
+            bool(args.link_dpcs3_bdpcs3), bool(args.radiative_cascade),
+            bool(args.thermal_rovibrational), bool(args.lock_cut_pruning),
+            bool(args.trinity_nonpolynomial_kinetic), bool(args.trinity_hw_h31),
+            bool(args.trinity_intensity_convergence), bool(args.assemble_composite_rotational_input),
             bool(any(canonical_operations)))) > 1:
         if args.trinity_isotope_acquire and any(canonical_operations):
             print("Keymaker: select one TRINITY acquisition or canonical toolchain operation")
         else:
             print("Keymaker: select one TRINITY action or canonical toolchain operation")
         return 2
+    if args.link_dpcs3_bdpcs3 or args.radiative_cascade or args.thermal_rovibrational:
+        from importlib import import_module
+        from matrix_core import load_keymaker_protocol_library
+
+        if args.link_dpcs3_bdpcs3:
+            menu, action, request = "exploitation", "link.dpcs3_bdpcs3", args.link_dpcs3_bdpcs3
+            expected = ("matrix_link.bdpcs3", "run_dpcs3_bdpcs3_request")
+        elif args.radiative_cascade:
+            menu, action, request = "prediction_assignment", "trinity.radiative_cascade", args.radiative_cascade
+            expected = ("matrix_trinity.cascade_workflow", "run_cascade_workflow")
+        else:
+            menu = "prediction_assignment"
+            action, request = "lock.thermal_rovibrational_absorption", args.thermal_rovibrational
+            expected = ("matrix_rovib.thermal_rovibrational_workflow", "run_thermal_rovibrational_workflow")
+        try:
+            protocol = load_keymaker_protocol_library().resolve_action(menu, action)
+            if protocol.status != "approved" or (protocol.owner_api, protocol.action) != expected:
+                raise RuntimeError(f"Protocol owner mismatch for {action}")
+            report = getattr(import_module(expected[0]), expected[1])(request)
+        except (ImportError, OSError, ValueError, RuntimeError, KeyError, MemoryError, AssertionError) as error:
+            print(f"Keymaker {action}: {error}", file=sys.stderr)
+            return 2
+        print(json.dumps(report, indent=2))
+        if args.link_dpcs3_bdpcs3:
+            return 0 if report["status"] == "completed" else 2
+        if args.radiative_cascade:
+            return 0 if report["complete"] else 2
+        return 0
+    if (
+        args.lock_cut_pruning or args.trinity_nonpolynomial_kinetic or args.trinity_hw_h31
+        or args.trinity_intensity_convergence
+    ):
+        return _run_saved_rovibrational_protocol(args)
     if args.trinity_isotope_field_request is not None:
         from matrix_core import load_keymaker_protocol_library
         from matrix_trinity.isotope_field import transform_isotope_field_request
@@ -1030,6 +1162,42 @@ def run(argv: list[str] | None = None) -> int:
             return 1
         print(json.dumps(result,indent=2,sort_keys=True))
         return 0 if result["local_state_numerical_controls_passed"] else 1
+    if args.assemble_composite_rotational_input:
+        from matrix_core import resolve_keymaker_protocol, sha256_file
+        from matrix_rovib.composite_rotational import (
+            PROTOCOL_ID,
+            assemble_composite_rotational_input,
+        )
+        from matrix_rovib.contracts import DeltaBVibAlphaRow
+
+        path = args.assemble_composite_rotational_input
+        try:
+            manifest = resolve_keymaker_protocol(PROTOCOL_ID)
+            if manifest.status != "approved" or (manifest.owner_api, manifest.action) != (
+                "matrix_rovib.composite_rotational", "assemble_composite_rotational_input"
+            ):
+                raise RuntimeError("composite rotational protocol owner mismatch")
+            payload = json.loads(path.read_text(encoding="utf-8"))
+            if not isinstance(payload, dict):
+                raise ValueError("the composite rotational request must be an object")
+            if payload.pop("schema", None) != "matrix.lock.composite_rotation_request.v1":
+                raise ValueError("expected a composite rotational request with schema v1")
+            payload["alpha_rows"] = tuple(DeltaBVibAlphaRow(**row) for row in payload["alpha_rows"])
+            result = assemble_composite_rotational_input(**payload)
+        except (OSError, KeyError, TypeError, ValueError, RuntimeError) as error:
+            print(f"Keymaker: composite rotational input rejected: {error}")
+            return 2
+        print(json.dumps({
+            "schema": "matrix.lock.composite_rotation_input.v1",
+            "protocol_id": result.protocol_id,
+            "protocol_sha256": manifest.sha256,
+            "request_sha256": sha256_file(path),
+            "equilibrium_MHz": result.equilibrium_MHz.tolist(),
+            "passive_delta_vib_MHz": result.passive_delta_vib_MHz.tolist(),
+            "reference_tensor_MHz": result.reference_tensor_MHz.tolist(),
+            "explicit_modes": list(result.explicit_modes),
+        }, indent=2))
+        return 0
     if args.list_protocols or args.explain_protocol:
         from matrix_core import (
             load_architect_zaff_reference_protocol,

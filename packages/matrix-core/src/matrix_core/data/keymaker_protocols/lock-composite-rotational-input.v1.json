@@ -1,0 +1,58 @@
+{
+  "schema": "matrix.keymaker.protocol_manifest.v1",
+  "protocol_id": "lock-composite-rotational-input.v1",
+  "manifest_version": "1.0.0",
+  "status": "approved",
+  "owner_operation": "rovib",
+  "entrypoint": "KEYMAKER",
+  "title": "Composite rotational predictions and predicates",
+  "summary": "Use a BDPCS3 equilibrium tensor with passive B3LYP/6-31+G(d) vibration-rotation corrections for quantum-chemical rotational input.",
+  "calculation_protocol": "spectroscopy.rotational.v1",
+  "aliases": [
+    "lock_composite_rotational_input",
+    "lock_rotational_qm_default"
+  ],
+  "dependencies": [
+    "lock-ground-state-rotational.v1"
+  ],
+  "routes": [],
+  "inputs": [
+    {
+      "name": "bdpcs3_equilibrium",
+      "schema": "oracle.xyz.rotational.v1",
+      "required": true
+    },
+    {
+      "name": "b3lyp_vibration_rotation",
+      "schema": "oracle.xyz.deltabvib.v1",
+      "required": true
+    },
+    {
+      "name": "mode_partition_and_axis_map",
+      "schema": "matrix.lock.composite_rotation_reference.v1",
+      "required": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "rotational_input",
+      "schema": "matrix.lock.composite_rotation_input.v1",
+      "required": true
+    }
+  ],
+  "gates": [
+    "Require equilibrium from BDPCS3, derived from the DPCS3 minimum with the approved bond corrections.",
+    "Require complete B3LYP/6-31+G(d) vibration-rotation rows with an explicit list of separately quantized modes.",
+    "Express isotope-compatible tensors in a common molecular frame and use B0 minus Be as the signed passive correction.",
+    "Keep the explicit large-amplitude vibrational corrections in the contracted Hamiltonian.",
+    "Treat published spectroscopic models as separate implementation references.",
+    "Stop at missing or incompatible inputs. A change of electronic method, basis or protocol needs explicit user approval."
+  ],
+  "implementation": {
+    "owner_api": "matrix_rovib.composite_rotational",
+    "action": "assemble_composite_rotational_input"
+  },
+  "coordinate_policy": "Use the same isotopic molecule and atom correspondence; align the B3LYP principal axes and the BDPCS3 tensor before addition. Derive any effective-frame fit predicates through the model's operator convention.",
+  "backend_policy": "Reuse qualified inputs. Acquire a missing DPCS3 minimum or missing B3LYP/6-31+G(d) anharmonic data only in an authorized electronic calculation; do not substitute another method.",
+  "change_policy": "new_version_and_explicit_approval"
+}

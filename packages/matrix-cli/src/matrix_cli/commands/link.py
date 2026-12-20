@@ -335,6 +335,34 @@ def _initial_symmetry_breaking_mode_displacement(args):
 
 
 def dispatch(args: argparse.Namespace, parser: argparse.ArgumentParser, root: Path):
+    if args.command == "link" and args.link_command == "bdpcs3":
+        from matrix_chem.geometry_io import read_xyz_atoms_coords, write_xyz
+        from matrix_link.bdpcs3 import refine_bdpcs3_hbf1
+
+        if args.xyz.resolve() == args.out.resolve():
+            parser.error("LINK BDPCS3 requires a separate output XYZ")
+        try:
+            atoms, coordinates, comment = read_xyz_atoms_coords(args.xyz)
+            result = refine_bdpcs3_hbf1(atoms, coordinates)
+            write_xyz(
+                args.out,
+                atoms,
+                result.coordinates_angstrom,
+                comment=f"{comment} | LINK HBF1 / weighted IS1" if comment else "LINK HBF1 / weighted IS1",
+                precision=12,
+            )
+        except (OSError, ValueError, RuntimeError) as exc:
+            parser.error(str(exc))
+        print(json.dumps({
+            "output_xyz": str(args.out),
+            "iterations": result.iterations,
+            "covalent_bond_count": result.covalent_bond_count,
+            "hydrogen_bond_count": result.hydrogen_bond_count,
+            "distance_rms_residual_angstrom": result.distance_rms_residual_angstrom,
+            "max_distance_residual_angstrom": result.max_distance_residual_angstrom,
+        }, indent=2))
+        return 0
+
     if args.command == "link" and args.link_command == "initialization-run":
         from matrix_link import (
             initialization_request_from_dict,
@@ -731,11 +759,14 @@ def dispatch(args: argparse.Namespace, parser: argparse.ArgumentParser, root: Pa
     if args.command == "link" and args.link_command == "optimize-input":
         from matrix_link import run_optimization_input
 
-        result = run_optimization_input(args.input, run_dir=args.run_dir)
+        options = {"apply_bdpcs3": True} if args.bdpcs3 else {}
+        result = run_optimization_input(args.input, run_dir=args.run_dir, **options)
         print(f"status: {result.status}")
         print(f"iterations: {len(result.iterations)}")
         print(f"final energy hartree: {result.final_energy_hartree:.12f}")
         print(f"log: {(args.run_dir / 'optimization.log').resolve()}")
+        if args.bdpcs3:
+            print(f"bdpcs3_report: {(args.run_dir / 'link_bdpcs3.json').resolve()}")
         return 0 if result.converged else 2
     if args.command == "link" and args.link_command == "optimize":
         args.geometry_correction_model = _select_geometry_correction_model(args)
@@ -1105,6 +1136,10 @@ def dispatch(args: argparse.Namespace, parser: argparse.ArgumentParser, root: Pa
                 json.dumps(canonical_resolved.to_dict(), indent=2, sort_keys=True) + "\n",
                 encoding="utf-8",
             )
+        if args.bdpcs3:
+            from matrix_link.bdpcs3 import prepare_dpcs3_backend
+
+            backend = prepare_dpcs3_backend(backend)
         convergence = {
             "normal": (1.0e-6, 4.5e-4, 3.0e-4, 1.8e-3, 1.2e-3),
             "tight": (1.0e-8, 1.5e-5, 1.0e-5, 6.0e-5, 4.0e-5),
@@ -1917,6 +1952,14 @@ def dispatch(args: argparse.Namespace, parser: argparse.ArgumentParser, root: Pa
             print(f"geometry_correction_report: {args.run_dir / 'geometry_correction.json'}")
         elif args.geometry_correction_model is not None:
             print("geometry_correction_status: skipped_unconverged")
+        if args.bdpcs3:
+            from matrix_link.bdpcs3 import write_postoptimization_bdpcs3
+
+            report = write_postoptimization_bdpcs3(
+                result, args.run_dir, charge=backend.charge, multiplicity=backend.multiplicity,
+            )
+            print(f"bdpcs3_status: {report['status']}")
+            print(f"bdpcs3_report: {args.run_dir / 'link_bdpcs3.json'}")
         print(f"status: {result.status}")
         print(f"converged: {int(result.converged)}")
         print(f"final_energy_hartree: {result.final_energy_hartree:.12g}")

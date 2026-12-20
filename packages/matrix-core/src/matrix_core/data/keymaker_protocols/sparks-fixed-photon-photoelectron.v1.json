@@ -1,0 +1,51 @@
+{
+  "schema": "matrix.keymaker.protocol_manifest.v1",
+  "protocol_id": "sparks-fixed-photon-photoelectron.v1",
+  "manifest_version": "1.0.0",
+  "status": "approved",
+  "owner_operation": "sparks",
+  "entrypoint": "KEYMAKER",
+  "title": "Compute fixed-photon photoelectron lines",
+  "summary": "Contract a saved continuum dipole table with nuclear transition moments at the requested photon energies.",
+  "calculation_protocol": "spectroscopy.photoelectron.v1",
+  "aliases": [],
+  "dependencies": [],
+  "routes": [
+    {
+      "menu": "prediction_assignment",
+      "action": "sparks.photoelectron",
+      "option_equals": {}
+    }
+  ],
+  "inputs": [
+    {
+      "name": "continuum_npz",
+      "schema": "npz",
+      "required": true
+    },
+    {
+      "name": "nuclear_npz",
+      "schema": "npz",
+      "required": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "photoelectron_lines_npz",
+      "schema": "npz",
+      "required": true
+    }
+  ],
+  "gates": [
+    "Require identical signed operator basis identities in the continuum and nuclear inputs.",
+    "Require integer angular channels and a residual charge when requesting angular anisotropy.",
+    "Retain the input fingerprints and write a new output on a qualified compute host."
+  ],
+  "implementation": {
+    "owner_api": "matrix_sparks.photoelectron_cli",
+    "action": "main"
+  },
+  "coordinate_policy": "Use the common coordinate frame, origin, mode signs and units identified by the inputs.",
+  "backend_policy": "Reuse the supplied electronic data. The SPARKS owner enforces the compute-host policy.",
+  "change_policy": "new_version_and_explicit_approval"
+}
