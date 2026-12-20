@@ -8,6 +8,12 @@ from pathlib import Path
 
 def add_commands(sub, *, root: Path) -> None:
     link_sub = sub.choices["link"]._matrix_link_subparsers
+    bdpcs3 = link_sub.add_parser(
+        "bdpcs3",
+        help="Apply HBF1 bond corrections and weighted IS1 reconstruction to a DPCS3 XYZ",
+    )
+    bdpcs3.add_argument("xyz", type=Path)
+    bdpcs3.add_argument("--out", type=Path, required=True, help="Corrected XYZ in angstrom")
     link_scan_prepare = link_sub.add_parser(
         "scan-prepare",
         help="Prepare LINK displaced geometries for external point calculations",
@@ -267,12 +273,18 @@ def add_commands(sub, *, root: Path) -> None:
     )
     link_optimize.add_argument("input", type=Path)
     link_optimize.add_argument("--run-dir", type=Path, required=True)
+    link_optimize.add_argument(
+        "--bdpcs3", action="store_true", help="Apply HBF1/weighted IS1 after DPCS3 converges",
+    )
     link_optimize_run = link_sub.add_parser(
         "optimize",
         help="Run the LINK information-efficient geometry optimizer",
     )
     link_optimize_run.add_argument("xyzin", type=Path)
     link_optimize_run.add_argument("--run-dir", type=Path, required=True)
+    link_optimize_run.add_argument(
+        "--bdpcs3", action="store_true", help="Apply HBF1/weighted IS1 after DPCS3 converges",
+    )
     link_optimize_run.add_argument(
         "--alpb-solvent",
         help="Use native self-consistent GFN2-ALPB implicit solvation",

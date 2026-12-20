@@ -7,6 +7,8 @@ import os
 import warnings
 
 _LAZY_EXPORTS = {
+    "assemble_composite_rotational_input": (".composite_rotational", "assemble_composite_rotational_input"),
+    "run_thermal_rovibrational_workflow": (".thermal_rovibrational_workflow", "run_thermal_rovibrational_workflow"),
     "CoupledContractedRovibLines": (".full_metric_rovib", "CoupledContractedRovibLines"),
     "coupled_contracted_rovibrational_lines": (".full_metric_rovib", "coupled_contracted_rovibrational_lines"),
     "LinearParallelHWProjection": (".herman_wallis", "LinearParallelHWProjection"),
