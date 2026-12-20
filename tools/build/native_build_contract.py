@@ -11,9 +11,6 @@ import sys
 import sysconfig
 from typing import Mapping
 
-import numpy
-
-
 NATIVE_BUILD_PREREQUISITE_SCHEMA = "matrix.native-build-prerequisites.v1"
 REQUIRED_NATIVE_EXTENSIONS = {
     "matrix-chem": "matrix_chem/_chem_native",
@@ -28,6 +25,8 @@ def inspect_native_build_prerequisites(
     environ: Mapping[str, str] | None = None,
 ) -> dict[str, object]:
     """Inspect prerequisites once before any MATRIX native build starts."""
+    import numpy
+
 
     environment = os.environ if environ is None else environ
     python_include = Path(sysconfig.get_path("include") or "").expanduser()

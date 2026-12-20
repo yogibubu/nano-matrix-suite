@@ -9,6 +9,7 @@ import json
 import os
 from pathlib import Path
 import platform
+import shlex
 import shutil
 import subprocess
 import sys
@@ -48,6 +49,35 @@ def _build_environment(root: Path) -> dict[str, str]:
             "PYTHONHASHSEED": "0",
             "SOURCE_DATE_EPOCH": _source_date_epoch(root),
         }
+    )
+    return environment
+
+
+def _wheel_build_environment(root: Path) -> dict[str, str]:
+    environment = _build_environment(root)
+    if sys.platform != "darwin":
+        return environment
+
+    def xcrun(*args: str) -> str:
+        return subprocess.check_output(
+            ["/usr/bin/xcrun", "--sdk", "macosx", *args], text=True
+        ).strip()
+
+    # A Conda interpreter's sysconfig can embed its own C++ include and
+    # library paths in the default compiler and shared-link commands.
+    # Build distributable wheels against the Apple SDK on either interpreter.
+    cc = shlex.quote(xcrun("--find", "clang"))
+    cxx = shlex.quote(xcrun("--find", "clang++"))
+    environment.update(
+        CC=cc,
+        CXX=cxx,
+        CFLAGS="-O2",
+        CXXFLAGS="-O2",
+        CPPFLAGS="",
+        LDFLAGS="",
+        LDSHARED=f"{cc} -bundle -undefined dynamic_lookup",
+        LDCXXSHARED=f"{cxx} -bundle -undefined dynamic_lookup",
+        SDKROOT=xcrun("--show-sdk-path"),
     )
     return environment
 
@@ -158,6 +188,38 @@ def _validate_wheel_contents(
     return native_extensions
 
 
+def _validate_macos_linkage(wheel: Path, extensions: tuple[str, ...]) -> None:
+    if not extensions:
+        return
+    with zipfile.ZipFile(wheel) as archive, tempfile.TemporaryDirectory(
+        prefix="matrix-wheel-linkage-"
+    ) as directory:
+        binary = Path(directory) / "extension"
+        for extension in extensions:
+            binary.write_bytes(archive.read(extension))
+            dependencies = subprocess.check_output(
+                ["/usr/bin/otool", "-L", str(binary)], text=True
+            )
+            libraries = {
+                line.strip().split(" (compatibility version ", 1)[0]
+                for line in dependencies.splitlines()
+                if " (compatibility version " in line
+            }
+            external = sorted(
+                library for library in libraries
+                if not library.startswith(("/usr/lib/", "/System/Library/"))
+            )
+            load_commands = subprocess.check_output(
+                ["/usr/bin/otool", "-l", str(binary)], text=True
+            )
+            if external or "cmd LC_RPATH" in load_commands:
+                raise RuntimeError(
+                    f"{wheel.name}: {extension} has nonportable macOS linkage "
+                    f"(external libraries: {external}, runtime search path: "
+                    f"{'cmd LC_RPATH' in load_commands})"
+                )
+
+
 def main() -> int:
     root = Path(__file__).resolve().parents[2]
     parser = argparse.ArgumentParser(
@@ -188,7 +250,7 @@ def main() -> int:
         raise RuntimeError(
             f"component versions differ from the canonical monorepo version: {package_versions}"
         )
-    build_environment = _build_environment(root)
+    build_environment = _wheel_build_environment(root)
     with tempfile.TemporaryDirectory(prefix="matrix-wheelhouse-build-") as temporary_text:
         temporary_root = Path(temporary_text)
         staging_root = temporary_root / "source"
@@ -232,6 +294,9 @@ def main() -> int:
         )
         for distribution, wheel in sorted(wheels_by_distribution.items())
     }
+    if sys.platform == "darwin":
+        for distribution, wheel in wheels_by_distribution.items():
+            _validate_macos_linkage(wheel, native_extensions[distribution])
     manifest = {
         "schema": WHEELHOUSE_SCHEMA,
         "matrix_revision": _revision(root),

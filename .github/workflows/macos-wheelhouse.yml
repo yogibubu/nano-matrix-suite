@@ -1,0 +1,94 @@
+name: Portable macOS wheelhouse
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/macos-wheelhouse.yml"
+      - "tools/build/**"
+      - "packages/*/setup.py"
+      - "packages/*/pyproject.toml"
+      - "packages/*/src/**/*.cpp"
+      - "config/python/matrix-build-toolchain.lock"
+      - "examples/released_replays/**"
+      - "VERSION"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/macos-wheelhouse.yml"
+      - "tools/build/**"
+      - "packages/*/setup.py"
+      - "packages/*/pyproject.toml"
+      - "packages/*/src/**/*.cpp"
+      - "config/python/matrix-build-toolchain.lock"
+      - "examples/released_replays/**"
+      - "VERSION"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build ARM64 wheels from Miniforge Python
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: conda-incubator/setup-miniconda@be893c923ea9cf1cf7cd510fbdde27c7e18cbdcb # v4.1.0
+        with:
+          miniforge-version: "26.9.4-2"
+          activate-environment: matrix-wheel-build
+          python-version: "3.12"
+      - name: Build with the Apple SDK
+        shell: bash -el {0}
+        run: |
+          test "$(uname -m)" = arm64
+          test -d "$CONDA_PREFIX/conda-meta"
+          python tools/build/build_matrix_wheelhouse.py "$RUNNER_TEMP/wheelhouse"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: macos-arm64-cp312-wheelhouse
+          path: ${{ runner.temp }}/wheelhouse
+          if-no-files-found: error
+
+  replay:
+    name: Install and replay on clean macOS ARM64
+    runs-on: macos-15
+    needs: build
+    timeout-minutes: 15
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      VECLIB_MAXIMUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v5
+        with:
+          name: macos-arm64-cp312-wheelhouse
+          path: ${{ runner.temp }}/wheelhouse
+      - name: Install from the wheelhouse and run the archived examples
+        shell: bash
+        run: |
+          unset DYLD_LIBRARY_PATH DYLD_FALLBACK_LIBRARY_PATH PYTHONPATH PYTHONHOME
+          test -z "${CONDA_PREFIX:-}"
+          release_version=$(cat VERSION)
+          cd "$RUNNER_TEMP"
+          python -m venv "$RUNNER_TEMP/clean"
+          runtime="$RUNNER_TEMP/clean/bin/python"
+          "$runtime" -m pip install --only-binary=:all: pyscf==2.14.0
+          "$runtime" -m pip install --only-binary=:all: --find-links "$RUNNER_TEMP/wheelhouse" "matrix-cli==$release_version"
+          "$runtime" -m pip check
+          purelib=$("$runtime" -I -c 'import sysconfig; print(sysconfig.get_paths()["purelib"])')
+          "$runtime" -I "$GITHUB_WORKSPACE/tools/audit/check_matrix_import_isolation.py" \
+            --expected-root "$purelib" \
+            --require-native matrix_chem._chem_native \
+            --require-native matrix_gfn2._gfn2_native \
+            --require-native matrix_link._optimizer_native \
+            --require-native matrix_mifune._mifune_native \
+            --require-native matrix_rovib._lock_native \
+            --require-native matrix_zaff._zaff_native
+          "$runtime" -I -m matrix_core.protocol_library --verify-implementations --require-complete --output keymaker-audit.json
+          "$runtime" -I "$GITHUB_WORKSPACE/examples/released_replays/replay.py" --output "$RUNNER_TEMP/replay"

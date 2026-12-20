@@ -28,6 +28,10 @@ scientific packages.
 Use Python 3.11–3.13 and a C++17 toolchain. Build and install the suite from
 this checkout.
 
+On macOS, install the Xcode Command Line Tools or Xcode. The wheelhouse
+builder uses Apple Clang and the macOS SDK, including when Python comes
+from a Conda environment.
+
 ```sh
 git clone https://github.com/yogibubu/nano-matrix-suite.git
 cd nano-matrix-suite
