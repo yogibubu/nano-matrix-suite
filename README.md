@@ -35,7 +35,7 @@ python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install --only-binary=pyscf pyscf==2.14.0
 python tools/build/build_matrix_wheelhouse.py wheelhouse
-python -m pip install --find-links wheelhouse matrix-cli==0.1.0rc8
+python -m pip install --find-links wheelhouse matrix-cli==0.1.0rc9
 python -m pip check
 matrix --help
 ```
@@ -46,8 +46,8 @@ three xTB weights. To request the geometry correction, use
 and `--geometry-correction`. See the [installation guide](docs/INSTALL_MATRIX.md)
 for desktop setup and external backends.
 
-[Publication notes](docs/releases/NANO_MATRIX_0.1.0rc8.md) describe the public
-scope and LOCK checks. [Scientific data and checksums](docs/SCIENTIFIC_DATA.md)
+[Release notes](docs/releases/NANO_MATRIX_0.1.0rc9.md) describe the public
+packages and verification. [Scientific data and checksums](docs/SCIENTIFIC_DATA.md)
 describes the archived inputs. A normal installation uses the bundled fixtures.
 
 ## Initial Scope

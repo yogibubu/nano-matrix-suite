@@ -4,24 +4,24 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "matrix-mifune"
-version = "0.1.0rc8"
+version = "0.1.0rc9"
 description = "MIFUNE state-of-the-art molecular dynamics and Langevin sampling for MATRIX"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
-  "matrix-chem==0.1.0rc8",
-  "matrix-core==0.1.0rc8",
-  "matrix-epoc==0.1.0rc8",
-  "matrix-link==0.1.0rc8",
-  "matrix-numerics==0.1.0rc8",
-  "matrix-zaff==0.1.0rc8",
-  "matrix-smith==0.1.0rc8",
+  "matrix-chem==0.1.0rc9",
+  "matrix-core==0.1.0rc9",
+  "matrix-epoc==0.1.0rc9",
+  "matrix-link==0.1.0rc9",
+  "matrix-numerics==0.1.0rc9",
+  "matrix-zaff==0.1.0rc9",
+  "matrix-smith==0.1.0rc9",
   "numpy>=1.24",
 ]
 
 [project.optional-dependencies]
 gpu = ["torch>=2.6"]
-gfn2-zaff-composite = ["matrix-link[gfn2-zaff-composite]==0.1.0rc8"]
+gfn2-zaff-composite = ["matrix-link[gfn2-zaff-composite]==0.1.0rc9"]
 
 [project.scripts]
 matrix-mifune = "matrix_mifune.cli:main"

@@ -4,20 +4,20 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "matrix-sparks"
-version = "0.1.0rc8"
+version = "0.1.0rc9"
 description = "SPARKS spectral continuum solvers and batch electronic grid services"
 requires-python = ">=3.11"
-dependencies = ["matrix-apoc==0.1.0rc8", "matrix-numerics==0.1.0rc8", "numpy>=1.24", "scipy>=1.15"]
+dependencies = ["matrix-apoc==0.1.0rc9", "matrix-numerics==0.1.0rc9", "numpy>=1.24", "scipy>=1.15"]
 
 [project.scripts]
 sparks-response = "matrix_sparks.response_cli:main"
 sparks-photoelectron = "matrix_sparks.photoelectron_cli:main"
 
 [project.optional-dependencies]
-vrc = ["matrix-kinetics==0.1.0rc8"]
-vibronic = ["matrix-trinity==0.1.0rc8"]
-pyscf = ["matrix-apoc[pyscf]==0.1.0rc8"]
-gaussian-fchk = ["matrix-apoc[gaussian-fchk]==0.1.0rc8"]
+vrc = ["matrix-kinetics==0.1.0rc9"]
+vibronic = ["matrix-trinity==0.1.0rc9"]
+pyscf = ["matrix-apoc[pyscf]==0.1.0rc9"]
+gaussian-fchk = ["matrix-apoc[gaussian-fchk]==0.1.0rc9"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

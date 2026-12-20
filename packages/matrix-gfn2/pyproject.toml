@@ -4,18 +4,18 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "matrix-gfn2"
-version = "0.1.0rc8"
+version = "0.1.0rc9"
 description = "Independent MATRIX implementation of the GFN2-xTB energy model"
 requires-python = ">=3.11"
 dependencies = [
-  "matrix-numerics==0.1.0rc8",
-  "matrix-qm==0.1.0rc8",
+  "matrix-numerics==0.1.0rc9",
+  "matrix-qm==0.1.0rc9",
   "numpy>=1.24",
 ]
 
 [project.optional-dependencies]
 gpu = ["torch>=2.1", "threadpoolctl>=3.1"]
-oracle-linked = ["matrix-oracle==0.1.0rc8"]
+oracle-linked = ["matrix-oracle==0.1.0rc9"]
 fmm = ["fmm3dpy>=2.1.0"]
 ml = ["torch>=2.1"]
 solvation = ["torch>=2.1"]

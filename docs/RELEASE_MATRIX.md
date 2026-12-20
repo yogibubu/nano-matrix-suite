@@ -1,6 +1,6 @@
 # MATRIX release-candidate procedure
 
-Release candidate 8 is the integrated freeze of the current MATRIX codebase.
+Release candidate 9 is the integrated freeze of the current MATRIX codebase.
 It adds the complete capability-driven desktop surface for Keymaker and every
 scientific tool, persistent workflow/job coordination, artifact dashboards,
 the shared ZAFF force-field library with an explicit GFN-FF fallback, the
@@ -32,7 +32,7 @@ promoted by strain-induced delocalization proxies.  Ferrocene eligibility
 ignores metal--ring coordination contacts when counting the non-metal valence
 environment.
 
-The current integrated candidate is `0.1.0rc8`; a stable `0.1.0` is created
+The current integrated candidate is `0.1.0rc9`; a stable `0.1.0` is created
 only after the consumer and clean-install gates below pass. All in-tree
 components use the version in the root `VERSION` file and pin one another to
 that exact value. The integrated tag freezes one coherent repository revision,

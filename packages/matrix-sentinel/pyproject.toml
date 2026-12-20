@@ -4,21 +4,21 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "matrix-sentinel"
-version = "0.1.0rc8"
+version = "0.1.0rc9"
 description = "MATRIX sequential, genetic, Monte Carlo, and Wang-Landau exploration"
 requires-python = ">=3.11"
 dependencies = [
-  "matrix-chem==0.1.0rc8",
-  "matrix-core==0.1.0rc8",
-  "matrix-cypher==0.1.0rc8",
+  "matrix-chem==0.1.0rc9",
+  "matrix-core==0.1.0rc9",
+  "matrix-cypher==0.1.0rc9",
   "numpy>=1.24",
 ]
 
 [project.optional-dependencies]
 cpu = ["numba>=0.62,<0.63"]
 gpu = ["torch>=2.0"]
-refinement = ["matrix-xtb==0.1.0rc8"]
-zaff = ["matrix-zaff==0.1.0rc8"]
+refinement = ["matrix-xtb==0.1.0rc9"]
+zaff = ["matrix-zaff==0.1.0rc9"]
 
 [project.scripts]
 matrix-sentinel = "matrix_sentinel.cli:main"
