@@ -1,0 +1,94 @@
+name: Released wheel examples
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/released-replays.yml"
+      - "examples/released_replays/**"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/released-replays.yml"
+      - "examples/released_replays/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    name: 0.1.0rc9 replay (${{ matrix.platform }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            python: "3.11"
+            platform: linux-x86_64-cp311
+            sha256: e11b0fb77ab610bcd71b8b9ba6ac655c93ffece18c46ef15fc5ad43ee78c2cb9
+          - runner: macos-15
+            python: "3.12"
+            platform: macos-arm64-cp312
+            sha256: 7603634b12d2416304ccc437b3a0fa00cbe7cd214820984ebb976ef11f0a4713
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      VECLIB_MAXIMUM_THREADS: "1"
+      MPLBACKEND: Agg
+      MATRIX_RELEASE_PLATFORM: ${{ matrix.platform }}
+      MATRIX_RELEASE_SHA256: ${{ matrix.sha256 }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install Linux wheel runtime libraries
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libopenblas0 libgomp1
+      - name: Prepare the published macOS wheels’ C++ runtime
+        if: runner.os == 'macOS'
+        run: sh examples/released_replays/prepare-macos-runtime.sh "$RUNNER_TEMP/nano-matrix-cxx"
+      - name: Install the published 0.1.0rc9 wheels
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP"
+          archive="nano-MATRIX-0.1.0rc9-${MATRIX_RELEASE_PLATFORM}-wheelhouse.tar.gz"
+          base_url="https://github.com/yogibubu/nano-matrix-suite/releases/download/0.1.0rc9"
+          curl --fail --silent --show-error --location --retry 3 "$base_url/$archive" --output "$archive"
+          printf '%s  %s\n' "$MATRIX_RELEASE_SHA256" "$archive" | shasum -a 256 -c -
+          tar -xzf "$archive"
+          python -m venv "$RUNNER_TEMP/release-venv"
+          runtime="$RUNNER_TEMP/release-venv/bin/python"
+          "$runtime" -m pip install --only-binary=:all: pyscf==2.14.0
+          "$runtime" -m pip install --only-binary=:all: --find-links "$RUNNER_TEMP/wheelhouse" matrix-cli==0.1.0rc9
+          "$runtime" -m pip check
+      - name: Verify installed packages and replay archived inputs
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP"
+          runtime="$RUNNER_TEMP/release-venv/bin/python"
+          if [ "$RUNNER_OS" = macOS ]; then
+            export DYLD_LIBRARY_PATH="$RUNNER_TEMP/nano-matrix-cxx/lib${DYLD_LIBRARY_PATH:+:$DYLD_LIBRARY_PATH}"
+          fi
+          "$runtime" -I - <<'PY'
+          from importlib import import_module, metadata
+          from pathlib import Path
+          import sys
+
+          assert metadata.version("matrix-cli") == "0.1.0rc9"
+          installation = Path(sys.prefix).resolve()
+          for name in (
+              "matrix_gui.keymaker_cli",
+              "matrix_trinity",
+              "matrix_rovib._lock_native",
+              "matrix_sparks",
+          ):
+              path = Path(import_module(name).__file__).resolve()
+              assert path.is_relative_to(installation), path
+          PY
+          "$runtime" -I -m matrix_core.protocol_library --verify-implementations --require-complete --output keymaker-audit.json
+          "$runtime" -I "$GITHUB_WORKSPACE/examples/released_replays/replay.py" --output "$RUNNER_TEMP/replay"
