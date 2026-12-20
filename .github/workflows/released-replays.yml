@@ -49,6 +49,9 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends libopenblas0 libgomp1
+      - name: Prepare the published macOS wheels’ C++ runtime
+        if: runner.os == 'macOS'
+        run: sh examples/released_replays/prepare-macos-runtime.sh "$RUNNER_TEMP/nano-matrix-cxx"
       - name: Install the published 0.1.0rc9 wheels
         shell: bash
         run: |
@@ -68,6 +71,9 @@ jobs:
         run: |
           cd "$RUNNER_TEMP"
           runtime="$RUNNER_TEMP/release-venv/bin/python"
+          if [ "$RUNNER_OS" = macOS ]; then
+            export DYLD_LIBRARY_PATH="$RUNNER_TEMP/nano-matrix-cxx/lib${DYLD_LIBRARY_PATH:+:$DYLD_LIBRARY_PATH}"
+          fi
           "$runtime" -I - <<'PY'
           from importlib import import_module, metadata
           from pathlib import Path

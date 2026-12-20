@@ -13,6 +13,19 @@ The example writes the resolved KeyMaker request, the LOCK rovibrational lines
 and summary, and an NPZ with the SPARKS lines. Both calculations reuse archived
 numerical inputs. The examples require no electronic-structure backend.
 
+### C++ runtime for the macOS ARM64 0.1.0rc9 wheels
+
+These wheels link to the conda-forge C++ runtime used for the release build.
+On a Mac without that runtime already available to the loader, use the
+following command. The helper verifies the dependency checksum and places
+the library in a private directory for this invocation.
+
+```sh
+runtime_lib=$(sh examples/released_replays/prepare-macos-runtime.sh "$(mktemp -d)/libcxx")
+DYLD_LIBRARY_PATH="$runtime_lib${DYLD_LIBRARY_PATH:+:$DYLD_LIBRARY_PATH}" \
+  python examples/released_replays/replay.py --output /tmp/nano-matrix-replay
+```
+
 ## Formaldehyde through KeyMaker, TRINITY and LOCK
 
 The input bundle preserves the model and signed transition moments from the
