@@ -23,6 +23,29 @@ The scientific tools remain separate internal windows selected as the guided
 project requires. Stable service, CLI and manifest contracts separate the
 scientific packages.
 
+## Install on Apple Silicon from the public release
+
+The [macOS packaging release](https://github.com/yogibubu/nano-matrix-suite/releases/tag/0.1.0rc9-macos.1)
+provides prebuilt wheels for macOS arm64 and CPython 3.12. Use a fresh virtual
+environment. The installation requires internet access for third-party wheels
+and uses the standard Python package index.
+
+```sh
+base_url=https://github.com/yogibubu/nano-matrix-suite/releases/download/0.1.0rc9-macos.1
+archive=nano-MATRIX-0.1.0rc9-macos-arm64-cp312-wheelhouse.tar.gz
+curl -fLO "$base_url/$archive"
+curl -fLO "$base_url/SHA256SUMS.txt"
+shasum -a 256 -c SHA256SUMS.txt
+mkdir nano-matrix-wheelhouse
+tar -xzf "$archive" -C nano-matrix-wheelhouse
+python3.12 -m venv .venv
+. .venv/bin/activate
+python -m pip install --only-binary=:all: pyscf==2.14.0
+python -m pip install --only-binary=:all: --find-links nano-matrix-wheelhouse matrix-cli==0.1.0rc9
+python -m pip check
+matrix --help
+```
+
 ## Install from source
 
 Use Python 3.11–3.13 and a C++17 toolchain. Build and install the suite from

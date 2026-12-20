@@ -23,6 +23,11 @@ on:
       - "examples/released_replays/**"
       - "VERSION"
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Public release tag to replay instead of building wheels"
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -30,6 +35,7 @@ permissions:
 jobs:
   build:
     name: Build ARM64 wheels from Miniforge Python
+    if: inputs.release_tag == ''
     runs-on: macos-15
     timeout-minutes: 20
     steps:
@@ -55,6 +61,7 @@ jobs:
     name: Install and replay on clean macOS ARM64
     runs-on: macos-15
     needs: build
+    if: ${{ !cancelled() && (needs.build.result == 'success' || inputs.release_tag != '') }}
     timeout-minutes: 15
     env:
       OMP_NUM_THREADS: "1"
@@ -62,13 +69,33 @@ jobs:
       VECLIB_MAXIMUM_THREADS: "1"
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.release_tag || github.sha }}
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - uses: actions/download-artifact@v5
+        if: inputs.release_tag == ''
         with:
           name: macos-arm64-cp312-wheelhouse
           path: ${{ runner.temp }}/wheelhouse
+      - name: Download and verify the public release
+        if: inputs.release_tag != ''
+        shell: bash
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          cd "$RUNNER_TEMP"
+          archive="nano-MATRIX-$(cat "$GITHUB_WORKSPACE/VERSION")-macos-arm64-cp312-wheelhouse.tar.gz"
+          base_url="https://github.com/${GITHUB_REPOSITORY}/releases/download/${RELEASE_TAG}"
+          curl --fail --silent --show-error --location --remote-name "$base_url/$archive"
+          curl --fail --silent --show-error --location --remote-name "$base_url/SHA256SUMS.txt"
+          shasum -a 256 -c SHA256SUMS.txt
+          mkdir wheelhouse
+          tar -xzf "$archive" -C wheelhouse
+          expected_revision=$(git -C "$GITHUB_WORKSPACE" rev-parse HEAD)
+          actual_revision=$(python -c 'import json; print(json.load(open("wheelhouse/matrix-wheelhouse-manifest.json"))["matrix_revision"])')
+          test "$actual_revision" = "$expected_revision"
       - name: Install from the wheelhouse and run the archived examples
         shell: bash
         run: |
