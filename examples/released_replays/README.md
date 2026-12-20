@@ -1,9 +1,11 @@
 # Replay two archived nano-MATRIX examples
 
-Install the wheelhouse for your platform by following the [0.1.0rc9
-installation guide](../../docs/releases/NANO_MATRIX_0.1.0rc9.md). With that
-environment activated, run from the root of this checkout. Choose a new
-output directory for each run.
+On Linux x86-64, use the public 0.1.0rc9 wheels and follow the
+[release installation guide](../../docs/releases/NANO_MATRIX_0.1.0rc9.md).
+On Apple Silicon, use the 0.1.0rc9-macos.1 wheels and follow the
+[macOS installation instructions](../../README.md#install-on-apple-silicon-from-the-public-release).
+With the environment activated, run from the root of this checkout. Choose
+a new output directory for each run.
 
 ```sh
 python examples/released_replays/replay.py --output /tmp/nano-matrix-replay
@@ -12,19 +14,6 @@ python examples/released_replays/replay.py --output /tmp/nano-matrix-replay
 The example writes the resolved KeyMaker request, the LOCK rovibrational lines
 and summary, and an NPZ with the SPARKS lines. Both calculations reuse archived
 numerical inputs. The examples require no electronic-structure backend.
-
-### C++ runtime for the macOS ARM64 0.1.0rc9 wheels
-
-These wheels link to the conda-forge C++ runtime used for the release build.
-On a Mac without that runtime already available to the loader, use the
-following command. The helper verifies the dependency checksum and places
-the library in a private directory for this invocation.
-
-```sh
-runtime_lib=$(sh examples/released_replays/prepare-macos-runtime.sh "$(mktemp -d)/libcxx")
-DYLD_LIBRARY_PATH="$runtime_lib${DYLD_LIBRARY_PATH:+:$DYLD_LIBRARY_PATH}" \
-  python examples/released_replays/replay.py --output /tmp/nano-matrix-replay
-```
 
 ## Formaldehyde through KeyMaker, TRINITY and LOCK
 
