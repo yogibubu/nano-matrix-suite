@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.keymaker.thermal_rovibrational_request.v1",
+  "type": "object",
+  "required": [
+    "schema",
+    "bundle",
+    "outdir",
+    "temperature_K",
+    "j_max",
+    "population_energy_source",
+    "allowed_compute_hosts",
+    "memory_budget_bytes"
+  ],
+  "properties": {
+    "schema": {
+      "const": "matrix.keymaker.thermal_rovibrational_request.v1"
+    },
+    "bundle": {
+      "type": "string"
+    },
+    "outdir": {
+      "type": "string"
+    },
+    "temperature_K": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "j_max": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "population_energy_source": {
+      "const": "calculated"
+    },
+    "allowed_compute_hosts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "memory_budget_bytes": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "strength_zero_D2": {
+      "type": "number",
+      "minimum": 0
+    },
+    "comparisons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "numerator",
+          "denominator"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "numerator": {
+            "type": "object",
+            "minProperties": 1
+          },
+          "denominator": {
+            "type": "object",
+            "minProperties": 1
+          },
+          "observed_ratio": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "automatic_choices": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false
+}

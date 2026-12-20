@@ -23,9 +23,9 @@ def test_calculation_protocol_atlas_freezes_gateway_and_lifecycle() -> None:
     )
     assert atlas.payload["scientific_decision_policy"] == "scientific_owner_only"
     assert tuple(atlas.payload["lifecycle"]) == CALCULATION_LIFECYCLE
-    assert len(atlas.protocols) == 32
+    assert len(atlas.protocols) == 35
     # The single-mode ESALC-I route is versioned separately from the complete route.
-    assert len(atlas.keymaker_routes) == 105
+    assert len(atlas.keymaker_routes) == 110
     assert atlas.resolve_keymaker_action(
         "prediction_assignment", "architect.qualify_single_hole_reference"
     ).protocol_id == "field.fit.v1"

@@ -73,7 +73,7 @@ def test_installed_keymaker_protocol_library_is_complete_and_stable() -> None:
 
     library = load_keymaker_protocol_library()
     identifiers = {item.protocol_id for item in library.manifests}
-    assert len(library.manifests) == len(identifiers)
+    assert len(library.manifests) == len(identifiers) == 120
     assert {"lcb26-mp2-harmonic.v1", "lcb26-mp2-harmonic.v2"} <= identifiers
     assert len(library.sha256) == 64
     assert library.sha256 == EXPECTED_KEYMAKER_PROTOCOL_LIBRARY_SHA256

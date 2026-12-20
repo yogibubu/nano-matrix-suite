@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Automatic finite-reference radiative cascade request",
+  "type": "object",
+  "required": [
+    "schema",
+    "files",
+    "input_sha256",
+    "coordinate_id",
+    "outdir",
+    "allowed_compute_hosts"
+  ],
+  "properties": {
+    "schema": {
+      "const": "matrix.keymaker.radiative_cascade_request.v1"
+    },
+    "protocol_id": {
+      "const": "trinity-radiative-cascade.v1"
+    },
+    "files": {
+      "type": "object",
+      "required": [
+        "field",
+        "dipole",
+        "reference",
+        "preparation"
+      ],
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "input_sha256": {
+      "type": "object",
+      "required": [
+        "field",
+        "dipole",
+        "reference",
+        "preparation"
+      ],
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      }
+    },
+    "coordinate_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "outdir": {
+      "type": "string",
+      "minLength": 1
+    },
+    "allowed_compute_hosts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "probability_target": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "exclusiveMaximum": 1,
+      "default": 0.01
+    },
+    "energy_target": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "exclusiveMaximum": 1,
+      "default": 0.01
+    },
+    "workers": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 16
+    },
+    "stage_pairs": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 150000
+    },
+    "native_batch_size": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 4
+    },
+    "maximum_new_pairs": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "maximum_seconds": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "exclusiveMinimum": 0
+    },
+    "memory_budget_bytes": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "statistical_policy": {
+      "const": "validate_only"
+    },
+    "sampling_validation": {
+      "type": "boolean",
+      "default": false
+    },
+    "sampling_options": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "seed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "replicas": {
+          "type": "integer",
+          "minimum": 3,
+          "default": 32
+        },
+        "draws_per_replica": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 8192
+        },
+        "control_fraction": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 1,
+          "description": "Explicit legacy random retained fraction; mutually exclusive with ladder control distance."
+        },
+        "tolerance": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 1,
+          "default": 0.01
+        },
+        "sampling_scheme": {
+          "enum": [
+            "iid",
+            "stratified"
+          ],
+          "default": "stratified"
+        },
+        "control_distance": {
+          "type": "integer",
+          "minimum": 4,
+          "description": "Optional exact ladder-distance control; retains all nonzero zeroth and first perturbative orders."
+        }
+      },
+      "not": {
+        "required": [
+          "control_distance",
+          "control_fraction"
+        ]
+      }
+    }
+  }
+}

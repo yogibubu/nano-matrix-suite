@@ -239,6 +239,7 @@ jobs:
         run: |
           source scripts/matrix_env.sh
           matrix-set
+          python -m matrix_core.protocol_library --verify-implementations --require-complete
           python tools/campaigns/run_ci_core_tests.py
 
   oracle-clean-install:

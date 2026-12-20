@@ -8,6 +8,72 @@ import numpy as np
 from .native_rotor import angular_momentum_operators, dipole_transition_matrix
 
 
+def leading_centrifugal_dipole(energies_cm, moments_debye,
+                              rotational_vertices_cm, retained, *,
+                              minimum_gap_cm=1.):
+    """Return coefficients of J_a J_b D_p and D_p J_a J_b.
+
+    The producer supplies V_ab = (1/2) sum_i G'[n+a,n+b,i] Q_i
+    in the *assigned vibrational eigenbasis*, together with complete moments
+    connecting the same virtual domain. Diagonal vertices do not mix states.
+    Nonzero near-degenerate vertices are rejected: those states must instead
+    enter an explicit coupled Hamiltonian. No denominator clipping is used.
+    The rotational contribution to the resolvent is neglected at this leading
+    order; centrifugal energies already present in a rotor are not added again.
+    """
+    E=np.asarray(energies_cm,float);mu=np.asarray(moments_debye,complex)
+    V=np.asarray(rotational_vertices_cm,complex);P=np.asarray(retained,int)
+    n=len(E)
+    if (E.ndim!=1 or mu.shape!=(3,n,n) or V.shape!=(3,3,n,n)
+            or P.ndim!=1 or not len(P) or len(set(P))!=len(P)
+            or np.any(P<0) or np.any(P>=n) or minimum_gap_cm<=0
+            or not all(np.all(np.isfinite(x)) for x in (E,mu,V))):
+        raise ValueError('complete phase-consistent energies, dipoles, vertices and retained indices required')
+    if (not np.allclose(mu,mu.conj().swapaxes(-1,-2),atol=1e-10)
+            or not np.allclose(V,V.conj().swapaxes(-1,-2),atol=1e-10)
+            or not np.allclose(V,V.swapaxes(0,1),atol=1e-10)):
+        raise ValueError('Hermitian dipoles and symmetric Hermitian rotational vertices required')
+    gaps=E[P,None]-E[None,:]
+    diagonal=P[:,None]==np.arange(n)[None,:]
+    numerator=V[:,:,P,:].copy()
+    numerator[:,: ,diagonal]=0
+    near=(abs(gaps)<minimum_gap_cm)&~diagonal
+    if np.max(abs(numerator[:,:,near]),initial=0)>1e-12:
+        raise ValueError('near-degenerate centrifugal vertex requires an explicit interacting space')
+    inverse=np.zeros_like(gaps)
+    np.divide(1.,gaps,out=inverse,where=~diagonal&~near)
+    mixing=numerator*inverse[None,None,:,:]
+    left=np.einsum('abuk,pkv->pabuv',mixing,mu[:,:,P],optimize=True)
+    right=left.conj().swapaxes(-1,-2)
+    report=dict(model='leading linear-rotational-metric centrifugal contact dipole',
+        virtual_states=n,retained_states=len(P),minimum_gap_cm=minimum_gap_cm,
+        maximum_mixing_coefficient_per_J2=float(abs(mixing).max(initial=0)),
+        maximum_coefficient_D=float(abs(left).max(initial=0)),
+        includes_coriolis=False,includes_quadratic_metric=False,
+        rotational_energy_in_resolvent=False,empirical_intensity_fit=False)
+    return left,right,report
+
+
+def herman_wallis_operator(left, right, jl, ju, representation):
+    """Assemble the body-fixed correction with both endpoint rotors."""
+    from .native_rotor import angular_momentum_operators,dipole_transition_matrix
+    L=np.asarray(left,complex);R=np.asarray(right,complex)
+    if L.shape!=R.shape or L.ndim!=5 or L.shape[:3]!=(3,3,3) or L.shape[-1]!=L.shape[-2]:
+        raise ValueError('matched p,a,b,v,v effective dipole coefficients required')
+    def axes(J):
+        # The native API returns the physical a,b,c axes for this representation.
+        return angular_momentum_operators(J,representation)
+    low,up=axes(jl),axes(ju)
+    result=np.zeros((L.shape[-1]*(2*jl+1),L.shape[-1]*(2*ju+1)),complex)
+    for p,axis in enumerate(('a','b','c')):
+        D=dipole_transition_matrix(jl,ju,axis,representation)
+        for a in range(3):
+            for b in range(3):
+                if np.any(L[p,a,b]):result+=np.kron(L[p,a,b],low[a]@low[b]@D)
+                if np.any(R[p,a,b]):result+=np.kron(R[p,a,b],D@up[a]@up[b])
+    return result
+
+
 WATSON_REFERENCES = (
     "10.1016/0022-2852(87)90108-1", "10.1016/0022-2852(88)90342-6",
     "10.1016/0022-2852(92)90470-9")

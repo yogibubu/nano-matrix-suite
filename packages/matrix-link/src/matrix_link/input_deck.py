@@ -270,6 +270,7 @@ def run_optimization_input(
     run_dir: Path | str,
     constraint_path_override: Path | None = None,
     cartesian_seed: np.ndarray | None = None,
+    apply_bdpcs3: bool = False,
 ) -> OptimizerResult:
     """Translate a public input deck into MATRIX state and run LINK."""
 
@@ -451,6 +452,10 @@ def run_optimization_input(
             )
         else:
             backend = vacuum_backend
+    if apply_bdpcs3:
+        from .bdpcs3 import prepare_dpcs3_backend
+
+        backend = prepare_dpcs3_backend(backend)
     initial_hessian = None
     initial_hessian_source = "metric-diagonal"
     if deck.initial_hessian_path is not None:
@@ -491,6 +496,12 @@ def run_optimization_input(
         initial_hessian_source=initial_hessian_source,
     )
     write_optimization_log(root / "optimization.log", deck, result)
+    if apply_bdpcs3:
+        from .bdpcs3 import write_postoptimization_bdpcs3
+
+        write_postoptimization_bdpcs3(
+            result, root, charge=deck.charge, multiplicity=deck.multiplicity,
+        )
     return result
 
 

@@ -1,0 +1,54 @@
+{
+  "schema": "matrix.keymaker.protocol_manifest.v1",
+  "protocol_id": "trinity-radiative-cascade.v1",
+  "manifest_version": "1.0.0",
+  "status": "approved",
+  "owner_operation": "trinity",
+  "entrypoint": "KEYMAKER",
+  "title": "Automatic coherent radiative cascade",
+  "summary": "Resume acquired common-frame molecular fields and a finite GVPT2 reference; acquire sparse complete downward columns, independently replay them and stop only when probability and energy residuals pass for M and M+E.",
+  "calculation_protocol": "spectroscopy.variational.v1",
+  "aliases": [
+    "radiative_cascade",
+    "anharmonic_cooling"
+  ],
+  "dependencies": [],
+  "routes": [
+    {
+      "menu": "prediction_assignment",
+      "action": "trinity.radiative_cascade",
+      "option_equals": {}
+    }
+  ],
+  "inputs": [
+    {
+      "name": "cascade_request",
+      "schema": "matrix.keymaker.radiative_cascade_request.v1",
+      "required": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "cascade_result",
+      "schema": "matrix.trinity.radiative_cascade_result.v1",
+      "required": true
+    }
+  ],
+  "gates": [
+    "Explicitly selected Oracle or MAC-STUDIO identity; no laptop production",
+    "Frozen common coordinate identity, source SHA256 hashes, energies, resonant eigenvectors and preparation",
+    "Retain acquired potential, kinetic metric, mixed dipole derivatives and cold corrections; no missing derivative is inferred",
+    "Sparse exact parity and PT2/D3 degree zeros; unknown allowed moments remain unknown",
+    "Persist every completed moment batch; resume without overwriting completed columns",
+    "Independent coherent replay and probability/energy balance before promotion",
+    "Both first-hit probability and energy residual pass separately for M and M+E",
+    "Unqualified statistical estimates cannot replace exact rates or certify coverage"
+  ],
+  "implementation": {
+    "owner_api": "matrix_trinity.cascade_workflow",
+    "action": "run_cascade_workflow"
+  },
+  "coordinate_policy": "Consume a producer-validated common modal image of the internal-coordinate field. Retain all supplied mixed derivatives and accepted resonances; no molecule-specific pruning.",
+  "backend_policy": "Acquired-data workflow only. Automatic acquisition on the selected remote host, persistent workers and budget checkpoints; electronic jobs, empirical corrections, and automatic physical-model changes are excluded.",
+  "change_policy": "new_version_and_explicit_approval"
+}
