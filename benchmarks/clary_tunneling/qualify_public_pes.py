@@ -6,6 +6,7 @@ from pathlib import Path
 import ctypes
 import json
 import subprocess
+import sys
 import numpy as np
 from scipy.optimize import root, minimize_scalar, minimize
 
@@ -44,6 +45,17 @@ end subroutine
 '''
 
 
+def gfortran_legacy_argument_flags():
+    """Use the already established GCC-version guard for legacy sources."""
+    version = subprocess.check_output(['gfortran', '-dumpversion'], text=True).strip()
+    return ['-fallow-argument-mismatch'] if int(version.split('.')[0]) >= 10 else []
+
+
+def fortran_library_link_flags():
+    """Preserve native library linkage on Darwin and ELF compute hosts."""
+    return ['-dynamiclib' if sys.platform == 'darwin' else '-shared', '-fPIC']
+
+
 class Surface:
     def __init__(self, name):
         BUILD.mkdir(parents=True, exist_ok=True)
@@ -60,14 +72,13 @@ class Surface:
         obj = BUILD/(name+'.o')
         utility = BUILD/'utility.o'
         import sys
-        version = subprocess.check_output(['gfortran','-dumpversion'],text=True).strip()
         flags = ['-O2', '-std=legacy', '-fno-align-commons', '-ffixed-line-length-72']
-        if int(version.split('.')[0]) >= 10:flags.append('-fallow-argument-mismatch')
+        flags.extend(gfortran_legacy_argument_flags())
         if sys.platform != 'darwin':flags.append('-fPIC')
         for src, target in [(SOURCE/(name+'.f'), obj), (SOURCE/'utility.f', utility)]:
             subprocess.run(['gfortran', *flags, '-c', str(src), '-o', str(target)], check=True)
         library = BUILD/(name+'_wrapped.dylib')
-        subprocess.run(['gfortran', '-dynamiclib' if sys.platform=='darwin' else '-shared', '-fPIC', '-fno-align-commons',
+        subprocess.run(['gfortran', *fortran_library_link_flags(), '-fno-align-commons',
                         str(wrapper), str(obj), str(utility), '-o', str(library)], check=True)
         self.lib = ctypes.CDLL(str(library))
         self.fn = self.lib.matrix_pes_energy

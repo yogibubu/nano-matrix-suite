@@ -89,6 +89,9 @@ def test_only_compatibility_adapter_contains_the_retired_name():
             "pyproject.toml",
             "tests",
             "tools",
+            # Immutable before-cutover records retain actual installed names.
+            ":(exclude)docs/audit/reference/release/input-runtime-versions.json",
+            ":(exclude)docs/audit/reference/release/runtime-cutover-before.json",
         ),
         cwd=root,
         check=False,

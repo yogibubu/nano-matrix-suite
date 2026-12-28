@@ -1,6 +1,6 @@
 """POTLIB WHB2017 conventional H2CO -> H2+CO molecular-channel controls.
 
-Laptop-only, unmodified archived coefficients. Energies kcal/mol, coordinates
+Remote-host execution, unmodified archived coefficients. Energies kcal/mol, coordinates
 angstrom; fixed atom order C,O,H,H. Not a total photodissociation branching model.
 """
 from pathlib import Path
@@ -12,7 +12,8 @@ ROOT=Path(__file__).resolve().parents[2]
 sys.path[:0]=[str(p) for p in sorted((ROOT/'packages').glob('*/src'))]
 import numpy as np
 from scipy.optimize import root,minimize
-from qualify_public_pes import gradient,hessian,EH_KCAL,MASS_H
+from qualify_public_pes import (gradient,hessian,EH_KCAL,MASS_H,
+    gfortran_legacy_argument_flags,fortran_library_link_flags)
 from start_molecular_rates import modes
 from h_ch4_internal_path import adaptive_irc
 
@@ -47,8 +48,8 @@ call getpot(xx,e,path)
 end subroutine
 ''')
         library=BUILD/'pes.dylib'
-        subprocess.run(['gfortran','-O2','-std=legacy','-fallow-argument-mismatch',
-            '-ffree-line-length-none','-fdefault-real-8','-fdefault-double-8','-fPIC','-dynamiclib',str(SOURCE/'H2CO_PIP.f90'),
+        subprocess.run(['gfortran','-O2','-std=legacy',*gfortran_legacy_argument_flags(),
+            '-ffree-line-length-none','-fdefault-real-8','-fdefault-double-8',*fortran_library_link_flags(),str(SOURCE/'H2CO_PIP.f90'),
             str(wrapper),'-o',str(library)],cwd=BUILD,check=True)
         self.lib=ctypes.CDLL(str(library));self.fn=self.lib.matrix_h2co_energy
         self.fn.argtypes=[np.ctypeslib.ndpointer(dtype=np.float64,shape=(4,3),flags='F_CONTIGUOUS'),ctypes.POINTER(ctypes.c_double)]

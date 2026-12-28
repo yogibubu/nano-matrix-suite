@@ -63,7 +63,10 @@ def main():
     def run(index):
         started = time.monotonic()
         report = output / f"shard-{index+1:02d}.xml"
-        command = [sys.executable, "-m", "pytest", "-vv", "-o", "faulthandler_timeout=180",
+        # Automatic delayed traceback dumping can deadlock CPython while
+        # cancelling the dumper after a long Numba compilation. This option
+        # is diagnostic only; disabling it changes no test or numerical gate.
+        command = [sys.executable, "-m", "pytest", "-vv", "-o", "faulthandler_timeout=0",
                    f"--junitxml={report}", *sorted(shards[index])]
         with (output / f"shard-{index+1:02d}.log").open("w") as stream:
             result = subprocess.run(command, cwd=ROOT, env=environment, stdout=stream, stderr=subprocess.STDOUT)
