@@ -66,6 +66,7 @@ from .dispersion import (
     _packed_d4_reference_data,
     prepare_d4_geometry,
     prepare_d4_geometry_sparse,
+    smooth_dispersion_cutoff,
 )
 from .d4_reference import load_d4_reference_models
 from .electronic_state import (
@@ -79,6 +80,10 @@ from .density_solver import (
 )
 from .density_solver import sparse_closed_shell_density
 from .localized_solver import SparseSymmetricMatrix, sparse_newton_schulz_inverse_sqrt
+from .multipole_scf import (
+    atomic_density_guess, canonical_scc_step, frontier_scf_bias,
+    multipole_broyden_steps, newton_scc_orbitals, scc_mixing_weights, scc_moment_vector,
+)
 from .sparse_diis import SparseDIIS
 from .sparse_lmo import (
     build_sparse_lewis_orbital_seed, sparse_local_orbital_sweep,
@@ -224,7 +229,6 @@ ANGSTROM_TO_BOHR = 1.0 / 0.529177210903
 _EXTREME_NATIVE_MAX_ORBITALS = int(
     os.environ.get("MATRIX_GFN2_EXTREME_MAX_ORBITALS", "34")
 )
-_QUAD_UPPER = np.triu_indices(3)
 
 
 @dataclass(frozen=True)
@@ -255,16 +259,10 @@ def _tblite_mixer_rms(
 ) -> float:
     """RMS fixed-point change in the TBLite GFN2 multipole mixer vector."""
 
-    components = np.concatenate((
-        np.asarray(output_shell - input_shell).ravel(),
-        np.asarray(
-            output_multipoles.dipoles_bohr - input_multipoles.dipoles_bohr
-        ).ravel(),
-        np.asarray(
-            output_multipoles.quadrupoles_bohr2[:, _QUAD_UPPER[0], _QUAD_UPPER[1]]
-            - input_multipoles.quadrupoles_bohr2[:, _QUAD_UPPER[0], _QUAD_UPPER[1]]
-        ).ravel(),
-    ))
+    components = (
+        scc_moment_vector(output_shell, output_multipoles)
+        - scc_moment_vector(input_shell, input_multipoles)
+    )
     return float(np.linalg.norm(components) / np.sqrt(components.size))
 
 
@@ -2563,12 +2561,26 @@ class GFN2Calculator:
         native_resident_converged = False
         native_resident_started = False
         native_restart_density = None
+        # A small orbital gap makes the occupied projector a poor mixing
+        # variable. For compact restricted systems, mix the variables of the
+        # SCC potential instead and bound the size of the AO secant history.
+        use_multipole_broyden = (
+            self.scf_convergence_mode == "tblite"
+            and self.multiplicity == 1
+            and len(overlap) <= 1024 and domains is None
+            and symmetry_adapter is None and oracle_seed is None
+            and native_scf_fused
+            and (density_builder.frontier_gap_hartree < 0.02
+                 or getattr(self, '_prefer_multipole_mixing', False))
+            and not (self.last_accelerator_report or {}).get("accepted_predictor")
+        )
         native_tblite_restart = bool(
             self.scf_convergence_mode == "tblite"
             and self.multiplicity == 1
             and 35 <= len(overlap) <= 200
             and density_builder.frontier_gap_hartree >= 1.0e-2
             and native_scf_fused and direct_generalized and can_restart
+            and not use_multipole_broyden
             and os.environ.get("MATRIX_GFN2_DISABLE_NATIVE_TBLITE_RESTART") != "1"
         )
         refinement_eligible = bool(
@@ -2714,10 +2726,126 @@ class GFN2Calculator:
         )
         scc_energies = [current_scc_energy]
         adaptive_damping = 0.25
+        broyden_cycles = 0
+        if use_multipole_broyden:
+            density_builder.temperature_kelvin = self.temperature_kelvin
+            if not can_restart and self.charge == 0:
+                density = atomic_density_guess(overlap, partition, electrons)
+
+            def moments(candidate_density: np.ndarray) -> np.ndarray:
+                return scc_moment_vector(*dense_scc_observables(
+                    candidate_density, multipole_operators, partition.orbital_shell,
+                    partition.reference_population, valence, native_context=native_context,
+                ))
+
+            def diagonalize(fock):
+                return density_builder._diagonalize(fock, used_fallback=False)
+
+            mixing_weights = scc_mixing_weights(
+                partition.nshells, len(coordinates),
+            )
+
+            def record_step(step, damping):
+                density_residuals.append(step.density_residual)
+                convergence_residuals.append(step.moment_residual)
+                energy_residuals.append(step.energy_change)
+                accepted_dampings.append(damping)
+                scc_energies.append(step.energy)
+
+            def certified(step):
+                return (
+                    not step.biased and step.moment_residual < self.scf_mixer_tolerance
+                    and step.energy_change < self.scf_energy_tolerance_hartree
+                )
+
+            def polish(reference, limit):
+                # Orbital rotations here assume an idempotent projector;
+                # eligibility is checked from the actual Fermi occupations.
+                for _ in range(3):
+                    if len(density_residuals) + 1 >= limit:
+                        break
+                    candidate = newton_scc_orbitals(
+                        reference, electrons, lambda p: native_state(p)[0],
+                        temperature_kelvin=self.temperature_kelvin,
+                    )
+                    if candidate is None:
+                        break
+                    trial = canonical_scc_step(
+                        candidate.density, native_state, diagonalize, moments,
+                    )
+                    record_step(trial, 1.0)
+                    if certified(trial):
+                        check = canonical_scc_step(
+                            trial.orbitals.density, native_state, diagonalize, moments,
+                        )
+                        record_step(check, 1.0)
+                        if certified(check):
+                            return trial
+                    reference = candidate
+                return None
+
+            def broyden_run(initial_density, iterations, damping, bias=None):
+                limit = len(density_residuals) + iterations
+                last_polish = -20
+                for step in multipole_broyden_steps(
+                    initial_density, native_state, diagonalize,
+                    moments, iterations, damping=damping, frontier_bias=bias,
+                    mixing_weights=mixing_weights,
+                ):
+                    record_step(step, damping)
+                    if (
+                        not step.biased
+                        and (bias is not None or can_restart)
+                        and step.moment_residual < 0.003
+                        and (certified(step) or len(density_residuals) - last_polish >= 20)
+                    ):
+                        last_polish = len(density_residuals)
+                        polished = polish(step.orbitals, limit)
+                        if polished is not None:
+                            return polished, True
+                        if certified(step) and len(density_residuals) < limit:
+                            check = canonical_scc_step(
+                                step.orbitals.density, native_state, diagonalize, moments,
+                            )
+                            record_step(check, 1.0)
+                            if certified(check):
+                                return step, True
+                    if bias is None and not can_restart and certified(step):
+                        return step, True
+                    if len(density_residuals) >= limit:
+                        break
+                return step, False
+
+            first, converged = broyden_run(
+                density, max(1, 2 * self.maximum_scf_iterations // 3),
+                0.1 if can_restart else 0.4,
+            )
+            selected = first
+            remaining = self.maximum_scf_iterations - len(density_residuals)
+            if (
+                converged and not can_restart and remaining > 50
+                and self.temperature_kelvin == 0.0
+                and 0.0 < density_builder.frontier_gap_hartree < 0.01
+            ):
+                bias = frontier_scf_bias(first.orbitals, overlap, electrons)
+                other, other_converged = broyden_run(
+                    first.orbitals.density, remaining, 0.2, bias,
+                )
+                if (
+                    other_converged
+                    and scc_energy(other.orbitals.density) < scc_energy(first.orbitals.density)
+                ):
+                    selected = other
+            broyden_cycles = len(density_residuals)
+            iteration = broyden_cycles
+            density_build = selected.orbitals
+            effective_fock = selected.fock
+            density = density_build.density
+            current_scc_energy = scc_energy(density)
         for iteration in (
-            () if native_resident_converged
+            () if converged
             else range(
-                iteration + 1 if native_resident_started else 1,
+                iteration + 1 if native_resident_started else broyden_cycles + 1,
                 (min(24, self.maximum_scf_iterations)
                  if self.last_accelerator_report is not None
                  and self.last_accelerator_report.get("accepted_predictor")
@@ -2941,6 +3069,7 @@ class GFN2Calculator:
                 "density_residual": density_residual,
                 "convergence_residual": convergence_residual,
                 "convergence_metric": self.scf_convergence_mode,
+                "mixer": "multipole_broyden" if index <= broyden_cycles else "diis",
                 "energy_residual_hartree": energy_residual,
                 "accepted_damping": damping,
             }
@@ -3057,17 +3186,26 @@ class GFN2Calculator:
             if sparse_dispersion:
                 maximum_c6 = float(native_d4[7])
                 maximum_ratio = float(np.max(d4_prepared.ratio, initial=0.0))
-                radius = d4_prepared.cutoff_bohr
-                tail_bound = d4_prepared.omitted_pairs * maximum_c6 * (
-                    d4_parameters.s6 / radius**6
-                    + d4_parameters.s8 * maximum_ratio / radius**8
+                switch, _, _ = smooth_dispersion_cutoff(
+                    d4_prepared.distances, d4_prepared.cutoff_bohr,
+                    d4_prepared.cutoff_width_bohr,
+                )
+                radius = float(np.min(
+                    d4_prepared.distances[switch < 1.0], initial=d4_prepared.cutoff_bohr
+                ))
+                omitted = d4_prepared.omitted_pairs + np.count_nonzero(switch < 1.0)
+                tail_bound = omitted * maximum_c6 * (
+                    abs(d4_parameters.s6) / radius**6
+                    + abs(d4_parameters.s8) * maximum_ratio / radius**8
+                    + abs(d4_parameters.s10) * (49.0 / 40.0) * maximum_ratio**2 / radius**10
                 )
                 d4 = SparseD4Result(
                     float(d4_energy), np.asarray(d4_charge),
                     np.asarray(d4_coordination), d4_prepared.rows,
                     d4_prepared.columns, np.asarray(pair_c6), np.asarray(pair_c8),
                     np.asarray(coordination_left), np.asarray(coordination_right),
-                    float(tail_bound),
+                    float(tail_bound), d4_prepared.cutoff_bohr,
+                    d4_prepared.cutoff_width_bohr,
                 )
             else:
                 dense_c6 = np.zeros((len(coordinates), len(coordinates)))
@@ -6150,6 +6288,12 @@ class GFN2Calculator:
             maximum_iterations=int(maximum_response_iterations),
             damping_hartree=float(damping_hartree),
         )
+
+    def optical_response(self, state: GFN2OrbitalState, *, approximation="tda", **options):
+        """Optical TDA/full response from a retained state; performs no new SCF."""
+        from .optical_response import molecular_optical_response
+
+        return molecular_optical_response(state, approximation=approximation, **options)
 
     def closed_shell_stda_hessian(
         self,
@@ -9481,11 +9625,12 @@ def _annealed_scf_temperature(
     gap = float(frontier_gap_hartree)
     if np.isnan(gap) or gap < 0.0:
         raise ValueError("frontier gap must be nonnegative")
-    # A gap above 0.01 Eh (~0.27 eV) makes 300 K fractionality negligible.
-    # Use the idempotent zero-temperature density in that regime.  Only
-    # genuinely small-gap systems pay for electronic-temperature homotopy.
+    # Gapped systems need no elevated-temperature homotopy. Retain the
+    # requested temperature: the existing Fermi owner independently detects
+    # thermal tails below floating-point resolution. Replacing the target by
+    # zero here otherwise makes SCC and final occupations use different states.
     if gap >= 1.0e-2:
-        return 0.0
+        return target
     if cycle <= 4:
         return max(target, 2000.0)
     if cycle <= 8:

@@ -49,6 +49,8 @@ def test_scan_rejects_invalid_input_and_owns_immutable_data():
 
 
 def test_water_assessment_requires_se_and_respects_atom_order(tmp_path, monkeypatch):
+    if not (Path(__file__).resolve().parents[1] / "tools/benchmarks/refit_water_electrostatics.py").exists():
+        pytest.skip("optional benchmark script is not shipped standalone")
     monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "tools/benchmarks"))
     import refit_water_electrostatics as pilot
 
@@ -68,6 +70,8 @@ def test_water_assessment_requires_se_and_respects_atom_order(tmp_path, monkeypa
 
 
 def test_water_se_override_changes_only_angle_without_mutating_prior(monkeypatch):
+    if not (Path(__file__).resolve().parents[1] / "tools/benchmarks/refit_water_electrostatics.py").exists():
+        pytest.skip("optional benchmark script is not shipped standalone")
     from types import SimpleNamespace
 
     monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "tools/benchmarks"))

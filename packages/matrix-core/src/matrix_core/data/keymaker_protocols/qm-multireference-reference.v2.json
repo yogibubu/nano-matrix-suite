@@ -1,0 +1,52 @@
+{
+  "schema": "matrix.keymaker.protocol_manifest.v1",
+  "protocol_id": "qm-multireference-reference.v2",
+  "manifest_version": "2.0.0",
+  "status": "approved",
+  "owner_operation": "qm",
+  "entrypoint": "KEYMAKER",
+  "title": "Native direct-integral native multiconfigurational reference with a declared common active space",
+  "summary": "Explicit direct-execution profile of qm-multireference-reference.v1: select the existing Gaussian FoFJK contraction, preserving the scientific request and native continuation checkpoints.",
+  "calculation_protocol": "spectroscopy.electronic.v1",
+  "aliases": [
+    "multireference_reference_direct"
+  ],
+  "dependencies": [
+    "qm-multireference-reference.v1"
+  ],
+  "routes": [],
+  "inputs": [
+    {
+      "name": "configuration",
+      "schema": "matrix.qm.multireference_reference_request.v1",
+      "required": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "result",
+      "schema": "matrix.qm.multireference_reference_result.v1",
+      "required": true
+    }
+  ],
+  "gates": [
+    "Verify authorized compute host and native reference/input fingerprints before production",
+    "No electronic solve is performed by PySCF: it supplies AO integrals, rotations and CI contractions only",
+    "Select declared common departure/arrival subspaces without target energies, or preserve the complete parent span and append approved independent orbitals",
+    "Keep the geometry, basis, functional prescription and convergence tolerances frozen",
+    "Qualify metric rank, orbital transport and float64 native checkpoint closure",
+    "Preserve all source checkpoints; perform exactly one approved electronic reference",
+    "Assign states by transition-density overlap with the archived states and the selected additional excitation",
+    "Select native direct integral execution before preparing the CAS input; reject explicit conflicting execution flags",
+    "Validate the prepared CAS input again before launch or reuse; HF preparation is unchanged",
+    "Keep the requested memory, thread envelope, remaining iteration budget, convergence and CI criteria; never restart an active or completed stage automatically",
+    "Qualify a new backend against the same saved orbitals before adopting its direct execution profile"
+  ],
+  "implementation": {
+    "owner_api": "matrix_qm.multireference_reference_workflow",
+    "action": "run_multireference_reference_workflow"
+  },
+  "coordinate_policy": "Explicit unchanged solute atom map. APOC transports complete AO tensors in a proper mass-weighted molecular frame and preserves the reference active subspace.",
+  "backend_policy": "Native Gaussian direct MC integrals, enforced through IOp(5/5=2,5/19=1). No density fitting, functional change, screening change, solver substitution, convergence change or automatic memory increase. Select this profile through keymaker_protocol_id at the existing KeyMaker CLI entrypoint.",
+  "change_policy": "new_version_and_explicit_approval"
+}

@@ -132,7 +132,7 @@ def test_remote_transfer_is_resumable_background_and_checksum_gated(
     tmp_path, monkeypatch
 ):
     command = rsync_download_command(
-        host="researcher@oracle.example.invalid",
+        host="enzo@oracle",
         remote_path="/data/result.bin",
         partial_path=tmp_path / "result.bin.partial",
     )
@@ -166,7 +166,7 @@ def test_remote_transfer_is_resumable_background_and_checksum_gated(
     final = tmp_path / "downloads" / "result.bin"
     manager = RemoteTransferManager(tmp_path / "session")
     launched = manager.launch(
-        host="researcher@oracle.example.invalid",
+        host="enzo@oracle",
         remote_path="/data/result.bin",
         destination=final,
         expected_sha256=hashlib.sha256(b"verified-transfer").hexdigest(),

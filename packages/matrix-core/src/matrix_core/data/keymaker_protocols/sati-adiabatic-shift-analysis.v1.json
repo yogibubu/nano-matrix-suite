@@ -1,0 +1,41 @@
+{
+  "schema": "matrix.keymaker.protocol_manifest.v1",
+  "protocol_id": "sati-adiabatic-shift-analysis.v1",
+  "manifest_version": "1.0.0",
+  "status": "approved",
+  "owner_operation": "trinity",
+  "entrypoint": "KEYMAKER",
+  "title": "AS displacement and Huang--Rhys diagnostics",
+  "summary": "AS displacement and Huang--Rhys diagnostics through the standard SATI owner.",
+  "calculation_protocol": "spectroscopy.variational.v1",
+  "aliases": [],
+  "dependencies": [],
+  "routes": [],
+  "inputs": [
+    {
+      "name": "configuration",
+      "schema": "matrix.sati.adiabatic_shift_analysis_request.v1",
+      "required": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "result",
+      "schema": "matrix.sati.adiabatic_shift_analysis_result.v1",
+      "required": true
+    }
+  ],
+  "gates": [
+    "Use the identified harmonic AS fields and initial normal-coordinate basis",
+    "Retain the residual ground-state force in the standard harmonic-model construction",
+    "Require parallel force and metric tensors before interpreting per-mode Poisson factors",
+    "Report Huang--Rhys displacements as harmonic diagnostics, not DVR populations or coupled-state assignments"
+  ],
+  "implementation": {
+    "owner_api": "matrix_trinity.adiabatic_shift_analysis",
+    "action": "run_adiabatic_shift_analysis"
+  },
+  "coordinate_policy": "Use the identified S0/planar-excited-state geometry and native normal/ESALC coordinate conventions.",
+  "backend_policy": "Explicit fixed input preparation or saved-field analysis only; no hidden electronic calculation.",
+  "change_policy": "new_version_and_explicit_approval"
+}

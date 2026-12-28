@@ -116,7 +116,7 @@ def _leave_planar_seed(actions, rows, edges, geometry, projected):
     return projected
 
 
-def run_gic_scan(input_deck, coordinates, run_dir):
+def run_gic_scan(input_deck, coordinates, run_dir, *, parity_invariant=False):
     deck_path = Path(input_deck).resolve()
     coordinate_path = Path(coordinates).resolve()
     deck = read_optimization_input(deck_path)
@@ -145,6 +145,10 @@ def run_gic_scan(input_deck, coordinates, run_dir):
     if identity.exists() and json.loads(identity.read_text()) != hashes:
         raise ValueError("Existing scan belongs to a different input")
     identity.write_text(json.dumps(hashes) + "\n")
+
+    from .ring_scan_report import write_ring_scan_report
+    write_ring_scan_report(actions, deck.atoms, original, root,
+                           parity_invariant=parity_invariant)
 
     manifest = root / "points.csv"
     pending_manifest = manifest.with_suffix(".csv.tmp")
@@ -212,8 +216,11 @@ def main():
     parser.add_argument("input_deck", type=Path)
     parser.add_argument("coordinates", type=Path)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--parity-invariant", action="store_true",
+                        help="Declare invariance of the electronic Hamiltonian under Cartesian inversion")
     options = parser.parse_args()
-    print(run_gic_scan(options.input_deck, options.coordinates, options.out))
+    print(run_gic_scan(options.input_deck, options.coordinates, options.out,
+                       parity_invariant=options.parity_invariant))
 
 
 if __name__ == "__main__":

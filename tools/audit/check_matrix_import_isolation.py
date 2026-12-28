@@ -22,7 +22,6 @@ DEFAULT_MODULES = (
     "matrix_pyscf",
     "matrix_gaussian",
     "matrix_rovib",
-    "matrix_neo",
     "matrix_thermo",
     "matrix_vpt2_vci",
     "matrix_zaff",

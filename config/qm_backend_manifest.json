@@ -3,9 +3,13 @@
   "purpose": "Single machine- and backend-independent execution and energy-read contract for LINK, SONIC and APOC.",
   "protocol": {
     "state_following": "APOC",
-    "minimum_overlap": 0.70,
+    "minimum_overlap": 0.7,
     "ambiguity_margin": 0.05,
-    "excited_state_models": ["TDA", "EOM-CCSD", "CC3"],
+    "excited_state_models": [
+      "TDA",
+      "EOM-CCSD",
+      "CC3"
+    ],
     "numerical_gradient_coordinates": "totally_symmetric_nonredundant_SONIC",
     "numerical_hessian_coordinates": "symmetry_adapted_SONIC_or_lower_level_normal_modes",
     "fd_step_units": "bohr_for_cartesian_displacements_and_SONIC_protocol_units_as_declared",
@@ -54,7 +58,12 @@
       "excited_state_tda": {
         "protocol_id": "orca.tda.final_single_point_energy.v1",
         "quantity": "FINAL_SINGLE_POINT_ENERGY_hartree_for_IRoot",
-        "input_requirements": ["%tddft", "NRoots", "IRoot", "TDA true"],
+        "input_requirements": [
+          "%tddft",
+          "NRoots",
+          "IRoot",
+          "TDA true"
+        ],
         "double_hybrid_auxiliary_basis": "method_basis/C",
         "manifold": "TD-DFT/TDA printed root amplitudes",
         "state_following": "APOC"
@@ -68,8 +77,19 @@
       "ricc2": {
         "protocol_id": "turbomole.ricc2.v1",
         "quantity": "RI-MP2/CC2/ADC(2) energy and optional analytic gradient",
-        "methods": ["mp2", "cc2", "adc(2)", "cis(d)", "scs-cc2", "sos-cc2"],
-        "forbidden_methods": ["ccsdf12", "ccsd(t)", "pno-ccsd(t)"],
+        "methods": [
+          "mp2",
+          "cc2",
+          "adc(2)",
+          "cis(d)",
+          "scs-cc2",
+          "sos-cc2"
+        ],
+        "forbidden_methods": [
+          "ccsdf12",
+          "ccsd(t)",
+          "pno-ccsd(t)"
+        ],
         "forbidden_method_backend": "molpro_or_mrcc_or_orca"
       }
     },
@@ -90,7 +110,10 @@
         "optimization_protocol": "link-std2-optimization.v1",
         "hessian_protocol": "link-std2-hessian.v1",
         "adapter": "matrix_link.std2_workflow",
-        "reference_providers": ["pyscf", "command"],
+        "reference_providers": [
+          "pyscf",
+          "command"
+        ],
         "total_energy": "backend_S0_plus_std2_excitation_eigenvalue",
         "gradient": "backend_S0_analytic_plus_excitation_central_fd",
         "hessian": "central_finite_difference_of_complete_gradients",
@@ -119,29 +142,31 @@
   "machines": {
     "local": {
       "matrix_executable": "/opt/miniconda3/bin/matrix",
-      "gdv_executable": "/example/local-workspace/gdv_j32p/gdv/gdv",
+      "gdv_executable": null,
       "orca_executable": null,
       "et_launcher": null,
-      "notes": "Development and validation only unless an executable is explicitly declared.",
+      "notes": "Lightweight inspection and orchestration only; no electronic or production calculations on the laptop.",
       "std2_executable": "/opt/homebrew/bin/std2"
     },
     "mac-studio": {
-      "matrix_executable": "/example/local-workspace/.venvs/matrix/bin/matrix",
-      "gdv_executable": "/example/local-workspace/Documents/gdv.j32+/gdv",
-      "orca_executable": "/example/local-workspace/orca_6_1_1/orca",
-      "et_launcher": "/example/local-workspace/apps/eT-2.5.1/build/eT_launch.py",
+      "matrix_executable": "/Users/vincenzobarone/.venvs/matrix/bin/matrix",
+      "gdv_executable": "/Users/vincenzobarone/bin/gdv",
+      "orca_executable": "/Users/vincenzobarone/bin/orca7",
+      "et_launcher": "/Users/vincenzobarone/apps/eT-2.5.1/build/eT_launch.py",
       "cpu_logical": 32,
       "default_point_workers": 6,
-      "std2_executable": "/opt/homebrew/bin/std2"
+      "std2_executable": "/opt/homebrew/bin/std2",
+      "gdv_source_commit": "4c93f36e47dd3fc6318767acb5dd08bfcb351723"
     },
     "oracle": {
-      "matrix_executable": "/example/compute-workspace/.venvs/matrix/bin/matrix",
-      "gdv_executable": "/example/compute-workspace/gaussian_versions/gdv.j32/gdv/gdv",
-      "orca_executable": "/example/compute-workspace/orca_6_1_1/orca",
-      "et_launcher": "/example/compute-workspace/apps/eT-2.5.1/build/eT_launch.py",
+      "matrix_executable": "/home/enzo/.venvs/matrix/bin/matrix",
+      "gdv_executable": "/home/enzo/bin/gdv",
+      "orca_executable": "/home/enzo/.local/bin/orca7",
+      "et_launcher": "/home/enzo/apps/eT-2.5.1/build/eT_launch.py",
       "cpu_logical": 128,
       "default_point_workers": 6,
-      "std2_executable": "/example/compute-workspace/.local/bin/std2"
+      "std2_executable": "/home/enzo/.local/bin/std2",
+      "gdv_source_commit": "4c93f36e47dd3fc6318767acb5dd08bfcb351723"
     }
   },
   "validation": {

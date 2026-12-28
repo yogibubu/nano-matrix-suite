@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.seraph.solution_protocol_stage_result.v1",
+  "type": "object",
+  "required": [
+    "schema",
+    "stage",
+    "protocol_id",
+    "result",
+    "status"
+  ],
+  "properties": {
+    "schema": {
+      "const": "matrix.seraph.solution_protocol_stage_result.v1"
+    },
+    "stage": {
+      "type": "string"
+    },
+    "protocol_id": {
+      "const": "solution-anharmonic-ensemble-pmm.v1"
+    },
+    "result": {
+      "type": "object"
+    },
+    "status": {
+      "type": "string"
+    },
+    "keymaker_protocol_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  },
+  "additionalProperties": false
+}

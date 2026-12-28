@@ -1,0 +1,90 @@
+ZAFF essential energy/gradient increments and algebraic PDVCI
+==========================================================
+
+Production identifier: zaff-essential-eg-pdvci.v1
+KEYMAKER action: prediction_assignment / architect.essential_gradient_zaff
+Scientific fit owner: matrix_architect.reduced_internal_protocol.run_essential_gradient_protocol
+Acquisition/fit owners: matrix_zaff.reduced_internal.plan_reduced_acquisition and fit_reduced_internal
+Dressing owner: matrix_pdvci.product_algebraic.update_product_reference
+
+1. Freeze a qualified curvilinear chart, harmonic reference, diagonal VPT2
+   derivatives, nonpolynomial diagonal LAM potentials, pruned DVR eigenstates
+   and ordered operator integrals, saved X and property reference by content ID.
+   Local polynomial functions describe mixed Taylor increments only. They do
+   not replace the stretching diagonal VPT2 or the nonpolynomial DVR potentials.
+
+2. Determine neighboring coordinate pairs and geminal bond/bond/bend triples
+   from the physical coordinate memberships before calculating any spectrum.
+   The increment contains only pair cubics/quartics and geminal cubics.
+   Keep quadratic and diagonal coefficients fixed throughout acquisition/fit.
+
+3. Reuse all compatible acquired energy/gradient rows. The existing rank planner
+   chooses only the missing information. Anchor axial mixed derivatives on
+   single-coordinate cuts and geminal cubics on complete sign pairs. Additional
+   probes change at most three coordinates. Their omitted cubic must vanish by
+   physical reflection parity, or they must include complete inversion pairs.
+   Independent validation observations are excluded from fitting. Freeze the
+   actual points, concurrency, memory, threads and finite budget before launch.
+
+4. Run only on a verified compute host, preserving all completed records.
+   The formamide application uses four concurrent Gaussian Force jobs, each
+   with eight threads and 64 GB. It uses 66 new points (six independent checks)
+   plus 36 already available diagonal gradients and the common reference.
+   No displaced Hessians or complete anharmonic electronic field are acquired.
+   A failed fit stops the calculation; no unplanned extra points are permitted.
+
+5. Fit in the stated order, retaining every preceding coefficient unchanged:
+   supplied diagonal/quadratic field; axial mixed derivatives; geminal cubics;
+   remaining pair quartics. The formamide checks require energy and scaled
+   gradient residuals below 2 cm-1. Pass/fail certifies only the acquired local
+   mechanical increment, not the absolute molecular spectrum.
+
+6. Reuse the saved complete X. Compute only the new and cross coefficient
+   contractions once. During PDVCI selection subtract only the contributions
+   promoted into the variational block. Reuse the saved property grades too;
+   update their new and cross commutators without repeating old BCH terms.
+   Neither Hamiltonian nor property dressing enumerates external states.
+
+7. Follow the specified target/resonance block with the existing PDVCI driver.
+   Stretching diagonal quartics always remain analytic one-dimensional VPT2.
+   Do not promote stretching ladders or replace the target search by full P.
+   Converge each requested target or resonance block separately. Require two
+   independent expansions by the most significant connected families below
+   0.2 cm-1 and 1 percent in every tracked intensity. Record generator,
+   residual and property-sensitivity indicators for the next families.
+   External couplings already dressed by X do not have to be exhausted in P.
+   A user-declared resource budget controls cost only: no fixed product count
+   defines convergence. A budget stop leaves verification incomplete, with no
+   conclusion about convergence of the limiting method. Never select thresholds
+   using experimental agreement or enlarge a complete spectral window.
+
+8. Report measured acquisition CPU work, job elapsed sums, preparation/update,
+   target selection and validation separately. Charge the source X once for a
+   cold calculation; label reuse timings as such. Shared response acquisition
+   and overlapping Hessian jobs must be counted once. A mechanical acquisition
+   saving is not a full-IR timing advantage at matched spectral accuracy.
+
+Oracle formamide application
+---------------------------
+PYTHONPATH must include the repository package src directories. Use one BLAS
+thread for the nuclear controls. Verify hostname before every launch.
+
+python scripts/complete_formamide_comparison.py --essential-eg plan
+python scripts/complete_formamide_comparison.py --essential-eg fit
+python scripts/complete_formamide_comparison.py --mixed-refinement --essential-field docs/science/formamide_reduced_20261122/oracle/essential_eg_parity/selected_couplings.json --max-selected 128
+python scripts/complete_formamide_comparison.py --essential-eg benchmark
+python scripts/complete_formamide_comparison.py --essential-eg audit
+python scripts/complete_formamide_comparison.py --essential-eg replay
+
+The fit command resumes the frozen electronic records. It never relaunches a
+completed point. The replay command reconstructs every fitted coefficient
+through the registered KEYMAKER owner from the frozen observations.
+
+The acquired formamide field passes its six independent controls. All twelve
+independent fundamental targets meet the stated selected-space criteria in
+157--304 products, with one unchanged field and complete saved reference.
+The fixed 128-product block is retained solely as an operator-reuse cost control;
+its dimension defines neither numerical convergence nor a method limitation.
+
+Changes require a new version and explicit user authorization. Preserve old
+plans and checkpoints. Never weaken the acceptance rules to label a run done.

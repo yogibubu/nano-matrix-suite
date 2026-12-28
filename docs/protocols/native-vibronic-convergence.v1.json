@@ -1,0 +1,28 @@
+{
+  "schema": "matrix.native_vibronic_convergence.v1",
+  "rate_scale_s_1": 100000.0,
+  "total_absolute_target_s_1": 5000.0,
+  "budgets_s_1": {
+    "basis": 1000.0,
+    "quadrature": 500.0,
+    "spectral_filter": 100.0,
+    "sampling": 1500.0,
+    "spectator_domain": 900.0,
+    "mode_hierarchy": 1000.0
+  },
+  "family_alpha": 0.05,
+  "maximum_comparisons": 512,
+  "maximum_looks": 4,
+  "replicas": 16,
+  "samples_per_replica": [256, 1024, 4096, 16384],
+  "minimum_absolute_change_ess": 100.0,
+  "maximum_absolute_change_fraction": 0.05,
+  "successive_passing_enlargements": 2,
+  "pair_probe_displacements": [-4.0, -2.0, -1.0, 1.0, 2.0, 4.0],
+  "triple_probe_amplitudes": [1.0, 2.0, 4.0],
+  "potential_probes_are_rate_bounds": false,
+  "pilot_results_can_close_validation": false,
+  "missing_evidence_means_unresolved": true,
+  "resources": {"memory_gib_per_worker": 128, "threads_per_worker": 4, "maximum_workers": 4},
+  "interpretation": "The target is absolute, with a fixed reporting scale; individual controls do not receive an independent copy of the global error budget. Potential cuts rank work only. Global convergence requires aggregate domain and coupled-mode remainder evidence. Student-t intervals are estimated, not distribution-free certificates."
+}

@@ -13,6 +13,17 @@ _BOHR_A = physical_constants['Bohr radius'][0]*1.e10
 
 
 @dataclass(frozen=True)
+class CanonicalFluxLaunchSample:
+    """Launch-sampling diagnostics; no propagated transmission is estimated."""
+    temperature_kelvin: float
+    pairs: int
+    seed: int
+    sampling_power: int
+    launch_effective_sample_size: float
+    distinct_launch_configurations: int
+
+
+@dataclass(frozen=True)
 class RecrossingEstimate:
     temperature_kelvin: float
     time_fs: tuple
@@ -75,12 +86,30 @@ def recrossing_evaluator(potential, *, atom_order=None):
     return Evaluator()
 
 
+def update_persistent_fate(history, intermediate, candidate, persistence):
+    """Update the existing first-persistent-outcome record, suitable for restart."""
+    if not isinstance(persistence, int) or persistence < 1:
+        raise ValueError('positive integer fate persistence required')
+    if history is None:
+        history = dict(visited=set(), terminal=None, previous_terminal=None, consecutive=0)
+    if history['terminal'] is not None:
+        return history
+    if intermediate is not None:
+        history['visited'].add(intermediate)
+    history['consecutive'] = (history['consecutive']+1
+        if candidate is not None and candidate == history['previous_terminal'] else 1)
+    history['previous_terminal'] = candidate
+    if candidate is not None and history['consecutive'] >= persistence:
+        history['terminal'] = candidate
+    return history
+
+
 def canonical_recrossing(engine, facets, temperature_kelvin, evaluator, *, seed=0,
                          power=9, pairs=128, steps=200, time_step_fs=.25,
                          plateau_fraction=.25, plateau_tolerance=.05,
                          energy_tolerance_hartree=1.e-5, fate_classifier=None,
                          commitment_time_fs=10., propagation='rigid',
-                         internal_hessians_hartree_bohr2=None):
+                         internal_hessians_hartree_bohr2=None, launch_callback=None, launch_only=False):
     """Estimate kappa(t) using flux-weighted positions and reversed momenta.
 
     The evaluator is the MIFUNE analytic energy/gradient interface in atomic
@@ -90,6 +119,10 @@ def canonical_recrossing(engine, facets, temperature_kelvin, evaluator, *, seed=
     Flexible propagation releases the constraints after the rigid launch.
     Optional isolated-fragment Hessians add a classical harmonic internal
     positional ensemble and a mass-metric-conditioned Cartesian momentum.
+    An optional launch callback receives (pair_index, sign, initial_state)
+    before propagation, exposing the same flux-conditioned launch ensemble.
+    With launch_only=True, rigid launches are returned through this callback
+    without propagation; the result contains sampling diagnostics only.
     """
     from matrix_mifune.rigid import (RigidBodyState, RigidBodyVelocityVerlet,
         quaternion_from_rotation_matrix, quaternion_rotation_matrix)
@@ -97,6 +130,10 @@ def canonical_recrossing(engine, facets, temperature_kelvin, evaluator, *, seed=
     facets = tuple(facets)
     if propagation not in ('rigid', 'flexible'):
         raise ValueError('propagation must be rigid or flexible')
+    if launch_callback is not None and not callable(launch_callback):
+        raise ValueError('launch callback must be callable')
+    if launch_only and (launch_callback is None or propagation != 'rigid' or internal_hessians_hartree_bohr2 is not None):
+        raise ValueError('launch-only sampling requires a callback and rigid reference fragments')
     thermal = None
     if internal_hessians_hartree_bohr2 is not None:
         if propagation != 'flexible':
@@ -180,7 +217,7 @@ def canonical_recrossing(engine, facets, temperature_kelvin, evaluator, *, seed=
         cb, b = aligned_fragment_pose(xb, engine.b)
         return a.T@(cb-ca), a.T@b
 
-    for center, rotation, normal, torque_a, torque_b, sampled_energy in rows:
+    for pair_index, (center, rotation, normal, torque_a, torque_b, sampled_energy) in enumerate(rows):
         trace.fill(0)
         axes = np.stack((frames[0], rotation@frames[1]))
         torque = np.stack((torque_a, torque_b))/_BOHR_A
@@ -225,24 +262,20 @@ def canonical_recrossing(engine, facets, temperature_kelvin, evaluator, *, seed=
                 state = CartesianState(xyz, sign*velocities, np.concatenate(topology.body_atom_masses_electron),
                     np.ones(len(xyz), dtype=bool), energy_hartree=evaluation.energy_hartree,
                     gradient_hartree_per_bohr=evaluation.gradient_hartree_per_bohr)
-            visited = set()
-            terminal = None
-            previous_terminal = None
-            consecutive = 0
+            if launch_callback is not None:
+                launch_callback(pair_index, sign, state)
+            if launch_only:
+                continue
+            fate = dict(visited=set(), terminal=None, previous_terminal=None, consecutive=0)
             for step in range(steps):
                 state, diagnostic = integrator.step(state, evaluator)
                 maximum_drift = max(maximum_drift, abs(diagnostic.total_energy_hartree-total))
                 displacement, rotation_ab = relative_pose(state)
                 score = surface_signed_scores(facets, displacement[None], rotation_ab[None])
-                if fate_classifier is not None and terminal is None:
+                if fate_classifier is not None and fate['terminal'] is None:
                     xyz = state.coordinates_bohr if flexible else state.atomic_coordinates_bohr()
                     intermediate, candidate = fate_classifier(xyz*_BOHR_A)
-                    if intermediate is not None:
-                        visited.add(intermediate)
-                    consecutive = consecutive+1 if candidate is not None and candidate == previous_terminal else 1
-                    previous_terminal = candidate
-                    if candidate is not None and consecutive >= persistence:
-                        terminal = candidate
+                    fate = update_persistent_fate(fate, intermediate, candidate, persistence)
                 if combine(score) < 0.:
                     trace[0, step] += sign
                     if partition is not None:
@@ -250,7 +283,9 @@ def canonical_recrossing(engine, facets, temperature_kelvin, evaluator, *, seed=
                             score if engine.surface_region == 'union' else -score)[0]
                         trace[channel_index[partition.channel_ids[owner]], step] += sign
             if fate_classifier is not None:
-                fate_counts[sign][(terminal or 'unresolved', tuple(sorted(visited)))] += 1
+                fate_counts[sign][(fate['terminal'] or 'unresolved', tuple(sorted(fate['visited'])))] += 1
+        if launch_only:
+            continue
         sums += trace
         squares += trace**2
         tail = trace[:, -count:].mean(axis=1)
@@ -259,6 +294,10 @@ def canonical_recrossing(engine, facets, temperature_kelvin, evaluator, *, seed=
         change = tail - trace[:, earlier].mean(axis=1)
         change_sums += change
         change_squares += change**2
+
+    if launch_only:
+        return CanonicalFluxLaunchSample(float(temperature_kelvin), pairs, seed, power,
+            float(1./np.dot(probabilities, probabilities)), len(np.unique(chosen)))
 
     def statistics(first, second):
         average = first/pairs

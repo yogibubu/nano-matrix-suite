@@ -1,0 +1,57 @@
+{
+  "schema": "matrix.keymaker.protocol_manifest.v1",
+  "manifest_version": "1.0.0",
+  "status": "approved",
+  "protocol_id": "zaff-reduced-internal-pdvci.v1",
+  "owner_operation": "architect",
+  "entrypoint": "KEYMAKER",
+  "calculation_protocol": "field.fit.v1",
+  "title": "Chemically reduced internal ZAFF with diagonal VPT2 and contracted DVR",
+  "summary": "Primitive connectivity defines a finite reduced field acquired from energies and gradients; stretching diagonals remain monodimensional VPT2 at every refinement.",
+  "aliases": [
+    "zaff_reduced_internal_pdvci"
+  ],
+  "dependencies": [
+    "zaff-incremental-internal.v1",
+    "dvr-sparse-analytic-fit.v1"
+  ],
+  "routes": [
+    {
+      "menu": "prediction_assignment",
+      "action": "architect.reduced_internal_zaff",
+      "option_equals": {}
+    }
+  ],
+  "inputs": [
+    {
+      "name": "request",
+      "schema": "matrix.architect.reduced_internal_request.v1",
+      "required": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "result",
+      "schema": "matrix.architect.reduced_internal_result.v1",
+      "required": true
+    }
+  ],
+  "implementation": {
+    "owner_api": "matrix_architect.reduced_internal_protocol",
+    "action": "run_reduced_internal_protocol"
+  },
+  "gates": [
+    "Choose individual physical primitives and chemical locality before source evaluation or experimental comparison.",
+    "Retain all harmonic couplings, near-pair cubic/quartic terms and geminal bond-bond-bend cubic terms.",
+    "Tie equivalent parameters without combining coordinates.",
+    "Acquire only a finite rank-complete set of energies and gradients; independently validate the acquired domain.",
+    "Never extrapolate a DVR potential; acquire and qualify its complete declared interval before pruning its low states and operators.",
+    "Stretching diagonal quartics remain one-dimensional VPT2; they never enter variational stretching potentials.",
+    "PDVCI treats only the essential coupled block and dresses both Hamiltonian and properties with the remaining declared interactions.",
+    "Declare kinetic representation and converge its approximation independently; no implicit G-double-prime substitution.",
+    "Refinements enlarge this same chemical catalog toward the complete field, GVPT2 plus DVR and PDVCI; preserve all reference subtraction conventions."
+  ],
+  "change_policy": "new_version_and_explicit_approval",
+  "coordinate_policy": "Individual primitive coordinates; parameter equivalence without coordinate combinations.",
+  "backend_policy": "Finite frozen energies and gradients; no electronic jobs in the fit owner."
+}

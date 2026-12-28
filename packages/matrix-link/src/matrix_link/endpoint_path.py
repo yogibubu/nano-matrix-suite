@@ -93,6 +93,21 @@ class RigidPoseEndpointPath:
         return self.images[len(self.images) // 2]
 
 
+def _endpoint_path_target(
+    start: np.ndarray,
+    displacement: np.ndarray,
+    fraction: float,
+    quadratic_displacement: Sequence[float] | None,
+) -> np.ndarray:
+    target = start + fraction * displacement
+    if quadratic_displacement is None:
+        return target
+    curvature = np.asarray(quadratic_displacement, dtype=float)
+    if curvature.shape != target.shape or not np.all(np.isfinite(curvature)):
+        raise ValueError("quadratic displacement must match the endpoint coordinates")
+    return target + fraction * (1.0 - fraction) * curvature
+
+
 def realize_sonic_endpoint_path(
     definition: GICDefinition,
     atom_symbols: Sequence[str],
@@ -100,6 +115,7 @@ def realize_sonic_endpoint_path(
     end_coordinates_angstrom: np.ndarray,
     *,
     images: int = 7,
+    quadratic_displacement: Sequence[float] | None = None,
     symmetry: MolecularSymmetry | None = None,
     residual_tolerance: float = 1.0e-8,
     branch_tolerance_angstrom: float = 1.0e-6,
@@ -131,7 +147,10 @@ def realize_sonic_endpoint_path(
     start_values = values(start)
     end_values = values(end)
     displacement = sonic_endpoint_displacement(definition, start_values, end_values)
-    targets = tuple(start_values + fraction * displacement for fraction in fractions)
+    targets = tuple(
+        _endpoint_path_target(start_values, displacement, fraction, quadratic_displacement)
+        for fraction in fractions
+    )
     forward = _realize_direction(
         definition,
         start,
@@ -270,6 +289,7 @@ def realize_sonic_endpoint_fraction(
     end_coordinates_angstrom: np.ndarray,
     fraction: float,
     *,
+    quadratic_displacement: Sequence[float] | None = None,
     symmetry: MolecularSymmetry | None = None,
     residual_tolerance: float = 1.0e-8,
     branch_tolerance_angstrom: float = 1.0e-6,
@@ -290,9 +310,8 @@ def realize_sonic_endpoint_fraction(
     values, evaluate, project = _sonic_path_callbacks(definition, symbols, symmetry)
     start_values = values(start)
     end_values = values(end)
-    target = start_values + value * sonic_endpoint_displacement(
-        definition, start_values, end_values
-    )
+    displacement = sonic_endpoint_displacement(definition, start_values, end_values)
+    target = _endpoint_path_target(start_values, displacement, value, quadratic_displacement)
     targets = (target,)
     forward = _realize_direction(
         definition,

@@ -42,7 +42,7 @@ def _cm5_charges_for_xyz(path: Path, count: int) -> np.ndarray:
     }
     if "formic_acid" in candidates:
         candidates.add("cis-formic-acid")
-    library = Path("/example/local-workspace/Documents/git/manuscripts/SERAPH/references/zaff_l0_records")
+    library = Path("/Users/vincenzobarone/Documents/git/manuscripts/SERAPH/references/zaff_l0_records")
     for name in candidates:
         record = library / f"{name}.json"
         if record.exists():

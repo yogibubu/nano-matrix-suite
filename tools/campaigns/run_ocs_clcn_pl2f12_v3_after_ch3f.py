@@ -17,12 +17,12 @@ from matrix_gui.keymaker import KeymakerSession
 from matrix_link import load_composite_protocol
 
 
-PROJECTS_ROOT = Path("/example/compute-workspace/Documents/MATRIX-projects")
+PROJECTS_ROOT = Path("/local/scratch/home/enzo/Documents/MATRIX-projects")
 CH3F_STATUS = Path(
-    "/example/compute-workspace/Documents/MATRIX-projects/ch3f-pl2f12-v3-from-l2f12-20260911/status.json"
+    "/home/enzo/Documents/MATRIX-projects/ch3f-pl2f12-v3-from-l2f12-20260911/status.json"
 )
 CAMPAIGN_ROOT = Path(
-    "/example/compute-workspace/Documents/MATRIX-projects/ocs-clcn-pl2f12-v3-after-l2f12-20260911"
+    "/home/enzo/Documents/MATRIX-projects/ocs-clcn-pl2f12-v3-after-l2f12-20260911"
 )
 BACKEND = "pl2-lite-f12-molpro"
 MOLPRO = "/opt/molpro/2025.3/bin/molpro"

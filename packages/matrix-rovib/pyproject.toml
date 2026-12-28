@@ -8,14 +8,14 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "matrix-rovib"
-version = "0.1.0rc9"
+version = "0.1.0rc10"
 description = "Rotational, vibrational and rovibrational contracts for MATRIX"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
-  "matrix-core==0.1.0rc9",
-  "matrix-chem==0.1.0rc9",
-  "matrix-numerics==0.1.0rc9",
+  "matrix-core==0.1.0rc10",
+  "matrix-chem==0.1.0rc10",
+  "matrix-numerics==0.1.0rc10",
   "matplotlib>=3.7",
   "numpy>=1.26,<2.4",
   "pandas>=2.0",
@@ -25,19 +25,20 @@ dependencies = [
 
 [project.optional-dependencies]
 physical = [
-  "matrix-dvr==0.1.0rc9",
-  "matrix-gf==0.1.0rc9",
-  "matrix-pdvci==0.1.0rc9",
-  "matrix-smith==0.1.0rc9",
-  "matrix-zaff==0.1.0rc9",
-  "matrix-trinity==0.1.0rc9",
-  "matrix-gaussian==0.1.0rc9",
+  "matrix-dvr==0.1.0rc10",
+  "matrix-gf==0.1.0rc10",
+  "matrix-pdvci==0.1.0rc10",
+  "matrix-smith==0.1.0rc10",
+  "matrix-zaff==0.1.0rc10",
+  "matrix-trinity==0.1.0rc10",
+  "matrix-gaussian==0.1.0rc10",
 ]
 adapters = [
-  "matrix-gaussian==0.1.0rc9",
-  "matrix-qm==0.1.0rc9",
-  "matrix-thermo==0.1.0rc9",
+  "matrix-gaussian==0.1.0rc10",
+  "matrix-qm==0.1.0rc10",
+  "matrix-thermo==0.1.0rc10",
 ]
+integrations = ["matrix-dvr==0.1.0rc10"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

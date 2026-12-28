@@ -1,0 +1,57 @@
+{
+  "schema": "matrix.keymaker.protocol_manifest.v1",
+  "manifest_version": "1.0.0",
+  "status": "approved",
+  "protocol_id": "zaff-essential-eg-pdvci.v1",
+  "owner_operation": "architect",
+  "entrypoint": "KEYMAKER",
+  "calculation_protocol": "field.fit.v1",
+  "title": "Essential energy/gradient increments with frozen diagonal VPT2 and reused X",
+  "summary": "Acquire only rank-certified chemical mixed increments; preserve the existing diagonal/metric frame and complete algebraic dressing.",
+  "aliases": [
+    "zaff_essential_gradient_pdvci"
+  ],
+  "dependencies": [
+    "zaff-reduced-internal-pdvci.v1"
+  ],
+  "routes": [
+    {
+      "menu": "prediction_assignment",
+      "action": "architect.essential_gradient_zaff",
+      "option_equals": {}
+    }
+  ],
+  "inputs": [
+    {
+      "name": "request",
+      "schema": "matrix.architect.essential_gradient_request.v1",
+      "required": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "result",
+      "schema": "matrix.architect.essential_gradient_result.v1",
+      "required": true
+    }
+  ],
+  "implementation": {
+    "owner_api": "matrix_architect.reduced_internal_protocol",
+    "action": "run_essential_gradient_protocol"
+  },
+  "gates": [
+    "Freeze the coordinate frame, harmonic reference, diagonal derivatives, nonpolynomial LAM potentials, source X and response model by content identifier before acquisition.",
+    "Retain all quadratic couplings as fixed; choose neighboring two-index cubic/quartic and geminal three-index cubic increments from chemical coordinates, without experimental fitting.",
+    "Reuse existing gradient rows before rank-selecting new points. Use complete sign anchors for axial and geminal derivatives; a three-coordinate probe must forbid an omitted cubic by physical reflection parity or have its complete inversion partner.",
+    "Fit in stages: freeze supplied diagonal/quadratic coefficients, determine axial mixed derivatives, freeze geminal cubics, then fit the remaining pair quartics. Never let later fits alter the preceding stages.",
+    "Declare independent energy and scaled-gradient controls and all electronic points before launch. A failed control stops production; no unplanned extra points are authorized.",
+    "Carry the complete saved perturbative X into PDVCI; evaluate only new/cross coefficient contractions once. Each promotion subtracts only its promoted perturbative contribution. No external-state summation is rebuilt.",
+    "Keep diagonal stretching quartics in analytic one-dimensional VPT2 and qualified LAM diagonals in contracted DVR; never promote a diagonal quartic stretching potential.",
+    "Converge each target/resonance block separately by frequency/intensity stability under two significant-family expansions, with recorded connected generator/residual/property indicators. A user-declared resource budget limits cost only; no fixed product count defines convergence or proves nonconvergence. Preserve the perturbatively dressed external space; never expand an entire spectral window.",
+    "Charge actual new and reused acquisition once; separate electronic CPU work, job elapsed sums, production nuclear preparation/selection, and validation work. Keep shared response acquisition and its overlaps explicit.",
+    "A qualified fitted mechanical increment is not absolute molecular intensity convergence. Keep the independent kinetic and transition-property qualifications."
+  ],
+  "change_policy": "new_version_and_explicit_approval",
+  "coordinate_policy": "Keep the same qualified curvilinear frame: primitive local stretches/LAM and normal complement. Local polynomial increments never replace nonpolynomial diagonal DVR potentials.",
+  "backend_policy": "Reuse completed observations. Acquire energy and gradient only, with a fixed finite point budget, on a verified compute host. No displaced Hessians or complete anharmonic electronic field."
+}

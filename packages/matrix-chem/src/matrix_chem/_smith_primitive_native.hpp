@@ -139,12 +139,13 @@ PyObject* smith_primitive_values_sparse_gradients(PyObject*, PyObject* args) {
     struct SmithPrimitiveRowResult {double value=0.;std::vector<double> data;std::vector<npy_intp> indices;};
     std::vector<SmithPrimitiveRowResult> row_results(static_cast<std::size_t>(nr));
     auto evaluate_row=[&](npy_intp row){std::set<npy_intp> ss;auto add=[&](const npy_intp*x,npy_intp p,npy_intp q){for(npy_intp z=p;z<q;++z){if(x[z]<0||x[z]>=n)throw std::runtime_error("SMITH atom out of range");ss.insert(x[z]);}};add(atoms,atp[row],atp[row+1]);add(refs,refp[row],refp[row+1]);add(frames,framep[row],framep[row+1]);add(rframes,rframep[row],rframep[row+1]);for(npy_intp z=termp[row];z<termp[row+1];++z)add(terma,4*z,4*z+4);SmithTape t{xyz,refxyz,n,{ss.begin(),ss.end()},{}};for(std::size_t z=0;z<t.support.size();++z)t.local[t.support[z]]=z;const npy_intp*A=atoms+atp[row],na=atp[row+1]-atp[row],*R=refs+refp[row],nb=refp[row+1]-refp[row],*F=frames+framep[row],nf=framep[row+1]-framep[row],*G=rframes+rframep[row],ng=rframep[row+1]-rframep[row];SmithDual out(0.,t.dim());int kind=(int)kinds[row];
-        if(kind==1||kind==23||kind==24||kind==25){
+        if(kind==1||kind==23||kind==24||kind==25||kind==26){
           auto d=sv_sub(t.point(A[0]),t.point(A[1]));
           auto radius=sd_sqrt(sv_dot(d,d));
           if(kind==1)out=radius;
           else if(kind==23)out=sd_div(t.c(1.),radius);
           else if(kind==24){auto r2=sd_mul(radius,radius);out=sd_div(t.c(1.),sd_mul(r2,radius));}
+          else if(kind==26){auto r2=sd_mul(radius,radius);auto r3=sd_mul(r2,radius);out=sd_div(t.c(1.),sd_mul(r3,r3));}
           else out=sd_exp(sd_scale(radius,-1.));
         }
         else if(kind==2)out=smith_angle(t,A[0],A[1],A[2]);

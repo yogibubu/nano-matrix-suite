@@ -143,3 +143,28 @@ def test_runtime_library_falls_back_without_creating_files(tmp_path):
     assert result.realized_backend == "gfn-ff"
     assert result.force_field_path is None
     assert before == after
+
+
+
+def test_cache_compiled_field_changes_when_local_parameters_change(tmp_path,monkeypatch):
+    import copy
+    import matrix_architect.seed_compiler as compiler
+    from matrix_architect.library import create_zaff_library,resolve_or_compile_zaff_force_field
+    from matrix_architect.model import load_force_field
+    payload=copy.deepcopy(compiler._load_zaff0_local_refit())
+    monkeypatch.setattr(compiler,'_load_zaff0_local_refit',lambda:payload)
+    monkeypatch.setenv('MATRIX_ZAFF_CACHE',str(tmp_path/'cache'))
+    library=create_zaff_library(tmp_path/'library')
+    atoms=('O','H','H');xyz=np.array([[0.,0.,0.],[.97,0.,0.],[-.25,.94,0.]])
+    first=resolve_or_compile_zaff_force_field(atoms,xyz,library=library)
+    assert first.force_field_path is not None
+    before=first.force_field_path.read_bytes()
+    payload['angle_curvature_scale']=float(payload.get('angle_curvature_scale',1.))*1.01
+    second=resolve_or_compile_zaff_force_field(atoms,xyz,library=library)
+    assert second.force_field_path is not None
+    assert first.force_field_path!=second.force_field_path
+    assert first.force_field_path.read_bytes()==before
+    a=load_force_field(first.force_field_path);b=load_force_field(second.force_field_path)
+    assert not np.allclose(a.hessian_hartree_per_bohr2,b.hessian_hartree_per_bohr2)
+    same=resolve_or_compile_zaff_force_field(atoms,xyz,library=library)
+    assert same.force_field_path==second.force_field_path

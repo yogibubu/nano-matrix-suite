@@ -6,7 +6,6 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
-import platform
 import shutil
 import subprocess
 import sys
@@ -149,9 +148,24 @@ def export(output: Path, revision: str):
 
 
 def build(output: Path):
-    from matrix_numerics.compute_hosts import verify_compute_host
+    # The guard reads physical hardware identity, not a caller-supplied hostname.
+    import platform
+    import socket
 
-    verify_compute_host()
+    if socket.getfqdn() != "oracle.sns.it":
+        if platform.system() != "Darwin":
+            raise RuntimeError("Build on Oracle or Mac Studio")
+        name = subprocess.check_output(["scutil", "--get", "ComputerName"], text=True).lower()
+        model = subprocess.check_output(["sysctl", "-n", "hw.model"], text=True).strip()
+        if "mac studio" not in name or model not in {
+            "Mac13,1",
+            "Mac13,2",
+            "Mac14,13",
+            "Mac14,14",
+            "Mac15,14",
+            "Mac16,9",
+        }:
+            raise RuntimeError("Build on verified Mac Studio, never a laptop")
     record = json.loads((output / "source-manifest.json").read_text())
     for name, digest in record["files"].items():
         path = (output / name).resolve()

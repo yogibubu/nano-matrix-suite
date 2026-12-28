@@ -1,0 +1,49 @@
+{
+  "schema": "matrix.keymaker.protocol_manifest.v1",
+  "protocol_id": "zaff-metal-cluster-adsorption.v1",
+  "manifest_version": "1.0.0",
+  "status": "approved",
+  "owner_operation": "architect",
+  "entrypoint": "KEYMAKER",
+  "title": "Rigid metal-cluster and ligand adsorption preparation",
+  "summary": "Prepare the existing Gupta-ZAFF-Cappelli field with fixed rigid-core and ligand-pose policies; no electronic work is launched.",
+  "calculation_protocol": "field.metal_cluster_adsorption.v1",
+  "aliases": [
+    "zaff_metal_cluster_adsorption"
+  ],
+  "dependencies": [],
+  "routes": [
+    {
+      "menu": "prediction_assignment",
+      "action": "architect.metal_cluster_adsorption",
+      "option_equals": {}
+    }
+  ],
+  "inputs": [
+    {
+      "name": "request",
+      "schema": "matrix.architect.metal_cluster_adsorption_request.v1",
+      "required": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "adsorption_plan",
+      "schema": "matrix.keymaker.metal_cluster_adsorption_plan.v1",
+      "required": true
+    }
+  ],
+  "gates": [
+    "Validate compiled Gupta clusters and metal contacts",
+    "Require a finite energy and gradient at the declared reference",
+    "Preserve exact field and geometry fingerprints",
+    "No electronic refinement without separate explicit authorization"
+  ],
+  "implementation": {
+    "owner_api": "matrix_architect.metal_protocol",
+    "action": "run_metal_cluster_adsorption_request"
+  },
+  "coordinate_policy": "Rigid metal core and ligand internals; ligand SE3 pose is active.",
+  "backend_policy": "Existing compiled analytic field only; electronic work remains disabled.",
+  "change_policy": "new_version_and_explicit_approval"
+}

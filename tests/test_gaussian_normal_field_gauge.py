@@ -23,7 +23,8 @@ def test_printed_field_gauge_is_recovered_for_every_supplied_order(tmp_path,monk
     diagonal=kin.inertia_derivatives_amu_sqrt_ang[:3].T
     assert np.all(np.max(abs(diagonal),axis=1)>1e-4)
     phases=np.array([-1,1,-1,-1,1,-1]);mapping=(6,5,4,3,2,1)
-    lines=['Inertia Moments Derivatives w.r.t. Normal Modes']
+    lines=['Inertia Moments Derivatives w.r.t. Normal Modes',
+           'Principal axes: A(x) B(y) C(z)']
     for a,harmonic in enumerate(mapping):
         i=harmonic-1;v=diagonal[i]*phases[i]*(0 if saved_displacements else 1)
         lines.append(f' Q({a+1:5d}) {v[0]:.10f} 0.0 {v[1]:.10f} 0.0 0.0 {v[2]:.10f}')

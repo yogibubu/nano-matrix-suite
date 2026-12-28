@@ -9,8 +9,8 @@ from pathlib import Path
 
 
 HERE = Path(__file__).resolve().parent
-GDV = "/example/compute-workspace/matrix/bin/gdv32run"
-FORMCHK = "/example/compute-workspace/gaussian_versions/gdv.j32/gdv/formchk"
+GDV = "/home/enzo/matrix/bin/gdv32run"
+FORMCHK = "/home/enzo/gaussian_versions/gdv.j32/gdv/formchk"
 
 
 def run_one(path: Path) -> tuple[str, bool]:

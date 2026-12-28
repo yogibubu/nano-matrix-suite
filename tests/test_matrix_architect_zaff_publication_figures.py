@@ -3,13 +3,17 @@ from __future__ import annotations
 import importlib.util
 from pathlib import Path
 
+import pytest
+
 
 ROOT = Path(__file__).resolve().parents[1]
+SCRIPT = ROOT / "tools" / "benchmarks" / "architect_zaff_publication_figures.py"
 
 
 def _load_figure_module():
-    path = ROOT / "tools" / "benchmarks" / "architect_zaff_publication_figures.py"
-    spec = importlib.util.spec_from_file_location("architect_zaff_publication_figures", path)
+    if not SCRIPT.exists():
+        pytest.skip("optional publication figure source is not shipped standalone")
+    spec = importlib.util.spec_from_file_location("architect_zaff_publication_figures", SCRIPT)
     assert spec is not None and spec.loader is not None
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)

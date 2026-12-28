@@ -2,7 +2,7 @@
 
 This benchmark promotes the existing ORACLE/SMITH/ARCHITECT saccharin run into
 the tracked LCB26 validation path.  The source is the L1 SONIC frequency job on
-`researcher@oracle.example.invalid`; the equilibrium PL2 geometry remains the independent LCB26
+`enzo@oracle`; the equilibrium PL2 geometry remains the independent LCB26
 geometry reference.
 
 The enriched `xyzin` contains the Cartesian Hessian, APOC CM5 charges, APOC

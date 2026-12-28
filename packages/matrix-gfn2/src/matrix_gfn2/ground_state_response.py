@@ -293,6 +293,7 @@ class GroundStateExplicitPairHVP:
     anisotropic: np.ndarray | None = None
     d4_coefficient_response: np.ndarray | None = None
     atm: np.ndarray | None = None
+    coordination_cohesion: np.ndarray | None = None
 
     def __post_init__(self) -> None:
         shape = None
@@ -305,6 +306,7 @@ class GroundStateExplicitPairHVP:
             "anisotropic",
             "d4_coefficient_response",
             "atm",
+            "coordination_cohesion",
         ):
             raw = getattr(self, name)
             if raw is None:
@@ -331,6 +333,7 @@ class GroundStateExplicitPairHVP:
             + self.anisotropic
             + self.d4_coefficient_response
             + self.atm
+            + self.coordination_cohesion
         )
 
 

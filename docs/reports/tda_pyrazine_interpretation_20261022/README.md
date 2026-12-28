@@ -1,7 +1,7 @@
 # Pyrazine: experiment, band assignments and frequency/rotation separation
 
 All new spectral calculations and mode analysis run on Oracle in
-`/example/compute-workspace/MATRIX-runs/tda-vh-vacuum-water-20261022-v1`.
+`/home/enzo/MATRIX-runs/tda-vh-vacuum-water-20261022-v1`.
 No production calculator, optimizer or fitted parameter is changed.
 
 ## Assignment correction after the S1-minimum audit
@@ -82,7 +82,7 @@ models have TD time-step/window diagnostics, not independent TI certification.
 
 Use the same Oracle isolated snapshot and existing SATI_SOURCE as in the
 preceding comparison report. OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1,
-/example/compute-workspace/.venvs/matrix/bin/python, SATI workers=8. Run run.py separately
+/home/enzo/.venvs/matrix/bin/python, SATI workers=8. Run run.py separately
 with --environment vacuum and --environment water, then analyze.py.
 The latter requires the existing NumPy/SciPy/Matplotlib; no new production
 dependency is introduced. Field inputs and full TI occupation arrays are

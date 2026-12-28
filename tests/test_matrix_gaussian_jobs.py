@@ -199,34 +199,24 @@ def test_gaussian_eom_state_manifold_fails_without_root_total_energy(tmp_path):
         gaussian_state_fingerprint_data(log)
 
 
-def test_matrix_gdv_launcher_initializes_a_nonstandard_installation(tmp_path):
-    gdv_dir = tmp_path / "gdv-custom"
-    gdv_dir.mkdir()
-    fake = gdv_dir / "gdv"
-    fake.write_text(
-        "#!/usr/bin/env bash\n"
-        "printf 'EXEDIR=%s\\nSCRATCH=%s\\nBACKEND=GDV\\n' "
-        '"$GAUSS_EXEDIR" "$GAUSS_SCRDIR" > "$1"\n',
-        encoding="utf-8",
-    )
-    fake.chmod(0o755)
+def test_matrix_gdv_launcher_uses_only_the_activated_release(tmp_path):
+    import json
+    qualified = tmp_path / "bin" / "gdv-enhanced"
+    qualified.parent.mkdir()
+    metadata = {"status": "INSTALLED", "source_commit": "4c93f36e47dd3fc6318767acb5dd08bfcb351723"}
+    qualified.write_text("#!/usr/bin/env bash\nif [ \"$1\" = --installation ]; then\n"
+                         + "printf '%s' '"+json.dumps(metadata)+"'\nelse\nprintf 'qualified' > \"$1\"\nfi\n")
+    qualified.chmod(0o755)
+    environment = {**os.environ, "HOME": str(tmp_path), "MATRIX_GDV_DIR": str(tmp_path / "stock")}
     output = tmp_path / "launcher.txt"
-    environment = os.environ.copy()
-    environment.pop("GAUSS_EXEDIR", None)
-    environment["MATRIX_GDV_DIR"] = str(gdv_dir)
-    environment["GAUSS_SCRDIR"] = str(tmp_path / "scratch")
-
-    subprocess.run(
-        [str(ROOT / "scripts" / "matrix-gdv"), str(output)],
-        env=environment,
-        check=True,
-    )
-
-    text = output.read_text(encoding="utf-8")
-    assert f"EXEDIR={gdv_dir}/bsd:{gdv_dir}/local:{gdv_dir}/extras:{gdv_dir}" in text
-    assert "BACKEND=GDV" in text
-    assert (tmp_path / "scratch").is_dir()
-
+    subprocess.run([str(ROOT / "scripts" / "matrix-gdv"), str(output)],env=environment,check=True)
+    assert output.read_text() == "qualified"
+    qualified.write_text(qualified.read_text().replace(metadata["source_commit"], "stale-release"))
+    output.unlink()
+    result = subprocess.run([str(ROOT / "scripts" / "matrix-gdv"), str(output)],env=environment,capture_output=True,text=True)
+    assert result.returncode != 0
+    assert "differs from the activated" in result.stderr
+    assert not output.exists()
 
 def test_gaussian_reduced_qff_reverses_high_to_low_mode_numbering(tmp_path):
     log = tmp_path / "anharm.log"

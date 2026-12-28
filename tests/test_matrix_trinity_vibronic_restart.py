@@ -152,9 +152,9 @@ def test_interrupted_run_resumes_without_rebuilding_proposal(tmp_path, monkeypat
     full = run()
     original = checkpoints.AdaptiveCheckpoint.save
     calls = 0
-    def interrupt_after_atomic_save(self, *args):
+    def interrupt_after_atomic_save(self, *args, **kwargs):
         nonlocal calls
-        original(self, *args)
+        original(self, *args, **kwargs)
         calls += 1
         if calls == 2: raise InterruptedError('simulated interruption')
     monkeypatch.setattr(checkpoints.AdaptiveCheckpoint, 'save', interrupt_after_atomic_save)
@@ -180,7 +180,7 @@ def test_failed_atomic_write_preserves_previous_checkpoint(tmp_path, monkeypatch
     harmonic_vibronic_ti(m, **controls)
     original = path.read_bytes()
     def fail(*args, **kwargs): raise OSError('simulated disk failure')
-    monkeypatch.setattr(checkpoint.np, 'savez', fail)
+    monkeypatch.setattr(checkpoint, 'write_npz_blocks', fail)
     with pytest.raises(OSError, match='disk failure'):
         harmonic_vibronic_ti(m, resume=True, **controls)
     assert path.read_bytes() == original

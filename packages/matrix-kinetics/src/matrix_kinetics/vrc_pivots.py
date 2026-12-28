@@ -279,7 +279,8 @@ def refine_pivots(engine, surfaces, temperatures, initial, partition, sites, *,
     return results
 
 
-def refined_capture_family(binding, engine, temperatures, *, seed=0, support=None):
+def refined_capture_family(binding, engine, temperatures, *, seed=0, support=None,
+                           refinement_controls=None):
     """Add independently checked thermal proposals to the fixed-(E,J) search."""
     if not binding.refinable_sites:
         return binding.surfaces, None, ()
@@ -291,9 +292,11 @@ def refined_capture_family(binding, engine, temperatures, *, seed=0, support=Non
     rates = [engine.estimate(facets, temperatures, **scout).rates_cm3_molecule_s
              for facets in original]
     initial = dict(selected_indices=np.argmin(rates, axis=0))
+    controls = dict(pilot_power=10, pilot_replicates=3,
+        production_settings=dict(min_power=12, max_power=12, replicates=4))
+    controls.update(refinement_controls or {})
     runs = refine_pivots(engine, original, temperatures, initial, partition,
-        binding.refinable_sites, seed=seed+37, pilot_power=10, pilot_replicates=3,
-        production_settings=dict(min_power=12, max_power=12, replicates=4), support=support)
+        binding.refinable_sites, seed=seed+37, support=support, **controls)
     parents = {name: i for i, name in enumerate(partition.contact_ids)}
     additions, metadata, evidence = [], [], []
     for run in runs:
@@ -308,5 +311,10 @@ def refined_capture_family(binding, engine, temperatures, *, seed=0, support=Non
         metadata.append((ownership, mapping))
         evidence.append(dict(temperature_K=run['temperature_K'],
             relative_change=run['candidate_relative_change'],
-            twice_standard_error=run['candidate_twice_standard_error']))
+            twice_standard_error=run['candidate_twice_standard_error'],
+            search_converged=run['search_converged'],search_evaluations=run['search_evaluations'],
+            baseline_parameters_angstrom=run['baseline_parameters_angstrom'],
+            candidate_parameters_angstrom=run['candidate_parameters_angstrom'],
+            canonical_rate_cm3_molecule_s=run['selected'][0].rates_cm3_molecule_s[0],
+            canonical_standard_error_cm3_molecule_s=run['selected'][0].standard_errors_cm3_molecule_s[0]))
     return (*original, *additions), (None,) * len(original) + tuple(metadata), tuple(evidence)

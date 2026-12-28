@@ -66,6 +66,8 @@ def topology_snapshot_from_xyzin(
         "id": case_id,
         "source": source,
         "topology_schema": schema_from_line(topology[0]),
+        "transitional_contact_policy": next((line.split()[1] for line in topology
+            if line.startswith("TRANSITIONAL_CONTACT_POLICY ")), "compact-protected"),
         "bond_count": len(bonds),
         "ring_count": len(rings),
         "ring_relation_count": len(relations),

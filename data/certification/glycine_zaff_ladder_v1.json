@@ -1,0 +1,243 @@
+{
+  "schema": "matrix.architect.zaff_ladder_report.v1",
+  "molecule_id": "glycine-conformer-II",
+  "provenance": {
+    "field_sha256": "3fcc9c52909db40fef4b507726b100d2ee382a6de563116965137f4e0e987771",
+    "population_sha256": "d5e6d34d0db9a6bab0c6a8a4d8781d08dc2d9c5ac67fc81d4cecad207b6edf21",
+    "electronic_level": "B3LYP-D3(BJ)/6-31+G(d)",
+    "coordinate_space": "ESALC-I",
+    "reference_geometry_shared": true
+  },
+  "levels": [
+    {
+      "level": "ZAFF0",
+      "role": "transferable chemical field",
+      "stationary": false,
+      "asymptotically_correct": true,
+      "support_regular_class": "C4"
+    },
+    {
+      "level": "ZAFF1",
+      "role": "reference-stationary sparse field",
+      "stationary": true,
+      "selection": "frequency-mode Pareto plus geminal XH",
+      "asymptotically_correct": true,
+      "support_regular_class": "C4",
+      "frequency_rms_cm": 7.068125470396353,
+      "minimum_mode_overlap": 0.9895107456367598,
+      "condition_number": 220.4368348005455,
+      "gradient_max_hartree_per_bohr": 6.104e-17
+    },
+    {
+      "level": "ZAFF2",
+      "role": "complete harmonic response",
+      "esalc_i_rank": 24,
+      "frequency_rms_cm": 0.0872,
+      "frequency_max_abs_cm": 0.2511,
+      "imaginary_mode_mismatch_count": 0,
+      "asymptotically_correct": true,
+      "support_regular_class": "C4",
+      "hessian_relative_error": 0.000325,
+      "minimum_mode_overlap": 0.99963,
+      "condition_number": 65.3
+    },
+    {
+      "level": "ZAFF3",
+      "role": "local anharmonic response and LAM valleys",
+      "versioned_acquisition_records": 131,
+      "internal_hessian_relative_error_percent": 0.0325,
+      "frequency_rms_cm": 0.0872,
+      "normal_qff_holdout_energy_rms_hartree": 4.45e-10,
+      "normal_qff_holdout_gradient_rms_hartree": 2.26e-08,
+      "independent_off_grid_points": 12,
+      "off_grid_energy_max_cm": 0.413,
+      "off_grid_gradient_component_max_hartree_per_angstrom": 0.000439,
+      "asymptotically_correct": true,
+      "support_regular_class": "C4"
+    },
+    {
+      "level": "ZAFF4",
+      "role": "rank-complete observed cubic and quartic response",
+      "rank_selection": "orientation-invariant ESALC-I subspaces",
+      "parent_zaff3_immutable": true,
+      "asymptotically_correct": true,
+      "support_regular_class": "C4",
+      "observed_rank": 3452,
+      "observed_dimension": 3452,
+      "condition_number": 65.3,
+      "training_points": 272,
+      "independent_holdout_points": 8,
+      "normal_qff_holdout_energy_rms_hartree": 4.45e-10,
+      "normal_qff_holdout_gradient_rms_hartree": 2.26e-08
+    }
+  ],
+  "promotion_certifications": [
+    {
+      "schema": "matrix.architect.zaff_promotion_certification.v1",
+      "source_level": "ZAFF0",
+      "target_level": "ZAFF1",
+      "passed": true,
+      "diagnostics": {
+        "asymptotically_correct": true,
+        "compact_support_c4": true,
+        "condition_number": 220.4368348005455,
+        "gradient_max_hartree_per_bohr": 6.104e-17,
+        "frequency_rms_cm": 7.068125470396353,
+        "minimum_mode_overlap": 0.9895107456367598,
+        "pareto_selected": true
+      },
+      "thresholds": {
+        "stationarity_max_hartree_per_bohr": 1e-08,
+        "zaff1_frequency_rms_cm": 25.0,
+        "zaff1_minimum_mode_overlap": 0.8,
+        "zaff2_hessian_relative_error": 0.0005,
+        "zaff2_frequency_rms_cm": 0.1,
+        "zaff2_minimum_mode_overlap": 0.999,
+        "maximum_condition_number": 1000000000000.0,
+        "minimum_independent_validation_points": 1
+      },
+      "failures": []
+    },
+    {
+      "schema": "matrix.architect.zaff_promotion_certification.v1",
+      "source_level": "ZAFF1",
+      "target_level": "ZAFF2",
+      "passed": true,
+      "diagnostics": {
+        "asymptotically_correct": true,
+        "compact_support_c4": true,
+        "condition_number": 65.3,
+        "gradient_max_hartree_per_bohr": 6.104e-17,
+        "hessian_relative_error": 0.000325,
+        "frequency_rms_cm": 0.0872,
+        "minimum_mode_overlap": 0.99963,
+        "imaginary_mode_mismatch_count": 0,
+        "pruning_report": {
+          "schema": "matrix.architect.zaff_pruning.v1",
+          "retained": [],
+          "rejected": [],
+          "rescued_by_spectrum": [],
+          "metrics": {
+            "holdout_energy_rmse_kj_mol": 0.0,
+            "holdout_frequency_max_abs_cm": 0.0,
+            "holdout_intensity_max_relative_error": 0.0
+          },
+          "passed": true,
+          "policy": {
+            "maximum_stiffness_ratio": 25.0,
+            "minimum_x_matrix_impact_cm": 0.05,
+            "posterior_rescue_x_matrix_impact_cm": 0.2,
+            "maximum_holdout_energy_rmse_kj_mol": 0.1,
+            "maximum_holdout_frequency_error_cm": 1.0,
+            "maximum_holdout_intensity_relative_error": 0.02
+          }
+        }
+      },
+      "thresholds": {
+        "stationarity_max_hartree_per_bohr": 1e-08,
+        "zaff1_frequency_rms_cm": 25.0,
+        "zaff1_minimum_mode_overlap": 0.8,
+        "zaff2_hessian_relative_error": 0.0005,
+        "zaff2_frequency_rms_cm": 0.1,
+        "zaff2_minimum_mode_overlap": 0.999,
+        "maximum_condition_number": 1000000000000.0,
+        "minimum_independent_validation_points": 1
+      },
+      "failures": []
+    },
+    {
+      "schema": "matrix.architect.zaff_promotion_certification.v1",
+      "source_level": "ZAFF2",
+      "target_level": "ZAFF3",
+      "passed": true,
+      "diagnostics": {
+        "asymptotically_correct": true,
+        "compact_support_c4": true,
+        "condition_number": 65.3,
+        "gradient_max_hartree_per_bohr": 6.104e-17,
+        "zaff2_parent_immutable": true,
+        "lam_valleys_complete": true,
+        "independent_validation_points": 12,
+        "pruning_report": {
+          "schema": "matrix.architect.zaff_pruning.v1",
+          "retained": [],
+          "rejected": [],
+          "rescued_by_spectrum": [],
+          "metrics": {
+            "holdout_energy_rmse_kj_mol": 0.0,
+            "holdout_frequency_max_abs_cm": 0.0,
+            "holdout_intensity_max_relative_error": 0.0
+          },
+          "passed": true,
+          "policy": {
+            "maximum_stiffness_ratio": 25.0,
+            "minimum_x_matrix_impact_cm": 0.05,
+            "posterior_rescue_x_matrix_impact_cm": 0.2,
+            "maximum_holdout_energy_rmse_kj_mol": 0.1,
+            "maximum_holdout_frequency_error_cm": 1.0,
+            "maximum_holdout_intensity_relative_error": 0.02
+          }
+        }
+      },
+      "thresholds": {
+        "stationarity_max_hartree_per_bohr": 1e-08,
+        "zaff1_frequency_rms_cm": 25.0,
+        "zaff1_minimum_mode_overlap": 0.8,
+        "zaff2_hessian_relative_error": 0.0005,
+        "zaff2_frequency_rms_cm": 0.1,
+        "zaff2_minimum_mode_overlap": 0.999,
+        "maximum_condition_number": 1000000000000.0,
+        "minimum_independent_validation_points": 1
+      },
+      "failures": []
+    },
+    {
+      "schema": "matrix.architect.zaff_promotion_certification.v1",
+      "source_level": "ZAFF3",
+      "target_level": "ZAFF4",
+      "passed": true,
+      "diagnostics": {
+        "asymptotically_correct": true,
+        "compact_support_c4": true,
+        "condition_number": 65.3,
+        "gradient_max_hartree_per_bohr": 6.104e-17,
+        "zaff3_parent_immutable": true,
+        "observed_rank_complete": true,
+        "observed_rank": 3452,
+        "observed_dimension": 3452,
+        "independent_validation_points": 8,
+        "pruning_report": {
+          "schema": "matrix.architect.zaff_pruning.v1",
+          "retained": [],
+          "rejected": [],
+          "rescued_by_spectrum": [],
+          "metrics": {
+            "holdout_energy_rmse_kj_mol": 0.0,
+            "holdout_frequency_max_abs_cm": 0.0,
+            "holdout_intensity_max_relative_error": 0.0
+          },
+          "passed": true,
+          "policy": {
+            "maximum_stiffness_ratio": 25.0,
+            "minimum_x_matrix_impact_cm": 0.05,
+            "posterior_rescue_x_matrix_impact_cm": 0.2,
+            "maximum_holdout_energy_rmse_kj_mol": 0.1,
+            "maximum_holdout_frequency_error_cm": 1.0,
+            "maximum_holdout_intensity_relative_error": 0.02
+          }
+        }
+      },
+      "thresholds": {
+        "stationarity_max_hartree_per_bohr": 1e-08,
+        "zaff1_frequency_rms_cm": 25.0,
+        "zaff1_minimum_mode_overlap": 0.8,
+        "zaff2_hessian_relative_error": 0.0005,
+        "zaff2_frequency_rms_cm": 0.1,
+        "zaff2_minimum_mode_overlap": 0.999,
+        "maximum_condition_number": 1000000000000.0,
+        "minimum_independent_validation_points": 1
+      },
+      "failures": []
+    }
+  ]
+}

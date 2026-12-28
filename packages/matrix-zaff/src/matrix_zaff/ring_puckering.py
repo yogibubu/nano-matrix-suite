@@ -9,6 +9,8 @@ from typing import Any, Mapping, Sequence
 
 import numpy as np
 
+from matrix_numerics.fourier_fit import fourier_roughness_weights, solve_fourier_least_squares
+
 from .bonded import InternalDerivatives
 
 
@@ -507,8 +509,10 @@ def fit_team_plus_ring_phase_from_mixed_hessians(
             )
         )
     design = np.column_stack(columns)
-    coefficients, _residuals, rank, singular_values = np.linalg.lstsq(
-        design, targets.reshape(-1), rcond=1.0e-11
+    _, _, rank, singular_values = np.linalg.lstsq(design, targets.reshape(-1), rcond=1.0e-11)
+    azimuth_weights = fourier_roughness_weights(np.arange(1, 4)[:, None])
+    coefficients = solve_fourier_least_squares(
+        design, targets.reshape(-1), np.r_[np.zeros(3), azimuth_weights, azimuth_weights],
     )
     residual = design @ coefficients - targets.reshape(-1)
     potential = ZaffTeamPlusValenceRingPhasePotential(

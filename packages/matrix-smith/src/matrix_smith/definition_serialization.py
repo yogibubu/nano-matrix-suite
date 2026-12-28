@@ -288,6 +288,7 @@ def _parse_primitive_line(line: str) -> GICPrimitive:
             frame_atoms=_parse_atom_list(fields.get("FRAME_ATOMS", "")),
             ref_frame_atoms=_parse_atom_list(fields.get("REF_FRAME_ATOMS", "")),
             provenance=fields.get("PROVENANCE", AUTO_PROVENANCE).upper(),
+            domain_id=fields.get("DOMAIN_ID", ""),
             semantic_id=fields.get("SEMANTIC_ID", ""),
             semantic_type=fields.get("SEMANTIC_TYPE", "").upper(),
             chart=fields.get("CHART", "PRINCIPAL").upper(),
@@ -601,6 +602,7 @@ def _primitive_line(primitive: GICPrimitive) -> str:
     provenance = (
         f" PROVENANCE={primitive.provenance}" if primitive.provenance != AUTO_PROVENANCE else ""
     )
+    domain = f" DOMAIN_ID={primitive.domain_id}" if primitive.domain_id else ""
     semantic_id = f" SEMANTIC_ID={primitive.semantic_id}" if primitive.semantic_id else ""
     semantic_type = f" SEMANTIC_TYPE={primitive.semantic_type}" if primitive.semantic_type else ""
     chart = f" CHART={primitive.chart}" if primitive.chart != "PRINCIPAL" else ""
@@ -614,7 +616,7 @@ def _primitive_line(primitive: GICPrimitive) -> str:
         f"CLASS={primitive.reduction_class} FUNCTION={primitive.function} "
         f"ATOMS={atoms}{ref_atoms}{refs}"
         f"{frame_atoms}{ref_frame_atoms}{mode}"
-        f"{provenance}{semantic_id}{semantic_type}{chart}{chart_reference} "
+        f"{provenance}{domain}{semantic_id}{semantic_type}{chart}{chart_reference} "
         f"GAUSSIAN={primitive.gaussian_expression()}"
     )
 

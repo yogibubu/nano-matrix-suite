@@ -56,6 +56,7 @@ def run_dynamics(
     requirements: DynamicsRequirements | None = None,
     representation_request=None,
     event_detector=None,
+    stop_condition: Callable[[StateT, DynamicsDiagnostics], bool] | None = None,
 ) -> DynamicsTrajectory[StateT]:
     """Run one trajectory while preserving evaluator and long-range backend state."""
 
@@ -63,6 +64,8 @@ def run_dynamics(
         raise ValueError("dynamics steps, sample interval or audit interval are invalid")
     if audit_every and audit is None:
         raise ValueError("a positive audit interval requires an audit callback")
+    if stop_condition is not None and not callable(stop_condition):
+        raise ValueError("the dynamics stop condition must be callable")
     enforce_requirements(evaluator, requirements or DynamicsRequirements())
     if representation_request is not None:
         validate_sampling_representation(representation_request)
@@ -126,6 +129,9 @@ def run_dynamics(
         if audit_every and local_step % audit_every == 0:
             assert audit is not None
             audit(state, record)
+        if stop_condition is not None and stop_condition(state, record):
+            metadata["termination_reason"] = "stop_condition"
+            break
     return DynamicsTrajectory(
         state,
         tuple(frames),

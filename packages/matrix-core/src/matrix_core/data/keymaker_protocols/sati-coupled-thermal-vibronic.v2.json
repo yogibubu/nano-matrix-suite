@@ -1,0 +1,30 @@
+{
+  "schema": "matrix.keymaker.protocol_manifest.v1",
+  "protocol_id": "sati-coupled-thermal-vibronic.v2",
+  "manifest_version": "2.0.0",
+  "status": "approved",
+  "owner_operation": "trinity",
+  "entrypoint": "KEYMAKER",
+  "title": "Common-gauge coupled FC/HT thermal spectra with a DVR coordinate",
+  "summary": "Extend the qualified NAC–LVC thermal path with common-gauge Herzberg–Teller source amplitudes and a separately qualified shared-S0-path DVR operator, preserving the existing harmonic FC route.",
+  "calculation_protocol": "spectroscopy.variational.v1",
+  "aliases": ["coupled_thermal_fcht_dvr"],
+  "dependencies": ["sati-coupled-thermal-vibronic.v1", "dvr-sparse-analytic-fit.v1"],
+  "routes": [{"menu": "prediction_assignment", "action": "trinity.coupled_thermal_fcht_dvr", "option_equals": {}}],
+  "inputs": [{"name": "configuration", "schema": "matrix.trinity.coupled_thermal_request.v2", "required": true}],
+  "outputs": [{"name": "result", "schema": "matrix.trinity.coupled_thermal_result.v2", "required": true}],
+  "gates": [
+    "Common nuclear/electronic reference, source fingerprints and joint FC/HT/NAC phases are mandatory",
+    "Subtract retained-state optical response before adding explicit nonadiabatic coupling",
+    "Promoted and harmonic coordinates form a complete disjoint partition",
+    "DVR kinetic, potentials and optical operators share one identified coefficient basis",
+    "DVR fits, kinetic metric, retained basis, domain and operator partition are qualified upstream",
+    "A shared S0 path and frozen harmonic complement are declared explicitly; no missing mixed operator is inferred",
+    "Thermal source truncation is reported without renormalizing omitted probability",
+    "Explicit basis, memory and quadrature budgets remain fixed; no electronic refinement or curvature repair"
+  ],
+  "implementation": {"owner_api": "matrix_trinity.coupled_extended_workflow", "action": "run_extended_thermal_workflow"},
+  "coordinate_policy": "SMITH ESALC-I with mass-metric transport and covariant frozen SOOP operators; LINK relaxes only the transverse coordinates at approved DVR amplitudes. Harmonic and DVR operators are assembled once in a common identified basis.",
+  "backend_policy": "TRINITY/SATI stationary thermal spectral assembly consumes completed Gaussian data and qualified DVR operators. Electronic acquisitions follow the separately approved finite KeyMaker plan on a verified authorized compute host.",
+  "change_policy": "new_version_and_explicit_approval"
+}

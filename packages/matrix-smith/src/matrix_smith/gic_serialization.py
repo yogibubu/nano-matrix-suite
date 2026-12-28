@@ -174,6 +174,7 @@ def gic_definition_from_dict(payload: Mapping[str, Any]) -> GICDefinition:
                         int(value) for value in item.get("ref_frame_atoms", ())
                     ),
                     provenance=str(item.get("provenance", "AUTO")),
+                    domain_id=str(item.get("domain_id", "")),
                     semantic_id=str(item.get("semantic_id", "")),
                     semantic_type=str(item.get("semantic_type", "")),
                     chart=str(item.get("chart", "PRINCIPAL")),

@@ -268,9 +268,9 @@ def run_optimization_input(
     path: Path | str,
     *,
     run_dir: Path | str,
+    apply_bdpcs3: bool = False,
     constraint_path_override: Path | None = None,
     cartesian_seed: np.ndarray | None = None,
-    apply_bdpcs3: bool = False,
 ) -> OptimizerResult:
     """Translate a public input deck into MATRIX state and run LINK."""
 

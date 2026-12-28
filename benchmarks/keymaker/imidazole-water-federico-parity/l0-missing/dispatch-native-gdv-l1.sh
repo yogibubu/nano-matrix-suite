@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-l0_root=/example/compute-workspace/matrix-keymaker-l0-20260728/native-gdv-jobs
-l1_root=/example/compute-workspace/matrix-keymaker-l0-20260728/native-gdv-l1-jobs
-scratch_root=/example/compute-workspace/matrix-native-gdv-l1
-gdv=/example/compute-workspace/matrix-keymaker-l0-20260728/scripts/matrix-gdv
+l0_root=/home/enzo/matrix-keymaker-l0-20260728/native-gdv-jobs
+l1_root=/home/enzo/matrix-keymaker-l0-20260728/native-gdv-l1-jobs
+scratch_root=/local/scratch/home/enzo/matrix-native-gdv-l1
+gdv=/home/enzo/matrix-keymaker-l0-20260728/scripts/matrix-gdv
 maximum_running=4
 
 running_jobs() {
@@ -37,7 +37,7 @@ launch_job() {
 }
 
 # Avoid a race with the L0 dispatcher while it is filling newly freed slots.
-while pgrep -f '^bash /example/compute-workspace/matrix-keymaker-l0-20260728/native-gdv-jobs/dispatch-native-gdv-remaining.sh$' >/dev/null
+while pgrep -f '^bash /home/enzo/matrix-keymaker-l0-20260728/native-gdv-jobs/dispatch-native-gdv-remaining.sh$' >/dev/null
 do
     sleep 20
 done

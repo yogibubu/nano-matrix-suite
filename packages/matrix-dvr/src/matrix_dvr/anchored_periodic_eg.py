@@ -12,6 +12,8 @@ import hashlib
 import json
 import numpy as np
 
+from matrix_numerics.fourier_fit import fourier_roughness_weights, solve_fourier_least_squares
+
 from .periodic_hermite import PeriodicHermiteSurface, angular_features
 from .analytic_fit_policy import validate_sample_plan, POLICY_ID, POLICY_SHA256
 
@@ -64,8 +66,10 @@ def fit_anchored_periodic_eg(angles, energies_cm, torques_cm, *, reference_energ
         y=np.r_[y,derivative_length_radian*(g-baseline.evaluate(q,derivative=1))]
     scale=np.linalg.norm(a,axis=0)
     if np.any(scale==0):raise ValueError('unidentified periodic coefficient')
-    coefficients,residual,rank,singular=np.linalg.lstsq(a/scale,y,rcond=1.e-12)
+    _,_,rank,singular=np.linalg.lstsq(a/scale,y,rcond=1.e-12)
     if rank!=count:raise ValueError('insufficient independent E/G observations for declared anchored Fourier degree')
+    weights = fourier_roughness_weights((powers + 1) // 2)
+    coefficients = solve_fourier_least_squares(a / scale, y, weights / scale)
     model=AnchoredPeriodicEG(PeriodicHermiteSurface(np.array([[reference_curvature_cm]]),powers,
         coefficients/scale,np.ones(1),np.array([np.pi]),False),reference_energy_cm,reference_torque_cm)
     return model,dict(fourier_degree=int(fourier_degree),free_coefficients=count,identified_rank=int(rank),

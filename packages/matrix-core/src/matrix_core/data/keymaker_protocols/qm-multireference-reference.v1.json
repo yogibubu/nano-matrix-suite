@@ -1,0 +1,52 @@
+{
+  "schema": "matrix.keymaker.protocol_manifest.v1",
+  "protocol_id": "qm-multireference-reference.v1",
+  "manifest_version": "1.0.0",
+  "status": "approved",
+  "owner_operation": "qm",
+  "entrypoint": "KEYMAKER",
+  "title": "Native multiconfigurational reference with a declared common active space",
+  "summary": "Preserve an archived parent reference and select its declared common departure/arrival space or append approved independent orbitals before one native common-state calculation.",
+  "calculation_protocol": "spectroscopy.electronic.v1",
+  "aliases": [
+    "multireference_reference"
+  ],
+  "dependencies": [],
+  "routes": [
+    {
+      "menu": "prediction_assignment",
+      "action": "qm.multireference_reference",
+      "option_equals": {}
+    }
+  ],
+  "inputs": [
+    {
+      "name": "configuration",
+      "schema": "matrix.qm.multireference_reference_request.v1",
+      "required": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "result",
+      "schema": "matrix.qm.multireference_reference_result.v1",
+      "required": true
+    }
+  ],
+  "gates": [
+    "Verify authorized compute host and native reference/input fingerprints before production",
+    "No electronic solve is performed by PySCF: it supplies AO integrals, rotations and CI contractions only",
+    "Select declared common departure/arrival subspaces without target energies, or preserve the complete parent span and append approved independent orbitals",
+    "Keep the geometry, basis, functional prescription and convergence tolerances frozen",
+    "Qualify metric rank, orbital transport and float64 native checkpoint closure",
+    "Preserve all source checkpoints; perform exactly one approved electronic reference",
+    "Assign states by transition-density overlap with the archived states and the selected additional excitation"
+  ],
+  "implementation": {
+    "owner_api": "matrix_qm.multireference_reference_workflow",
+    "action": "run_multireference_reference_workflow"
+  },
+  "coordinate_policy": "Explicit unchanged solute atom map. APOC transports complete AO tensors in a proper mass-weighted molecular frame and preserves the reference active subspace.",
+  "backend_policy": "Native Gaussian HF, SA-CASSCF and CAS-PDFT with the supplied qualified link implementations. Standard Gaussian launch authorization and process/thread/memory envelopes apply.",
+  "change_policy": "new_version_and_explicit_approval"
+}

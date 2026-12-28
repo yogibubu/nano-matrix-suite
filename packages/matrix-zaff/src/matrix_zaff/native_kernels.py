@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from typing import Any
+from functools import partial as _partial
 
 import numpy as np
 
@@ -15,6 +16,25 @@ except ImportError:
     _zaff_native = None
 
 
+# A stale extension from an earlier editable build must never be selected for
+# a newer runtime.  Treat the native backend as one versioned capability set,
+# rather than failing halfway through an energy or Hessian evaluation.
+_ZAFF_NATIVE_REQUIRED_API = (
+    "inverse_power_bond_energy",
+    "inverse_power_bond_energy_gradient",
+    "inverse_power_bond_hessian_vector",
+    "spf_bond_energy",
+    "spf_bond_energy_gradient",
+    "spf_bond_hessian_vector",
+)
+
+
+def _native_extension_complete() -> bool:
+    return _zaff_native is not None and all(
+        hasattr(_zaff_native, name) for name in _ZAFF_NATIVE_REQUIRED_API
+    )
+
+
 NATIVE_EXTENSION_NAME = "matrix_zaff._zaff_native"
 
 
@@ -22,7 +42,7 @@ def native_zaff_backend(workload_size: int, requested: str | None = None) -> Nat
     """Resolve the portable native ZAFF extension for one workload."""
 
     return resolve_native_backend(
-        extension_available=_zaff_native is not None,
+        extension_available=_native_extension_complete(),
         extension_name=NATIVE_EXTENSION_NAME,
         workload_size=int(workload_size),
         requested=requested,
@@ -32,11 +52,12 @@ def native_zaff_backend(workload_size: int, requested: str | None = None) -> Nat
 def native_zaff_build_info() -> dict[str, Any]:
     """Return architecture metadata without making the extension mandatory."""
 
-    if _zaff_native is None:
+    if not _native_extension_complete():
         return {
             "implementation": "python",
             "extension": NATIVE_EXTENSION_NAME,
             "available": False,
+            "reason": "extension_missing_or_runtime_api_mismatch",
         }
     return {
         **dict(_zaff_native.build_info()),
@@ -251,6 +272,8 @@ def damped_exppe_energy(
     rmin_half_angstrom: np.ndarray,
     pairs: np.ndarray,
     cutoff_angstrom: float,
+    *,
+    apply_covalent_damping: bool = True,
 ) -> tuple[float, int]:
     if _zaff_native is None:
         raise RuntimeError(f"{NATIVE_EXTENSION_NAME} is unavailable")
@@ -260,6 +283,7 @@ def damped_exppe_energy(
         rmin_half_angstrom,
         pairs,
         float(cutoff_angstrom),
+        bool(apply_covalent_damping),
     )
     return float(energy), int(count)
 
@@ -270,6 +294,8 @@ def damped_exppe_energy_gradient(
     rmin_half_angstrom: np.ndarray,
     pairs: np.ndarray,
     cutoff_angstrom: float,
+    *,
+    apply_covalent_damping: bool = True,
 ) -> tuple[float, np.ndarray, int]:
     if _zaff_native is None:
         raise RuntimeError(f"{NATIVE_EXTENSION_NAME} is unavailable")
@@ -279,6 +305,7 @@ def damped_exppe_energy_gradient(
         rmin_half_angstrom,
         pairs,
         float(cutoff_angstrom),
+        bool(apply_covalent_damping),
     )
     return float(energy), np.asarray(gradient, dtype=float), int(count)
 
@@ -290,6 +317,8 @@ def damped_exppe_hessian_vector(
     pairs: np.ndarray,
     cutoff_angstrom: float,
     direction_bohr: np.ndarray,
+    *,
+    apply_covalent_damping: bool = True,
 ) -> tuple[np.ndarray, int]:
     if _zaff_native is None:
         raise RuntimeError(f"{NATIVE_EXTENSION_NAME} is unavailable")
@@ -300,15 +329,52 @@ def damped_exppe_hessian_vector(
         pairs,
         float(cutoff_angstrom),
         direction_bohr,
+        bool(apply_covalent_damping),
     )
     return np.asarray(product, dtype=float), int(count)
 
 
-# Keep the former names callable for existing clients while exposing the
-# physical, undamped kernel under its actual model name.
-exppe_energy = damped_exppe_energy
-exppe_energy_gradient = damped_exppe_energy_gradient
-exppe_hessian_vector = damped_exppe_hessian_vector
+def damped_exppe_hessian(
+    coordinates_angstrom: np.ndarray,
+    epsilon_hartree: np.ndarray,
+    rmin_half_angstrom: np.ndarray,
+    pairs: np.ndarray,
+    cutoff_angstrom: float,
+    *,
+    apply_covalent_damping: bool = True,
+) -> np.ndarray:
+    """Assemble the exact dense Exp-PE Hessian in one sparse pair pass."""
+
+    if _zaff_native is None:
+        raise RuntimeError(f"{NATIVE_EXTENSION_NAME} is unavailable")
+    return np.asarray(
+        _zaff_native.damped_exppe_hessian(
+            coordinates_angstrom,
+            epsilon_hartree,
+            rmin_half_angstrom,
+            pairs,
+            cutoff_angstrom,
+            bool(apply_covalent_damping),
+        ),
+        dtype=float,
+    )
+
+
+def direct_gaussian_hessian(
+    coordinates_bohr: np.ndarray,
+    charges: np.ndarray,
+    widths_bohr: np.ndarray,
+) -> np.ndarray:
+    """Assemble the exact dense all-pair Gaussian electrostatic Hessian."""
+
+    if _zaff_native is None:
+        raise RuntimeError(f"{NATIVE_EXTENSION_NAME} is unavailable")
+    return np.asarray(
+        _zaff_native.direct_gaussian_hessian(
+            coordinates_bohr, charges, widths_bohr
+        ),
+        dtype=float,
+    )
 
 
 def switched_lj_energy_gradient(
@@ -387,6 +453,104 @@ def morse_bond_hessian_vector(
         bonds,
         depths_hartree,
         alphas_per_angstrom,
+        references_angstrom,
+        direction_bohr,
+    )
+    return np.asarray(product, dtype=float), int(count)
+
+
+def inverse_power_bond_energy(
+    coordinates_angstrom: np.ndarray,
+    bonds: np.ndarray,
+    depths_hartree: np.ndarray,
+    exponents: np.ndarray,
+    references_angstrom: np.ndarray,
+) -> tuple[float, int]:
+    if _zaff_native is None:
+        raise RuntimeError(f"{NATIVE_EXTENSION_NAME} is unavailable")
+    energy, count = _zaff_native.inverse_power_bond_energy(
+        coordinates_angstrom, bonds, depths_hartree, exponents, references_angstrom
+    )
+    return float(energy), int(count)
+
+
+def inverse_power_bond_energy_gradient(
+    coordinates_angstrom: np.ndarray,
+    bonds: np.ndarray,
+    depths_hartree: np.ndarray,
+    exponents: np.ndarray,
+    references_angstrom: np.ndarray,
+) -> tuple[float, np.ndarray, int]:
+    if _zaff_native is None:
+        raise RuntimeError(f"{NATIVE_EXTENSION_NAME} is unavailable")
+    energy, gradient, count = _zaff_native.inverse_power_bond_energy_gradient(
+        coordinates_angstrom, bonds, depths_hartree, exponents, references_angstrom
+    )
+    return float(energy), np.asarray(gradient, dtype=float), int(count)
+
+
+def inverse_power_bond_hessian_vector(
+    coordinates_angstrom: np.ndarray,
+    bonds: np.ndarray,
+    depths_hartree: np.ndarray,
+    exponents: np.ndarray,
+    references_angstrom: np.ndarray,
+    direction_bohr: np.ndarray,
+) -> tuple[np.ndarray, int]:
+    if _zaff_native is None:
+        raise RuntimeError(f"{NATIVE_EXTENSION_NAME} is unavailable")
+    product, count = _zaff_native.inverse_power_bond_hessian_vector(
+        coordinates_angstrom,
+        bonds,
+        depths_hartree,
+        exponents,
+        references_angstrom,
+        direction_bohr,
+    )
+    return np.asarray(product, dtype=float), int(count)
+
+
+def spf_bond_energy(
+    coordinates_angstrom: np.ndarray,
+    bonds: np.ndarray,
+    coefficients_hartree: np.ndarray,
+    references_angstrom: np.ndarray,
+) -> tuple[float, int]:
+    if _zaff_native is None:
+        raise RuntimeError(f"{NATIVE_EXTENSION_NAME} is unavailable")
+    energy, count = _zaff_native.spf_bond_energy(
+        coordinates_angstrom, bonds, coefficients_hartree, references_angstrom
+    )
+    return float(energy), int(count)
+
+
+def spf_bond_energy_gradient(
+    coordinates_angstrom: np.ndarray,
+    bonds: np.ndarray,
+    coefficients_hartree: np.ndarray,
+    references_angstrom: np.ndarray,
+) -> tuple[float, np.ndarray, int]:
+    if _zaff_native is None:
+        raise RuntimeError(f"{NATIVE_EXTENSION_NAME} is unavailable")
+    energy, gradient, count = _zaff_native.spf_bond_energy_gradient(
+        coordinates_angstrom, bonds, coefficients_hartree, references_angstrom
+    )
+    return float(energy), np.asarray(gradient, dtype=float), int(count)
+
+
+def spf_bond_hessian_vector(
+    coordinates_angstrom: np.ndarray,
+    bonds: np.ndarray,
+    coefficients_hartree: np.ndarray,
+    references_angstrom: np.ndarray,
+    direction_bohr: np.ndarray,
+) -> tuple[np.ndarray, int]:
+    if _zaff_native is None:
+        raise RuntimeError(f"{NATIVE_EXTENSION_NAME} is unavailable")
+    product, count = _zaff_native.spf_bond_hessian_vector(
+        coordinates_angstrom,
+        bonds,
+        coefficients_hartree,
         references_angstrom,
         direction_bohr,
     )
@@ -791,6 +955,33 @@ def local_valence_hessian_vector(
     return np.asarray(product, dtype=float), int(count)
 
 
+def local_valence_hessian(
+    coordinates_angstrom: np.ndarray,
+    angle_atoms: np.ndarray,
+    angle_parameters: np.ndarray,
+    torsion_atoms: np.ndarray,
+    torsion_parameters: np.ndarray,
+    term_offsets: np.ndarray,
+    terms: np.ndarray,
+) -> np.ndarray:
+    """Assemble sparse local angle/torsion blocks directly into a Hessian."""
+
+    if _zaff_native is None:
+        raise RuntimeError(f"{NATIVE_EXTENSION_NAME} is unavailable")
+    return np.asarray(
+        _zaff_native.local_valence_hessian(
+            coordinates_angstrom,
+            angle_atoms,
+            angle_parameters,
+            torsion_atoms,
+            torsion_parameters,
+            term_offsets,
+            terms,
+        ),
+        dtype=float,
+    )
+
+
 __all__ = [
     "NATIVE_EXTENSION_NAME",
     "direct_gaussian_energy",
@@ -801,9 +992,8 @@ __all__ = [
     "damped_exppe_energy",
     "damped_exppe_energy_gradient",
     "damped_exppe_hessian_vector",
-    "exppe_energy",
-    "exppe_energy_gradient",
-    "exppe_hessian_vector",
+    "damped_exppe_hessian",
+    "direct_gaussian_hessian",
     "dynamic_gaussian_bond_energy_gradient",
     "dynamic_gaussian_bond_shared_coordination",
     "dynamic_gaussian_bond_hessian_vector",
@@ -821,9 +1011,16 @@ __all__ = [
     "local_valence_energy",
     "local_valence_energy_gradient",
     "local_valence_hessian_vector",
+    "local_valence_hessian",
     "morse_bond_energy",
     "morse_bond_energy_gradient",
     "morse_bond_hessian_vector",
+    "inverse_power_bond_energy",
+    "inverse_power_bond_energy_gradient",
+    "inverse_power_bond_hessian_vector",
+    "spf_bond_energy",
+    "spf_bond_energy_gradient",
+    "spf_bond_hessian_vector",
     "native_zaff_backend",
     "native_zaff_build_info",
     "planar_image_hessian_vector",
@@ -831,3 +1028,11 @@ __all__ = [
     "planar_image_potential_gradient",
     "switched_lj_energy_gradient",
 ]
+
+
+# Preserve the explicitly undamped public view on the same native kernel.
+# The canonical damped entry points retain their existing defaults.
+exppe_energy = _partial(damped_exppe_energy, apply_covalent_damping=False)
+exppe_energy_gradient = _partial(damped_exppe_energy_gradient, apply_covalent_damping=False)
+exppe_hessian_vector = _partial(damped_exppe_hessian_vector, apply_covalent_damping=False)
+__all__ += ["exppe_energy", "exppe_energy_gradient", "exppe_hessian_vector"]

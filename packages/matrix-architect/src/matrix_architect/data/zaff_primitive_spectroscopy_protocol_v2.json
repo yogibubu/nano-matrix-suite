@@ -1,0 +1,168 @@
+{
+  "schema": "matrix.architect.primitive_acquisition_protocol.v1",
+  "id": "zaff-primitive-adaptive-spectroscopy.v2",
+  "version": 2,
+  "change_policy": "immutable_content; changes require new version and identifier",
+  "keymaker_atlas_protocol": "field.fit.v1",
+  "owner": "matrix-architect",
+  "execution_policy": "Keymaker supervises existing owner operations; no scientific kernels in Keymaker",
+  "qualification_policy": "all required certificates, not a solver-success flag",
+  "automatic_promotion_enabled": false,
+  "automatic_promotion_reason": "Production owner binding and complete molecular qualification required; a propagation-only pass is insufficient",
+  "invariants": {
+    "coordinates": "Primitive factors, redundant-PIC rank, geometry sampling directions and normal modes are separate named spaces; store maps and units",
+    "geometry": "Freeze actual Cartesian geometry and proper-frame transport; preserve supplied nonzero reference gradient",
+    "parent": "Freeze geometry, charge/NB partition, harmonic jet, physical radial depths and functional parameters by SHA256; fit a residual only",
+    "functions": "Use existing owner inverse-power/radial, cosine, even out-of-plane and Fourier kernels; each mixed term and reference compensator carries every defining bond support",
+    "reference_compensation": "Compensate the complete correction E/G/H using supported lower functions; verify final numerical residuals; do not constrain roundoff-only anharmonic rows as independent physical information",
+    "rank": "Report observational rank separately from physical priors, exact equalities, redundancy gauges and model-jet rank",
+    "data": "Symmetry orbits excluded across stages; cache identity includes method, geometry/frame, units and derivative definition; never recompute a paid identical point",
+    "coverage": "Missing derivatives remain unobserved; nominal primitive order does not imply cubic/quartic modal coverage",
+    "authorization": "No new electronic property beyond materialized authorized request/budget; reuse prior authorization",
+    "execution": "Scheduler selects an inspected authorized remote compute host; no host/path branching in scientific kernels"
+  },
+  "acquisition": {
+    "primitive_order": "1,2,3,... cumulative observed support, not ZAFF level or polynomial degree",
+    "geometries": "Realizable geometries from existing coordinate/geometry owners; directions can mix primitives; target-domain inventory frozen before observing targets",
+    "EG": "Few adaptive energies/full gradients first across all requested primitive stages; reuse all observations",
+    "H": "Upgrade already acquired EG geometries one at a time only after final EG stage; select from model-only unresolved response; stop at first complete pass or declared cap",
+    "stopping": "Observational rank, condition, residual and owner training uncertainty/CV/target-observable control must pass before opening independent data",
+    "failure": "Stop/review representation or domain on rank/shape/conditioning failure; no blind data escalation, no threshold relaxation",
+    "cost": "Separate unique reference, EG training, refinement-H, validation EG/H, symmetry controls and failed attempts; record measured times. Minimum H along this sequence is not a global minimum proof"
+  },
+  "threshold_policy": {
+    "freeze_before_launch": [
+      "domain",
+      "E/G/H tolerances",
+      "uncertainty noise scale",
+      "rank cutoff",
+      "physical guard tolerances",
+      "observable tolerances",
+      "EG/H/validation budgets"
+    ],
+    "defaults": "For same-surface reconstruction use this explicit stricter profile; retain other owner thresholds and do not retrospectively relabel generic passes",
+    "derivatives": "Existing public derivative validator; record all attempted FD steps and convergence; preserve failures",
+    "spectroscopy": "Existing ZaffObservableThresholds and certify_zaff_observables; an observable certificate is scoped to its actually measured inputs",
+    "reconstruction_profile": {
+      "same_QM_surface": true,
+      "fundamental_max_cm": 0.1,
+      "fundamental_rms_cm": 0.1,
+      "x_matrix_rms_cm": 0.1,
+      "selection": "User rejected 3.85cm-1; target fixed before the next fit. These are reconstruction, not experimental-accuracy tolerances."
+    }
+  },
+  "stages": [
+    {
+      "id": "reference",
+      "tool": "architect",
+      "action": "build",
+      "owner_api": [
+        "matrix_oracle.analyze_structure",
+        "matrix_smith",
+        "matrix_architect.build_zaff_force_field"
+      ],
+      "title": "Freeze and qualify QM ZAFF2 reference",
+      "requires": [
+        "matrix.input.structure.v1",
+        "matrix.qm.hessian.v1"
+      ],
+      "produces": [
+        "matrix.architect.zaff2_reference_qualified.v1"
+      ],
+      "gate": "Reference geometry/frame/g/H/rank and physical nonlinear radial parent pass; harmonic closure alone does not qualify global shape"
+    },
+    {
+      "id": "representation",
+      "tool": "architect",
+      "action": "owner_prepare",
+      "owner_api": [
+        "matrix_zaff.radial",
+        "matrix_zaff.bonded",
+        "matrix_architect.acquisition"
+      ],
+      "title": "Freeze primitive functions, supports and immutable parent",
+      "requires": [
+        "matrix.architect.zaff2_reference_qualified.v1"
+      ],
+      "produces": [
+        "matrix.architect.primitive_response_contract.v1"
+      ],
+      "gate": "Explicit scalar kernels, coefficient policy, support/image dependencies, reference compensation, domain and derivative-coverage contract"
+    },
+    {
+      "id": "acquisition",
+      "tool": "architect",
+      "action": "acquire_zaff_primitive_hierarchy",
+      "owner_api": [
+        "matrix_architect.primitive_acquisition.acquire_zaff_primitive_hierarchy",
+        "matrix_qm.surface_fit.fit_architect_linear_surface",
+        "matrix_architect.esalci_sampling.select_esalci_acquisition_points"
+      ],
+      "title": "Acquire adaptive EG then indispensable H",
+      "requires": [
+        "matrix.architect.primitive_response_contract.v1",
+        "matrix.architect.primitive_protocol_binding.v1"
+      ],
+      "produces": [
+        "matrix.architect.primitive_acquisition_fit.v1"
+      ],
+      "gate": "Training criteria and uncertainty pass within explicitly authorized budgets; no reserved values in selection"
+    },
+    {
+      "id": "validation",
+      "tool": "architect",
+      "action": "validate",
+      "owner_api": [
+        "matrix_architect.validate_force_field_derivatives",
+        "matrix_zaff.radial_shape.audit_signed_radial_shape",
+        "matrix_architect.validation.validate_zaff_field"
+      ],
+      "title": "Evaluate excluded data, derivatives and physical domain",
+      "requires": [
+        "matrix.architect.primitive_acquisition_fit.v1"
+      ],
+      "produces": [
+        "matrix.architect.primitive_pes_validation.v1"
+      ],
+      "gate": "Required reserved E/G/H and physical-domain controls all pass; if data informed an earlier decision, label historical diagnostic, not blind"
+    },
+    {
+      "id": "spectroscopy",
+      "tool": "trinity",
+      "action": "owner_validate",
+      "owner_api": [
+        "matrix_trinity.curvilinear_vpt2",
+        "matrix_pdvci.algebraic_vp2td_reference",
+        "matrix_architect.observable_certification.certify_zaff_observables",
+        "matrix_architect.zaff_certification.certify_zaff_promotion"
+      ],
+      "title": "Project once, compare assigned spectra and certify",
+      "requires": [
+        "matrix.architect.primitive_pes_validation.v1"
+      ],
+      "produces": [
+        "matrix.architect.zaff_observable_certificate.v1",
+        "matrix.architect.zaff_promotion_certification.v1"
+      ],
+      "gate": "Identical level, state assignments, harmonic/kinetic/property fields and resonance handling; cached-QM round trip must pass. Propagation after another failure is diagnostic and cannot promote"
+    }
+  ],
+  "spectral_contract": {
+    "coordinate_transform": "Only after primitive fitting: pull back complete E/G/H with existing B/B-prime owner and modalize exactly once; freeze frame/mass conventions",
+    "quartic_coverage": "Use displaced_hessian_iijk schema-v2 coverage including three distinct derivative indices, or declare a complete quartic acquisition; never infer primitive count from mode-index multiplicity",
+    "assignment": "Electronic level plus quantum occupation/subspace, with assignment-weight guard; no nearest-frequency substitution",
+    "XH": "Quartic XH remains perturbative unless independent physical-profile/domain/kinetic/property projection gates justify promotion",
+    "IR": "No intensity certificate without measured complete required dipole/metric/property coverage",
+    "adoption": "Use adjacent existing promotion certificates and matrix_core.zaff_field_contract; missing PES/coverage/runtime certificates block automatic adoption",
+    "diagnostics": "A scoped common-harmonic propagation pass is distinct from PES validation, canonical-runtime equivalence, experiment accuracy and acquisition efficiency"
+  },
+  "keymaker": {
+    "state_contract": "matrix_core.workflow.WorkflowPlan",
+    "routing": "Existing field.fit.v1 owner route; do not add a competing protocol catalog or solver",
+    "owner_binding": "Before execution materialize and validate callbacks, owner APIs, capabilities, request budgets, source/parent hashes and resumable checkpoint paths",
+    "failure_artifacts": "Keep negative certificates and their measured values; block downstream promotion while allowing an explicitly requested diagnostic comparison",
+    "resume": "Completed source identities/checkpoints are reused, not overwritten or restarted",
+    "production_qualification": "Protocol is formalized; automated production promotion remains disabled until actual owner binding and all molecular gates are qualified"
+  },
+  "supersedes_for_same_surface_reconstruction": "zaff-primitive-adaptive-spectroscopy.v1"
+}

@@ -1,12 +1,14 @@
-# nano-MATRIX
+> **Repository unico di riferimento consolidato (23 ottobre 2026).** Include il ramo principale e la variante LOCK. Tutti i tools e la libreria unica di KEYMAKER sono inclusi nell'audit. Stato, provenienza, risultati e limiti della qualifica: [rapporto di consolidamento](docs/audit/reference/README.md). Usare `scripts/reference-matrix` e `scripts/reference-python` per lavorare su questa copia.
+
+# nano-Matrix
 
 **Molecular Analysis Toolkit for Reusable Integrated eXperiments**
 
-nano-MATRIX is the public name of the complete project. The established
+nano-Matrix is the public name of the complete project. The established
 `matrix-*` package names, Python imports, schemas, command names, and the
 MATRIX acronym remain stable compatibility contracts.
 
-nano-MATRIX is an integrated molecular-analysis suite with explicit scientific
+nano-Matrix is an integrated molecular-analysis suite with explicit scientific
 ownership. ORACLE owns topology, primitive coordinates and their Wilson B matrix;
 SMITH for ESALC construction from that primitive source; LINK for every
 internal-to-Cartesian realization, minimum/TS optimization and E/G/H evaluation;
@@ -23,63 +25,11 @@ The scientific tools remain separate internal windows selected as the guided
 project requires. Stable service, CLI and manifest contracts separate the
 scientific packages.
 
-## Install on Apple Silicon from the public release
-
-The [macOS packaging release](https://github.com/yogibubu/nano-matrix-suite/releases/tag/0.1.0rc9-macos.1)
-provides prebuilt wheels for macOS arm64 and CPython 3.12. Use a fresh virtual
-environment. The installation requires internet access for third-party wheels
-and uses the standard Python package index.
-
-```sh
-base_url=https://github.com/yogibubu/nano-matrix-suite/releases/download/0.1.0rc9-macos.1
-archive=nano-MATRIX-0.1.0rc9-macos-arm64-cp312-wheelhouse.tar.gz
-curl -fLO "$base_url/$archive"
-curl -fLO "$base_url/SHA256SUMS.txt"
-shasum -a 256 -c SHA256SUMS.txt
-mkdir nano-matrix-wheelhouse
-tar -xzf "$archive" -C nano-matrix-wheelhouse
-python3.12 -m venv .venv
-. .venv/bin/activate
-python -m pip install --only-binary=:all: pyscf==2.14.0
-python -m pip install --only-binary=:all: --find-links nano-matrix-wheelhouse matrix-cli==0.1.0rc9
-python -m pip check
-matrix --help
-```
-
-## Install from source
-
-Use Python 3.11–3.13 and a C++17 toolchain. Build and install the suite from
-this checkout.
-
-On macOS, install the Xcode Command Line Tools or Xcode. The wheelhouse
-builder uses Apple Clang and the macOS SDK, including when Python comes
-from a Conda environment.
-
-```sh
-git clone https://github.com/yogibubu/nano-matrix-suite.git
-cd nano-matrix-suite
-python3 -m venv .venv
-. .venv/bin/activate
-python -m pip install --only-binary=pyscf pyscf==2.14.0
-python tools/build/build_matrix_wheelhouse.py wheelhouse
-python -m pip install --find-links wheelhouse matrix-cli==0.1.0rc9
-python -m pip check
-matrix --help
-```
-
-The standard install includes [NEO](packages/matrix-neo/README.md) with its
-three xTB weights. To request the geometry correction, use
-`matrix link optimize` with `--backend matrix-gfn2`, `--method MATRIX-GFN2`
-and `--geometry-correction`. See the [installation guide](docs/INSTALL_MATRIX.md)
-for desktop setup and external backends.
-
-[Release notes](docs/releases/NANO_MATRIX_0.1.0rc9.md) describe the public
-packages and verification. [Scientific data and checksums](docs/SCIENTIFIC_DATA.md)
-describes the archived inputs. A normal installation uses the bundled fixtures.
-
-The [release replay examples](examples/released_replays/README.md) reproduce
-formaldehyde rovibrational absorption and water photoelectron lines from
-archived inputs using the installed packages.
+Large quantum-chemistry files, complete benchmark corpora and generated
+results are deliberately excluded from Git so that a normal clone remains
+small. They are available as an optional, checksummed release asset; see
+[`docs/SCIENTIFIC_DATA.md`](docs/SCIENTIFIC_DATA.md). The archive is not
+required for installation, ordinary use, examples or lightweight tests.
 
 ## Initial Scope
 
@@ -239,7 +189,7 @@ The integrated suite contains 43 version-synchronized component packages, plus t
 
 ### Package capability registry
 
-Keymaker's versioned registry covers all 41 packages independently of the
+Keymaker's versioned registry covers all 43 packages independently of the
 smaller set of desktop windows. It declares stable capabilities, execution
 surfaces, artifact contracts, QM providers, native backends and portable
 architecture fallbacks. Inspect it with:
@@ -250,20 +200,6 @@ matrix-keymaker --package-registry-json
 matrix-gui --coverage-report
 matrix-keymaker --host-snapshot-json
 ```
-
-The protocol catalog is available separately from the package registry.
-Use `matrix-keymaker --list-protocols` to list the approved protocols and
-`matrix-keymaker --explain-protocol <id>` to inspect a protocol before use.
-
-| Workflow | Command |
-| --- | --- |
-| LINK DPCS3 optimization and BDPCS3 correction | `matrix-keymaker --link-dpcs3-bdpcs3 request.json` |
-| BDPCS3 correction of a saved DPCS3 geometry | `matrix link bdpcs3 input.xyz --out corrected.xyz` |
-| LOCK composite rotational input | `matrix-keymaker --assemble-composite-rotational-input request.json` |
-| Thermal rovibrational absorption from a saved TRINITY bundle | `matrix-keymaker --thermal-rovibrational request.json` |
-| TRINITY radiative cascade with checkpoint reuse | `matrix-keymaker --radiative-cascade request.json` |
-| SPARKS continuum response | `matrix-keymaker --sparks-response --help` |
-| SPARKS fixed-photon photoelectron spectrum | `matrix-keymaker --sparks-photoelectron --help` |
 
 Runtime availability is derived separately from the active environment:
 installed source, external programs and configured remote candidates are
@@ -1049,12 +985,12 @@ The capability profile keeps the integrated MATRIX/Keymaker checkout
 and job spool (`qm_root`, normally `~/matrix`).
 
 ```bash
-matrix qm remote-submit job.gjf --engine gdv32 --host researcher@oracle.example.invalid
-matrix qm remote-status --host researcher@oracle.example.invalid
-matrix qm remote-fetch JOB_NAME --host researcher@oracle.example.invalid --dest runs
-matrix qm remote-fetch JOB_NAME --host researcher@oracle.example.invalid \
+matrix qm remote-submit job.gjf --engine gdv32 --host enzo@oracle
+matrix qm remote-status --host enzo@oracle
+matrix qm remote-fetch JOB_NAME --host enzo@oracle --dest runs
+matrix qm remote-fetch JOB_NAME --host enzo@oracle \
   --dest runs --promote molpro --xyzin molecule.xyzin
-matrix qm remote-fetch JOB_NAME --host researcher@oracle.example.invalid \
+matrix qm remote-fetch JOB_NAME --host enzo@oracle \
   --dest runs --promote orca --xyzin molecule.xyzin
 ```
 

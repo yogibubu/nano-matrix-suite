@@ -42,6 +42,9 @@ def test_quadraticized_cc_returns_physical_hessian_with_nonzero_force():
         assert row["cc_richardson_curvature_hartree_per_q2"] == pytest.approx(
             expected[i], abs=2e-12
         )
+        assert row["cartesian_projected_curvature_hartree_per_q2"] == pytest.approx(
+            expected[i], abs=2e-12
+        )
     assert result["physical_kinetic_operator_unchanged"]
     assert len(cc_points) == len(set(cc_points)) == 13
     assert all("physical_q_vector" in p and "sampling_u" in p for p in result["points"])

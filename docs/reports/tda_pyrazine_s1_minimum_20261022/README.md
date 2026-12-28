@@ -71,10 +71,10 @@ These spectra are vacuum AH; the previously archived water spectra remain VH.
 
 ## Reproduction
 
-Use /example/compute-workspace/.venvs/matrix/bin/python, OMP_NUM_THREADS=1 and
+Use /home/enzo/.venvs/matrix/bin/python, OMP_NUM_THREADS=1 and
 OPENBLAS_NUM_THREADS=1. Run run.py then verify.py in the isolated snapshot.
 For spectrum.py use SATI_SOURCE pointing to the existing
-/example/compute-workspace/Documents/git/software/nano-MATRIX-lock-rovib-v01 checkout, then
+/home/enzo/Documents/git/software/nano-MATRIX-lock-rovib-v01 checkout, then
 run analyze.py. The native molecular phase and SATI phase use separate
 processes, as in the previous archive. No new dependency is installed.
 All inputs are in ../tda_vh_case_audit_20261022 and

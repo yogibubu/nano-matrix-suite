@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="2.855" timestamp="2026-12-28T22:44:31.641725+01:00" hostname="Mac-2.homenet.telecomitalia.it"><testcase classname="tests.test_trinity_reduced_resonant_transitions" name="test_exact_resonance_masks_only_selected_pairs_before_division" time="1.776"><failure message="AssertionError: &#10;Not equal to tolerance rtol=1e-07, atol=3e-12&#10;&#10;Mismatched elements: 3 / 36 (8.33%)&#10;Max absolute difference among violations: 4.41941738e-06&#10;Max relative difference among violations: 0.00142349&#10; ACTUAL: array([[[0.707107, 0.707107, 0.707107],&#10;        [0.      , 0.      , 0.      ],&#10;        [0.      , 0.      , 0.      ],...&#10; DESIRED: array([[[0.707107, 0.707107, 0.707107],&#10;        [0.      , 0.      , 0.      ],&#10;        [0.      , 0.      , 0.      ],...">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x1117a8e30&gt;
+
+    def test_exact_resonance_masks_only_selected_pairs_before_division(monkeypatch):
+        from matrix_trinity import solve_sonic_gvpt2, sonic_gvpt2_spectrum
+        from tests.test_trinity_resonance_screening import _field
+        omega = np.array((1000., 2000.))
+        f3 = np.zeros((2,) * 3)
+        f3[0, 0, 1] = f3[0, 1, 0] = f3[1, 0, 0] = 40.
+        zeros = np.zeros((2,) * 4)
+        field = _field(omega, f3, zeros)
+        result = solve_sonic_gvpt2(field, resonance_policy='intensity', max_quanta=2,
+            candidate_states=((0, 0), (1, 0), (0, 1), (2, 0)))
+        derivatives = SonicPropertyDerivatives(np.ones((3, 2)), np.ones((3, 2, 2)) * .1,
+                                              np.ones((3, 2, 2, 2)) * .01)
+        for initial in ((0, 0), (0, 1)):
+            reduced = _curvilinear_basis_moments_by_order(result, derivatives, 3, field, initial_state=initial)
+            full = _curvilinear_basis_moments_by_order(result, derivatives, 3, field,
+                                                      initial_state=initial, explicit_formulas=False)
+            expected = np.asarray(full).copy()
+            if initial == (0, 0):
+                # For this field only F_001 and its permutations are nonzero.
+                # The SI rectilinear correction, after removing the 1:2 pole,
+                # leaves the sum-frequency term for the upper fundamental.
+                fundamental = result.states.index((0, 1))
+                linear = SonicPropertyDerivatives(derivatives.first,
+                                                 np.zeros_like(derivatives.second),
+                                                 np.zeros_like(derivatives.third))
+                generic_linear = _curvilinear_basis_moments_by_order(
+                    result, linear, 3, field, initial_state=initial, explicit_formulas=False
+                )[2][fundamental]
+                sum_frequency = omega[1] + 2 * omega[0]
+                pole_first_linear = derivatives.first[:, 1] * f3[0, 0, 1]**2 / (32 * np.sqrt(2)) * (
+                    1 / (omega[1] * sum_frequency) + 1 / sum_frequency**2
+                )
+                replacement = pole_first_linear - generic_linear
+                assert np.max(abs(replacement)) &gt; 1e-6
+                expected[2, fundamental] += replacement
+&gt;           np.testing.assert_allclose(reduced, expected, atol=3e-12)
+E           AssertionError: 
+E           Not equal to tolerance rtol=1e-07, atol=3e-12
+E           
+E           Mismatched elements: 3 / 36 (8.33%)
+E           Max absolute difference among violations: 4.41941738e-06
+E           Max relative difference among violations: 0.00142349
+E            ACTUAL: array([[[0.707107, 0.707107, 0.707107],
+E                   [0.      , 0.      , 0.      ],
+E                   [0.      , 0.      , 0.      ],...
+E            DESIRED: array([[[0.707107, 0.707107, 0.707107],
+E                   [0.      , 0.      , 0.      ],
+E                   [0.      , 0.      , 0.      ],...
+
+tests/test_trinity_reduced_resonant_transitions.py:112: AssertionError</failure></testcase></testsuite></testsuites>

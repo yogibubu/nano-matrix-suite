@@ -8,6 +8,15 @@ from matrix_kinetics.vrc_pivots import PlanarPivotSite, displaced_surface, pivot
 from matrix_kinetics.vrc_tst import PivotFacet
 
 
+def freeze_spin_and_lone_pair_seed_bank(monkeypatch):
+    """Isolate the saved-spin control; geometric pi seeds have separate tests."""
+    import matrix_oracle.capture_electronic_sites as owner
+    perceive = owner.capture_electronic_sites_from_xyzin
+    def frozen_bank(*args, **kwargs):
+        return tuple(site for site in perceive(*args, **kwargs) if site.kind != 'pi-site')
+    monkeypatch.setattr(owner, 'capture_electronic_sites_from_xyzin', frozen_bank)
+
+
 def test_planar_site_refinement_keeps_donor_contacts_and_channel_labels():
     initial = (PivotFacet((0., 0., 0.), (0., 0., 1.), 5.),
                PivotFacet((0., 0., 0.), (0., 1., 0.), 6.),
@@ -154,13 +163,17 @@ def test_oracle_open_shell_fragment_locates_methyl_center_from_saved_evidence(tm
     write_qm_population_section(source, population, source='test')
     loaded, _ = read_qm_population_section(source)
     np.testing.assert_array_equal(loaded.spin_populations, population.spin_populations)
-    spin, = capture_electronic_sites_from_xyzin(source, topology, xyz)
-    fallback, = perceive_capture_electronic_sites(topology, xyz, open_fragments=('methyl',))
+    sites = capture_electronic_sites_from_xyzin(source, topology, xyz)
+    assert {s.kind for s in sites} == {"pi-site", "unpaired-electron"}
+    spin, = [s for s in sites if s.kind == "unpaired-electron"]
+    fallback, = [s for s in perceive_capture_electronic_sites(topology, xyz, open_fragments=('methyl',))
+                 if s.kind == 'unpaired-electron']
     assert spin.atom == fallback.atom == 1 and spin.kind == 'unpaired-electron'
     np.testing.assert_allclose(np.abs(spin.directions), [[0., 0., 1.], [0., 0., 1.]])
 
 
 def test_methyl_water_spin_seeds_generate_two_off_plane_pivots(tmp_path, monkeypatch):
+    freeze_spin_and_lone_pair_seed_bank(monkeypatch)
     from dataclasses import replace
     from pathlib import Path
     from shutil import copyfile

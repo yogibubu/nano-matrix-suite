@@ -73,6 +73,7 @@ def descriptors_from_atomic_synthons(
     *,
     intrinsic_cm5_charges_e: Sequence[float],
     intrinsic_coordination_numbers: Sequence[float] | None = None,
+    intrinsic_electron_domains: Sequence[float] | None = None,
 ) -> tuple[SynthonDescriptor, ...]:
     """Extract fixed types from covalent fragment data and intrinsic CM5 only."""
 
@@ -89,6 +90,13 @@ def descriptors_from_atomic_synthons(
     )
     if coordination.shape != intrinsic.shape or np.any(~np.isfinite(coordination)):
         raise ValueError("intrinsic covalent coordination must contain one value per atom")
+    domains = (
+        [synthons.electron_domains(atom) for atom in range(int(synthons.natoms))]
+        if intrinsic_electron_domains is None
+        else np.asarray(intrinsic_electron_domains, dtype=float)
+    )
+    if np.shape(domains) != intrinsic.shape or not np.all(np.isfinite(domains)):
+        raise ValueError("intrinsic electron domains must contain one finite count per atom")
     from matrix_chem.topology.continuous_graph import (
         connectivity_effective_covalent_radius,
     )
@@ -100,7 +108,7 @@ def descriptors_from_atomic_synthons(
                 values=(
                     float(intrinsic[atom]),
                     float(coordination[atom]),
-                    float(synthons.electron_domains(atom)),
+                    float(domains[atom]),
                     float(
                         connectivity_effective_covalent_radius(
                             int(synthons.Z[atom]), float(coordination[atom])

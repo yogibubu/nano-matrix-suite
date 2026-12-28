@@ -65,7 +65,7 @@ def test_runtime_machine_normalizes_supported_platform_facts():
 def test_runtime_machine_payload_matches_bundled_schema():
     machine = detect_runtime_machine(
         node_name="MAC-STUDIO",
-        hostname="mac-studio.example.invalid",
+        hostname="mac-studio.local",
         operating_system="Darwin",
         operating_system_release="25.0",
         architecture="arm64",

@@ -43,6 +43,7 @@ LOCK_LAM_ROTATION_SURFACE_SCHEMA_V2 = "matrix.lock.lam_rotation_surface.v2"
 LOCK_LAM_ROTATION_SURFACE_SCHEMA_V3 = "matrix.lock.lam_rotation_surface.v3"
 LOCK_LAM_ROTATION_SURFACE_SCHEMA_V4 = "matrix.lock.lam_rotation_surface.v4"
 LOCK_LAM_ROTATION_SURFACE_SCHEMA = "matrix.lock.lam_rotation_surface.v5"
+LOCK_LAM_ROTATION_MOMENT_SURFACE_SCHEMA = "matrix.lock.lam_rotation_surface.v6"
 LOCK_LAM_ROTATION_RESULT_SCHEMA = "matrix.lock.lam_rotation_result.v1"
 LAM_KINETIC_CONVENTION = "matrix.lock.primitive_kinetic_flux.v3"
 _PRIMITIVE_MATRIX_FREE_MIN_1D = 2048
@@ -172,6 +173,7 @@ class LAMRotationSurface:
     nuclear_spin_weights: tuple[float, ...] = ()
     permutation_inversion_symmetry: PermutationInversionSymmetry | None = None
     spin_tensor_surfaces_MHz: Mapping[str, np.ndarray] | None = None
+    potential_moments_MHz: np.ndarray | None = None
 
     def __post_init__(self) -> None:
         dimension = len(self.coordinates)
@@ -234,6 +236,18 @@ class LAMRotationSurface:
             array = np.asarray(values)
             if array.shape != wanted or not np.all(np.isfinite(array)):
                 raise ValueError(f"{name} must be finite with shape {wanted}")
+        if self.potential_moments_MHz is not None:
+            from .lam_fourier_sine import SAMPLING, _validated_potential_moments
+
+            metadata = self.metadata or {}
+            if metadata.get("coordinate_sampling") != SAMPLING:
+                raise ValueError("Potential moments require Fourier--sine quadrature metadata")
+            if np.any(self.potential_MHz):
+                raise ValueError("Supply either sampled potential_MHz or potential_moments_MHz")
+            moments = _validated_potential_moments(
+                self.potential_moments_MHz, metadata["basis_counts"], self.periodic, symmetry_orders,
+            )
+            object.__setattr__(self, "potential_moments_MHz", moments)
         if not np.allclose(self.F_MHz, np.swapaxes(self.F_MHz, -1, -2), atol=1.0e-9):
             raise ValueError("F_MHz must be symmetric")
         if not np.allclose(self.R_MHz, np.swapaxes(self.R_MHz, -1, -2), atol=1.0e-9):
@@ -441,6 +455,10 @@ def _lam_contraction_digest(surface):
             array = np.ascontiguousarray(value)
             digest.update(str((array.shape, array.dtype)).encode())
             digest.update(array.tobytes())
+    if surface.potential_moments_MHz is not None:
+        moments = np.ascontiguousarray(surface.potential_moments_MHz)
+        digest.update(repr(("potential_moments_MHz", moments.shape, moments.dtype)).encode())
+        digest.update(moments.tobytes())
     return digest.hexdigest()
 
 
@@ -870,8 +888,14 @@ def solve_lam_rotation(
                 else _apply_momentum(surface, mu, values)
             ),
         )
-    reference_index = int(np.argmin(np.asarray(surface.potential_MHz).reshape(-1)))
-    reference_R = np.asarray(surface.R_MHz).reshape((-1, 3, 3))[reference_index]
+    rotational_field = np.asarray(surface.R_MHz).reshape((-1, 3, 3))
+    if surface.potential_moments_MHz is None:
+        reference_index = int(np.argmin(np.asarray(surface.potential_MHz).reshape(-1)))
+        reference_R = rotational_field[reference_index]
+    else:
+        ground = int(np.argmin(basis.energies_MHz))
+        weights = np.abs(basis.vectors[:, ground])**2
+        reference_R = np.average(rotational_field, axis=0, weights=weights)
     blocks: dict[int, LAMRotationBlock] = {}
     hermiticity_error = 0.0
     raw: dict[
@@ -1496,7 +1520,10 @@ def write_lam_rotation_surface(path: Path | str, surface: LAMRotationSurface) ->
     target = Path(path)
     target.parent.mkdir(parents=True, exist_ok=True)
     payload: dict[str, np.ndarray] = {
-        "schema": np.asarray(LOCK_LAM_ROTATION_SURFACE_SCHEMA),
+        "schema": np.asarray(
+            LOCK_LAM_ROTATION_SURFACE_SCHEMA if surface.potential_moments_MHz is None
+            else LOCK_LAM_ROTATION_MOMENT_SURFACE_SCHEMA
+        ),
         "dimension": np.asarray(surface.dimension),
         "periodic": np.asarray(surface.periodic, dtype=bool),
         "labels": np.asarray(
@@ -1526,6 +1553,8 @@ def write_lam_rotation_surface(path: Path | str, surface: LAMRotationSurface) ->
             )
         ),
     }
+    if surface.potential_moments_MHz is not None:
+        payload["potential_moments_MHz"] = surface.potential_moments_MHz
     for index, grid in enumerate(surface.coordinates):
         payload[f"q{index + 1}"] = np.asarray(grid)
     if surface.dipole_au is not None:
@@ -1568,12 +1597,17 @@ def read_lam_rotation_surface(path: Path | str) -> LAMRotationSurface:
             LOCK_LAM_ROTATION_SURFACE_SCHEMA_V3,
             LOCK_LAM_ROTATION_SURFACE_SCHEMA_V4,
             LOCK_LAM_ROTATION_SURFACE_SCHEMA,
+            LOCK_LAM_ROTATION_MOMENT_SURFACE_SCHEMA,
         }:
             raise ValueError(f"unsupported LAM-rotation surface schema {schema!r}")
+        has_moments = "potential_moments_MHz" in data
+        if has_moments != (schema == LOCK_LAM_ROTATION_MOMENT_SURFACE_SCHEMA):
+            raise ValueError("Potential moments require the v6 surface schema and moment tensor")
         dimension = int(np.asarray(data["dimension"]).item())
         return LAMRotationSurface(
             coordinates=tuple(np.asarray(data[f"q{i + 1}"]) for i in range(dimension)),
             potential_MHz=np.asarray(data["potential_MHz"]),
+            potential_moments_MHz=np.asarray(data["potential_moments_MHz"]) if has_moments else None,
             F_MHz=np.asarray(data["F_MHz"]),
             rho=np.asarray(data["rho"]),
             R_MHz=np.asarray(data["R_MHz"]),

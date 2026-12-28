@@ -3949,13 +3949,13 @@ def test_gicforge_build_writes_frozen_gics_and_sycart(tmp_path):
         )
         for line in gic
     )
-    assert any(
-        line.startswith(
-            "GIC001 NAME=A1Str001 FAMILY=STRETCH IRREP=A1 "
-            "COEFFS=P001:0.70710678118654757,P002:0.70710678118654757"
-        )
-        for line in gic
-    )
+    coefficient_line = next(line for line in gic if line.startswith(
+        "GIC001 NAME=A1Str001 FAMILY=STRETCH IRREP=A1 COEFFS="))
+    coefficients = dict(item.split(':') for item in
+                        coefficient_line.split('COEFFS=', 1)[1].split()[0].split(','))
+    assert tuple(coefficients) == ('P001', 'P002')
+    np.testing.assert_array_max_ulp([float(v) for v in coefficients.values()],
+                                  [1. / np.sqrt(2.)] * 2, maxulp=4)
     assert "A1Str001 = 0.707106781187*(R(1,2))+0.707106781187*(R(1,3))" in gic
     assert "B2Str001 = 0.707106781187*(R(1,2))-0.707106781187*(R(1,3))" in gic
     assert "A1Bend001 = A(2,1,3)" in gic
@@ -3989,7 +3989,9 @@ def test_gicforge_build_writes_frozen_gics_and_sycart(tmp_path):
     assert "Closed: YES" in report_lines
     assert "Rank complete: YES (3/3)" in report_lines
     assert "SALC coefficient vectors: 2" in report_lines
-    assert any(line.startswith("Max SALC norm error: 2.22044604925e-16") for line in report_lines)
+    norm_error = float(next(line.split(':', 1)[1] for line in report_lines
+                            if line.startswith("Max SALC norm error:")))
+    assert norm_error <= 4 * np.finfo(float).eps
     assert "Target rank rationale: 3N-6 non-linear vibrational rank for N=3" in report_lines
     assert "Mode: NONE" in report_lines
     assert "Policy: no built fragments were consumed by this GIC definition." in report_lines

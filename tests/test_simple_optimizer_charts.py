@@ -174,7 +174,7 @@ def test_local_rigid_projector_never_scores_pairs(sonic_case, monkeypatch):
     import matrix_oracle.initial_hessian as module
     def forbidden(*args, **kwargs):
         raise AssertionError('quadratic reference ANC called on local production path')
-    monkeypatch.setattr(module, '_condition_anc_eigenvalues', forbidden)
+    monkeypatch.setattr(module, '_anc_rigid_mode_indices', forbidden)
     source = build_initial_hessian(sonic_case, pair_error_tolerance=1.e-4)
     assert source.audit['rigid_mode_pair_comparisons'] == 0
     assert source.audit['rigid_mode_storage'] <= 6*source.coordinates_angstrom.size

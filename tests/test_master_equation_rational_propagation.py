@@ -174,3 +174,32 @@ def test_disconnected_grains_retain_individual_weights_and_chemical_losses():
     np.testing.assert_allclose(
         solver.solve(shift, rhs), rhs / (shift + losses), rtol=1e-13, atol=1e-15
     )
+
+
+def test_weak_transient_populations_retain_relative_accuracy():
+    from scipy.linalg import expm
+    from matrix_kinetics.master_equation.network import ChemicalMasterEquation
+
+    n = 16
+    states = StateMeasure("A", np.arange(n) * 50 + 25, np.full(n, 50.0),
+                          np.log(1 + np.arange(n) ** 2), "zero", ("SAM",))
+    exits = np.linspace(1.0, 7.0, n)
+    chemistry = MasterEquationBuilder([states], 300).add_sink("A", "P", exits).build()
+    bath = ExponentialDownOperator(states, 300, 80, 1e6)
+    generator = chemistry.generator + csc_matrix(bath.dense_matrix(maximum_states=n))
+    equation = ChemicalMasterEquation([states], generator, chemistry.sink_rates, 300)
+    times = np.r_[0.0, np.array([1e-6, 1e-4, .01, 1.0, 100.0]) / max(-generator.diagonal())]
+    initial = np.eye(n)[-1]
+    source = np.ones(n) / n
+    augmented = np.zeros((n + 2, n + 2))
+    augmented[:n, :n] = generator.toarray()
+    augmented[:n, -1] = source
+    augmented[n, :n] = exits
+    expected = np.stack([expm(augmented * t) @ np.r_[initial, 0.0, 1.0] for t in times])
+    actual, diagnostic = rational_evolution(equation, initial, times, source, csc_matrix([exits]))
+    reference = expected[:, :-1]
+    values = actual[:, :-1]
+    significant = abs(reference) >= 1e-10
+    np.testing.assert_allclose(values[significant], reference[significant], rtol=1e-5, atol=0)
+    np.testing.assert_allclose(values, reference, rtol=0, atol=1e-10)
+    assert diagnostic["direct_shifted_solves"] > 0

@@ -2,10 +2,10 @@
 set -euo pipefail
 
 repo_root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
-python_bin=${PYTHON_BIN:-/example/local-workspace/.venvs/matrix/bin/python3}
+python_bin=${PYTHON_BIN:-/Users/vincenzobarone/.venvs/matrix/bin/python3}
 openmp_prefix=${MATRIX_OPENMP_PREFIX:-/opt/homebrew/Caskroom/miniforge/base/envs/matrix_26}
 ane_python_bin=${ANE_PYTHON_BIN:-$python_bin}
-output_root=${OUTPUT_ROOT:-/example/local-workspace/runs/matrix-hardware-audit}
+output_root=${OUTPUT_ROOT:-/Users/vincenzobarone/runs/matrix-hardware-audit}
 
 mkdir -p "$output_root"
 export MATRIX_ENABLE_OPENMP=1

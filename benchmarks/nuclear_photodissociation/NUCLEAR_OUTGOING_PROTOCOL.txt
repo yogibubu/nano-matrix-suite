@@ -1,0 +1,130 @@
+General outgoing response and fragment contraction
+==================================================
+
+Fixed internal contraction
+JacobiRotorHamiltonian.contract_fragment(U) uses the existing fixed-function
+Galerkin construction. U contains orthonormal fragment DVR coefficients in
+the original quadrature measure. Every operator is projected: radial kinetic
+energy, inverse r squared, the complete electronic potential matrix and the
+optical packet. Inverse-r-squared off-diagonal elements and Coriolis couplings
+are retained. The benchmark uses ContractedModeProduct to select the retained
+one-dimensional variational functions. The generator curve selects functions;
+it never replaces the coupled potential. Source strength is not renormalized.
+Convergence is measured against the unchanged complete operator.
+
+Outgoing response
+QuantumDynamics.outgoing_response reuses the Hamiltonian action and its full
+spectral enclosure. Write c=(Hmax+Hmin)/2, a=(Hmax-Hmin)/2, Hs=(H-c)/a,
+p=z-sqrt(z*z-1), z=(E+i eta-c)/a, choosing Im(sqrt)>0 inside the band.
+The damped polynomial vectors are
+ q0=s, q1=D Hs s, qk=2 D Hs q(k-1)-D^2 q(k-2).
+For this first-kind form D is positive, diagonal and at most one; it equals
+one on the optical source.
+The response is [q0+2 sum(k>=1) p^k qk]/[a sqrt(z*z-1)].
+This is the Green function of the energy-dependent absorbing exterior
+ L(E)=a D^(-1)/(2p) -(H-c) +a p D/2,
+on the undamped source. It reduces to (E+i eta-H)^(-1) when D=1.
+A second-kind recurrence treats a positive projected damping operator:
+ q0=D s, q1=2 D Hs q0, qk=2 D Hs q(k-1)-D^2 q(k-2),
+ psi=sum(k>=0) 2 p^(k+1) qk/a.
+It also inverts L(E), without requiring D s=s. Its supplied spectral bounds
+must establish 0<D<=1; D and its inverse act in the identical contracted basis.
+The projected response is accumulated directly without a full trajectory.
+Two consecutive polynomial-block checks provide an empirical stopping test.
+Absorber strength, spatial representation and domain require independent tests.
+The recurrence retains restart identities, its two vectors and the accumulated
+source and surface responses; accepted completed work is not restarted.
+
+Stationary residual correction
+A saved partial sum can be corrected at selected energies without repeating
+its polynomial vectors. For the second-kind sum through N, the remaining
+right-hand side is p^(N+1) D^(-1) q(N+1)-p^(N+2) D qN.
+A bounded restarted GMRES solve of L(E) delta=rhs gives the correction. The
+reported residual is ||rhs-L delta||/||s||. This is an equation residual,
+not an error bound on a fragment yield. An optional radial block inverse
+retains the full separation kinetic matrix and exact diagonal internal terms
+as a preconditioner; all inter-block terms remain in the solved Hamiltonian.
+Corrections have separate restart files and an explicit maximum work budget.
+
+Reproducibility
+Analytic Lobatto barycentric weights avoid randomized interpolation products.
+The reference benchmark stores its actual contracted basis. Checkpoint source,
+field, observation, damping and bounds identities remain strict. A legacy
+roundoff migration is explicit and recorded, preserves the original file, and
+requires identical radial nodes and frozen basis identity, a generator residual
+below 1e-10 hartree and bound differences below 1e-11 hartree.
+
+Flux
+RadialFluxSurface uses the exact finite-DVR current F=i[T_R,Theta_R]. It
+observes only coefficients with kinetic coupling across the dividing surface.
+Both bra and ket use the original physical quadrature measure. A fixed
+orthonormal internal basis resolves the current; complete channel sums reproduce
+the total independently of a unitary channel rotation. Negative current is
+retained to diagnose backflow and reflection. For psi=(E-H+i0)^(-1)s,
+rho(E)=-Im<s|psi>/pi and the total outgoing current is 2 pi rho(E).
+For eta>0 a spatially uniform sink 2 eta |psi|^2 also contributes to
+the continuity equation. Raw surface flux then need not equal 2 pi rho;
+finite-width responses are labeled explicitly and require a width check.
+The current is converted to an optical strength only after this normalization
+and open-channel matching. Isotropic factors already in s are applied once.
+
+Qualification
+qualify_jacobi_rotor checks the contraction against explicit U^T H U.
+qualify_outgoing_projection compares the polynomial sum with direct inversion
+of L(E), including non-diagonal damping, stationary corrections and a restart
+without extra polynomial work. qualify_jacobi_rotor also checks each radial
+block inverse against the explicitly assembled operator.
+qualify_flux_surface checks the full current commutator, channel additivity and
+the known current k/m of an independently sampled outgoing free wave.
+All numerical checks run on the verified compute host.
+
+Molecular acceptance
+A converged local absorption profile is a separate observable from outgoing
+fragment flux. The external radial grid must resolve the available fragment
+kinetic energy. An OH(v,N) assignment also requires asymptotic fragment states
+and convergence of their partial currents with the extraction position.
+The supplied water archive refers to rovib-diatom-ground.dat without including
+that file; its missing grid and channel states are not guessed. Its four-state
+asymptotic Hamiltonian must be analyzed before reconstructing those states.
+water_product_preflight documents these checks. water_outgoing_flux is a
+finite-DVR current audit, explicitly separate from a final rovibrational yield.
+
+Exterior traces and summation
+RadialSurfaceTrace evaluates the physical flat-measure value and derivative
+of the same radial trial space. Per-channel currents are
+ Im[psi_c(R)* d_R psi_c(R)]/mu, with complex conjugation on psi_c.
+A complete orthonormal transverse transformation preserves the total current.
+sine_dvr_axis provides the existing finite Dirichlet sine construction,
+its exact kinetic matrix and consistently normalized trace rows. The supplied
+potential and the internal radial functions are unchanged when the exterior
+radial representation is enlarged.
+
+The optional order-two Cesaro mean at polynomial degree N multiplies term k
+by (N-k+1)(N-k+2)/((N+1)(N+2)). Accumulating the zeroth, first and second
+index moments reproduces this weighted sum exactly at every N, including
+across restarts. Raw and weighted observations remain available separately.
+No positive imaginary energy is added. Finite-N smoothing can itself alter
+relative arrival contributions, so distributions must be compared as N is
+increased. It is never interpreted as an exact finite-degree outgoing solve.
+The raw sum can be inspected independently in the distant product region.
+
+The molecular closure check compares common extraction surfaces in enlarged
+radial domains and surfaces wholly before the exterior absorber. Retain
+closed internal channels in the wavefunction; do not interpret their finite-
+distance currents as open products. Check signed channel currents and their
+sums, extraction-distance stability and convergence of the chosen summation.
+
+Independent controls in qualify_exterior_response:
+- analytic finite-sine value/derivative current;
+- explicit dense weighted polynomial sum;
+- exact interrupted/restarted summation;
+- resolved high-energy free-wave current at the production extraction points.
+
+Methodological context:
+V. A. Mandelshtam and A. Neumaier, Further generalization and numerical
+implementation of pseudo-time Schroedinger equations for quantum scattering
+calculations, arXiv:physics/0204049 (2002), https://arxiv.org/abs/physics/0204049.
+A. Weisse, G. Wellein, A. Alvermann and H. Fehske, The kernel polynomial
+method, Rev. Mod. Phys. 78, 275--306 (2006), doi:10.1103/RevModPhys.78.275.
+These are context for damped polynomial recurrences and spectral summation;
+the explicit order-two weighting used here is defined and tested above.

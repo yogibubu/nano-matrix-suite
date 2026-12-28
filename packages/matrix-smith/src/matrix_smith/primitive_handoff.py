@@ -8,7 +8,7 @@ _SMITH_DERIVED_FUNCTIONS = frozenset({"SOOP", "SYCART"})
 
 def measurement_key(primitive):
     function = primitive.function
-    if function in {"IR", "IR3", "ER"}:
+    if function in {"IR", "IR3", "IR6", "ER"}:
         function = "R"
     atoms = tuple(primitive.atoms)
     if function == "R":
@@ -28,6 +28,25 @@ def measurement_key(primitive):
         atoms, ref = tuple(sorted(atoms)), tuple(sorted(ref))
     return (function, atoms, primitive.mode, ref,
             tuple(primitive.frame_atoms), tuple(primitive.ref_frame_atoms))
+
+
+def bind_oracle_domains(definition, pool):
+    """Attach frozen ORACLE ownership before any domain-local conditioning.
+
+    This is metadata-only: no atoms, phases, coefficients or coordinate
+    functions are changed. Semantic labels such as DISTANCE_ONLY remain
+    independent of topological ownership. Unbound derived functions keep an
+    empty domain and are ineligible for a same-domain substitution.
+    """
+    sources = {}
+    for primitive in pool.candidates:
+        sources.setdefault(measurement_key(primitive), primitive)
+    primitives = []
+    for primitive in definition.primitives:
+        source = sources.get(measurement_key(primitive))
+        domain = getattr(source, "domain_id", "") if source is not None else ""
+        primitives.append(replace(primitive, domain_id=domain or primitive.domain_id))
+    return replace(definition, primitives=tuple(primitives))
 
 
 def bind_oracle_measurements(definition, pool, *, allow_missing: bool = False):
@@ -72,10 +91,11 @@ def bind_oracle_measurements(definition, pool, *, allow_missing: bool = False):
         elif primitive.function == "U" and len(primitive.atoms) == 4:
             signs[primitive.identifier] = parity(primitive.atoms[1:3]) * parity(source.atoms[1:3])
         primitives.append(replace(primitive,
-            atoms=(tuple(sorted(source.atoms)) if primitive.function in {"R", "IR", "IR3", "ER"}
+            atoms=(tuple(sorted(source.atoms)) if primitive.function in {"R", "IR", "IR3", "IR6", "ER"}
                    else primitive.atoms if primitive.function == "L" else source.atoms), mode=source.mode,
             ref_atoms=source.ref_atoms, frame_atoms=source.frame_atoms,
             ref_frame_atoms=source.ref_frame_atoms,
+            domain_id=getattr(source, "domain_id", "") or primitive.domain_id,
             provenance=(primitive.provenance if primitive.provenance in {"USER", "ORACLE_TS_CONTRACT"}
                         else source.provenance + f":ORACLE_PRIMITIVE={source.identifier}")))
     gics = tuple(replace(gic, coefficients=tuple((identifier, coefficient * signs.get(identifier, 1.))

@@ -50,16 +50,20 @@ class OrderedEffectiveHamiltonian:
 
     def watson_a(self, *, representation="Ir", tolerance=1e-10):
         """Reduce an isolated spin-free state to native Watson A parameters."""
-        from .watson_reduction import reduce_watson_a
+        return self.watson(reduction="A", representation=representation, tolerance=tolerance)
+
+    def watson(self, *, reduction="A", representation="Ir", tolerance=1e-10):
+        """Reduce an isolated spin-free state to Watson A or S parameters."""
+        from .watson_reduction import reduce_watson
 
         if len(self.active_states) != 1:
-            raise ValueError("Watson A reduction requires one isolated vibrational state")
+            raise ValueError("Watson reduction requires one isolated vibrational state")
         graded = {grade: {} for grade in range(self.maximum_order + 1)}
         for (word, _sources), matrix in self.coefficients.items():
             terms = graded[len(word)]
             terms[word] = terms.get(word, 0) + matrix[0, 0]
-        return reduce_watson_a(
-            graded, maximum_order=self.maximum_order, representation=representation,
+        return reduce_watson(
+            graded, maximum_order=self.maximum_order, reduction=reduction, representation=representation,
             tolerance=tolerance,
         )
 

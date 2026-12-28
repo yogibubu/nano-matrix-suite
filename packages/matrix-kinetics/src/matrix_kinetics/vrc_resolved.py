@@ -179,12 +179,14 @@ class ResolvedSurfaceFlux:
 def resolved_surface_flux(engine, facets, energy_cm, j, *, reference, seed=0, power=10,
                           replicates=4, shell_order=2, separated_asymptote=False,
                           angular_sampling='uniform', retain_contact_contributions=False,
-                          shell_integration='quadrature', sample_start=0, cell_mask=None):
+                          shell_integration='quadrature', sample_start=0, cell_mask=None,
+                          sample_design=None):
     """Integrate flux at fixed E and total-J shells, including entrance-state counts."""
     settings = dict(reference=reference, seed=seed, power=power, replicates=replicates,
                     shell_order=shell_order, separated_asymptote=separated_asymptote,
                     angular_sampling=angular_sampling, retain_contact_contributions=retain_contact_contributions,
-                    shell_integration=shell_integration, sample_start=sample_start)
+                    shell_integration=shell_integration, sample_start=sample_start,
+                    sample_design=sample_design)
     normal = engine.normalization
     if normal is None:
         return _resolved_surface_flux(engine, facets, energy_cm, j, cell_mask=cell_mask, **settings)
@@ -213,7 +215,7 @@ def resolved_surface_flux(engine, facets, energy_cm, j, *, reference, seed=0, po
 def _resolved_surface_flux(engine,facets,energy_cm,j,*,reference,seed=0,power=10,
                           replicates=4,shell_order=2,separated_asymptote=False,angular_sampling='uniform',
                           retain_contact_contributions=False,shell_integration='quadrature',
-                          sample_start=0,cell_mask=None):
+                          sample_start=0,cell_mask=None,sample_design=None):
     """Integrate a surface at fixed E and total-angular-momentum shells.
 
     Total angular momentum is semiclassical; this is not a quantum rotor
@@ -265,6 +267,19 @@ def _resolved_surface_flux(engine,facets,energy_cm,j,*,reference,seed=0,power=10
         result=np.zeros((len(j),len(e)))
         contact_result=np.zeros((len(facets),len(j),len(e)))if retain_contact_contributions else None
         for index,facet in enumerate(facets):
+            importance_weight = np.ones(len(u))
+            if sample_design is not None:
+                if sample_start:
+                    raise ValueError('adaptive designs require a complete frozen production stream')
+                u, importance_weight = sample_design(stream, index, power)
+                u = np.asarray(u, float)
+                importance_weight = np.asarray(importance_weight, float)
+                if (u.shape != (2**power, 7) or importance_weight.shape != (len(u),)
+                        or np.any((u<0) | (u>=1)) or not np.all(np.isfinite(u))
+                        or not np.all(np.isfinite(importance_weight)) or np.any(importance_weight<=0)):
+                    raise ValueError('normalized adaptive cube design and positive inverse densities required')
+                z=2*u[:,5]-1;phi=2*np.pi*u[:,6]
+                direction=np.column_stack((np.sqrt(1-z*z)*np.cos(phi),np.sqrt(1-z*z)*np.sin(phi),z))
             before=result.copy()if retain_contact_contributions else None
             center,rotation,inverse_mass,exposed,radius,normal,torque_a,torque_b = (
                 engine.surface_geometry(facets,index,u[:,:5],kinematics=True))
@@ -342,7 +357,7 @@ def _resolved_surface_flux(engine,facets,energy_cm,j,*,reference,seed=0,power=10
                 if potential.shape!=(len(active),) or not np.all(np.isfinite(potential)):
                     raise ValueError('finite interaction energies required')
                 logconstant=common+np.log(area)-(1.5*np.log(norm2) if angular_sampling=='locked-inertia' else logdet/2)
-            base=np.exp(logconstant)/len(u)
+            base=np.exp(logconstant)*importance_weight[active]/len(u)
             balanced = angular_sampling == 'balanced-inertia' and not separated_asymptote
             if balanced:
                 potential = np.tile(potential, 2)
@@ -386,7 +401,8 @@ def _resolved_surface_flux(engine,facets,energy_cm,j,*,reference,seed=0,power=10
             shell_integration='analytic' if analytic else 'quadrature',
             energy_evaluations=energy_evaluations,relaxed_pose_evaluations=relaxed_pose_evaluations,
             sample_start=sample_start,
-            angular_vector_sampling=angular_sampling,internal_quantum_spectra_included=False,separated_asymptote=bool(separated_asymptote),fragment_symmetry_divisors=(1,1)),replicate_crp=values,
+            angular_vector_sampling=angular_sampling,internal_quantum_spectra_included=False,separated_asymptote=bool(separated_asymptote),fragment_symmetry_divisors=(1,1),
+            adaptive_design_id=None if sample_design is None else sample_design.identity),replicate_crp=values,
         replicate_contact_crp=np.array(contact_estimates)if retain_contact_contributions else None)
 
 
@@ -439,10 +455,11 @@ def _surface_families_provenance(surfaces):
     records = {'surface_radii_angstrom': [
         [None if isinstance(facet, PlaneFacet) else facet.radius_angstrom for facet in surface]
         for surface in surfaces]}
-    if any(isinstance(facet, PlaneFacet) for surface in surfaces for facet in surface):
-        records['surface_definitions'] = [
-            [dict(asdict(facet), kind='plane' if isinstance(facet, PlaneFacet) else 'sphere')
-             for facet in surface] for surface in surfaces]
+    # Equal radius vectors do not identify a surface after pivot displacement.
+    # Persist every frame vector and shape, including purely spherical families.
+    records['surface_definitions'] = [
+        [dict(asdict(facet), kind='plane' if isinstance(facet, PlaneFacet) else 'sphere')
+         for facet in surface] for surface in surfaces]
     return records
 
 

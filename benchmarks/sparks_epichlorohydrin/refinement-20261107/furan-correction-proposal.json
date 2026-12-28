@@ -1,0 +1,35 @@
+{
+  "reason": "Existing furan l11 atomic Lebedev-17 overlap has one negative direction (normalized Schur minimum -0.0151471). Independent geometry-only checks at orders 23/29/35 restore positivity.",
+  "scope": "Numerical continuum integration only; existing electronic and nuclear data unchanged",
+  "new_electronic_jobs": 0,
+  "production_geometries": [
+    "center",
+    "mode_1_plus",
+    "mode_2_plus",
+    "mode_3_plus",
+    "mode_4_plus",
+    "mode_5_plus",
+    "mode_7_plus"
+  ],
+  "symmetry_partner_reconstruction": true,
+  "production_atomic_lebedev_order": 29,
+  "independent_center_control_order": 35,
+  "electron_energies_hartree": [
+    0.4,
+    0.45,
+    0.5
+  ],
+  "host": "MAC-STUDIO",
+  "threads_per_process": 4,
+  "memory_budget_gb_per_process": 32,
+  "max_simultaneous": 2,
+  "required_general_code_change": "Expose atomic Lebedev quadrature order in existing continuum-derivative tool and preserve it in settings/fingerprints",
+  "outputs": "Qualified complex derivative amplitudes, harmonic/VCI bands, main and SI figures and convergence table",
+  "status": "authorized",
+  "authorization": "Autorizzo la correzione numerica del furano",
+  "additional_authorization": "Autorizzo le 30 geometrie numeriche",
+  "total_distinct_production_geometries": 37,
+  "total_independent_center_controls": 1,
+  "additional_geometries": 30,
+  "sequence": "First seven points, then independent centre order 35, then remaining thirty points; at most two simultaneous processes"
+}

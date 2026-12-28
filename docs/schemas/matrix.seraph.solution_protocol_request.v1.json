@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.seraph.solution_protocol_request.v1",
+  "type": "object",
+  "required": [
+    "schema",
+    "stage"
+  ],
+  "properties": {
+    "schema": {
+      "const": "matrix.seraph.solution_protocol_request.v1"
+    },
+    "stage": {
+      "enum": [
+        "solvents",
+        "environment",
+        "dynamics",
+        "describe",
+        "prepare",
+        "assemble"
+      ]
+    },
+    "payload": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false
+}

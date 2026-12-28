@@ -10,7 +10,10 @@ TRINITY_LONG_NAME = (
 
 
 _LAZY_EXPORT_GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
+    ("algebraic_vibrot", ("AlgebraicH31Coefficients", "rectilinear_h31_algebraic", "AlgebraicHWDipoleOrders", "algebraic_hw_dipole_orders")),
+    ("curvilinear_cc_curvatures", ("acquire_curvilinear_cc_curvatures", "assemble_curvilinear_cc_field")),
     ("polyspherical_kinetic", ("BondFixedKinetic", "SeparableFunction", "ModalProduct", "project_kinetic_sop", "apply_modal_products", "modal_product_matrix", "pdvci_operator_from_modal_products")),
+    ("rectilinear_rovibrational", ("RectilinearKineticTaylor", "rectilinear_kinetic_taylor")),
     ("normal_rovib", ("NormalRovibOperators", "H31ContactResult", "curvilinear_normal_operators", "rectilinear_watson_metric_jets", "rectilinear_watson_operators", "h31_contact", "h31_contact_matrix", "contract_normal_operators", "fundamental_taylor_basis")),
     ("normal_hw", ("TaylorFundamentalDipoleOrders", "fundamental_taylor_dipole_orders")),
     ("normal_polyad_hw", ("PolyadTaylorDipoleOrders", "polyad_taylor_dipole_orders")),
@@ -29,7 +32,11 @@ _LAZY_EXPORT_GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("common_mode_vci", ("CommonModeVCI", "CommonVCIHamiltonian", "CommonVCIStates", "CommonVCIProperty", "solve_common_mode_vci", "common_vci_transition_orders")),
     ("common_quadratic_modes", ("CommonQuadraticFrame", "joint_quadratic_modes", "common_quadratic_model", "common_quadratic_coefficients", "common_chart_states_from_harmonic")),
     ("native_resonant_property", ("NativeResonantProperty",)),
+    ("signed_mode_sums", ("SignedModeField", "SignedModeProperty", "SignedModeWorkLimitError")),
     ("quantum_dynamics", ("QuantumDynamics", "LadderDynamicsOperator", "contact_dynamics_property", "sum_dynamics_operators", "correlation_emission_spectrum", "SecularRadiativeDynamics", "rotate_dynamics_operator", "gvpt2_quantum_dynamics", "gvpt2_emission_packets", "stationary_emission_correlation", "reduced_field_dynamics_properties")),
+    ("quantum_dynamics", ("QuantumDynamics", "LadderDynamicsOperator", "contact_dynamics_property", "sum_dynamics_operators", "correlation_emission_spectrum", "SecularRadiativeDynamics", "rotate_dynamics_operator", "gvpt2_quantum_dynamics", "gvpt2_emission_packets", "stationary_emission_correlation", "reduced_field_dynamics_properties", "normalized_wave_dynamics_property")),
+    ("operator_emission", ("operator_emission_kernel", "operator_emission_kernels", "renewal_emission_cell", "propagate_operator_cells", "operator_cascade_from_donors")),
+    ("native_operator_actions", ("native_wave_dynamics_properties",)),
     ("statistical_partition", ("matched_partition_moments", "matched_occupation_partition")),
     ("mixed_statistical", ("MixedTransverseModel", "mixed_from_gvpt2", "mixed_transverse_partition")),
     ("mode_blocks", ("VibrationalModePartition", "BlockVibrationalModel", "BlockTransitionProperty", "solve_mode_blocks")),
@@ -83,6 +90,7 @@ _LAZY_EXPORT_GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ('vibronic_optical', ('harmonic_circular_spectrum', 'harmonic_two_photon_spectrum', 'harmonic_mcd_spectrum', 'harmonic_mcd_manifold_spectrum')),
     ('vibronic_optical_workflow', ('run_esalc_optical_workflow',)),
     ('vibronic_workflow', ('run_esalc_vibronic_workflow',)),
+    ('vibronic_block_lanczos', ('TransitionBlock', 'transition_block_lanczos')),
     ('vibronic_raman', ('harmonic_resonance_raman','run_esalc_resonance_raman_workflow')),
     ('vibronic_rates', ('harmonic_radiative_emission_rate','harmonic_nonradiative_rate','sam_vpt2_nonradiative_rate','spin_orbit_mixed_electronic_states')),
     ('radiative_td', ('radiative_rate_from_td_density','harmonic_radiative_emission_rate_td')),
@@ -552,9 +560,12 @@ __all__.extend(("matched_partition_moments", "matched_occupation_partition", "Mi
 __all__.extend(("QuantumDynamics", "LadderDynamicsOperator", "contact_dynamics_property",
                 "sum_dynamics_operators", "correlation_emission_spectrum", "SecularRadiativeDynamics",
                 "rotate_dynamics_operator", "gvpt2_quantum_dynamics", "gvpt2_emission_packets", "stationary_emission_correlation",
-                "reduced_field_dynamics_properties"))
+                "reduced_field_dynamics_properties", "normalized_wave_dynamics_property"))
+__all__.extend(("operator_emission_kernel", "operator_emission_kernels", "renewal_emission_cell", "propagate_operator_cells", "operator_cascade_from_donors"))
+__all__.append("native_wave_dynamics_properties")
 
 __all__.append("NativeResonantProperty")
+__all__.extend(("SignedModeField", "SignedModeProperty", "SignedModeWorkLimitError"))
 
 __all__.extend(("VibrationalModePartition", "BlockVibrationalModel", "BlockTransitionProperty", "solve_mode_blocks"))
 
@@ -565,3 +576,5 @@ __all__.extend(("zero_temperature_gaussian_blocks", "convolve_gaussian_block_lin
 
 __all__.extend(("symmetry_forbidden_scalar", "frozen_born_huang_operator", "symmetry_project_cartesian_nac"))
 __all__.extend(("ContractedQuadratureBlock", "RovibPointField", "ContractedProductRule", "ContractedRovibStates", "FullMetricWeakForm", "sample_contracted_product_indices"))
+
+__all__.extend(("TransitionBlock", "transition_block_lanczos"))

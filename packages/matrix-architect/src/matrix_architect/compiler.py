@@ -20,12 +20,12 @@ from matrix_chem import (
     PrimitiveMMForceField,
     SynthonTypingThresholds,
     build_topology_objects,
+    cartesian_operation_matrix,
     classify_primitive_coupling,
     derive_primitive_mm_force_field,
     primitive_b_matrix,
-    primitive_force_field_bonded_cartesian_gradient,
-    refit_primitive_mm_force_field_hessian,
     read_enriched_xyz,
+    read_molecular_symmetry,
     read_primitive_contract,
     topology_snapshot_from_xyzin,
     topology_bonds_from_xyzin,
@@ -36,7 +36,6 @@ from matrix_smith import (
     GICDefinition,
     GICPrimitive,
     build_gic_b_matrix,
-    independent_zaff_analysis_definition,
 )
 from matrix_qm import (
     read_cartesian_hessian_section,
@@ -54,10 +53,8 @@ from .acquisition import (
     ZaffAnharmonicAcquisitionConfig,
     build_zaff_anharmonic_plan,
     build_zaff_local_sonic_definition,
-    redundant_zaff_field_contract,
 )
 from .model import ZaffForceField, ZaffZoomLevel
-from .workflow import zaff_workflow_contract
 
 
 EXACT_TERM_POLICY = "EXACT_QM_TERMS_VPT2_RANKED_TRUNCATION"
@@ -94,7 +91,7 @@ class ZaffBuildConfig:
 
     subtract_electrostatic: bool = True
     subtract_uff_vdw: bool = True
-    vdw_model: str = "exppe_from_uff"
+    vdw_model: str = "damped_exppe_from_uff"
     optimize_electrostatic_charges: bool = True
     charge_prior_sigma_e: float = DEFAULT_CHARGE_PRIOR_SIGMA_E
     charge_prior_weight: float = DEFAULT_CHARGE_PRIOR_WEIGHT
@@ -115,31 +112,29 @@ class ZaffBuildConfig:
     vdw_damping_exponent: int = 24
     electrostatic_model: str = "gaussian_erf_all_pairs"
     electrostatic_gaussian_width_scale: float = 1.0
-    topology_scaling: str = "continuous_erf_paths"
-    topology_switch_alpha_per_angstrom: float = 12.0
+    topology_scaling: str = "collective_all_pairs"
+    topology_switch_alpha_per_angstrom: float = 8.0
     nonbonded_neighbor_cutoff_angstrom: float = 12.0
     fmm_precision: float = 1.0e-10
     fmm_minimum_atoms: int = 256
-    stretch_form: str = "inverse_power"
+    stretch_form: str = "morse"
     angle_form: str = "cosine"
     morse_alpha_scale: float = 2.215
     use_transferable_seed_priors: bool = True
     gaff_parameter_path: Path | None = None
     allow_inexact_equilibrium: bool = False
-    fit_full_physical_pic_hessian: bool = False
-    select_physical_pic_hessian_couplings: bool = False
     coordinate_chart: str = "adaptive"
     local_salc: bool = True
     global_symmetrization: bool = False
     parallel_workers: int = 0
-    coupling_policy: str = EXACT_TERM_POLICY
+    coupling_policy: str = HYBRID_PROTECTED_POLICY
     protected_coupling_mixing_threshold: float = 1.0
     protected_coupling_second_order_threshold: float = 0.10
     protected_diagonal_gap_floor_fraction: float = 0.10
     comparison_error_targets: tuple[float, ...] = (0.30, 0.20, 0.10, 0.05, 0.02, 0.01)
     anharmonic_stretch_step_angstrom: float = 0.01
     anharmonic_angular_step_radian: float = 0.02
-    anharmonic_stretch_model: str = "inverse_power"
+    anharmonic_stretch_model: str = "morse"
     apoc_source: str | None = None
     apoc_format: str = "auto"
     apoc_grid_level: int = 4
@@ -148,40 +143,26 @@ class ZaffBuildConfig:
     explicit_atomic_charges_e: tuple[float, ...] | None = None
     explicit_bond_order_model: str | None = None
     explicit_bond_orders: tuple[tuple[int, int, float], ...] | None = None
+    reference_gradient_hartree_per_bohr: tuple[float, ...] | None = None
 
 
 def _zaff_nonlinear_functional_contract(coupling_policy: str) -> dict[str, Any]:
     """Return the frozen analytic ZAFF v1 prior and damping contract."""
 
     return {
-        "charges": "INDEPENDENT_COMPLETE_CM5_ELSE_ORACLE_ELECTRONEGATIVITY",
-        "nonbonded": (
-            "SEPARATE_COVALENT_AND_CONTINUOUSLY_WEIGHTED_EXPPE_NO_D3_NO_D4"
-        ),
+        "charges": "COMPLETE_CM5_MAYER_ELSE_ORACLE_ELECTRONEGATIVITY_PAULING",
+        "nonbonded": "ALL_PAIR_RATIONALLY_DAMPED_EXPPE_FROM_UFF_NO_D4",
         "electrostatics": "ALL_PAIR_GAUSSIAN_ERF_NO_TOPOLOGICAL_EXCLUSIONS",
-        "harmonic_reference": (
-            "FULL_QM_HESSIAN_MINUS_GAUSSIAN_ELECTROSTATICS_AND_VDW_REPRODUCED_EXACTLY"
-        ),
-        "harmonic_couplings": (
-            "ALL_REQUIRED_TERMS_RETAINED; SPARSE_SUPPORT_ALLOWED_ONLY_AT_ZERO_HESSIAN_ERROR"
-        ),
-        "bond_stretches": (
-            "ONE_GENERALIZED_INVERSE_POWER_FAMILY_WITH_LIBRARY_DE; QM_G_AND_K2_SET_R0_AND_P; "
-            "HIGHER_DERIVATIVES_ADD_ASYMPTOTICALLY_VANISHING_1_OVER_R_CORRECTIONS"
-        ),
+        "bond_stretches": "MM3_MORSE_PRIOR_THEN_QM_K2_K3_MORSE_INVERSE_POWER_OR_SPF",
         "valence_angles": "THREE_HARMONIC_COSINE_SERIES_MATCHING_QM_K2_K3_TIMES_NORMALIZED_BO_IJ_BO_JK",
         "linear_valence_angles": "UFF_SIN2_PRIOR_TIMES_NORMALIZED_BO_IJ_BO_JK",
         "out_of_plane": "EVEN_SIN_CHI_POLYNOMIAL_SINGLE_OR_PHYSICAL_PLANAR_BARRIER_DOUBLE_WELL",
         "torsions": "UFF_FOURIER_TIMES_NORMALIZED_BO_IJ_BO_JK_BO_KL",
-        "anharmonic_acquisition": (
-            "OPTIONAL_ADAPTIVE_POINTS_FOR_CUBIC_AND_QUARTIC_1_OVER_R_COS_THETA_AND_FOURIER_TERMS"
-        ),
-        "bond_order_source": "INDEPENDENT_COMPLETE_MAYER_ELSE_ORACLE_PAULING",
+        "anharmonic_acquisition": "LOCAL_SONIC_GRADIENTS_AT_0_PLUS_MINUS_H_PLUS_MINUS_2H",
+        "bond_order_source": "PAIRED_WITH_CHARGE_LEVEL_NO_CROSS_LEVEL_MIXING",
         "typing_update": "RERUN_ORACLE_PERCEPTION_AT_EVERY_GEOMETRY",
         "topology_labels": "DIAGNOSTIC_ONLY_NEVER_A_PARAMETER_SWITCH",
-        "nonbonded_topology_scaling": (
-            "CONTINUOUS_ERF_PATH_WEIGHTS_FOR_EXPPE_WITH_SEPARATE_COVALENT_FIELD"
-        ),
+        "nonbonded_topology_scaling": "NONE_COLLECTIVE_ALL_PAIRS",
         "architecture": ("TOPOLOGY_FREE_COLLECTIVE_FIELD_PLUS_LOCAL_SYMMETRY_AWARE_CORRECTIONS"),
         "selection_metric": (
             "CONSTRAINED_PARETO_OF_CARTESIAN_ERROR_LOCALITY_SPARSITY_AND_LOCAL_SONIC_GAIN"
@@ -204,12 +185,6 @@ def _collective_switch_audit(
     switch transition that overlaps bonded, geminal or torsional distance
     ranges and would consequently burden the corresponding local correction.
     """
-
-    if config.vdw_model == "exppe_from_uff":
-        return {
-            "role": "NOT_APPLICABLE_TO_UNDAMPED_EXPPE",
-            "separation_contract": {"passed": True, "applicable": False},
-        }
 
     natoms = len(source.atomic_numbers)
     adjacency = [set() for _ in range(natoms)]
@@ -325,12 +300,11 @@ class _CompilationSource:
     nonbonded_14_scale: float
     charge_source: str
     bond_order_source: str
-    charge_owner: str
-    bond_order_owner: str
     charge_optimization_audit: Mapping[str, Any]
     synthons: Any
     ring_topology: Mapping[str, Any]
     nonbonded_neighbor_count: int
+    target_gradient_bohr: np.ndarray | None = None
 
 
 @dataclass(frozen=True)
@@ -503,16 +477,14 @@ def derive_zaff_pic_force_field(
     thresholds: SynthonTypingThresholds = SynthonTypingThresholds(),
     subtract_electrostatic: bool = True,
     subtract_uff_vdw: bool = True,
-    vdw_model: str = "exppe_from_uff",
+    vdw_model: str = "damped_exppe_from_uff",
     nonbonded_14_scale: float = 1.0,
-    topology_scaling: str = "continuous_erf_paths",
-    topology_switch_alpha_per_angstrom: float = 12.0,
+    topology_scaling: str = "collective_all_pairs",
+    topology_switch_alpha_per_angstrom: float = 8.0,
     allow_inexact_equilibrium: bool = False,
-    stretch_form: str = "inverse_power",
+    stretch_form: str = "harmonic",
     angle_form: str = "cosine",
     morse_alpha_scale: float = 2.215,
-    fit_full_physical_pic_hessian: bool = False,
-    select_physical_pic_hessian_couplings: bool = False,
 ) -> PrimitiveMMForceField:
     """Construct the native redundant-PIC field owned by ARCHITECT.
 
@@ -529,8 +501,6 @@ def derive_zaff_pic_force_field(
         stretch_form=stretch_form,
         angle_form=angle_form,
         morse_alpha_scale=morse_alpha_scale,
-        fit_full_physical_pic_hessian=fit_full_physical_pic_hessian,
-        select_physical_pic_hessian_couplings=select_physical_pic_hessian_couplings,
         allow_inexact_equilibrium=allow_inexact_equilibrium,
     )
     source = _load_source(path, config)
@@ -633,12 +603,12 @@ def build_zaff_force_field(
         "PIC": _coordinate_curvature_hessian_bohr(
             pic_b,
             pic_derivative,
-            source.nonbonded_gradient_bohr,
+            _bonded_gradient_correction(source),
         ),
         "SONIC_LOCAL": _coordinate_curvature_hessian_bohr(
             sonic_b,
             sonic_derivative,
-            source.nonbonded_gradient_bohr,
+            _bonded_gradient_correction(source),
         ),
     }
     if hybrid is not None:
@@ -653,7 +623,7 @@ def build_zaff_force_field(
         coordinate_curvatures["HYBRID_LOCAL"] = _coordinate_curvature_hessian_bohr(
             hybrid.b_matrix,
             np.asarray(hybrid_derivative_rows, dtype=float),
-            source.nonbonded_gradient_bohr,
+            _bonded_gradient_correction(source),
         )
     families = {
         "PIC": _coordinate_candidates(
@@ -772,16 +742,16 @@ def build_zaff_force_field(
     )
     zoom_candidates = _select_adaptive_zoom_candidates(selection_families)
     stationarity = {
-        "PIC": _stationarity_residual(pic_b, source.nonbonded_gradient_bohr),
+        "PIC": _stationarity_residual(pic_b, _bonded_gradient_correction(source)),
         "SONIC_LOCAL": _stationarity_residual(
             sonic_b,
-            source.nonbonded_gradient_bohr,
+            _bonded_gradient_correction(source),
         ),
     }
     if hybrid is not None:
         stationarity["HYBRID_LOCAL"] = _stationarity_residual(
             hybrid.b_matrix,
-            source.nonbonded_gradient_bohr,
+            _bonded_gradient_correction(source),
         )
     zoom_levels = tuple(
         _zoom_level(
@@ -799,61 +769,22 @@ def build_zaff_force_field(
     )
     active = zoom_levels[-1]
     selected_basis = active.coordinate_basis
-    anharmonic_definition = independent_zaff_analysis_definition(sonic_definition)
-    zaff_morse_depth_priors = (
-        _zaff_morse_depth_priors(source)
-        if config.use_transferable_seed_priors
-        and config.stretch_form in {"morse", "inverse_power"}
-        else ()
-    )
-    depth_by_stretch = {
-        tuple(sorted(int(atom) + 1 for atom in primitive.atoms)): float(depth)
-        for primitive, depth in zip(
-            source.primitives,
-            zaff_morse_depth_priors,
-            strict=True,
-        )
-        if primitive.kind in {"bond", "hbond_dist"} and float(depth) > 0.0
-    }
     anharmonic_config = ZaffAnharmonicAcquisitionConfig(
         stretch_step_angstrom=config.anharmonic_stretch_step_angstrom,
         angular_step_radian=config.anharmonic_angular_step_radian,
         parallel_workers=config.parallel_workers,
         stretch_model=config.anharmonic_stretch_model,
-        stretch_dissociation_depths=tuple(
-            (str(primitive.identifier), float(depth))
-            for primitive in anharmonic_definition.primitives
-            if str(primitive.function).upper() == "R"
-            and (
-                depth := depth_by_stretch.get(
-                    tuple(sorted(int(atom) for atom in primitive.atoms))
-                )
-            )
-            is not None
-        ),
     )
     anharmonic_plan = build_zaff_anharmonic_plan(
-        anharmonic_definition,
+        sonic_definition,
         source.coordinates_angstrom,
         config=anharmonic_config,
-    )
-    anharmonic_plan = replace(
-        anharmonic_plan,
-        redundant_field_contract=redundant_zaff_field_contract(
-            sonic_definition,
-            anharmonic_definition,
-            sonic_conditioning,
-        ),
     )
     return ZaffForceField(
         atoms=source.atoms,
         reference_coordinates_angstrom=source.coordinates_angstrom,
         hessian_hartree_per_bohr2=active.hessian_hartree_per_bohr2,
-        gradient_reference_hartree_per_bohr=(
-            primitive_force_field_bonded_cartesian_gradient(
-                pic_field, source.primitives, source.coordinates_angstrom
-            ) * BOHR_TO_ANGSTROM + source.nonbonded_gradient_bohr
-        ),
+        gradient_reference_hartree_per_bohr=_target_reference_gradient(source),
         coordinate_contract={
             "pic": {
                 "schema": source.primitive_schema,
@@ -870,13 +801,6 @@ def build_zaff_force_field(
                 "effective_point_group": "C1",
                 "coordinate_count": int(sonic_b.shape[0]),
                 "rank": int(np.linalg.matrix_rank(sonic_b, tol=1.0e-9)),
-                "redundant": bool(
-                    sonic_b.shape[0] > np.linalg.matrix_rank(sonic_b, tol=1.0e-9)
-                ),
-                "redundant_harmonic_gauge": (
-                    "MOORE_PENROSE_MINIMUM_NORM_WITH_EXACT_CARTESIAN_RECONSTRUCTION"
-                ),
-                "analysis_chart": "INDEPENDENT_REDUCTION_DEFERRED_TO_MODES_AND_DISPLACEMENTS",
                 "local_salc": bool(sonic_conditioning["local_salc_realized"]),
                 "local_salc_requested": bool(config.local_salc),
                 "conditioning": dict(sonic_conditioning),
@@ -892,13 +816,7 @@ def build_zaff_force_field(
             "selected_basis": selected_basis,
             "requested_coordinate_chart": config.coordinate_chart,
             "stretch_coordinate_policy": "INDIVIDUAL_UNCOMBINED_PRIMITIVES_IN_ALL_CHARTS",
-            "harmonic_diagnostic_policy": (
-                "LOWEST_PARAMETER_PIC_SONIC_OR_LOCAL_RING_HYBRID_AT_FIXED_ERROR"
-            ),
-            "production_anharmonic_zoom_policy": (
-                "COMPLETE_HARMONIC_BASE_THEN_PHYSICAL_DIAGONAL_SELECTED_COUPLINGS_FULL_QFF"
-            ),
-            "provider_workflow": zaff_workflow_contract(),
+            "zoom_policy": "LOWEST_PARAMETER_PIC_SONIC_OR_LOCAL_RING_HYBRID_AT_FIXED_ERROR",
             "zoom_basis_sequence": [level.coordinate_basis for level in zoom_levels],
             "harmonic_selection_policy": config.coupling_policy,
             "protected_coupling_thresholds": {
@@ -916,6 +834,12 @@ def build_zaff_force_field(
             "source_xyzin": str(source.path.resolve()),
             "source_sha256": _sha256(source.path),
             "compiler": "ARCHITECT_PIC_SONIC_HYBRID_PARETO_V3",
+            "reference_gradient_contract": {
+                "policy": "PRESERVE_DECLARED_QM_GRADIENT" if config.reference_gradient_hartree_per_bohr is not None else "ZERO_TOTAL_GRADIENT",
+                "target_hartree_per_bohr": _target_reference_gradient(source).tolist(),
+                "stationarity_residuals_are_relative_to_target": True,
+                "nonbonded_gradient_modified": False,
+            },
             "runtime_limit": "HARMONIC_EGH_WITH_SERIALIZED_ANHARMONIC_ACQUISITION_PLAN",
             "charge_source": source.charge_source,
             "bond_order_source": source.bond_order_source,
@@ -927,10 +851,9 @@ def build_zaff_force_field(
                 "vdw_model": config.vdw_model,
                 "vdw_radius_scale": source.vdw_radius_scale,
                 "vdw_well_depth_scale": source.vdw_well_depth_scale,
-                "vdw_damping_active": False,
-                "vdw_pair_policy": (
-                    "CONTINUOUS_ERF_PATH_WEIGHTS_FOR_EXPPE_SEPARATE_FROM_COVALENT"
-                ),
+                "vdw_damping_scale": source.vdw_damping_scale,
+                "vdw_damping_exponent": config.vdw_damping_exponent,
+                "vdw_pair_policy": ("COLLECTIVE_ALL_PAIRS_RATIONALLY_SWITCHED_COMPLETE_EXPPE"),
                 "topology_partition": (
                     "COLLECTIVE_FIELD_PLUS_LOCAL_STRETCH_BEND_TORSION_CORRECTIONS"
                 ),
@@ -1010,8 +933,6 @@ def _transferable_full_fit_prior_audit(
             gaff_path=config.gaff_parameter_path,
             charge_source=source.charge_source,
             bond_order_source=source.bond_order_source,
-            charge_owner=source.charge_owner,
-            bond_order_owner=source.bond_order_owner,
         )
     except (OSError, ValueError, ZaffSeedCoverageError) as exc:
         return {
@@ -1032,10 +953,7 @@ def _transferable_full_fit_prior_audit(
                 "form": parameter.form,
                 "fitted_parameters": values,
                 "parameter_source": parameter.parameter_source,
-                "used_transferable_start": (
-                    "ZAFF_DE_PRIOR" in parameter.parameter_source
-                    or "MM3_MORSE_D_E_PRIOR" in parameter.parameter_source
-                ),
+                "used_transferable_start": ("MM3_MORSE_D_E_PRIOR" in parameter.parameter_source),
             }
         )
     return {
@@ -1047,6 +965,112 @@ def _transferable_full_fit_prior_audit(
         "fitted_parameters": fitted,
         "fit_audit_contract": dict(priors["fit_audit_contract"]),
     }
+
+
+def _align_cartesian_hessian_to_oracle_geometry(
+    source_coordinates_bohr: np.ndarray,
+    source_hessian: np.ndarray,
+    oracle_coordinates_angstrom: np.ndarray,
+    *,
+    molecular_symmetry: Any | None = None,
+    tolerance_angstrom: float = 2.0e-6,
+    symmetry_projection_tolerance_angstrom: float = 3.0e-5,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Express a QM Cartesian Hessian in the frozen ORACLE rigid frame.
+
+    Electronic backends may return the same geometry in a translated and rotated
+    frame.  ORACLE owns the canonical frame, so both the coordinates and every
+    Cartesian 3-vector index of the Hessian must be transported before the ZAFF
+    construction.  Pair distances are checked first; genuine geometry changes
+    remain an error.
+    """
+
+    source_bohr = np.asarray(source_coordinates_bohr, dtype=float)
+    target_angstrom = np.asarray(oracle_coordinates_angstrom, dtype=float)
+    hessian = np.asarray(source_hessian, dtype=float)
+    if source_bohr.shape != target_angstrom.shape or source_bohr.ndim != 2:
+        raise ValueError("#CARTESIAN_HESSIAN geometry differs from the ORACLE geometry")
+    source_angstrom = source_bohr * BOHR_TO_ANGSTROM
+    if np.allclose(source_angstrom, target_angstrom, atol=tolerance_angstrom, rtol=0.0):
+        return target_angstrom / BOHR_TO_ANGSTROM, 0.5 * (hessian + hessian.T)
+
+    source_distances = np.linalg.norm(
+        source_angstrom[:, None, :] - source_angstrom[None, :, :], axis=2
+    )
+    target_distances = np.linalg.norm(
+        target_angstrom[:, None, :] - target_angstrom[None, :, :], axis=2
+    )
+    rigid_match = np.allclose(
+        source_distances, target_distances, atol=tolerance_angstrom, rtol=0.0
+    )
+    symmetry_projection = molecular_symmetry is not None and len(
+        molecular_symmetry.operations
+    ) > 1
+    if not rigid_match and not (
+        symmetry_projection
+        and np.allclose(
+            source_distances,
+            target_distances,
+            atol=symmetry_projection_tolerance_angstrom,
+            rtol=0.0,
+        )
+    ):
+        raise ValueError("#CARTESIAN_HESSIAN geometry differs from the ORACLE geometry")
+
+    source_centered = source_angstrom - np.mean(source_angstrom, axis=0)
+    target_centered = target_angstrom - np.mean(target_angstrom, axis=0)
+    left, _singular_values, right_t = np.linalg.svd(
+        source_centered.T @ target_centered
+    )
+    rotation = left @ right_t
+    if np.linalg.det(rotation) < 0.0:
+        left[:, -1] *= -1.0
+        rotation = left @ right_t
+    aligned = source_centered @ rotation + np.mean(target_angstrom, axis=0)
+    alignment_tolerance = (
+        tolerance_angstrom if rigid_match else symmetry_projection_tolerance_angstrom
+    )
+    if not np.allclose(aligned, target_angstrom, atol=alignment_tolerance, rtol=0.0):
+        raise ValueError("#CARTESIAN_HESSIAN geometry differs from the ORACLE geometry")
+
+    component_rotation = np.kron(
+        np.eye(source_angstrom.shape[0], dtype=float), rotation.T
+    )
+    rotated_hessian = component_rotation @ hessian @ component_rotation.T
+    rotated_hessian = 0.5 * (rotated_hessian + rotated_hessian.T)
+    if symmetry_projection:
+        symmetry_images = []
+        for operation in molecular_symmetry.operations:
+            cartesian_operation = cartesian_operation_matrix(
+                np.asarray(operation.rotation, dtype=float),
+                tuple(int(atom) - 1 for atom in operation.permutation),
+                natoms=source_angstrom.shape[0],
+            )
+            symmetry_images.append(
+                cartesian_operation.T @ rotated_hessian @ cartesian_operation
+            )
+        rotated_hessian = np.mean(np.asarray(symmetry_images), axis=0)
+        rotated_hessian = 0.5 * (rotated_hessian + rotated_hessian.T)
+    return target_angstrom / BOHR_TO_ANGSTROM, rotated_hessian
+
+
+def _configured_reference_gradient(config: ZaffBuildConfig, size: int) -> np.ndarray:
+    values = config.reference_gradient_hartree_per_bohr
+    target = np.zeros(size) if values is None else np.asarray(values, dtype=float)
+    if target.shape != (size,) or not np.all(np.isfinite(target)):
+        raise ValueError("Reference gradient must be finite Cartesian components in the ORACLE input frame")
+    return target.copy()
+
+
+def _target_reference_gradient(source: _CompilationSource) -> np.ndarray:
+    if source.target_gradient_bohr is None:
+        return np.zeros(source.nonbonded_gradient_bohr.shape)
+    return np.asarray(source.target_gradient_bohr, dtype=float).copy()
+
+
+def _bonded_gradient_correction(source: _CompilationSource) -> np.ndarray:
+    """Nonbonded minus target: bonded response must supply target - nonbonded."""
+    return source.nonbonded_gradient_bohr - _target_reference_gradient(source)
 
 
 def _load_source(path: Path | str, config: ZaffBuildConfig) -> _CompilationSource:
@@ -1071,14 +1095,13 @@ def _load_source(path: Path | str, config: ZaffBuildConfig) -> _CompilationSourc
     numbers = tuple(int(value) for value in hessian.atomic_numbers)
     if len(numbers) != len(geometry.atoms):
         raise ValueError("#CARTESIAN_HESSIAN atom count differs from the ORACLE geometry")
-    hessian_xyz = np.asarray(hessian.cartesian_coordinates_bohr, dtype=float) * BOHR_TO_ANGSTROM
-    if not np.allclose(
-        hessian_xyz,
-        geometry.coordinates_angstrom,
-        atol=2.0e-6,
-        rtol=0.0,
-    ):
-        raise ValueError("#CARTESIAN_HESSIAN geometry differs from the ORACLE geometry")
+    molecular_symmetry = read_molecular_symmetry(source)
+    hessian_xyz_bohr, source_hessian = _align_cartesian_hessian_to_oracle_geometry(
+        np.asarray(hessian.cartesian_coordinates_bohr, dtype=float),
+        np.asarray(hessian.cartesian_hessian, dtype=float),
+        np.asarray(geometry.coordinates_angstrom, dtype=float),
+        molecular_symmetry=molecular_symmetry,
+    )
     population = None
     population_source = ""
     try:
@@ -1093,29 +1116,23 @@ def _load_source(path: Path | str, config: ZaffBuildConfig) -> _CompilationSourc
         raise ValueError("explicit ZAFF charges require an explicit charge-model label")
     if (explicit_orders is None) != (config.explicit_bond_order_model is None):
         raise ValueError("explicit ZAFF bond orders require an explicit model label")
+    explicit_population_members = (
+        explicit_charges,
+        config.explicit_charge_model,
+        explicit_orders,
+        config.explicit_bond_order_model,
+    )
+    if any(item is not None for item in explicit_population_members) and not all(
+        item is not None for item in explicit_population_members
+    ):
+        raise ValueError(
+            "explicit ZAFF electronic observables must provide both complete charges "
+            "and complete bond orders with their model labels"
+        )
     candidate_charges: dict[int, float] = {}
     candidate_orders: dict[tuple[int, int], float] = {}
     charge_source = "ORACLE electronegativity estimate"
     bond_order_source = "ORACLE Pauling estimate"
-    charge_owner = "ORACLE"
-    bond_order_owner = "ORACLE"
-    if population is not None:
-        from matrix_apoc import evaluate_cm5_quality
-
-        cm5_quality = evaluate_cm5_quality(population, numbers)
-        if cm5_quality.passed:
-            candidate_charges = {
-                index: float(value) for index, value in enumerate(population.cm5_charges)
-            }
-            charge_source = f"#QM_POPULATION APOC CM5 {population_source}"
-            charge_owner = "APOC"
-        candidate_orders = {
-            (left, right): float(population.mayer_bond_orders[left, right])
-            for left in range(len(numbers))
-            for right in range(left + 1, len(numbers))
-        }
-        bond_order_source = f"APOC Mayer {population_source}"
-        bond_order_owner = "APOC"
     if explicit_charges is not None:
         explicit_charge_values = np.asarray(explicit_charges, dtype=float)
         if explicit_charge_values.shape != (len(numbers),) or np.any(
@@ -1125,12 +1142,20 @@ def _load_source(path: Path | str, config: ZaffBuildConfig) -> _CompilationSourc
         candidate_charges = {
             index: float(value) for index, value in enumerate(explicit_charge_values)
         }
-        charge_source = f"EXPLICIT {config.explicit_charge_model}"
-        charge_owner = "USER"
-    if explicit_orders is not None:
         candidate_orders = _explicit_bond_order_matrix(explicit_orders, len(numbers))
+        charge_source = f"EXPLICIT {config.explicit_charge_model}"
         bond_order_source = f"EXPLICIT {config.explicit_bond_order_model}"
-        bond_order_owner = "USER"
+    elif population is not None:
+        candidate_charges = {
+            index: float(value) for index, value in enumerate(population.cm5_charges)
+        }
+        candidate_orders = {
+            (left, right): float(population.mayer_bond_orders[left, right])
+            for left in range(len(numbers))
+            for right in range(left + 1, len(numbers))
+        }
+        charge_source = f"#QM_POPULATION APOC CM5 {population_source}"
+        bond_order_source = f"APOC Mayer {population_source}"
     _continuous, _discrete, perceived_rings, synthons, _aromaticity = build_topology_objects(
         geometry.coordinates_angstrom,
         numbers,
@@ -1158,7 +1183,6 @@ def _load_source(path: Path | str, config: ZaffBuildConfig) -> _CompilationSourc
             raise ValueError("preoptimized ZAFF charges must contain one finite value per atom")
         charges = override
         charge_source = "ZAFF_PREOPTIMIZED_NONBONDED_STATE"
-        charge_owner = "ZAFF"
     radius_scale = (
         1.0
         if config.preoptimized_vdw_radius_scale is None
@@ -1176,11 +1200,11 @@ def _load_source(path: Path | str, config: ZaffBuildConfig) -> _CompilationSourc
     )
     one_four_scale = float(config.nonbonded_14_scale)
     regional_pairs = build_nonbonded_neighbor_list(
-        hessian.cartesian_coordinates_bohr,
+        hessian_xyz_bohr,
         cutoff_bohr=(float(config.nonbonded_neighbor_cutoff_angstrom) / BOHR_TO_ANGSTROM),
     )
     correction = nonbonded_cartesian_hessian_components(
-        hessian.cartesian_coordinates_bohr,
+        hessian_xyz_bohr,
         np.asarray(numbers, dtype=int),
         topology_bonds_from_xyzin(source),
         charges=charges,
@@ -1198,7 +1222,6 @@ def _load_source(path: Path | str, config: ZaffBuildConfig) -> _CompilationSourc
         topology_scaling=config.topology_scaling,
         topology_switch_alpha_per_angstrom=config.topology_switch_alpha_per_angstrom,
     )
-    source_hessian = np.asarray(hessian.cartesian_hessian, dtype=float)
     residual = 0.5 * (source_hessian - correction.total + (source_hessian - correction.total).T)
     return _CompilationSource(
         path=source,
@@ -1224,8 +1247,6 @@ def _load_source(path: Path | str, config: ZaffBuildConfig) -> _CompilationSourc
         nonbonded_14_scale=one_four_scale,
         charge_source=charge_source,
         bond_order_source=bond_order_source,
-        charge_owner=charge_owner,
-        bond_order_owner=bond_order_owner,
         charge_optimization_audit={
             "status": "NOT_REQUESTED",
             "reference_charge_source": charge_source,
@@ -1238,6 +1259,7 @@ def _load_source(path: Path | str, config: ZaffBuildConfig) -> _CompilationSourc
             "ring_sizes": frozen_ring_sizes,
             "consumer_policy": "ORACLE_PERCEPTION_SMITH_RING_COORDINATES",
         },
+        target_gradient_bohr=_configured_reference_gradient(config, 3 * len(numbers)),
         nonbonded_neighbor_count=len(regional_pairs),
     )
 
@@ -1459,8 +1481,33 @@ def _optimize_zaff_electrostatic_charges(
         vibrational_basis,
         frequency_audit,
     )
+    damping_audit = []
+    for damping_scale in (0.78, 0.805, 0.83, 0.855, 0.88):
+        trial_source = _nonbonded_control_source(
+            source,
+            config,
+            charges,
+            one_four_scale=updated.nonbonded_14_scale,
+            vdw_model=config.vdw_model,
+            vdw_radius_scale=updated.vdw_radius_scale,
+            vdw_well_depth_scale=updated.vdw_well_depth_scale,
+            vdw_damping_scale=damping_scale,
+        )
+        trial_candidate = _pic_diagonal_candidate_for_nonbonded(
+            trial_source,
+            pic_b,
+            pic_derivative,
+            vibrational_basis,
+            frequency_audit,
+        )
+        damping_audit.append(
+            {
+                "vdw_damping_scale": damping_scale,
+                "pic_diagonal_control": _candidate_record(trial_candidate),
+            }
+        )
     vdw_form_audit = []
-    for vdw_model in ("exppe_from_uff", "uff_12_6"):
+    for vdw_model in ("damped_exppe_from_uff", "exppe_from_uff", "uff_12_6"):
         trial_source = _nonbonded_control_source(
             source,
             config,
@@ -1515,6 +1562,7 @@ def _optimize_zaff_electrostatic_charges(
                 omitted_candidate, include_overlap_matrix=True
             ),
         },
+        "vdw_damping_scale_sensitivity": damping_audit,
         "vdw_form_sensitivity": vdw_form_audit,
         "nonbonded_parameter_optimization": nonbonded_parameter_audit,
         "interpretation": (
@@ -1533,7 +1581,7 @@ def _optimize_zaff_global_nonbonded_parameters(
     vibrational_basis: np.ndarray,
     frequency_audit: _FrequencyAuditContext,
 ) -> tuple[_CompilationSource, dict[str, Any]]:
-    """Relax the noncovalent Exp-PE layer with bonded projection."""
+    """Relax a damped all-pair Exp-PE layer with bonded projection."""
 
     if source.atomic_charges is None:
         return source, {"status": "SKIPPED_NO_CHARGES"}
@@ -1550,12 +1598,16 @@ def _optimize_zaff_global_nonbonded_parameters(
         frequency_audit,
     )
     diagonal_design = np.column_stack(diagonal_columns)
-    reference = np.zeros(2, dtype=float)
+    reference = np.asarray(
+        [0.0, 0.0, math.log(float(source.vdw_damping_scale))],
+        dtype=float,
+    )
     parameters = reference.copy()
     prior_sigma = np.asarray(
         [
             config.vdw_well_depth_prior_sigma_log,
             config.vdw_radius_prior_sigma_log,
+            config.vdw_damping_prior_sigma_log,
         ],
         dtype=float,
     )
@@ -1569,14 +1621,14 @@ def _optimize_zaff_global_nonbonded_parameters(
             vdw_model=config.vdw_model,
             vdw_radius_scale=float(math.exp(values[1])),
             vdw_well_depth_scale=float(math.exp(values[0])),
-            vdw_damping_scale=float(source.vdw_damping_scale),
+            vdw_damping_scale=float(math.exp(values[2])),
         )
 
     def combined_vector(item: _CompilationSource) -> np.ndarray:
         curvature = _coordinate_curvature_hessian_bohr(
             pic_b,
             pic_derivative,
-            item.nonbonded_gradient_bohr,
+            _bonded_gradient_correction(item),
         )
         return _mode_aware_hessian_vector(
             item.nonbonded_hessian_bohr + curvature,
@@ -1610,7 +1662,7 @@ def _optimize_zaff_global_nonbonded_parameters(
         current = trial(parameters)
         current_vector = combined_vector(current)
         response_columns = []
-        steps = (1.0e-3, 2.0e-4)
+        steps = (1.0e-3, 2.0e-4, 2.0e-4)
         for index, step in enumerate(steps):
             plus = parameters.copy()
             minus = parameters.copy()
@@ -1623,18 +1675,19 @@ def _optimize_zaff_global_nonbonded_parameters(
         response = np.column_stack(response_columns)
         design = np.column_stack((diagonal_design, response))
         rhs = target_vector - current_vector + response @ (parameters - reference)
-        regularizer = np.zeros((2, design.shape[1]), dtype=float)
+        regularizer = np.zeros((3, design.shape[1]), dtype=float)
         regularizer[:, len(diagonal_columns) :] = math.sqrt(
             float(config.nonbonded_prior_weight)
         ) * np.diag(1.0 / prior_sigma)
         solution, *_ = np.linalg.lstsq(
             np.vstack((design, regularizer)),
-            np.concatenate((rhs, np.zeros(2, dtype=float))),
+            np.concatenate((rhs, np.zeros(3, dtype=float))),
             rcond=1.0e-8,
         )
         proposed = solution[len(diagonal_columns) :]
         proposed[0] = float(np.clip(proposed[0], math.log(0.5), math.log(2.0)))
         proposed[1] = float(np.clip(proposed[1], math.log(0.90), math.log(1.10)))
+        proposed[2] = float(np.clip(proposed[2], math.log(0.78), math.log(0.88)))
         accepted = None
         accepted_objective = current_objective
         for fraction in (1.0, 0.5, 0.25, 0.125):
@@ -1645,13 +1698,14 @@ def _optimize_zaff_global_nonbonded_parameters(
                 accepted_objective = candidate_objective
                 break
         if accepted is None:
-            search_steps = np.asarray((0.15, 0.03), dtype=float) / (2.0**iteration)
+            search_steps = np.asarray((0.15, 0.03, 0.10), dtype=float) / (2.0**iteration)
             for index, step in enumerate(search_steps):
                 for sign in (-1.0, 1.0):
                     candidate = parameters.copy()
                     candidate[index] += sign * step
                     candidate[0] = float(np.clip(candidate[0], math.log(0.5), math.log(2.0)))
                     candidate[1] = float(np.clip(candidate[1], math.log(0.90), math.log(1.10)))
+                    candidate[2] = float(np.clip(candidate[2], math.log(0.78), math.log(0.88)))
                     candidate_objective = regularized_objective(candidate)
                     if candidate_objective < accepted_objective - 1.0e-12:
                         accepted = candidate
@@ -1669,22 +1723,26 @@ def _optimize_zaff_global_nonbonded_parameters(
     final_residual = profiled_residual(optimized)
     audit = {
         "status": "OPTIMIZED",
-        "parameterization": ("global log well-depth and radius scales"),
+        "parameterization": ("global log well-depth, radius and rational-damping scales"),
         "reference": {
             "vdw_well_depth_scale": 1.0,
             "vdw_radius_scale": 1.0,
+            "vdw_damping_scale": float(math.exp(reference[2])),
         },
         "optimized": {
             "vdw_well_depth_scale": float(math.exp(parameters[0])),
             "vdw_radius_scale": float(math.exp(parameters[1])),
+            "vdw_damping_scale": float(math.exp(parameters[2])),
         },
         "bounds": {
             "vdw_well_depth_scale": [0.5, 2.0],
             "vdw_radius_scale": [0.90, 1.10],
+            "vdw_damping_scale": [0.78, 0.88],
         },
         "prior_sigma": {
             "log_vdw_well_depth": float(prior_sigma[0]),
             "log_vdw_radius": float(prior_sigma[1]),
+            "log_vdw_damping": float(prior_sigma[2]),
         },
         "prior_weight": float(config.nonbonded_prior_weight),
         "profiled_joint_residual_before": initial_residual,
@@ -1842,7 +1900,7 @@ def _pic_diagonal_candidate_for_nonbonded(
     curvature = _coordinate_curvature_hessian_bohr(
         pic_b,
         pic_derivative,
-        source.nonbonded_gradient_bohr,
+        _bonded_gradient_correction(source),
     )
     projected_b = np.asarray(pic_b, dtype=float) @ np.asarray(vibrational_basis, dtype=float)
     diagonal_columns = [BOHR_TO_ANGSTROM**2 * np.outer(row, row).reshape(-1) for row in projected_b]
@@ -1873,9 +1931,8 @@ def _fit_pic_field(
     config: ZaffBuildConfig,
 ) -> PrimitiveMMForceField:
     morse_depth_priors = (
-        _zaff_morse_depth_priors(source)
-        if config.use_transferable_seed_priors
-        and config.stretch_form in {"morse", "inverse_power"}
+        _mm3_morse_depth_priors(source)
+        if config.use_transferable_seed_priors and config.stretch_form == "morse"
         else ()
     )
     result = derive_primitive_mm_force_field(
@@ -1887,7 +1944,7 @@ def _fit_pic_field(
         synthons=source.synthons,
         thresholds=thresholds,
         cartesian_hessian_correction=source.nonbonded_hessian_bohr,
-        cartesian_gradient_correction=source.nonbonded_gradient_bohr,
+        cartesian_gradient_correction=_bonded_gradient_correction(source),
         functional_policy=PrimitiveFunctionalPolicy(
             stretch_form=config.stretch_form,
             angle_form=config.angle_form,
@@ -1895,39 +1952,11 @@ def _fit_pic_field(
             morse_depth_priors_hartree=morse_depth_priors,
         ),
     )
-    if config.fit_full_physical_pic_hessian:
-        result = refit_primitive_mm_force_field_hessian(
-            result,
-            source.primitives,
-            source.coordinates_angstrom,
-            source.residual_hessian_bohr / BOHR_TO_ANGSTROM**2,
-            source.atomic_numbers,
-            synthons=source.synthons,
-            functional_policy=PrimitiveFunctionalPolicy(
-                stretch_form=config.stretch_form,
-                angle_form=config.angle_form,
-                morse_alpha_scale=config.morse_alpha_scale,
-                morse_depth_priors_hartree=morse_depth_priors,
-            ),
-        )
-    if config.select_physical_pic_hessian_couplings:
-        if not config.fit_full_physical_pic_hessian:
-            raise ValueError("physical PIC selection requires the evaluated full Hessian fit")
-        from .harmonic_selection import select_physical_pic_couplings
-
-        result = select_physical_pic_couplings(
-            result,
-            source.primitives,
-            source.coordinates_angstrom,
-            source.source_hessian_bohr,
-            source.nonbonded_hessian_bohr,
-            source.masses_amu,
-        ).field
     subtraction = tuple(
         label
         for label, enabled in (
             ("ELECTROSTATIC", config.subtract_electrostatic),
-            ("EXPPE_FROM_UFF_NONCOVALENT", config.subtract_uff_vdw),
+            ("DAMPED_EXPPE_FROM_UFF", config.subtract_uff_vdw),
         )
         if enabled
     )
@@ -1955,8 +1984,8 @@ def _fit_pic_field(
     return result
 
 
-def _zaff_morse_depth_priors(source: _CompilationSource) -> tuple[float, ...]:
-    """Return transferable ZAFF-library D_e values in frozen ORACLE PIC order."""
+def _mm3_morse_depth_priors(source: _CompilationSource) -> tuple[float, ...]:
+    """Return transferable MM3 D_e values in the frozen ORACLE PIC order."""
 
     from .mm3_morse import load_mm3_morse_catalog
 
@@ -2060,9 +2089,7 @@ def _equilibrium_parameter_refit_audit(
             "the retained coupled internal Hessian"
         ),
         "coupling_center": (
-            "QM_REFERENCE_FOR_ALL_REFERENCE_CENTERED_FULL_HESSIAN_COUPLINGS"
-            if field.coupling_reference_values is not None
-            else "FITTED_EQUILIBRIUM_FOR_NONTORSIONAL_COORDINATES; "
+            "FITTED_EQUILIBRIUM_FOR_NONTORSIONAL_COORDINATES; "
             "QM_REFERENCE_FOR_TORSIONS_WITH_EXPLICIT_FOURIER_GRADIENT"
         ),
         "status": field.equilibrium_fit_status,
@@ -2096,16 +2123,7 @@ def _build_stretch_preserving_sonic_set(
             str(primitive_by_id[str(identifier)].function).upper() == "R"
             for identifier, _coefficient in components
         )
-        # A shared-proton coordinate is intentionally redundant with its two
-        # native distances.  It belongs to the physical ZAFF field even though
-        # it is assembled from stretch primitives; independence is imposed
-        # only by the later analysis/modal chart.
-        redundant_transfer = str(getattr(gic, "family", "")).upper() == "PROTON_TRANSFER"
-        (
-            combined_stretch_indices
-            if contains_stretch and not redundant_transfer
-            else retained_sonic_indices
-        ).append(index)
+        (combined_stretch_indices if contains_stretch else retained_sonic_indices).append(index)
     stretch_pic_indices = [
         index
         for index, primitive in enumerate(source.primitives)
@@ -2152,12 +2170,6 @@ def _build_stretch_preserving_sonic_set(
                 str(sonic_labels[index]) for index in combined_stretch_indices
             ],
             "retained_sonic_coordinate_count": len(retained_sonic_indices),
-            "redundant_field": bool(matrix.shape[0] > current_rank),
-            "shared_proton_coordinate_count": sum(
-                str(getattr(sonic_definition.gics[index], "family", "")).upper()
-                == "PROTON_TRANSFER"
-                for index in retained_sonic_indices
-            ),
             "rank_restoration_pic_labels": [
                 str(pic_labels[index]) for index in restoration_indices
             ],
@@ -3994,6 +4006,8 @@ def _candidate_satisfies_target(candidate: _ZoomCandidate, target: float) -> boo
     )
     return (
         candidate.relative_l2_error <= float(target)
+        and candidate.sign_mismatch_count == 0
+        and candidate.gf_imaginary_mode_mismatch_count == 0
         and _candidate_mode_shape_error(candidate) <= mode_shape_limit
         and _candidate_regional_curvature_error(candidate) <= regional_curvature_limit
     )
@@ -4074,12 +4088,6 @@ def _zoom_level(
         equilibrium_gradient_rms_hartree_per_angstrom=gradient_rms,
         equilibrium_gradient_max_hartree_per_angstrom=gradient_max,
         metadata={
-            "role": (
-                "PRODUCTION_COMPLETE_HARMONIC_BASE"
-                if identifier == "H3"
-                else "EXPLICIT_HARMONIC_TRUNCATION_DIAGNOSTIC"
-            ),
-            "zaff_anharmonic_zoom": False,
             "coordinate_count": candidate.coordinate_count,
             "local_salc": bool(local_salc and candidate.basis in {"SONIC_LOCAL", "HYBRID_LOCAL"}),
             "global_symmetrization": False,
@@ -4532,6 +4540,7 @@ def _validate_config(config: ZaffBuildConfig) -> None:
     for label, value in (
         ("well-depth", config.vdw_well_depth_prior_sigma_log),
         ("radius", config.vdw_radius_prior_sigma_log),
+        ("damping", config.vdw_damping_prior_sigma_log),
     ):
         if not math.isfinite(value) or value <= 0.0:
             raise ValueError(f"ZAFF non-bonded {label} prior sigma must be positive")
@@ -4540,17 +4549,18 @@ def _validate_config(config: ZaffBuildConfig) -> None:
     for label, value in (
         ("preoptimized radius", config.preoptimized_vdw_radius_scale),
         ("preoptimized well depth", config.preoptimized_vdw_well_depth_scale),
+        ("preoptimized damping", config.preoptimized_vdw_damping_scale),
     ):
         if value is not None and (not math.isfinite(value) or value <= 0.0):
             raise ValueError(f"ZAFF {label} scale must be finite and positive")
-    if config.vdw_model != "exppe_from_uff":
-        raise ValueError("ZAFF vdW is frozen to the all-pair undamped Exp-PE model")
-    if config.preoptimized_vdw_damping_scale is not None:
-        raise ValueError("ZAFF Exp-PE has no damping parameter to preoptimize")
-    if config.vdw_damping_scale != 0.80 or config.vdw_damping_exponent != 24:
-        raise ValueError("ZAFF Exp-PE has no damping parameters")
-    if config.topology_scaling != "continuous_erf_paths":
-        raise ValueError("ZAFF Exp-PE requires its certified continuous topology weights")
+    if config.vdw_model != "damped_exppe_from_uff":
+        raise ValueError("ZAFF vdW is frozen to the all-pair rationally damped Exp-PE model")
+    if config.topology_scaling != "collective_all_pairs":
+        raise ValueError("ZAFF forbids topological non-bonded exclusions and scalings")
+    if not math.isfinite(config.vdw_damping_scale) or config.vdw_damping_scale <= 0.0:
+        raise ValueError("ZAFF vdW damping scale must be finite and positive")
+    if int(config.vdw_damping_exponent) < 4 or int(config.vdw_damping_exponent) % 2:
+        raise ValueError("ZAFF vdW damping exponent must be even and at least four")
     if config.electrostatic_model != "gaussian_erf_all_pairs":
         raise ValueError("ZAFF electrostatics is frozen to all-pair Gaussian charge penetration")
     if (

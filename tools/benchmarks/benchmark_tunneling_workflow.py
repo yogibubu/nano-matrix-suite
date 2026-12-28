@@ -18,7 +18,7 @@ import time
 
 
 ROOT = Path(__file__).resolve().parents[2]
-THF = Path("/example/local-workspace/Desktop/meyer-caminati-tunneling/puckering_dvr/examples/xyz/thf_optimized.xyz")
+THF = Path("/Users/vincenzobarone/Desktop/meyer-caminati-tunneling/puckering_dvr/examples/xyz/thf_optimized.xyz")
 H2O2 = ROOT / "data/lcb26/l1_geometries/records/00123_h2o2_31c77df9a1.xyz"
 
 

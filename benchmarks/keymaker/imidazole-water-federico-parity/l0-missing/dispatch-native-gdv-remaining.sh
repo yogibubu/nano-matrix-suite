@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-root=/example/compute-workspace/matrix-keymaker-l0-20260728/native-gdv-jobs
-scratch_root=/example/compute-workspace/matrix-native-gdv
-gdv=/example/compute-workspace/matrix-keymaker-l0-20260728/scripts/matrix-gdv
+root=/home/enzo/matrix-keymaker-l0-20260728/native-gdv-jobs
+scratch_root=/local/scratch/home/enzo/matrix-native-gdv
+gdv=/home/enzo/matrix-keymaker-l0-20260728/scripts/matrix-gdv
 maximum_running=4
 
 running_jobs() {

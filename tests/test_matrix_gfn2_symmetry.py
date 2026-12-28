@@ -123,11 +123,16 @@ def test_d_shell_representation_is_certified_for_tetrahedral_iron() -> None:
         )
     )
     contract = freeze_matrix_gfn2_symmetry(atoms, coordinates)
-    plain = GFN2Calculator(atoms, density_solver="diagonalization").evaluate(coordinates)
+    # The numerical comparison resolves below the unchanged force bound.
+    controls = dict(density_solver="diagonalization",
+                    scf_energy_tolerance_hartree=1.0e-12,
+                    scf_mixer_tolerance=1.0e-12,
+                    maximum_scf_iterations=500)
+    plain = GFN2Calculator(atoms, **controls).evaluate(coordinates)
     blocked = GFN2Calculator(
         atoms,
-        density_solver="diagonalization",
         symmetry_contract=contract,
+        **controls,
     ).evaluate(coordinates)
 
     assert contract.point_group == "TD"

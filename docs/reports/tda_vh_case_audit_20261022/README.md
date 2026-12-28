@@ -133,10 +133,10 @@ somma spettrale completa per una riproduzione esplicita dei due percorsi.
 - `oracle_provenance.json`, log e `manifest.json`: provenienza e hash.
 
 Calcolo isolato su Oracle:
-`/example/compute-workspace/MATRIX-runs/tda-vh-vacuum-water-20261022-v1`.
-Interprete `/example/compute-workspace/.venvs/matrix/bin/python`, OMP/OPENBLAS a un thread;
+`/home/enzo/MATRIX-runs/tda-vh-vacuum-water-20261022-v1`.
+Interprete `/home/enzo/.venvs/matrix/bin/python`, OMP/OPENBLAS a un thread;
 TRINITY/SATI letto da
-`/example/compute-workspace/Documents/git/software/nano-MATRIX-lock-rovib-v01` tramite
+`/home/enzo/Documents/git/software/nano-MATRIX-lock-rovib-v01` tramite
 `SATI_SOURCE`.
 
 Riproduzione: `prepare.py --case pyrazine --environment vacuum --response iterative`,

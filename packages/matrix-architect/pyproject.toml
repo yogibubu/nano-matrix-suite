@@ -4,37 +4,38 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "matrix-architect"
-version = "0.1.0rc9"
+version = "0.1.0rc10"
 description = "Construction, fitting, validation, and serialization of native GFN-FF and ZAFF force fields"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
   "autograd>=1.8,<2",
-  "matrix-apoc==0.1.0rc9",
-  "matrix-core==0.1.0rc9",
-  "matrix-chem==0.1.0rc9",
-  "matrix-epoc==0.1.0rc9",
-  "matrix-gaussian==0.1.0rc9",
-  "matrix-gf==0.1.0rc9",
-  "matrix-link==0.1.0rc9",
-  "matrix-numerics==0.1.0rc9",
-  "matrix-oracle==0.1.0rc9",
-  "matrix-qm==0.1.0rc9",
-  "matrix-smith==0.1.0rc9",
-  "matrix-zaff==0.1.0rc9",
+  "matrix-apoc==0.1.0rc10",
+  "matrix-core==0.1.0rc10",
+  "matrix-chem==0.1.0rc10",
+  "matrix-epoc==0.1.0rc10",
+  "matrix-gaussian==0.1.0rc10",
+  "matrix-gf==0.1.0rc10",
+  "matrix-link==0.1.0rc10",
+  "matrix-numerics==0.1.0rc10",
+  "matrix-oracle==0.1.0rc10",
+  "matrix-qm==0.1.0rc10",
+  "matrix-smith==0.1.0rc10",
+  "matrix-zaff==0.1.0rc10",
   "numba>=0.62,<0.63",
   "numpy>=1.24,<2.4",
   "scipy>=1.11",
 ]
 
 [project.optional-dependencies]
-single-hole-reference = ["matrix-pyscf[runtime]==0.1.0rc9"]
+single-hole-reference = ["matrix-pyscf[runtime]==0.1.0rc10"]
 neural-residual = ["torch>=2.1"]
-gfn2-residual = ["matrix-gfn2==0.1.0rc9", "matrix-rovib==0.1.0rc9"]
-rovibrational-refit = ["matrix-trinity==0.1.0rc9", "matrix-rovib==0.1.0rc9"]
+gfn2-residual = ["matrix-gfn2==0.1.0rc10", "matrix-rovib==0.1.0rc10"]
+rovibrational-refit = ["matrix-trinity==0.1.0rc10", "matrix-rovib==0.1.0rc10"]
 fmm = ["fmm3dpy>=2.1.0"]
-mifune = ["matrix-mifune==0.1.0rc9"]
-dvr = ["matrix-dvr==0.1.0rc9"]
+mifune = ["matrix-mifune==0.1.0rc10"]
+dvr = ["matrix-dvr==0.1.0rc10"]
+capture = ["matrix-engines==0.1.0rc10", "matrix-kinetics==0.1.0rc10"]
 
 [project.scripts]
 architect = "matrix_architect.cli:main"

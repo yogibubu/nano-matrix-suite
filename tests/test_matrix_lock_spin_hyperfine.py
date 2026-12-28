@@ -32,7 +32,7 @@ from matrix_rovib import (
     write_lam_rotation_surface,
 )
 from matrix_rovib.spin_hyperfine import _quadrupole_scalar_factor
-from matrix_rovib.vendor.wmsrot_engine import exact_hfs_scalar_coupling_factor
+from matrix_rovib.vendor.wmsrot_engine import exact_hfs_scalar_coupling_factor, W3J
 from tools.validation.validate_lock_ho2 import validate_ho2
 
 
@@ -104,7 +104,12 @@ def test_native_one_nucleus_quadrupole_recoupling_matches_reference_engine(
         1,
     )
 
-    assert native == pytest.approx(reference, abs=5.0e-15)
+    # The reference recouples a unit-reduced nuclear tensor. The current
+    # owner reports spectroscopic Cartesian chi, fixed independently by the
+    # stretched-state expectation chi/4. Use the reference Wigner evaluator
+    # to convert units before comparing the recoupling coefficients.
+    normalization = 1.0 / (6.0 * W3J(two_I, 4, two_I, -two_I, 0, two_I))
+    assert native == pytest.approx(reference * normalization, abs=5.0e-15)
 
 
 @pytest.mark.parametrize("active_index", (0, 1))
@@ -133,7 +138,9 @@ def test_native_two_nucleus_recoupling_matches_reference_engine(active_index):
         active_index + 1,
     )
 
-    assert native == pytest.approx(reference, abs=5.0e-15)
+    two_I = spins[active_index]
+    normalization = 1.0 / (6.0 * W3J(two_I, 4, two_I, -two_I, 0, two_I))
+    assert native == pytest.approx(reference * normalization, abs=5.0e-15)
 
 
 def test_zero_spin_model_reproduces_native_rotor_blocks():
@@ -588,3 +595,16 @@ def test_matrix_lock_spin_hyperfine_cli_writes_qualified_levels(tmp_path, capsys
         for line in payload["transitions"]
     )
     assert "Wrote LOCK spin/hyperfine levels" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize('two_F,shift',[(0,-.5),(2,.25),(4,-.05)])
+def test_axial_n1_i1_quadrupole_has_absolute_spectroscopic_scale(two_F,shift):
+    # Closed first-order diatomic result for chi_aa=1 MHz, N=I=1,
+    # C=F(F+1)-I(I+1)-N(N+1):
+    # E_Q=-[3 C(C+1)/4-I(I+1)N(N+1)]/[2 I(2I-1)(2N-1)(2N+3)].
+    rotor=NativeRotorParameters(A_MHz=1e6,B_MHz=1000.,C_MHz=1000.)
+    model=SpinHyperfineModel(nuclei=(NuclearSpin('N',2,
+        quadrupole_tensor_MHz=(1.,-.5,-.5,0.,0.,0.)),))
+    result=solve_spin_hyperfine_rotor(rotor,model,n_values=(1,),diagonalizer_backend='numpy')
+    block=next(b for b in result.blocks if b.two_F==two_F)
+    assert block.energies_MHz[0]-2000.==pytest.approx(shift,abs=1e-8)

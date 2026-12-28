@@ -53,17 +53,34 @@ def run_validation(root: Path, expected_path: Path) -> dict[str, object]:
     prepared = workflow.update("launch", {})
     request_path = Path(prepared["request_path"])
     variable = "MATRIX_KEYMAKER_SENTINEL_ENGINE"
+    config_variable = "MATRIX_KEYMAKER_ENGINE_CONFIG"
     previous_engine = os.environ.get(variable)
-    os.environ[variable] = (
-        "matrix_gui.owner_engines.validation_engine:build_engine"
-    )
+    previous_config = os.environ.get(config_variable)
+    factory = "matrix_gui.owner_engines.validation_engine:build_engine"
+    reference_field = expected.get("field_reference")
+    if reference_field is None:
+        os.environ[variable] = factory
+    else:
+        from matrix_gui.owner_engines.owner_bridge import ENGINE_CONFIG_SCHEMA
+        field_path = (expected_path.parent / reference_field).resolve(strict=True)
+        config_path = root / "fixed-model-engine.json"
+        config_path.write_text(json.dumps(dict(schema=ENGINE_CONFIG_SCHEMA,
+            engines={"SENTINEL":dict(factory=factory,settings={"reference_field":str(field_path)})})))
+        os.environ.pop(variable, None)
+        os.environ[config_variable] = str(config_path)
+        # The fixed-model corpus exercises the configured ZAFF owner, not
+        # the automatic external-xTB route selected for an unconfigured request.
+        request = json.loads(request_path.read_text())
+        request.setdefault("evaluation", {})["level"] = "ZAFF"
+        request_path.write_text(json.dumps(request, indent=2, sort_keys=True) + "\n")
     try:
         archive = run_sentinel_bridge(request_path)
     finally:
-        if previous_engine is None:
-            os.environ.pop(variable, None)
-        else:
-            os.environ[variable] = previous_engine
+        for name, previous in ((variable, previous_engine),(config_variable, previous_config)):
+            if previous is None:
+                os.environ.pop(name, None)
+            else:
+                os.environ[name] = previous
     with np.load(archive, allow_pickle=False) as produced:
         engine_factory = str(produced["engine_factory"].item())
         feasible_count = int(

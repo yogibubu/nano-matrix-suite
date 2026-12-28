@@ -1,0 +1,59 @@
+{
+  "schema": "matrix.keymaker.protocol_manifest.v1",
+  "protocol_id": "sati-coupled-thermal-vibronic.v8",
+  "manifest_version": "8.0.0",
+  "status": "approved",
+  "owner_operation": "trinity",
+  "entrypoint": "KEYMAKER",
+  "title": "Exact FC/HT source completion of state-displaced thermal VG",
+  "summary": "Retain the complete optical source as explicit residual basis vectors; project the unchanged Hamiltonian with exact Gaussian moments and complete exterior source polynomials.",
+  "calculation_protocol": "spectroscopy.variational.v1",
+  "aliases": [],
+  "dependencies": [
+    "sati-coupled-thermal-vibronic.v7"
+  ],
+  "routes": [],
+  "inputs": [
+    {
+      "name": "configuration",
+      "schema": "matrix.trinity.coupled_thermal_request.v8",
+      "required": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "result",
+      "schema": "matrix.trinity.coupled_thermal_result.v8",
+      "required": true
+    }
+  ],
+  "gates": [
+    "Qualified common ESALC-I reference, electronic phases and single-counted diabatic AH/VH FC/HT/DVR fields",
+    "Retain the complete initial mixed coordinate and momentum operators on both physical and auxiliary spaces",
+    "Prepare Gibbs purification with H0_phys-Href_aux, propagate with Hfinal_phys-H0_aux",
+    "Keep all auxiliary DVR sectors coherent; do not use a factorized initial-state trace",
+    "Converge imaginary-time action, spectral quadrature, full coefficient basis, Gibbs normalization and external DVR basis/domain separately",
+    "No new electronic acquisition, automatic resource increase or deletion of imaginary curvatures",
+    "Require explicit final_curvature_policy: require_positive or retain_in_local_response",
+    "Retaining signed final curvatures does not change frequencies, couplings, kinetic metrics, initial Gibbs preparation or numerical tolerances",
+    "Require positive initial SAM frequencies, positive final kinetic metric and Hermitian operators in both policies",
+    "Qualify the finite-basis local absorption response; do not infer a globally bound excited-state potential or an excited-state Gibbs distribution",
+    "VG requires S0 SAM curvature and metric before the retained-state response subtraction; its diagonal forces and optical fields are those at S0.",
+    "The standard vertical_gradient_dvr_partition producer retains the common gauge and complete mixed fields; the qualified DVR replaces its promoted potential once.",
+    "Keep the fully harmonic VG control distinct from the VG-plus-DVR control.",
+    "An all-harmonic VG request has no promoted coordinate; its 1x1 algebraic factor carries no hidden DVR levels or mixed interactions.",
+    "Accept only the all-harmonic VG pilot until the DVR extension is independently qualified.",
+    "Use fixed force-balance centres -(g_s-g_0)/omega_0 and the unchanged positive S0 frequencies.",
+    "Translate physical thermofield coordinates while leaving their auxiliary physical coordinates unchanged; transform all Hamiltonian and FC/HT sources together.",
+    "Retain the complete Gaussian overlaps and the exterior m+1 coordinate intermediates; never orthogonalize or renormalize projected interblock overlaps.",
+    "Require profile, Gibbs normalization and optical source closure at the existing declared tolerances; stop once those basis checks pass.",
+    "Retain FC/HT optical residual vectors explicitly, without source renormalization. Remove only machine-level linear dependencies and report their strength. Project H times each source before restricting polynomial words."
+  ],
+  "implementation": {
+    "owner_api": "matrix_trinity.correlated_thermal_workflow",
+    "action": "run_correlated_thermal_workflow"
+  },
+  "coordinate_policy": "SMITH ESALC-I and LINK retain the approved finite DVR path. All AH/VH fields, signed couplings and optical operators must be transported to one identified nuclear/electronic reference before spectral assembly.",
+  "backend_policy": "SATI consumes completed qualified Gaussian fields and analytic DVR operators on the authorized compute host. New electronic data follow separate approved acquisition protocols.",
+  "change_policy": "new_version_and_explicit_approval"
+}

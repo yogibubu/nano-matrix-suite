@@ -1,47 +1,24 @@
 # Optional scientific data
 
-The public nano-MATRIX checkout contains the suite, its documentation, and
-the fixtures used by the portable checks. Large checkpoints, full
-quantum-chemistry outputs and working datasets are kept separately.
-Installation and ordinary use require only the checkout.
+The MATRIX source repository intentionally contains only code, documentation
+sources, small examples, and minimal test fixtures. Large formatted
+checkpoints, quantum-chemistry outputs, generated benchmark results, paper
+artifacts, and working datasets are distributed separately:
 
-The private historical asset `MATRIX-scientific-data-2026-07-23.tar.zst`
-has SHA-256 `8f0e5c95a3adf8cd02f0cc8d4c3c9b5d19d728c2c701bcd030ce0fd84656d146`.
-If you already have access to the private archive, download or restore it
-separately. Verify the digest before extracting its contents.
+- release: [MATRIX scientific data (2026-07-23)](https://github.com/yogibubu/MATRIX/releases/tag/scientific-data-2026-07-23)
+- asset: `MATRIX-scientific-data-2026-07-23.tar.zst`
+- SHA-256: `8f0e5c95a3adf8cd02f0cc8d4c3c9b5d19d728c2c701bcd030ce0fd84656d146`
 
-```sh
-shasum -a 256 MATRIX-scientific-data-2026-07-23.tar.zst
+The archive is not needed to install or use MATRIX. To run the optional
+full-corpus regression tests, download it and overlay it on the repository
+root:
+
+```bash
+gh release download scientific-data-2026-07-23 \
+  --repo yogibubu/MATRIX \
+  --pattern 'MATRIX-scientific-data-2026-07-23.tar.zst'
+zstd -dc MATRIX-scientific-data-2026-07-23.tar.zst | tar -xf -
 ```
 
-Compare the printed digest with the recorded value before using the archive.
-
-## Data kept outside the publication checkout
-
-The [archive manifest](audit/reference/publication-archive-manifest.json)
-records repository paths, sizes and SHA-256 values for scientific archives,
-optional parameters and reference files excluded from this checkout. The
-[LOCK replay manifest](science/perturbative_hw_h31_20261121/archived_replay_inputs.json)
-retains the checksums of the previously archived replay inputs. Verify the
-size and SHA-256 of each restored file before using it. These manifests record
-provenance and do not imply that the files have been uploaded.
-
-For optional Clary tunneling benchmarks, the [PES source manifest](../benchmarks/clary_tunneling/public_pes/manifest.json)
-records upstream sources and checksums. Obtain the PES files from their
-listed sources and follow the applicable distribution terms.
-
-## Compute hosts and historical evidence
-
-Keep deployment settings outside Git. Set `MATRIX_ORACLE_COMPUTE_HOST`
-to the verified Oracle FQDN. Set `MATRIX_MAC_STUDIO_COMPUTE_HOST` to the
-verified Mac Studio FQDN when producing or validating TRINITY evidence.
-The launch checks also verify Mac Studio hardware and ComputerName.
-
-The [initial host redaction manifest](audit/reference/host-redaction-manifest.json)
-records the first publication pass. The [publication path redaction manifest](audit/reference/publication-path-redaction-manifest.json)
-records the original and current SHA-256 values for 467 additional file
-revisions. For files in both manifests, use the newer manifest to verify the
-publication copy. Historical reports retain their original input hashes.
-Use the private originals for hash-bound qualifications or checkpoint resume.
-Paths under `/example/local-workspace` and `/example/compute-workspace` stand
-for local installation or historical run locations.
+The extracted data paths are ignored by Git. Normal `git clone`, `git pull`,
+package installation, and lightweight tests never download the archive.

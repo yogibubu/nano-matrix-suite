@@ -95,7 +95,7 @@ def add_commands(sub, *, root: Path) -> None:
         help="Frozen ORACLE/ESALC xyzin used to build the selected B/G block.",
     )
     tunneling_run.add_argument(
-        "--esalc-coordinate",
+        "--esalc-coordinate", "--sonic-coordinate",
         dest="esalc_coordinate",
         action="append",
         default=[],
@@ -110,12 +110,12 @@ def add_commands(sub, *, root: Path) -> None:
     tunneling_json.add_argument("request", type=Path)
     tunneling_json.add_argument("--timeout", type=float)
     tunneling_scan = tunneling_sub.add_parser(
-        "esalc-scan",
+        "esalc-scan", aliases=["sonic-scan"],
         help="Acquire a 1D/2D ORACLE/ESALC scan with MATRIX-GFN2",
     )
     tunneling_scan.add_argument("--oracle-xyzin", type=Path, required=True)
     tunneling_scan.add_argument(
-        "--esalc-coordinate",
+        "--esalc-coordinate", "--sonic-coordinate",
         dest="esalc_coordinate",
         action="append",
         required=True,
@@ -253,7 +253,7 @@ def add_commands(sub, *, root: Path) -> None:
     rovib_external.add_argument("xyzin", type=Path)
     rovib_external.add_argument("payload", type=Path)
     lock_rotor_input = rovib_sub.add_parser(
-        "rotor-input",
+        "rotor-input", aliases=["wmsrot-input"],
         help="Export a LOCK rotor input in the supported compatibility text format",
     )
     lock_rotor_input.add_argument("xyzin", type=Path)
@@ -263,7 +263,7 @@ def add_commands(sub, *, root: Path) -> None:
     lock_rotor_input.add_argument("--auto-estimate-j-range", action="store_true")
     lock_rotor_input.add_argument("--reduction", choices=("A", "S"))
     lock_rotor_spectrum = rovib_sub.add_parser(
-        "rotor-spectrum",
+        "rotor-spectrum", aliases=["wmsrot-run"],
         help="Run the native LOCK rotational-spectrum backend",
     )
     lock_rotor_spectrum.add_argument("xyzin", type=Path)

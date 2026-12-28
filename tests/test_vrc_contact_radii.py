@@ -72,3 +72,48 @@ def test_process_and_thread_surface_selection_give_identical_flux():
     np.testing.assert_array_equal(serial.crp,parallel.crp)
     np.testing.assert_array_equal(serial.replicate_crp,parallel.replicate_crp)
     assert serial.provenance['selected_surface_indices']==parallel.provenance['selected_surface_indices']
+
+
+def test_refined_pivots_join_radius_family_without_losing_flux_or_channel_mapping():
+    from matrix_kinetics.qualified_capture import _append_refined_surfaces
+    from matrix_kinetics.vrc_domains import ContactDomainPartition
+    from matrix_kinetics.vrc_resolved import variational_resolved_flux
+    from matrix_kinetics.vrc_tst import CanonicalVRC, RigidFragment
+    atom = RigidFragment([[0.,0.,0.]],[12.])
+    rotor = RigidFragment([[-.5,0.,0.],[.5,0.,0.]],[12.,12.])
+    owner = ContactDomainPartition(('contact',),('capture',))
+    engine = CanonicalVRC(atom,rotor,lambda x:np.zeros(len(x)),
+        potential_id='combined-radius-pivot-test',rotationally_invariant=True,domain_partition=owner)
+    baseline = (PivotFacet((0.,0.,0.),(0.,0.,0.),3.),)
+    radial = (baseline,(PivotFacet((0.,0.,0.),(0.,0.,0.),4.),))
+    pivot = (PivotFacet((0.,0.,0.),(.2,0.,0.),1.5),)
+    refined_owner = ContactDomainPartition(('contact:0',),('capture',))
+    metadata = (None,(refined_owner,(0,)))
+    combined, mapped, proposals = _append_refined_surfaces(radial,(baseline,pivot),
+        metadata,({'temperature_K':300.},),1)
+    assert combined[:len(radial)] == radial and mapped[-1] == metadata[-1]
+    assert len(proposals) == 1
+    kw = dict(reference='separated',seed=17,power=4,replicates=2,shell_order=2,
+        retain_contact_contributions=True)
+    energy = np.linspace(0.,100.,9);j = np.arange(12)
+    old = variational_resolved_flux(engine,radial,energy,j,**kw)
+    new = variational_resolved_flux(engine,combined,energy,j,surface_metadata=mapped,**kw)
+    selected = np.array(new.provenance['selected_surface_indices'])
+    assert np.any(selected == len(radial)), 'refined geometry must participate in the E,J minimum'
+    retained = selected < len(radial)
+    np.testing.assert_array_equal(new.replicate_crp[:,retained],old.replicate_crp[:,retained])
+    np.testing.assert_allclose(new.replicate_contact_crp.sum(1),new.replicate_crp,rtol=1e-14,atol=0.)
+    # A proposal already in the radius family must not be added or relabeled.
+    duplicate, _, evidence = _append_refined_surfaces(radial,(baseline,radial[1]),metadata,
+        ({'temperature_K':300.},),1)
+    assert duplicate == radial and not evidence
+
+
+def test_combined_surface_family_rejects_misaligned_baselines_and_metadata():
+    from matrix_kinetics.qualified_capture import _append_refined_surfaces
+    base = (PivotFacet((0.,0.,0.),(0.,0.,0.),3.),)
+    other = (PivotFacet((0.,0.,0.),(0.,0.,0.),4.),)
+    with pytest.raises(ValueError,match='same baseline'):
+        _append_refined_surfaces((base,),(other,),None,(),1)
+    with pytest.raises(ValueError,match='aligned'):
+        _append_refined_surfaces((base,),(base,other),(None,),({},),1)

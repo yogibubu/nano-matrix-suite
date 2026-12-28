@@ -193,6 +193,12 @@ def _cached_coordinate_model(
     return cached
 
 
+def _irc_requested(args: argparse.Namespace) -> bool:
+    return not args.skip_irc and bool(
+        args.verify_irc or args.irc_target_geometry or args.irc_continuation_report
+    )
+
+
 def _irc_target_geometries(args) -> tuple[np.ndarray, ...]:
     from matrix_chem import read_xyz
 
@@ -759,8 +765,8 @@ def dispatch(args: argparse.Namespace, parser: argparse.ArgumentParser, root: Pa
     if args.command == "link" and args.link_command == "optimize-input":
         from matrix_link import run_optimization_input
 
-        options = {"apply_bdpcs3": True} if args.bdpcs3 else {}
-        result = run_optimization_input(args.input, run_dir=args.run_dir, **options)
+        kwargs = {"apply_bdpcs3": True} if args.bdpcs3 else {}
+        result = run_optimization_input(args.input, run_dir=args.run_dir, **kwargs)
         print(f"status: {result.status}")
         print(f"iterations: {len(result.iterations)}")
         print(f"final energy hartree: {result.final_energy_hartree:.12f}")
@@ -1181,6 +1187,7 @@ def dispatch(args: argparse.Namespace, parser: argparse.ArgumentParser, root: Pa
                 or not prefer_analytic_gradient
                 else "one_sided_only"
             )
+        signed_steps = tuple(getattr(args, "fd_calibrated_signed_step", ()))
         settings = OptimizerSettings(
             convergence_profile=convergence_profile,
             fd_stencil_policy=fd_stencil_policy,
@@ -1192,15 +1199,8 @@ def dispatch(args: argparse.Namespace, parser: argparse.ArgumentParser, root: Pa
                 or args.minimum_recovery
                 or args.transition_state_branching
             ),
-            require_exact_final_hessian=bool(
-                (
-                    args.compute_final_hessian
-                    or args.minimum_recovery
-                    or args.transition_state_branching
-                )
-                and not args.allow_approximate_final_hessian
-            ),
-            verify_irc=not args.skip_irc,
+            require_exact_final_hessian=False if args.allow_approximate_final_hessian else None,
+            verify_irc=_irc_requested(args),
             irc_step_size=args.irc_step_size,
             irc_max_steps=args.irc_max_steps,
             irc_gradient_tolerance=args.irc_gradient_tolerance,
@@ -1235,6 +1235,9 @@ def dispatch(args: argparse.Namespace, parser: argparse.ArgumentParser, root: Pa
                 else args.rms_displacement_tolerance
             ),
             fd_step=args.fd_step,
+            fd_calibrated_steps_bohr=tuple(getattr(args, "fd_calibrated_step", ())) + signed_steps,
+            fd_calibrated_signed_coordinates=tuple(label for label, _length in signed_steps),
+            fd_forward_error_budget_hartree=getattr(args, "fd_forward_error_budget", None),
             fd_totally_symmetric_only=bool(args.symmetry_reduction),
             fd_hard_characteristic_scale=args.fd_hard_characteristic_scale,
             fd_soft_characteristic_scale=args.fd_soft_characteristic_scale,
@@ -1267,6 +1270,8 @@ def dispatch(args: argparse.Namespace, parser: argparse.ArgumentParser, root: Pa
             initial_hessian_pair_tolerance=getattr(args, "initial_hessian_pair_tolerance", None),
             hessian_update=args.hessian_update,
             step_model=args.step_model.replace("-", "_"),
+            profile_trust_solver=getattr(args, "profile_trust_solver", "off"),
+            standard_trust_solver=getattr(args, "standard_trust_solver", "rfo"),
             lbfgs_history=args.lbfgs_history,
             lbfgs_min_active_coordinates=args.lbfgs_min_active_coordinates,
             lbfgs_dense_memory_limit_mb=args.lbfgs_dense_memory_limit_mb,
@@ -1825,6 +1830,17 @@ def dispatch(args: argparse.Namespace, parser: argparse.ArgumentParser, root: Pa
             )
             result = hybrid_result.second
         else:
+            profile_backend = None
+            profile_choice = getattr(args, "profile_trust_backend", None)
+            if profile_choice is not None:
+                profile_backend = QMScanBackend(
+                    "pyscf" if profile_choice == "hf-sto-3g" else "matrix_gfn2",
+                    method="HF" if profile_choice == "hf-sto-3g" else "",
+                    basis="STO-3G" if profile_choice == "hf-sto-3g" else "",
+                    charge=args.charge,
+                    multiplicity=args.multiplicity,
+                    gradient_mode="analytic",
+                )
             result = optimize_geometry(
                 optimization_xyzin,
                 run_dir=args.run_dir,
@@ -1832,6 +1848,7 @@ def dispatch(args: argparse.Namespace, parser: argparse.ArgumentParser, root: Pa
                 engine_command=args.engine_command,
                 backend=backend,
                 settings=settings,
+                profile_trust_backend=profile_backend,
                 timeout=args.timeout,
                 initial_hessian=initial_hessian,
                 initial_cartesian_gradient_hartree_per_bohr=initial_cartesian_gradient,
@@ -1966,6 +1983,10 @@ def dispatch(args: argparse.Namespace, parser: argparse.ArgumentParser, root: Pa
         print(f"optimization_steps: {len(result.iterations)}")
         print(f"gaussian_equivalent_steps: {len(result.iterations)}")
         print(f"qm_evaluations: {result.qm_evaluations}")
+        if result.profile_trust is not None:
+            print(f"profile_backend: {result.profile_trust['backend']}")
+            print(f"profile_qm_evaluations: {result.profile_trust['qm_evaluations']}")
+            print(f"profile_wall_seconds: {result.profile_trust['wall_seconds']:.6f}")
         print(f"energy_evaluations: {result.energy_evaluations}")
         print(f"gradient_evaluations: {result.gradient_evaluations}")
         print(f"hessian_evaluations: {result.hessian_evaluations}")
@@ -2065,10 +2086,8 @@ def dispatch(args: argparse.Namespace, parser: argparse.ArgumentParser, root: Pa
             transition_mode=args.transition_mode - 1,
             transition_mode_overlap_threshold=args.transition_mode_overlap_threshold,
             compute_final_hessian=bool(args.compute_final_hessian),
-            require_exact_final_hessian=bool(
-                args.compute_final_hessian and not args.allow_approximate_final_hessian
-            ),
-            verify_irc=not args.skip_irc,
+            require_exact_final_hessian=False if args.allow_approximate_final_hessian else None,
+            verify_irc=_irc_requested(args),
             irc_step_size=args.irc_step_size,
             irc_max_steps=args.irc_max_steps,
             irc_gradient_tolerance=args.irc_gradient_tolerance,

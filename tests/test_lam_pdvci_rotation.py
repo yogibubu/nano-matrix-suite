@@ -63,6 +63,7 @@ def test_symmetric_pair_contraction_matches_explicit_rotational_sum():
 def test_factorized_transition_orders_match_rectangular_dense_operator(monkeypatch):
     from matrix_rovib.lam_pdvci_rotation import lam_pdvci_transition_orders
     from matrix_rovib.native_rotor import dipole_transition_matrix
+    from matrix_rovib.herman_wallis import body_fixed_direction_cosines
     rng=np.random.default_rng(9)
     mu=rng.normal(size=(3,2,3))+1j*rng.normal(size=(3,2,3))
     def endpoint(J,n,k):
@@ -71,6 +72,7 @@ def test_factorized_transition_orders_match_rectangular_dense_operator(monkeypat
                                       1j*rng.normal(size=(n*(2*J+1),k)))*.03**p for p in range(3)))
     lo=endpoint(1,2,2);up=endpoint(2,3,3)
     dense=sum(np.kron(mu[i],dipole_transition_matrix(1,2,a)) for i,a in enumerate('abc'))
+    dense=sum(np.kron(mu[i],body_fixed_direction_cosines(1,2)[i]) for i in range(3))
     expected=_graded_transition_contraction((dense,np.zeros_like(dense),np.zeros_like(dense)),
         lo['wavefunction_orders'],up['wavefunction_orders'])
     def forbidden(*args,**kwargs):raise AssertionError('A full Kronecker transition was allocated')
@@ -80,3 +82,27 @@ def test_factorized_transition_orders_match_rectangular_dense_operator(monkeypat
     import pytest
     up['vibration_indices']=np.array([.5,1,2])
     with pytest.raises(ValueError):lam_pdvci_transition_orders(lo,up,mu)
+
+
+def test_factorized_source_action_matches_the_full_rotational_matrix():
+    from matrix_rovib.lam_pdvci_rotation import apply_lam_rotation_operator
+    from matrix_rovib.lam_rotation import _rotational_operators
+    rng=np.random.default_rng(22);h=rng.normal(size=(3,3));h=h+h.T
+    l=rng.normal(size=(3,3,3));q=rng.normal(size=(3,3,3,3));q=(q+q.swapaxes(0,1))/2
+    angular=_rotational_operators(2,'Ir');source=np.kron(h,np.eye(5)).astype(complex)
+    for a in range(3):
+        source+=np.kron(l[a],angular[a])
+        for b in range(3):source+=np.kron(q[a,b],.5*(angular[a]@angular[b]+angular[b]@angular[a]))
+    c=rng.normal(size=(15,2))+1j*rng.normal(size=(15,2))
+    np.testing.assert_allclose(apply_lam_rotation_operator(h,l,q,2,c),source@c,atol=1e-13)
+
+
+def test_passive_rotational_correction_enters_source_and_dressing():
+    from matrix_rovib.lam_pdvci_rotation import apply_lam_rotation_operator
+    h=np.diag([0.,400.]);l=np.zeros((3,2,2));q=np.zeros((3,3,2,2))
+    for a in range(3):q[a,a]=np.eye(2)*.2
+    extra=np.diag([.001,.002,.003])
+    r=dress_lam_rotation_block(h,l,q,[0,0],[0],1,target_vibrations_per_sector=1,rotational_correction_cm=extra)[0]
+    np.testing.assert_allclose(r['energies_cm'],[.401,.402,.403],atol=1e-12)
+    source=apply_lam_rotation_operator(h,l,q,1,np.eye(6),rotational_correction_cm=extra)
+    np.testing.assert_allclose(source,np.kron(h,np.eye(3))+np.kron(np.eye(2),.4*np.eye(3)+extra),atol=1e-12)

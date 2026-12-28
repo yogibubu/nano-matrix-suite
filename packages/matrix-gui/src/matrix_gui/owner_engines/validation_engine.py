@@ -61,13 +61,23 @@ class KeymakerValidationZaffEngine:
         self.elements = tuple(elements)
         self.reference = np.vstack(coordinates)
         self.body_slices = tuple(slices)
-        self.force_field = build_zaff_seed_force_field(
-            self.elements,
-            self.reference,
-            None,
-            charge_source="KEYMAKER validation transferable ZAFF seed",
-            bond_order_source="KEYMAKER validation topology",
-        )
+        reference_field = self.settings.get("reference_field")
+        if reference_field is not None:
+            import json
+            from pathlib import Path
+            from matrix_architect.model import ZaffForceField
+            self.force_field = ZaffForceField.from_dict(json.loads(Path(reference_field).read_text()))
+            if (self.force_field.atoms != self.elements or not np.array_equal(
+                    self.force_field.reference_coordinates_angstrom, self.reference)):
+                raise ValueError("validation replay requires the exact archived field geometry")
+        else:
+            self.force_field = build_zaff_seed_force_field(
+                self.elements,
+                self.reference,
+                None,
+                charge_source="KEYMAKER validation transferable ZAFF seed",
+                bond_order_source="KEYMAKER validation topology",
+            )
         self.wall = None
         if boundary.get("kind") != "none":
             wall = dict(boundary.get("wall", {}))

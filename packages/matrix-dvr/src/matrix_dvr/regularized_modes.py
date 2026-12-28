@@ -153,3 +153,13 @@ def regularized_mode_levels(frequency_cm,f3_cm,f4_cm,*,max_quanta,grid_points=24
                 linear_occupation_anchor_shift_cm=shift,grid_points=grid_points,
                 half_width=half_width,potential_model=info,
                 perturbative_absolute_ZPE_replaced=False)
+
+
+def __getattr__(name):
+    if name in {'handy_morse_derivative_potential', 'handy_gaussian_derivative_potential', 'RegularizedQuarticPotential'}:
+        from importlib import import_module
+        owner = import_module('matrix_gf.regularization')
+        value = getattr(owner, {'handy_gaussian_derivative_potential': 'handy_gaussian_derivative_potential', 'handy_morse_derivative_potential': 'handy_morse_derivative_potential', 'RegularizedQuarticPotential': 'RegularizedQuarticPotential'}[name])
+        globals()[name] = value
+        return value
+    raise AttributeError(name)

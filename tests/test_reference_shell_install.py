@@ -29,4 +29,4 @@ matrix-install-source
     arguments = result.stdout.splitlines()
     assert arguments[:3] == ["-m", "pip", "install"]
     assert ("--no-deps" in arguments) is (mode == "1")
-    assert any("nano-matrix-reference/packages/matrix-core" in item for item in arguments)
+    assert any(str(root / "packages/matrix-core") in item for item in arguments)

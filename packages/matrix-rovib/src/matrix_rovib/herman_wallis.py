@@ -82,13 +82,13 @@ WATSON_REFERENCES = (
 def body_fixed_direction_cosines(lower_J, upper_J, representation="Ir"):
     """Reduced E1 matrices in the gauge of LOCK's body angular matrices.
 
-    The raw rotor dipole routine uses the conjugate spherical-vector gauge.
-    Its conjugate is required when composing dipoles with J in HW. In a right
-    axis family these satisfy J_l[a] Phi[b]-Phi[b] J_u[a]=-i eps[a,b,c] Phi[c]
+    The native rotor dipoles already use the body-fixed angular gauge.
+    In a right axis family these satisfy
+    J_l[a] Phi[b]-Phi[b] J_u[a]=-i eps[a,b,c] Phi[c]
     (Watson 1992, Eq. 11). Left families reverse the handedness of both sets.
     No changes to the pure rigid-rotor intensity convention are made here.
     """
-    result = np.array([dipole_transition_matrix(lower_J, upper_J, a, representation).conj()
+    result = np.array([dipole_transition_matrix(lower_J, upper_J, a, representation)
                        for a in ("a", "b", "c")])
     result.setflags(write=False)
     return result

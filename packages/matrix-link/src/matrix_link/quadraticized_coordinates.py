@@ -20,8 +20,47 @@ MORSE = "morse"
 GAUSSIAN = "gaussian"
 PERIODIC = "periodic"
 LINEAR = "linear"
-_KINDS = frozenset({MORSE, GAUSSIAN, PERIODIC, LINEAR})
+COSINE = "cosine_power"
+PLANAR_COSINE = "planar_cosine_linear"
+_KINDS = frozenset({MORSE, GAUSSIAN, PERIODIC, LINEAR, COSINE, PLANAR_COSINE})
 _DOMAIN_MARGIN = 1.0 - 1.0e-10
+
+
+@dataclass(frozen=True)
+class CosinePowerPotential:
+    """An angular model in powers of cos(angle)-cos(reference).
+
+    The basis starts at z**2 for regular angles and z for planar dihedrals.
+    The reference energy and first angular derivative vanish in both cases.
+    """
+
+    reference_angle: float
+    coefficients: tuple[float, ...]
+
+    first_power: int = 2
+
+    def __post_init__(self) -> None:
+        if (not math.isfinite(self.reference_angle) or not self.coefficients
+                or not all(math.isfinite(x) for x in self.coefficients)):
+            raise ValueError("a finite cosine-power model is required")
+        if self.first_power == 1:
+            if (abs(math.sin(self.reference_angle)) > 1e-12
+                    or -math.cos(self.reference_angle) * self.coefficients[0] <= 0.0):
+                raise ValueError("linear cosine requires a planar reference and positive angular curvature")
+        elif self.first_power != 2 or self.coefficients[0] <= 0.0:
+            raise ValueError("a positive leading square is required for a regular cosine model")
+
+    def evaluate(self, angle: float) -> tuple[float, float, float]:
+        z = math.cos(angle) - math.cos(self.reference_angle)
+        dz = -math.sin(angle)
+        d2z = -math.cos(angle)
+        value = first = second = 0.0
+        for power, coefficient in enumerate(self.coefficients, self.first_power):
+            value += coefficient * z**power
+            first += power * coefficient * z**(power - 1)
+            if power >= 2:
+                second += power * (power - 1) * coefficient * z**(power - 2)
+        return value, first * dz, second * dz * dz + first * d2z
 
 
 @dataclass(frozen=True)
@@ -35,6 +74,7 @@ class QuadraticizedCoordinateMap:
     # public displacement scale for backwards compatibility; alpha is stored
     # explicitly so the map can be audited against the SH force constants.
     alphas: np.ndarray | None = None
+    reference_angles: np.ndarray | None = None
 
     def __post_init__(self) -> None:
         kinds = tuple(str(item).strip().lower() for item in self.kinds)
@@ -49,7 +89,7 @@ class QuadraticizedCoordinateMap:
             raise ValueError("quadraticized coordinate metadata has inconsistent dimensions")
         if any(kind not in _KINDS for kind in kinds):
             raise ValueError(
-                "quadraticized coordinate kind must be Morse, Gaussian, periodic or linear"
+                "quadraticized coordinate kind must be Morse, Gaussian, periodic, cosine_power or linear"
             )
         if np.any(~np.isfinite(scales)) or np.any(scales <= 0.0):
             raise ValueError("quadraticized coordinate scales must be finite and positive")
@@ -58,10 +98,23 @@ class QuadraticizedCoordinateMap:
         periodic = np.asarray([kind == PERIODIC for kind in kinds], dtype=bool)
         if np.any(~np.isfinite(periods[periodic])) or np.any(periods[periodic] <= 0.0):
             raise ValueError("periodic quadraticized coordinates require a positive period")
+        references = (np.full(len(kinds), np.nan) if self.reference_angles is None
+                      else np.asarray(self.reference_angles, dtype=float).reshape(-1))
+        if references.shape != scales.shape:
+            raise ValueError("one reference angle per quadraticized component is required")
+        angular = np.asarray([kind == COSINE for kind in kinds], dtype=bool)
+        if (np.any(~np.isfinite(references[angular]))
+                or np.any(np.abs(np.sin(references[angular])) < 1.0e-6)):
+            raise ValueError("cosine-power angular map loses rank at a zero sine; select a regular primitive block")
+        planar = np.asarray([kind == PLANAR_COSINE for kind in kinds], dtype=bool)
+        if (np.any(~np.isfinite(references[planar]))
+                or np.any(np.abs(np.sin(references[planar])) > 1e-12)):
+            raise ValueError("the planar cosine map requires a reference of zero or pi modulo 2*pi")
         object.__setattr__(self, "kinds", kinds)
         object.__setattr__(self, "scales", scales)
         object.__setattr__(self, "periods", periods)
         object.__setattr__(self, "alphas", alphas)
+        object.__setattr__(self, "reference_angles", references)
 
     @property
     def size(self) -> int:
@@ -87,6 +140,16 @@ class QuadraticizedCoordinateMap:
                 frequency = 2.0 * math.pi / period
                 local = (float(value) + 0.5 * period) % period - 0.5 * period
                 transformed[index] = 2.0 * math.sin(0.5 * frequency * local) / frequency
+            elif kind == PLANAR_COSINE:
+                self._check_planar_branch(float(value))
+                transformed[index] = 2.0 * math.sin(float(value) / 2.0)
+            elif kind == COSINE:
+                reference = float(self.reference_angles[index])
+                self._cosine_branch(reference, float(value))
+                # Stable centered cosine with unit reference derivative.
+                transformed[index] = (2.0 * math.sin(float(value) / 2.0)
+                                      * math.sin(reference + float(value) / 2.0)
+                                      / math.sin(reference))
             else:
                 transformed[index] = float(value)
         return transformed
@@ -107,6 +170,16 @@ class QuadraticizedCoordinateMap:
                 frequency = 2.0 * math.pi / float(self.periods[index])
                 limit = 2.0 / frequency * _DOMAIN_MARGIN
                 factor = min(factor, limit / abs(float(value)))
+            elif kind == PLANAR_COSINE and value != 0.0:
+                factor = min(factor, 2.0 * _DOMAIN_MARGIN / abs(float(value)))
+            elif kind == COSINE and value != 0.0:
+                reference = float(self.reference_angles[index])
+                branch = math.floor(reference / math.pi)
+                ends = [(math.cos(reference) - math.cos(k * math.pi)) / math.sin(reference)
+                        for k in (branch, branch + 1)]
+                lower, upper = sorted(ends)
+                bound = upper if value > 0.0 else lower
+                factor = min(factor, abs(bound / float(value)) * _DOMAIN_MARGIN)
         factor = float(np.clip(factor, 0.0, 1.0))
         values = factor * requested
         displacement = np.empty_like(values)
@@ -122,6 +195,18 @@ class QuadraticizedCoordinateMap:
                 frequency = 2.0 * math.pi / float(self.periods[index])
                 argument = float(np.clip(0.5 * frequency * float(value), -1.0, 1.0))
                 displacement[index] = 2.0 * math.asin(argument) / frequency
+            elif kind == PLANAR_COSINE:
+                displacement[index] = 2.0 * math.asin(float(value) / 2.0)
+            elif kind == COSINE:
+                reference = float(self.reference_angles[index])
+                cosine = math.cos(reference) - float(value) * math.sin(reference)
+                if not -1.0 < cosine < 1.0:
+                    raise ValueError("cosine-power inverse leaves its regular angular branch")
+                principal = math.acos(cosine)
+                branch = math.floor(reference / math.pi)
+                angle = ((branch + 1) * math.pi - principal if branch % 2
+                         else branch * math.pi + principal)
+                displacement[index] = angle - reference
             else:
                 displacement[index] = float(value)
         if not np.all(np.isfinite(displacement)):
@@ -142,9 +227,7 @@ class QuadraticizedCoordinateMap:
         transformed = 0.5 * (matrix + matrix.T)
         transformed = transformed.copy()
         diagonal = np.diag(transformed).copy()
-        for index, kind in enumerate(self.kinds):
-            if kind == MORSE:
-                diagonal[index] += covector[index] / self.scales[index]
+        diagonal += covector * self.inverse_second_at_origin()
         np.fill_diagonal(transformed, diagonal)
         return transformed
 
@@ -176,12 +259,39 @@ class QuadraticizedCoordinateMap:
                 local = (float(value) + 0.5 * period) % period - 0.5 * period
                 cosine = math.cos(0.5 * frequency * local)
                 inverse_derivative[index] = 1.0 / max(cosine, 1.0e-10)
+            elif kind == PLANAR_COSINE:
+                self._check_planar_branch(float(value))
+                inverse_derivative[index] = 1.0 / math.cos(float(value) / 2.0)
+            elif kind == COSINE:
+                reference = float(self.reference_angles[index])
+                self._cosine_branch(reference, float(value))
+                inverse_derivative[index] = math.sin(reference) / math.sin(reference + float(value))
             else:
                 inverse_derivative[index] = 1.0
         transformed = inverse_derivative * covector
         if not np.all(np.isfinite(transformed)):
             raise FloatingPointError("quadraticized historical covector is non-finite")
         return transformed
+
+    def inverse_second_at_origin(self) -> np.ndarray:
+        """Connection for the unit-Jacobian inverse; retain nonzero forces."""
+        return np.asarray([
+            1.0 / self.scales[i] if kind == MORSE else
+            -1.0 / math.tan(self.reference_angles[i]) if kind == COSINE else 0.0
+            for i, kind in enumerate(self.kinds)
+        ])
+
+    @staticmethod
+    def _check_planar_branch(displacement: float) -> None:
+        if abs(displacement) >= math.pi:
+            raise ValueError("planar cosine displacement leaves its signed local branch")
+
+    @staticmethod
+    def _cosine_branch(reference: float, displacement: float) -> None:
+        branch = math.floor(reference / math.pi)
+        angle = reference + displacement
+        if not branch * math.pi < angle < (branch + 1) * math.pi:
+            raise ValueError("cosine-power displacement crosses a rank-deficient angular turning point")
 
     def predicted_reduction(
         self,
@@ -211,6 +321,7 @@ class ProjectedQuadraticizedCoordinateMap:
 
     components: QuadraticizedCoordinateMap
     sonic_from_coordinates: np.ndarray
+    model_metadata: dict | None = None
 
     def __post_init__(self) -> None:
         transform = np.asarray(self.sonic_from_coordinates, dtype=float)
@@ -262,7 +373,11 @@ class ProjectedQuadraticizedCoordinateMap:
                     correction = np.linalg.solve(self._jacobian(active), residual)
                     for line_search in range(12):
                         candidate = active - (0.5**line_search) * correction
-                        if float(np.linalg.norm(self.forward(candidate) - target)) < error:
+                        try:
+                            candidate_error = float(np.linalg.norm(self.forward(candidate) - target))
+                        except (ValueError, FloatingPointError, OverflowError):
+                            continue
+                        if candidate_error < error:
                             active = candidate
                             break
                     else:
@@ -280,14 +395,7 @@ class ProjectedQuadraticizedCoordinateMap:
         if matrix.shape != (self.size, self.size) or not np.all(np.isfinite(matrix)):
             raise ValueError("projected Hessian has invalid dimension or values")
         component_covector = self._left_inverse.T @ covector
-        curvature = np.asarray(
-            [
-                component_covector[index] / self.components.scales[index]
-                if kind == MORSE else 0.0
-                for index, kind in enumerate(self.components.kinds)
-            ],
-            dtype=float,
-        )
+        curvature = component_covector * self.components.inverse_second_at_origin()
         transformed = matrix + self.sonic_from_coordinates.T @ (
             curvature[:, None] * self.sonic_from_coordinates
         )

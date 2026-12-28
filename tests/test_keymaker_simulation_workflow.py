@@ -1910,14 +1910,14 @@ def test_remote_staging_rewrites_every_molecular_dependency(tmp_path):
     staged = stage_remote_request(
         request,
         tmp_path / "stage",
-        "/example/local-workspace/MATRIX/keymaker-jobs/job-1",
+        "/Users/vincenzobarone/MATRIX/keymaker-jobs/job-1",
     )
 
     payload = json.loads(staged.read_text(encoding="utf-8"))
     molecule = payload["molecules"][0]
     assert payload["remote_staging"]["dependency_count"] == 4
     assert all(
-        value.startswith("/example/local-workspace/MATRIX/keymaker-jobs/job-1/inputs/species-001/")
+        value.startswith("/Users/vincenzobarone/MATRIX/keymaker-jobs/job-1/inputs/species-001/")
         for key, value in molecule.items()
         if key.endswith("_path")
     )

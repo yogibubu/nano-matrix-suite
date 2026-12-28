@@ -133,3 +133,10 @@ __all__ += ["DeterminantOrbitals", "DeltaSCFState", "determinant_overlap", "matc
 
 from .deltascf import SpinAdaptedSinglet, singlet_csf_overlap, follow_spin_adapted_singlet
 __all__ += ["SpinAdaptedSinglet", "singlet_csf_overlap", "follow_spin_adapted_singlet"]
+
+from .pmm import (ElectronicPMMReference, ElectronicPMMResult,
+                  evaluate_electronic_pmm, evaluate_pmm_ensemble,
+                  save_pmm_reference, load_pmm_reference, assign_pmm_roots)
+__all__ += ["ElectronicPMMReference", "ElectronicPMMResult",
+            "evaluate_electronic_pmm", "evaluate_pmm_ensemble",
+            "save_pmm_reference", "load_pmm_reference", "assign_pmm_roots"]

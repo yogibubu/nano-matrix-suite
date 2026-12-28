@@ -1,0 +1,36 @@
+Common ESALC-I / ZAFF coordinate convention, version 5
+User clarification, 24 November 2026.
+
+One independent curvilinear coordinate definition governs geometry
+optimization, electronic displacements, ZAFF and the nuclear Hamiltonian.
+Use the local symmetry-adapted combinations of ESALC-I for the molecular
+framework. Individual X-H bond distances and physical LAM coordinates are
+excluded both from initial local-SALC formation and later symmetrization.
+This includes torsions, inversions and explicitly declared ring/LAM variables.
+Equivalent X-H distances are still separate. Equivalent non-XH coordinates
+can form local combinations in groups of any size.
+
+Keep every quadratic potential and kinetic coupling. Local symmetry
+adaptation does not imply diagonalization of F or G. Complementary normal
+modes are optional; field acquisition does not depend on constructing them.
+An optional transformation preserves the individual local coordinates and
+transports all already acquired potential, kinetic and property terms.
+
+ZAFF uses the identical physical coordinate definitions and domains. Its
+one-coordinate profiles and mixed increments belong to that common set.
+Radial functions act on physical distances; torsional functions are periodic;
+framework SALCs use regular local functions or compositions of the geometric
+internal variables. An inverse-distance radial function is never applied to
+an antisymmetric SALC displacement that vanishes at equilibrium.
+
+The shared-gradient acquisition and operator reuse rules of v4 remain in
+force. Stretch diagonal anharmonicities remain analytic one-dimensional
+VPT2; diagonal LAMs use nonpolynomial DVR with primitive-space integrals and
+subsequent pruning. Periodic transverse-force refinement follows
+PERIODIC_TRANSVERSE_GRADIENTS_v1 and reuses the diagonal-scan gradients.
+
+Existing numerical comparisons preserve their actual frozen coordinates,
+fields, contractions and electronic settings. This convention does not
+relabel existing normal-complement controls as newly acquired SALC fields.
+A changed physical definition requires its own acquisition identity and
+qualification before production results replace an earlier benchmark.

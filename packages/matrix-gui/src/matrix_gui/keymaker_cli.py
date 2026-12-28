@@ -18,6 +18,37 @@ import tarfile
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Start a guided MATRIX project with Keymaker")
+    parser.add_argument("--adiabatic-shift-analysis", type=Path)
+    parser.add_argument("--adiabatic-shift-analysis-output", type=Path)
+    parser.add_argument("--ground-vpt2-control", type=Path)
+    parser.add_argument("--ground-vpt2-control-output", type=Path)
+    parser.add_argument("--planar-reference-audit", type=Path)
+    parser.add_argument("--planar-reference-audit-output", type=Path)
+    parser.add_argument("--spectral-preanalysis", type=Path, help="Run frozen SATI or TRINITY spectral diagnostics")
+    parser.add_argument("--spectral-preanalysis-output", type=Path)
+    parser.add_argument("--coupled-thermal-vibronic", type=Path,
+                        help="Run the registered TRINITY NAC/LVC/thermofield workflow")
+    parser.add_argument("--coupled-thermal-output", type=Path)
+    parser.add_argument("--coupled-thermal-checkpoints", type=Path,
+        help="Preserve and resume v4/v5/v6/v7/v8 thermal preparation, propagation and completed basis budgets")
+    parser.add_argument("--relaxed-dvr-path", type=Path,
+                        help="Run the registered SMITH/LINK finite DVR acquisition")
+    parser.add_argument("--dvr-path-output", type=Path)
+    parser.add_argument("--dvr-path-prepare-only", action="store_true")
+    parser.add_argument("--dvr-path-report-only", action="store_true",
+                        help="Report completed state-tracked points without electronic calculations")
+    parser.add_argument("--analytic-dvr-fit", type=Path,
+                        help="Qualify a sparse analytic DVR fit through its registered owner")
+    parser.add_argument("--mc-embedding", type=Path,
+                        help="Run the registered native multireference embedding queue")
+    parser.add_argument("--mc-embedding-output", type=Path)
+    parser.add_argument("--mc-reference", type=Path,
+                        help="Run the registered native active-space selection or extension")
+    parser.add_argument("--mc-reference-output", type=Path)
+    parser.add_argument("--solution-spectroscopy", type=Path,
+                        help="Execute a registered perception/solvent/anharmonic-PMM handoff request")
+    parser.add_argument("--solution-output", type=Path)
+    parser.add_argument("--solution-directory", type=Path)
     parser.add_argument("--projects-dir", type=Path, default=Path.cwd())
     parser.add_argument("--photophysical-rate-request", type=Path,
                         help="Prepare a certified QM-backend plan for a photophysical rate")
@@ -503,17 +534,20 @@ def build_parser() -> argparse.ArgumentParser:
         "--sparks-photoelectron", nargs=argparse.REMAINDER, metavar="ARGS",
         help="Compute photoelectron lines from saved operators (pass --help for its arguments)",
     )
+    parser.add_argument("--zaff-metal-cluster-adsorption", type=Path, metavar="REQUEST_JSON", help="Prepare rigid metal-cluster adsorption from a compiled field")
+    parser.add_argument("--zaff-metal-cluster-adsorption-output", type=Path, metavar="OUTPUT_JSON")
     parser.add_argument("--zaff-positive-transverse", type=Path, metavar="REQUEST_JSON", help="Fit a five-Hessian positive native SAM response")
     parser.add_argument("--zaff4-internal-fit", type=Path, metavar="REQUEST_JSON", help="Fit internal quartics, complete asymptotics and regularize spurious native minima before normal modes")
     parser.add_argument("--kinetics-complete-crp", type=Path, metavar="REQUEST_JSON", help="Assemble and qualify the immutable complete E,J CRP protocol")
     parser.add_argument("--kinetics-tunneling", type=Path, metavar="REQUEST_JSON", help="Run native ESALC-I SCT/ZCT or Miller/HDCPT2 tunneling kinetics")
     parser.add_argument("--epoc-solvent-td", type=Path, metavar="REQUEST_JSON", help="Select TDA-DFT or full TD-DFT nonequilibrium solvent absorption")
+    parser.add_argument("--sers", type=Path, metavar="REQUEST_JSON",
+                        help="Calculate a Stokes SERS spectrum from existing GDV tensors")
     parser.add_argument("--epoc-solvent-scf", type=Path, metavar="REQUEST_JSON", help="Run approved ellipsoidal solvent SCF with an explicit electronic method and basis")
+    parser.add_argument("--radiative-cascade", type=Path, metavar="REQUEST_JSON", help="Resume and complete a coherent radiative cascade on the selected remote host")
     parser.add_argument("--native-pes-variational", type=Path, metavar="REQUEST_JSON", help="Qualify a local state using complete native ZAFF potential grids")
     parser.add_argument("--link-dpcs3-bdpcs3", type=Path, metavar="REQUEST_JSON",
                         help="Run the approved DPCS3 optimization and BDPCS3 correction")
-    parser.add_argument("--radiative-cascade", type=Path, metavar="REQUEST_JSON",
-                        help="Resume a registered radiative cascade")
     parser.add_argument("--thermal-rovibrational", type=Path, metavar="REQUEST_JSON",
                         help="Calculate thermal rovibrational absorption from a saved TRINITY bundle")
     parser.add_argument("--lock-cut-pruning", type=Path, nargs=2, metavar=("REQUEST_JSON", "OUTPUT_DIR"),
@@ -679,6 +713,25 @@ def _run_saved_rovibrational_protocol(args: argparse.Namespace) -> int:
 def run(argv: list[str] | None = None) -> int:
     arguments = sys.argv[1:] if argv is None else argv
     args = build_parser().parse_args(arguments)
+    if args.zaff_metal_cluster_adsorption is not None:
+        from matrix_core import resolve_keymaker_protocol
+        from matrix_architect.metal_protocol import run_metal_cluster_adsorption_request
+        try:
+            protocol = resolve_keymaker_protocol("zaff-metal-cluster-adsorption.v1")
+            if protocol.status != "approved" or (protocol.owner_api, protocol.action) != ("matrix_architect.metal_protocol", "run_metal_cluster_adsorption_request"):
+                raise RuntimeError("metal-cluster protocol owner mismatch")
+            result = run_metal_cluster_adsorption_request(args.zaff_metal_cluster_adsorption)
+            result["keymaker_protocol_sha256"] = protocol.sha256
+            rendered = json.dumps(result, indent=2, allow_nan=False)+"\n"
+            if args.zaff_metal_cluster_adsorption_output is not None:
+                args.zaff_metal_cluster_adsorption_output.parent.mkdir(parents=True, exist_ok=True)
+                args.zaff_metal_cluster_adsorption_output.write_text(rendered)
+            else:
+                print(rendered, end="")
+            return 0
+        except (OSError, ValueError, KeyError, TypeError, RuntimeError) as error:
+            print(f"Keymaker metal-cluster adsorption: {error}", file=sys.stderr)
+            return 2
     if args.sparks_response is not None or args.sparks_photoelectron is not None:
         from importlib import import_module
         from matrix_core import load_keymaker_protocol_library
@@ -702,6 +755,190 @@ def run(argv: list[str] | None = None) -> int:
             return int(execute(owner_args) or 0)
         except (ImportError, OSError, ValueError, KeyError, RuntimeError) as error:
             print(f"Keymaker SPARKS: {error}", file=sys.stderr)
+            return 2
+    for source, target, protocol_id, owner, action in (
+            (args.adiabatic_shift_analysis, args.adiabatic_shift_analysis_output,
+             'sati-adiabatic-shift-analysis.v1', 'matrix_trinity.adiabatic_shift_analysis',
+             'run_adiabatic_shift_analysis'),
+            (args.ground_vpt2_control, args.ground_vpt2_control_output,
+             'sati-ground-vpt2-control.v1', 'matrix_trinity.ground_vpt2_control',
+             'prepare_ground_vpt2_control'),
+            (args.planar_reference_audit, args.planar_reference_audit_output,
+             'sati-planar-reference-audit.v1', 'matrix_trinity.planar_reference_audit',
+             'run_planar_reference_audit')):
+        if source is not None:
+            try:
+                import importlib
+                from matrix_core import resolve_keymaker_protocol
+                protocol = resolve_keymaker_protocol(protocol_id)
+                if (protocol.owner_api, protocol.action) != (owner, action):
+                    raise RuntimeError('SATI analysis/preparation owner differs')
+                if target is None:
+                    raise ValueError('the corresponding output path is required')
+                result = getattr(importlib.import_module(owner), action)(json.loads(source.read_text()))
+                result['keymaker_protocol_sha256'] = protocol.sha256
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text(json.dumps(result, indent=2, allow_nan=False)+'\n')
+                return 0
+            except (ImportError, OSError, ValueError, KeyError, RuntimeError, subprocess.SubprocessError) as error:
+                print(f'Keymaker SATI analysis/preparation: {error}', file=sys.stderr)
+                return 2
+    if args.spectral_preanalysis is not None:
+        try:
+            from matrix_core import resolve_keymaker_protocol
+            request=json.loads(args.spectral_preanalysis.read_text())
+            schema=request.get('schema')
+            if schema=='matrix.sati.spectral_preanalysis_request.v1':
+                from matrix_trinity.vibronic_spectral_preanalysis import run_spectral_preanalysis
+                owner='matrix_trinity.vibronic_spectral_preanalysis';protocol_id='sati-spectral-preanalysis.v1'
+            elif schema=='matrix.trinity.spectral_preanalysis_request.v1':
+                from matrix_trinity.vibrational_spectral_preanalysis import run_spectral_preanalysis
+                owner='matrix_trinity.vibrational_spectral_preanalysis';protocol_id='trinity-spectral-preanalysis.v1'
+            else:raise ValueError('identified SATI or TRINITY preanalysis request required')
+            protocol=resolve_keymaker_protocol(protocol_id)
+            if (protocol.owner_api,protocol.action)!=(owner,'run_spectral_preanalysis'):
+                raise RuntimeError('spectral preanalysis owner differs')
+            if args.spectral_preanalysis_output is None:raise ValueError('--spectral-preanalysis-output is required')
+            result=run_spectral_preanalysis(request);result['keymaker_protocol_sha256']=protocol.sha256
+            args.spectral_preanalysis_output.parent.mkdir(parents=True,exist_ok=True)
+            args.spectral_preanalysis_output.write_text(json.dumps(result,indent=2,allow_nan=False)+'\n')
+            return 0
+        except (ImportError,OSError,ValueError,KeyError,RuntimeError,MemoryError) as error:
+            print(f'Keymaker spectral preanalysis: {error}',file=sys.stderr)
+            return 2
+    if args.mc_reference is not None:
+        try:
+            from matrix_qm.multireference_reference_workflow import run_multireference_reference_workflow
+            if args.mc_reference_output is None:
+                raise ValueError('--mc-reference-output is required')
+            result = run_multireference_reference_workflow(json.loads(args.mc_reference.read_text()))
+            args.mc_reference_output.parent.mkdir(parents=True, exist_ok=True)
+            args.mc_reference_output.write_text(json.dumps(result, indent=2, allow_nan=False)+'\n')
+            return 0
+        except (ImportError, OSError, ValueError, KeyError, RuntimeError, MemoryError) as error:
+            print(f'Keymaker MC reference: {error}', file=sys.stderr)
+            return 2
+    if args.mc_embedding is not None:
+        try:
+            from matrix_qm.multireference_embedding_workflow import run_multireference_embedding_workflow
+            if args.mc_embedding_output is None:
+                raise ValueError('--mc-embedding-output is required')
+            result = run_multireference_embedding_workflow(json.loads(args.mc_embedding.read_text()))
+            result['schema'] = 'matrix.qm.multireference_embedding_result.v1'
+            args.mc_embedding_output.parent.mkdir(parents=True, exist_ok=True)
+            args.mc_embedding_output.write_text(json.dumps(result, indent=2, allow_nan=False)+'\n')
+            return 0
+        except (ImportError, OSError, ValueError, KeyError, RuntimeError, MemoryError) as error:
+            print(f'Keymaker MC embedding: {error}', file=sys.stderr)
+            return 2
+    if args.analytic_dvr_fit is not None:
+        try:
+            from matrix_core import resolve_keymaker_protocol
+            from matrix_dvr.analytic_surface import run_analytic_surface_request
+            specification = json.loads(args.analytic_dvr_fit.read_text())
+            extended = specification.get('family') in {'even_rational_6_4', 'even_piecewise_c2'}
+            protocol = resolve_keymaker_protocol('dvr-sparse-analytic-fit.v2' if extended else 'dvr-sparse-analytic-fit.v1')
+            if (protocol.owner_api, protocol.action) != ('matrix_dvr.analytic_surface', 'run_analytic_surface_request'):
+                raise RuntimeError('analytic DVR fit protocol owner mismatch')
+            print(run_analytic_surface_request(args.analytic_dvr_fit))
+            return 0
+        except (ImportError, OSError, ValueError, KeyError, RuntimeError) as error:
+            print(f'Keymaker analytic DVR fit: {error}', file=sys.stderr)
+            return 2
+    if args.relaxed_dvr_path is not None:
+        try:
+            from matrix_core import resolve_keymaker_protocol
+            from matrix_trinity.relaxed_dvr_path_workflow import run_relaxed_dvr_path_workflow
+            if args.dvr_path_output is None:
+                raise ValueError("--dvr-path-output is required")
+            protocol = resolve_keymaker_protocol('sati-relaxed-dvr-path.v1')
+            if (protocol.owner_api, protocol.action) != ('matrix_trinity.relaxed_dvr_path_workflow', 'run_relaxed_dvr_path_workflow'):
+                raise RuntimeError('relaxed DVR protocol owner mismatch')
+            result = run_relaxed_dvr_path_workflow(json.loads(args.relaxed_dvr_path.read_text()),
+                prepare_only=args.dvr_path_prepare_only, report_only=args.dvr_path_report_only)
+            result['schema'] = 'matrix.trinity.relaxed_dvr_path_result.v1'
+            args.dvr_path_output.parent.mkdir(parents=True, exist_ok=True)
+            args.dvr_path_output.write_text(json.dumps(result, indent=2, allow_nan=False)+'\n')
+            return 0
+        except (ImportError, OSError, ValueError, KeyError, RuntimeError, MemoryError) as error:
+            print(f'Keymaker relaxed DVR path: {error}', file=sys.stderr)
+            return 2
+    if args.coupled_thermal_vibronic is not None:
+        try:
+            from matrix_core import load_keymaker_protocol_library
+            from matrix_trinity.coupled_thermal_workflow import run_coupled_thermal_workflow
+            if args.coupled_thermal_output is None:
+                raise ValueError("--coupled-thermal-output is required")
+            request = json.loads(args.coupled_thermal_vibronic.read_text())
+            if request.get('schema')=='matrix.sati.portable_thermal_task.v1':
+                from matrix_trinity.portable_thermal_quadrature import run_portable_thermal_quadrature
+                owner=run_portable_thermal_quadrature
+                expected=('matrix_trinity.portable_thermal_quadrature','run_portable_thermal_quadrature')
+                protocol_id='sati-portable-thermal-quadrature.v1'
+            elif request.get('schema')=='matrix.trinity.thermal_channel_task.v1':
+                from matrix_trinity.correlated_thermal_workflow import run_thermal_channel_task
+                owner=run_thermal_channel_task
+                expected=('matrix_trinity.correlated_thermal_workflow','run_thermal_channel_task')
+                protocol_id='sati-thermal-channel-tasks.v1'
+            elif request.get('schema') in {'matrix.trinity.coupled_thermal_request.v18','matrix.trinity.coupled_thermal_request.v19'}:
+                from matrix_trinity.independent_reference_workflow import run_independent_reference_workflow
+                owner=run_independent_reference_workflow
+                expected=('matrix_trinity.independent_reference_workflow','run_independent_reference_workflow')
+                protocol_id='sati-coupled-thermal-vibronic.'+request['schema'].rsplit('.',1)[1]
+            elif request.get('schema') in {'matrix.trinity.coupled_thermal_request.v9','matrix.trinity.coupled_thermal_request.v10','matrix.trinity.coupled_thermal_request.v11','matrix.trinity.coupled_thermal_request.v12','matrix.trinity.coupled_thermal_request.v14','matrix.trinity.coupled_thermal_request.v15'}:
+                from matrix_trinity.thermal_tensor_response import run_tensor_thermal_workflow
+                owner=run_tensor_thermal_workflow
+                expected=('matrix_trinity.thermal_tensor_response','run_tensor_thermal_workflow')
+                protocol_id='sati-coupled-thermal-vibronic.'+request['schema'].rsplit('.',1)[1]
+            elif request.get('schema') in {'matrix.trinity.coupled_thermal_request.v4','matrix.trinity.coupled_thermal_request.v5','matrix.trinity.coupled_thermal_request.v6','matrix.trinity.coupled_thermal_request.v7','matrix.trinity.coupled_thermal_request.v8','matrix.trinity.coupled_thermal_request.v13'}:
+                from matrix_trinity.correlated_thermal_workflow import run_correlated_thermal_workflow
+                owner = run_correlated_thermal_workflow
+                expected = ('matrix_trinity.correlated_thermal_workflow', 'run_correlated_thermal_workflow')
+                protocol_id = 'sati-coupled-thermal-vibronic.'+request['schema'].rsplit('.',1)[1]
+            elif request.get('schema') in {'matrix.trinity.coupled_thermal_request.v2','matrix.trinity.coupled_thermal_request.v3','matrix.trinity.coupled_thermal_request.v16','matrix.trinity.coupled_thermal_request.v17'}:
+                from matrix_trinity.coupled_extended_workflow import run_extended_thermal_workflow
+                owner = run_extended_thermal_workflow
+                expected = ('matrix_trinity.coupled_extended_workflow', 'run_extended_thermal_workflow')
+                protocol_id = 'sati-coupled-thermal-vibronic.'+request['schema'].rsplit('.',1)[1]
+            else:
+                owner = run_coupled_thermal_workflow
+                expected = ('matrix_trinity.coupled_thermal_workflow', 'run_coupled_thermal_workflow')
+                protocol_id = 'sati-coupled-thermal-vibronic.v1'
+            protocol = load_keymaker_protocol_library().resolve(protocol_id)
+            if (protocol.owner_api, protocol.action) != expected:
+                raise RuntimeError("coupled thermal protocol owner mismatch")
+            if args.coupled_thermal_checkpoints is not None:
+                if request.get('schema') not in {'matrix.trinity.coupled_thermal_request.v4','matrix.trinity.coupled_thermal_request.v5','matrix.trinity.coupled_thermal_request.v6','matrix.trinity.coupled_thermal_request.v7','matrix.trinity.coupled_thermal_request.v8','matrix.trinity.coupled_thermal_request.v9','matrix.trinity.coupled_thermal_request.v10','matrix.trinity.coupled_thermal_request.v11','matrix.trinity.coupled_thermal_request.v12','matrix.trinity.coupled_thermal_request.v13','matrix.trinity.coupled_thermal_request.v14','matrix.trinity.coupled_thermal_request.v15','matrix.trinity.coupled_thermal_request.v16','matrix.trinity.coupled_thermal_request.v17','matrix.trinity.coupled_thermal_request.v18','matrix.trinity.coupled_thermal_request.v19','matrix.trinity.thermal_channel_task.v1','matrix.sati.portable_thermal_task.v1'}:
+                    raise ValueError('thermal checkpoints require the v4/v5/v6/v7/v8/v9/v10/v11/v12/v13/v14 full-initial-trace owner')
+                result = owner(request,checkpoint_directory=args.coupled_thermal_checkpoints)
+            else:
+                result = owner(request)
+            result["keymaker_protocol_sha256"] = protocol.sha256
+            args.coupled_thermal_output.parent.mkdir(parents=True, exist_ok=True)
+            args.coupled_thermal_output.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
+            return 0
+        except (ImportError, OSError, ValueError, KeyError, RuntimeError, MemoryError) as error:
+            print(f"Keymaker coupled thermal vibronic: {error}", file=sys.stderr)
+            return 2
+    if args.solution_spectroscopy is not None:
+        from matrix_core import load_keymaker_protocol_library
+        from matrix_seraph.solution_protocol import run_solution_protocol
+        try:
+            if args.solution_output is None:
+                raise ValueError("--solution-output is required")
+            protocol = load_keymaker_protocol_library().resolve_action(
+                "prediction_assignment", "seraph.solution_spectroscopy")
+            if protocol.status != "approved" or (protocol.owner_api, protocol.action) != (
+                    "matrix_seraph.solution_protocol", "run_solution_protocol"):
+                raise RuntimeError("solution spectroscopy protocol owner mismatch")
+            request = json.loads(args.solution_spectroscopy.read_text())
+            result = run_solution_protocol(request, directory=args.solution_directory)
+            result["keymaker_protocol_sha256"] = protocol.sha256
+            args.solution_output.parent.mkdir(parents=True, exist_ok=True)
+            args.solution_output.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
+            return 0
+        except (ImportError, OSError, ValueError, KeyError, RuntimeError) as error:
+            print(f"Keymaker solution spectroscopy: {error}", file=sys.stderr)
             return 2
     if args.photophysical_rate_request:
         from matrix_core import load_keymaker_protocol_library
@@ -742,7 +979,7 @@ def run(argv: list[str] | None = None) -> int:
         args.canonical_trinity_selective, args.canonical_morpheus_msr_cached,
         args.canonical_morpheus_computed, args.canonical_status,
     )
-    if sum((bool(args.zaff_single_hole_reference),bool(args.qualify_xh_spectrum),bool(args.xh_radial_profiles),bool(args.zaff_incremental_fit),bool(args.zaff_contact_field),bool(args.bane_qualified_capture),bool(args.kinetics_complete_crp), bool(args.kinetics_tunneling), bool(args.kinetics_molecular_qualification), bool(args.epoc_solvent_td), bool(args.epoc_solvent_scf), bool(args.zaff_positive_transverse), bool(args.zaff4_internal_fit), bool(args.zaff4_nonlocal_fit), bool(args.zaff4_prune_couplings), bool(args.zaff4_native_fit), bool(args.native_pes_variational), bool(args.trinity_isotope_acquire), bool(args.trinity_isotope_field_request), bool(args.trinity_chart_evidence_check),
+    if sum((bool(args.zaff_single_hole_reference),bool(args.qualify_xh_spectrum),bool(args.xh_radial_profiles),bool(args.zaff_incremental_fit),bool(args.zaff_contact_field),bool(args.bane_qualified_capture),bool(args.kinetics_complete_crp), bool(args.kinetics_tunneling), bool(args.kinetics_molecular_qualification), bool(args.epoc_solvent_td), bool(args.epoc_solvent_scf), bool(args.sers), bool(args.zaff_positive_transverse), bool(args.zaff4_internal_fit), bool(args.zaff4_nonlocal_fit), bool(args.zaff4_prune_couplings), bool(args.zaff4_native_fit), bool(args.native_pes_variational), bool(args.trinity_isotope_acquire), bool(args.trinity_isotope_field_request), bool(args.trinity_chart_evidence_check),
             bool(args.link_dpcs3_bdpcs3), bool(args.radiative_cascade),
             bool(args.thermal_rovibrational), bool(args.lock_cut_pruning),
             bool(args.trinity_nonpolynomial_kinetic), bool(args.trinity_hw_h31),
@@ -855,6 +1092,24 @@ def run(argv: list[str] | None = None) -> int:
         except (OSError, RuntimeError, ValueError, KeyError, TypeError, ImportError) as exc:
             print(f"Keymaker solvent TD-DFT: {exc}")
             return 1
+        print(json.dumps(result, indent=2))
+        return 0
+    if args.sers is not None:
+        from matrix_core import load_keymaker_protocol_library
+        from matrix_trinity.sers import run_sers_protocol
+
+        try:
+            protocol = load_keymaker_protocol_library().resolve_action(
+                "prediction_assignment", "trinity.sers"
+            )
+            if protocol.status != "approved" or (protocol.owner_api, protocol.action) != (
+                "matrix_trinity.sers", "run_sers_protocol"
+            ):
+                raise RuntimeError("TRINITY SERS owner protocol mismatch")
+            result = run_sers_protocol(args.sers)
+        except (OSError, RuntimeError, ValueError, KeyError, TypeError, ImportError) as exc:
+            print(f"Keymaker SERS: {exc}", file=sys.stderr)
+            return 2
         print(json.dumps(result, indent=2))
         return 0
     if args.epoc_solvent_scf is not None:
@@ -1147,6 +1402,17 @@ def run(argv: list[str] | None = None) -> int:
             print(f"Keymaker ZAFF4: {error}");return 1
         print(json.dumps(result,indent=2))
         return 0 if result["local_derivatives_passed"] else 1
+    if args.radiative_cascade:
+        from matrix_core import load_keymaker_protocol_library
+        from matrix_trinity.cascade_workflow import run_cascade_workflow
+        try:
+            protocol=load_keymaker_protocol_library().resolve_action("prediction_assignment","trinity.radiative_cascade")
+            if protocol.status!="approved" or (protocol.owner_api,protocol.action)!=("matrix_trinity.cascade_workflow","run_cascade_workflow"):
+                raise RuntimeError("radiative cascade owner changed")
+            result=run_cascade_workflow(args.radiative_cascade)
+        except (OSError,ValueError,RuntimeError,MemoryError,AssertionError) as error:
+            print(f"Keymaker cascade: {error}");return 1
+        print(json.dumps(result,indent=2));return 0 if result["complete"] else 2
     if args.native_pes_variational:
         from matrix_core import load_keymaker_protocol_library
         from matrix_trinity.native_pes_variational import run_native_pes_variational_protocol

@@ -115,7 +115,7 @@ import or package dependency on TBLite.
   order, geometry compatibility, full vibrational rank, matrix symmetry, and
   the Cartesian/internal representation round trip before recording the stage.
   The owner artifact binds the exact Hessian, SMITH, and protocol hashes.
-- On the `oracle` host, `/example/compute-workspace/glycine/gly_II.fchk` is a completed
+- On the `oracle` host, `/home/enzo/glycine/gly_II.fchk` is a completed
   revDSDPBEP86D4-FC/Gen frequency calculation with a 30-by-30 Cartesian
   Hessian and 24 positive vibrational frequencies (lowest 87.043 cm-1). Its
   atom order matches the Glycine II DPCS3 MSR input and its optimized geometry
@@ -123,7 +123,7 @@ import or package dependency on TBLite.
   `2457873af12cbf5dc8583952bce548b72f88efd4889909640648122e248afe29`.
   The B3LYP FCHK differs by 0.037933 Å aligned RMS; the two `Cs` FCHK files
   contain imaginary frequencies. No separate anharmonic or cubic data were
-  found in `/example/compute-workspace/glycine`.
+  found in `/home/enzo/glycine`.
 - A distinct pinned `morpheus-msr-cached-refinement.v1` branch consumes the
   isotope corrections already declared in the MSR. Every isotopologue must
   have an explicit `dbvib`/`dvib` row; missing rows are not silently treated

@@ -1,0 +1,29 @@
+{
+  "schema": "matrix.keymaker.protocol_manifest.v1",
+  "protocol_id": "sati-coupled-thermal-vibronic.v1",
+  "manifest_version": "1.0.0",
+  "status": "approved",
+  "owner_operation": "trinity",
+  "entrypoint": "KEYMAKER",
+  "title": "Qualified NAC to stationary thermal vibronic spectrum",
+  "summary": "Convert completed common-frame SA-CASSCF energy-weighted response with MC gaps, assemble signed LVC, purify the harmonic initial thermal trace and evaluate the stationary FC spectrum through existing TRINITY owners.",
+  "calculation_protocol": "spectroscopy.variational.v1",
+  "aliases": ["coupled_thermal_vibronic"],
+  "dependencies": ["sati-harmonic-vibronic.v1"],
+  "routes": [{"menu": "prediction_assignment", "action": "trinity.coupled_thermal_vibronic", "option_equals": {}}],
+  "inputs": [{"name": "configuration", "schema": "matrix.trinity.coupled_thermal_request.v1", "required": true}],
+  "outputs": [{"name": "result", "schema": "matrix.trinity.coupled_thermal_result.v1", "required": true}],
+  "gates": [
+    "Common geometry, isotope/coordinate basis, ordered states, fingerprints and joint optical/coupling phase qualification are explicit",
+    "CAS gap divides the native energy-weighted vector; MC gap multiplies the derivative coupling",
+    "Retain the initial residual gradient in the thermal purification",
+    "Preserve Hermiticity and every supplied LVC coefficient",
+    "Require explicit oscillator, memory and quadrature budgets; report basis convergence separately",
+    "HT/DVR/quadratic models are rejected rather than silently replaced by FC harmonic LVC",
+    "No electronic acquisition, frame rotation, phase inference or automatic budget increase"
+  ],
+  "implementation": {"owner_api": "matrix_trinity.coupled_thermal_workflow", "action": "run_coupled_thermal_workflow"},
+  "coordinate_policy": "Consume a qualified dimensionless oscillator representation of the shared internal-coordinate model and a signed bohr-per-coordinate Cartesian map. Coordinate/gauge transport remains with SMITH/APOC and the electronic producer.",
+  "backend_policy": "Native postprocessing through existing NAC, LVC and thermofield owners only. Molecular production runs on verified Oracle or MAC-STUDIO; no electronic backend is launched.",
+  "change_policy": "new_version_and_explicit_approval"
+}

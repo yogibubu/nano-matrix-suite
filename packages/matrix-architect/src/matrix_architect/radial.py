@@ -11,6 +11,9 @@ from matrix_zaff.radial import (
     MorsePotential,
     RadialDerivatives,
     SPFStretchPotential,
+    SignedInversePowerPotential,
+    AnchoredSignedInversePowerPotential,
+    constrained_spf_from_morse,
     double_exponential_from_minimum,
     exppe_from_minimum,
     inverse_power_stretch_from_local_derivatives,
@@ -18,7 +21,7 @@ from matrix_zaff.radial import (
     morse_from_minimum,
     morse_from_zero_crossing,
     spf_stretch_from_local_derivatives,
-    inverse_power_stretch_from_morse_prior,
+    signed_inverse_power_derivative_matrix,
     uff_pair_to_double_exponential,
     uff_pair_to_exppe,
     uff_to_double_exponential,
@@ -33,6 +36,9 @@ __all__ = [
     "MorsePotential",
     "RadialDerivatives",
     "SPFStretchPotential",
+    "SignedInversePowerPotential",
+    "AnchoredSignedInversePowerPotential",
+    "constrained_spf_from_morse",
     "double_exponential_from_minimum",
     "exppe_from_minimum",
     "inverse_power_stretch_from_local_derivatives",
@@ -40,9 +46,12 @@ __all__ = [
     "morse_from_minimum",
     "morse_from_zero_crossing",
     "spf_stretch_from_local_derivatives",
-    "inverse_power_stretch_from_morse_prior",
+    "signed_inverse_power_derivative_matrix",
     "uff_pair_to_double_exponential",
     "uff_pair_to_exppe",
     "uff_to_double_exponential",
     "uff_to_exppe",
 ]
+
+
+from matrix_zaff.radial import inverse_power_stretch_from_morse_prior

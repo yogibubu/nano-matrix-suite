@@ -1,0 +1,148 @@
+{
+  "status": "proposed-awaiting-explicit-approval",
+  "host": "oracle.sns.it",
+  "protocol": "dvr-sparse-analytic-fit.v1",
+  "new_electronic_job_budget": 8,
+  "existing_equilibrium_anchors": 2,
+  "threads_per_job": 32,
+  "memory_gb_per_job": 128,
+  "maximum_concurrent_jobs": 2,
+  "source_sha256": {
+    "S0": "c3bff0376853b67ee938524eca58f1d53fec59b7e9d3fb281e80d7a40102e934",
+    "S1": "2abca981dd783543da6ba8d8d731653002557e0d5f3c376fd891482a5f224379"
+  },
+  "central_bonds": [
+    [
+      1,
+      7
+    ],
+    [
+      10,
+      13
+    ]
+  ],
+  "rotating_atom_indices_zero_based": [
+    [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      18,
+      19,
+      20,
+      21,
+      22
+    ],
+    [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      27,
+      28,
+      29,
+      30,
+      31
+    ]
+  ],
+  "fit": "Augment the existing periodic E/G training data; the original four held-out geometries per surface remain excluded",
+  "nuclear_model": "Two coupled periodic torsions with the remaining modes as a harmonic bath",
+  "dense_grid_policy": "Evaluate analytic fit only; no additional QM points for DVR grid convergence",
+  "files": [
+    {
+      "file": "pterphenyl-S0-fit-030-000.gjf",
+      "sha256": "86ba38db7e3b9946734b4e5831a9bef4fc94408ef077f1cff0e680e0d1b6c0fc",
+      "state": "S0",
+      "purpose": "fit",
+      "relative_angles_deg": [
+        30,
+        0
+      ],
+      "route": "#p PBE1PBE/6-31G(d,p) Force"
+    },
+    {
+      "file": "pterphenyl-S0-fit-090-000.gjf",
+      "sha256": "59539be399489ea87a1522364d9adcd5de6b97fe984093d71f40d9e469a47b8a",
+      "state": "S0",
+      "purpose": "fit",
+      "relative_angles_deg": [
+        90,
+        0
+      ],
+      "route": "#p PBE1PBE/6-31G(d,p) Force"
+    },
+    {
+      "file": "pterphenyl-S0-fit-000-030.gjf",
+      "sha256": "3429d8e32b562c78fb1163645510ef3e55a55b6599389e61ecf41ced523c7589",
+      "state": "S0",
+      "purpose": "fit",
+      "relative_angles_deg": [
+        0,
+        30
+      ],
+      "route": "#p PBE1PBE/6-31G(d,p) Force"
+    },
+    {
+      "file": "pterphenyl-S0-fit-000-090.gjf",
+      "sha256": "498f5a184533aaefefbb5c4b405a22fc5a0480dfa4917bc59f078949b7800bc0",
+      "state": "S0",
+      "purpose": "fit",
+      "relative_angles_deg": [
+        0,
+        90
+      ],
+      "route": "#p PBE1PBE/6-31G(d,p) Force"
+    },
+    {
+      "file": "pterphenyl-S1-fit-030-000.gjf",
+      "sha256": "a58c342f0abab13f6286c6808dcdb5d209275fbeefdbff9523a49a61579f1ec2",
+      "state": "S1",
+      "purpose": "fit",
+      "relative_angles_deg": [
+        30,
+        0
+      ],
+      "route": "#p PBE1PBE/6-31G(d,p) TD=(Singlets,Root=1) Force"
+    },
+    {
+      "file": "pterphenyl-S1-fit-090-000.gjf",
+      "sha256": "db9c72887f98247a4de959e758b66c3faba2c51aa9a1e879f90de2bcfcf9a2dd",
+      "state": "S1",
+      "purpose": "fit",
+      "relative_angles_deg": [
+        90,
+        0
+      ],
+      "route": "#p PBE1PBE/6-31G(d,p) TD=(Singlets,Root=1) Force"
+    },
+    {
+      "file": "pterphenyl-S1-fit-000-030.gjf",
+      "sha256": "617c77fb514d5e27ee80e6acf1e2edf705a4046816e7467980cc0306946f2d43",
+      "state": "S1",
+      "purpose": "fit",
+      "relative_angles_deg": [
+        0,
+        30
+      ],
+      "route": "#p PBE1PBE/6-31G(d,p) TD=(Singlets,Root=1) Force"
+    },
+    {
+      "file": "pterphenyl-S1-fit-000-090.gjf",
+      "sha256": "021ff5e3d0c84caf3ba968f4d01cf930a8788ab52dc5be0032969fd8d4d8aa92",
+      "state": "S1",
+      "purpose": "fit",
+      "relative_angles_deg": [
+        0,
+        90
+      ],
+      "route": "#p PBE1PBE/6-31G(d,p) TD=(Singlets,Root=1) Force"
+    }
+  ],
+  "existing_completed_electronic_jobs": 26,
+  "total_electronic_budget_after_revision": 34,
+  "purpose": "Resolve Fourier alias in the original 60-degree training grid using off-grid single-axis energies and gradients; retain all original reserved validation geometries"
+}

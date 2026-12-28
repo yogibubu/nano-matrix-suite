@@ -6,12 +6,13 @@ source points and does not promote a complete scalar potential or rate model.
 from pathlib import Path
 import hashlib
 import json
+import socket
 import numpy as np
-from matrix_numerics.compute_hosts import verify_compute_host
 from .reaction_path_hessian_fit import fit_positive_native_hessian_response
 from .reactive_bond_order import ReactiveBondOrderFunctions
 
 SCHEMA='matrix.architect.positive_transverse_request.v1'
+HOSTS=frozenset(('oracle.sns.it','Mac.homenet.telecomitalia.it'))
 POSITIONS=np.array([-.5,-.15,-.05,0.,.15,.5])
 CM_PER_HARTREE=219474.6313632
 
@@ -31,8 +32,8 @@ def run_positive_transverse_protocol(request_path):
         'forming_bond','output_directory','kernel_coordinate_convention'}
     if set(r)!=keys or r['schema']!=SCHEMA:
         raise ValueError('closed positive-transverse request schema required')
-    host = verify_compute_host()["fqdn"]
-    if r["compute_host"] != host:
+    host=socket.gethostname()
+    if host not in HOSTS or r['compute_host']!=host:
         raise RuntimeError('declared and verified remote compute host required')
     if r['kernel_coordinate_convention']!='common_TS_oscillator_scaled_native_SAM':
         raise ValueError('common native SAM kernel convention required')

@@ -509,6 +509,9 @@ from .symmetry import (
     restrict_molecular_symmetry,
     symmetry_section_lines,
     symmetry_projection_diagnostics,
+    symmetrize_cartesian_gradient,
+    symmetrize_cartesian_hessian,
+    symmetrize_molecular_geometry,
 )
 from .validation import (
     MATRIX_XYZ_VALIDATION_SCHEMA,
@@ -925,6 +928,9 @@ __all__ = [
     "uff_pair_parameters",
     "parse_xyz_lines",
     "principal_moments",
+    "symmetrize_cartesian_gradient",
+    "symmetrize_cartesian_hessian",
+    "symmetrize_molecular_geometry",
     "perceive_hydrogen_bonds",
     "perceive_proton_transfer_bridges",
     "load_cm5_hydrogen_bond_charge_table",

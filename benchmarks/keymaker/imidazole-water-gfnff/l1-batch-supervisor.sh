@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 set -u
 
-matrix_checkout="/example/compute-workspace/matrix-keymaker-l1-code-20260728"
-l0_checkout="/example/compute-workspace/matrix-keymaker-l0-20260728"
+matrix_checkout="/home/enzo/matrix-keymaker-l1-code-20260728"
+l0_checkout="/home/enzo/matrix-keymaker-l0-20260728"
 l0_jobs="${l0_checkout}/one-link-jobs"
-l1_root="/example/compute-workspace/matrix-keymaker-l1-20260728-retry4"
+l1_root="/home/enzo/matrix-keymaker-l1-20260728-retry4"
 l1_jobs="${l1_root}/one-link-jobs"
 basis_file="${matrix_checkout}/packages/matrix-qm/src/matrix_qm/basis_sets/3F12red.gbs"
 expected_basis_sha256="82ae7c0786a63b0cc3dad44c54894ff3afc2afcedac6b1afa8177fe9345c499a"

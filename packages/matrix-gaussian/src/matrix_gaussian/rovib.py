@@ -207,7 +207,9 @@ def _deltabvib_section_from_log(
             source = "gaussian-semidiagonal-cubic-vibrot"
         except ValueError as exc:
             reason = str(exc)
-    if delta is None:
+    # Printed rotational totals include every mode and cannot represent an
+    # explicitly partitioned bath correction. Use resolved alpha rows below.
+    if delta is None and not exclude_modes:
         rot_delta = _parse_deltabvib_from_rot_constants(lines)
         if rot_delta is not None:
             delta = rot_delta

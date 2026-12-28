@@ -28,6 +28,7 @@ def write_topology_section(
     fh.write("\n#TOPOLOGY\n")
     fh.write(f"SCHEMA {MATRIX_XYZ_TOPOLOGY_SCHEMA}\n")
     fh.write("INDEXING ATOMS=ONE_BASED\n")
+    fh.write(f"TRANSITIONAL_CONTACT_POLICY {getattr(dg, 'transitional_contact_policy', 'compact-protected')}\n")
     bond_order_source = getattr(synthons, "_bond_order_source", "ORACLE Pauling estimate")
     fh.write(f"BOND_ORDER_SOURCE {bond_order_source}\n")
     fh.write("RING_BASIS_POLICY CHORDLESS_NONMETAL_MINIMUM_CYCLE_BASIS\n")

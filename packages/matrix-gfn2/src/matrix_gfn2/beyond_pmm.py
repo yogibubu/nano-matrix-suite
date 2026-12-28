@@ -16,6 +16,13 @@ import json
 
 import numpy as np
 
+from matrix_apoc.pmm import (
+    ProjectedChargeTDAReference as ProjectedChargeTDAReference,
+    ProjectedChargeTDAResult as ProjectedChargeTDAResult,
+    _atomic_point_charge_potential,
+    evaluate_projected_charge_tda as evaluate_projected_charge_tda,
+)
+
 from .electronic_state import GFN2OrbitalState
 from .stda import ClosedShellSTDAResult
 
@@ -667,97 +674,6 @@ class DifferentialStateResult:
             object.__setattr__(self, name, _readonly(getattr(self, name), dtype=dtype))
 
 
-@dataclass(frozen=True)
-class ProjectedChargeTDAReference:
-    """Frozen TDA root space for repeated external-charge configurations.
-
-    The stored operators are the derivative of the retained-root Hamiltonian
-    with respect to the electrostatic potential at every QM atom.  Thus a new
-    solvent frame never rebuilds the AO integrals, SCF, or TDA kernel.  The
-    approximation is explicit: the QM geometry, orbitals, configuration space,
-    and retained TDA roots belong to one immutable cluster representative.
-    """
-
-    coordinates_bohr: np.ndarray
-    point_charges_electron: np.ndarray
-    reference_point_coordinates_bohr: np.ndarray
-    reference_atomic_potential_hartree_per_electron: np.ndarray
-    excitation_energies_hartree: np.ndarray
-    atomic_root_operators: np.ndarray
-
-    def __post_init__(self) -> None:
-        coordinates = _readonly(self.coordinates_bohr)
-        charges = _readonly(self.point_charges_electron)
-        points = _readonly(self.reference_point_coordinates_bohr)
-        potential = _readonly(self.reference_atomic_potential_hartree_per_electron)
-        energies = _readonly(self.excitation_energies_hartree)
-        operators = _readonly(self.atomic_root_operators)
-        natoms = len(coordinates)
-        roots = len(energies)
-        if coordinates.ndim != 2 or coordinates.shape[1:] != (3,):
-            raise ValueError("projected-charge QM coordinates must have shape natom x 3")
-        if charges.ndim != 1 or points.shape != (len(charges), 3):
-            raise ValueError("projected-charge values and coordinates differ")
-        if potential.shape != (natoms,):
-            raise ValueError("reference atomic potential has the wrong dimension")
-        if energies.ndim != 1 or not roots:
-            raise ValueError("projected-charge TDA space cannot be empty")
-        if operators.shape != (natoms, roots, roots):
-            raise ValueError("atomic root operators have incompatible dimensions")
-        if not np.allclose(
-            operators, operators.swapaxes(-1, -2), atol=2.0e-12, rtol=0.0
-        ):
-            raise ValueError("atomic root operators must be symmetric")
-        object.__setattr__(self, "coordinates_bohr", coordinates)
-        object.__setattr__(self, "point_charges_electron", charges)
-        object.__setattr__(self, "reference_point_coordinates_bohr", points)
-        object.__setattr__(
-            self, "reference_atomic_potential_hartree_per_electron", potential
-        )
-        object.__setattr__(self, "excitation_energies_hartree", energies)
-        object.__setattr__(self, "atomic_root_operators", operators)
-
-
-@dataclass(frozen=True)
-class ProjectedChargeTDAResult:
-    excitation_energies_hartree: np.ndarray
-    eigenvectors: np.ndarray
-    point_charge_gradients_hartree_per_bohr: np.ndarray
-    atomic_potential_change_hartree_per_electron: np.ndarray
-
-    def __post_init__(self) -> None:
-        for name in (
-            "excitation_energies_hartree",
-            "eigenvectors",
-            "point_charge_gradients_hartree_per_bohr",
-            "atomic_potential_change_hartree_per_electron",
-        ):
-            object.__setattr__(self, name, _readonly(getattr(self, name)))
-
-
-def _atomic_point_charge_potential(
-    coordinates_bohr: np.ndarray,
-    point_coordinates_bohr: np.ndarray,
-    point_charges_electron: np.ndarray,
-    *,
-    derivatives: bool,
-) -> tuple[np.ndarray, np.ndarray | None]:
-    displacement = coordinates_bohr[:, None, :] - point_coordinates_bohr[None, :, :]
-    distance = np.linalg.norm(displacement, axis=2)
-    if np.any(distance < 1.0e-8):
-        raise ValueError("point charge coincides with a QM atom")
-    inverse = 1.0 / distance
-    potential = inverse @ point_charges_electron
-    if not derivatives:
-        return potential, None
-    point_derivative = (
-        point_charges_electron[None, :, None]
-        * displacement
-        / distance[:, :, None] ** 3
-    ).transpose(1, 0, 2)
-    return potential, point_derivative
-
-
 def build_projected_charge_tda_reference(
     state: GFN2OrbitalState,
     tda: ClosedShellSTDAResult,
@@ -819,48 +735,6 @@ def build_projected_charge_tda_reference(
         tda.excitation_energies_hartree,
         operators,
     )
-
-
-def evaluate_projected_charge_tda(
-    reference: ProjectedChargeTDAReference,
-    point_charge_coordinates_bohr: np.ndarray,
-    *,
-    point_charges_electron: np.ndarray | None = None,
-) -> ProjectedChargeTDAResult:
-    """Rediagonalize the retained TDA space for one solvent-charge frame.
-
-    Returned gradients are derivatives with respect to the point-charge
-    coordinates.  The QM nuclei are fixed by this post-MD protocol; their
-    relaxed analytic gradients belong to the full differential-TB path.
-    """
-
-    points = np.asarray(point_charge_coordinates_bohr, dtype=float)
-    charges = np.asarray(
-        reference.point_charges_electron
-        if point_charges_electron is None
-        else point_charges_electron,
-        dtype=float,
-    )
-    if charges.shape != reference.point_charges_electron.shape or points.shape != (
-        len(charges),
-        3,
-    ):
-        raise ValueError("frame point-charge set differs from its reference")
-    potential, point_derivative = _atomic_point_charge_potential(
-        reference.coordinates_bohr, points, charges, derivatives=True
-    )
-    delta_potential = potential - reference.reference_atomic_potential_hartree_per_electron
-    hamiltonian = np.diag(reference.excitation_energies_hartree) + np.einsum(
-        "a,aij->ij", delta_potential, reference.atomic_root_operators, optimize=True
-    )
-    energies, vectors = np.linalg.eigh(hamiltonian)
-    derivative = np.einsum(
-        "pax,aij->pxij", point_derivative, reference.atomic_root_operators, optimize=True
-    )
-    gradients = np.einsum(
-        "ir,pxij,jr->rpx", vectors, derivative, vectors, optimize=True
-    )
-    return ProjectedChargeTDAResult(energies, vectors, gradients, delta_potential)
 
 
 def _maximum_overlap_assignment(overlap: np.ndarray) -> np.ndarray:

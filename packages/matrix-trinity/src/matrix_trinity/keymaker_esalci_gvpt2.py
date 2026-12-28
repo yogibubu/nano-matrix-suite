@@ -176,36 +176,43 @@ def dipole_derivatives_from_values(
     displacement_per_q: np.ndarray,
     *, step_dimensionless: float = 0.12,
     single_mode_only: bool = False,
+    component_count: int = 3,
+    linear_stencil_order: int = 2,
     symmetry_operations: tuple[tuple[np.ndarray, np.ndarray], ...] = (),
+    on_third_difference: Callable[[tuple[int, int, int], np.ndarray, tuple[np.ndarray, ...]], None] | None = None,
 ) -> SonicPropertyDerivatives:
-    """D1/D2/D3 from dipole values in fixed modes.
+    """D1/D2/D3 from property values in fixed modes.
 
     ``single_mode_only`` retains only derivatives obtainable from reference
     and plus/minus one-mode displacements (including plus/minus twice the step).
+    The optional observer receives the mode indices, numerator and signed,
+    weighted property samples for each unique third-order stencil.
     """
     transform = np.asarray(displacement_per_q, dtype=float)
     if transform.ndim != 2 or transform.shape[0] != transform.shape[1]:
         raise ValueError("dipole-value stencil requires a square mode transform")
     n = len(transform)
     h = float(step_dimensionless)
+    if component_count < 1 or linear_stencil_order not in (2, 4):
+        raise ValueError("invalid property components or centered linear stencil order")
     if not np.isfinite(h) or h <= 0:
         raise ValueError("dipole-value stencil step must be positive")
     operations = []
     for chart_action, vector_action in symmetry_operations:
         chart = np.asarray(chart_action, dtype=float)
         vector = np.asarray(vector_action, dtype=float)
-        if (chart.shape != (n, n) or vector.shape != (3, 3)
+        if (chart.shape != (n, n) or vector.shape != (component_count, component_count)
                 or not np.all(np.isfinite(chart)) or not np.all(np.isfinite(vector))
                 or np.linalg.cond(chart) > 1e8
-                or not np.allclose(vector.T @ vector, np.eye(3), atol=1e-8)):
+                or not np.allclose(vector.T @ vector, np.eye(component_count), atol=1e-8)):
             raise ValueError("dipole source symmetry actions must be valid linear maps")
         operations.append((chart, vector))
     cache: dict[tuple[int, ...], np.ndarray] = {}
 
     def source(displacement: np.ndarray) -> np.ndarray:
         value = np.asarray(dipole_at_s(displacement), dtype=float)
-        if value.shape != (3,) or not np.all(np.isfinite(value)):
-            raise ValueError("dipole provider must return three finite atomic-unit components")
+        if value.shape != (component_count,) or not np.all(np.isfinite(value)):
+            raise ValueError("property provider returned invalid atomic-unit components")
         return value
 
     def value(shifts: tuple[int, ...]) -> np.ndarray:
@@ -220,9 +227,9 @@ def dipole_derivatives_from_values(
 
     zero = (0,) * n
     center = value(zero)
-    first = np.zeros((3, n))
-    second = np.zeros((3, n, n))
-    third = np.zeros((3, n, n, n))
+    first = np.zeros((component_count, n))
+    second = np.zeros((component_count, n, n))
+    third = np.zeros((component_count, n, n, n))
 
     def shifted(*terms: tuple[int, int]) -> np.ndarray:
         shifts = [0] * n
@@ -230,38 +237,50 @@ def dipole_derivatives_from_values(
             shifts[index] += multiple
         return value(tuple(shifts))
 
+    def third_difference(indices, terms, divisor):
+        numerator = sum(terms)
+        if on_third_difference is not None:
+            on_third_difference(indices, numerator, terms)
+        return numerator / divisor
+
     for i in range(n):
         plus, minus = shifted((i, 1)), shifted((i, -1))
-        first[:, i] = (plus - minus) / (2 * h)
+        plus2, minus2 = shifted((i, 2)), shifted((i, -2))
+        if linear_stencil_order == 4:
+            first[:, i] = (minus2 - 8 * minus + 8 * plus - plus2) / (12 * h)
+        else:
+            first[:, i] = (plus - minus) / (2 * h)
         second[:, i, i] = (plus - 2 * center + minus) / h**2
-        third[:, i, i, i] = (
-            shifted((i, 2)) - 2 * plus + 2 * minus - shifted((i, -2))
-        ) / (2 * h**3)
+        third[:, i, i, i] = third_difference(
+            (i, i, i), (plus2, -2 * plus, 2 * minus, -minus2), 2 * h**3,
+        )
     if not single_mode_only:
         for i, j in combinations(range(n), 2):
             second[:, i, j] = second[:, j, i] = (
-            shifted((i, 1), (j, 1)) - shifted((i, 1), (j, -1))
-            - shifted((i, -1), (j, 1)) + shifted((i, -1), (j, -1))
-        ) / (4 * h**2)
+                shifted((i, 1), (j, 1)) - shifted((i, 1), (j, -1))
+                - shifted((i, -1), (j, 1)) + shifted((i, -1), (j, -1))
+            ) / (4 * h**2)
             for repeat, single in ((i, j), (j, i)):
-                derivative = (
-                shifted((repeat, 1), (single, 1))
-                - 2 * shifted((single, 1))
-                + shifted((repeat, -1), (single, 1))
-                - shifted((repeat, 1), (single, -1))
-                + 2 * shifted((single, -1))
-                - shifted((repeat, -1), (single, -1))
-            ) / (2 * h**3)
-                for indices in set(permutations((repeat, repeat, single))):
-                    third[(slice(None), *indices)] = derivative
-        for i, j, k in combinations(range(n), 3):
-            derivative = sum(
-            signs[0] * signs[1] * signs[2]
-            * shifted((i, signs[0]), (j, signs[1]), (k, signs[2]))
-            for signs in product((-1, 1), repeat=3)
-        ) / (8 * h**3)
-            for indices in permutations((i, j, k)):
-                third[(slice(None), *indices)] = derivative
+                indices = (repeat, repeat, single)
+                terms = (
+                    shifted((repeat, 1), (single, 1)),
+                    -2 * shifted((single, 1)),
+                    shifted((repeat, -1), (single, 1)),
+                    -shifted((repeat, 1), (single, -1)),
+                    2 * shifted((single, -1)),
+                    -shifted((repeat, -1), (single, -1)),
+                )
+                derivative = third_difference(indices, terms, 2 * h**3)
+                for order in set(permutations(indices)):
+                    third[(slice(None), *order)] = derivative
+        for indices in combinations(range(n), 3):
+            terms = tuple(
+                signs[0] * signs[1] * signs[2] * shifted(*zip(indices, signs))
+                for signs in product((-1, 1), repeat=3)
+            )
+            derivative = third_difference(indices, terms, 8 * h**3)
+            for order in permutations(indices):
+                third[(slice(None), *order)] = derivative
     return SonicPropertyDerivatives(first, second, third)
 
 
@@ -473,7 +492,7 @@ def run_esalci_gvpt2_protocol(
     if fermi_basis_policy not in {"complete", "tars_auto"}:
         raise ValueError("unsupported GVPT2 basis policy")
     if (fermi_basis_policy == "tars_auto"
-            and (max_quanta != 2 or resonance_policy not in {"fermi_auto", "gdv"})):
+            and (max_quanta != 2 or resonance_policy not in {"fermi_auto", "gdv", "gdv_legacy"})):
         raise ValueError("screened GVPT2 basis requires two quanta and Fermi-auto or GDV resonances")
     if (polyad_selection_policy == "fixed" and fermi_basis_policy == "complete"
             and comb(n - len(polyad_excluded_modes) + max_quanta, max_quanta)
@@ -497,8 +516,8 @@ def run_esalci_gvpt2_protocol(
         raise ValueError("source symmetry projection requires a property evaluator")
     if quartic_policy not in {"semidiagonal", "semidiagonal_analytic_metric", "complete"}:
         raise ValueError("quartic policy must be semidiagonal, semidiagonal_analytic_metric or complete")
-    if quartic_policy != "complete" and resonance_policy not in {"fermi_auto", "none"}:
-        raise ValueError("semidiagonal quartic field requires Fermi-only resonance treatment")
+    if quartic_policy != "complete" and resonance_policy not in {"fermi_auto", "none", "yang_bloino"}:
+        raise ValueError("semidiagonal quartic field requires a policy that supports incomplete quartic coverage")
     if (quartic_policy == "semidiagonal_analytic_metric" and metric_first_at_s is None
             and (b_matrix_at_s is None or b_prime_cartesian_at_s is None)):
         raise ValueError("analytic-metric protocol requires G prime or both B and B prime providers")

@@ -1,0 +1,30 @@
+{
+  "status": "approved",
+  "user_direction": "devi usare link che con APOC risolve il problema",
+  "model": "B3LYP-D3(BJ)/def2-TZVP, singlet TD",
+  "resources": {
+    "host": "oracle.sns.it",
+    "threads": 32,
+    "memory_GB": 128,
+    "concurrent_jobs": 1
+  },
+  "root_spaces": [
+    6,
+    8,
+    10,
+    12
+  ],
+  "selected_root": "APOC-selected S1 character",
+  "gradient_route": "#p B3LYP/def2TZVP EmpiricalDispersion=GD3BJ TD=(Singlets,NStates=6,Root=1) Pop=CM5 Guess=Read Force",
+  "final_hessian": "replace Force with Freq=Analytic",
+  "checkpoint_reuse": "%OldChk points to existing S1 checkpoint; subsequent points reuse accepted checkpoints",
+  "maximum_optimizer_steps": 50,
+  "new_DVR_points": 0,
+  "unchanged_jobs": [
+    "completed S0",
+    "running properties at S0"
+  ],
+  "note": "Pop=CM5 is automatically added by the existing LINK Gaussian adapter; included explicitly for keyword review.",
+  "authorization": "User: Autorizzo queste keyword; use LINK with APOC (1 November 2026)",
+  "approved_at_utc": "2026-11-01T18:55:39.512731+00:00"
+}

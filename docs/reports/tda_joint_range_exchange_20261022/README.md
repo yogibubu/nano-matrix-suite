@@ -125,8 +125,8 @@ completion. QUEST provenance, geometry and CC BY-SA 4.0 attribution are in
 `../tda_jk_finalization_20261022/protocol.json` and its `inputs/`.
 
 Run `tools/qualification/qualify_tda_joint_range_exchange.py` with
-`/example/compute-workspace/.venvs/matrix/bin/python` in the isolated Oracle root
-`/example/compute-workspace/MATRIX-runs/tda-jk-qualification-20261022-v1`, followed by
+`/home/enzo/.venvs/matrix/bin/python` in the isolated Oracle root
+`/home/enzo/MATRIX-runs/tda-jk-qualification-20261022-v1`, followed by
 `tools/qualification/summarize_tda_joint_range_exchange.py --plot`.
 No production package source or default is modified for these scans.
 

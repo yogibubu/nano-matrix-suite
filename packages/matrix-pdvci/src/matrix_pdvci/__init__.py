@@ -2,6 +2,8 @@
 
 __version__ = "0.1.0rc9"
 
+from .reduced_internal import perturbative_stretch_mode, solve_reduced_pdvci, reduced_potential_terms
+
 from .mcscf import (ModalMCSCFSettings, ModalMCSCFResult, ModalMCSCFIteration,
                     state_averaged_mcscf)
 from .grouped import (GroupedSelectionSettings, GroupedSelectionResult, SelectedSpace,
@@ -29,6 +31,7 @@ from .symmetry import ProductSymmetry
 from .self_energy import SelfEnergyEvaluation, feshbach_self_energy, quasiparticle_weight
 
 __all__ = [
+    "perturbative_stretch_mode", "solve_reduced_pdvci", "reduced_potential_terms",
     "ModalMCSCFSettings", "ModalMCSCFResult", "ModalMCSCFIteration",
     "state_averaged_mcscf",
     "GroupedSelectionSettings", "GroupedSelectionResult", "SelectedSpace",
@@ -60,3 +63,9 @@ __all__ = [
     "solve_dressed_selected_vci",
     "__version__",
 ]
+
+# Existing complete-reference algebraic production owner.
+from .algebraic import PDVCI, AlgebraicPDVCI
+from .product_algebraic import product_reference_with_accurate_modes
+from .vp2td_input import save_reference, load_reference
+__all__ += ["PDVCI", "AlgebraicPDVCI", "product_reference_with_accurate_modes", "save_reference", "load_reference"]

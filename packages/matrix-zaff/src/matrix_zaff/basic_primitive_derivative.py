@@ -155,7 +155,7 @@ def analytic_basic_primitive_second_derivative(
 
     coords = np.asarray(coordinates_angstrom, dtype=float)
     function = str(primitive.function).upper()
-    if function not in {"R", "A", "D", "U"}:
+    if function not in {"R", "A", "D", "L", "U"}:
         raise ValueError(f"unsupported basic ZAFF primitive: {function}")
     atoms = tuple(int(atom) for atom in primitive.atoms)
     ordered_atoms = tuple(sorted(set(atoms)))
@@ -176,7 +176,9 @@ def analytic_basic_primitive_second_derivative(
                 )
             )
         jets[atom] = row
-    value = _basic_primitive_value_jet(function, atoms, jets)
+    value = _basic_primitive_value_jet(
+        function, atoms, jets, mode=int(getattr(primitive, "mode", 0))
+    )
     if not np.all(np.isfinite(value.hess)):
         raise FloatingPointError("non-finite analytic basic-primitive derivative")
     entries: list[tuple[int, int, float]] = []
@@ -207,7 +209,7 @@ def analytic_basic_primitive_hessian_vector(
     if direction.shape != coords.shape:
         raise ValueError("primitive Hessian-vector dimensions are inconsistent")
     function = str(primitive.function).upper()
-    if function not in {"R", "A", "D", "U"}:
+    if function not in {"R", "A", "D", "L", "U"}:
         raise ValueError(f"unsupported basic ZAFF primitive: {function}")
     atoms = tuple(int(atom) for atom in primitive.atoms)
     ordered_atoms = tuple(sorted(set(atoms)))
@@ -229,7 +231,9 @@ def analytic_basic_primitive_hessian_vector(
                 )
             )
         jets[atom] = row
-    value = _basic_primitive_value_jet(function, atoms, jets)
+    value = _basic_primitive_value_jet(
+        function, atoms, jets, mode=int(getattr(primitive, "mode", 0))
+    )
     if not np.all(np.isfinite(value.grad_dot)):
         raise FloatingPointError("non-finite analytic primitive Hessian-vector product")
     product = np.zeros(coords.size)
@@ -239,7 +243,7 @@ def analytic_basic_primitive_hessian_vector(
     return product
 
 
-def _basic_primitive_value_jet(function, atoms, jets):
+def _basic_primitive_value_jet(function, atoms, jets, *, mode=0):
     points = [jets[atom] for atom in atoms]
     if function == "R":
         return _norm(_sub(points[0], points[1]))
@@ -247,6 +251,22 @@ def _basic_primitive_value_jet(function, atoms, jets):
         left = _unit(_sub(points[0], points[1]))
         right = _unit(_sub(points[2], points[1]))
         return _acos(_dot(left, right))
+    if function == "L":
+        if mode not in {-1, -2}:
+            raise ValueError("linear-bend primitive requires mode -1 or -2")
+        left = _unit(_sub(points[0], points[1]))
+        right = _unit(_sub(points[2], points[1]))
+        trial_values = (0.0, 1.0, 0.0) if abs(left[0].val) > 0.9 else (1.0, 0.0, 0.0)
+        trial = [left[0]._coerce(value) for value in trial_values]
+        e1 = _unit(_cross(left, trial))
+        e2 = _unit(_cross(left, e1))
+        bend = _add(left, right)
+        return _dot(bend, e1 if mode == -1 else e2)
+    if function == "U":
+        center, first, second, out = points
+        vector = _unit(_sub(out, center))
+        normal = _unit(_cross(_sub(first, center), _sub(second, center)))
+        return -_asin(_dot(vector, normal))
     if function == "D":
         p0, p1, p2, p3 = points
         b0 = _neg(_sub(p1, p0))
@@ -255,16 +275,6 @@ def _basic_primitive_value_jet(function, atoms, jets):
         v = _sub(b0, _scale(b1, _dot(b0, b1)))
         w = _sub(b2, _scale(b1, _dot(b2, b1)))
         return _atan2(_dot(_cross(b1, v), w), _dot(v, w))
-    if function == "U":
-        vector = _sub(points[3], points[0])
-        normal = _cross(_sub(points[1], points[0]), _sub(points[2], points[0]))
-        sine = _dot(_unit(vector), _unit(normal))
-        return _unary(
-            _asin(sine),
-            lambda value: -value,
-            lambda _value: -1.0,
-            lambda _value: 0.0,
-        )
     raise ValueError(f"unsupported basic ZAFF primitive: {function}")
 
 
@@ -375,3 +385,24 @@ __all__ = [
     "analytic_basic_primitive_hessian_vector",
     "analytic_basic_primitive_second_derivative",
 ]
+
+
+def analytic_bend_cosine_coordinates(coordinates: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Values and Cartesian jets of the two bond lengths and angle cosine."""
+    points = []
+    for point, coords in enumerate(np.asarray(coordinates, dtype=float).reshape(3, 3)):
+        row = []
+        for axis, value in enumerate(coords):
+            gradient = np.zeros(9)
+            gradient[3 * point + axis] = 1.0
+            row.append(_Jet2(value, gradient, np.zeros((9, 9))))
+        points.append(row)
+    left = _sub(points[0], points[1])
+    right = _sub(points[2], points[1])
+    jets = (_norm(left), _norm(right), _dot(_unit(left), _unit(right)))
+    return (
+        np.asarray([jet.val for jet in jets]),
+        np.asarray([jet.grad for jet in jets]),
+        np.asarray([jet.hess for jet in jets]),
+    )
+

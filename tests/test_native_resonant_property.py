@@ -11,6 +11,41 @@ from matrix_trinity.reduced_resonant_transitions import PairReducedField, PairRe
 from tests.test_trinity_reduced_transition_polynomials import _case
 
 
+def test_vectorized_direct_masks_keep_only_direct_edges_and_explicit_states():
+    states = tuple((i, 0) for i in range(6))
+    h = np.array([[0, 1e-12, 2e-12, 0], [1e-12, 0, 1., 0],
+                  [2e-12, 1., 0, 1j], [0, 0, -1j, 0]])
+    result = SimpleNamespace(states=states, blocks=(dict(indices=np.array([0, 2, 3, 5]),
+        hamiltonian_cm=h, direct_resonance_states=((states[1], states[4]),)),))
+    actual = _direct_polyad_exclusions(result)
+    assert actual[states[0]] == frozenset((states[0], states[3]))
+    assert states[5] not in actual[states[0]]  # No transitive closure.
+    assert actual[states[1]] == frozenset((states[1], states[4]))
+    assert actual[states[5]] == frozenset((states[5], states[3]))
+
+
+def test_native_preparation_matches_python_tables_without_unused_shift_codes():
+    from matrix_trinity.native_resonant_property import _pack, _packed_parities
+    from matrix_trinity.reduced_resonant_transitions import _gf2_basis, _gf2_reduce, _parity_mask
+    rng, tensors, _, _ = _case(3, True)
+    arrays = tuple(rng.normal(size=(2,)+(3,)*r) for r in (1, 2, 3))
+    field = PairReducedField(*tensors, {}, prepare_codes=False)
+    assert not field.shift_codes and not field.support_codes
+    native = NativeResonantProperty(field, *arrays)
+    reference = PairReducedProperty(PairReducedField(*tensors, {}), *arrays)
+    for actual, expected in zip(native.data, _pack(reference)):
+        np.testing.assert_array_equal(actual, expected)
+    assert all(_gf2_reduce(v, native.h_symmetry_basis) == 0 for v in reference.h_symmetry_basis)
+    assert all(_gf2_reduce(v, reference.h_symmetry_basis) == 0 for v in native.h_symmetry_basis)
+    assert native.allowed_property_cosets == reference.allowed_property_cosets
+    # Above 64 bits, the mask must retain every mode and the sign parity.
+    shifts = rng.integers(-3, 4, (101, 137))
+    expected = {_parity_mask(s) for s in shifts}
+    assert set(_packed_parities(shifts, chunk_size=17)) == expected
+    basis = _gf2_basis(expected)
+    assert {_gf2_reduce(v, basis) for v in expected} == {0}
+
+
 @pytest.mark.parametrize('metric', [False, True])
 @pytest.mark.parametrize('momentum', [False, True])
 def test_native_orders_cold_hot_and_direct_exclusions(metric, momentum):
@@ -210,3 +245,28 @@ def test_shared_emission_packets_match_separate_complex_sources(monkeypatch):
                                operator_controls=dict(maximum_workspace_bytes=1))
     with pytest.raises(ValueError, match='unique'):
         gvpt2_emission_packets(result, native, [1, 1], coordinate_id='shared')
+
+
+def test_carried_hash_codes_wrap_exactly_above_64_modes():
+    from matrix_trinity.native_resonant_property import _hash
+    rng = np.random.default_rng(7021)
+    weights = rng.integers(1, np.iinfo(np.uint64).max, 137, dtype=np.uint64)
+    mask = (1 << 64)-1
+    for _ in range(100):
+        n = rng.integers(0, 2**30, 137, dtype=np.int64)
+        step = rng.integers(-4, 5, 137, dtype=np.int64)
+        first, delta = int(_hash(n, weights)), int(_hash(step, weights))
+        assert int(_hash(n+step, weights)) == (first+delta)&mask
+        assert int(_hash(-step, weights)) == (-delta)&mask
+
+
+def test_carried_field_hashes_preserve_moments_with_total_collisions():
+    rng, tensors, _, _ = _case(3, True)
+    arrays = tuple(rng.normal(size=(2,)+(3,)*rank) for rank in (1, 2, 3))
+    native = NativeResonantProperty(PairReducedField(*tensors, {}), *arrays, moment_cache_bytes=0)
+    initial = np.array([[2, 0, 0], [1, 0, 1], [0, 1, 0], [1, 1, 0]])
+    final = np.array([[0, 1, 2], [0, 2, 0], [1, 0, 2], [0, 0, 2]])
+    expected = native.moments(initial, final)
+    native.data = native.data._replace(weights=np.zeros_like(native.data.weights),
+                                       hashes=np.zeros_like(native.data.hashes))
+    np.testing.assert_array_equal(native.moments(initial, final), expected)

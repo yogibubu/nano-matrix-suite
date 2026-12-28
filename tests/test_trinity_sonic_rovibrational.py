@@ -98,3 +98,14 @@ def test_linear_molecule_retains_both_transverse_rotational_axes() -> None:
     assert result.equilibrium_b_cm == pytest.approx((2.5, 2.5))
     assert result.delta_b_cm == pytest.approx((0.1, 0.1))
     assert result.tau_cm.shape == (2, 2, 2, 2)
+
+
+def test_quartic_passive_partition_is_additive_and_frame_covariant():
+    from matrix_trinity.sonic_rovibrational import quartic_rotational_tensor_from_modal_metric
+    rng=np.random.default_rng(71);w=np.array([100.,300.]);g=np.zeros((5,5,2));x=rng.normal(size=(3,3,2));g[2:,2:]=x+x.swapaxes(0,1)
+    total=quartic_rotational_tensor_from_modal_metric(w,g)
+    parts=sum(quartic_rotational_tensor_from_modal_metric(w,g,retained_modes=[i]) for i in range(2))
+    np.testing.assert_allclose(total,parts,atol=1e-15)
+    R=np.linalg.qr(rng.normal(size=(3,3)))[0];rot=g.copy();rot[2:,2:]=np.einsum('ia,ijk,jb->abk',R,g[2:,2:],R)
+    expected=np.einsum('ia,jb,kc,ld,ijkl->abcd',R,R,R,R,total)
+    np.testing.assert_allclose(quartic_rotational_tensor_from_modal_metric(w,rot),expected,atol=1e-14)

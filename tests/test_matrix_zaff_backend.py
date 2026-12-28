@@ -115,6 +115,12 @@ def test_artifact_runs_transferable_seed_through_all_derivative_tiers(tmp_path):
     assert energy.gradient_hartree_per_bohr is None
     assert gradient.hessian_hartree_per_bohr2 is None
     assert hessian.hessian_hartree_per_bohr2.shape == (9, 9)
+    assert hessian.execution["hessian_runtime"] == (
+        "persistent_analytic_dense_plus_hvp"
+    )
+    assert hessian.execution["hessian_operator_compilations"] == 1
+    assert hessian.execution["hessian_vector_products"] == 9
+    assert hessian.execution["hessian_geometry_pair_builds"] == 1
     assert energy.execution["coordinate_transform_backend"] == "NONE_ENERGY_ONLY"
 
 

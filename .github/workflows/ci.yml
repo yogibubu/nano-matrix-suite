@@ -10,7 +10,7 @@ on:
 jobs:
   macos-arm64-smoke:
     name: macOS arm64 smoke and hardware routing
-    runs-on: macos-15
+    runs-on: macos-14
     timeout-minutes: 25
     env:
       MPLBACKEND: Agg
@@ -39,8 +39,6 @@ jobs:
           source scripts/matrix_env.sh
           matrix-set
           matrix-install-runtime-deps
-          # Use the same binary PySCF release as the arm64 runtime lock.
-          python -m pip install --only-binary=pyscf pyscf==2.14.0
           matrix-install-source
       - name: Validate arm64 package graph and routing
         shell: bash
@@ -51,6 +49,8 @@ jobs:
           python tools/maintenance/sync_matrix_versions.py --check
           python tools/audit/check_package_dependencies.py --check
           python tools/audit/check_repository_hygiene.py
+          ./scripts/reference-python tools/audit/check_matrix_import_isolation.py --expected-root "$GITHUB_WORKSPACE" --source-root "$GITHUB_WORKSPACE"
+          ./scripts/reference-python -m pytest -q tests/test_tool_registry.py tests/test_matrix_import_isolation.py tests/test_matrix_maintenance_cleanup.py tests/test_model_retry_campaign.py
           python tools/audit/check_compatibility_consumers.py
           python tools/build/write_runtime_manifest.py --output /tmp/matrix-runtime-manifest.json
           python tools/audit/check_runtime_parity.py /tmp/matrix-runtime-manifest.json /tmp/matrix-runtime-manifest.json
@@ -63,6 +63,18 @@ jobs:
           matrix-set
           python -m matrix_core.host_capabilities --matrix-root "$GITHUB_WORKSPACE" --name MAC-STUDIO-CI > macos-arm64-snapshot.json
           python tools/audit/compare_host_capability_snapshots.py macos-arm64-snapshot.json --output macos-arm64-capability-report.json
+      - name: Controlled LINK SATI LOCK regression
+        shell: bash
+        run: |
+          source scripts/matrix_env.sh
+          matrix-runtime-set
+          python -m matrix_core.scientific_regression --output "$RUNNER_TEMP/scientific-regression"
+      - name: Upload scientific numerical and resource baseline
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: scientific-regression-macos-arm64
+          path: ${{ runner.temp }}/scientific-regression/benchmark.json
       - name: Upload arm64 capability report
         uses: actions/upload-artifact@v4
         with:
@@ -139,6 +151,8 @@ jobs:
           python -m pip --version
           python -m pip list
           python tools/audit/check_repository_hygiene.py
+          ./scripts/reference-python tools/audit/check_matrix_import_isolation.py --expected-root "$GITHUB_WORKSPACE" --source-root "$GITHUB_WORKSPACE"
+          ./scripts/reference-python -m pytest -q tests/test_tool_registry.py tests/test_matrix_import_isolation.py tests/test_matrix_maintenance_cleanup.py tests/test_model_retry_campaign.py
           python tools/audit/check_compatibility_consumers.py
 
       - name: Smoke test CLI and imports
@@ -164,7 +178,6 @@ jobs:
               "matrix_gaussian",
               "matrix_qm",
               "matrix_rovib",
-              "matrix_neo",
               "matrix_thermo",
               "matrix_dvr",
               "matrix_vpt2_vci",
@@ -241,6 +254,19 @@ jobs:
           matrix-set
           python -m matrix_core.protocol_library --verify-implementations --require-complete
           python tools/campaigns/run_ci_core_tests.py
+
+      - name: Controlled LINK SATI LOCK regression
+        shell: bash
+        run: |
+          source scripts/matrix_env.sh
+          matrix-runtime-set
+          python -m matrix_core.scientific_regression --output "$RUNNER_TEMP/scientific-regression"
+      - name: Upload scientific numerical and resource baseline
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: scientific-regression-linux-${{ matrix.python-version }}
+          path: ${{ runner.temp }}/scientific-regression/benchmark.json
 
   oracle-clean-install:
     name: ORACLE clean install (Python ${{ matrix.python }})

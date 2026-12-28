@@ -483,10 +483,12 @@ class PersistentVerletNeighborList:
         ):
             raise ValueError("Verlet-list coordinates must have shape (atoms, 3)")
         if self._needs_rebuild(coordinates):
-            self.candidate_pairs = build_nonbonded_neighbor_list(
+            # Cell traversal changes after a restart. A fixed pair order
+            # preserves the force summation independently of the cached skin.
+            self.candidate_pairs = tuple(sorted(build_nonbonded_neighbor_list(
                 coordinates,
                 cutoff_bohr=self.cutoff_bohr + self.skin_bohr,
-            )
+            )))
             self.candidate_pair_array = np.asarray(
                 self.candidate_pairs, dtype=np.intp
             ).reshape(-1, 2)

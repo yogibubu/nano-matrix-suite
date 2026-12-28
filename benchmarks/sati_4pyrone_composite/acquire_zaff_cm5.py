@@ -12,7 +12,7 @@ from matrix_gaussian.fchk import read_gaussian_fchk
 from matrix_chem import BOHR_TO_ANGSTROM
 from matrix_chem.topology.elements import atomic_symbol
 p=argparse.ArgumentParser();p.add_argument('--analyze',type=Path);a=p.parse_args()
-BASE=ROOT/'native_zaff_4pyrone_20261023';OUT=BASE/'cm5-pbe0-def2svp';GDV=Path('/example/compute-workspace/gaussian_versions/gdv.j32/gdv')
+BASE=ROOT/'native_zaff_4pyrone_20261023';OUT=BASE/'cm5-pbe0-def2svp';GDV=Path('/home/enzo/gaussian_versions/gdv.j32/gdv')
 if a.analyze:
  resource.setrlimit(resource.RLIMIT_AS,(128*1024**3,)*2)
  from matrix_apoc.service import analyze_source,save_apoc_analysis
@@ -34,8 +34,8 @@ policy=hierarchy
 if policy['population']['method']!='PBE0/def2-SVP':raise RuntimeError('population protocol changed')
 OUT.mkdir(exist_ok=True)
 paths={
- 'S0':Path('/example/compute-workspace/matrix/jobs/20261022-061632-gdv32-4pyrone_S0_rDSD_D3_def2TZVP_opt_freq/4pyrone_S0_rDSD_D3_def2TZVP'),
- 'T1':Path('/example/compute-workspace/matrix/jobs/20261022-071754-gdv32-4pyrone_T1_rDSD_from_B3LYP_C2v_state3A2_opt_freq/4pyrone_T1_rDSD_from_B3LYP_C2v_state3A2_opt_freq')}
+ 'S0':Path('/home/enzo/matrix/jobs/20261022-061632-gdv32-4pyrone_S0_rDSD_D3_def2TZVP_opt_freq/4pyrone_S0_rDSD_D3_def2TZVP'),
+ 'T1':Path('/home/enzo/matrix/jobs/20261022-071754-gdv32-4pyrone_T1_rDSD_from_B3LYP_C2v_state3A2_opt_freq/4pyrone_T1_rDSD_from_B3LYP_C2v_state3A2_opt_freq')}
 def run(state):
  directory=OUT/state;directory.mkdir(exist_ok=True);source=paths[state].with_suffix('.fchk');old=paths[state].with_suffix('.chk');raw=read_gaussian_fchk(source);xyz=raw.cartesian_coordinates_bohr*BOHR_TO_ANGSTROM
  request=dict(state=state,population_method='PBE0/def2-SVP',hierarchy=policy['protocol_id'],coordinates_angstrom=xyz.tolist(),atomic_numbers=raw.atomic_numbers.tolist(),charge=0,multiplicity=3 if state=='T1' else 1,geometry_source_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),memory_GB=128,threads=8)

@@ -61,6 +61,6 @@ templates live in `qm/gaussian_anharm/readanharm_template`.  Dated remote job
 directories, native logs and formatted checkpoints remain local runtime
 artifacts and are intentionally excluded from git.
 
-Remote calculations are submitted to `researcher@oracle.example.invalid` with MATRIX's
+Remote calculations are submitted to `enzo@oracle` with MATRIX's
 `matrix-submit` wrapper.  Generated inputs, manifests, logs and numerical
 results live below this directory and retain their method and unit metadata.

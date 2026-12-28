@@ -856,3 +856,13 @@ from .spin_polarized import SpinPolarizedGFN2Calculator, SpinPolarizedGFN2Result
 from .spin_hessian import SpinPolarizedHessian
 
 from .spin_profile import SpinParameterProfile
+from .nosi_surface import (PreparedNOSIModel,NOSIStateResult,NOSISurfaceResult,
+                           save_nosi_result,load_nosi_result)
+__all__ += ['PreparedNOSIModel','NOSIStateResult','NOSISurfaceResult',
+            'save_nosi_result','load_nosi_result']
+
+from .optical_response import (
+    FullOpticalResponseModel, MolecularOpticalResponse, molecular_optical_response,
+)
+
+__all__ += ["FullOpticalResponseModel", "MolecularOpticalResponse", "molecular_optical_response"]

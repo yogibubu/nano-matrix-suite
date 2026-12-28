@@ -1,31 +1,17 @@
 {
-  "schema": "matrix.zaff.level_manifest.v1",
-  "version": "4.0.0",
-  "radial_form_contract": {
-    "all_levels": "one permanent inverse-distance stretch family from ZAFF0 onward",
-    "ZAFF0": "translate the synthon-interpolated MM3 Morse prior once to De[1-(r0/r)^p]^2 with p=alpha*r0, preserving r0, De and k2",
-    "ZAFF1_to_ZAFF3": "update r0 and p and add asymptotically vanishing inverse-distance corrections and couplings without replacing the base function",
-    "legacy": "old serialized Morse fields remain readable but are not emitted by the v6 compiler"
-  },
+  "schema": "matrix.zaff.level_manifest.v2",
+  "version": "2.0.0",
   "electronic_reference": {
-    "owner": "ORACLE",
-    "preferred": {
-      "backend": "any validated QM code through APOC",
-      "method": "PBE0",
-      "basis": "def2-SVP",
-      "observables": [
-        "intrinsic_CM5",
-        "Mayer_bond_orders",
-        "atomic_synthons"
-      ]
-    },
-    "empirical_fallback": {
-      "qm_calculations_required": false,
-      "charges": "ORACLE electronegativity estimate",
-      "bond_orders": "ORACLE Pauling estimate",
-      "atomic_synthons": "constructed from the same complete empirical state"
-    },
-    "selection": "ORACLE records one complete provenance route; partial atomwise mixing is forbidden"
+    "backend": "any validated QM code through APOC",
+    "method": "PBE0",
+    "basis": "def2-TZVP",
+    "population_owner": "APOC",
+    "observables": [
+      "intrinsic_CM5",
+      "Mayer_bond_orders",
+      "atomic_synthons"
+    ],
+    "reason": "PBE0 has one functional definition across codes; def2-TZVP balances cost and accuracy"
   },
   "synthon_typing": {
     "descriptor_fields": [
@@ -58,7 +44,7 @@
     "noncovalent_retyping": false
   },
   "radial_contract": {
-    "form": "undamped Exp-PE modified-Morse polynomial",
+    "form": "damped Exp-PE modified-Morse polynomial",
     "reference_path": "analytic",
     "large_system_path": "squared-distance lookup tables",
     "fitted_families": [
@@ -67,110 +53,116 @@
     ],
     "selection_rule": "same Hamiltonian and declared error tolerance on analytic and lookup paths"
   },
+  "zaff0_zaff1_functional_contract": {
+    "basis_id": "ZAFF_COMMON_ANALYTIC_FORMS_V1",
+    "identical_functional_forms": true,
+    "allowed_changes_at_zaff1": [
+      "bare equilibrium centers",
+      "force constants",
+      "selected couplings"
+    ],
+    "forbidden_changes_at_zaff1": [
+      "replacement of a ZAFF0 one-coordinate functional form",
+      "change of switching function",
+      "change of asymptotic limit"
+    ]
+  },
   "levels": [
     {
       "id": "ZAFF0",
       "aliases": [
-        "Z0",
         "FAST",
         "ZFAST",
         "ZAFF-fast",
-        "zaff-fast"
+        "Z0",
+        "zaff0"
       ],
       "extends": null,
-      "geometry": "rigid bonds and angles; acyclic torsions and intermolecular rigid-body coordinates remain active",
+      "functional_basis": "ZAFF_COMMON_ANALYTIC_FORMS_V1",
+      "geometry": "transferable chemical field",
       "active_terms": [
-        "primitive bonded stretches and bends",
-        "intrinsic CM5 Gaussian electrostatics",
-        "isotropic synthon-pair Exp-PE",
-        "directional H-bond Exp-PE",
-        "directional X-bond Exp-PE",
-        "synthon-typed GFN-FF-derived Fourier torsions",
-        "validated primitive ring terms",
-        "optional declared reaction field and confinement"
+        "inverse-power dissociative stretches",
+        "bounded valence functions",
+        "Gaussian all-pair electrostatics",
+        "Exp-PE nonbonded interactions",
+        "synthon-typed Fourier torsions"
       ],
       "parameter_owner": "resident ZAFF libraries compiled by ARCHITECT",
-      "required_qm_derivatives": [],
-      "population_routes": [
-        "complete CM5 charges and Mayer bond orders for the full system",
-        "validated overlapping-fragment CM5/Mayer assembly",
-        "no-QM ORACLE electronegativity/Pauling fallback"
-      ],
-      "parameter_sources": {
-        "stretches": "MM3 atom-type Morse library with synthon interpolation, translated once to the permanent generalized inverse-power form",
-        "angles_and_other_valence": "resident GAFF/GAFF2 atom-type library with synthon interpolation",
-        "torsions": "GFN-FF-analogous synthon rules in periodic ZAFF form",
-        "van_der_Waals": "GAFF/GAFF2 refitted to ZAFF Exp-PE",
-        "electrostatics": "all-pair Gaussian charges from the selected ORACLE population route"
-      }
+      "required_qm_derivatives": []
     },
     {
       "id": "ZAFF1",
       "aliases": [
         "Z1",
-        "Z1-diagonal",
         "zaff1"
       ],
       "extends": "ZAFF0",
-      "geometry": "reference geometry plus total or declared partial Hessian information",
+      "functional_basis": "ZAFF_COMMON_ANALYTIC_FORMS_V1",
+      "geometry": "reference-stationary compact field",
       "active_terms": [
-        "all ZAFF0 transferable and nonbonded terms",
-        "Pareto-selected diagonal primitive field constrained by the available Hessian information",
-        "generalized inverse-power stretches with De fixed from the ZAFF library",
-        "all dissociating couplings between X-H stretches sharing one heavy atom"
+        "all ZAFF0 terms",
+        "Pareto-selected diagonal curvature",
+        "compulsory geminal X-H stretch couplings"
       ],
       "parameter_owner": "ARCHITECT",
       "required_qm_derivatives": [
+        "reference geometry",
         "total or declared partial Hessian"
-      ],
-      "selection": "Pareto accuracy, locality, sparsity and symmetry; ZAFF0 priors remain in unconstrained directions of a partial Hessian"
+      ]
     },
     {
       "id": "ZAFF2",
       "aliases": [
         "Z2",
-        "ZAFF-flex",
-        "zaff-flex"
+        "zaff2"
       ],
       "extends": "ZAFF1",
-      "geometry": "complete QM harmonic field retained in native asymptotically correct ZAFF forms",
+      "geometry": "complete harmonic field",
       "active_terms": [
         "all ZAFF1 terms",
-        "the same generalized inverse-power stretches constrained by the complete QM Hessian and fixed library De asymptotes",
-        "all harmonic couplings in native switched ZAFF form",
-        "certified pruning of spectroscopically irrelevant couplings only"
+        "complete corrected-QM harmonic response in native ZAFF forms"
       ],
       "parameter_owner": "ARCHITECT",
       "required_qm_derivatives": [
-        "complete Hessian"
+        "complete QM Hessian"
       ]
     },
     {
       "id": "ZAFF3",
       "aliases": [
         "Z3",
+        "zaff3"
+      ],
+      "extends": "ZAFF2",
+      "geometry": "complete acquired local anharmonic field",
+      "active_terms": [
+        "all ZAFF2 terms",
+        "local cubic and quartic response",
+        "complete declared LAM scans"
+      ],
+      "parameter_owner": "ARCHITECT",
+      "required_qm_derivatives": [
+        "displaced energies, gradients or Hessians",
+        "LAM scans"
+      ]
+    },
+    {
+      "id": "ZAFF4",
+      "aliases": [
+        "Z4",
         "ZAFF-full",
         "zaff-full"
       ],
-      "extends": "ZAFF2",
-      "geometry": "complete anharmonic field in native asymptotically correct ZAFF forms",
+      "extends": "ZAFF3",
+      "geometry": "rank-complete observed response",
       "active_terms": [
-        "all ZAFF2 terms",
-        "complete diagonal and off-diagonal anharmonic field supported by the acquired derivative order",
-        "periodic Fourier LAM valleys and switched LAM-SAM couplings",
-        "all additional native ZAFF terms required by independent anharmonic certification"
+        "all ZAFF3 terms",
+        "independently observed mixed cubic and quartic response"
       ],
-      "reduction_policy": "fit the complete acquired anharmonic field first; any subsequent pruning is a separately certified compression and does not define ZAFF3",
       "parameter_owner": "ARCHITECT",
       "required_qm_derivatives": [
-        "Hessian",
-        "displaced Hessians, gradients or equivalent anharmonic training data"
+        "rank-completing independent observations"
       ]
     }
-  ],
-  "hydrogen_bond_contract": {
-    "ordinary_contact": "directional nonbonded term with C2 radial switch and angular envelope",
-    "transferable_hydrogen": "automatic ORACLE promotion to redundant bicoordinated covalent domain",
-    "double_counting": "the ordinary hydrogen-bond term is excluded after promotion"
-  }
+  ]
 }

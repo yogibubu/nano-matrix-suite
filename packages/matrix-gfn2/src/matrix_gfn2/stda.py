@@ -170,22 +170,32 @@ def _screened_kernel_with_derivative(
 def closed_shell_stda_matrix_derivative(
     state: GFN2OrbitalState,
     result: ClosedShellSTDAResult,
-    overlap_derivative: np.ndarray,
-    coefficient_derivative: np.ndarray,
-    orbital_energy_derivative: np.ndarray,
+    overlap_derivative: np.ndarray | None = None,
+    coefficient_derivative: np.ndarray | None = None,
+    orbital_energy_derivative: np.ndarray | None = None,
     *,
     spectral_range_ev: float = 7.0,
     maximum_configuration_energy_ev: float | None = None,
 ) -> ClosedShellSTDAMatrixDerivative:
-    """Differentiate the literal fixed-selection ``std2 -xtb`` TDA matrix."""
+    """Assemble the fixed-selection sTDA matrix, with optional nuclear derivatives."""
 
     from .sf_tda_gradient import _pair_populations as derivative_pair_populations
     from .sf_tda_gradient import _square_root_frechet_derivatives
 
-    ds = np.asarray(overlap_derivative, dtype=float)
-    dc = np.asarray(coefficient_derivative, dtype=float)
-    de = np.asarray(orbital_energy_derivative, dtype=float)
-    expected = (len(state.atomic_numbers), 3, state.nao, state.nao)
+    supplied = (overlap_derivative, coefficient_derivative, orbital_energy_derivative)
+    value_only = all(item is None for item in supplied)
+    if not value_only and any(item is None for item in supplied):
+        raise ValueError("Supply all sTDA derivative inputs or omit them all")
+    directions = (0 if value_only else len(state.atomic_numbers), 3)
+    expected = (*directions, state.nao, state.nao)
+    if value_only:
+        ds = np.empty(expected)
+        dc = np.empty((*directions, state.nao, state.nmo))
+        de = np.empty((*directions, state.nmo))
+    else:
+        ds = np.asarray(overlap_derivative, dtype=float)
+        dc = np.asarray(coefficient_derivative, dtype=float)
+        de = np.asarray(orbital_energy_derivative, dtype=float)
     if ds.shape != expected or dc.shape != (*expected[:2], state.nao, state.nmo):
         raise ValueError("closed-shell sTDA orbital derivatives have incompatible shapes")
     if de.shape != (*expected[:2], state.nmo):
@@ -270,6 +280,8 @@ def closed_shell_stda_matrix_derivative(
     gamma_k, dgamma_k = _screened_kernel_with_derivative(
         state.coordinates_bohr, average, 2.0
     )
+    if value_only:
+        dgamma_j, dgamma_k = dgamma_j[:0], dgamma_k[:0]
     exchange = 2.0 * np.einsum("xA,AB,yB->xy", qia, gamma_k, qia, optimize=True)
     dexchange = 2.0 * (
         np.einsum("...xA,AB,yB->...xy", dqia, gamma_k, qia, optimize=True)
@@ -408,10 +420,7 @@ def grimme_xtb_stda(
     if selection_reference is not None:
         if selection_reference.selection is None:
             raise ValueError("sTDA selection reference must be frozen explicitly")
-        shape = (len(state.atomic_numbers), 3)
         matrix = closed_shell_stda_matrix_derivative(state, selection_reference,
-            np.zeros((*shape, state.nao, state.nao)),
-            np.zeros((*shape, state.nao, state.nmo)), np.zeros((*shape, state.nmo)),
             spectral_range_ev=spectral_range_ev,
             maximum_configuration_energy_ev=maximum_configuration_energy_ev).matrix_hartree
         values, vectors = np.linalg.eigh(matrix)
@@ -534,10 +543,8 @@ def freeze_closed_shell_stda_selection(state, result, *, spectral_range_ev=7.0,
     """Keep the initial parent, primary, secondary and rejected spaces fixed."""
     if result.selection is not None:
         return result
-    shape = (len(state.atomic_numbers), 3)
     matrix = closed_shell_stda_matrix_derivative(state, result,
-        np.zeros((*shape, state.nao, state.nao)), np.zeros((*shape, state.nao, state.nmo)),
-        np.zeros((*shape, state.nmo)), spectral_range_ev=spectral_range_ev,
+        spectral_range_ev=spectral_range_ev,
         maximum_configuration_energy_ev=maximum_configuration_energy_ev)
     return replace(result, selection=matrix.selection)
 

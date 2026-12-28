@@ -48,8 +48,11 @@ def test_canonical_b_prime_registry_distinguishes_body_fixed_translation():
     assert tuple(item.mode for item in capabilities) == (
         B_PRIME_ANALYTIC,
         B_PRIME_ANALYTIC_ZERO,
-        B_PRIME_NUMERICAL_AUDIT,
+        B_PRIME_ANALYTIC,
     )
     derivative = build_sparse_gic_b_matrix_derivative(definition, parallel_workers=0)
-    assert derivative.analytic_primitive_count == 2
-    assert derivative.numerical_fallback_primitives == ("FT",)
+    assert derivative.analytic_primitive_count == 3
+    assert derivative.numerical_fallback_primitives == ()
+    from matrix_zaff.bmatrix_derivative import build_sparse_gic_b_matrix_derivative_numerical
+    numerical = build_sparse_gic_b_matrix_derivative_numerical(definition, parallel_workers=0)
+    np.testing.assert_allclose(derivative.to_dense(), numerical.to_dense(), atol=1e-7, rtol=1e-7)

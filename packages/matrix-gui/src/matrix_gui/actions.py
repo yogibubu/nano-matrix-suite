@@ -2148,6 +2148,8 @@ def morpheus_msr_action(
         "--backend",
         "python",
         "--compare-free-fit",
+        "--max-iter",
+        "500",
     ]
     geometry_policy = msr_geometry_policy(source_method)
     strict_geometry = geometry_policy == "aligned_atom_0.003_A"

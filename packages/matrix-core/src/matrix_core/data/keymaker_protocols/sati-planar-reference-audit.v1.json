@@ -1,0 +1,42 @@
+{
+  "schema": "matrix.keymaker.protocol_manifest.v1",
+  "protocol_id": "sati-planar-reference-audit.v1",
+  "manifest_version": "1.0.0",
+  "status": "approved",
+  "owner_operation": "trinity",
+  "entrypoint": "KEYMAKER",
+  "title": "Planar reference stationarity and index audit",
+  "summary": "Check the actual supplied excited-state gradient and in-plane Hessian before treating a structure as an AS/AH planar minimum.",
+  "calculation_protocol": "spectroscopy.variational.v1",
+  "aliases": [],
+  "dependencies": [],
+  "routes": [],
+  "inputs": [
+    {
+      "name": "configuration",
+      "schema": "matrix.sati.planar_reference_audit_request.v1",
+      "required": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "result",
+      "schema": "matrix.sati.planar_reference_audit_result.v1",
+      "required": true
+    }
+  ],
+  "gates": [
+    "Identify the actual derivative artifact and preserve its electronic state label",
+    "Use the original declared planar-optimization force tolerance",
+    "Check projected in-plane stationarity and remove only the three in-plane rigid motions for the Hessian index",
+    "A filename or an optimization of a different root cannot qualify the supplied state gradient",
+    "Retain independent overlap evidence for electronic identity; this nuclear audit does not infer a state assignment"
+  ],
+  "implementation": {
+    "owner_api": "matrix_trinity.planar_reference_audit",
+    "action": "run_planar_reference_audit"
+  },
+  "coordinate_policy": "Use the identified S0/planar-excited-state geometry and native normal/ESALC coordinate conventions.",
+  "backend_policy": "Explicit fixed input preparation or saved-field analysis only; no hidden electronic calculation.",
+  "change_policy": "new_version_and_explicit_approval"
+}

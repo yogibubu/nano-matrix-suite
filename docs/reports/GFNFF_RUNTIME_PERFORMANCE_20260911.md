@@ -64,7 +64,7 @@ both the gradient and HVP.
 
 ## Oracle measurements
 
-Host `oracle.example.invalid`, Linux x86-64, Python 3.11.15, GCC 8.5; one thread,
+Host `oracle.sns.it`, Linux x86-64, Python 3.11.15, GCC 8.5; one thread,
 including both loaded OpenBLAS libraries. Baseline and changed C++ sources
 were built independently in isolated scratch directories. The production
 checkout on Oracle was not replaced.
@@ -99,7 +99,7 @@ workloads used above. Select each revision's package using `PYTHONPATH` and
 set `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1`; the script
 also applies a one-thread runtime limiter. Raw measurements and gradient
 samples are retained on Oracle under
-`/example/compute-workspace/fast_scratch/gfnff-runtime-mSwEKu/{baseline,current}-final.json`.
+`/home/enzo/fast_scratch/gfnff-runtime-mSwEKu/{baseline,current}-final.json`.
 
 ## Integration boundary
 

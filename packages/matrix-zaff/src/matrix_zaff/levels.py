@@ -1,4 +1,4 @@
-"""Permanent, read-only definition of the ZAFF0/ZAFF1/ZAFF2/ZAFF3 hierarchy."""
+"""Permanent, read-only definition of the certified ZAFF0--ZAFF4 hierarchy."""
 
 from __future__ import annotations
 
@@ -7,27 +7,32 @@ from importlib.resources import files
 import json
 from typing import Any
 
-from .compatibility import normalize_legacy_zaff_payload
+from .compatibility import migrate_zaff_level_manifest
 
 
-ZAFF_LEVEL_MANIFEST_SCHEMA = "matrix.zaff.level_manifest.v1"
+ZAFF_LEVEL_MANIFEST_SCHEMA = "matrix.zaff.level_manifest.v2"
 
 
 @lru_cache(maxsize=1)
 def zaff_level_manifest() -> dict[str, Any]:
     path = files("matrix_zaff").joinpath("data/zaff_levels.json")
-    payload = normalize_legacy_zaff_payload(
-        json.loads(path.read_text(encoding="utf-8"))
-    )
+    payload = migrate_zaff_level_manifest(json.loads(path.read_text(encoding="utf-8")))
     if payload.get("schema") != ZAFF_LEVEL_MANIFEST_SCHEMA:
         raise ValueError("unsupported ZAFF level manifest")
     levels = payload.get("levels")
-    if not isinstance(levels, list) or [item.get("id") for item in levels] != [
-        "ZAFF0", "ZAFF1", "ZAFF2", "ZAFF3"
-    ]:
-        raise ValueError("ZAFF hierarchy must define ZAFF0, ZAFF1, ZAFF2 and ZAFF3 in order")
-    if [item.get("extends") for item in levels] != [None, "ZAFF0", "ZAFF1", "ZAFF2"]:
+    identifiers = [f"ZAFF{index}" for index in range(5)]
+    if not isinstance(levels, list) or [item.get("id") for item in levels] != identifiers:
+        raise ValueError("ZAFF hierarchy must define ZAFF0 through ZAFF4 in order")
+    if [item.get("extends") for item in levels] != [None, *identifiers[:-1]]:
         raise ValueError("ZAFF level inheritance is inconsistent")
+    shared = payload.get("zaff0_zaff1_functional_contract", {})
+    basis = str(shared.get("basis_id", ""))
+    if (
+        not basis
+        or shared.get("identical_functional_forms") is not True
+        or any(item.get("functional_basis") != basis for item in levels[:2])
+    ):
+        raise ValueError("ZAFF0 and ZAFF1 must share one functional-form basis")
     typing = payload.get("synthon_typing", {})
     fields = tuple(typing.get("descriptor_fields", ()))
     thresholds = tuple(float(value) for value in typing.get("component_thresholds", ()))

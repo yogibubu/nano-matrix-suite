@@ -8,8 +8,8 @@ fi
 
 baseline_directory=$1
 output_root=$2
-matrix_root=${MATRIX_ROOT:-/example/compute-workspace/matrix-source}
-python_executable=${MATRIX_MC_PYTHON:-/example/compute-workspace/.venvs/zaff-mc/bin/python}
+matrix_root=${MATRIX_ROOT:-/home/enzo/matrix-source}
+python_executable=${MATRIX_MC_PYTHON:-/home/enzo/.venvs/zaff-mc/bin/python}
 replica_count=${MATRIX_MC_REPLICAS:-64}
 physical_cpu_first=${MATRIX_MC_FIRST_CPU:-0}
 uracil_directory=$output_root/uracil-ice-shell

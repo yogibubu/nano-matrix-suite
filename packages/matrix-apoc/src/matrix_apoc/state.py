@@ -874,7 +874,18 @@ def electronic_state_from_gaussian_fchk(path: Path | str) -> ElectronicState:
     # the original checkpoint remain byte-for-byte unchanged.
     text = source.read_text()
     header = text.splitlines(keepends=True)
-    if len(header[1].split()) > 3:
+    if len(header[1].split()) == 1:
+        # ChkSCF may leave the method label empty during a native CAS run.
+        # This is metadata only; retain all basis and orbital bytes verbatim.
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory(prefix="apoc-fchk-header-") as directory:
+            normalized = Path(directory)/source.name
+            kind = "U_UNKNOWN" if any(line.startswith("Beta MO coefficients") for line in header[2:]) else "R_UNKNOWN"
+            normalized.write_text(header[0]+header[1].split()[0]+f" {kind} UNKNOWN\n"+''.join(header[2:]))
+            data = load_one(str(normalized))
+        data.lot = None
+        data.obasis_name = None
+    elif len(header[1].split()) > 3:
         from tempfile import TemporaryDirectory
 
         command, method, basis = header[1][:10].strip(), header[1][10:70].strip(), header[1][70:].strip()

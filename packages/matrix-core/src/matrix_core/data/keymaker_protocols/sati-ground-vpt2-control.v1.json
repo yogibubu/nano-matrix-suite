@@ -1,0 +1,43 @@
+{
+  "schema": "matrix.keymaker.protocol_manifest.v1",
+  "protocol_id": "sati-ground-vpt2-control.v1",
+  "manifest_version": "1.0.0",
+  "status": "approved",
+  "owner_operation": "trinity",
+  "entrypoint": "KEYMAKER",
+  "title": "Native Gaussian ground-state VPT2 control preparation",
+  "summary": "Native Gaussian ground-state VPT2 control preparation through the standard SATI owner.",
+  "calculation_protocol": "surface.selective_anharmonic.v1",
+  "aliases": [],
+  "dependencies": [],
+  "routes": [],
+  "inputs": [
+    {
+      "name": "configuration",
+      "schema": "matrix.sati.ground_vpt2_control_request.v1",
+      "required": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "result",
+      "schema": "matrix.sati.ground_vpt2_control_result.v1",
+      "required": true
+    }
+  ],
+  "gates": [
+    "Prepare inputs only; no electronic submission is implicit",
+    "Use the explicitly authorized host and verified Gaussian runtime source commit",
+    "Use the complete saved S0 checkpoint; preserve the source and any resumed private checkpoint",
+    "Retain the electronic model, basis, integration grid and SCF tolerances in the declared method route",
+    "Freeze the full mode list and a finite central-difference acquisition plan",
+    "S0 VPT2 acquisition alone does not implement every Wang--Zhu wavefunction/intensity correction"
+  ],
+  "implementation": {
+    "owner_api": "matrix_trinity.ground_vpt2_control",
+    "action": "prepare_ground_vpt2_control"
+  },
+  "coordinate_policy": "Use the identified S0/planar-excited-state geometry and native normal/ESALC coordinate conventions.",
+  "backend_policy": "Explicit fixed input preparation or saved-field analysis only; no hidden electronic calculation.",
+  "change_policy": "new_version_and_explicit_approval"
+}

@@ -55,7 +55,9 @@ def test_public_command_runs_planar_dynamics_and_normalization(tmp_path):
 
 
 @pytest.fixture
-def methyl_water_cli_inputs(tmp_path):
+def methyl_water_cli_inputs(tmp_path, monkeypatch):
+    from tests.test_vrc_pivots import freeze_spin_and_lone_pair_seed_bank
+    freeze_spin_and_lone_pair_seed_bank(monkeypatch)
     from matrix_core import read_sectioned_lines, replace_section, section_content
     from matrix_oracle.sonic_contract_builder import write_oracle_sonic_contract_from_xyzin
     from matrix_qm.xtb_population import read_xtb_population_section, write_xtb_population_section

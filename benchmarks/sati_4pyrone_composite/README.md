@@ -922,7 +922,7 @@ must not be interpreted as convergence of the absolute rate. The manuscript
 snapshot and figure now use the completed 128-proposal estimate and explain
 this instability.
 
-Remote job root: `/example/compute-workspace/matrix_jobs/sati_sparse_sampling_20261023`.
+Remote job root: `/home/enzo/matrix_jobs/sati_sparse_sampling_20261023`.
 `campaign_status.json` tracks the completed basis stream and the 16-proposal
 T1-mode-20 pilot on S0 E42k. `followup_status.json` tracks a bounded sequential
 continuation: 256 independent proposals for T1 mode 20, then 256 for the S0
@@ -1387,3 +1387,342 @@ E/G/H points. The two S0 mixed points and six T1 intermediate points remain
 excluded from calibration. The Oracle run scripts execute their independent
 comparison after each successful joint fit. A completed fit is not an independent
 validation pass. Each numerical fit has a 128 GiB address-space limit.
+
+### Current procedure: internal fit and protected completion (23 October 2026)
+
+This procedure supersedes the joint local/nonlocal calibration described above.
+The previous numerical campaigns remain historical diagnostics. They are not
+inputs to the new fit, and no additional external electronic points are required.
+
+1. Declare the initial cubic/quartic bonded field in internal coordinates.
+   Missing internal derivatives are zero by a model closure. Four-distinct
+   internal quartics are zero; no independent parameters are fitted for them.
+2. Match that internal field with ZAFF native inverse-distance and trigonometric
+   functions, including the cubic functions' contribution to fourth derivatives.
+   Preserve the parent harmonic field and frozen CM5 nonbonded contribution.
+3. Apply asymptotic completion. Every added term must vanish through fourth
+   order at the reference. Optional external information may determine angular
+   boundaries or dihedral periodicity only, without refitting the local field.
+4. Search the completed native field for candidate spurious minima. Declare the
+   search domain, initial geometries and known physical basins explicitly.
+   Regularize only when such minima are found, using sixth-order native terms
+   that preserve the same local four-jet and any supplied angular/periodic
+   conditions. Boundary hits, saddles and failed optimizations remain unresolved.
+5. Transform to internal normal modes only after the finite minima gate passes.
+   Keep induced four-distinct modal quartics. The bonded modal contribution is
+   labelled separately from frozen nonbonded; it is not a total molecular QFF.
+
+The general owner is `matrix_architect.native_local_completion`, registered as
+`zaff4-internal-asymptotic.v1`. The existing joint fit remains an explicit
+historical operation; the new route does not call it.
+
+```sh
+keymaker --zaff4-internal-fit REQUEST.json
+# Owner command, for the same portable request:
+architect zaff4-internal REQUEST.json
+```
+
+Request schema: `matrix.architect.zaff4_internal_request.v1`. Required fields:
+`required_host`, `memory_gib` (128), `parent_field`, `internal_derivatives`,
+`minima_search`, `strengths_hartree` and `output_directory`. The strength sequence
+starts at zero and is explicitly supplied. Optional fields: `workers`,
+`asymptotic_corrections`, `normal_coordinate_jets`, `search_options`.
+
+`internal_derivatives` is an NPZ archive containing `reference_angstrom`,
+`target_indices_3`, `target_values_3_hartree`, `target_indices_4`,
+`target_values_4_hartree`. Indices
+are zero-based primitive indices; values are derivatives, not Taylor coefficients,
+in hartree/angstrom/radian units. The complete bonded parent baseline through
+fourth order is extracted from its actual native functions in the identical
+primitive gauge, including every support-bond switch. Metadata is
+`matrix.architect.internal_bonded_derivatives.v1`, with the exact `parent_sha256`,
+`derivative_scope="bonded_internal"`,
+`missing_internal_derivatives="zero_model_closure"` and `source_sha256`.
+Normal-coordinate source observations cannot simply be renamed internal data.
+
+`minima_search` contains `search_basis_angstrom` (full vibrational Cartesian
+search chart, not a force-constant transformation), `seeds`, `bounds` and
+`allowed_minima` in that chart. Optional `preserved_condition_geometries` protect
+the declared angular/periodic conditions during regularization. This is a
+field-only calculation on Oracle, with no QM backend calls or keyword changes.
+
+Optional completion JSON uses
+`matrix.architect.native_asymptotic_conditions.v1`, `condition_roles` and
+`corrections` (each with `coefficient_hartree` and native `factors`). The owner
+rejects any factor product with reference vanishing order below five.
+
+Optional normal export uses the frozen bonded parent's harmonic field and
+additionally requires a parent-bound coordinate archive with
+`coordinate_map="linear_internal_modes"`, `reference_angstrom`, `first`, `second`
+and `third` (the latter two are zero for this linear internal-normal map).
+
+Acceptance reports concern the declared finite minima search. They do not prove
+global absence of all additional basins. No molecular fit or minima result for
+this new procedure is claimed by the protocol registration itself.
+
+### Protected completion of fitted native couplings
+
+`architect complete-couplings REQUEST.json` invokes the general owner
+`matrix_architect.native_coupling_completion.run_native_coupling_completion`.
+It completes an existing frozen native fit; it does not acquire electronic
+points or refit its local derivatives. This runtime operation is separate from
+the historical sixth-order scan in the KEYMAKER v1 request above.
+
+The completed energy is
+`V_fit + (exp(-(s/R^2)^3)-1) * DeltaV`, where `s` is a smooth squared distance
+in scaled native inverse-distance, angle and periodic coordinates. `DeltaV`
+contains only added native corrections starting at degree three. The switch
+differs from one first at degree six, so the added energy starts at degree
+nine. All derivatives through order four of the chosen fit, including negative
+quartics, are preserved. No positivity constraint is imposed on the QFF.
+Optionally, nonnegative even-power products remain active; their sign is a
+property of the whole product, not of a modal fourth derivative.
+
+Request schema: `matrix.architect.native_coupling_completion_request.v1`.
+Required fields are `required_host`, `memory_gib` (128), `baseline_field`,
+`fitted_field`, `minima_search`, `factor_scales`, decreasing positive `radii`,
+and `output_directory`. Optional fields are `workers`, `search_options` and
+`preserve_nonnegative_terms`. The owner checks the exact frozen parent,
+including CM5 nonbonded parameters and the baseline correction prefix.
+The search NPZ additionally contains `reference_angstrom`; optional
+`counterexamples_angstrom` retains previously found pathological geometries.
+
+Classification requires a measured small projected gradient, positive full
+vibrational Hessian and membership of a declared physical basin. Optimizer
+status is reported independently. Boundary hits, nonstationary endpoints and
+unrecognized minima cannot pass. A finite search pass does not certify global
+absence of minima or spectral accuracy.
+
+Inverse preparation from modal source tables uses only supplied observations.
+Missing modal entries are not zero observations: the initial zero convention
+concerns internal parameters. The complete native cubic and repeated-index
+quartic catalog excludes independent four-distinct internal quartics. Source
+fitting and final normal-mode export remain separate steps. Native Hessians
+are accumulated with fixed coefficient weights in internal space before the
+Cartesian transformation, avoiding a Hessian tensor per term.
+
+### Final local-data reconstruction for this paper
+
+The final refinement uses joint native cubic/quartic fitting, preserving the
+measured cubic response while optimizing its null space together with the
+quartic coefficients. S0 uses `zaff4-local-joint-energy1/S0`; T1 uses
+`zaff4-final-refinement1/T1-local` in the isolated Oracle repair campaign.
+Their maximum quartic source residuals are respectively 0.629084 and
+5.199152 cm^-1; RMS values are 0.051198 and 0.323476 cm^-1. These are reduced
+derivative residuals, not frequency errors. Neither frequencies from the
+local polynomial nor from a diagonal anharmonic model are acceptance targets.
+
+`finalize_native_fields.py` orchestrates the remaining finite controls through
+the existing ARCHITECT and TRINITY owners. It switches the entire signed
+correction together, adds 16 independent mixed starts to the existing 71,
+expands the Cartesian search bounds by 25%, and records direct native-PES
+1D grid/box controls and selected 2D controls. The final campaign is
+`zaff4-final-refinement1`, with S0 controls under `final/S0` and T1 controls
+under `T1-final/T1`. Each numerical process runs on Oracle with a 128-GiB
+address-space limit. No new electronic points or QM keywords are used.
+Execution reports and failures must be inspected before freezing the fields;
+the orchestration does not grant full molecular spectral or rate convergence.
+
+The paper documents this reconstruction from existing local force data and
+the ensuing physical completion.
+
+### Direct-native-potential Golden Rule calculations
+
+The general `matrix_trinity.native_pes_hamiltonian.build_native_modal_hamiltonian`
+projects a complete potential callback by Gauss--Hermite quadrature into a
+declared HO basis. It uses the analytic HO Hamiltonian plus the quadrature
+of `V_native - V_harmonic`; this is an integration identity, not a quartic
+re-expansion or a quadratic potential tail. No matrix-element pruning is
+applied. Workspace, quadrature-point and basis budgets are checked before
+acquiring native energies. The resulting common Hamiltonian container can
+reuse spectral windows and the full Duschinsky spectator-overlap machinery.
+
+`run_native_zaff_fgr.py` is Oracle-only benchmark orchestration. Fields must
+match `zaff4-final-refinement1/paper-models/manifest.json`. It records the
+active coordinates, field hashes, direct-potential quadrature, initial HO
+projection norm, final energy bound, fixed electronic inputs and sampling
+uncertainty. `--prepared-directory` reuses identical native Hamiltonians;
+`--proposal-from` requires the same model and an independent pilot seed;
+`--known-support-from` freezes a previous model's finite observable support
+before sampling only its complement. None of these reuses relaxes the
+Hamiltonian, coordinate-frame or field identity checks.
+
+The first 2D pilot uses T1/S0 modes 19 and 23. The next core uses T1 modes
+10/19/23 and S0 modes 20/22/23. Remaining modes are explicitly harmonic
+spectators with Duschinsky mixing. The full harmonic TD rate is the control
+variate, with a sampled finite-domain native-minus-harmonic correction.
+These are reduced-model rates; neither all-mode convergence nor negligible
+spectator-tail corrections are inferred from sampling precision alone.
+
+### Native-potential energy-only performance (Oracle, 2026-10-24)
+
+The general nonbonded energy API avoids building Cartesian gradients and
+Hessians during native-potential quadrature. For the frozen S0/T1 fields,
+32 molecular geometries and median timings over three repetitions give
+full-potential speedups of 2.30/2.33 and nonbonded speedups of 4.31/4.26.
+Both energy comparisons have zero maximum difference in this batch; no
+field parameter changes. Evidence:
+`results/zaff4_final_refinement_20261024/energy-only-benchmark.json`.
+These timings describe potential acquisition, not total rate throughput.
+`--prepared-spectrum` additionally reuses a fingerprint-checked eigenwindow;
+with cached Hamiltonians the field evaluator is loaded only if needed.
+
+### Matched quartic/ZAFF comparison
+
+`compare_quartic_native_fgr.py` compares the archived transported semidiagonal
+source polynomial with the frozen native functions, without refitting either.
+It uses T1 modes 10/19/23 and S0 modes 20/22/23, the same Cartesian-modal
+kinetic operator, full Duschinsky map, gap, SOC, broadening and spectator domain.
+The T1 quartic is unbounded globally: its archived L6/grid47 local-box state
+is retained after checking the source-field checksum. A checksum mismatch
+requires explicit reproduction in the same box/grid/projection and agreement
+within 1e-6 cm^-1 and 1e-8 squared-overlap loss; it is never silently waived.
+Both initial states
+are projected onto the common total-quanta-8 HO basis with norm controls.
+The final HO occupation sets must match exactly; the quartic uses analytic
+matrix elements, while ZAFF reuses its direct-quadrature Hamiltonian.
+
+Outputs include signed 1D/mixed potential cuts, the first twelve S0 levels
+and their squared overlaps, the initial-state squared overlap, and a paired
+FGR estimate on common occupation draws. The quartic source is truncated
+only before transport; no second semidiagonal truncation is introduced.
+Native reconstruction residuals and its nonpolynomial continuation are both
+part of the model difference. Finite cuts, low-level agreement and paired
+sampling precision do not establish global PES accuracy or all-mode FGR
+convergence. `plot_quartic_native_comparison.py` produces scientific figures
+from saved results on Oracle.
+
+For an independent continuation, `--paired-pilot` reuses the fingerprint-checked
+quartic eigenwindow and freezes the common SQLite observable support of the
+paired training run. Only its complement is then sampled through the general
+SENTINEL estimator; the production seed must differ. Previously inherited
+support is retained. `--cuts-from` reuses source-checked potential cuts and an
+exact-checksummed reproduced local state when available.
+
+The direct-native driver also accepts `--prepared-initial-directory`, allowing
+an S0 quadrature control to reuse the unchanged T1 Hamiltonian. The current
+three-mode quadrature control is 32 -> 40 points per axis; it is a numerical
+control of the same frozen field, not a new fit or electronic calculation.
+
+The 8192-proposal paired continuation gives quartic/native rates of
+192216.8 +/- 7535.5 and 97889.9 +/- 5944.4 s^-1, respectively. The directly
+paired difference is -94326.9 +/- 5650.6 s^-1. With 4440 frozen common
+configurations and cached spectra, the run takes 217.6 s on Oracle.
+Uncertainties describe sampling only: the 3D native quadrature control and
+all-mode convergence remain separate. Evidence:
+`results/quartic_native_comparison_20261024/paired-refined-production.json`.
+`compare_native_quadratures.py` automatically waits for the fine-quadrature
+job when given its PID, then uses general spectral providers and SENTINEL
+common-draw sampling to compare the unchanged native potential at both orders.
+It records a dependency failure if that job ends without a result.
+
+### Frozen-field controls over the remaining modes
+
+`run_native_all_mode_controls.py` reuses the archived 1D ZAFF potentials for
+all 27 modes on each surface. It computes the lowest 16 levels at L6/n191,
+L6/n383 and L8/n511, recording grid and box changes and outer probabilities.
+No potential is refitted or reacquired for these 1D controls.
+
+The general TRINITY owner `sample_connected_modal_cuts` then evaluates
+V(A,b)-V(A,0)-V(0,b)+V(0,0), reusing pure cuts and duplicate geometries.
+For this case, A is the existing three-mode core; b ranges over every remaining
+mode. Signed axis and mixed core displacements span declared harmonic energies
+(S0: 5000/15000/30000; T1: 1000/3000/6000 cm^-1). Candidate coordinates span
+[-6,6] for S0 and [-3,3] for T1. The output ranks finite-cut coupling energies;
+it does not discard modes or certify rate convergence. Both calculations run
+only on Oracle, with 128 GiB per process and four numerical threads.
+
+`extend_native_high_level_boxes.py` reuses all 511 archived L8 points and
+acquires only the missing outer strips (256 new points plus three origin/frame
+checks per mode). Nested L8/L10/L12 sine grids share spacing 1/32. All 27 modes
+of each surface are solved for 16 levels. The largest L10-to-L12 level changes
+are 1.23e-8 cm^-1 (S0) and 2.67e-7 cm^-1 (T1); the maximum L12 outer-strip
+probabilities are 8.21e-12 and 4.58e-11. These box controls are separate from
+the L6 grid-spacing control and from coupled accepting-state convergence.
+`summarize_native_mode_controls.py` records mass-weighted perpendicular motion,
+single-mode fundamentals, field identities, input hashes and SI tables.
+
+### Paired FGR inclusion queue
+
+`run_native_all_mode_queue.py` waits for successful completion of both 3D
+basis-rate comparisons and the final completion marker. A missing/failed
+dependency cannot release the queue. It also checks the algorithm verification
+report and exact source hashes. Up to four Oracle processes run concurrently,
+each limited to 128 GiB and four threads. No new electronic points or fits enter.
+
+The first sweep checks each of the 24 remaining modes of each state separately,
+in connected-cut ranking order (S0 mode 8 and T1 mode 22 first).
+`run_native_mode_increment.py` uses the general TRINITY native extension owner.
+It reuses the frozen 3D core and forms an explicit product with the extra mode.
+For S0, native occupation caps 1 and 2 are compared, followed by the matched
+harmonic/native extension at cap 2. For T1, initial-state caps 2 and 4 are
+compared, followed by the original/native initial-state comparison at cap 4.
+The same declared finite occupation set and common outer spectator draws are
+used for each paired comparison. The core cut is retained at 50000 cm^-1 for
+S0 and the existing shell-14 space for T1. This is a first inclusion sweep:
+extra-mode quadrature and joint multi-mode inclusion still require controls.
+Completion of 48 individual increments never asserts full-mode convergence.
+
+The general owner integrates the extra GH coordinate first, then projects the
+remaining core blocks with BLAS symmetric/rectangular rank updates. It preserves
+the direct tensor quadrature and all native couplings in the declared subspace.
+Residual acquisition is checkpointed; parent PES grids and immutable spectra
+are reused. The harmonic product spectrum reuses shifted parent eigenwindows,
+and the native window uses the exact largest target after spectator ZPE is
+subtracted. No unnecessary high-energy eigenlevels are requested.
+
+Oracle verification passes nine tests, including tensor-projection equality,
+checkpoint reuse, spectral-window reuse and dependency guards. On a small
+frozen S0 molecular example, the direct/collapsed matrix difference is
+9.10e-13 cm^-1. A separate small 4D synthetic benchmark gives 5.64x median
+speedup, with maximum matrix difference 5.10e-11 cm^-1. This is an algorithm
+timing, not a full molecular FGR speedup. `verify_native_mode_extension.py`
+records the measurements and verified source hashes before queue release.
+
+### Compiled native potential acquisition
+
+ARCHITECT's general `native_energy_plan.CompiledNativeEnergyPlan` compiles an
+unchanged resident native field into an energy-only evaluator. Primitive values
+are computed once per geometry; scalar factors and support-bond groups are
+reused across the complete term catalog. Gaussian electrostatics, Exp-PE/UFF
+energies and continuous topology path attenuation are evaluated directly in the
+compiled kernel. Topology is recomputed at every geometry, using the reference
+owner's cutoff and path rules. Unsupported atlases/policies raise an explicit
+error. No term pruning, derivatives, refit, or fast-math reassociation enter.
+
+On Oracle, three repeats over 256 representative 4D geometries give median
+times 8.703 -> 0.239 s for S0 (36.35x) and 4.778 -> 0.0807 s for T1 (59.19x).
+These timings exclude construction/JIT and measure energy acquisition, not
+complete FGR throughput. Maximum energy differences are 1.63e-7 and 7.49e-8
+cm^-1; the first 16 single-mode eigenlevels change by at most 1.39e-7 and
+5.69e-8 cm^-1. Evidence and verified source hashes:
+`docs/reports/native_energy_plan_20261024/verification.json`.
+
+`verify_compiled_native_energy.py` runs 16 energy, extension and dependency
+contracts plus molecular comparisons before queue release. The inclusion driver
+uses the compiled plan while retaining the reference energy origin.
+`--resume-acquisition-from` copies only a flushed immutable residual prefix,
+and only if the parent-potential samples are bitwise identical. Original live
+files are never altered. `--queue-name` and `--resume-from-queue` permit a
+separate accelerated queue to reuse completed parent grids and published
+prefixes. Replacing a coordinator does not terminate its scientific workers.
+
+### Mehler norm without the rectangular occupation tensor
+
+The general `gaussian_number_moment` owner preserves the existing arithmetic
+for small Cartesian grids. When that grid exceeds its resource budget, it
+uses `gaussian_gram_on_lowering_closure`: every necessary occupation predecessor
+is retained, and the exact finite-basis Gram matrix is contracted. No amplitudes
+are pruned and the Gaussian transformation is not assumed unitary.
+
+On the acquired four-mode T1 state, the table shrinks from 13286025 entries
+to 211600. The moment agrees with the rectangular calculation at reported
+double precision; warm evaluation takes 0.01279 versus 1.157 s (90.5x for
+this contraction, not the full rate). `verify_native_mehler_closure.py`
+records the molecular qualification and a combined 19-test suite in
+`docs/reports/native_mehler_closure_20261024/verification.json`.
+
+The queue can adopt live workers with `--resume-state`, and retry a prior
+rectangular-Mehler-budget failure once, reusing its acquired residuals.
+It never terminates adopted scientific processes or retries an unrelated
+failure automatically.

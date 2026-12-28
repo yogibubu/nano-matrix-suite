@@ -13,7 +13,7 @@ Every new workflow should be added in this order:
 Use the sourceable shell helpers when working interactively:
 
 ```bash
-source /example/local-workspace/MATRIX/scripts/matrix_env.sh
+source /Users/vincenzobarone/MATRIX/scripts/matrix_env.sh
 matrix-set
 matrix-run --help
 matrix-test-all

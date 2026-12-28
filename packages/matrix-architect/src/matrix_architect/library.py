@@ -225,6 +225,11 @@ def resolve_or_compile_zaff_force_field(
         "bond_order_source": model["bond_order_source"],
         "gaff_sha256": provenance["gaff_sha256"],
         "seed_schema": model["schema"],
+        # Chemistry rules and local-library refits can change without changing
+        # either the molecular fingerprint or the GAFF catalogue checksum.
+        "compiled_model_sha256": hashlib.sha256(json.dumps(
+            model,sort_keys=True,separators=(",",":"),allow_nan=False
+        ).encode("utf-8")).hexdigest(),
     }
     cache_key = hashlib.sha256(
         json.dumps(cache_document, sort_keys=True, separators=(",", ":")).encode("utf-8")

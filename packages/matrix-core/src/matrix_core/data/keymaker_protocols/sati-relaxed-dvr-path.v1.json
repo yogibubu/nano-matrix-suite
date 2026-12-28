@@ -1,0 +1,30 @@
+{
+  "schema": "matrix.keymaker.protocol_manifest.v1",
+  "protocol_id": "sati-relaxed-dvr-path.v1",
+  "manifest_version": "1.0.0",
+  "status": "approved",
+  "owner_operation": "trinity",
+  "entrypoint": "KEYMAKER",
+  "title": "Finite shared-ground-state DVR path with frozen ESALC-I constraints",
+  "summary": "Prepare, qualify and acquire an explicitly approved finite shared-S0 path using SMITH ESALC-I, LINK transverse relaxation and the existing Gaussian adapter; retain qualified completed points and all consumed electronic work.",
+  "calculation_protocol": "spectroscopy.variational.v1",
+  "aliases": ["relaxed_dvr_path"],
+  "dependencies": ["dvr-sparse-analytic-fit.v1"],
+  "routes": [{"menu": "prediction_assignment", "action": "trinity.relaxed_dvr_path", "option_equals": {}}],
+  "inputs": [{"name": "configuration", "schema": "matrix.trinity.relaxed_dvr_path_request.v1", "required": true}],
+  "outputs": [{"name": "result", "schema": "matrix.trinity.relaxed_dvr_path_result.v1", "required": true}],
+  "gates": [
+    "Verify authorized compute-host identity and every source fingerprint before electronic launch",
+    "Use the complete SMITH mass-metric tangent projection to remove external motion only",
+    "Transport frozen SOOP covectors with the same rigid transformation as the imported geometry",
+    "Qualify the requested amplitude and all transverse LINK coordinate realizations before production",
+    "Reused relaxed points require matching native energy/force and convergence evidence",
+    "Count electronic attempts before launch, including failures and work imported from earlier runs",
+    "Preserve checkpoints, fixed amplitudes and per-point/total budgets on restart",
+    "No electronic midpoint, automatic refinement, optimizer substitution or imaginary-frequency repair"
+  ],
+  "implementation": {"owner_api": "matrix_trinity.relaxed_dvr_path_workflow", "action": "run_relaxed_dvr_path_workflow"},
+  "coordinate_policy": "SMITH ESALC-I fixed physical out-of-plane coordinate with all other internal coordinates relaxed by LINK. Per-input principal-axis reorientation transports every frozen Cartesian covector and its offset consistently.",
+  "backend_policy": "Existing Gaussian adapter and explicit input route/resources only, on the host named in the authorized finite acquisition request.",
+  "change_policy": "new_version_and_explicit_approval"
+}

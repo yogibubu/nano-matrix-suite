@@ -71,6 +71,8 @@ def build_parser(*, prog: str = "oracle") -> argparse.ArgumentParser:
     analyze.add_argument("--symmetry-distance", type=float)
     analyze.add_argument("--symmetry-inertia", type=float)
     analyze.add_argument("--max-rotation-order", type=int)
+    analyze.add_argument("--transitional-contact-policy", choices=("compact-protected", "pauling-only"),
+                         help="Explicit weak-contact construction; preserved in the molecular state")
     analyze.add_argument(
         "--cartesian-symmetrization",
         choices=("inspect", "apply", "retain"),
@@ -113,6 +115,20 @@ def build_parser(*, prog: str = "oracle") -> argparse.ArgumentParser:
     )
     analyze.add_argument("--no-validate", action="store_true")
     analyze.add_argument("--json", action="store_true", help="Print the summary as JSON")
+
+    connectivity = sub.add_parser(
+        "connectivity-seeds", help="Enumerate small colored graphs and embed 3D search seeds",
+    )
+    connectivity.add_argument("elements", nargs="+", help="Explicit elements, e.g. C O S Cl Cl")
+    connectivity.add_argument("--max-degree", action="append", required=True, metavar="ELEMENT=N")
+    connectivity.add_argument("--min-degree", action="append", default=[], metavar="ELEMENT=N")
+    connectivity.add_argument("--allow-pair", action="append", metavar="ELEMENT-ELEMENT")
+    connectivity.add_argument("--strategy", choices=("auto", "prefix", "growth"), default="auto")
+    connectivity.add_argument("--search-budget", type=int, default=2_000_000)
+    connectivity.add_argument("--graphs-only", action="store_true", help="Skip Cartesian embedding")
+    connectivity.add_argument("--starts", type=int, default=3)
+    connectivity.add_argument("--seed", type=int, default=0)
+    connectivity.add_argument("-o", "--output", required=True, type=Path)
 
     formats = sub.add_parser("formats", help="List supported input formats and extras")
     formats.add_argument("--json", action="store_true")
@@ -198,6 +214,15 @@ def build_parser(*, prog: str = "oracle") -> argparse.ArgumentParser:
     refined.add_argument("--strict", action="store_true", help="Reject extrapolation without a local LCB26 donor")
     refined.add_argument("--json", action="store_true")
 
+    screening = sub.add_parser(
+        "screen-isomers", help="Plan L0-to-L1 isomer promotion waves and replay them against a reference",
+    )
+    screening.add_argument("manifest", type=Path)
+    screening.add_argument("-o", "--output", type=Path, required=True)
+    screening.add_argument("--energy-window-kcal-mol", type=float, default=6.0)
+    screening.add_argument("--control-batch-size", type=int, default=12)
+    screening.add_argument("--clean-control-batches", type=int, default=2)
+
     gui = sub.add_parser("gui", help="Launch the optional ORACLE GUI")
     gui.add_argument("xyzin", nargs="?", type=Path)
     return parser
@@ -234,6 +259,7 @@ def _command_analyze(args: argparse.Namespace) -> int:
         validate=not args.no_validate,
         cartesian_symmetrization=args.cartesian_symmetrization,
         bond_order_model=args.bond_order_model,
+        transitional_contact_policy=args.transitional_contact_policy,
         population_method=args.population_method,
         population_basis=args.population_basis,
         population_density_solver=args.population_density_solver,
@@ -543,6 +569,31 @@ def _command_refine_structure(args: argparse.Namespace) -> int:
     return 0
 
 
+def _command_screen_isomers(args: argparse.Namespace) -> int:
+    from .adaptive_screening import plan_screening, replay_screening
+
+    try:
+        manifest = json.loads(args.manifest.read_text())
+        plan = plan_screening(
+            manifest["candidates"],
+            energy_window_kcal_mol=args.energy_window_kcal_mol,
+            control_batch_size=args.control_batch_size,
+        )
+        if "outcomes" in manifest:
+            plan["replay"] = replay_screening(
+                plan,
+                manifest["outcomes"],
+                reference_complete=manifest.get("reference_complete", False),
+                clean_control_batches=args.clean_control_batches,
+                inconclusive_ids=manifest.get("inconclusive_ids", ()),
+            )
+        args.output.write_text(json.dumps(plan, indent=2, allow_nan=False) + "\n")
+    except (OSError, KeyError, TypeError, ValueError) as exc:
+        print(f"oracle screen-isomers: {exc}", file=sys.stderr)
+        return 2
+    return 0
+
+
 def _command_gui(args: argparse.Namespace) -> int:
     from .gui import run as gui_run
 
@@ -550,7 +601,43 @@ def _command_gui(args: argparse.Namespace) -> int:
     return gui_run(gui_args)
 
 
+def _command_connectivity_seeds(args: argparse.Namespace) -> int:
+    from .connectivity_seeds import build_connectivity_seeds, enumerate_connectivities
+
+    def degree_map(entries):
+        result = {}
+        for entry in entries:
+            element, degree = entry.split("=", 1)
+            element = element.strip().capitalize()
+            if element in result:
+                raise ValueError(f"Duplicate degree bound for {element}")
+            result[element] = int(degree)
+        return result
+
+    try:
+        if args.output.exists():
+            raise FileExistsError(f"Refusing to overwrite {args.output}")
+        allowed = [tuple(a.strip().capitalize() for a in pair.split("-")) for pair in args.allow_pair
+                   ] if args.allow_pair is not None else None
+        kwargs = dict(min_degree=degree_map(args.min_degree), allowed_pairs=allowed, strategy=args.strategy,
+                      search_budget=args.search_budget)
+        caps = degree_map(args.max_degree)
+        if args.graphs_only:
+            result = enumerate_connectivities(args.elements, caps, **kwargs)
+        else:
+            result = build_connectivity_seeds(args.elements, caps, starts=args.starts, seed=args.seed, **kwargs)
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        with args.output.open("x") as stream:
+            json.dump(result, stream, indent=2, allow_nan=False)
+            stream.write("\n")
+    except (ValueError, OSError) as exc:
+        print(f"oracle connectivity-seeds: {exc}", file=sys.stderr)
+        return 2
+    return 0
+
+
 _COMMAND_HANDLERS = {
+    "connectivity-seeds": _command_connectivity_seeds,
     "analyze": _command_analyze,
     "formats": _command_formats,
     "doctor": _command_doctor,
@@ -563,6 +650,7 @@ _COMMAND_HANDLERS = {
     "refine-l1": _command_refine_l1,
     "prepare-initial": _command_prepare_initial,
     "refine-structure": _command_refine_structure,
+    "screen-isomers": _command_screen_isomers,
     "gui": _command_gui,
 }
 

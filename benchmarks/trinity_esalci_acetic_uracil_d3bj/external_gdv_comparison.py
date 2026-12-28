@@ -22,12 +22,12 @@ def _real(value) -> float:
     return float(value)
 
 
-def parse_gdv(log: Path) -> list[dict]:
+def parse_gdv(log: Path, *, required_route_token="EmpiricalDispersion=GD3BJ") -> list[dict]:
     raw = log.read_bytes()
     source = raw.decode(errors="replace")
-    if "Normal termination of Gaussian DV" not in source:
+    if ("Normal termination of Gaussian DV" if required_route_token is not None else "Normal termination of Gaussian") not in source:
         raise ValueError("incomplete GDV Freq=Anharm calculation")
-    if "EmpiricalDispersion=GD3BJ" not in source or "Anharmonic Infrared Spectroscopy" not in source:
+    if (required_route_token is not None and required_route_token not in source) or "Anharmonic Infrared Spectroscopy" not in source:
         raise ValueError("GDV log has an unexpected calculation route")
     quadratic = source.split("QUADRATIC FORCE CONSTANTS IN NORMAL MODES", 1)[1]
     quadratic = quadratic.split("CUBIC FORCE CONSTANTS", 1)[0]

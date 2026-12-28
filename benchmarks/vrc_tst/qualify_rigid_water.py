@@ -12,6 +12,8 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import socket
+import subprocess
 import time
 
 for _key in ('OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS'):
@@ -19,9 +21,11 @@ for _key in ('OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS'):
 
 
 def verify_host():
-    from matrix_numerics.compute_hosts import verify_compute_host
-    evidence = verify_compute_host()
-    return {key: evidence[key] for key in ("fqdn", "computer_name")}
+    name = socket.getfqdn()
+    mac = subprocess.check_output(['scutil','--get','ComputerName'],text=True).strip() if os.uname().sysname == 'Darwin' else ''
+    if name != 'oracle.sns.it' and mac != 'Mac Studio di Vincenzo':
+        raise RuntimeError('Oracle or verified Mac Studio required')
+    return dict(fqdn=name,computer_name=mac)
 
 
 def save(path,payload):

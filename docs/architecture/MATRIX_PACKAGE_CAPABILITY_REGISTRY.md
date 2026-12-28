@@ -5,7 +5,7 @@
 Keymaker must orchestrate the complete MATRIX suite without equating a Python
 package, a graphical window and an executable installed on one machine. The
 canonical static inventory is therefore
-`matrix_core.package_registry.PACKAGE_CAPABILITIES`. It covers all 41
+`matrix_core.package_registry.PACKAGE_CAPABILITIES`. It covers all 43
 installable components and records:
 
 - the package/import identity and architectural layer;
@@ -76,6 +76,8 @@ scientific window. The GUI registry remains a presentation concern.
 | `matrix-thermo` | observables | thermochemistry | `direct` | — |
 | `matrix-kinetics` | observables | kinetics | `direct` | — |
 | `matrix-morpheus` | observables | semiexperimental-refinement | `direct` | — |
+| `matrix-neo` | exploration | equilibrium-geometry-refinement | `support` | — |
+| `matrix-sparks` | observables | continuum-response | `direct` | — |
 
 The detailed capability, command, API and artifact lists are intentionally not
 duplicated in prose: query the versioned registry so documentation and

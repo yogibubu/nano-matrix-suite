@@ -1754,6 +1754,63 @@ def hydrogen_bonds(
     return int(np.sum(donated)), donated
 
 
+def hydrogen_bond_geometry_mask(
+    donor_coordinates_angstrom: np.ndarray,
+    hydrogen_coordinates_angstrom: np.ndarray,
+    acceptor_coordinates_angstrom: np.ndarray,
+    *,
+    maximum_hydrogen_acceptor_distance_angstrom: float,
+    maximum_donor_acceptor_distance_angstrom: float | None = None,
+    minimum_hydrogen_centered_angle_degree: float | None = None,
+    maximum_donor_centered_angle_degree: float | None = None,
+    strict_cutoffs: bool = False,
+) -> np.ndarray:
+    """Apply explicit D--H...A geometry criteria to broadcastable coordinates.
+
+    The H-centered angle is D--H--A; the donor-centered angle is H--D--A.
+    These angles have different vertices and are not supplementary. Distinct
+    hydrogen contacts are returned separately: callers counting solvent
+    molecules must combine their hydrogen masks with ``any``. No periodic
+    image transformation is applied; coordinates must already be whole.
+    """
+
+    donor, hydrogen, acceptor = np.broadcast_arrays(
+        np.asarray(donor_coordinates_angstrom, dtype=float),
+        np.asarray(hydrogen_coordinates_angstrom, dtype=float),
+        np.asarray(acceptor_coordinates_angstrom, dtype=float),
+    )
+    if donor.ndim < 1 or donor.shape[-1] != 3 or not all(
+        np.all(np.isfinite(value)) for value in (donor, hydrogen, acceptor)
+    ):
+        raise ValueError("hydrogen-bond coordinates must be finite Cartesian vectors")
+    for value in (maximum_hydrogen_acceptor_distance_angstrom,
+                  maximum_donor_acceptor_distance_angstrom):
+        if value is not None and (not math.isfinite(value) or value <= 0):
+            raise ValueError("hydrogen-bond distance limits must be positive")
+    for value in (minimum_hydrogen_centered_angle_degree,
+                  maximum_donor_centered_angle_degree):
+        if value is not None and (not math.isfinite(value) or not 0 <= value <= 180):
+            raise ValueError("hydrogen-bond angle limits must be in [0,180]")
+    ha = acceptor - hydrogen
+    dh = hydrogen - donor
+    da = acceptor - donor
+    rha, rdh, rda = (np.linalg.norm(vector, axis=-1) for vector in (ha, dh, da))
+    less = np.less if strict_cutoffs else np.less_equal
+    greater = np.greater if strict_cutoffs else np.greater_equal
+    selected = less(rha, maximum_hydrogen_acceptor_distance_angstrom)
+    if maximum_donor_acceptor_distance_angstrom is not None:
+        selected &= less(rda, maximum_donor_acceptor_distance_angstrom)
+    if minimum_hydrogen_centered_angle_degree is not None:
+        cosine = np.sum(-dh * ha, axis=-1) / np.maximum(rdh * rha, 1.e-30)
+        selected &= less(cosine, math.cos(math.radians(minimum_hydrogen_centered_angle_degree)))
+        selected &= (rdh > 0) & (rha > 0)
+    if maximum_donor_centered_angle_degree is not None:
+        cosine = np.sum(dh * da, axis=-1) / np.maximum(rdh * rda, 1.e-30)
+        selected &= greater(cosine, math.cos(math.radians(maximum_donor_centered_angle_degree)))
+        selected &= (rdh > 0) & (rda > 0)
+    return selected
+
+
 def solute_solvent_hydrogen_bond_fingerprints(
     solute_coordinates_angstrom: np.ndarray,
     solvent_frames_angstrom: np.ndarray,

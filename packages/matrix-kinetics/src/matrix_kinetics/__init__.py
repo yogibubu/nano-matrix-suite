@@ -100,7 +100,7 @@ def __getattr__(name):
         return value
     if name in {"MixedTransverseModel", "mixed_from_gvpt2", "mixed_transverse_partition"}:
         from importlib import import_module
-        value = getattr(import_module("matrix_trinity.mixed_statistical"), name)
+        value = getattr(import_module(".mixed_transverse", __name__), name)
         globals()[name] = value
         return value
 
@@ -166,3 +166,4 @@ from .vrc_resolved import (ResolvedSurfaceFlux as ResolvedSurfaceFlux, resolved_
     combine_electronic_capture_sectors as combine_electronic_capture_sectors)
 __all__.extend(('ResolvedSurfaceFlux','resolved_surface_flux','variational_resolved_flux',
     'thermal_resolved_rate','rigid_partition_per_cm3','combine_electronic_capture_sectors'))
+

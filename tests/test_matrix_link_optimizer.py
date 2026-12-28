@@ -3794,6 +3794,36 @@ def test_symmetry_lowered_all_irrep_branch_releases_gradient_projection():
     )
 
 
+def test_electronic_branch_gradient_removes_rigid_motion_but_keeps_internal_mode():
+    from matrix_link import OptimizerSettings, PointEvaluationResult, QMScanBackend
+    from matrix_link.optimizer import GeometryEvaluationService
+
+    service = object.__new__(GeometryEvaluationService)
+    service.settings = OptimizerSettings(symmetry_lowered_branch_all_irreps=True)
+    service.coordinate_model = SimpleNamespace(kind="sycart")
+    service.backend = QMScanBackend(name="gdv")
+    xyz = np.array(((0., 0., 0.), (1., 0., 0.), (0., 1., 0.), (0., 0., 1.)))
+    # A bond force is orthogonal to both rigid motion spaces.
+    internal = np.zeros_like(xyz)
+    internal[0, 2], internal[3, 2] = -1.0, 1.0
+    gradient = internal + np.array([0.7, 0.9, 0.5]) + np.cross([0.2, -0.3, 0.7], xyz)
+    result = PointEvaluationResult(
+        point_index=0,
+        displacement=0.0,
+        energy_hartree=-1.0,
+        gradient_hartree_per_bohr=gradient,
+    )
+
+    purified = service._symmetrize_point_gradient(result, xyz)
+
+    np.testing.assert_allclose(purified.gradient_hartree_per_bohr, internal, atol=1e-12)
+    np.testing.assert_array_equal(result.gradient_hartree_per_bohr, gradient)
+    assert purified.execution["gradient_removed_rigid_component_max_hartree_per_bohr"] > 0.0
+    assert purified.execution["gradient_symmetry_contract"] == (
+        "released_for_symmetry_lowered_all_irrep_branch"
+    )
+
+
 def test_optimizer_trace_reports_frozen_group_gradient_projection():
     from matrix_link import OptimizerSettings
     from matrix_link.optimizer import _symmetry_status

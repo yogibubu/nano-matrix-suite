@@ -56,7 +56,7 @@ def main() -> int:
     parser.add_argument(
         "--campaign-root",
         type=Path,
-        default=Path("/example/compute-workspace/Documents/MATRIX-projects/systematic-five-models-20260910"),
+        default=Path("/home/enzo/Documents/MATRIX-projects/systematic-five-models-20260910"),
     )
     parser.add_argument("--wait-for-pid", type=int, required=True)
     args = parser.parse_args()

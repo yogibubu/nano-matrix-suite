@@ -87,7 +87,7 @@ def test_operational_route_uses_reduction_and_reuses_field(monkeypatch):
         for initial in ((0, 0, 0), (1, 0, 0)):
             orders = spectroscopy._curvilinear_basis_moments_by_order(
                 result, derivatives, components, field, momentum=momentum,
-                initial_state=initial, _reduced_cache=cache)
+                initial_state=initial, transition_backend="reduced", _reduced_cache=cache)
             assert all(a.shape == (len(result.states), components) for a in orders)
             assert all(np.all(np.isfinite(a)) for a in orders)
     assert len(calls) == 1

@@ -339,39 +339,23 @@ def acquire_modal_momentum_derivatives_from_values(
     only the last two indices of the cubic tensor are symmetrized.  One-mode
     stencils give b_i,jj for all i,j, while pair stencils give b_i,jk.
     """
-    transform = np.asarray(displacement_per_q, dtype=float)
-    if transform.ndim != 2 or transform.shape[0] != transform.shape[1]:
+    from .coefficient_derivatives import acquire_coefficient_derivative_jet
+    transform=np.asarray(displacement_per_q,dtype=float)
+    if transform.ndim!=2 or transform.shape[0]!=transform.shape[1]:
         raise ValueError("momentum stencil requires a square SONIC GF transform")
-    n = len(transform)
-    steps = np.broadcast_to(np.asarray(step_dimensionless, dtype=float), (n,))
-    if (component_count < 1 or not np.all(np.isfinite(steps))
-            or np.any(steps <= 0)):
-        raise ValueError("momentum stencil requires positive finite steps")
-
-    def value(q: np.ndarray) -> np.ndarray:
-        result = np.asarray(coefficients_at_s(transform @ q), dtype=float)
-        if result.shape != (component_count, n) or not np.all(np.isfinite(result)):
-            raise ValueError("momentum coefficient provider has invalid shape or values")
+    n=len(transform)
+    if component_count<1:raise ValueError("positive momentum component count required")
+    def coefficients(s):
+        result=np.asarray(coefficients_at_s(s),dtype=float)
+        if result.shape!=(component_count,n):
+            raise ValueError("momentum coefficient provider has invalid shape")
         return result
-
-    zero = np.zeros(n)
-    first = value(zero)
-    second = np.zeros((component_count, n, n))
-    third = np.zeros((component_count, n, n, n))
-    for j in range(n):
-        shift = steps[j] * np.eye(n)[j]
-        minus, plus = value(-shift), value(shift)
-        second[:, :, j] = (plus - minus) / (2 * steps[j])
-        third[:, :, j, j] = (plus - 2 * first + minus) / steps[j] ** 2
-    if not single_mode_only:
-        for j in range(n):
-            for k in range(j + 1, n):
-                dj = steps[j] * np.eye(n)[j]
-                dk = steps[k] * np.eye(n)[k]
-                mixed = (value(dj + dk) - value(dj - dk)
-                         - value(-dj + dk) + value(-dj - dk)) / (4 * steps[j] * steps[k])
-                third[:, :, j, k] = third[:, :, k, j] = mixed
-    return SonicMomentumPropertyDerivatives(first, second, third)
+    jet=acquire_coefficient_derivative_jet(coefficients,transform,
+        step_dimensionless=step_dimensionless,single_mode_only=single_mode_only)
+    # Preserve the established semidiagonal momentum-property API; callers
+    # requesting only single-mode stencils already declare that coverage.
+    third=np.where(jet.second_observed,jet.second,0.)
+    return SonicMomentumPropertyDerivatives(jet.value,jet.first,third)
 
 
 def _basis_moments(
@@ -499,11 +483,17 @@ def _selected_property_element(
 def _direct_polyad_exclusions(
     result: SonicGVPT2Result,
 ) -> dict[tuple[int, ...], frozenset[tuple[int, ...]]]:
-    """Exclude direct variational couplings, not their transitive closure."""
+    """Use explicit model-space pairs and direct edges, without polyad closure."""
     states = result.states
-    excluded: dict[tuple[int, ...], frozenset[tuple[int, ...]]] = {
-        state: frozenset((state,)) for state in states
-    }
+    excluded = {state: {state} for state in states}
+    # A degenerate model-space projector may include a zero off-diagonal
+    # element. Its exclusion is independent of storing a nonzero graph edge.
+    for left, right in getattr(result, 'direct_resonance_states', ()):
+        left, right = tuple(left), tuple(right)
+        if left not in excluded or right not in excluded:
+            raise ValueError('explicit resonance mask refers to an absent state')
+        excluded[left].add(right)
+        excluded[right].add(left)
     for block in result.blocks:
         indices = block["indices"]
         hamiltonian = np.asarray(block["hamiltonian_cm"])
@@ -511,16 +501,49 @@ def _direct_polyad_exclusions(
             left, right = tuple(left), tuple(right)
             if left not in excluded or right not in excluded:
                 raise ValueError("explicit resonance mask refers to an absent state")
-            excluded[left] = excluded[left] | frozenset((right,))
-            excluded[right] = excluded[right] | frozenset((left,))
+            excluded[left].add(right)
+            excluded[right].add(left)
         for row, index in enumerate(indices):
             source = states[int(index)]
-            excluded[source] = excluded[source] | frozenset(
+            excluded[source].update(
                 states[int(indices[column])]
-                for column in range(len(indices))
-                if row != column and abs(hamiltonian[row, column]) > 1e-12
+                for column in np.flatnonzero(np.abs(hamiltonian[row]) > 1e-12)
+                if row != column
             )
-    return excluded
+    return {state: frozenset(partners) for state, partners in excluded.items()}
+
+
+def _hamiltonian_mode_components(*tensors):
+    """Exact disconnected mode components of the supplied anharmonic field.
+
+    No numerical cutoff declares a spectator decoupled. Terms in the metric
+    connect their indices just as potential terms do.
+    """
+    count=len(tensors[0]);parent=list(range(count))
+    def root(i):
+        while parent[i]!=i:
+            parent[i]=parent[parent[i]];i=parent[i]
+        return i
+    for i in range(count):
+        linked={i}
+        for tensor in tensors:
+            for indices in np.nonzero(tensor[i]):linked.update(map(int,indices))
+        for j in linked:parent[root(j)]=root(i)
+        labels=np.array([root(j) for j in range(count)])
+        if np.all(labels==labels[0]):return labels
+    return np.array([root(j) for j in range(count)])
+
+
+def _separable_fundamental(initial,final,components):
+    """Identify a cold active component with unchanged decoupled spectators."""
+    initial=np.asarray(initial);change=np.asarray(final)-initial
+    modes=np.flatnonzero(change)
+    if len(modes)!=1:return None
+    mode=int(modes[0]);reverse=change[mode]==-1
+    if abs(change[mode])!=1:return None
+    lower=np.asarray(final) if reverse else initial
+    if np.any(lower[components==components[mode]]):return None
+    return mode,reverse
 
 
 def _rectilinear_dvpt2_fundamental_mechanical(
@@ -1123,6 +1146,7 @@ def _curvilinear_basis_moments_by_order(
     initial_state: tuple[int, ...] | None = None,
     momentum: bool = False,
     explicit_formulas: bool = True,
+    transition_backend: Literal["reduced", "signed_modes"] = "signed_modes",
     _reduced_cache: dict | None = None,
     final_indices: tuple[int, ...] | None = None,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
@@ -1133,6 +1157,8 @@ def _curvilinear_basis_moments_by_order(
     excluded from external resolvents; their dressed basis is
     orthonormalized before mixing by the GVPT2 eigenvectors.
     """
+    if transition_backend not in {"reduced", "signed_modes"}:
+        raise ValueError("transition backend must be 'reduced' or 'signed_modes'")
     # Modalization includes dense rank-three/rank-four basis transforms and is
     # independent of both endpoints of a transition.  Hot-band runs call this
     # routine for many initial states, so retain the transformed field in the
@@ -1170,14 +1196,22 @@ def _curvilinear_basis_moments_by_order(
     if polyad_entry is None or polyad_entry[0] is not result:
         polyad_entry = result, _direct_polyad_exclusions(result)
         cache["direct_polyad_exclusions"] = polyad_entry
-        cache["all_polyads_isolated"] = all(len(members) == 1 for members in polyad_entry[1].values())
+        from .gvpt2_operator import property_fermi_partition
+        cache['virtual_fermi_partition']=property_fermi_partition(result,field,modalized=modalized_entry[1])
+        cache["all_polyads_isolated"] = (not len(cache['virtual_fermi_partition'].get('fermi_shifts',()))
+            and all(len(members) == 1 for members in polyad_entry[1].values()))
+        cache.pop('pair_field',None);cache.pop('pair_properties',None)
+        cache.pop('signed_mode_field',None);cache.pop('signed_mode_properties',None)
+        for key in tuple(cache):
+            if isinstance(key,tuple) and key[0]=='rectilinear_d1_potential':cache.pop(key)
     polyad = polyad_entry[1]
+    partition=cache['virtual_fermi_partition']
     initial = tuple(0 for _ in frequencies) if initial_state is None else tuple(initial_state)
     if initial not in polyad:
         raise ValueError("initial GVPT2 state is absent from the state basis")
 
-    # Production uses coefficient reductions only. The state contraction
-    # below is accessible explicitly as a verification reference.
+    # Direct signed-mode sums are the default. Coefficient reductions and the
+    # state contraction remain independently selectable verification routes.
     if explicit_formulas:
         from .reduced_transition_polynomials import (
             ResonantTransitionPolynomialError, evaluate_reduced_transition,
@@ -1195,7 +1229,40 @@ def _curvilinear_basis_moments_by_order(
                 raise ValueError("reduced property equations require symmetric force and metric tensors")
             cache["validated_modal_symmetry"] = modalized_entry[1]
         orders = None
-        if cache["all_polyads_isolated"]:
+        if transition_backend == "signed_modes":
+            from .signed_mode_sums import SignedModeField, SignedModeProperty
+            virtual_partition = None
+            if partition.get('fermi_shifts', ()):
+                if "pair_field" not in cache:
+                    cache["pair_field"] = PairReducedField(
+                        frequencies, f3, f4, g1, g2, polyad,
+                        tolerance=denominator_tolerance_cm,
+                        **partition,
+                    )
+                virtual_partition = cache["pair_field"]
+            owner = cache.get("signed_mode_field")
+            if owner is None or owner[0] is not modalized_entry[1] or owner[1] != polyad:
+                owner = (modalized_entry[1], polyad, SignedModeField(
+                    frequencies, f3, f4, g1, g2, polyad,
+                    tolerance=denominator_tolerance_cm,
+                    virtual_fermi_partition=virtual_partition,
+                ))
+                cache["signed_mode_field"] = owner
+                cache["signed_mode_properties"] = {}
+            property_key = (momentum, *(id(values) for values in arrays))
+            properties = cache["signed_mode_properties"]
+            if property_key not in properties:
+                properties[property_key] = SignedModeProperty(
+                    owner[2], *arrays, momentum=momentum,
+                )
+            selected = np.asarray([
+                properties[property_key].moment(initial, states[index])
+                for index in selected_indices
+            ]).reshape(len(selected_indices), 3, components).transpose(1, 0, 2)
+            orders = tuple(np.zeros((len(states), components), dtype=complex) for _ in range(3))
+            for rank in range(3):
+                orders[rank][list(selected_indices)] = selected[rank]
+        if orders is None and cache["all_polyads_isolated"]:
             if "field" not in cache:
                 try:
                     cache["field"] = prepare_reduced_transition_field(
@@ -1218,6 +1285,7 @@ def _curvilinear_basis_moments_by_order(
                 cache["pair_field"] = PairReducedField(
                     frequencies, f3, f4, g1, g2, polyad,
                     tolerance=denominator_tolerance_cm,
+                    **partition,
                 )
             property_key = (momentum, *(id(values) for values in arrays))
             properties = cache.setdefault("pair_properties", {})
@@ -1239,12 +1307,19 @@ def _curvilinear_basis_moments_by_order(
         # identical away from a resonance but leaves a different finite
         # remainder when applied after the polynomial has been collected.
         # L717 and the closed fundamental equations use the pole-first form.
-        if (not momentum and initial == tuple(0 for _ in frequencies)
-                and np.max(abs(g1)) <= 1e-14):
-            resonant_fundamentals = tuple(
-                index for index in selected_indices
-                if sum(states[index]) == 1 and len(polyad[states[index]]) > 1
-            )
+        if not momentum and np.max(abs(g1)) <= 1e-14:
+            component_key=('hamiltonian_mode_components',id(field))
+            if component_key not in cache:
+                cache[component_key]=_hamiltonian_mode_components(f3,f4,g1,g2)
+            components_by_mode=cache[component_key]
+            resonant_fundamentals=[]
+            for index in selected_indices:
+                transition=_separable_fundamental(initial,states[index],components_by_mode)
+                if transition is None:continue
+                mode,reverse=transition
+                fundamental=tuple(int(j==mode) for j in range(len(frequencies)))
+                if len(polyad.get(fundamental,()))>1:
+                    resonant_fundamentals.append((index,mode,reverse,fundamental))
             if resonant_fundamentals:
                 key = ("rectilinear_d1_potential", id(arrays[0]))
                 entry = cache.get(key)
@@ -1252,6 +1327,7 @@ def _curvilinear_basis_moments_by_order(
                     potential_field = PairReducedField(
                         frequencies, f3, f4, g1, np.zeros_like(g2), polyad,
                         tolerance=denominator_tolerance_cm,
+                        **partition,
                     )
                     entry = PairReducedProperty(
                         potential_field, np.asarray(arrays[0]),
@@ -1261,14 +1337,14 @@ def _curvilinear_basis_moments_by_order(
                     cache[key] = entry
                 corrected_orders = list(orders)
                 corrected_orders[2] = corrected_orders[2].copy()
-                for index in resonant_fundamentals:
-                    final = states[index]
-                    mode = final.index(1)
-                    generic = entry.moment(initial, final)[2]
+                for index,mode,reverse,fundamental in resonant_fundamentals:
+                    vacuum=tuple(0 for _ in frequencies)
+                    generic = entry.moment(vacuum, fundamental)[2]
                     collected = _rectilinear_dvpt2_fundamental_mechanical(
                         frequencies, f3, f4, np.asarray(arrays[0]), mode, polyad,
                     )
-                    corrected_orders[2][index] += collected - generic
+                    remainder=collected-generic
+                    corrected_orders[2][index] += remainder.conjugate() if reverse else remainder
                 orders = tuple(corrected_orders)
         if momentum:
             if any(np.max(abs(values.real)) > 1e-8 for values in orders):
@@ -1308,6 +1384,22 @@ def _curvilinear_basis_moments_by_order(
 
     first: dict[tuple[int, ...], dict[tuple[int, ...], complex]] = {}
     second: dict[tuple[int, ...], dict[tuple[int, ...], complex]] = {}
+    internal_cache={}
+    def internal_partners(source):
+        if source not in internal_cache:
+            partners=set(polyad.get(source,(source,)))
+            for shift in partition.get('fermi_shifts',()):
+                target=tuple(x+int(y) for x,y in zip(source,shift))
+                if min(target)>=0 and abs(w(source).get(target,0j))>=partition['fermi_numerical_zero_cm']:
+                    partners.add(target)
+            internal_cache[source]=partners
+        return internal_cache[source]
+    def first_for(source):
+        if source not in first:
+            excluded=internal_partners(source)
+            first[source]={state:divide(state,source,value) for state,value in w(source).items()
+                           if state not in excluded and abs(value)>1e-12}
+        return first[source]
     d1_initial = d(initial, 1)
     initial_second_targets: set[tuple[int, ...]] = set()
     for index in selected_indices:
@@ -1320,16 +1412,11 @@ def _curvilinear_basis_moments_by_order(
                 target[mode] += change
                 initial_second_targets.add(tuple(target))
     for source in states:
-        excluded = polyad[source]
-        first[source] = {
-            state: divide(state, source, value)
-            for state, value in w(source).items()
-            if state not in excluded and abs(value) > 1e-12
-        }
+        first_for(source)
     def second_for(source: tuple[int, ...]) -> dict[tuple[int, ...], complex]:
         if source in second:
             return second[source]
-        excluded = polyad[source]
+        excluded = internal_partners(source)
         # D1 connects states differing by one quantum. The second external
         # wave operator is needed only at those targets for each final state,
         # and at D1-neighbours of requested final states for the initial state.
@@ -1362,7 +1449,7 @@ def _curvilinear_basis_moments_by_order(
             internal = w(source).get(member, 0j)
             if abs(internal) > 1e-12:
                 for target in targets:
-                    numerator[target] -= first[member].get(target, 0j) * internal
+                    numerator[target] -= first_for(member).get(target, 0j) * internal
         second[source] = {
             state: divide(state, source, value)
             for state, value in numerator.items()
@@ -1531,6 +1618,7 @@ def sonic_gvpt2_spectrum(
     roa_response: SonicROAPropertySurfaces | None = None,
     field: SonicVPT2Input | None = None,
     transition_order: Literal["first", "second"] = "second",
+    transition_backend: Literal["reduced", "signed_modes"] = "signed_modes",
     initial_state: tuple[int, ...] | None = None,
     transition_states: tuple[tuple[int, ...], ...] | None = None,
     _reduced_cache: dict | None = None,
@@ -1542,6 +1630,12 @@ def sonic_gvpt2_spectrum(
     The input field retains its equilibrium-only geometric potential.
     ``first`` is retained only for explicit legacy diagnostics; the
     production KeyMaker protocol always requests second order.
+    ``transition_backend="signed_modes"`` evaluates the explicit signed-mode
+    equations and is the default. ``reduced`` retains the existing coefficient
+    implementation for independent checks. Both share the specified Cartesian cold-fundamental
+    pole prescription and two-sided polyad basis transformation. The backend
+    selector applies to second order; an explicit ``first`` order request keeps
+    the retained first-order diagnostic route.
     ``initial_state`` selects a fundamental as the initial PT2D eigenstate;
     its polyad coefficients mix the initial side of every transition.
     """
@@ -1549,6 +1643,8 @@ def sonic_gvpt2_spectrum(
         raise ValueError("GVPT2 spectrum requires IR, Raman, or ROA property derivatives")
     if transition_order not in {"first", "second"}:
         raise ValueError("transition order must be 'first' or 'second'")
+    if transition_backend not in {"reduced", "signed_modes"}:
+        raise ValueError("transition backend must be 'reduced' or 'signed_modes'")
     if transition_order == "second" and field is None:
         raise ValueError("second-order curvilinear transition moments require the force field")
     if magnetic_dipole is not None and (dipole is None or transition_order != "second"):
@@ -1626,8 +1722,8 @@ def sonic_gvpt2_spectrum(
         for basis_index, coefficient in initial_components:
             basis_orders = _curvilinear_basis_moments_by_order(
                 result, properties, components, field, initial_state=states[basis_index],
-                momentum=momentum, _reduced_cache=reduced_cache,
-                final_indices=evaluation_indices,
+                momentum=momentum, transition_backend=transition_backend,
+                _reduced_cache=reduced_cache, final_indices=evaluation_indices,
             )
             orders += coefficient * np.stack(basis_orders)
         return np.stack([mix(values) for values in orders])
@@ -1890,6 +1986,7 @@ def sonic_gvpt2_spectra(
     roa_response: SonicROAPropertySurfaces | None = None,
     field: SonicVPT2Input | None = None,
     transition_order: Literal["first", "second"] = "second",
+    transition_backend: Literal["reduced", "signed_modes"] = "signed_modes",
     transition_states: tuple[tuple[int, ...], ...] | None = None,
     workers: int = 0,
     _reduced_cache: dict | None = None,
@@ -1914,6 +2011,7 @@ def sonic_gvpt2_spectra(
         "roa_response": roa_response,
         "field": field,
         "transition_order": transition_order,
+        "transition_backend": transition_backend,
         "transition_states": transition_states,
     }
     indexed = tuple(enumerate(initials))
@@ -1973,6 +2071,7 @@ def sonic_gvpt2_spectrum_parallel(
     roa_response: SonicROAPropertySurfaces | None = None,
     field: SonicVPT2Input | None = None,
     transition_order: Literal["first", "second"] = "second",
+    transition_backend: Literal["reduced", "signed_modes"] = "signed_modes",
     initial_state: tuple[int, ...] | None = None,
     transition_states: tuple[tuple[int, ...], ...] | None = None,
     workers: int = 0,
@@ -1994,6 +2093,7 @@ def sonic_gvpt2_spectrum_parallel(
             result, dipole=dipole, polarizability=polarizability,
             magnetic_dipole=magnetic_dipole, roa_response=roa_response,
             field=field, transition_order=transition_order,
+            transition_backend=transition_backend,
             initial_state=initial_state, transition_states=requested,
             _reduced_cache=_reduced_cache,
         )
@@ -2001,6 +2101,7 @@ def sonic_gvpt2_spectrum_parallel(
         "dipole": dipole, "polarizability": polarizability,
         "magnetic_dipole": magnetic_dipole, "roa_response": roa_response,
         "field": field, "transition_order": transition_order,
+        "transition_backend": transition_backend,
         "initial_state": initial_state,
     }
     groups = _spectrum_transition_groups(result, requested, worker_count)
@@ -2032,6 +2133,7 @@ def sonic_gvpt2_spectrum_parallel(
                     _curvilinear_basis_moments_by_order(
                         result, properties, components, field,
                         initial_state=warm_state, momentum=momentum,
+                        transition_backend=transition_backend,
                         _reduced_cache=cache, final_indices=(warm_index,),
                     )
             _FORKED_SPECTRA_CONTEXT = (result, options, cache)

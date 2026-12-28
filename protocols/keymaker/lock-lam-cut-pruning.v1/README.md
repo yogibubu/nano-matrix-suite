@@ -38,17 +38,11 @@ largest change among the three resolved splittings is about
 The rotational reuse check gives a maximum difference of 0.096 Hz
 at the accepted count.
 
-For a new local request, copy `methoxyacetaldehyde.json` into the same
-directory and set `expected_compute_host` to the verified FQDN of the
-authorized compute host. Set the request once before starting the run.
+Run the pinned example on the host declared in its request:
 
     python -m matrix_rovib.lam_pruning_protocol \
-      protocols/keymaker/lock-lam-cut-pruning.v1/methoxyacetaldehyde.local.json \
+      protocols/keymaker/lock-lam-cut-pruning.v1/methoxyacetaldehyde.json \
       --outdir methoxy-cut-qualification
-
-For an existing checkpoint, use the original frozen request from the
-private archive. The qualification report retains that request's SHA-256.
-The public template has its own checksum.
 
 The result is `qualification.json`. The example uses the existing
 electronic surface. Domain and grid convergence and comparison with

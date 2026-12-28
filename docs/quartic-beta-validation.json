@@ -1,0 +1,67 @@
+{
+  "hardware": "Apple M3 Ultra (Mac15,14)",
+  "os": "27.0.1",
+  "cases": {
+    "H2CO_CC": {
+      "A_rotlib_kHz": 7.275957614183426e-12,
+      "A_canonical_kHz": 9.313225746154785e-10,
+      "S_rotlib_kHz": 1.1641532182693481e-10,
+      "S_canonical_kHz": 9.313225746154785e-10
+    },
+    "SO2": {
+      "A_rotlib_kHz": 5.684341886080802e-14,
+      "A_canonical_kHz": 1.1368683772161603e-13,
+      "S_rotlib_kHz": 2.842170943040401e-14,
+      "S_canonical_kHz": 8.526512829121202e-14
+    },
+    "TFE": {
+      "A_rotlib_kHz": 2.7755575615628914e-15,
+      "A_canonical_kHz": 5.10702591327572e-15,
+      "S_rotlib_kHz": 2.7755575615628914e-15,
+      "S_canonical_kHz": 5.773159728050814e-15
+    },
+    "HCN": {
+      "max_rotlib_kHz": 6.661338147750939e-16
+    },
+    "CH3F": {
+      "max_base_cm": 1.1102230246251565e-16,
+      "dimensions": [
+        1,
+        2,
+        1,
+        2,
+        1,
+        2
+      ]
+    }
+  },
+  "seconds": 34.90662862500176,
+  "invariance": {
+    "A_reordered_rephased_kHz": 2.460183168295771e-10,
+    "S_reordered_rephased_kHz": 2.687556843739003e-10,
+    "input_arrays_unchanged": true,
+    "lock_J4_Hermitian": true
+  },
+  "scope": "Port of principal-order quartic beta sums into LOCK owner matrix-rovib; comparisons to retained Gaussian-development checkpoints and independent principal canonical control, not new electronic calculations or new experiment fits.",
+  "source_rotlib_sha256": "baf469ce1d15113c2a8f33f6bc426f48a728c5146efcce891ec7e0d0a23949c1",
+  "bundled_fortran_sha256": "7626d9443acec79bd0d0f734e99357d7afc43822e8ed940cc0f9d6c57957272c",
+  "unchanged_controls": [
+    "centrifugal_response.py",
+    "centrifugal_algebra.py",
+    "_lock_native.cpp",
+    "tests/test_centrifugal_response.py"
+  ],
+  "source_tests": {
+    "passed": 20,
+    "command": "python3 -m pytest -q test_quartic_beta.py test_centrifugal_response.py"
+  },
+  "remote_artifacts": "CodexRuns/lock-algebraic-beta-20261206 (validate.py, invariance.py, validation.json, pytest.log)",
+  "packaging": {
+    "import_without_compiler": true,
+    "wheel_source_included": true,
+    "installed_wheel_path": "/Users/vincenzobarone/CodexRuns/lock-algebraic-beta-20261206/wheel-install/matrix_rovib/quartic_beta.py",
+    "native_cache_loaded": true,
+    "wheel_sha256": "94366e657b17a60a3f973d7466a9e4e8eaa77e82f4695fadb58fac57c8bc95ff",
+    "tests_passed": 20
+  }
+}

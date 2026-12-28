@@ -1,0 +1,106 @@
+{
+  "schema": "matrix.bane.klippenstein_application.v1",
+  "protocol_id": "vrc-keck-klippenstein.v1",
+  "application_id": "oh-methanol-klippenstein.v1",
+  "system": "CH3OH + OH",
+  "atom_indexing": "zero_based_original_molecular_order",
+  "fragments": [
+    [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    [
+      6,
+      7
+    ]
+  ],
+  "forming_bond_pairs": [
+    [
+      2,
+      6
+    ],
+    [
+      3,
+      6
+    ],
+    [
+      4,
+      6
+    ],
+    [
+      5,
+      6
+    ]
+  ],
+  "potential_id": "7d8dc2aa7f5acab0f1c7052b6092e46dd6193b8b0c8818b76ee730b83c5b9aa0",
+  "model_sha256": "0463b78b1567eee6eb1de73ad4d4c653140afdd0b19709847495b7c90389f269",
+  "temperatures_K": [
+    298.0,
+    500.0
+  ],
+  "launch_radius_angstrom": {
+    "298": 5.0,
+    "500": 4.5
+  },
+  "canonical_radius_design_angstrom": [
+    3.75,
+    4.0,
+    4.5,
+    5.0,
+    5.5,
+    5.75,
+    6.0
+  ],
+  "canonical_selection_evidence": "canonical_pivot_diagnostic_result.json: pilot, before pivot displacement",
+  "inner_distance_angstrom": [
+    2.15,
+    2.175,
+    2.2,
+    2.225
+  ],
+  "primary_inner_distance_angstrom": 2.2,
+  "outer_distance_bohr": [
+    15.0,
+    18.0,
+    21.0
+  ],
+  "primary_outer_distance_bohr": 15.0,
+  "boundary_coordinate": "minimum_distance_over_the_four_declared_forming_bonds",
+  "boundary_choice_basis": "geometric inner region inside certified complexes, within qualified radial support, with global selected-surface containment required before execution",
+  "pairs_per_temperature": 1536,
+  "nominal_step_fs": 0.125,
+  "propagation_schedule_fs": [
+    8192.0,
+    16384.0,
+    32768.0
+  ],
+  "integration": {
+    "local_error_rate_hartree_per_fs": 1.953125e-09,
+    "roundoff_allowance_hartree": 1e-12,
+    "maximum_subdivisions": 16,
+    "maximum_total_energy_drift_hartree": 1e-06
+  },
+  "acceptance": {
+    "each_case_binomial95_half_width_max": 0.05,
+    "each_paired_boundary_change_plus_two_SE_max": 0.05,
+    "temperature_cases": "separate",
+    "missing_outcomes": "retain_original_weights_and_binary_bounds"
+  },
+  "preflight_required": [
+    "full_PES_qualification_matches_exact_model",
+    "canonical_launch_selection_with_fixed_atomic_pivots",
+    "global_inner_union_containment_in_every_selected_VRC_union",
+    "independent_converged_one_way_flux",
+    "matched_rigid_VRC_denominator",
+    "frozen_initial_state_and_owner_digests"
+  ],
+  "reuse": {
+    "cold": "reuse_only_if_original_pool_matches_the_5A_canonical_surface_and_sampling_lock",
+    "hot": "prepare_4.5A_canonical_launches; never_relabel_the_5A_pool"
+  },
+  "change_policy": "new_version_and_explicit_user_authorization"
+}

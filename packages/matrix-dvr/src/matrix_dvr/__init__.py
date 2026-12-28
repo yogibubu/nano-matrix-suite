@@ -463,6 +463,9 @@ DVR_SPARSE_FIT_POLICY_ID = _DVR_SPARSE_FIT_POLICY_ID
 __all__.extend(("DVR_SPARSE_FIT_POLICY_ID", "fit_analytic_surface", "generate_analytic_values",
                 "run_analytic_surface_request", "validate_sample_plan"))
 
+from .analytic_exterior import fit_dvr_delta, fit_irc_exterior, fit_periodic_irc, solve_irc_with_wall_extension
+__all__.extend(("fit_dvr_delta", "fit_irc_exterior", "fit_periodic_irc", "solve_irc_with_wall_extension"))
+
 from .regularized_modes import regularized_transverse_potential as regularized_transverse_potential, regularized_mode_levels as regularized_mode_levels
 __all__.extend(("regularized_transverse_potential", "regularized_mode_levels"))
 

@@ -8,7 +8,7 @@ import sys
 
 import numpy as np
 
-SOURCE = Path(os.environ.get("MATRIX_SOURCE", "/example/compute-workspace/nano-MATRIX"))
+SOURCE = Path(os.environ.get("MATRIX_SOURCE", "/home/enzo/nano-MATRIX"))
 sys.path[:0] = [str(path) for path in sorted((SOURCE / "packages").glob("*/src"))]
 
 from matrix_chem import atomic_mass, read_xyzin_geometry
@@ -25,7 +25,7 @@ from matrix_smith import read_gic_definition_from_xyzin
 
 
 ROOT = Path(
-    "/example/compute-workspace/nano-MATRIX/one-link-jobs/"
+    "/home/enzo/nano-MATRIX/one-link-jobs/"
     "naphthalene-mp2-sonic-energy-hessian-20260914-correct"
 )
 

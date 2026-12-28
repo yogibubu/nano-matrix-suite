@@ -117,7 +117,7 @@ setgau gdv32
 setgau g16
 module load molpro/2025.3
 module load orca/6.1.1
-export MATRIX_CFOUR_HOME=/path/to/cfour_versions/cfour_2_precompiled
+export MATRIX_CFOUR_HOME=/home/enzo/cfour_versions/cfour_2_precompiled
 \end{lstlisting}
 
 Older GDV variants are disabled for MATRIX use.  Jobs must use only
@@ -143,7 +143,7 @@ The expected Molpro version for this machine is Molpro 2025.3.  If
 configuration problem and do not silently fall back to an older Molpro module.
 MRCC is installed outside the module tree under
 \path{/opt/MRCC/2023-08-28.binary}.  CFOUR must use the precompiled tree
-\path{/path/to/cfour_versions/cfour_2_precompiled}.  The system
+\path{/home/enzo/cfour_versions/cfour_2_precompiled}.  The system
 \path{/opt/cfour/2.1} tree now resolves \texttt{libopenblas.so.0}, but its
 \texttt{xjoda} executable still requires \texttt{GLIBC\_2.29}; it is therefore
 not the MATRIX production target on \host{}.
@@ -165,7 +165,7 @@ directly, make the GDV32 executable environment explicit if \texttt{setgau}
 is not available in the launched shell:
 
 \begin{lstlisting}[style=matrix]
-export gdvroot=/path/to/gaussian_versions/gdv.j32/gdv
+export gdvroot=/home/enzo/gaussian_versions/gdv.j32/gdv
 export GAUSS_EXEDIR="$gdvroot/bsd:$gdvroot/local:$gdvroot/extras:$gdvroot"
 export PATH="$gdvroot:$PATH"
 \end{lstlisting}
@@ -233,7 +233,7 @@ printed gradient as a fallback while retaining the correct coordinate frame.
 \subsection{CFOUR}
 
 \begin{lstlisting}[style=matrix]
-export MATRIX_CFOUR_HOME=/path/to/cfour_versions/cfour_2_precompiled
+export MATRIX_CFOUR_HOME=/home/enzo/cfour_versions/cfour_2_precompiled
 export PATH="$PATH:$MATRIX_CFOUR_HOME/bin"
 export CFOUR_PATH=4
 cp "$MATRIX_CFOUR_HOME/basis/GENBAS" .
@@ -643,17 +643,16 @@ Manual copying remains a fallback.  Copy inputs from the local workstation to
 the remote input directory:
 
 \begin{lstlisting}[style=matrix]
-QM_HOST=researcher@oracle.example.invalid
-scp molecule.gjf "$QM_HOST:~/matrix/inputs/"
-scp molecule.com "$QM_HOST:~/matrix/inputs/"
-scp molecule.inp "$QM_HOST:~/matrix/inputs/"
+scp molecule.gjf enzo@oracle:~/matrix/inputs/
+scp molecule.com enzo@oracle:~/matrix/inputs/
+scp molecule.inp enzo@oracle:~/matrix/inputs/
 \end{lstlisting}
 
 Submit remotely:
 
 \begin{lstlisting}[style=matrix]
-ssh "$QM_HOST" 'matrix-submit gdv32 ~/matrix/inputs/molecule.gjf'
-ssh "$QM_HOST" 'matrix-submit molpro ~/matrix/inputs/molecule.com'
+ssh enzo@oracle 'matrix-submit gdv32 ~/matrix/inputs/molecule.gjf'
+ssh enzo@oracle 'matrix-submit molpro ~/matrix/inputs/molecule.com'
 \end{lstlisting}
 
 After the run, copy back the files needed by MATRIX adapters.  The safest
@@ -662,9 +661,9 @@ target is the \texttt{native\_output} path recorded in
 Molpro a \texttt{.out} and for ORCA a \texttt{.out}.
 
 \begin{lstlisting}[style=matrix]
-scp "$QM_HOST:~/matrix/jobs/JOB_NAME/molecule.log" .
-scp "$QM_HOST:~/matrix/jobs/JOB_NAME/molecule.fchk" .
-scp "$QM_HOST:~/matrix/jobs/JOB_NAME/molecule.out" .
+scp enzo@oracle:~/matrix/jobs/JOB_NAME/molecule.log .
+scp enzo@oracle:~/matrix/jobs/JOB_NAME/molecule.fchk .
+scp enzo@oracle:~/matrix/jobs/JOB_NAME/molecule.out .
 \end{lstlisting}
 
 Use the actual job directory name printed by \texttt{matrix-submit} or listed

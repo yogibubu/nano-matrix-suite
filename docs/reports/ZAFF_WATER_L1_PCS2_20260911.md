@@ -39,7 +39,7 @@ transport functions to rotate **both** gradient and Hessian. No geometry change
 or Hessian substitution is hidden in the frame conversion.
 
 The isolated calculation directory is
-`/example/local-workspace/fast_scratch/zaff-water-l1-pcs2.rxmJ5d` on MAC-STUDIO.
+`/Users/vincenzobarone/fast_scratch/zaff-water-l1-pcs2.rxmJ5d` on MAC-STUDIO.
 The corresponding local raw artifacts are in
 `benchmarks/zaff/water_l1_pcs2_20260911/`.
 

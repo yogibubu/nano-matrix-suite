@@ -45,7 +45,7 @@ Default variables use MATRIX names; the script still maps old `ORACLE_*`
 variables to the new names during the transition:
 
 ```bash
-MATRIX_HOME=/example/local-workspace/MATRIX
+MATRIX_HOME=/Users/vincenzobarone/MATRIX
 MATRIX_VENV=$HOME/.venvs/matrix
 MATRIX_CONDA_ENV=matrix_26
 MATRIX_PYTHON=python3
@@ -120,7 +120,7 @@ matrix-install-gui-deps
 To make the commands permanent in bash, add only this line to `~/.bashrc`:
 
 ```bash
-source /example/local-workspace/MATRIX/scripts/matrix_env.sh
+source /Users/vincenzobarone/MATRIX/scripts/matrix_env.sh
 ```
 
 For zsh, put the same line in `~/.zshrc`.
@@ -148,7 +148,7 @@ representative profile is:
 ```json
 {
   "name": "ORACLE",
-  "host": "oracle.example.invalid",
+  "host": "oracle-enzo",
   "remote_root": "~/MATRIX",
   "qm_root": "~/matrix",
   "runtime_venv": "~/.venvs/matrix",
@@ -164,7 +164,7 @@ Legacy profiles using a final `MATRIX-keymaker`, `.venvs/matrix-keymaker` or
 MATRIX path. New Keymaker-only deployments are rejected by the environment
 contract.
 
-MAC-STUDIO uses the same fields with `mac-studio.example.invalid`, `macos`, `arm64`
+MAC-STUDIO uses the same fields with `mac-studio-homenet`, `macos`, `arm64`
 and its own observed ABI. Old profiles remain readable; an omitted expected
 field is deliberately unpinned and should be filled before production use.
 `runtime_config_dir` supplies machine-local QM executable paths,

@@ -215,6 +215,7 @@ def build_gicforge_python_model(
     primitive_fallback: bool = True,
     local_salc_settings: LocalSALCSettings | None = None,
     ring_puckering_model: str = "triangular_flap",
+    ring_optimization: bool = False,
 ) -> GICForgePythonModel:
     # IMPDIH is retained in the low-level signature only for source
     # compatibility.  The native default is the triangular-flap chart;
@@ -392,6 +393,7 @@ def build_gicforge_python_model(
                 )
             else:
                 coordinates = original_coordinates
+    coordinates = _distinct_working_coordinate_names(coordinates)
     diagnostics = _python_model_diagnostics(
         candidates,
         coordinates,
@@ -407,7 +409,7 @@ def build_gicforge_python_model(
         local_salc_settings=local_settings,
         ring_puckering_model=ring_model,
     )
-    return GICForgePythonModel(
+    model = GICForgePythonModel(
         atom_symbols=atoms,
         atomic_numbers=atomic_numbers,
         coordinates_angstrom=tuple(tuple(float(value) for value in row) for row in coords),
@@ -425,6 +427,34 @@ def build_gicforge_python_model(
             ),
         ),
     )
+
+    if ring_optimization and any(c.type_index == 15 for c in model.coordinates):
+        from matrix_smith.ring_working_set import prepare_ring_optimization_working_set
+
+        return prepare_ring_optimization_working_set(
+            model, coords, rings=[ring.atoms for ring in ringset.rings],
+            topology_bonds=graph.bonds,
+        ).model
+    return model
+
+
+def _distinct_working_coordinate_names(
+    coordinates: tuple[GICForgePythonCoordinate, ...],
+) -> tuple[GICForgePythonCoordinate, ...]:
+    """Disambiguate primary/recovery labels without changing coordinate rows."""
+    reserved = {coordinate.name.casefold() for coordinate in coordinates}
+    used: set[str] = set()
+    result: list[GICForgePythonCoordinate] = []
+    for coordinate in coordinates:
+        name = coordinate.name
+        if name.casefold() in used:
+            suffix = 2
+            while f"{name}X{suffix}".casefold() in reserved | used:
+                suffix += 1
+            coordinate = replace(coordinate, name=f"{name}X{suffix}")
+        used.add(coordinate.name.casefold())
+        result.append(coordinate)
+    return tuple(result)
 
 
 def _gicforge_topology_context(

@@ -1,0 +1,109 @@
+{
+  "status": "proposed-awaiting-explicit-approval",
+  "host": "oracle.sns.it",
+  "protocol": "dvr-sparse-analytic-fit.v1",
+  "new_electronic_job_budget": 4,
+  "existing_equilibrium_anchors": 2,
+  "threads_per_job": 32,
+  "memory_gb_per_job": 128,
+  "maximum_concurrent_jobs": 2,
+  "source_sha256": {
+    "S1": "2abca981dd783543da6ba8d8d731653002557e0d5f3c376fd891482a5f224379"
+  },
+  "central_bonds": [
+    [
+      1,
+      7
+    ],
+    [
+      10,
+      13
+    ]
+  ],
+  "rotating_atom_indices_zero_based": [
+    [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      18,
+      19,
+      20,
+      21,
+      22
+    ],
+    [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      27,
+      28,
+      29,
+      30,
+      31
+    ]
+  ],
+  "fit": "Freeze S1 models using the 23 existing S1 geometries before comparing the four new controls; none of the four new controls enters a fitting objective",
+  "nuclear_model": "Two coupled periodic torsions with the remaining modes as a harmonic bath",
+  "dense_grid_policy": "Evaluate analytic fit only; no additional QM points for DVR grid convergence",
+  "files": [
+    {
+      "file": "pterphenyl-S1-validation-015-015.gjf",
+      "sha256": "65e1c439b1cdc708aaa8f5205615c77671e20c052357ac8e3883e11b1a197baf",
+      "state": "S1",
+      "purpose": "validation",
+      "relative_angles_deg": [
+        15,
+        15
+      ],
+      "route": "#p PBE1PBE/6-31G(d,p) TD=(Singlets,Root=1) Force"
+    },
+    {
+      "file": "pterphenyl-S1-validation-045-030.gjf",
+      "sha256": "75bfb48bacaf6f43a458e6bb82b5fb4ca9f2bbab032cd73def933b419147347c",
+      "state": "S1",
+      "purpose": "validation",
+      "relative_angles_deg": [
+        45,
+        30
+      ],
+      "route": "#p PBE1PBE/6-31G(d,p) TD=(Singlets,Root=1) Force"
+    },
+    {
+      "file": "pterphenyl-S1-validation-030-105.gjf",
+      "sha256": "880772cdccb556f2b33436d652d69f07f62e8d42ff8416eec3b012eaaa5cc579",
+      "state": "S1",
+      "purpose": "validation",
+      "relative_angles_deg": [
+        30,
+        105
+      ],
+      "route": "#p PBE1PBE/6-31G(d,p) TD=(Singlets,Root=1) Force"
+    },
+    {
+      "file": "pterphenyl-S1-validation-89p9375-90p0625.gjf",
+      "sha256": "1011402d020f3a8e9936de10d2b2588076fca35e01082984173f6c478e086b5a",
+      "state": "S1",
+      "purpose": "validation",
+      "relative_angles_deg": [
+        89.9375,
+        90.0625
+      ],
+      "route": "#p PBE1PBE/6-31G(d,p) TD=(Singlets,Root=1) Force"
+    }
+  ],
+  "existing_completed_electronic_jobs": 40,
+  "total_electronic_budget_after_revision": 44,
+  "promote_reserved_files": [
+    "pterphenyl-S1-validation-030-030.gjf",
+    "pterphenyl-S1-validation-030-090.gjf",
+    "pterphenyl-S1-validation-090-030.gjf",
+    "pterphenyl-S1-validation-090-090.gjf"
+  ],
+  "purpose": "Explicitly revise the S1 data partition: incorporate all four failed old controls into training and acquire four fresh independent validation geometries; S0 remains qualified and unchanged"
+}

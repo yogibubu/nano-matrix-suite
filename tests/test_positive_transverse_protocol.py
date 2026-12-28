@@ -4,14 +4,11 @@ import json
 from pathlib import Path
 import numpy as np
 import pytest
-from matrix_numerics import compute_hosts
 from matrix_architect.positive_transverse_protocol import run_positive_transverse_protocol,POSITIONS
 
 
 def request(tmp_path,monkeypatch,*,bad_modes=False,negative=False):
-    monkeypatch.setenv("MATRIX_ORACLE_COMPUTE_HOST", "oracle.example.invalid")
-    monkeypatch.setattr(compute_hosts.platform, "system", lambda: "Linux")
-    monkeypatch.setattr(compute_hosts.socket, "getfqdn", lambda: "oracle.example.invalid")
+    monkeypatch.setattr('matrix_architect.positive_transverse_protocol.socket.gethostname',lambda:'Mac.homenet.telecomitalia.it')
     xyz=np.array([[[0.,0.,0.],[1.4+s*.2,0.,0.],[0.,1.4-s*.2,0.],[0.,0.,1.]] for s in POSITIONS])
     kernels=np.repeat(np.eye(4)[None]*.01,6,axis=0)
     if negative:kernels[0,0,0]=-.01
@@ -20,7 +17,7 @@ def request(tmp_path,monkeypatch,*,bad_modes=False,negative=False):
         symbols=np.array(['H']*4),sam_modes=np.array([2,3,4,5]),lam_modes=np.array([2 if bad_modes else 1]))
     definition=tmp_path/'frozen.xyzin';definition.write_text('frozen source coordinate artifact\n')
     record=lambda p:dict(path=p.name,sha256=hashlib.sha256(p.read_bytes()).hexdigest())
-    r=dict(schema='matrix.architect.positive_transverse_request.v1',compute_host='oracle.example.invalid',
+    r=dict(schema='matrix.architect.positive_transverse_request.v1',compute_host='Mac.homenet.telecomitalia.it',
         observations=record(archive),coordinate_definition=record(definition),breaking_bond=[0,1],forming_bond=[0,2],
         output_directory='fit',kernel_coordinate_convention='common_TS_oscillator_scaled_native_SAM')
     p=tmp_path/'request.json';p.write_text(json.dumps(r));return p
@@ -48,11 +45,8 @@ def test_exact_input_identity(tmp_path,monkeypatch):
 
 def test_laptop_cannot_execute(tmp_path,monkeypatch):
     p=request(tmp_path,monkeypatch)
-    monkeypatch.setattr(compute_hosts.platform, "system", lambda: "Darwin")
-    monkeypatch.setattr(compute_hosts.subprocess, "check_output",
-        lambda args, **kwargs: "MacBook Pro" if args[0] == "scutil" else "Mac15,7")
-    with pytest.raises(RuntimeError, match="compute host"):
-        run_positive_transverse_protocol(p)
+    monkeypatch.setattr('matrix_architect.positive_transverse_protocol.socket.gethostname',lambda:'Laptop')
+    with pytest.raises(RuntimeError,match='remote compute host'):run_positive_transverse_protocol(p)
 
 
 def test_registered_owner():

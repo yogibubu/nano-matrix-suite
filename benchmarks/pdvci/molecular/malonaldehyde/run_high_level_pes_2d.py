@@ -2,7 +2,7 @@ import argparse,ctypes,json,numpy as np
 from pathlib import Path
 from scipy.linalg import null_space
 from scipy.optimize import minimize
-ROOT=Path('/example/local-workspace/Documents/git/software/nano-MATRIX/benchmarks/pdvci/molecular/malonaldehyde');D=ROOT/'results/high_level_reference';BOHR=.529177210903;C=5140.487143715055
+ROOT=Path('/Users/vincenzobarone/Documents/git/software/nano-MATRIX/benchmarks/pdvci/molecular/malonaldehyde');D=ROOT/'results/high_level_reference';BOHR=.529177210903;C=5140.487143715055
 ORDER=[3,7,0,5,1,8,6,4,2];P=np.array([3*q+c for q in ORDER for c in range(3)]);M=np.array([12,1.007825,12,1.007825,12,1.007825,1.007825,15.9949,15.9949]);SM=np.sqrt(np.repeat(M,3))
 parser=argparse.ArgumentParser(description='Acquire a relaxed two-mode surface on the published malonaldehyde PES')
 parser.add_argument('--library',type=Path,required=True)

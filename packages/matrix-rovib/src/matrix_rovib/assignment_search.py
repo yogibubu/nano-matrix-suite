@@ -49,7 +49,7 @@ def propose_spectral_assignments(peaks, catalogue, *, frequency_window_sigma=3.,
         ambiguity_cost=4., minimum_family_lines=2, cycle_tolerance_sigma=4.,
         log_intensity_scale=None, maximum_candidates=100000,
         maximum_component_rows=32, maximum_component_candidates=64,
-        maximum_assignment_solves=4096):
+        maximum_assignment_solves=4096, combination_difference_weight=0.0):
     """Match resolved peak candidates; never silently force a blended line.
 
     Gaussian matching costs combine declared experimental and QM uncertainty.
@@ -117,6 +117,15 @@ def propose_spectral_assignments(peaks, catalogue, *, frequency_window_sigma=3.,
             by_peak[i].append(int(j)); by_line[int(j)].append(i)
             if len(edges) > maximum_candidates:
                 raise MemoryError('candidate edge budget exceeded; narrow the declared search range')
+    if not np.isfinite(combination_difference_weight) or combination_difference_weight < 0:
+        raise ValueError('combination difference weight must be finite and nonnegative')
+    cycle_evidence = None
+    if combination_difference_weight:
+        from .assignment_cycles import rectangular_support
+        support, cycle_evidence = rectangular_support(peaks, catalogue, edges)
+        for key, strength in support.items():
+            edges[key] -= combination_difference_weight * strength
+
     records = {}; unseen = set(by_peak); components = 0; solves = 0
     while unseen:
         first = min(unseen); pis = {first}; js = set(); frontier = [first]
@@ -204,7 +213,7 @@ def propose_spectral_assignments(peaks, catalogue, *, frequency_window_sigma=3.,
             minimum_family_lines=minimum_family_lines, cycle_tolerance_sigma=cycle_tolerance_sigma, maximum_component_rows=maximum_component_rows,
             maximum_component_candidates=maximum_component_candidates,
             assignment_solves=solves, maximum_assignment_solves=maximum_assignment_solves,
-            intensity_used=log_intensity_scale is not None),
+            intensity_used=log_intensity_scale is not None, combination_differences=cycle_evidence),
         scope='provisional resolved-line hypotheses; ambiguity retained; no automatic blend resolution')
 
 

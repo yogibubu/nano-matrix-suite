@@ -1,0 +1,77 @@
+\section{Isolated formamide: coupled three-mode dynamics and a planar equilibrium structure}
+\label{sec:fam3}
+\subsection{Experimental observable and equilibrium constraints}
+Isolated formamide provides a separate and particularly sensitive test of the large-amplitude treatment. The equilibrium geometry is constrained to be fully planar: neither pyramidalization of NH$_2$ or HCO nor a static C--N torsion is fitted to absorb deficiencies of the vibrational correction. Dynamic out-of-plane motion remains fully present in the reduced nuclear Hamiltonian. The NERD structure is the monomer reference; no monomer PCS4 comparison is implied by the PCS4/NERD comparisons for complex Ia.
+
+The data comprise the 60 newly measured hyperfine components in the supporting information of Blanco et al.:\cite{blanco} 20 parent, 12 $^{13}$C, four $^{15}$N, 15 D$_5$ and nine D$_6$ lines. The experimental analysis used Watson's $A$ reduction in the $I^r$ representation, quartic centrifugal distortion and $^{14}$N quadrupole coupling. Its combined parent fit also included legacy measurements, giving 83 transitions and a 128~kHz overall RMS; the newly measured parent lines have a quoted accuracy of 5~kHz. The present 20-line parent comparison must not be identified with a reproduction of that complete 83-line fit. LOCK evaluates the same assigned transitions, with the adopted published quartic and hyperfine parameters fixed, while MORPHEUS varies only the shared molecular geometry.
+
+Three exact geometric predicates enforce planar HCO, planar NH$_2$ and zero C--N torsion. Their rank-revealing elimination leaves nine independent native ORACLE/SMITH ESALC-I coordinates. All in-plane lengths and angles remain free. The adopted soft predicate widths are 0.003~\AA{} and $0.5^\circ$; separate hard inequalities use these same maximum deviations from NERD. These are structural regularization choices, not experimental standard deviations. The parent objective multiplier $w_p$ is varied without changing the measured frequencies or their original quoted errors. Thus
+\begin{equation}
+ \mathcal L= w_p\sum_{\ell\in p}\left(\frac{\nu_\ell^{\rm calc}-\nu_\ell^{\rm obs}}{\sigma_\ell}\right)^2
+ +\sum_{\ell\notin p}\left(\frac{\nu_\ell^{\rm calc}-\nu_\ell^{\rm obs}}{\sigma_\ell}\right)^2
+ +\mathcal L_{\rm predicates},
+\end{equation}
+subject to the exact planar constraints and hard geometric inequalities. All line RMS values below are unweighted, allowing the consequences of the chosen priority to be assessed independently of the objective scaling.
+
+\subsection{Finite electronic surface and isotope-specific nuclear motion}
+The three active amplitudes are parent modes $q_1$, $q_3$ and $q_4$. Together they span the three-dimensional odd subspace and permit independent out-of-plane motion of the two amide hydrogens and the formyl hydrogen; they are collective curvilinear modes, rather than three pure local motions. All remaining nine modes are even under reflection in the equilibrium plane.
+
+The revDSD-PBEP86-D3(BJ)/jun-cc-pVTZ source contains 95 existing electronic geometries with energies, gradients, Hessians, dipoles and dipole Jacobians: 63 original points and the separately approved 32-point extension. Ninety geometries determine an inversion-even, degree-eight exponential-polynomial BO model with the reference value, gradient and Hessian anchored at the planar origin. Five reserved geometries qualify the source fit; they are not a blind external validation set, because source qualification enters model selection. The maximum reserved-point energy error is 1.53~cm$^{-1}$. All dense DVR grids are evaluations of analytic models: no electronic midpoint or convergence jobs are added. This finite PES/Hessian acquisition is separate from the independently reported two-Hessian-equivalent construction of a parent anharmonic field discussed above.
+
+An analytic local harmonic model of the transverse force and its positive Hessian gives the nine-mode mean response
+\begin{equation}
+ \mathbf b(\mathbf q)=-\mathbf H_{bb}(\mathbf q)^{-1}\mathbf g_b(\mathbf q),\qquad
+ V_{\rm rel}(\mathbf q)=V_{\rm BO}(\mathbf q)
+ -\tfrac12\mathbf g_b^{\mathsf T}\mathbf H_{bb}^{-1}\mathbf g_b.
+\end{equation}
+The reference response and its first derivative vanish. The original ESALC-I chart is solved at $(\mathbf q,\mathbf b(\mathbf q))$; Cartesian geometries and tangents are not interpolated between electronic knots. Native chart curvature and analytic response derivatives supply the corresponding jets. The reserved-point error in the response energy lowering is at most 0.963~cm$^{-1}$. This is a local quadratic-bath approximation, not a new electronic optimization at every shifted geometry.
+
+For each isotopologue, its masses rebuild the Eckart transport and full internal/rotational mass metric. The zero-angular-momentum transverse Schur problem supplies an isotope-specific ZPE. A positive analytic-Hessian/exact-metric baseline plus an even Gaussian residual fitted to the existing source gives reserved-point ZPE errors of 1.72--1.99~cm$^{-1}$. The electronic potential and complete declared 12-mode field remain unchanged between mass patterns. Figure~\ref{fig:fam3landscape} shows the relaxed BO sections and the probability distribution sampled by the coupled ground state.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{figures/FAM_3LAM_landscape.pdf}
+\caption{Coupled out-of-plane motion of isolated formamide. (a--c) Sections of the fitted, transversely relaxed BO potential through the planar origin, with the unshown amplitude set to zero. White points are existing electronic knots lying in the relevant section; the plotted surface is analytic. Energies are relative to the planar origin; the upper colour extension denotes values above 3000~cm$^{-1}$. White outer regions are outside the chosen mapped computational domain. (d--f) Normalized parent ground-state marginal densities, integrating over the unshown coordinate with the canonical probability measure. For visualization only, histogram marginals are Gaussian-filtered with a width of 1.5 display bins and renormalized; raw and displayed arrays are archived. This display operation is not used in energies or rotational contractions. The native amplitudes are dimensionless; the probability maximum does not define a nonplanar equilibrium structure.}\label{fig:fam3landscape}
+\end{figure}
+
+A smooth invertible computational map changes the grid coordinates without changing the physical ESALC-I path. Its analytic Jacobian pulls back the Cartesian tangents before mass-metric contraction, retaining the canonical geometric potential and probability measure. Physical momentum actions are transported with the Hermitian anticommutator of the inverse map Jacobian and computational momentum. Two domains and three meshes per domain are used; the largest grid is $47\times39\times63$. Pairwise $h^2$ limits are further combined to remove both $h^2$ and $h^4$ terms. The retained-state comparison uses 80 and 120 coupled states. Combined reflection symmetry is satisfied for all isotopologues: the largest mean odd coordinate on the finest larger-domain grids is $2.12\times10^{-10}$ in normal-coordinate units.
+
+\subsection{Matched VPT2 replacement and coupled levels}
+The isotope transformation precedes every observable-specific subtraction. In the common exact-reference body frame the correction is assembled as
+\begin{equation}
+ \Delta\mathbf B_s^{\rm hyb}=
+ \Delta\mathbf B_s^{\rm full\,VPT2}
+ -\Delta\mathbf B_s^{\rm red\,BO\,VPT2}
+ +\Delta\mathbf B_s^{\rm 3D\,VAD\,DVR}
+ +\mathbf\Sigma_s^{\rm mixed,DVR}
+ -\mathbf\Sigma_s^{\rm mixed,harm}.
+ \label{eq:fam3hybrid}
+\end{equation}
+Here VAD denotes the mean-response path plus isotope-specific transverse ZPE. The reduced BO counterterm is evaluated for the same native mean-response path and the bare BO Hessian; the ZPE Hessian is not inserted into its leading VPT2 subtraction. The full molecular field is retained, including mixed terms. The final tabulated $\Delta A$, $\Delta B$, $\Delta C$ are differences of effective and equilibrium tensor eigenvalues, rather than an arbitrary componentwise addition in mismatched principal axes.
+
+The mixed rotational term is a paired positive kinetic completion plus a virtual one-phonon resolvent. Its own harmonic counterpart is subtracted to prevent double counting. The adopted contraction uses fixed-origin quadratic bath and leading mixed-rotation coefficients, together with unprojected physical momentum actions. It is not a full variable-fiber or anharmonic transverse-bath calculation. An independent canonical LOCK weak-coupling contraction recovers the reduced BO VPT2 result within 0.551~kHz. An algebraic comparison also establishes the identity of the fixed-coefficient contraction and the corresponding constant-field specialization of the general variable-bath formulation.
+
+\input{tables/FAM_3LAM_deltavib.tex}
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{figures/FAM_3LAM_levels.pdf}
+\caption{Ten lowest coupled three-mode levels of the five formamide isotopologues, on the larger-domain finest grid. Each ladder is referenced to its own ground state. The numbers above the ladders are ground energies relative to that isotope's planar-reference VAD potential, with the reference transverse ZPE constant removed. Labels $n=0,\ldots,9$ denote energy order, not uncoupled assignments. Isotopic shifts follow from the mass metric and transverse ZPE on a common electronic surface; separate isotope electronic calculations are not used. These reduced-model levels are not a complete IR spectrum.}\label{fig:fam3levels}
+\end{figure}
+\input{tables/FAM_3LAM_levels.tex}
+
+\subsection{Planar SE structure and parent priority}
+Table~\ref{tab:fam3fits} and Figure~\ref{fig:fam3fit} separate the change in dynamical model from the later changes in predicates and parent priority. At identical strict limits of 2~m\AA{} and $0.3^\circ$, the archived planar 2D fit has an overall line RMS of 4.8984~MHz, whereas the present planar 3D fit gives 0.7830~MHz, a reduction by a factor of 6.26. The corresponding parent RMS falls from 5.1292 to 0.2938~MHz. This comparison includes the documented changes in the transverse-response models; it is not an isolated numerical test in which only the Hamiltonian dimension changes. The earlier 0.2758~MHz fit allowed a nonplanar equilibrium structure and is therefore not the appropriate planar control.
+
+With the broader 3~m\AA{} and $0.5^\circ$ limits, the adopted $w_p=1000$ fit gives an unweighted parent RMS of 5.351~kHz, comparable to the quoted 5~kHz accuracy of the new parent lines. Its overall 60-line RMS is 0.753251~MHz. The effective parent rotational constants differ from the published values by $+21.267$, $+2.405$ and $+2.560$~kHz for $A$, $B$ and $C$. This is a direct line/tensor reconstruction: no empirical $A$ offset or post-fit planar projection is introduced for the monomer. The complete parameter comparison is given in Table~\ref{tab:fam3geometry}.
+
+\input{tables/FAM_3LAM_fits.tex}
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{figures/FAM_3LAM_structure_fit.pdf}
+\caption{(a) NERD formamide geometry and the aligned SE-minus-NERD displacements of the adopted planar $w_p=1000$ fit. Arrows are magnified 20 times; the molecular drawing remains at the NERD geometry. (b) Unweighted line RMS for planar model controls. The two strict controls use 2~m\AA{} and $0.3^\circ$ limits and unit parent weight. The subsequent 3D controls use 3~m\AA{} and $0.5^\circ$ and parent multipliers 1, 10, 100 and 1000. The shaded column is the adopted parent-priority result. The objective multipliers are priorities, not improved experimental precisions.}\label{fig:fam3fit}
+\end{figure}
+\input{tables/FAM_3LAM_geometry.tex}
+
+The all-atom proper-alignment RMS displacement from NERD is 3.182~m\AA{}; the heavy-atom value in that same pose is 2.470~m\AA{}. All atoms remain exactly coplanar. Some geometric inequalities are active at the adopted 3~m\AA{} and $0.5^\circ$ limits, and the formal data rank is nine. D$_6$ remains the main isotope residual (1.783~MHz line RMS); all five species are retained. The small parent RMS therefore does not imply that the entire isotopic data set is reproduced at experimental accuracy.
+
+\input{tables/FAM_3LAM_controls.tex}
+
+The original 10~kHz numerical target is retained in the record, rather than silently relaxed. D$_5$ passes all three controls, while the parent, $^{13}$C, $^{15}$N and D$_6$ slightly exceed it in at least one control; the largest observed change is 12.199~kHz. This achieved numerical precision is distinct from the line-fit RMS and from electronic, analytic-continuation and transverse-bath model uncertainty. The source model is not adjusted against microwave observations. Conditional curvature matrices and predicate scales cannot supply physical structural standard errors in the presence of these model uncertainties, active inequalities and deliberately nonstatistical parent priority. Consequently Table~\ref{tab:fam3geometry} marks physical SE standard uncertainties as unassigned instead of reporting spurious Gaussian error bars. The retained source, model and numerical diagnostics allow these limitations to be assessed separately.

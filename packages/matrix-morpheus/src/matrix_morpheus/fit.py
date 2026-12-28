@@ -247,6 +247,13 @@ def fit_semiexperimental_geometry(
     z_numbers = np.array([_atomic_number(symbol) for symbol in atoms], dtype=int)
     _validate_observations(request.observations, len(atoms))
     gicforge_backend = _make_gicforge_backend(tuple(atoms), outdir)
+    # SMITH's frozen SOOP and fragment reference vectors are expressed in
+    # ORACLE's canonical frame. Evaluate and realize ESALCs in that same
+    # frame, including after a checkpoint restart.
+    coords, _oracle_symmetry = _oracle_cartesian_symmetry_state(
+        tuple(atoms), coords, gicforge_backend.root
+    )
+    coords0 = coords.copy()
 
     prims, u_matrix, labels = _gic_model(coords, z_numbers, request, gicforge_backend)
     fragment_atom_sets = _fragment_atom_sets_from_primitives(prims)

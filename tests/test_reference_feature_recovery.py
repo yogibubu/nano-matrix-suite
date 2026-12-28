@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def test_both_source_public_apis_and_relocated_modules_resolve():
     from tools.audit.audit_feature_recovery import audit_feature_recovery
     report = audit_feature_recovery()
-    assert report["source_packages"] == 44
+    assert report["source_packages"] == 46
     assert report["public_namespaces"] == 45
     assert report["compatibility_modules"] == 37
     assert not report["issues"], report["issues"]

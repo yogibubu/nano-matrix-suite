@@ -9,8 +9,13 @@ import warnings
 import numpy as np
 
 
-def linear_pi_pair(reference_mol, reference_orbital, target_coordinates_bohr):
-    """Transport both real Pi components with native spherical-AO rotations."""
+def transport_linear_orbital(reference_mol, reference_orbital, target_coordinates_bohr,
+                             *, axial_angles=(0.,)):
+    """Transport a linear-fragment orbital using native spherical-AO rotations.
+
+    Axial angles select equivalent components: one Sigma column, or two real
+    Pi columns. Translation and proper rotation change only the AO frame.
+    """
     from scipy.spatial.transform import Rotation
     from pyscf.symm.Dmatrix import Dmatrix
     source = np.asarray(reference_mol.atom_coords(), float)
@@ -32,7 +37,7 @@ def linear_pi_pair(reference_mol, reference_orbital, target_coordinates_bohr):
     align = Rotation.align_vectors(target_axis[None], source_axis[None])[0]
     location = reference_mol.ao_loc_nr()
     columns = []
-    for angle in (0., np.pi/2.):
+    for angle in axial_angles:
         rotation = align*Rotation.from_rotvec(source_axis*angle)
         with warnings.catch_warnings():
             warnings.simplefilter('ignore', UserWarning)
@@ -46,6 +51,13 @@ def linear_pi_pair(reference_mol, reference_orbital, target_coordinates_bohr):
         columns.append(column)
     fragment = reference_mol.set_geom_(target, unit='Bohr', inplace=False)
     pair = np.column_stack(columns)
+    return fragment, pair
+
+
+def linear_pi_pair(reference_mol, reference_orbital, target_coordinates_bohr):
+    """Transport both real Pi components with native spherical-AO rotations."""
+    fragment, pair = transport_linear_orbital(reference_mol, reference_orbital,
+        target_coordinates_bohr, axial_angles=(0., np.pi/2.))
     metric = pair.T@fragment.intor_symmetric('int1e_ovlp')@pair
     if not np.allclose(metric, np.eye(2), atol=1.e-6, rtol=0):
         raise ValueError('the reference does not define an orthonormal Pi pair')

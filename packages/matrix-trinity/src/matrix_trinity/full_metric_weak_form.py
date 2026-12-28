@@ -462,3 +462,36 @@ class FullMetricWeakForm:
             effective_h31_added=False)
         return ContractedRovibStates(e-e[0], u, contracted['coriolis_cm'], contracted['rotational_cm'],
             contracted['dipole_debye'], self.rule.coordinate_id, self.rule._cached_field.provenance, diagnostics)
+
+
+def contract_internal_axis_parameter_terms(values, momenta, metric_cm, *, active_axis=0):
+    """Resident SOP response for one kinetic coordinate and its rho column.
+
+    F=Gvv/2, C=F^-1 GvR/2 and R=GRR/2-C^T F C. F is transformed
+    by diag(sqrt(f),1,...) on the selected coordinate, its C row by r,
+    and R remains fixed. The determinant changes by the constant f, so
+    the normalized physical measure and its momentum connection are fixed.
+    Returned terms multiply f-1, sqrt(f)-1, fr-1, sqrt(f)r-1 and fr^2-1.
+    No electronic calculation, finite difference or basis response is used.
+    """
+    u=np.asarray(values);p=np.asarray(momenta);g=np.asarray(metric_cm,float)
+    if u.ndim!=2 or p.ndim!=3 or p.shape[0]!=len(u) or p.shape[2]!=u.shape[1]:raise ValueError('Matching normalized values and momenta required')
+    d=p.shape[1];a=int(active_axis)
+    if a!=active_axis or not 0<=a<d or g.shape!=(len(u),d+3,d+3) or not all(np.all(np.isfinite(x)) for x in (u,p,g)):
+        raise ValueError('Valid internal axis and finite matching metric required')
+    F=g[:,:d,:d]/2;C=np.linalg.solve(F,g[:,:d,d:]/2);others=[i for i in range(d) if i!=a]
+    def scalar(w):return u.conj().T@(w[:,None]*u)
+    def mixed(i,w):
+        t=p[:,i].conj().T@(w[:,None]*u);return t+t.conj().T
+    diagonal=p[:,a].conj().T@(F[:,a,a,None]*p[:,a]);cross=np.zeros_like(diagonal)
+    for j in others:
+        t=p[:,a].conj().T@(F[:,a,j,None]*p[:,j]);cross+=t+t.conj().T
+    lfr=[];ls=[];lsr=[];qfr=np.empty((3,3)+diagonal.shape,complex);qsr=np.empty_like(qfr)
+    for i in range(3):
+        lfr.append(mixed(a,F[:,a,a]*C[:,a,i]));ls.append(mixed(a,sum((F[:,a,j]*C[:,j,i] for j in others),start=np.zeros(len(u)))))
+        lsr.append(sum((mixed(j,F[:,j,a]*C[:,a,i]) for j in others),start=np.zeros_like(diagonal)))
+        for j in range(i,3):
+            qfr[i,j]=qfr[j,i]=scalar(F[:,a,a]*C[:,a,i]*C[:,a,j])
+            w=sum((F[:,a,k]*(C[:,a,i]*C[:,k,j]+C[:,k,i]*C[:,a,j]) for k in others),start=np.zeros(len(u)))
+            qsr[i,j]=qsr[j,i]=scalar(w)
+    return dict(kinetic_f=diagonal,kinetic_sqrtf=cross,linear_fr=np.array(lfr),linear_sqrtf=np.array(ls),linear_sqrtf_r=np.array(lsr),quadratic_fr2=qfr,quadratic_sqrtf_r=qsr)

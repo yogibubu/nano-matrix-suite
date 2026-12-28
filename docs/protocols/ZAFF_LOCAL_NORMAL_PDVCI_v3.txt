@@ -1,0 +1,50 @@
+ZAFF local-normal field acquisition, version 3
+User-defined gradient-first protocol, 24 November 2026.
+This version specifies the acquisition order; existing v2 numerical controls
+retain their actual fields and must not be relabeled as v3 calculations.
+
+1. Optimize the geometry in independent ESALC-I internal coordinates. Keep
+   terminal-atom stretches (all elements), torsions and inversions primitive
+   and local. Do not form symmetry combinations of the local bonds.
+2. BEFORE constructing the complementary normal modes, take axial finite
+   differences of the internal gradients. Transform each Cartesian gradient
+   with the coordinate Jacobian at its own displaced geometry.
+   F2_ij = [g_i(+h_j)-g_i(-h_j)]/(2h_j).
+   F3_ijj = [g_i(+h_j)+g_i(-h_j)-2g_i(0)]/h_j^2.
+   Measure g(0). Use the existing finite-difference weights and step controls.
+   The 2n displaced gradients needed by the central numerical harmonic field
+   also provide n^2 unique diagonal/repeated-index cubic derivatives.
+3. Construct normal modes only for the remaining subspace. Transform the
+   complete acquired tensors and retain EVERY generated term, including
+   three-index mixed-basis cubics. The native acquisition index restriction
+   must never be reapplied after transformation.
+4. Add a few energy-only points for diagonal local profiles. Fit qualified
+   inverse-distance/Fourier/appropriate internal functions within the
+   acquired domain. Subtract Taylor terms already in the baseline to avoid
+   double counting. Keep any residual force consistently.
+5. Stretch diagonal quartics remain analytic 1D VPT2 at all refinements.
+   LAMs use nonpolynomial 1D DVR; save low states and ordered q/p integrals,
+   couple blocks and prune their low states before further couplings.
+6. Select missing mixed quartic and native three-distinct-index cubic
+   families by connectivity plus preliminary energies, mixing and property
+   sensitivity. Probe missing amplitudes; use the existing rank acquisition
+   planner for the additional independent energy/gradient information.
+   No inference of an unknown coupling solely from its omission in the model.
+7. Retain all kinetic couplings independently of the electronic selection.
+   Control metric representation and ordered-operator contraction separately.
+8. Reuse complete saved X, generators and properties for the declared field.
+   Subtract only promoted perturbative contributions in PDVCI; never repeat
+   external SAM sums during selected-space enlargement. The convergence and
+   assignment controls of PDVCI_TARGETED_CONVERGENCE_v1 remain applicable.
+9. Report shared-gradient harmonic acquisition, extra local energies, missing
+   mixed-family acquisition, property work and nuclear solution separately.
+   The low marginal-cost statement is relative to a harmonic field obtained
+   by finite differences of gradients, not an analytic harmonic Hessian.
+10. Heavy jobs run only on verified Oracle or MAC-STUDIO; preserve all
+    checkpoints. Existing v2 controls remain valid controls of their stated
+    models, not measured validations or timings of v3 acquisition.
+
+Implementation ownership remains matrix_gf.mixed_reference,
+matrix_zaff.reduced_internal, matrix_architect acquisition and matrix_pdvci.
+This specification and the manuscript are updated here; completion of the
+native pre-normal acquisition path must be verified before production use.

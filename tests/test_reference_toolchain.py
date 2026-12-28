@@ -29,7 +29,7 @@ def test_single_catalog_covers_every_route_and_validates_every_manifest():
     assert catalog["contracts_valid"]
     assert catalog["coverage_complete"]
     assert catalog["registered_route_count"] == catalog["atlas_route_count"]
-    assert catalog["protocol_count"] == len(catalog["implementations"]) == 80
+    assert catalog["protocol_count"] == len(catalog["implementations"]) == 157
     schema = json.loads((ROOT / "packages/matrix-core/src/matrix_core/schemas"
                          / "keymaker-protocol-manifest-v1.schema.json").read_text())
     jsonschema.Draft202012Validator.check_schema(schema)

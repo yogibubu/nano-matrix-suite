@@ -34,6 +34,7 @@ def test_clco_argon_field_has_no_gas_charge_response_and_has_analytic_forces():
     molecule = np.array([[1.8*np.cos(angle), 1.8*np.sin(angle), 0.], [0., 0., 0.], [1.15, 0., 0.]])
     seed = compile_zaff_seed_model(("Cl", "C", "O"), molecule)
     assert seed["topology_bonds"] == [[0, 1], [1, 2]]
+    seed["charge_response"]["default_model"] = "variational_qeq_sqe"
     evaluator = Zaff0NobleGasCollision(seed, "Ar")
     assert len(evaluator.molecule.charge_response.sites) == 3
     assert evaluator.gas_prior.vdw_well_depth_kcal_per_mol == .185

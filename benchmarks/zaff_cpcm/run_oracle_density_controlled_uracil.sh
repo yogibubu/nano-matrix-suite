@@ -7,8 +7,8 @@ if (($# != 1)); then
 fi
 
 output_root=$1
-matrix_root=${MATRIX_ROOT:-/example/compute-workspace/MATRIX}
-python_executable=${MATRIX_MC_PYTHON:-/example/compute-workspace/.venvs/zaff-mc/bin/python}
+matrix_root=${MATRIX_ROOT:-/home/enzo/MATRIX}
+python_executable=${MATRIX_MC_PYTHON:-/home/enzo/.venvs/zaff-mc/bin/python}
 replica_count=${MATRIX_MC_REPLICAS:-64}
 physical_cpu_first=${MATRIX_MC_FIRST_CPU:-0}
 directory=$output_root/uracil-density-controlled

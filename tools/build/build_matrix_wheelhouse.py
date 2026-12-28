@@ -226,6 +226,8 @@ def main() -> int:
         description="Build all MATRIX package wheels once from the local monorepo."
     )
     parser.add_argument("output", type=Path, help="User-selected wheelhouse directory")
+    parser.add_argument("--include-research", action="store_true",
+                        help="Package research components while preserving their declared status")
     arguments = parser.parse_args()
     output = arguments.output.expanduser().resolve()
     if output.exists() and any(output.iterdir()):
@@ -238,7 +240,7 @@ def main() -> int:
     projects = sorted(
         path.parent
         for path in (root / "packages").glob("*/pyproject.toml")
-        if tomllib.loads(path.read_text(encoding="utf-8"))
+        if arguments.include_research or tomllib.loads(path.read_text(encoding="utf-8"))
         .get("tool", {}).get("matrix", {}).get("release") is not False
     )
     root_version = tomllib.loads((root / "pyproject.toml").read_text())["project"]["version"]

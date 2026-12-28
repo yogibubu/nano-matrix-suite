@@ -165,14 +165,15 @@ def convergence_gradient(
         # variables. Re-projecting that covector into Cartesian space changes
         # the max-force test near its threshold.
         return np.asarray(internal_gradient, dtype=float).reshape(-1)
-    if service.coordinate_model.kind in {
+    if service.coordinate_model.kind == "constrained_sonic" or (service.coordinate_model.kind in {
         "sonic",
+        "constrained_sonic",
         "typed_onic",
         "sycart",
         "simple_redundant",
         "simple_delocalized",
         "hessian_modes",
-    } and settings.freeze_inactive_sonic:
+    } and settings.freeze_inactive_sonic):
         cartesian = evaluation.gradient_hartree_per_bohr
         if cartesian is None:
             # Coordinate finite differences return dE/dq. Map it to the

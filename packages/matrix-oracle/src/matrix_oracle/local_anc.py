@@ -1,9 +1,4 @@
-"""Local-model conditioning with analytic rigid motions, no pair scoring.
-
-This is an explicitly different rigid-space treatment from literal xTB ANC:
-the exact reference still scores displaced all-pair distances. Both use the
-same simple-primitive model, Hlow=0.01 and upper spectral cap=5 (atomic units).
-"""
+"""Condition individual SH modes after analytic removal of rigid motions."""
 import numpy as np
 from scipy.sparse.linalg import ArpackNoConvergence, LinearOperator, eigsh
 from matrix_chem.structural_corrections import BOHR_TO_ANGSTROM
@@ -24,8 +19,8 @@ def rigid_motion_rows(xyz):
     return rows[:rank]
 
 
-def condition_local_model(raw, atoms, xyz, *, spectral_budget=128):
-    from .initial_hessian import OracleInitialHessian
+def condition_local_model(raw, atoms, xyz, *, spectral_budget):
+    from .initial_hessian import OracleInitialHessian, SH_CURVATURE_CEILING, SH_CURVATURE_FLOOR
     rows = rigid_motion_rows(xyz)
     n = xyz.size
     project = lambda v: np.asarray(v)-rows.T@(rows@np.asarray(v))
@@ -54,9 +49,9 @@ def condition_local_model(raw, atoms, xyz, *, spectral_budget=128):
         if residual > 1.e-8:
             raise FloatingPointError('local SH spectral residual failed')
         return values, vectors
-    # A fixed 0.02 external penalty is above Hlow. It cannot affect the
-    # damping decision and avoids seeking ALL soft eigenvectors below 0.05.
-    low_action = lambda v: action(v)+.02*(rows.T@(rows@v))
+    # Keep the rigid eigenvalues above the lower search window.
+    external = lambda v: rows.T@(rows@v)
+    low_action = lambda v: action(v)+.02*external(v)
     if n > 96:
         from matrix_chem.sparse_krylov import SparseKrylovPreconditioner, checked_gmres
         # B.T K B is PSD. Gershgorin on the sparse D2 blocks therefore gives
@@ -67,52 +62,56 @@ def condition_local_model(raw, atoms, xyz, *, spectral_budget=128):
         sigma = min(lower,0.)-.001
         sparse_raw = raw.b_matrix.T@raw.b_matrix.multiply(raw.curvatures[:,None])+pair
         inverse_preconditioner = SparseKrylovPreconditioner(sparse_raw, diagonal_shift=-sigma)
-        external = lambda v: rows.T@(rows@v)
         def inverse(v):
             solution, audit = checked_gmres(lambda x:low_action(x)-sigma*x, v,
                 lambda x:project(inverse_preconditioner.apply(project(x)))+external(x)/(.02-sigma),
                 maximum_iterations=128, tolerance=1.e-10)
             inverse_audits.append(audit)
             return solution
-        calls += 1
-        try:
-            low, vectors = eigsh(LinearOperator((n,n),matvec=low_action,dtype=float), k=1,
-                sigma=sigma, which='LM', OPinv=LinearOperator((n,n),matvec=inverse,dtype=float),
-                ncv=min(n,32), tol=1.e-10, maxiter=128, v0=rng.normal(size=n))
-            if np.linalg.norm(low_action(vectors[:,0])-low[0]*vectors[:,0]) > 1.e-8:
-                raise FloatingPointError('shift-invert extremal spectral residual failed')
-            low_solver = 'SPARSE_PRECONDITIONED_SHIFT_INVERT'
-        except (ArpackNoConvergence, FloatingPointError, RuntimeError):
-            # Degenerate weakly coupled fragments are the difficult case for
-            # shift-invert/GMRES.  A direct extremal Lanczos solve remains
-            # sparse, bounded-memory and is markedly more robust there.
-            low, vectors = spectrum(low_action, 1, 'SA')
-            low_solver = 'DIRECT_SPARSE_LANCZOS_RETRY'
+        def low_spectrum(k):
+            nonlocal calls, low_solver
+            calls += 1
+            try:
+                values, vectors = eigsh(LinearOperator((n,n),matvec=low_action,dtype=float), k=k,
+                    sigma=sigma, which='LM', OPinv=LinearOperator((n,n),matvec=inverse,dtype=float),
+                    ncv=min(n,max(32,2*k+1)), tol=1.e-10, maxiter=128, v0=rng.normal(size=n))
+                residual = max(np.linalg.norm(low_action(vector)-value*vector)
+                    for value, vector in zip(values, vectors.T, strict=True))
+                if residual > 1.e-8:
+                    raise FloatingPointError('shift-invert extremal spectral residual failed')
+                low_solver = 'SPARSE_PRECONDITIONED_SHIFT_INVERT'
+                return values, vectors
+            except (ArpackNoConvergence, FloatingPointError, RuntimeError):
+                low_solver = 'DIRECT_SPARSE_LANCZOS_RETRY'
+                return spectrum(low_action, k, 'SA')
     else:
-        low, _ = spectrum(low_action, 1, 'SA')
-    shift = max(.01-float(low[0]), 0.)
-    shifted = lambda v: action(v)+shift*project(v)
-    high, vectors = spectrum(shifted, 1, 'LA')
-    if high[-1] > 5.:
-        k = min(12,n-1,spectral_budget)
+        def low_spectrum(k):
+            return spectrum(low_action, k, 'SA')
+
+    def clipped_modes(solve, bound, lower):
+        k = 1
+        limit = min(spectral_budget,n-1)
         while True:
-            high, vectors = spectrum(shifted, k, 'LA')
-            if np.min(high) <= 5.:
-                break
-            if k >= spectral_budget or k >= n-1:
-                raise RuntimeError('local SH upper-clipping spectral budget exceeded')
-            k = min(2*k,n-1,spectral_budget)
-        mask = high > 5.
-        corrections = 5.-high[mask]
-        vectors = vectors[:,mask]
-    else:
-        corrections = np.empty(0)
-        vectors = np.empty((n,0))
+            values, vectors = solve(k)
+            mask = values < bound if lower else values > bound
+            if not np.all(mask):
+                return vectors[:,mask], bound-values[mask]
+            if k == limit:
+                side = 'lower' if lower else 'upper'
+                raise RuntimeError(f'local SH {side}-clipping spectral budget exceeded')
+            k = min(12 if k == 1 else 2*k,limit)
+
+    low_vectors, low_corrections = clipped_modes(low_spectrum, SH_CURVATURE_FLOOR, lower=True)
+    high_vectors, high_corrections = clipped_modes(
+        lambda k: spectrum(action,k,'LA'), SH_CURVATURE_CEILING, lower=False)
+    vectors = np.column_stack((low_vectors, high_vectors))
+    corrections = np.r_[low_corrections, high_corrections]
     frozen = np.asarray(xyz).copy()
     frozen.setflags(write=False)
     audit = dict(raw.audit, owner='ORACLE', model='XTB_LOCAL_ANALYTIC_RIGID_CONDITIONED',
-        formula='P_rigid (H_local + shift I) P_rigid with upper spectral cap',
-        anc_conditioning=True, literal_xtb_anc=False, damping_shift=shift,
+        formula='Projected SH with individual mode bounds',
+        anc_conditioning=True, literal_xtb_anc=False, damping_shift=0.,
+        curvature_floor=SH_CURVATURE_FLOOR, curvature_ceiling=SH_CURVATURE_CEILING,
         rigid_mode_count=len(rows), rigid_mode_construction='ATOMWISE_TRANSLATIONS_AND_ROTATIONS',
         rigid_mode_pair_comparisons=0, rigid_mode_storage=int(rows.size),
         anc_candidate_scoring='NOT_USED_ANALYTIC_RIGID_PROJECTOR',
@@ -125,4 +124,4 @@ def condition_local_model(raw, atoms, xyz, *, spectral_budget=128):
         dense_cartesian_hessian=False, conditioned_error_certified=False,
         raw_model_scaling=raw.audit['scaling'],
         conditioned_model_scaling='CONDITIONAL_ON_LOCAL_DENSITY_AND_FIXED_SPECTRAL_BUDGET_SUCCESS')
-    return OracleInitialHessian(raw, shift, vectors, corrections, audit, tuple(atoms), frozen, rows)
+    return OracleInitialHessian(raw, 0., vectors, corrections, audit, tuple(atoms), frozen, rows)

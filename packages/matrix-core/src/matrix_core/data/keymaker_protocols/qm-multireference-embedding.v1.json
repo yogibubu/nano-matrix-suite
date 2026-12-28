@@ -1,0 +1,30 @@
+{
+  "schema": "matrix.keymaker.protocol_manifest.v1",
+  "protocol_id": "qm-multireference-embedding.v1",
+  "manifest_version": "1.0.0",
+  "status": "approved",
+  "owner_operation": "qm",
+  "entrypoint": "KEYMAKER",
+  "title": "Native state-averaged CAS-PDFT embedding with a qualified solute active space",
+  "summary": "Use one molecule's qualified vacuum reference for independent fixed-geometry embedding jobs. Reuse native checkpoints, project the same solute CAS with APOC, preserve orbitals through float64 Gaussian binary arrays, and overlap one HF preparation with one MC calculation.",
+  "calculation_protocol": "spectroscopy.electronic.v1",
+  "aliases": ["multireference_embedding"],
+  "dependencies": [],
+  "routes": [{"menu": "prediction_assignment", "action": "qm.multireference_embedding", "option_equals": {}}],
+  "inputs": [{"name": "configuration", "schema": "matrix.qm.multireference_embedding_request.v1", "required": true}],
+  "outputs": [{"name": "result", "schema": "matrix.qm.multireference_embedding_result.v1", "required": true}],
+  "gates": [
+    "Verify authorized compute host and native reference/input fingerprints before production",
+    "No electronic solve is performed by PySCF: it supplies AO integrals, rotations and CI contractions only",
+    "Retain the same solute CAS, state weights, basis, geometry, outer charges and explicit native routes",
+    "Qualify AO-metric covariance, active-space rank and native binary orbital-transfer closure",
+    "Reuse completed native stages; preserve partial jobs and checkpoints without automatic restart",
+    "One molecule never waits for another molecule's reference; individual embedding failures do not block independent cases",
+    "At most one HF preparation and one MC stage overlap, within explicit resource admission limits",
+    "Assign states from transition-density overlaps and margins rather than energy order"
+  ],
+  "implementation": {"owner_api": "matrix_qm.multireference_embedding_workflow", "action": "run_multireference_embedding_workflow"},
+  "coordinate_policy": "Explicit unchanged solute atom map. APOC transports complete AO tensors in a proper mass-weighted molecular frame and preserves the reference active subspace.",
+  "backend_policy": "Native Gaussian HF, SA-CASSCF and CAS-PDFT with the supplied qualified link implementations. Standard Gaussian launch authorization and process/thread/memory envelopes apply.",
+  "change_policy": "new_version_and_explicit_approval"
+}

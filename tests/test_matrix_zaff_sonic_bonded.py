@@ -31,6 +31,19 @@ def _angle_runtime():
     return runtime, angle, stretch
 
 
+def test_near_linear_angle_uses_regular_sine_branch() -> None:
+    radial = BondOrderRadialFactor(1.2, 1.2)
+    angle = BondOrderDampedAnglePotential(
+        force_constant=0.2,
+        theta0=np.deg2rad(174.5),
+        bond1=radial,
+        bond2=radial,
+    )
+    assert angle.linear
+    assert angle.amplitude == pytest.approx(0.1)
+    assert np.isfinite(angle.energy(1.2, 1.2, np.deg2rad(141.0)))
+
+
 def _check_directional_derivatives(runtime, u, direction):
     result = runtime.evaluate(u, direction=direction)
     step = 1e-5

@@ -94,7 +94,7 @@ driver hash, host, thread information, stopping criteria and full histories.
 
 Source snapshots used base commit `eba38dc281f46705219e97fbb8922b10664ead2a`
 plus the uncommitted exclusion changes identified by those hashes. They ran
-in `/example/compute-workspace/fast_scratch/zaff-exclusions.7tdGpY` on ORACLE and
+in `/home/enzo/fast_scratch/zaff-exclusions.7tdGpY` on ORACLE and
 `/tmp/zaff-exclusions.JMEHR8` on MAC-STUDIO. Production remote checkouts were
 not modified. OMP/OpenBLAS/MKL were limited to one thread, with an additional
 threadpoolctl limit in the driver. ORACLE reports two one-thread BLAS pools;

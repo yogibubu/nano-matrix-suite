@@ -106,8 +106,8 @@ clipping. Their presence cautions against indiscriminate increases of exchange.
 ## Reproduction
 
 The isolated Oracle root is
-`/example/compute-workspace/MATRIX-runs/tda-jk-qualification-20261022-v1`.
-The existing `/example/compute-workspace/.venvs/matrix/bin/python` environment is used.
+`/home/enzo/MATRIX-runs/tda-jk-qualification-20261022-v1`.
+The existing `/home/enzo/.venvs/matrix/bin/python` environment is used.
 Run `tools/qualification/qualify_tda_effective_exchange.py` there, then
 `tools/qualification/summarize_tda_effective_exchange.py --plot`.
 The first script reads the frozen reference archives in the preceding studies;

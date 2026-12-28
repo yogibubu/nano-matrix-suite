@@ -3,7 +3,7 @@
 This directory is the operational copy of the puckering DVR workflow imported
 from:
 
-`/example/local-workspace/Desktop/puckering_dvr_github`
+`/Users/vincenzobarone/Desktop/puckering_dvr_github`
 
 The ORACLE copy intentionally includes code, documentation and runnable
 examples, but excludes source-control archives and bibliography PDFs. Those

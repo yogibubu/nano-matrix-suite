@@ -24,6 +24,7 @@ _SMITH_KIND = {
     "R": "bond",
     "IR": "inverse_bond",
     "IR3": "inverse_cubic_bond",
+    "IR6": "inverse_sixth_bond",
     "ER": "exponential_bond",
     "A": "angle",
     "L": "linear_bend",

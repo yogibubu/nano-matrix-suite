@@ -66,10 +66,9 @@ def test_shift_invert_conditioning_matches_dense_projected_reference(tmp_path):
     tangent = vt[len(source.external_rows):].T
     raw = source.raw.dense(tangent)*BOHR_TO_ANGSTROM**2
     values,vectors = np.linalg.eigh(raw)
-    shift = max(.01-values[0],0.)
-    expected = (vectors*np.minimum(values+shift,5.))@vectors.T
+    expected = (vectors*np.clip(values,1.e-4,5.))@vectors.T
     actual = np.column_stack([tangent.T@source.cartesian_action(v) for v in tangent.T])*BOHR_TO_ANGSTROM**2
-    assert source.shift == pytest.approx(shift,abs=1.e-8)
+    assert source.shift == 0.
     np.testing.assert_allclose(actual,expected,atol=1.e-8)
 
 

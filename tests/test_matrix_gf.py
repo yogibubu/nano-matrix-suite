@@ -338,6 +338,23 @@ def test_gf_can_use_distinct_hessian_and_metric_b_matrices():
     assert result.b_matrix[0, 0] == pytest.approx(3.0)
 
 
+def test_gf_ped_uses_internal_displacements_and_is_invariant_under_coordinate_rescaling():
+    hessian = np.array([[4.0, 1.0, 0.0], [1.0, 9.0, 0.0], [0.0, 0.0, 0.0]])
+    b = np.array([[1.0, 0.3, 0.0], [0.0, 1.0, 0.0]])
+    scaling = np.diag([3.0, 0.5])
+    options = {"masses_amu": np.ones(1), "gic_labels": ("coordinate 1", "coordinate 2")}
+    result = gf_from_cartesian_hessian_and_gic_b_matrix(hessian, b, **options)
+    scaled = gf_from_cartesian_hessian_and_gic_b_matrix(hessian, scaling @ b, **options)
+
+    modes = result.modes_internal
+    potential = modes.T @ result.force_constants @ modes
+    np.testing.assert_allclose(potential, np.diag([3.8074175964, 9.1925824036]), atol=1.0e-10)
+    np.testing.assert_allclose(modes.T @ np.linalg.solve(result.g_matrix, modes), np.eye(2), atol=1.0e-12)
+    np.testing.assert_allclose(result.frequencies_cm, scaled.frequencies_cm)
+    np.testing.assert_allclose(result.ped.values, scaled.ped.values)
+    np.testing.assert_allclose(result.ped.values.sum(axis=0), 100.0)
+
+
 def test_trinity_projects_radial_correction_into_sonic_before_subtraction():
     result = gf_from_cartesian_hessian_and_gic_b_matrix(
         np.diag([4.0, 0.0, 0.0]),

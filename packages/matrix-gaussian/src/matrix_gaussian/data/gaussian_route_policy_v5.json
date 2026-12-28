@@ -1,0 +1,79 @@
+{
+  "schema": "matrix.gaussian.route-policy.v5",
+  "version": "5.0.0",
+  "default_action": "reject",
+  "forbidden_rules": {
+    "nosymm": {
+      "description": "Disabling Gaussian symmetry is always forbidden.",
+      "aliases": [
+        "NoSymm",
+        "NoSymmetry",
+        "Symm=None",
+        "Symmetry=None"
+      ]
+    },
+    "tight": {
+      "description": "Tight Gaussian convergence settings are forbidden by default.",
+      "aliases": [
+        "Tight",
+        "VeryTight",
+        "TightSCF",
+        "VeryTightSCF"
+      ]
+    }
+  },
+  "override_policy": {
+    "explicit": true,
+    "route_digest_required": true,
+    "reason_required": true,
+    "per_rule_authorization": true,
+    "non_overridable_rules": [
+      "nosymm"
+    ]
+  },
+  "frozen_restart_exceptions": [
+    {
+      "id": "indole-QM3-C003-checkpoint-continuation-20261227",
+      "input_path": "/local/scratch/home/enzo/qm3-centroids-20261225/indole/QM3/C003/MC/resume_03_authorized_NoSymm/gauin.gjf",
+      "input_sha256": "2b8382b4d401309a80762f6d057186ba3eae11f1e2cc1031a92716cf639fd47b",
+      "source_input_path": "/local/scratch/home/enzo/qm3-centroids-20261225/indole/QM3/C003/MC/mc.gjf",
+      "source_input_sha256": "c05d1def0a73c825e0ecdfa834e3f33a6a6c7e814585c873f88c7f3c7afe2719",
+      "source_checkpoint_path": "/local/scratch/home/enzo/qm3-centroids-20261225/indole/QM3/C003/MC/state.chk",
+      "source_checkpoint_sha256": "6ef079ecc96930ff1c339cff07eb53ec7d4bc1cb0e9276714c57b81b26e35548",
+      "allowed_rules": [
+        "nosymm"
+      ],
+      "authorized_by": "Vincenzo Barone; explicit approval for C003 only on 27 December 2026",
+      "reason": "Restart the frozen QM/MM input in its original molecule/external-charge frame without changing the general NoSymm prohibition"
+    },
+    {
+      "id": "indole-CAS1010-four-state-fullrank-20261227",
+      "input_path": "/Users/vincenzobarone/Compute/indole-cas1010-20261227/pilot_fullrank_NoSymm/MC/gauin.gjf",
+      "input_sha256": "8cdbe2051ed8f606c05f6b6df7f700b8d0f7df29aa62f481e64bcc8394371460",
+      "source_input_path": "/Users/vincenzobarone/Compute/indole-cas1010-20261227/sources/reference.gjf",
+      "source_input_sha256": "a4786023287e1fd420406923bae7cf405fe85a43a7c0db1b53d42f675cd7a81f",
+      "source_checkpoint_path": "/Users/vincenzobarone/Compute/indole-cas1010-20261227/pilot_fullrank_NoSymm/projection/initial.chk",
+      "source_checkpoint_sha256": "97b67b46aae6e7de5fc2f748e4103ce8e70f98d4cc1415281ca4c83964816c6a",
+      "allowed_rules": [
+        "nosymm"
+      ],
+      "authorized_by": "Vincenzo Barone; explicit approval for this four-state full-rank restart on 27 December 2026",
+      "reason": "Retain all 449 original basis functions without changing the general NoSymm prohibition"
+    },
+    {
+      "id": "indole-CAS1010-four-state-accelerated-intermediate-restart-20261227",
+      "input_path": "/Users/vincenzobarone/Compute/indole-cas1010-20261227/correct_restart_indole/MC/gauin.gjf",
+      "input_sha256": "54df5117c1b2c433c7e8987d2bdee608830ec507429009bf832fd57207883325",
+      "source_input_path": "/Users/vincenzobarone/Compute/indole-cas1010-20261227/correct_restart_indole_snapshot/gauin.gjf",
+      "source_input_sha256": "8cdbe2051ed8f606c05f6b6df7f700b8d0f7df29aa62f481e64bcc8394371460",
+      "source_checkpoint_path": "/Users/vincenzobarone/Compute/indole-cas1010-20261227/correct_restart_indole/projection/initial.chk",
+      "source_checkpoint_sha256": "1da0ebb37cb3ee29d118e3c5667b7763f12f8f5ea5c424b2d2f47c6f84b3d3a7",
+      "allowed_rules": [
+        "nosymm"
+      ],
+      "authorized_by": "Vincenzo Barone; explicit request to accelerate the four-state indole while preserving its checkpoint, model and thresholds, 27 December 2026",
+      "reason": "Continue the already authorized full-rank NoSymm input from native intermediate orbitals with the bitwise-qualified accelerated L510"
+    }
+  ],
+  "change_policy": "new_manifest_version_and_explicit_approval"
+}

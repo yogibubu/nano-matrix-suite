@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from math import pi
 from typing import Sequence
 
 import numpy as np
+
+from matrix_numerics.fourier_fit import fourier_roughness_weights, solve_fourier_least_squares
 
 
 HARTREE_TO_KCAL_MOL = 627.5094740631
@@ -233,31 +235,22 @@ def fit_zaff_torsion_fourier(
 
     design = _design_matrix(phase, modes)
     relative_energy = energy - energy[0]
+    weights = fourier_roughness_weights(np.asarray(modes)[:, None])
     if local_derivatives is None:
         if reflection_even:
             if not np.isclose(phase[0],0.,atol=1e-12,rtol=0):
                 raise ValueError('even phase offsets must start at their zero-energy reference')
             active=design[:,1:1+len(modes)]-1.
-            fitted, *_=np.linalg.lstsq(active,relative_energy,rcond=1.0e-12)
+            fitted = solve_fourier_least_squares(active, relative_energy, weights)
             coefficients=np.r_[-fitted.sum(),fitted,np.zeros(len(modes))]
         else:
-            coefficients, *_=np.linalg.lstsq(design,relative_energy,rcond=1.0e-12)
+            coefficients = solve_fourier_least_squares(design, relative_energy, np.r_[0.0, weights, weights])
     else:
         constraints, targets = _local_constraint_matrix(modes, scale, local_derivatives)
-        normal = design.T @ design
-        rhs = design.T @ relative_energy
-        kkt = np.block(
-            [
-                [normal, constraints.T],
-                [constraints, np.zeros((len(targets), len(targets)), dtype=float)],
-            ]
+        coefficients = solve_fourier_least_squares(
+            design, relative_energy, np.r_[0.0, weights, weights],
+            constraints=constraints, constraint_values=targets,
         )
-        solution, *_ = np.linalg.lstsq(
-            kkt,
-            np.concatenate((rhs, targets)),
-            rcond=1.0e-12,
-        )
-        coefficients = solution[: design.shape[1]]
 
     predicted = design @ coefficients
     residual = predicted - relative_energy
@@ -334,8 +327,10 @@ def fit_zaff_reflection_symmetric_torsion(
     weight = pi / 12.0
     design = np.vstack((energy_design, weight * gradient_design))
     observations = np.concatenate((all_energy, weight * gradient))
+    penalty = np.r_[0.0, fourier_roughness_weights(modes[:, None])]
     if reference_curvature_hartree_per_radian2 is None:
-        coefficients, _, rank, _ = np.linalg.lstsq(design, observations, rcond=1.0e-12)
+        rank = np.linalg.matrix_rank(design)
+        coefficients = solve_fourier_least_squares(design, observations, penalty)
         if rank != maximum_harmonic + 1:
             raise ValueError("torsional Fourier coefficients are not identifiable")
     else:
@@ -347,14 +342,14 @@ def fit_zaff_reflection_symmetric_torsion(
             raise ValueError("reference torsional curvature and angle must be finite")
         constraint = np.concatenate(((0.0,), -(modes**2) * np.cos(modes * curvature_angle)))
         null_space = np.linalg.svd(constraint[None, :], full_matrices=True)[2][1:].T
-        particular = constraint * curvature / float(constraint @ constraint)
         reduced = design @ null_space
-        correction, _, rank, _ = np.linalg.lstsq(
-            reduced, observations - design @ particular, rcond=1.0e-12
-        )
+        rank = np.linalg.matrix_rank(reduced)
         if rank != maximum_harmonic:
             raise ValueError("torsional Fourier coefficients are not identifiable")
-        coefficients = particular + null_space @ correction
+        coefficients = solve_fourier_least_squares(
+            design, observations, penalty,
+            constraints=constraint[None, :], constraint_values=[curvature],
+        )
     coefficients[0] -= np.sum(coefficients)
     residual = energy_design @ coefficients - all_energy
     cosine = np.asarray(coefficients[1:], dtype=float)
@@ -466,3 +461,528 @@ def _local_derivatives(
     cubic = float(-np.sum(modes**3 * sine) / scale**3)
     quartic = float(np.sum(modes**4 * cosine) / scale**4)
     return gradient, quadratic, cubic, quartic
+
+
+@dataclass(frozen=True)
+class ZaffTorsionScanContext:
+    """One restrained-backbone scan, with the preceding total field evaluated.
+
+    Phases use one common atom ordering and angular origin in every context.
+    Baseline energies include all existing local and nonbonded contributions.
+    """
+
+    label: str
+    phase_offsets_radian: Sequence[float]
+    qm_energies_hartree: Sequence[float]
+    baseline_energies_hartree: Sequence[float]
+    weight: float = 1.0
+    qm_torques_hartree_per_radian: Sequence[float] | None = None
+    baseline_torques_hartree_per_radian: Sequence[float] | None = None
+
+
+@dataclass(frozen=True)
+class ZaffMultiContextTorsionFit:
+    correction: ZaffTorsionFourierFit
+    context_offsets_hartree: dict[str, float]
+    context_rmse_hartree: dict[str, float]
+    retained_points: dict[str, int]
+    excluded_points: dict[str, int]
+    context_torque_rmse_hartree_per_radian: dict[str, float] = field(default_factory=dict)
+
+
+def fit_zaff_multicontext_torsion_fourier(
+    scans: Sequence[ZaffTorsionScanContext],
+    *,
+    coordinate_scale_dq_dphi: float,
+    harmonics: Sequence[int] = (1, 2, 3),
+    maximum_relative_qm_energy_hartree: float | None = None,
+    torque_scale_radian: float = 1.0,
+) -> ZaffMultiContextTorsionFit:
+    """Fit a shared periodic correction to residuals in multiple environments.
+
+    Each context has an independent energy zero. Its weight is a total weight,
+    independent of the number of retained samples. The cutoff acts on QM energy
+    above that context's minimum, before subtracting the preceding ZAFF field.
+    Optional torques are angular energy derivatives (not their negatives). Their
+    rows retain the absolute derivative zero; only energy rows are centered.
+    The positive torque_scale_radian converts angular derivatives into energy
+    residual units. This opt-in operation does not alter library parameters.
+    """
+
+    modes = tuple(int(value) for value in harmonics)
+    scale = float(coordinate_scale_dq_dphi)
+    if not modes or any(n <= 0 for n in modes) or len(set(modes)) != len(modes):
+        raise ValueError("torsional Fourier harmonics must be unique positive integers")
+    if not np.isfinite(scale) or abs(scale) < 1.0e-8:
+        raise ValueError("torsional coordinate scale must be finite and nonzero")
+    cutoff = maximum_relative_qm_energy_hartree
+    if cutoff is not None and (not np.isfinite(cutoff) or cutoff < 0.0):
+        raise ValueError("relative QM energy cutoff must be finite and nonnegative")
+    torque_scale = float(torque_scale_radian)
+    if not np.isfinite(torque_scale) or torque_scale <= 0.0:
+        raise ValueError("torque scale must be positive and finite")
+    contexts = tuple(scans)
+    if not contexts or len({scan.label for scan in contexts}) != len(contexts):
+        raise ValueError("torsional contexts must be nonempty and uniquely labelled")
+    records = []
+    torque_records = []
+    for scan in contexts:
+        phase, qm, baseline = (
+            np.asarray(value, dtype=float).reshape(-1)
+            for value in (scan.phase_offsets_radian, scan.qm_energies_hartree,
+                          scan.baseline_energies_hartree)
+        )
+        if not scan.label or not np.isfinite(scan.weight) or scan.weight <= 0.0:
+            raise ValueError("torsional context needs a label and positive finite weight")
+        if not phase.size or phase.shape != qm.shape or qm.shape != baseline.shape:
+            raise ValueError("torsional context arrays must have matching nonzero lengths")
+        if not all(np.all(np.isfinite(a)) for a in (phase, qm, baseline)):
+            raise ValueError("torsional context values must be finite")
+        mask = np.ones(qm.size, dtype=bool) if cutoff is None else qm - qm.min() <= cutoff
+        if mask.sum() < 2:
+            raise ValueError("torsional context has fewer than two retained points")
+        design = _design_matrix(phase[mask], modes)[:, 1:]
+        residual = (qm - baseline)[mask]
+        mean_design, mean_residual = design.mean(axis=0), float(residual.mean())
+        factor = np.sqrt(float(scan.weight) / mask.sum())
+        records.append((scan.label, design, residual, mean_design, mean_residual,
+                        factor, int((~mask).sum())))
+        qt, bt = scan.qm_torques_hartree_per_radian, scan.baseline_torques_hartree_per_radian
+        if (qt is None) != (bt is None):
+            raise ValueError("QM and baseline torques must be supplied together")
+        if qt is not None:
+            qt, bt = (np.asarray(v, dtype=float).reshape(-1) for v in (qt, bt))
+            if qt.shape != phase.shape or bt.shape != phase.shape:
+                raise ValueError("torque arrays must match phase lengths")
+            if not np.all(np.isfinite(qt)) or not np.all(np.isfinite(bt)):
+                raise ValueError("torques must be finite")
+            angles = phase[mask, None] * np.asarray(modes)[None, :]
+            derivative = np.hstack((-np.sin(angles) * modes, np.cos(angles) * modes))
+            torque_records.append((scan.label, derivative, (qt-bt)[mask], factor))
+    matrix = np.vstack([(d - md) * fac for _, d, _, md, _, fac, _ in records])
+    target = np.concatenate([(r - mr) * fac for _, _, r, _, mr, fac, _ in records])
+    if torque_records:
+        matrix = np.vstack([matrix, *[d * fac * torque_scale for _, d, _, fac in torque_records]])
+        target = np.concatenate([target, *[r * fac * torque_scale for _, _, r, fac in torque_records]])
+    coefficients, _, rank, _ = np.linalg.lstsq(matrix, target, rcond=1.0e-12)
+    if rank != 2 * len(modes):
+        raise ValueError("multicontext scan does not identify all Fourier coefficients")
+    count = len(modes)
+    cosine, sine = coefficients[:count], coefficients[count:]
+    gradient, quadratic, cubic, quartic = _local_derivatives(modes, cosine, sine, scale)
+    offsets, rmses, retained, excluded = {}, {}, {}, {}
+    all_errors = []
+    for label, design, residual, md, mr, _, omitted in records:
+        offsets[label] = float(mr - md @ coefficients)
+        errors = design @ coefficients + offsets[label] - residual
+        rmses[label] = float(np.sqrt(np.mean(errors**2)))
+        retained[label], excluded[label] = len(errors), omitted
+        all_errors.extend(errors)
+    errors = np.asarray(all_errors)
+    correction = ZaffTorsionFourierFit(
+        harmonics=modes, constant=0.0,
+        cosine_coefficients=tuple(float(v) for v in cosine),
+        sine_coefficients=tuple(float(v) for v in sine),
+        coordinate_scale_dq_dphi=scale,
+        rmse_hartree=float(np.sqrt(np.mean(errors**2))),
+        maximum_residual_hartree=float(np.max(np.abs(errors))),
+        local_gradient=gradient, local_quadratic=quadratic,
+        local_cubic=cubic, local_quartic=quartic,
+    )
+    torque_rmses = {label: float(np.sqrt(np.mean((d @ coefficients-r)**2)))
+                    for label, d, r, _ in torque_records}
+    return ZaffMultiContextTorsionFit(correction, offsets, rmses, retained, excluded, torque_rmses)
+
+
+@dataclass(frozen=True)
+class ZaffTorsionPairObservability:
+    """Identifiability of a two-angle energy-and-gradient acquisition."""
+
+    parameter_count: int
+    rank: int
+    nullity: int
+    prediction_null_components: tuple[float, ...]
+    recommended_phase_radian: tuple[float, float] | None
+    augmented_rank: int | None
+
+    @property
+    def prediction_identified(self) -> bool:
+        return all(value <= 1.0e-9 for value in self.prediction_null_components)
+
+
+def _torsion_pair_design(phases: np.ndarray, origin: np.ndarray,
+                         harmonics: tuple[int, ...], coupling_harmonics: tuple[int, ...],
+                         maximum_coupling_order: int | None = None,
+                         axis_harmonics: tuple[tuple[int, ...], tuple[int, ...]] | None = None):
+    """Constant, additive Fourier terms and complete specified pair products."""
+    delta = phases-origin
+    columns = [np.ones(len(phases))]
+    derivatives = [np.zeros((len(phases), 2))]
+    factors = []
+    for axis in (0, 1):
+        local = []
+        for n in (harmonics if axis_harmonics is None else axis_harmonics[axis]):
+            angle = n*delta[:, axis]
+            for value, derivative in ((np.cos(angle)-1., -n*np.sin(angle)),
+                                      (np.sin(angle), n*np.cos(angle))):
+                gradient = np.zeros((len(phases), 2)); gradient[:, axis] = derivative
+                columns.append(value); derivatives.append(gradient)
+                if n in coupling_harmonics:
+                    local.append((n, value, gradient))
+        factors.append(local)
+    for nl, left, dl in factors[0]:
+        for nr, right, dr in factors[1]:
+            if maximum_coupling_order is not None and nl+nr > maximum_coupling_order:
+                continue
+            columns.append(left*right)
+            derivatives.append(dl*right[:, None]+dr*left[:, None])
+    return np.column_stack(columns), np.stack(derivatives, axis=2)
+
+
+def audit_zaff_torsion_pair_observability(
+    training_phases_radian: Sequence[Sequence[float]],
+    *,
+    reference_phases_radian: Sequence[float],
+    prediction_phases_radian: Sequence[Sequence[float]] = (),
+    candidate_phases_radian: Sequence[Sequence[float]] = (),
+    harmonics: Sequence[int] = (1, 2, 3),
+    coupling_harmonics: Sequence[int] = (1,),
+    maximum_coupling_order: int | None = None,
+    torque_scale_radian: float = 1.,
+    axis_harmonics: Sequence[Sequence[int]] | None = None,
+) -> ZaffTorsionPairObservability:
+    """Audit sampled response before fitting or promoting coupled torsions.
+
+    Use energy plus both angular derivatives at every training geometry. All
+    sine/cosine pair products of the requested coupling harmonics are retained
+    in the audit: silently discarding an unobserved product would impose an
+    unjustified physical constraint. Prediction geometry never enters the
+    training matrix or the candidate selection. Candidate selection maximizes
+    response in the missing coefficient subspace and starts no QM calculation.
+    """
+    origin = np.asarray(reference_phases_radian, dtype=float)
+    raw_modes, raw_mixed = tuple(harmonics), tuple(coupling_harmonics)
+    modes = tuple(int(n) for n in raw_modes)
+    mixed = tuple(int(n) for n in raw_mixed)
+    if modes != raw_modes or mixed != raw_mixed:
+        raise ValueError('Fourier harmonics must be integer-valued')
+    scale = float(torque_scale_radian)
+    if maximum_coupling_order is not None and (
+            not isinstance(maximum_coupling_order, (int, np.integer)) or maximum_coupling_order < 2):
+        raise ValueError('maximum coupled harmonic order must be an integer of at least two')
+    if origin.shape != (2,) or not np.all(np.isfinite(origin)):
+        raise ValueError('reference must contain two finite torsional phases')
+    if (not modes or len(set(modes)) != len(modes) or any(n < 1 for n in modes)
+            or len(set(mixed)) != len(mixed) or not set(mixed).issubset(modes)):
+        raise ValueError('Fourier harmonics must be unique positive integers; couplings must be included')
+    axes = None
+    if axis_harmonics is not None:
+        axes = tuple(tuple(axis) for axis in axis_harmonics)
+        if len(axes) != 2 or any(
+                not axis or len(set(axis)) != len(axis)
+                or any(not isinstance(n, (int, np.integer)) or n < 1 for n in axis)
+                or not set(mixed).issubset(axis) for axis in axes):
+            raise ValueError('each axis needs positive integer harmonics including the coupled harmonics')
+        if set(modes) != set(axes[0]) | set(axes[1]):
+            raise ValueError('harmonics must be the union of the two axis harmonic sets')
+    if not np.isfinite(scale) or scale <= 0.:
+        raise ValueError('torque scale must be positive and finite')
+    def phases(values, required=False):
+        a = np.asarray(values, dtype=float)
+        if not a.size and not required: return np.empty((0, 2))
+        if a.ndim != 2 or a.shape[1] != 2 or not len(a) or not np.all(np.isfinite(a)):
+            raise ValueError('torsional phases must have shape (points, 2) and finite values')
+        return a
+    def blocks(a):
+        e, g = _torsion_pair_design(a, origin, modes, mixed, maximum_coupling_order, axes)
+        return np.concatenate((e[:, None, :], g*scale), axis=1)
+    train = blocks(phases(training_phases_radian, True))
+    matrix = train.reshape((-1, train.shape[-1]))
+    _, singular, vh = np.linalg.svd(matrix, full_matrices=True)
+    tolerance = singular[0]*1.e-12
+    rank = int(np.count_nonzero(singular > tolerance))
+    null = vh[rank:].T
+    predictions = phases(prediction_phases_radian)
+    visibility = ()
+    if len(predictions):
+        b = blocks(predictions)
+        numerator = np.linalg.norm(b @ null, axis=(1, 2))
+        denominator = np.maximum(1., np.linalg.norm(b, axis=(1, 2)))
+        visibility = tuple(float(v) for v in numerator/denominator)
+    candidates = phases(candidate_phases_radian)
+    recommendation = None; augmented_rank = None
+    if null.shape[1] and len(candidates):
+        b = blocks(candidates)
+        scores = np.linalg.norm(b @ null, axis=(1, 2))
+        index = int(np.argmax(scores))
+        augmented = np.vstack((matrix, b[index]))
+        values = np.linalg.svd(augmented, compute_uv=False)
+        augmented_rank = int(np.count_nonzero(values > values[0]*1.e-12))
+        if augmented_rank > rank:
+            recommendation = tuple(float(v) for v in candidates[index])
+    return ZaffTorsionPairObservability(matrix.shape[1], rank, matrix.shape[1]-rank,
+        visibility, recommendation, augmented_rank)
+
+
+@dataclass(frozen=True)
+class ZaffTorsionPairFit:
+    reference_phases_radian: tuple[float, float]
+    harmonics: tuple[int, ...]
+    coupling_harmonics: tuple[int, ...]
+    coefficients_hartree: tuple[float, ...]
+    energy_zero_hartree: float
+    energy_rmse_hartree: float
+    angular_gradient_rmse_hartree_per_radian: tuple[float, float]
+    design_condition_number: float
+    maximum_coupling_order: int | None = None
+    axis_harmonics: tuple[tuple[int, ...], tuple[int, ...]] | None = None
+
+    def energy_and_angular_gradient(self, phases_radian: Sequence[Sequence[float]]):
+        phases = np.asarray(phases_radian, dtype=float)
+        if phases.ndim != 2 or phases.shape[1] != 2 or not np.all(np.isfinite(phases)):
+            raise ValueError('torsional phases must have shape (points, 2) and finite values')
+        e, g = _torsion_pair_design(phases, np.asarray(self.reference_phases_radian),
+                                   self.harmonics, self.coupling_harmonics, self.maximum_coupling_order,
+                                   self.axis_harmonics)
+        c = np.asarray(self.coefficients_hartree)
+        return self.energy_zero_hartree+e @ c, g @ c
+
+
+def fit_zaff_torsion_pair_residual(
+    phases_radian: Sequence[Sequence[float]],
+    qm_energies_hartree: Sequence[float],
+    baseline_energies_hartree: Sequence[float],
+    qm_angular_gradients_hartree_per_radian: Sequence[Sequence[float]],
+    baseline_angular_gradients_hartree_per_radian: Sequence[Sequence[float]],
+    *,
+    reference_phases_radian: Sequence[float],
+    harmonics: Sequence[int] = (1, 2, 3),
+    coupling_harmonics: Sequence[int] = (1,),
+    maximum_coupling_order: int | None = None,
+    torque_scale_radian: float = 1.,
+    regularization: float = 0.,
+    axis_harmonics: Sequence[Sequence[int]] | None = None,
+) -> ZaffTorsionPairFit:
+    """Fit the complete declared coupled periodic residual to E and both dE/dchi.
+
+    Subtract the preceding total field once, with one shared energy zero. Both
+    angular derivatives at every geometry enter the same least-squares problem.
+    Regularization cannot replace observations: rank deficiency is rejected
+    before any optional coefficient penalty is added. No validation geometry
+    or molecule-specific rule enters this operation.
+    """
+    phase = np.asarray(phases_radian, dtype=float)
+    origin = np.asarray(reference_phases_radian, dtype=float)
+    modes, mixed = tuple(harmonics), tuple(coupling_harmonics)
+    audit = audit_zaff_torsion_pair_observability(phase,
+        reference_phases_radian=origin, harmonics=modes,
+        coupling_harmonics=mixed, maximum_coupling_order=maximum_coupling_order,
+        torque_scale_radian=torque_scale_radian, axis_harmonics=axis_harmonics)
+    if audit.nullity:
+        raise ValueError(f'coupled torsional response is unidentified: rank {audit.rank}/{audit.parameter_count}')
+    e_qm, e_base = (np.asarray(x, dtype=float) for x in (qm_energies_hartree, baseline_energies_hartree))
+    g_qm, g_base = (np.asarray(x, dtype=float) for x in (
+        qm_angular_gradients_hartree_per_radian, baseline_angular_gradients_hartree_per_radian))
+    if e_qm.shape != (len(phase),) or e_base.shape != e_qm.shape:
+        raise ValueError('energies must have one finite value per torsional geometry')
+    if g_qm.shape != phase.shape or g_base.shape != phase.shape:
+        raise ValueError('angular gradients must match the two-phase geometry array')
+    if not all(np.all(np.isfinite(x)) for x in (e_qm,e_base,g_qm,g_base)):
+        raise ValueError('energies and angular gradients must be finite')
+    if not np.isfinite(regularization) or regularization < 0.:
+        raise ValueError('regularization must be finite and nonnegative')
+    axes = None if axis_harmonics is None else tuple(tuple(axis) for axis in axis_harmonics)
+    e, g = _torsion_pair_design(phase, origin, modes, mixed, maximum_coupling_order, axes)
+    difference = e_qm-e_base
+    zero = float(difference[0])
+    scale = float(torque_scale_radian)
+    matrix = np.concatenate((e[:,None,:],g*scale),axis=1).reshape((-1,e.shape[1]))
+    target = np.column_stack((difference-zero,(g_qm-g_base)*scale)).reshape(-1)
+    singular = np.linalg.svd(matrix,compute_uv=False)
+    condition = float(singular[0]/singular[-1])
+    if regularization:
+        penalty = np.eye(e.shape[1])*np.sqrt(regularization);penalty[0,0]=0.
+        matrix = np.vstack((matrix,penalty));target = np.r_[target,np.zeros(e.shape[1])]
+    coefficient = np.linalg.lstsq(matrix,target,rcond=1.e-12)[0]
+    e_error = e @ coefficient-(difference-zero)
+    g_error = g @ coefficient-(g_qm-g_base)
+    return ZaffTorsionPairFit(tuple(float(x) for x in origin),modes,mixed,
+        tuple(float(x) for x in coefficient),zero,float(np.sqrt(np.mean(e_error**2))),
+        tuple(float(x) for x in np.sqrt(np.mean(g_error**2,axis=0))),condition,maximum_coupling_order,axes)
+
+
+@dataclass(frozen=True)
+class ZaffTorsionPairSamplingPlan:
+    initial_rank: int
+    final_rank: int
+    parameter_count: int
+    selected_phases_radian: tuple[tuple[float, float], ...]
+
+    @property
+    def complete(self) -> bool:
+        return self.final_rank == self.parameter_count
+
+
+def select_zaff_torsion_pair_training_phases(
+    training_phases_radian: Sequence[Sequence[float]],
+    candidate_phases_radian: Sequence[Sequence[float]],
+    *,
+    reference_phases_radian: Sequence[float],
+    maximum_additional_points: int,
+    minimum_additional_points: int = 0,
+    harmonics: Sequence[int] = (1, 2, 3),
+    coupling_harmonics: Sequence[int] = (1,),
+    maximum_coupling_order: int | None = None,
+    torque_scale_radian: float = 1.,
+) -> ZaffTorsionPairSamplingPlan:
+    """Select a budgeted rank-completing design, without any QM target values.
+
+    Greedy priority is rank, then the log product of nonzero singular values.
+    The declared basis and angular scale are shared with the audit and fitter.
+    Periodically equivalent duplicates are skipped. The operation only proposes
+    geometries; an incomplete result cannot silently enlarge the point budget.
+    A declared minimum can retain additional information after rank closure.
+    """
+    if not isinstance(maximum_additional_points, (int, np.integer)) or maximum_additional_points < 0:
+        raise ValueError('additional point budget must be a nonnegative integer')
+    if (not isinstance(minimum_additional_points, (int, np.integer))
+            or not 0 <= minimum_additional_points <= maximum_additional_points):
+        raise ValueError('minimum additional points must lie within the point budget')
+    train = np.asarray(training_phases_radian, dtype=float)
+    candidates = np.asarray(candidate_phases_radian, dtype=float)
+    if candidates.size == 0: candidates = np.empty((0, 2))
+    if candidates.ndim != 2 or candidates.shape[1] != 2 or not np.all(np.isfinite(candidates)):
+        raise ValueError('candidate phases must have shape (points, 2) and finite values')
+    report = audit_zaff_torsion_pair_observability(train,
+        reference_phases_radian=reference_phases_radian, harmonics=harmonics,
+        coupling_harmonics=coupling_harmonics, maximum_coupling_order=maximum_coupling_order,
+        torque_scale_radian=torque_scale_radian)
+    modes, mixed = tuple(harmonics), tuple(coupling_harmonics)
+    origin = np.asarray(reference_phases_radian, dtype=float)
+    def design(a):
+        e, g = _torsion_pair_design(a, origin, modes, mixed, maximum_coupling_order)
+        return np.concatenate((e[:,None,:],g*torque_scale_radian),axis=1)
+    matrix = design(train).reshape((-1,report.parameter_count))
+    selected = []; rank = report.rank
+    remaining = []
+    for candidate in candidates:
+        previous = list(train)+remaining
+        if any(np.linalg.norm(np.arctan2(np.sin(candidate-p),np.cos(candidate-p))) < 1.e-8 for p in previous):
+            continue
+        remaining.append(candidate)
+    for _ in range(maximum_additional_points):
+        if not remaining or (rank == report.parameter_count and len(selected) >= minimum_additional_points): break
+        blocks = design(np.asarray(remaining))
+        scores = []
+        for block in blocks:
+            values = np.linalg.svd(np.vstack((matrix,block)),compute_uv=False)
+            positive = values > values[0]*1.e-12
+            scores.append((int(positive.sum()),float(np.log(values[positive]).sum())))
+        index = max(range(len(scores)),key=lambda i:scores[i])
+        matrix = np.vstack((matrix,blocks[index]));rank = scores[index][0]
+        selected.append(tuple(float(v) for v in remaining.pop(index)))
+    return ZaffTorsionPairSamplingPlan(report.rank,rank,report.parameter_count,tuple(selected))
+
+
+@dataclass(frozen=True)
+class ZaffTorsionPairSelection:
+    """Training-only selection; independent validation is still required."""
+    fit: ZaffTorsionPairFit
+    cross_validation_rmse_hartree: float
+    candidates: tuple[dict, ...]
+    selection_rule: str = 'fewest_coefficients_within_one_standard_error'
+
+
+def select_zaff_torsion_pair_residual(
+    phases_radian, qm_energies_hartree, baseline_energies_hartree,
+    qm_angular_gradients_hartree_per_radian,
+    baseline_angular_gradients_hartree_per_radian, *,
+    reference_phases_radian,
+    harmonic_candidates=((1,), (2,), (3,), (1, 2), (1, 3), (2, 3), (1, 2, 3)),
+    coupling_candidates=((), (1,)),
+    torque_scale_radian=1., maximum_condition_number=1.e8,
+    independent_axis_harmonics=True,
+) -> ZaffTorsionPairSelection:
+    """Reduce complete Fourier blocks using leave-one-geometry-out errors.
+
+    Energies and both angular derivatives of a geometry stay in the same fold.
+    Every fold must identify the entire candidate basis without a ridge penalty.
+    Errors use the fitter's declared angular scale. Among models within one
+    standard error of the best mean squared error, retain the fewest coefficients.
+    No validation geometries or properties are accepted by this interface.
+    Apply the physical energy window before calling this function.
+    Independent-axis selection allows chemically distinct rotors to retain
+    different harmonic supports, with the same rank and grouped-fold checks.
+    """
+    if not np.isfinite(maximum_condition_number) or maximum_condition_number < 1.:
+        raise ValueError('maximum condition number must be finite and at least one')
+    phase = np.asarray(phases_radian, dtype=float)
+    eq, eb, gq, gb = (np.asarray(x, dtype=float) for x in (
+        qm_energies_hartree, baseline_energies_hartree,
+        qm_angular_gradients_hartree_per_radian,
+        baseline_angular_gradients_hartree_per_radian))
+    if len(phase) < 3:
+        raise ValueError('at least three training geometries are required')
+    reports = []; fitted = []
+    harmonic_candidates = tuple(tuple(mode) for mode in harmonic_candidates)
+    axes_candidates = [(mode, mode) for mode in harmonic_candidates]
+    if independent_axis_harmonics:
+        axes_candidates.extend((left, right) for left in harmonic_candidates
+                               for right in harmonic_candidates if left != right)
+    for axes in axes_candidates:
+        modes = tuple(sorted(set(axes[0]) | set(axes[1])))
+        for mixed in coupling_candidates:
+            if not all(set(mixed).issubset(axis) for axis in axes):
+                continue
+            report = dict(harmonics=tuple(modes), coupling_harmonics=tuple(mixed),
+                          axis_harmonics=axes)
+            kwargs = dict(reference_phases_radian=reference_phases_radian,
+                harmonics=modes, coupling_harmonics=mixed,
+                torque_scale_radian=torque_scale_radian,
+                axis_harmonics=axes if independent_axis_harmonics else None)
+            losses = []; fold_errors = []
+            try:
+                full = fit_zaff_torsion_pair_residual(phase,eq,eb,gq,gb,**kwargs)
+                conditions = [full.design_condition_number]
+                for j in range(len(phase)):
+                    mask = np.arange(len(phase)) != j
+                    fit = fit_zaff_torsion_pair_residual(
+                        phase[mask],eq[mask],eb[mask],gq[mask],gb[mask],**kwargs)
+                    conditions.append(fit.design_condition_number)
+                    e,g = fit.energy_and_angular_gradient(phase[j:j+1])
+                    residual = np.r_[e[0]-(eq[j]-eb[j]),
+                        (g[0]-(gq[j]-gb[j]))*torque_scale_radian]
+                    fold_errors.append(residual)
+                    losses.append(float(np.mean(residual**2)))
+                if max(conditions) > maximum_condition_number:
+                    raise ValueError('candidate exceeds maximum condition number')
+            except ValueError as exc:
+                report.update(eligible=False,reason=str(exc))
+                reports.append(report)
+                continue
+            mean = float(np.mean(losses))
+            se = float(np.std(losses,ddof=1)/np.sqrt(len(losses)))
+            report.update(eligible=True,parameter_count=len(full.coefficients_hartree),
+                cross_validation_mse_hartree_squared=mean,
+                standard_error_mse_hartree_squared=se,
+                maximum_fold_condition_number=max(conditions),
+                cross_validation_energy_rmse_hartree=float(np.sqrt(np.mean(np.asarray(fold_errors)[:,0]**2))),
+                cross_validation_angular_gradient_rmse_hartree_per_radian=tuple(
+                    float(x) for x in np.sqrt(np.mean(np.asarray(fold_errors)[:,1:]**2,axis=0))/torque_scale_radian))
+            reports.append(report); fitted.append((report,full))
+    if not fitted:
+        raise ValueError('no Fourier candidate is identifiable in every training fold')
+    best,_ = min(fitted,key=lambda x:x[0]['cross_validation_mse_hartree_squared'])
+    # Exactly representable data leave roundoff-sized residuals. Their relative
+    # ordering must not force extra Fourier terms into an otherwise exact fit.
+    response_scale = max(float(np.max(np.abs((eq-eb)-(eq-eb)[0]))),
+                         float(np.max(np.abs(gq-gb)))*torque_scale_radian,
+                         np.finfo(float).tiny)
+    roundoff_mse = (64.*np.finfo(float).eps*response_scale)**2
+    threshold = (best['cross_validation_mse_hartree_squared']
+                 + best['standard_error_mse_hartree_squared'] + roundoff_mse)
+    eligible = [x for x in fitted if x[0]['cross_validation_mse_hartree_squared'] <= threshold]
+    chosen,fit = min(eligible,key=lambda x:(x[0]['parameter_count'],x[0]['cross_validation_mse_hartree_squared']))
+    chosen['selected'] = True
+    return ZaffTorsionPairSelection(fit,
+        float(np.sqrt(chosen['cross_validation_mse_hartree_squared'])),tuple(reports))

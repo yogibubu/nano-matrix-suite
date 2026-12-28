@@ -8,6 +8,7 @@ from dataclasses import replace
 from concurrent.futures import ProcessPoolExecutor, wait, FIRST_COMPLETED
 import multiprocessing
 import hashlib
+import json
 from pathlib import Path
 from time import perf_counter
 
@@ -292,6 +293,17 @@ class SelectedTransitionWorkspace:
         for block in result.blocks:
             self.identity.update(np.ascontiguousarray(block["indices"]).tobytes())
             self.identity.update(np.ascontiguousarray(block["hamiltonian_cm"]).tobytes())
+        # Virtual and zero-H projectors need not change a finite block matrix.
+        for name in ('virtual_fermi_shifts','virtual_fermi_zero_cm','direct_resonance_states'):
+            value=getattr(result,name,None)
+            if value is not None:
+                array=np.ascontiguousarray(value)
+                self.identity.update(name.encode())
+                self.identity.update(str((array.shape,array.dtype.str)).encode())
+                self.identity.update(array.tobytes())
+        profile=getattr(result,'diagnostics',{}).get('effective_operator_profile',{})
+        self.identity.update(json.dumps(profile,sort_keys=True,
+            default=lambda value:np.asarray(value).tolist()).encode())
         # Cache validity includes the actual contraction implementation.
         for name in (
             "gvpt2_spectroscopy.py",

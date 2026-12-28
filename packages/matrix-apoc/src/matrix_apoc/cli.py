@@ -39,6 +39,17 @@ def _parser(prog: str = "apoc") -> argparse.ArgumentParser:
         description="APOC — Atomic and Pairwise Observables from the Charge density",
     )
     sub = parser.add_subparsers(dest="command", required=True)
+    pmm = sub.add_parser("pmm", help="Evaluate electronic solvent fluctuations in a fixed APOC state space")
+    pmm.add_argument("--reference", required=True, type=Path)
+    pmm.add_argument("--frames", required=True, type=Path,
+                     help="NPZ: point_charge_frames_bohr and point_charges_electron")
+    pmm.add_argument("--output", required=True, type=Path)
+    pmm.add_argument("--model", choices=["atomic-mulliken", "exact-coulomb", "relaxed-coulomb"],
+                     default="atomic-mulliken")
+    pmm.add_argument("--molecule", type=Path,
+                     help="LINK-exported Gaussian integral-basis JSON for exact-coulomb")
+    pmm.add_argument("--include-ground-state", action="store_true",
+                     help="Include S0 mixing and subtract its perturbed eigenvalue (exact-coulomb)")
     for name, help_text in (
         ("gaussian", "Read Hirshfeld/CM5 and Mayer data from Gaussian/GDV output"),
         ("pyscf-output", "Read APOC observables from structured PySCF output"),
@@ -149,6 +160,38 @@ def _parser(prog: str = "apoc") -> argparse.ArgumentParser:
 
 def main(argv: Sequence[str] | None = None, *, prog: str = "apoc") -> int:
     args = _parser(prog).parse_args(argv)
+    if args.command == "pmm":
+        import numpy as np
+        from .pmm import load_pmm_reference, evaluate_pmm_ensemble
+        if args.model in {"exact-coulomb", "relaxed-coulomb"}:
+            if args.molecule is None:
+                raise ValueError("exact-coulomb requires the fixed integral-basis --molecule")
+            from pyscf import gto
+            from .electrostatic_pmm import evaluate_exact_pmm_ensemble
+            molecule = gto.loads(args.molecule.read_text())
+            with np.load(args.reference, allow_pickle=False) as source:
+                reference = {k: source[k] for k in source.files}
+            with np.load(args.frames, allow_pickle=False) as data:
+                result = evaluate_exact_pmm_ensemble(reference, molecule,
+                    data["point_charge_frames_bohr"], data["point_charges_electron"],
+                    include_ground_state=args.include_ground_state or args.model == "relaxed-coulomb",
+                    use_relaxed_densities=args.model == "relaxed-coulomb")
+        else:
+            if args.include_ground_state:
+                raise ValueError("ground-state mixing requires the exact-coulomb reference path")
+            reference = load_pmm_reference(args.reference)
+            with np.load(args.frames, allow_pickle=False) as data:
+                result = evaluate_pmm_ensemble(reference, data["point_charge_frames_bohr"],
+                                              data["point_charges_electron"])
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        np.savez_compressed(args.output, schema=np.array("matrix.apoc.pmm_ensemble.v1"),
+                            electrostatic_model=np.array(args.model),
+                            include_ground_state=np.array(args.include_ground_state or args.model == "relaxed-coulomb"),
+                            diagonal_density_model=np.array('relaxed' if args.model == 'relaxed-coulomb' else 'legacy-unrelaxed'),
+                            **result)
+        print(json.dumps(dict(owner="APOC", frames=len(result["excitation_energies_hartree"]),
+                              output=str(args.output))))
+        return 0
     if args.command == "state":
         return _state_command(args)
     if args.command == "inspect":

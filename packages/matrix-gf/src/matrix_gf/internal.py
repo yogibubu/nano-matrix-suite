@@ -214,6 +214,13 @@ def _internal_backtransform(
     return minv @ bq.T @ np.linalg.pinv(g_matrix, rcond=1.0e-10)
 
 
+def _internal_displacements(g_matrix: np.ndarray, symmetric_modes: np.ndarray) -> np.ndarray:
+    """Map eigenvectors of the symmetric Wilson problem to internal displacements."""
+    g_eval, g_vec = eigh_arrays(0.5 * (g_matrix + g_matrix.T))
+    g_half = (g_vec * np.sqrt(g_eval)) @ g_vec.T
+    return g_half @ symmetric_modes
+
+
 def _ped(
     force_constants: np.ndarray, modes_internal: np.ndarray, eigenvalues: np.ndarray
 ) -> np.ndarray:
@@ -354,9 +361,7 @@ def gf_from_cartesian_hessian_and_gic_b_matrix(
     )
     if block_labels:
         matrix_model = f"{matrix_model}+IRREP_BLOCKS"
-    g_eval, g_vec = eigh_arrays(0.5 * (g_matrix + g_matrix.T))
-    g_inv_half = (g_vec * (1.0 / np.sqrt(np.clip(g_eval, 1.0e-14, None)))) @ g_vec.T
-    modes_internal = g_inv_half @ gf.normal_modes
+    modes_internal = _internal_displacements(g_matrix, gf.normal_modes)
     ped = _ped(force_constants, modes_internal, gf.eigenvalues)
     assignment_names = tuple(
         gic_names[idx] if idx < len(gic_names) else f"GIC{idx + 1:03d}"
@@ -675,9 +680,7 @@ def gf_from_acquired_force_constants_and_xyzin(
         gic_irreps=b_matrix.irreps,
         block_by_irrep=block_by_irrep,
     )
-    g_eval, g_vec = eigh_arrays(0.5 * (g_matrix + g_matrix.T))
-    g_inv_half = (g_vec * (1.0 / np.sqrt(np.clip(g_eval, 1.0e-14, None)))) @ g_vec.T
-    modes_internal = g_inv_half @ gf.normal_modes
+    modes_internal = _internal_displacements(g_matrix, gf.normal_modes)
     ped = _ped(force_constants, modes_internal, gf.eigenvalues)
     labels = _gic_display_labels(definition)
     primitive_labels = tuple(primitive_label(primitive) for primitive in definition.primitives)

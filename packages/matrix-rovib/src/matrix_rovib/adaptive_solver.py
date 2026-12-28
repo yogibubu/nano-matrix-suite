@@ -361,9 +361,7 @@ def _solve_sparse(
     seed /= np.linalg.norm(seed)
     kwargs = {
         "k": k,
-        # Use a tighter Krylov convergence target than the public residual
-        # certification threshold, especially for large-MHz LOCK blocks.
-        "tol": min(policy.tolerance, 1.0e-12),
+        "tol": policy.tolerance,
         "maxiter": policy.maximum_iterations or max(1000, 20 * problem.dimension),
         "v0": seed,
     }

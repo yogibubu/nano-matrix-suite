@@ -22,6 +22,8 @@ from .native_kernels import (
     native_mifune_backend,
     rigid_atomic_coordinates,
     rigid_forces_and_torques,
+    rigid_advance_orientations,
+    native_rigid_orientation_available,
 )
 
 
@@ -355,7 +357,14 @@ class RigidBodyState:
             or self.time_atomic < 0.0
         ):
             raise ValueError("rigid-body state arrays, step or time are invalid")
-        normalized = np.asarray([quaternion_normalize(value) for value in quaternions])
+        if native_mifune_backend(self.topology.atom_count).accelerated:
+            norms = np.linalg.norm(quaternions, axis=1)
+            if np.any(~np.isfinite(norms)) or np.any(norms <= np.finfo(float).tiny):
+                raise ValueError("a quaternion must be finite and nonzero")
+            normalized = quaternions / norms[:, None]
+            normalized[normalized[:, 0] < 0.] *= -1.
+        else:
+            normalized = np.asarray([quaternion_normalize(value) for value in quaternions])
         velocities = velocities.copy()
         momenta = momenta.copy()
         for index, (quaternion, active) in enumerate(
@@ -518,7 +527,7 @@ class RigidBodyState:
     def from_state_dict(cls, state: dict[str, object]) -> RigidBodyState:
         if state.get("schema") != "matrix.mifune.rigid_body_state.v1":
             raise ValueError("unsupported rigid-body dynamics state schema")
-        return cls(
+        restored = cls(
             topology=RigidBodyTopology.from_state_dict(dict(state["topology"])),
             centers_bohr=np.asarray(state["centers_bohr"], dtype=float),
             quaternions=np.asarray(state["quaternions"], dtype=float),
@@ -552,6 +561,14 @@ class RigidBodyState:
                 state.get("removed_degrees_of_freedom", 0)
             ),
         )
+        # A serialized canonical unit quaternion is already normalized.
+        # Renormalizing it on every read changes a few last bits and prevents
+        # exact stochastic continuation, although the physical pose is equal.
+        raw = np.asarray(state['quaternions'], dtype=float)
+        norms = np.linalg.norm(raw, axis=1)
+        if np.all(np.abs(norms - 1.) <= 8*np.finfo(float).eps) and np.all(raw[:, 0] >= 0.):
+            object.__setattr__(restored, 'quaternions', raw.copy())
+        return restored
 
 
 def _restart_json_value(value: object) -> object:
@@ -789,6 +806,11 @@ def _project_angular_momenta(
 ) -> np.ndarray:
     projected = np.asarray(momenta, dtype=float).copy()
     orientations = state.quaternions if quaternions is None else quaternions
+    if native_mifune_backend(state.topology.atom_count).accelerated:
+        rotations = _quaternion_rotation_matrices(orientations)
+        body = np.einsum('bji,bj->bi', rotations, projected)
+        body[~state.topology.body_active_rotation_axes] = 0.0
+        return np.einsum('bij,bj->bi', rotations, body)
     for index, (quaternion, active) in enumerate(
         zip(
             orientations,
@@ -846,6 +868,13 @@ def _rigid_kinetic_components(state: RigidBodyState) -> tuple[float, float]:
         state.topology.body_masses_electron[:, None]
         * state.linear_velocities_bohr_per_atomic_time**2
     )
+    if native_mifune_backend(state.topology.atom_count).accelerated:
+        rotation = _quaternion_rotation_matrices(state.quaternions)
+        body = np.einsum('bji,bj->bi', rotation, state.angular_momenta_atomic)
+        inertia = state.topology.body_inertia_electron_bohr2
+        threshold = np.maximum(1., np.max(np.abs(inertia), axis=1))[:, None] * 1.e-12
+        inverse = np.divide(1., inertia, out=np.zeros_like(inertia), where=inertia > threshold)
+        return float(translational), float(.5 * np.sum(body**2 * inverse))
     rotational = 0.0
     for quaternion, momentum, inertia in zip(
         state.quaternions,
@@ -965,6 +994,12 @@ class RigidBodyEllipsoidalReflectingBoundary:
         inertia: np.ndarray,
         duration: float,
     ) -> tuple[np.ndarray, np.ndarray]:
+        if native_mifune_backend(len(inertia)).accelerated and native_rigid_orientation_available():
+            orientation = rigid_advance_orientations(
+                quaternion[None, :], angular_momentum[None, :], inertia[None, :],
+                np.ones(1, dtype=bool), duration,
+            )[0]
+            return center + duration * velocity, orientation
         return (
             center + duration * velocity,
             _advance_orientation(
@@ -992,7 +1027,37 @@ class RigidBodyEllipsoidalReflectingBoundary:
         velocities = np.asarray(velocities_bohr_per_atomic_time, dtype=float).copy()
         momenta = np.asarray(angular_momenta_atomic, dtype=float).copy()
         duration = float(duration_atomic)
-        for index in np.flatnonzero(np.asarray(mobile_bodies, dtype=bool)):
+        pending = np.asarray(mobile_bodies, dtype=bool).copy()
+        if (native_mifune_backend(topology.atom_count).accelerated
+                and native_rigid_orientation_available()):
+            # Only collision-free bodies use the batched version of the same
+            # midpoint drift. Every wall event retains the scalar event solver.
+            candidate_orientations = rigid_advance_orientations(
+                orientations, momenta, topology.body_inertia_electron_bohr2,
+                pending, duration,
+            )
+            candidate_centers = centers.copy()
+            candidate_centers[pending] += duration * velocities[pending]
+            start_xyz = rigid_atomic_coordinates(
+                centers, orientations, topology._flat_body_coordinates_bohr,
+                topology._body_offsets,
+            )
+            end_xyz = rigid_atomic_coordinates(
+                candidate_centers, candidate_orientations,
+                topology._flat_body_coordinates_bohr, topology._body_offsets,
+            )
+            starts = np.maximum.reduceat(
+                self._scaled_radii(start_xyz), topology._body_offsets[:-1],
+            )
+            ends = np.maximum.reduceat(
+                self._scaled_radii(end_xyz), topology._body_offsets[:-1],
+            )
+            # Near-wall rounding is deliberately handled by the reference.
+            accepted = pending & (starts < 1.0 - 1.0e-12) & (ends < 1.0 - 1.0e-12)
+            centers[accepted] = candidate_centers[accepted]
+            orientations[accepted] = candidate_orientations[accepted]
+            pending[accepted] = False
+        for index in np.flatnonzero(pending):
             body = topology.body_coordinates_bohr[index]
             inertia = topology.body_inertia_electron_bohr2[index]
             mass = float(topology.body_masses_electron[index])
@@ -1333,7 +1398,26 @@ class RigidBodyBAOABLangevin:
         rotation_damping = np.exp(
             -self.rotational_friction_per_atomic_time * self.time_step_atomic
         )
-        for index in np.flatnonzero(mobile):
+        indices = np.flatnonzero(mobile)
+        if native_mifune_backend(state.topology.atom_count).accelerated:
+            # One batched draw preserves the interleaved translation/rotation
+            # Gaussian stream of the scalar loop, including frozen bodies.
+            noise = rng.normal(size=(len(indices), 2, 3))
+            velocities[indices] = (
+                translation_damping * velocities[indices]
+                + np.sqrt(KB_HARTREE_PER_KELVIN * self.temperature_kelvin
+                          * (1. - translation_damping**2)
+                          / state.topology.body_masses_electron[indices, None]) * noise[:, 0]
+            )
+            rotation = _quaternion_rotation_matrices(quaternions[indices])
+            body = np.einsum('bji,bj->bi', rotation, momenta[indices])
+            body = (rotation_damping * body
+                    + np.sqrt(state.topology.body_inertia_electron_bohr2[indices]
+                              * KB_HARTREE_PER_KELVIN * self.temperature_kelvin
+                              * (1. - rotation_damping**2)) * noise[:, 1])
+            momenta[indices] = np.einsum('bij,bj->bi', rotation, body)
+            indices = ()
+        for index in indices:
             mass = state.topology.body_masses_electron[index]
             velocities[index] = (
                 translation_damping * velocities[index]
@@ -1434,6 +1518,8 @@ class RigidBodyCollisionGuard:
     rejected_trial_count: int = 0
     rescued_step_count: int = 0
     deepest_subdivision: int = 0
+    maximum_energy_error_rate_hartree_per_atomic_time: float = float("inf")
+    energy_roundoff_allowance_hartree: float = 0.0
     _body_ids: np.ndarray | None = field(default=None, init=False, repr=False)
     _topology_identity: int | None = field(default=None, init=False, repr=False)
 
@@ -1442,15 +1528,23 @@ class RigidBodyCollisionGuard:
             self.minimum_interbody_distance_bohr,
             self.maximum_temperature_kelvin,
             self.maximum_total_energy_increase_hartree,
+            self.maximum_energy_error_rate_hartree_per_atomic_time,
+            self.energy_roundoff_allowance_hartree,
         )
         if (
             any(np.isnan(value) for value in values)
             or self.minimum_interbody_distance_bohr < 0.0
             or self.maximum_temperature_kelvin <= 0.0
             or self.maximum_total_energy_increase_hartree <= 0.0
+            or self.maximum_energy_error_rate_hartree_per_atomic_time <= 0.0
+            or not np.isfinite(self.energy_roundoff_allowance_hartree)
+            or self.energy_roundoff_allowance_hartree < 0.0
             or int(self.maximum_subdivisions) < 0
         ):
             raise ValueError("rigid collision-guard thresholds are invalid")
+        if (np.isfinite(self.maximum_energy_error_rate_hartree_per_atomic_time)
+                and isinstance(self.propagator, RigidBodyBAOABLangevin)):
+            raise ValueError("an NVE energy-error budget cannot constrain a stochastic bath")
 
     @property
     def reflecting_boundary(self) -> RigidBodyEllipsoidalReflectingBoundary | None:
@@ -1497,6 +1591,19 @@ class RigidBodyCollisionGuard:
                 > self.maximum_total_energy_increase_hartree
             ):
                 return "total-energy spike"
+            rate = self.maximum_energy_error_rate_hartree_per_atomic_time
+            if np.isfinite(rate):
+                elapsed = trial.time_atomic - previous.time_atomic
+                if elapsed <= 0.0:
+                    raise ValueError("NVE error control requires a positive elapsed time")
+                roundoff = max(
+                    self.energy_roundoff_allowance_hartree,
+                    64 * np.finfo(float).eps * max(
+                        1.0, abs(previous_total), abs(diagnostics.total_energy_hartree)
+                    ),
+                )
+                if abs(diagnostics.total_energy_hartree - previous_total) > rate * elapsed + roundoff:
+                    return "NVE local energy error"
         if (
             self._minimum_interbody_distance(trial)
             < self.minimum_interbody_distance_bohr

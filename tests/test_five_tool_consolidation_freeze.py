@@ -11,13 +11,13 @@ import pytest
 
 
 ROOT = Path(__file__).resolve().parents[1]
-FREEZE = ROOT / "config/consolidation/oracle-smith-link-switch-apoc-v4.json"
+FREEZE = ROOT / "config/consolidation/oracle-smith-link-switch-apoc-v6.json"
 
 
 def test_five_tool_public_surfaces_match_the_frozen_inventory() -> None:
     payload = json.loads(FREEZE.read_text(encoding="utf-8"))
-    assert payload["schema"] == "matrix.consolidation.freeze.v4"
-    assert payload["supersedes"] == "oracle-smith-link-switch-apoc-v3.json"
+    assert payload["schema"] == "matrix.consolidation.freeze.v6"
+    assert payload["supersedes"] == "oracle-smith-link-switch-apoc-v5.json"
     assert payload["tools"] == ["SWITCH", "ORACLE", "SMITH", "APOC", "LINK"]
     assert payload["keymaker_only_user_access"] is True
     for module_name, expected in payload["public_api_counts"].items():

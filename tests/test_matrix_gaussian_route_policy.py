@@ -15,12 +15,20 @@ from matrix_gaussian import (
 def test_gaussian_route_policy_manifest_is_frozen():
     payload = gaussian_route_policy_manifest()
 
-    assert payload["schema"] == "matrix.gaussian.route-policy.v2"
-    assert payload["version"] == "2.0.0"
+    assert payload["schema"] == "matrix.gaussian.route-policy.v9"
+    assert payload["version"] == "9.0.0"
     assert payload["default_action"] == "reject"
     assert payload["change_policy"] == "new_manifest_version_and_explicit_approval"
     assert set(payload["forbidden_rules"]) == {"nosymm", "tight"}
     assert payload["override_policy"]["non_overridable_rules"] == ["nosymm"]
+    frozen = payload["frozen_restart_exceptions"]
+    assert len(frozen) == 8
+    assert frozen[0]["id"] == "indole-QM3-C003-checkpoint-continuation-20261227"
+    assert frozen[0]["input_sha256"] == "2b8382b4d401309a80762f6d057186ba3eae11f1e2cc1031a92716cf639fd47b"
+    assert all(item["allowed_rules"] == ["nosymm"] for item in frozen)
+    assert frozen[1]["id"] == "indole-CAS1010-four-state-fullrank-20261227"
+    assert frozen[2]["id"] == "indole-CAS1010-four-state-accelerated-intermediate-restart-20261227"
+    assert frozen[2]["input_sha256"] == "54df5117c1b2c433c7e8987d2bdee608830ec507429009bf832fd57207883325"
 
 
 @pytest.mark.parametrize(

@@ -43,7 +43,7 @@ def _write_status(root: Path, status: str, records: list[dict[str, object]]) -> 
 
 def main() -> int:
     root = Path(
-        "/example/compute-workspace/Documents/MATRIX-projects/systematic-five-models-20260910"
+        "/home/enzo/Documents/MATRIX-projects/systematic-five-models-20260910"
     ).resolve()
     lock = (root / ".pl2f12-deterministic-retries.lock").open("w", encoding="utf-8")
     try:

@@ -9,6 +9,10 @@ import itertools
 import json
 import numpy as np
 
+from matrix_numerics.regularized_fit import (
+    REGULARIZED_EXPANSION_ID, RegularizedExpansion, fit_regularized_expansion, squared_wave_numbers,
+)
+
 POLICY_ID = 'dvr-sparse-analytic-fit.v1'
 POLICY = {
     'protocol_id': POLICY_ID,
@@ -42,6 +46,7 @@ class AnalyticSurface:
     scale: np.ndarray
     family: str
     period: float | None = None
+    regularization: RegularizedExpansion | None = None
 
     def design(self, coordinates):
         q = np.asarray(coordinates, dtype=float)
@@ -79,19 +84,36 @@ def fit_analytic_surface(coordinates, values, *, degree, family='chebyshev'):
         terms = tuple((k,) for k in range(2*degree+1));period = float(upper[0]-lower[0])
     elif family == 'chebyshev':
         terms = tuple(t for t in itertools.product(range(degree+1), repeat=q.shape[1]) if sum(t) <= degree);period = None
-    else:raise ValueError('declare a supported analytic family: chebyshev or fourier')
+    elif family == 'even_chebyshev':
+        if q.shape[1] != 1 or degree % 2:
+            raise ValueError('even Chebyshev fits require one coordinate and an even degree')
+        if not np.isclose(lower[0], -upper[0], rtol=0, atol=1e-12*max(1., abs(upper[0]))):
+            raise ValueError('even Chebyshev fits require a domain symmetric about zero')
+        terms = tuple((k,) for k in range(0, degree+1, 2));period = None
+    else:raise ValueError('declare a supported analytic family: chebyshev, even_chebyshev or fourier')
     model = AnalyticSurface(np.zeros(len(terms)), terms, (upper+lower)/2, (upper-lower)/2, family, period)
     a = model.design(q)
     if len(q) <= len(terms) or np.linalg.matrix_rank(a) != len(terms):
         raise ValueError('insufficient independent samples for the declared analytic function')
-    c = np.linalg.lstsq(a, y, rcond=1e-12)[0]
-    return AnalyticSurface(c, terms, model.center, model.scale, family, period)
+    orders = np.asarray(terms)
+    waves = (orders + 1) // 2 if family == 'fourier' else orders
+    fit = fit_regularized_expansion(a, y, squared_wave_numbers(waves))
+    return AnalyticSurface(fit.coefficients, terms, model.center, model.scale, family, period, fit)
 
 
 def run_analytic_surface_request(request_path):
     """KeyMaker owner: qualify a fit and emit all intermediate nodes from it."""
     request_path = Path(request_path).resolve();raw = request_path.read_bytes();r = json.loads(raw)
     if r.get('schema') != 'matrix.dvr.analytic_surface_request.v1':raise ValueError('unsupported analytic DVR request')
+    if r.get('family') in {'even_rational_6_4', 'even_piecewise_c2'}:
+        from .even_scalar_surface import run_even_scalar_surface_request
+        return run_even_scalar_surface_request(request_path)
+    if r.get('family')=='linear_diabatic_pair':
+        from .linear_diabatic_pair import run_linear_diabatic_pair_request
+        return run_linear_diabatic_pair_request(request_path)
+    if r.get('family')=='even_spectral_pair':
+        from .even_spectral_pair import run_even_spectral_pair_request
+        return run_even_spectral_pair_request(request_path)
     if r.get('family')=='anchored_periodic_eg':
         from .anchored_periodic_eg import run_anchored_periodic_eg_request
         return run_anchored_periodic_eg_request(request_path)
@@ -147,6 +169,12 @@ def run_analytic_surface_request(request_path):
               'policy_sha256':POLICY_SHA256, 'request_sha256':hashlib.sha256(raw).hexdigest(),
               'sample_count':len(q), 'sample_budget':r['sample_budget'], 'family':family,
               'degree':degree, 'validation_max_error_cm':float(max(abs(error))),
+              'fit_regularization': {
+                  'method': REGULARIZED_EXPANSION_ID,
+                  'strength': model.regularization.strength,
+                  'selection_rms_cm': model.regularization.validation_rms,
+                  'effective_terms': model.regularization.effective_terms,
+              },
               'fit_max_error_cm':float(max(abs(residual))), 'grid_source':'analytic_function_only',
               'QM_evaluations_for_generated_grid':0, 'artifact':str(artifact),
               'artifact_sha256':hashlib.sha256(artifact.read_bytes()).hexdigest(), 'status':'fit_validated'}
@@ -165,12 +193,29 @@ def generate_analytic_values(coordinates, values, targets, *, periodic=False):
     for degree in range(1, min(10, len(q)-2)+1):
         try:model = fit_analytic_surface(q, y, degree=degree, family=family)
         except ValueError:continue
-        a = model.design(q)
         if len(q) < len(model.terms)+2:continue
-        u, _, _ = np.linalg.svd(a, full_matrices=False);leverage = np.sum(u*u, axis=1)
-        if np.any(leverage > 1-1e-8):continue
-        error = (model.evaluate(q)-y)/(1-leverage)
-        candidates.append((float(np.mean(error*error)), model))
+        candidates.append((model.regularization.validation_rms, model))
     if not candidates:raise ValueError('no supported analytic DVR fit; provide qualified sparse samples')
     model = min(candidates, key=lambda pair:pair[0])[1]
     return model.evaluate(targets)
+
+
+def read_qualified_analytic_surface(receipt_path,expected_sha256):
+    """Consume an immutable qualified scalar fit, verifying both fingerprints."""
+    path=Path(receipt_path);raw=path.read_bytes()
+    if hashlib.sha256(raw).hexdigest()!=expected_sha256:raise ValueError('analytic fit receipt fingerprint differs')
+    report=json.loads(raw)
+    if report.get('status')!='fit_validated' or report.get('policy_id') not in {POLICY_ID, 'dvr-sparse-analytic-fit.v2'}:
+        raise ValueError('qualified sparse analytic scalar fit required')
+    artifact=Path(report['artifact'])
+    if hashlib.sha256(artifact.read_bytes()).hexdigest()!=report['artifact_sha256']:
+        raise ValueError('analytic fit coefficient fingerprint differs')
+    if report['policy_id']=='dvr-sparse-analytic-fit.v2':
+        from matrix_core import resolve_keymaker_protocol
+        from .even_scalar_surface import read_even_scalar_surface
+        if report['policy_sha256'] != resolve_keymaker_protocol(report['policy_id']).sha256:
+            raise ValueError('extended scalar fit policy fingerprint differs')
+        return read_even_scalar_surface(artifact)
+    with np.load(artifact,allow_pickle=False) as d:
+        return AnalyticSurface(d['coefficients'],tuple(tuple(int(v) for v in t) for t in d['terms']),
+            d['center'],d['scale'],str(d['family']))

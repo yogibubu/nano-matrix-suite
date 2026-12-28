@@ -15,3 +15,12 @@ Il comando di validazione è:
 La validazione riguarda integrità, tipi, proprietà, rotte, dipendenze e disponibilità delle API. L'esecuzione usa i tipi di richiesta specifici del proprietario; il catalogo non introduce una firma universale né sostituisce i suoi gate numerici. I calcoli elettronici richiedono il normale piano di esecuzione autorizzato.
 
 Per cambiare una procedura congelata occorre introdurne una nuova versione, aggiornare il catalogo e le sue impronte e verificare i contratti. [Rapporto e stato della qualifica](../../docs/audit/reference/README.md).
+
+## Relaxed electronic PMM application
+
+[APOC relaxed electrostatic PMM, application version 5](apoc-relaxed-electrostatic-pmm.v5/README.md)
+extends the existing solution sampling profile with qualified relaxed native
+GDV densities, exact electrostatic integrals, vacuum/PCM/cluster comparisons
+and nested 8/16/24-state checks. Its machine-readable scientific choices are
+[recorded separately](apoc-relaxed-electrostatic-pmm.v5/protocol.json); the
+registered sampling profile remains unchanged.

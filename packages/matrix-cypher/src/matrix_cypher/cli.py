@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
+import sys
 from typing import Sequence
 
 import numpy as np
@@ -39,6 +40,25 @@ def _array_from_path(path: Path, key: str | None) -> np.ndarray:
         return np.asarray(data[selected])
     finally:
         data.close()
+
+
+def _deduplicate_mouse(args: argparse.Namespace) -> int:
+    from .mouse_ensemble import MouseDuplicateThresholds, deduplicate_mouse_endpoints
+
+    try:
+        manifest = json.loads(args.input.read_text())
+        thresholds = MouseDuplicateThresholds(**manifest.get("thresholds", {}))
+        report = deduplicate_mouse_endpoints(
+            manifest["endpoints"], thresholds=thresholds, geometry_only=args.geometry_only,
+            report_torsions=args.report_torsions,
+        )
+        report.update(schema="cypher-mouse-ensemble.v1", geometry_only=args.geometry_only,
+                      thresholds=vars(thresholds))
+        args.output.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
+    except (OSError, KeyError, TypeError, ValueError) as exc:
+        print(f"matrix-cypher deduplicate-mouse: {exc}", file=sys.stderr)
+        return 2
+    return 0
 
 
 def _cluster(args: argparse.Namespace) -> int:
@@ -207,6 +227,13 @@ def _parser() -> argparse.ArgumentParser:
         description="Scalable MATRIX trajectory analysis and ensemble reduction.",
     )
     subparsers = parser.add_subparsers(dest="command", required=True)
+
+    dedup = subparsers.add_parser("deduplicate-mouse", help="identify equivalent MOUSE endpoints before L1")
+    dedup.add_argument("input", type=Path)
+    dedup.add_argument("output", type=Path)
+    dedup.add_argument("--geometry-only", action="store_true", help="compare legacy endpoints without populations")
+    dedup.add_argument("--report-torsions", action="store_true", help="describe torsions of surviving endpoints")
+    dedup.set_defaults(handler=_deduplicate_mouse)
 
     cluster = subparsers.add_parser(
         "cluster",

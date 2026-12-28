@@ -14,6 +14,8 @@ import numpy as np
 from numba import njit
 from scipy.special import ellipeinc, ellipkinc
 
+from matrix_numerics.affine_surface import affine_surface_geometry
+
 from .contracts import (
     EPOC_EVALUATION_SCHEMA,
     EPOC_REACTION_FIELD_SCHEMA,
@@ -896,13 +898,7 @@ def _asc_surface_geometry(
     center: anp.ndarray,
     affine: anp.ndarray,
 ) -> tuple[anp.ndarray, anp.ndarray]:
-    inverse = anp.linalg.inv(affine)
-    determinant = anp.linalg.det(affine)
-    points = center[None, :] + anp.dot(unit_nodes, affine.T)
-    jacobian = determinant * anp.sqrt(
-        anp.sum(anp.dot(unit_nodes, inverse) ** 2, axis=1)
-    )
-    return points, jacobian
+    return affine_surface_geometry(unit_nodes, center, affine, anp)
 
 
 def _asc_charge_coupling(

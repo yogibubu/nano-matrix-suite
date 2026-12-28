@@ -2,7 +2,7 @@ import argparse,ctypes,json,numpy as np,sys
 from pathlib import Path
 from scipy.linalg import null_space
 from scipy.optimize import minimize
-ROOT=Path('/example/local-workspace/Documents/git/software/nano-MATRIX/benchmarks/pdvci/molecular/malonaldehyde')
+ROOT=Path('/Users/vincenzobarone/Documents/git/software/nano-MATRIX/benchmarks/pdvci/molecular/malonaldehyde')
 D=ROOT/'results'/'high_level_reference'
 J=json.loads((D/'metadata.json').read_text())
 ATOMS=[3,7,0,5,1,8,6,4,2]

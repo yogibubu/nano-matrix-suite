@@ -44,7 +44,7 @@ class SonicHessian:
         return self.raw.dense(j)+(source.shift*(j.T@j)+projected.T@(source.correction_values[:,None]*projected))/BOHR_TO_ANGSTROM**2
 
 
-def build_sonic_hessian(path, *, coordinates_angstrom=None, spectral_budget=128, oracle_hessian=None, pair_error_tolerance=None):
+def build_sonic_hessian(path, *, coordinates_angstrom=None, spectral_budget=None, oracle_hessian=None, pair_error_tolerance=None):
     """Consume an existing ORACLE operator, or request one through its API."""
     if oracle_hessian is None:
         from matrix_oracle import build_initial_hessian

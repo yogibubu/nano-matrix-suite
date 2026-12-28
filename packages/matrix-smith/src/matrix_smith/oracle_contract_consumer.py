@@ -766,6 +766,7 @@ def _primitive_from_candidate(candidate: PrimitiveCandidate) -> GICPrimitive:
         provenance=candidate.provenance,
         semantic_id=candidate.owner_id,
         semantic_type=candidate.domain_id,
+        domain_id=candidate.domain_id,
     )
 
 

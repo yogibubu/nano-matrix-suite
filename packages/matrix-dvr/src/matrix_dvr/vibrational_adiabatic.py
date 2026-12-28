@@ -10,7 +10,6 @@ from dataclasses import dataclass
 import numpy as np
 
 from matrix_chem import BOHR_TO_ANGSTROM
-from matrix_qm import HESSIAN_EIGENVALUE_TO_CM
 
 
 @dataclass(frozen=True)
@@ -41,6 +40,7 @@ def transverse_zero_point_energy_grid(coordinates_angstrom,masses_amu,
     Leading grid dimensions must match exactly. No eigenvalue clipping,
     coordinate interpolation, or electronic evaluation is performed.
     """
+    from matrix_qm import HESSIAN_EIGENVALUE_TO_CM
     xyz=np.asarray(coordinates_angstrom,float);m=np.asarray(masses_amu,float)
     tangent=np.asarray(transverse_cartesian_tangents_angstrom,float)
     H=np.asarray(transverse_hessian_hartree,float)
@@ -115,6 +115,7 @@ def transverse_zero_point_energy(
     harmonic ZPE at the supplied geometry; it does not optimize a transverse
     gradient or introduce an implicit adiabatic-relaxation energy.
     """
+    from matrix_qm import HESSIAN_EIGENVALUE_TO_CM
     xyz = np.asarray(coordinates_angstrom, dtype=float)
     masses = np.asarray(masses_amu, dtype=float)
     tangents = np.asarray(transverse_cartesian_tangents_angstrom, dtype=float)
@@ -150,3 +151,13 @@ def transverse_zero_point_energy(
         raise ValueError("transverse vibrational instability on the supplied LAM path")
     frequencies = np.sqrt(eigenvalues) * HESSIAN_EIGENVALUE_TO_CM * BOHR_TO_ANGSTROM
     return TransverseZeroPointEnergy(frequencies, float(frequencies.sum() / 2), metric)
+
+
+def __getattr__(name):
+    if name in {'HESSIAN_EIGENVALUE_TO_CM'}:
+        from importlib import import_module
+        owner = import_module('matrix_qm')
+        value = getattr(owner, {'HESSIAN_EIGENVALUE_TO_CM': 'HESSIAN_EIGENVALUE_TO_CM'}[name])
+        globals()[name] = value
+        return value
+    raise AttributeError(name)

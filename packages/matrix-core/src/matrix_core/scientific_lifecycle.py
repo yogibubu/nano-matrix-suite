@@ -2,8 +2,8 @@
 from __future__ import annotations
 
 import argparse
-import json
 from importlib import import_module
+import json
 from pathlib import Path
 
 from ._scientific_records import fields, read_json
@@ -30,12 +30,10 @@ def main(argv=None):
         if args.action == 'runtime':
             result = capture_runtime_snapshot(**data)
         elif args.action in {'remote-runtime', 'remote-handle', 'recover'}:
-            recovery = import_module("matrix_gui.keymaker_scientific_recovery")
-            operations = {
-                'remote-runtime': recovery.probe_remote_runtime,
-                'remote-handle': recovery.capture_remote_resume_handle,
-                'recover': recovery.recover_remote_job,
-            }
+            owner = import_module('matrix_gui.keymaker_scientific_recovery')
+            operations = {'remote-runtime': owner.probe_remote_runtime,
+                          'remote-handle': owner.capture_remote_resume_handle,
+                          'recover': owner.recover_remote_job}
             result = operations[args.action](**data)
         else:
             if args.workspace is None:

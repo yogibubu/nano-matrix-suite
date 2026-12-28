@@ -15,19 +15,6 @@ from .commands import UNHANDLED, command_dispatchers
 from .parser import build_parser
 
 
-def _normalize_lock_legacy_aliases(command_args: list[str]) -> list[str]:
-    """Accept retired LOCK spellings without advertising them in public help."""
-    if not command_args or command_args[0] != "lock":
-        return command_args
-    aliases = {
-        "sonic-scan": "esalc-scan",
-        "wmsrot-input": "rotor-input",
-        "wmsrot-run": "rotor-spectrum",
-        "--sonic-coordinate": "--esalc-coordinate",
-    }
-    return [aliases.get(token, token) for token in command_args]
-
-
 def main(
     argv: list[str] | None = None,
     *,
@@ -35,7 +22,6 @@ def main(
     prog: str = "matrix",
 ) -> int:
     command_args = list(sys.argv[1:] if argv is None else argv)
-    command_args = _normalize_lock_legacy_aliases(command_args)
     if command_args and command_args[0] == "oracle":
         from matrix_oracle.cli import matrix_main as oracle_matrix_main
 

@@ -1,7 +1,7 @@
 # Semiexperimental Geometry Library
 
 This directory contains semiexperimental accurate equilibrium geometries copied
-from `/example/local-workspace/Desktop/SE`.
+from `/Users/vincenzobarone/Desktop/SE`.
 
 - `xyz/`: original XYZ files, preserving the source filenames.
 - `manifest.csv`: stable index with slug, molecule name, atom count, level, and

@@ -35,15 +35,30 @@ def test_compiled_parallel_unranking_preserves_exact_selection(n,quanta,cls):
     with pytest.raises(MemoryError):harmonic_vibronic_occupations(n,100,cls or 1,maximum_states=1)
 
 
+def _same_serialized_lines(left, right):
+    assert len(left) == len(right)
+    for a, b in zip(left, right, strict=True):
+        assert a.keys() == b.keys()
+        for key in a:
+            if isinstance(a[key], float) and key not in {'population', 'wavenumber_cm'}:
+                # Unit-scale model amplitudes: allow arithmetic roundoff,
+                # including cancellation in the signed component strengths.
+                np.testing.assert_allclose(a[key], b[key],
+                    atol=32*np.finfo(float).eps, rtol=32*np.finfo(float).eps)
+            else:
+                assert a[key] == b[key]
+
+
 def test_ti_worker_invariance_and_budget_prefix():
     m=two_mode_model()
     kw=dict(temperature_K=300,maximum_initial_quanta=5,maximum_final_quanta=12,maximum_transitions=1200)
     one=harmonic_vibronic_ti(m,workers=1,**kw);four=harmonic_vibronic_ti(m,workers=4,**kw)
-    assert one['lines']==four['lines']
-    assert one['diagnostics']['computed_strength_au2']==four['diagnostics']['computed_strength_au2']
+    _same_serialized_lines(one['lines'],four['lines'])
+    np.testing.assert_array_max_ulp(one['diagnostics']['computed_strength_au2'],
+        four['diagnostics']['computed_strength_au2'],maxulp=32)
     assert four['diagnostics']['workers']>1
     short=harmonic_vibronic_ti(m,workers=4,**{**kw,'maximum_transitions':10})
-    assert short['lines']==one['lines'][:10]
+    _same_serialized_lines(short['lines'],one['lines'][:10])
     assert short['diagnostics']['transition_budget_exhausted']
     with pytest.raises(MemoryError):harmonic_vibronic_ti(m,maximum_integrals=1)
     for workers in (-1,True,1.5):

@@ -4,20 +4,21 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "matrix-cypher"
-version = "0.1.0rc9"
+version = "0.1.0rc10"
 description = "MATRIX scalable trajectory analysis and ensemble reduction"
 requires-python = ">=3.11"
 dependencies = [
-  "matrix-chem==0.1.0rc9",
-  "matrix-gf==0.1.0rc9",
-  "matrix-qm==0.1.0rc9",
+  "matrix-chem==0.1.0rc10",
+  "matrix-gf==0.1.0rc10",
+  "matrix-qm==0.1.0rc10",
   "numpy>=1.24",
   "scipy>=1.10",
 ]
 
 [project.optional-dependencies]
-gaussian = ["matrix-gaussian==0.1.0rc9"]
-zaff = ["matrix-zaff==0.1.0rc9"]
+solution = ["matrix-trinity==0.1.0rc10"]
+gaussian = ["matrix-gaussian==0.1.0rc10"]
+zaff = ["matrix-zaff==0.1.0rc10"]
 
 [project.scripts]
 matrix-cypher = "matrix_cypher.cli:main"

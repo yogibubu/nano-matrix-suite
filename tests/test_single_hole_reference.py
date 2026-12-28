@@ -51,6 +51,41 @@ def test_linear_pi_transport_preserves_pair_metric_and_rigid_geometry():
         linear_pi_pair(mol,orbital,target)
 
 
+def test_linear_sigma_transport_retains_one_axial_component():
+    from pyscf import gto
+    from scipy.spatial.transform import Rotation
+    from matrix_pyscf.single_hole_reference import transport_linear_orbital
+    mol=gto.M(atom='O 0 0 0; H 0 0 1',basis='sto-3g',spin=1,verbose=0)
+    orbital=np.zeros(mol.nao_nr());orbital[mol.ao_labels().index('0 O 2pz   ')]=1
+    orbital/=np.sqrt(orbital@mol.intor_symmetric('int1e_ovlp')@orbital)
+    rotation=Rotation.from_rotvec([.3,-.2,.4])
+    shift=np.array([1.,2.,3.])
+    target=rotation.apply(mol.atom_coords())+shift
+    fragment,columns=transport_linear_orbital(mol,orbital,target,axial_angles=(0.,np.pi/2))
+    np.testing.assert_allclose(columns.T@fragment.intor_symmetric('int1e_ovlp')@columns,
+                               np.ones((2,2)),atol=1.e-12)
+    points=np.array([[.4,.3,.2],[-.2,.7,1.3],[.5,-.4,-.8]])
+    source_values=mol.eval_gto('GTOval_sph',points)@orbital
+    target_values=fragment.eval_gto('GTOval_sph',rotation.apply(points)+shift)@columns
+    np.testing.assert_allclose(target_values,np.repeat(source_values[:,None],2,axis=1),atol=1.e-12)
+
+
+def test_reloaded_checkpoint_uses_current_job_stream(monkeypatch):
+    import io
+    import sys
+    from types import SimpleNamespace
+    from pyscf import lib
+    from matrix_pyscf.reference_replay import _load_checkpoint_molecule
+    closed = io.StringIO(); closed.close()
+    molecule = SimpleNamespace(stdout=closed)
+    monkeypatch.setattr(lib.chkfile, 'load_mol', lambda path: molecule)
+    with io.StringIO() as current:
+        monkeypatch.setattr(sys, 'stdout', current)
+        loaded = _load_checkpoint_molecule('saved.chk')
+        print('next geometry', file=loaded.stdout)
+        assert current.getvalue() == 'next geometry\n'
+
+
 @pytest.mark.parametrize('with_symmetry',[False,True])
 def test_canonical_response_map_preserves_native_energies_without_reoptimization(with_symmetry):
     from pyscf import gto,scf,mcpdft,fci,lib,symm

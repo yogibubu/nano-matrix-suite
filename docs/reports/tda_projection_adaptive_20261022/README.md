@@ -1,7 +1,7 @@
 # Full-reference projection, adaptive windows and subspace continuity
 
 Final calculations ran on Oracle in the isolated directory
-`/example/compute-workspace/MATRIX-runs/tda-projection-adaptive-20261022-v4`.
+`/home/enzo/MATRIX-runs/tda-projection-adaptive-20261022-v4`.
 The PBE0/AVTZ references and all energy parameters remain fixed: response
 exchange 0.225, beta 0.5, original Ohno J/K radial interactions. No fit,
 external dependency, imported nuclear derivative or geometry calculation was

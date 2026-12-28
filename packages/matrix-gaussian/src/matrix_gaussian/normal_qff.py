@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from functools import cached_property
+from collections import Counter
+from math import factorial,prod
 from pathlib import Path
 import re
 from typing import Mapping
@@ -27,6 +30,42 @@ class GaussianReducedNormalQFF:
     cubic_cm: dict[tuple[int, int, int], float]
     quartic_cm: dict[tuple[int, int, int, int], float]
     source: str
+
+    @cached_property
+    def _polynomial_tables(self):
+        import numpy as np
+        tables=[]
+        for degree,terms in ((3,self.cubic_cm),(4,self.quartic_cm)):
+            ids=np.array(list(terms),dtype=int).reshape(-1,degree)
+            coefficients=np.array([float(value)/prod(factorial(n) for n in Counter(key).values())
+                for key,value in terms.items()])
+            tables.append((ids,coefficients))
+        return tuple(tables)
+
+    def value_gradient_hessian(self,normal_displacement):
+        """Evaluate the frozen printed QFF in dimensionless normal coordinates.
+
+        Returns cm-1 and its exact first/second normal-coordinate derivatives.
+        Omitted printed coefficients are the declared polynomial closure, not
+        newly acquired observations. This adapter launches no electronic work.
+        """
+        import numpy as np
+        q=np.asarray(normal_displacement,float);w=np.asarray(self.harmonic_frequencies_cm,float)
+        if q.shape!=w.shape or not np.all(np.isfinite(q)):
+            raise ValueError('Finite dimensionless normal-coordinate displacement required')
+        energy=.5*float(w@(q*q));gradient=w*q;hessian=np.diag(w)
+        for ids,coefficients in self._polynomial_tables:
+            if not len(ids):continue
+            values=q[ids];degree=ids.shape[1]
+            energy+=float(coefficients@np.prod(values,axis=1))
+            for i in range(degree):
+                keep=[k for k in range(degree) if k!=i]
+                np.add.at(gradient,ids[:,i],coefficients*np.prod(values[:,keep],axis=1))
+                for j in range(degree):
+                    if i==j:continue
+                    keep=[k for k in range(degree) if k not in (i,j)]
+                    np.add.at(hessian,(ids[:,i],ids[:,j]),coefficients*np.prod(values[:,keep],axis=1))
+        return energy,gradient,hessian
 
 
 CM_PER_HARTREE = 219474.6313705

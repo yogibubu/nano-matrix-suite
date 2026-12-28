@@ -13,7 +13,6 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_OUTPUT = ROOT / "docs/releases/lock-0.1.0rc8-manifest.json"
-PUBLICATION_OUTPUT = ROOT / "docs/releases/lock-publication-source-manifest.json"
 
 FROZEN_ARTIFACTS = (
     ".github/workflows/lock.yml",
@@ -79,7 +78,7 @@ def _identity(relative: str) -> dict[str, Any]:
     }
 
 
-def build_manifest(*, publication: bool = False) -> dict[str, Any]:
+def build_manifest() -> dict[str, Any]:
     belgi = _read_json(
         ROOT / "docs/reports/lock_belgi_2mf_unregularized_convergence_20261016.json.gz"
     )
@@ -112,13 +111,7 @@ def build_manifest(*, publication: bool = False) -> dict[str, Any]:
         "scientific_suite_v4": bool(suite4["passed"]),
     }
 
-    paths = _frozen_paths()
-    if publication:
-        paths = tuple(sorted((*paths,
-            "examples/lock/molecular_tensor_validation/tensor_inputs.json",
-            "tools/validation/validate_lock_fad_multidimensional.py",
-        )))
-    artifacts = [_identity(relative) for relative in paths]
+    artifacts = [_identity(relative) for relative in _frozen_paths()]
     tree_digest = hashlib.sha256(
         "".join(f"{item['path']}\0{item['sha256']}\n" for item in artifacts).encode()
     ).hexdigest()
@@ -162,19 +155,12 @@ def build_manifest(*, publication: bool = False) -> dict[str, Any]:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--out", type=Path)
-    parser.add_argument("--publication", action="store_true", help="Record publication sources and archived numerical evidence")
+    parser.add_argument("--out", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
 
-    expected = build_manifest(publication=args.publication)
-    if args.publication:
-        expected["schema"] = "matrix.lock.publication-source-manifest.v1"
-        expected["archived_qualification_manifest"] = DEFAULT_OUTPUT.relative_to(ROOT).as_posix()
-        del expected["source_branch"]
-        del expected["release_date"]
-    default_output = PUBLICATION_OUTPUT if args.publication else DEFAULT_OUTPUT
-    output = ROOT / (args.out or default_output)
+    expected = build_manifest()
+    output = args.out if args.out.is_absolute() else ROOT / args.out
     if args.check:
         actual = _read_json(output)
         if actual != expected:

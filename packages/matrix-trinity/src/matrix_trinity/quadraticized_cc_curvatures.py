@@ -9,14 +9,14 @@ from __future__ import annotations
 import hashlib
 import json
 import numpy as np
-from .curvilinear_cc_curvatures import acquire_curvilinear_cc_curvatures
+from .curvilinear_cc_curvatures import _project_energy_curvatures, acquire_curvilinear_cc_curvatures
 from .spectroscopic_sampling import strict_inverse
 
 PROTOCOL_ID = "trinity-curvilinear-cc-curvatures.v2"
 
 
 def acquire_quadraticized_cc_curvatures(
-    *, coordinate_map, geometry_at_q, verify_cc_outer=True, **acquisition
+    *, coordinate_map, geometry_at_q, verify_cc_outer=True, project_cartesian=None, **acquisition
 ):
     """Use the optimized step in u and return g_q and H_qq at the same origin.
 
@@ -27,6 +27,12 @@ def acquire_quadraticized_cc_curvatures(
 
     protocol = load_keymaker_protocol_library().resolve(PROTOCOL_ID)
     n = len(acquisition["frequencies_cm"])
+    selected = acquisition.get("mode_indices")
+    complete = selected is None or len(selected) == n
+    if project_cartesian is None:
+        project_cartesian = complete
+    if project_cartesian and not complete:
+        raise ValueError("Cartesian curvature projection requires the complete modal gradient")
     if coordinate_map.size != n:
         raise ValueError("Quadraticization and frozen normal frame have different dimensions")
     origin = np.zeros(n)
@@ -42,7 +48,9 @@ def acquire_quadraticized_cc_curvatures(
         geometries[tuple(u)] = xyz
         return xyz
 
-    evidence = acquire_curvilinear_cc_curvatures(geometry_at_q=realize, **acquisition)
+    evidence = acquire_curvilinear_cc_curvatures(
+        geometry_at_q=realize, project_cartesian=False, **acquisition
+    )
     cc = acquisition["coupled_cluster_energy_hartree"]
     base_energy = next(
         (
@@ -114,6 +122,12 @@ def acquire_quadraticized_cc_curvatures(
             row["curvature_hartree_per_q2"] = float(high_h - high_connection)
             row["slope_hartree_per_q"] = float(high_g)
             row["connection_hartree_per_q2"] = float(high_connection)
+    if project_cartesian:
+        _project_energy_curvatures(
+            evidence["rows"], np.asarray(acquisition["masses_amu"], float),
+            np.asarray(acquisition["cartesian_tangents_bohr"], float),
+            geometry_at_q, include_fast=True,
+        )
     for row in evidence["rows"]:
         row["inner_step_u"] = row.pop("inner_step_q")
         row["outer_step_u"] = row.pop("outer_step_q")

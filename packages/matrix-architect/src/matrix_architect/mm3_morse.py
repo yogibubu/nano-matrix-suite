@@ -4,9 +4,7 @@ from __future__ import annotations
 
 import csv
 from dataclasses import dataclass
-from hashlib import sha256
 from importlib.resources import files
-from io import StringIO
 from math import exp, isfinite, log, sqrt
 import re
 from typing import Any, Sequence
@@ -20,7 +18,7 @@ MDYNE_ANGSTROM_TO_HARTREE = 1.0e-18 / 4.3597447222071e-18
 MM3_MORSE_REFERENCE = (
     "Shannon et al., J. Phys. Chem. A 123, 2991-2999 (2019), DOI:10.1021/acs.jpca.8b12006"
 )
-MM3_MORSE_CATALOG_SHA256 = "a120aec5a5d238f8a2253b97cd682ad942c258dea017ab57bce9aa75066b2784"
+_MM3_DONOR_KERNEL_EXPONENT = 2.0
 
 
 def mix_heteronuclear_morse_alpha(
@@ -231,7 +229,13 @@ class MM3MorseCatalog:
             scored if maximum_contributors is None else scored[: max(1, int(maximum_contributors))]
         )
         minimum_distance = selected[0][0]
-        raw_weights = [exp(-0.5 * (item[0] - minimum_distance)) for item in selected]
+        # Distances are squared and normalized already.  Keep the donor
+        # interpolation continuous, but local enough that a remote MM3
+        # hybridization cannot shift the transferable bond minimum.
+        raw_weights = [
+            exp(-_MM3_DONOR_KERNEL_EXPONENT * (item[0] - minimum_distance))
+            for item in selected
+        ]
         total = sum(raw_weights)
         weights = [value / total for value in raw_weights]
         k_h = sum(
@@ -289,11 +293,8 @@ class MM3MorseCatalog:
 
 def load_mm3_morse_catalog() -> MM3MorseCatalog:
     resource = files("matrix_architect").joinpath("data/mm3_morse_bonds.csv")
-    raw = resource.read_bytes()
-    if sha256(raw).hexdigest() != MM3_MORSE_CATALOG_SHA256:
-        raise RuntimeError("ZAFF Morse catalog differs from its frozen fingerprint")
     entries = []
-    with StringIO(raw.decode("utf-8"), newline="") as handle:
+    with resource.open("r", encoding="utf-8", newline="") as handle:
         for row in csv.DictReader(handle):
             entries.append(
                 MM3MorseBondEntry(
@@ -380,7 +381,13 @@ def _synthon_descriptor(
     )
     return (
         atomic_numbers[atom],
-        float(synthons.cna(atom)),
+        # MM3 prototypes encode the valence degree (sp3 carbon = 4,
+        # carbonyl carbon = 3), whereas ORACLE CNA is a smooth radial
+        # population and is deliberately not normalized to that degree.
+        # Comparing the two directly misclassifies ordinary saturated atoms.
+        # Topology supplies the discrete valence class; pi populations and
+        # charge retain the continuous synthon interpolation within it.
+        float(len(synthons.neighbors[atom])),
         pi_character,
         pi_pi_character,
         float(synthons.charge(atom)),

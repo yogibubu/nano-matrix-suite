@@ -1,0 +1,1393 @@
+{
+  "active_zoom_level": "",
+  "anharmonic_model": null,
+  "atoms": [
+    "O",
+    "H",
+    "H"
+  ],
+  "coordinate_contract": {
+    "model": "TRANSFERABLE_DIAGONAL_VALENCE_PLUS_NONBONDED",
+    "owner": "ORACLE",
+    "topology_bonds": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ]
+    ]
+  },
+  "energy_reference_hartree": -0.245184833459346,
+  "force_field_expansion": "Zoomable Asymptotically-Correct Force Field",
+  "force_field_family": "ZAFF",
+  "geminal_xh_couplings": [],
+  "gradient_reference_hartree_per_bohr": [
+    0.03701815144934817,
+    0.0,
+    0.0,
+    -0.018509075724674084,
+    -0.08304909594764426,
+    0.0,
+    -0.018509075724674084,
+    0.08304909594764426,
+    0.0
+  ],
+  "hessian_hartree_per_bohr2": [
+    [
+      0.6806414754192749,
+      0.0,
+      0.0,
+      -0.34032073770963744,
+      -0.38475294828385675,
+      0.0,
+      -0.34032073770963744,
+      0.38475294828385675,
+      0.0
+    ],
+    [
+      0.0,
+      1.175239154086893,
+      0.0,
+      -0.4689021061264632,
+      -0.5876195770434465,
+      0.0,
+      0.4689021061264632,
+      -0.5876195770434465,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      -0.035951769501089026,
+      0.0,
+      0.0,
+      0.017975884750544513,
+      0.0,
+      0.0,
+      0.017975884750544513
+    ],
+    [
+      -0.34032073770963744,
+      -0.4689021061264632,
+      0.0,
+      0.32046622472224806,
+      0.42682752720515993,
+      0.0,
+      0.01985451298738939,
+      0.04207457892130324,
+      0.0
+    ],
+    [
+      -0.38475294828385675,
+      -0.5876195770434465,
+      0.0,
+      0.42682752720515993,
+      0.6710341738093697,
+      0.0,
+      -0.04207457892130324,
+      -0.0834145967659232,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.017975884750544513,
+      0.0,
+      0.0,
+      -0.040213487419023475,
+      0.0,
+      0.0,
+      0.022237602668478948
+    ],
+    [
+      -0.34032073770963744,
+      0.4689021061264632,
+      0.0,
+      0.01985451298738939,
+      -0.04207457892130324,
+      0.0,
+      0.32046622472224806,
+      -0.42682752720515993,
+      0.0
+    ],
+    [
+      0.38475294828385675,
+      -0.5876195770434465,
+      0.0,
+      0.04207457892130324,
+      -0.0834145967659232,
+      0.0,
+      -0.42682752720515993,
+      0.6710341738093697,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.017975884750544513,
+      0.0,
+      0.0,
+      0.022237602668478948,
+      0.0,
+      0.0,
+      -0.040213487419023475
+    ]
+  ],
+  "metadata": {
+    "charge": 0,
+    "diagonal_seed_model": {
+      "angles": [
+        {
+          "atoms": [
+            1,
+            0,
+            2
+          ],
+          "k_hartree_per_radian2": 0.08906638434972843,
+          "radial_factors": [
+            {
+              "covalent_radius_sum_angstrom": 0.8728646305529508,
+              "reference_distance_angstrom": 0.8899999999999998
+            },
+            {
+              "covalent_radius_sum_angstrom": 0.8728646305529508,
+              "reference_distance_angstrom": 0.8899999999999998
+            }
+          ],
+          "source": "AMBER General Force Field for organic molecules (Version 2.2.30, Oct 2025); force constant from continuous donor interpolation; theta0 from ORACLE synthon reference angle",
+          "synthon_contributors": [
+            {
+              "types": [
+                "ho",
+                "oh",
+                "ho"
+              ],
+              "weight": 1.0
+            }
+          ],
+          "theta0_radian": 2.006995481072704,
+          "types": [
+            "ho",
+            "oh",
+            "ho"
+          ],
+          "uncertainty_class": "CLASS_SPECIFIC_INTERPOLATION"
+        }
+      ],
+      "architecture_contract": {
+        "collective_pair_policy": "CONTINUOUS_ERF_PATH_WEIGHTS_FOR_EXPPE_SEPARATE_FROM_COVALENT; ELECTROSTATICS_ALL_PAIRS",
+        "energy_partition": "TOPOLOGY_INDEPENDENT_COLLECTIVE_FIELD_PLUS_LOCAL_SYMMETRY_AWARE_COVALENT_CORRECTIONS",
+        "large_system": {
+          "dense_hessian": "REFERENCE_VALIDATION_ONLY",
+          "long_range_electrostatics": "LAPLACE_FMM",
+          "short_range": "PAIR_LIST"
+        },
+        "local_terms": "STRETCH_BEND_TORSION_AND_SELECTED_COUPLINGS_WITH_PHYSICAL_LIMITS",
+        "selection_metric": {
+          "accuracy": "CARTESIAN_HESSIAN_AND_MODE_SUBSPACE_ERROR",
+          "form": "CONSTRAINED_PARETO_VECTOR_NOT_ARBITRARY_SCALAR_SUM",
+          "locality": "LOCAL_COORDINATE_AND_COUPLING_SUPPORT",
+          "sparsity": "ACTIVE_PARAMETER_AND_COUPLING_COUNT",
+          "symmetry": "LOCAL_SONIC_COMPRESSION_AT_EQUAL_CARTESIAN_ERROR"
+        },
+        "special_coordinates": {
+          "generic": "SERIALIZABLE_SPECIAL_BASIS_IMPLEMENTED",
+          "rings": "SMITH_CHARM_IMPLEMENTED",
+          "transition_metals": "SMITH_INTERACTION_CENTER_AND_NO_CEILING_LOCAL_SALC_IMPLEMENTED"
+        }
+      },
+      "atom_type_mixtures": [
+        [
+          {
+            "descriptor_distance": 2.4097431309707513,
+            "type": "o",
+            "weight": 0.4263980725603179
+          },
+          {
+            "descriptor_distance": 3.0059289914332448,
+            "type": "oh",
+            "weight": 0.3164864480019582
+          },
+          {
+            "descriptor_distance": 3.4214391955148775,
+            "type": "os",
+            "weight": 0.257115479437724
+          }
+        ],
+        [
+          {
+            "descriptor_distance": 1.3729108192868829,
+            "type": "hc",
+            "weight": 0.10961649586193666
+          },
+          {
+            "descriptor_distance": 1.0937271458174944,
+            "type": "h1",
+            "weight": 0.12603752872307128
+          },
+          {
+            "descriptor_distance": 1.3729108192868829,
+            "type": "ha",
+            "weight": 0.10961649586193666
+          },
+          {
+            "descriptor_distance": 0.501074084593005,
+            "type": "hn",
+            "weight": 0.16950903686288668
+          },
+          {
+            "descriptor_distance": 0.3100536764297397,
+            "type": "ho",
+            "weight": 0.18649724079438348
+          },
+          {
+            "descriptor_distance": 0.657808778470556,
+            "type": "hp",
+            "weight": 0.15673224338969582
+          },
+          {
+            "descriptor_distance": 0.8553597988787194,
+            "type": "hs",
+            "weight": 0.14199095850608937
+          }
+        ],
+        [
+          {
+            "descriptor_distance": 1.3729108192868829,
+            "type": "hc",
+            "weight": 0.10961649586193666
+          },
+          {
+            "descriptor_distance": 1.0937271458174944,
+            "type": "h1",
+            "weight": 0.12603752872307128
+          },
+          {
+            "descriptor_distance": 1.3729108192868829,
+            "type": "ha",
+            "weight": 0.10961649586193666
+          },
+          {
+            "descriptor_distance": 0.501074084593005,
+            "type": "hn",
+            "weight": 0.16950903686288668
+          },
+          {
+            "descriptor_distance": 0.3100536764297397,
+            "type": "ho",
+            "weight": 0.18649724079438348
+          },
+          {
+            "descriptor_distance": 0.657808778470556,
+            "type": "hp",
+            "weight": 0.15673224338969582
+          },
+          {
+            "descriptor_distance": 0.8553597988787194,
+            "type": "hs",
+            "weight": 0.14199095850608937
+          }
+        ]
+      ],
+      "atom_types": [
+        "oh",
+        "ho",
+        "ho"
+      ],
+      "atoms": [
+        "O",
+        "H",
+        "H"
+      ],
+      "bond_order_source": "ORACLE Pauling estimate",
+      "bonds": [
+        {
+          "alpha_per_angstrom": 2.0099155436497798,
+          "asymptotic_depth_hartree": 0.2093580672226622,
+          "atoms": [
+            0,
+            1
+          ],
+          "d_e_hartree": 0.2093580672226622,
+          "depth_hartree": 0.2093580672226622,
+          "derivative_preservation": "MORSE_K2",
+          "exponent": 1.9367415229653524,
+          "functional_form": "INVERSE_POWER_STRETCH",
+          "initial_curvature_hartree_per_angstrom2": 1.6915128975485008,
+          "library_prior_form": "MORSE",
+          "r0_angstrom": 0.9635934848528254,
+          "source": "Shannon et al., J. Phys. Chem. A 123, 2991-2999 (2019), DOI:10.1021/acs.jpca.8b12006",
+          "synthon_contributors": [
+            {
+              "descriptor_distance": 6.781326883532758,
+              "labels": [
+                "O OSP2 furan",
+                "H H-O enol/phenol"
+              ],
+              "types": [
+                41,
+                73
+              ],
+              "weight": 0.1530447974535547
+            },
+            {
+              "descriptor_distance": 6.88230014235278,
+              "labels": [
+                "O C-O-H, C-O-C, O-O",
+                "H = -OH alcohol"
+              ],
+              "types": [
+                6,
+                21
+              ],
+              "weight": 0.14550988798187267
+            },
+            {
+              "descriptor_distance": 6.88517514235278,
+              "labels": [
+                "H =-OH alcohol",
+                "O O-P=O phosphate"
+              ],
+              "types": [
+                21,
+                159
+              ],
+              "weight": 0.1453008677871571
+            },
+            {
+              "descriptor_distance": 6.96917514235278,
+              "labels": [
+                "O C-O-H, C-O-C, O-O",
+                "H COOH carboxyl"
+              ],
+              "types": [
+                6,
+                24
+              ],
+              "weight": 0.13932461121206288
+            },
+            {
+              "descriptor_distance": 6.96917514235278,
+              "labels": [
+                "O C-O-H, C-O-C, O-O",
+                "H H-O enol/phenol"
+              ],
+              "types": [
+                6,
+                73
+              ],
+              "weight": 0.13932461121206288
+            },
+            {
+              "descriptor_distance": 6.97747514235278,
+              "labels": [
+                "H =-OH alcohol",
+                "O > N-OH hydroxyamine"
+              ],
+              "types": [
+                21,
+                145
+              ],
+              "weight": 0.13874761217664489
+            },
+            {
+              "descriptor_distance": 6.97747514235278,
+              "labels": [
+                "H COOH carboxyl",
+                "O O-H, O-C (carboxyl)"
+              ],
+              "types": [
+                24,
+                75
+              ],
+              "weight": 0.13874761217664489
+            }
+          ],
+          "uncertainty_class": "CLASS_SPECIFIC_INTERPOLATION",
+          "zaff_radial_variable": "rho=(r0/r)^p"
+        },
+        {
+          "alpha_per_angstrom": 2.0099155436497798,
+          "asymptotic_depth_hartree": 0.2093580672226622,
+          "atoms": [
+            0,
+            2
+          ],
+          "d_e_hartree": 0.2093580672226622,
+          "depth_hartree": 0.2093580672226622,
+          "derivative_preservation": "MORSE_K2",
+          "exponent": 1.9367415229653524,
+          "functional_form": "INVERSE_POWER_STRETCH",
+          "initial_curvature_hartree_per_angstrom2": 1.6915128975485008,
+          "library_prior_form": "MORSE",
+          "r0_angstrom": 0.9635934848528254,
+          "source": "Shannon et al., J. Phys. Chem. A 123, 2991-2999 (2019), DOI:10.1021/acs.jpca.8b12006",
+          "synthon_contributors": [
+            {
+              "descriptor_distance": 6.781326883532758,
+              "labels": [
+                "O OSP2 furan",
+                "H H-O enol/phenol"
+              ],
+              "types": [
+                41,
+                73
+              ],
+              "weight": 0.1530447974535547
+            },
+            {
+              "descriptor_distance": 6.88230014235278,
+              "labels": [
+                "O C-O-H, C-O-C, O-O",
+                "H = -OH alcohol"
+              ],
+              "types": [
+                6,
+                21
+              ],
+              "weight": 0.14550988798187267
+            },
+            {
+              "descriptor_distance": 6.88517514235278,
+              "labels": [
+                "H =-OH alcohol",
+                "O O-P=O phosphate"
+              ],
+              "types": [
+                21,
+                159
+              ],
+              "weight": 0.1453008677871571
+            },
+            {
+              "descriptor_distance": 6.96917514235278,
+              "labels": [
+                "O C-O-H, C-O-C, O-O",
+                "H COOH carboxyl"
+              ],
+              "types": [
+                6,
+                24
+              ],
+              "weight": 0.13932461121206288
+            },
+            {
+              "descriptor_distance": 6.96917514235278,
+              "labels": [
+                "O C-O-H, C-O-C, O-O",
+                "H H-O enol/phenol"
+              ],
+              "types": [
+                6,
+                73
+              ],
+              "weight": 0.13932461121206288
+            },
+            {
+              "descriptor_distance": 6.97747514235278,
+              "labels": [
+                "H =-OH alcohol",
+                "O > N-OH hydroxyamine"
+              ],
+              "types": [
+                21,
+                145
+              ],
+              "weight": 0.13874761217664489
+            },
+            {
+              "descriptor_distance": 6.97747514235278,
+              "labels": [
+                "H COOH carboxyl",
+                "O O-H, O-C (carboxyl)"
+              ],
+              "types": [
+                24,
+                75
+              ],
+              "weight": 0.13874761217664489
+            }
+          ],
+          "uncertainty_class": "CLASS_SPECIFIC_INTERPOLATION",
+          "zaff_radial_variable": "rho=(r0/r)^p"
+        }
+      ],
+      "charge_model": "CM5",
+      "charge_response": {
+        "channel_generator": {
+          "channel_cutoff_angstrom": 12.0,
+          "cutoff_form": "RATIONAL_TIMES_C2_QUINTIC_COMPACT_SUPPORT",
+          "flows": "ELIMINATED_VARIATIONALLY_NOT_MATERIALIZED",
+          "hardness_rule": "HALF_SUM_OF_SITE_RESPONSE_LENGTHS",
+          "pair_chunk_size": 65536,
+          "reference_bias_rule": "REFERENCE_SWITCH_TIMES_REFERENCE_POTENTIAL_DIFFERENCE",
+          "representation": "IMPLICIT_LOCAL_PAIR_SITE_SCHUR",
+          "response_lengths": [
+            0.587763570442027,
+            0.5953879085298849,
+            0.5953879085298849
+          ],
+          "rmin_half_angstrom": [
+            1.7608731668205404,
+            0.835684790572083,
+            0.835684790572083
+          ],
+          "switch_exponent": 6,
+          "switch_minimum_angstrom": 4.0,
+          "switch_scale": 1.25,
+          "taper_start_fraction": 0.75
+        },
+        "channel_policy": "LOCAL_VERLET_PAIRS_WITH_C2_COMPACT_SUPPORT",
+        "decision_record": "docs/architecture/ADR-0021-ZAFF-CONSTRAINED-CHARGE-RESPONSE.md",
+        "hardness_prior": "ORACLE_POLARIZABILITY_INVERSE_RESPONSE_LENGTH",
+        "reference_geometry_angstrom": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.5448733792306598,
+            0.7037137206320204,
+            0.0
+          ],
+          [
+            0.5448733792306598,
+            -0.7037137206320204,
+            0.0
+          ]
+        ],
+        "role": "PRIMARY_ZAFF_POLARIZABLE_RESPONSE",
+        "schema": "matrix.zaff.split_charge_response.v1",
+        "site_extension_contract": "AFFINE_LONE_PAIR_RING_INTERACTION_AND_UNITED_ATOM_SITES_SUPPORTED",
+        "sites": [
+          {
+            "atom_weights": [
+              [
+                0,
+                1.0
+              ]
+            ],
+            "gaussian_width_bohr": 1.0447627357039226,
+            "label": "ATOM_1",
+            "reference_charge": -0.834
+          },
+          {
+            "atom_weights": [
+              [
+                1,
+                1.0
+              ]
+            ],
+            "gaussian_width_bohr": 0.6047123598608198,
+            "label": "ATOM_2",
+            "reference_charge": 0.417
+          },
+          {
+            "atom_weights": [
+              [
+                2,
+                1.0
+              ]
+            ],
+            "gaussian_width_bohr": 0.6047123598608198,
+            "label": "ATOM_3",
+            "reference_charge": 0.417
+          }
+        ]
+      },
+      "charge_source": "TIP3P-FB golden workflow",
+      "domains": [
+        "complete_periodic_table_Z1_Z118"
+      ],
+      "electronic_observable_level": "QM_CM5_ORACLE_PAULING",
+      "electronic_observables": {
+        "bond_order_provenance": {
+          "completeness": "FALLBACK_COMPLETE",
+          "observable": "PAULING_ESTIMATE",
+          "owner": "ORACLE",
+          "source": "ORACLE Pauling estimate"
+        },
+        "bond_orders": [
+          {
+            "atoms": [
+              0,
+              1
+            ],
+            "value": 1.262802343293802
+          },
+          {
+            "atoms": [
+              0,
+              2
+            ],
+            "value": 1.262802343293802
+          }
+        ],
+        "charge_provenance": {
+          "completeness": "COMPLETE",
+          "observable": "CM5",
+          "owner": "APOC",
+          "source": "TIP3P-FB golden workflow"
+        },
+        "charges": [
+          -0.834,
+          0.417,
+          0.417
+        ],
+        "cross_observable_mixing_allowed": true,
+        "pairing_contract": "INDEPENDENT_COMPLETE_OBSERVABLES_WITH_PER_VECTOR_ORACLE_FALLBACK",
+        "partial_vector_mixing_forbidden": true
+      },
+      "fast_exploration": {
+        "active_terms": [
+          "INTRAMOLECULAR_FOUR_SYNTHON_TORSIONAL_FOURIER",
+          "CONTINUOUSLY_WEIGHTED_EXPPE",
+          "ALL_PAIR_GAUSSIAN_ELECTROSTATICS"
+        ],
+        "coordinate_runtime": "DIRECT_CARTESIAN_DIHEDRAL_AND_SE3_POSE_NO_PIC_SONIC_B_MATRIX",
+        "derivative_contract": "ANALYTIC_E_G_HVP",
+        "omitted_terms": [
+          "STRETCH",
+          "BEND",
+          "POLARIZATION",
+          "GENERAL_COORDINATE_TRANSFORMATIONS"
+        ],
+        "parallel_contract": "CANDIDATE_BATCH_PARALLEL_PLUS_PAIR_LIST_AND_FMM_BACKENDS",
+        "purpose": "INITIAL_CONFORMER_AND_INTERMOLECULAR_EXPLORATION",
+        "rigid_constraints": [
+          "INTRAMOLECULAR_BOND_LENGTHS",
+          "INTRAMOLECULAR_VALENCE_ANGLES",
+          "INTERMOLECULAR_FRAGMENT_INTERNAL_GEOMETRIES"
+        ],
+        "schema": "matrix.zaff.fast_rigid_torsional.v1",
+        "zoom_level": "FAST_RIGID_TORSIONAL"
+      },
+      "fragment_provenance": [],
+      "functional_profile": "ZAFF_FAST",
+      "geminal_xh_couplings": [
+        {
+          "center_atom_zero_based": 0,
+          "force_constant_hartree_per_bohr2": 0.0,
+          "hydrogens_zero_based": [
+            1,
+            2
+          ],
+          "status": "UNFITTED_ZERO"
+        }
+      ],
+      "nonbonded": {
+        "collective_pair_policy": "CONTINUOUS_ERF_PATH_WEIGHTS_FOR_EXPPE_SEPARATE_FROM_COVALENT",
+        "excluded_terms": [
+          "D3_DISPERSION",
+          "D4_DISPERSION",
+          "THREE_BODY_REPULSION"
+        ],
+        "fmm_minimum_atoms": 256,
+        "fmm_precision": 1e-10,
+        "mixing_rule": "LORENTZ_BERTHELOT_RMIN_HALF_SUM_EPSILON_GEOMETRIC",
+        "neighbor_list_minimum_atoms": 64,
+        "one_four_scale": 1.0,
+        "parameter_transfer": "ORACLE_SYNTHON_INTERPOLATION_IN_CNA_PI_CHARGE_WITH_RADIUS_POLARIZABILITY_AND_DIRECT_CHARM_RING_STATE",
+        "polarization": {
+          "charge_conservation": "EXACT_INCIDENCE_MATRIX_COLUMN_SUM_ZERO",
+          "damping": "SMOOTH_DISTANCE_SWITCHED_LOCAL_CHARGE_FLOW",
+          "forbidden_implicit_fallback": "EEQ",
+          "induced_dipole_role": "COMPARISON_ONLY_NOT_COMBINED_BY_DEFAULT",
+          "large_system_status": "LINEAR_MEMORY_PAIR_CHUNKS_PLUS_FMM_GAUSSIAN_OPERATOR",
+          "reference_charges": "TIP3P-FB golden workflow",
+          "schema": "matrix.zaff.split_charge_response.v1",
+          "site_policy": "ATOMIC_DEFAULT_WITH_AFFINE_LONE_PAIR_AND_OTHER_VIRTUAL_SITES_SUPPORTED",
+          "solver": "VARIATIONAL_IMPLICIT_LOCAL_PAIR_SITE_SCHUR_WITH_COMPACT_SUPPORT",
+          "status": "ACTIVE_LOCAL_SPLIT_CHARGE_QEQ_SQE",
+          "united_atom_option": "OPTIONAL_METHYL_CH3_ZOOM_LEVEL"
+        },
+        "short_range_cutoff_angstrom": 12.0,
+        "short_range_overlap_switch": "ORACLE_ERF_PATH_WEIGHTS_APPLY_TO_EXPPE_ONLY",
+        "topology_switch_alpha_per_angstrom": 12.0,
+        "vdw_model": "GAFF_WHEN_AVAILABLE_OTHERWISE_PERIODIC_UFF_TO_ZAFF_EXPPE"
+      },
+      "nonbonded_atoms": [
+        {
+          "atom": 0,
+          "atomic_charge": -0.834,
+          "epsilon_hartree": 0.00017606405329878056,
+          "oracle_synthon_descriptors": {
+            "continuous_coordination": 1.5716157638237696,
+            "direct_charm_ring_coordinates": [],
+            "effective_covalent_radius_angstrom": 0.5528646305529509,
+            "environmental_polarizability_angstrom3": 0.7297857917848054
+          },
+          "parameter_source": "GAFF2_SYNTHON_INTERPOLATION",
+          "polarizability_bohr3": 4.924838632370649,
+          "rmin_half_angstrom": 1.7608731668205404,
+          "synthon_contributors": [
+            {
+              "descriptor_distance": 2.4097431309707513,
+              "type": "o",
+              "weight": 0.4263980725603179
+            },
+            {
+              "descriptor_distance": 3.0059289914332448,
+              "type": "oh",
+              "weight": 0.3164864480019582
+            },
+            {
+              "descriptor_distance": 3.4214391955148775,
+              "type": "os",
+              "weight": 0.257115479437724
+            }
+          ],
+          "type": "oh"
+        },
+        {
+          "atom": 1,
+          "atomic_charge": 0.417,
+          "epsilon_hartree": 2.1124284864680784e-05,
+          "oracle_synthon_descriptors": {
+            "continuous_coordination": 0.7858078819118848,
+            "direct_charm_ring_coordinates": [],
+            "effective_covalent_radius_angstrom": 0.32,
+            "environmental_polarizability_angstrom3": 0.7021071041075974
+          },
+          "parameter_source": "GAFF2_SYNTHON_INTERPOLATION",
+          "polarizability_bohr3": 4.738053589553275,
+          "rmin_half_angstrom": 0.835684790572083,
+          "synthon_contributors": [
+            {
+              "descriptor_distance": 1.3729108192868829,
+              "type": "hc",
+              "weight": 0.10961649586193666
+            },
+            {
+              "descriptor_distance": 1.0937271458174944,
+              "type": "h1",
+              "weight": 0.12603752872307128
+            },
+            {
+              "descriptor_distance": 1.3729108192868829,
+              "type": "ha",
+              "weight": 0.10961649586193666
+            },
+            {
+              "descriptor_distance": 0.501074084593005,
+              "type": "hn",
+              "weight": 0.16950903686288668
+            },
+            {
+              "descriptor_distance": 0.3100536764297397,
+              "type": "ho",
+              "weight": 0.18649724079438348
+            },
+            {
+              "descriptor_distance": 0.657808778470556,
+              "type": "hp",
+              "weight": 0.15673224338969582
+            },
+            {
+              "descriptor_distance": 0.8553597988787194,
+              "type": "hs",
+              "weight": 0.14199095850608937
+            }
+          ],
+          "type": "ho"
+        },
+        {
+          "atom": 2,
+          "atomic_charge": 0.417,
+          "epsilon_hartree": 2.1124284864680784e-05,
+          "oracle_synthon_descriptors": {
+            "continuous_coordination": 0.7858078819118848,
+            "direct_charm_ring_coordinates": [],
+            "effective_covalent_radius_angstrom": 0.32,
+            "environmental_polarizability_angstrom3": 0.7021071041075974
+          },
+          "parameter_source": "GAFF2_SYNTHON_INTERPOLATION",
+          "polarizability_bohr3": 4.738053589553275,
+          "rmin_half_angstrom": 0.835684790572083,
+          "synthon_contributors": [
+            {
+              "descriptor_distance": 1.3729108192868829,
+              "type": "hc",
+              "weight": 0.10961649586193666
+            },
+            {
+              "descriptor_distance": 1.0937271458174944,
+              "type": "h1",
+              "weight": 0.12603752872307128
+            },
+            {
+              "descriptor_distance": 1.3729108192868829,
+              "type": "ha",
+              "weight": 0.10961649586193666
+            },
+            {
+              "descriptor_distance": 0.501074084593005,
+              "type": "hn",
+              "weight": 0.16950903686288668
+            },
+            {
+              "descriptor_distance": 0.3100536764297397,
+              "type": "ho",
+              "weight": 0.18649724079438348
+            },
+            {
+              "descriptor_distance": 0.657808778470556,
+              "type": "hp",
+              "weight": 0.15673224338969582
+            },
+            {
+              "descriptor_distance": 0.8553597988787194,
+              "type": "hs",
+              "weight": 0.14199095850608937
+            }
+          ],
+          "type": "ho"
+        }
+      ],
+      "parameter_inference_contract": {
+        "available_routes": [
+          "PHYSICS_BASED_HEURISTICS",
+          "QM_FITTING",
+          "DATA_SUFFICIENT_MACHINE_LEARNING"
+        ],
+        "invariants": [
+          "CONTINUOUS_ENERGY_AND_REQUIRED_DERIVATIVES",
+          "PHYSICALLY_CORRECT_ASYMPTOTIC_LIMITS",
+          "PROVENANCE_AND_UNCERTAINTY_RECORDED"
+        ],
+        "ml_boundary": "ML_MAY_PREDICT_PARAMETERS_OR_RESIDUALS_INSIDE_ZAFF_PHYSICAL_FORMS",
+        "realized_route": "PHYSICS_BASED_HEURISTICS_AND_DONOR_INTERPOLATION"
+      },
+      "parameter_provenance": {
+        "atom_type_contract": "CONTINUOUS_ORACLE_SYNTHON_MEMBERSHIP; DOMINANT_GAFF_LABEL_IS_DIAGNOSTIC_ONLY",
+        "coverage_gap_policy": "RULE_BASED_EXTRAPOLATION_GFNFF_ANALOGUE_ZAFF_FORMS_CM5_MAYER_SYNTHONS",
+        "gaff_banner": "AMBER General Force Field for organic molecules (Version 2.2.30, Oct 2025)",
+        "gaff_license": "AmberClassic GPL-2.0-or-later; see bundled LICENSE",
+        "gaff_origin": "https://raw.githubusercontent.com/Amber-MD/AmberClassic/0b35bfeb96026ffa4e5876391a0828f39b3cfc8d/dat/leap/parm/gaff2.dat",
+        "gaff_path": "/Users/vincenzobarone/nano-MATRIX-releases/nano-matrix-qualification-2962f7606/qualification/retained-golden-source-b6dd/packages/matrix-architect/src/matrix_architect/data/amberclassic/gaff2.dat",
+        "gaff_sha256": "2244b58627a85693776d12a0155a292f72b65b4398a03b87958136ad7460c67f",
+        "missing_heteronuclear_alpha_rule": "DIRECT_AB_THEN_GEOMETRIC_MEAN_OF_INTERPOLATED_AA_AND_BB",
+        "stretch_source": "MM3 Morse synthon interpolation translated once to the permanent ZAFF generalized inverse-power form",
+        "torsion_source": "GFN-FF-analogous synthon torsion rules in ZAFF functional form",
+        "zaff1_hessian_residual": "H_QM_MINUS_ZAFF_FAST_NONBONDED_ELECTROSTATIC_AND_OTHER_FIXED_TERMS",
+        "zaff_fast_automatic_inputs": [
+          "INTRINSIC_CM5_DEPURATED_AT_USE",
+          "MAYER",
+          "SYNTHONS"
+        ]
+      },
+      "parameterization_regime": "LOCAL_DONOR_THEN_COMPLETE_PERIODIC_TABLE_PRIOR",
+      "ring_coordinates": [],
+      "schema": "matrix.zaff.diagonal_seed.v2",
+      "synthon_type_keys": [
+        "S8-e02cefe7201d7135",
+        "S1-cd506aa632312da8",
+        "S1-cd506aa632312da8"
+      ],
+      "topology_bonds": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "torsions": [],
+      "zoom_contract": {
+        "class_specific": "DONOR_LIBRARY_PARAMETERS_INTERPOLATED_BY_ORACLE_SYNTHONS",
+        "molecule_specific": "QM_REFINEMENT_WITH_EXPLICIT_COUPLINGS_AND_PIC_SONIC_CHARM_COORDINATE_CHARTS",
+        "realized_level": "LOCAL_WHEN_AVAILABLE_OTHERWISE_PERIODIC_Z1_Z118",
+        "universal": "PERIODIC_ATOMIC_PRIORS_PLUS_ORACLE_CONTINUOUS_PERCEPTION"
+      }
+    },
+    "full_fit_priors": {
+      "fit_audit_contract": {
+        "aggregate": [
+          "prior_penalty",
+          "qm_residual",
+          "effective_prior_rank"
+        ],
+        "per_parameter": [
+          "initial_value",
+          "fitted_value",
+          "signed_displacement",
+          "prior_weight",
+          "normalized_displacement"
+        ]
+      },
+      "initial_parameters": {
+        "angles": [
+          {
+            "atoms": [
+              1,
+              0,
+              2
+            ],
+            "k_hartree_per_radian2": 0.08906638434972843,
+            "radial_factors": [
+              {
+                "covalent_radius_sum_angstrom": 0.8728646305529508,
+                "reference_distance_angstrom": 0.8899999999999998
+              },
+              {
+                "covalent_radius_sum_angstrom": 0.8728646305529508,
+                "reference_distance_angstrom": 0.8899999999999998
+              }
+            ],
+            "source": "AMBER General Force Field for organic molecules (Version 2.2.30, Oct 2025); force constant from continuous donor interpolation; theta0 from ORACLE synthon reference angle",
+            "synthon_contributors": [
+              {
+                "types": [
+                  "ho",
+                  "oh",
+                  "ho"
+                ],
+                "weight": 1.0
+              }
+            ],
+            "theta0_radian": 2.006995481072704,
+            "types": [
+              "ho",
+              "oh",
+              "ho"
+            ],
+            "uncertainty_class": "CLASS_SPECIFIC_INTERPOLATION"
+          }
+        ],
+        "bonds": [
+          {
+            "alpha_per_angstrom": 2.0099155436497798,
+            "asymptotic_depth_hartree": 0.2093580672226622,
+            "atoms": [
+              0,
+              1
+            ],
+            "d_e_hartree": 0.2093580672226622,
+            "depth_hartree": 0.2093580672226622,
+            "derivative_preservation": "MORSE_K2",
+            "exponent": 1.9367415229653524,
+            "functional_form": "INVERSE_POWER_STRETCH",
+            "initial_curvature_hartree_per_angstrom2": 1.6915128975485008,
+            "library_prior_form": "MORSE",
+            "r0_angstrom": 0.9635934848528254,
+            "source": "Shannon et al., J. Phys. Chem. A 123, 2991-2999 (2019), DOI:10.1021/acs.jpca.8b12006",
+            "synthon_contributors": [
+              {
+                "descriptor_distance": 6.781326883532758,
+                "labels": [
+                  "O OSP2 furan",
+                  "H H-O enol/phenol"
+                ],
+                "types": [
+                  41,
+                  73
+                ],
+                "weight": 0.1530447974535547
+              },
+              {
+                "descriptor_distance": 6.88230014235278,
+                "labels": [
+                  "O C-O-H, C-O-C, O-O",
+                  "H = -OH alcohol"
+                ],
+                "types": [
+                  6,
+                  21
+                ],
+                "weight": 0.14550988798187267
+              },
+              {
+                "descriptor_distance": 6.88517514235278,
+                "labels": [
+                  "H =-OH alcohol",
+                  "O O-P=O phosphate"
+                ],
+                "types": [
+                  21,
+                  159
+                ],
+                "weight": 0.1453008677871571
+              },
+              {
+                "descriptor_distance": 6.96917514235278,
+                "labels": [
+                  "O C-O-H, C-O-C, O-O",
+                  "H COOH carboxyl"
+                ],
+                "types": [
+                  6,
+                  24
+                ],
+                "weight": 0.13932461121206288
+              },
+              {
+                "descriptor_distance": 6.96917514235278,
+                "labels": [
+                  "O C-O-H, C-O-C, O-O",
+                  "H H-O enol/phenol"
+                ],
+                "types": [
+                  6,
+                  73
+                ],
+                "weight": 0.13932461121206288
+              },
+              {
+                "descriptor_distance": 6.97747514235278,
+                "labels": [
+                  "H =-OH alcohol",
+                  "O > N-OH hydroxyamine"
+                ],
+                "types": [
+                  21,
+                  145
+                ],
+                "weight": 0.13874761217664489
+              },
+              {
+                "descriptor_distance": 6.97747514235278,
+                "labels": [
+                  "H COOH carboxyl",
+                  "O O-H, O-C (carboxyl)"
+                ],
+                "types": [
+                  24,
+                  75
+                ],
+                "weight": 0.13874761217664489
+              }
+            ],
+            "uncertainty_class": "CLASS_SPECIFIC_INTERPOLATION",
+            "zaff_radial_variable": "rho=(r0/r)^p"
+          },
+          {
+            "alpha_per_angstrom": 2.0099155436497798,
+            "asymptotic_depth_hartree": 0.2093580672226622,
+            "atoms": [
+              0,
+              2
+            ],
+            "d_e_hartree": 0.2093580672226622,
+            "depth_hartree": 0.2093580672226622,
+            "derivative_preservation": "MORSE_K2",
+            "exponent": 1.9367415229653524,
+            "functional_form": "INVERSE_POWER_STRETCH",
+            "initial_curvature_hartree_per_angstrom2": 1.6915128975485008,
+            "library_prior_form": "MORSE",
+            "r0_angstrom": 0.9635934848528254,
+            "source": "Shannon et al., J. Phys. Chem. A 123, 2991-2999 (2019), DOI:10.1021/acs.jpca.8b12006",
+            "synthon_contributors": [
+              {
+                "descriptor_distance": 6.781326883532758,
+                "labels": [
+                  "O OSP2 furan",
+                  "H H-O enol/phenol"
+                ],
+                "types": [
+                  41,
+                  73
+                ],
+                "weight": 0.1530447974535547
+              },
+              {
+                "descriptor_distance": 6.88230014235278,
+                "labels": [
+                  "O C-O-H, C-O-C, O-O",
+                  "H = -OH alcohol"
+                ],
+                "types": [
+                  6,
+                  21
+                ],
+                "weight": 0.14550988798187267
+              },
+              {
+                "descriptor_distance": 6.88517514235278,
+                "labels": [
+                  "H =-OH alcohol",
+                  "O O-P=O phosphate"
+                ],
+                "types": [
+                  21,
+                  159
+                ],
+                "weight": 0.1453008677871571
+              },
+              {
+                "descriptor_distance": 6.96917514235278,
+                "labels": [
+                  "O C-O-H, C-O-C, O-O",
+                  "H COOH carboxyl"
+                ],
+                "types": [
+                  6,
+                  24
+                ],
+                "weight": 0.13932461121206288
+              },
+              {
+                "descriptor_distance": 6.96917514235278,
+                "labels": [
+                  "O C-O-H, C-O-C, O-O",
+                  "H H-O enol/phenol"
+                ],
+                "types": [
+                  6,
+                  73
+                ],
+                "weight": 0.13932461121206288
+              },
+              {
+                "descriptor_distance": 6.97747514235278,
+                "labels": [
+                  "H =-OH alcohol",
+                  "O > N-OH hydroxyamine"
+                ],
+                "types": [
+                  21,
+                  145
+                ],
+                "weight": 0.13874761217664489
+              },
+              {
+                "descriptor_distance": 6.97747514235278,
+                "labels": [
+                  "H COOH carboxyl",
+                  "O O-H, O-C (carboxyl)"
+                ],
+                "types": [
+                  24,
+                  75
+                ],
+                "weight": 0.13874761217664489
+              }
+            ],
+            "uncertainty_class": "CLASS_SPECIFIC_INTERPOLATION",
+            "zaff_radial_variable": "rho=(r0/r)^p"
+          }
+        ],
+        "nonbonded_atoms": [
+          {
+            "atom": 0,
+            "atomic_charge": -0.834,
+            "epsilon_hartree": 0.00017606405329878056,
+            "oracle_synthon_descriptors": {
+              "continuous_coordination": 1.5716157638237696,
+              "direct_charm_ring_coordinates": [],
+              "effective_covalent_radius_angstrom": 0.5528646305529509,
+              "environmental_polarizability_angstrom3": 0.7297857917848054
+            },
+            "parameter_source": "GAFF2_SYNTHON_INTERPOLATION",
+            "polarizability_bohr3": 4.924838632370649,
+            "rmin_half_angstrom": 1.7608731668205404,
+            "synthon_contributors": [
+              {
+                "descriptor_distance": 2.4097431309707513,
+                "type": "o",
+                "weight": 0.4263980725603179
+              },
+              {
+                "descriptor_distance": 3.0059289914332448,
+                "type": "oh",
+                "weight": 0.3164864480019582
+              },
+              {
+                "descriptor_distance": 3.4214391955148775,
+                "type": "os",
+                "weight": 0.257115479437724
+              }
+            ],
+            "type": "oh"
+          },
+          {
+            "atom": 1,
+            "atomic_charge": 0.417,
+            "epsilon_hartree": 2.1124284864680784e-05,
+            "oracle_synthon_descriptors": {
+              "continuous_coordination": 0.7858078819118848,
+              "direct_charm_ring_coordinates": [],
+              "effective_covalent_radius_angstrom": 0.32,
+              "environmental_polarizability_angstrom3": 0.7021071041075974
+            },
+            "parameter_source": "GAFF2_SYNTHON_INTERPOLATION",
+            "polarizability_bohr3": 4.738053589553275,
+            "rmin_half_angstrom": 0.835684790572083,
+            "synthon_contributors": [
+              {
+                "descriptor_distance": 1.3729108192868829,
+                "type": "hc",
+                "weight": 0.10961649586193666
+              },
+              {
+                "descriptor_distance": 1.0937271458174944,
+                "type": "h1",
+                "weight": 0.12603752872307128
+              },
+              {
+                "descriptor_distance": 1.3729108192868829,
+                "type": "ha",
+                "weight": 0.10961649586193666
+              },
+              {
+                "descriptor_distance": 0.501074084593005,
+                "type": "hn",
+                "weight": 0.16950903686288668
+              },
+              {
+                "descriptor_distance": 0.3100536764297397,
+                "type": "ho",
+                "weight": 0.18649724079438348
+              },
+              {
+                "descriptor_distance": 0.657808778470556,
+                "type": "hp",
+                "weight": 0.15673224338969582
+              },
+              {
+                "descriptor_distance": 0.8553597988787194,
+                "type": "hs",
+                "weight": 0.14199095850608937
+              }
+            ],
+            "type": "ho"
+          },
+          {
+            "atom": 2,
+            "atomic_charge": 0.417,
+            "epsilon_hartree": 2.1124284864680784e-05,
+            "oracle_synthon_descriptors": {
+              "continuous_coordination": 0.7858078819118848,
+              "direct_charm_ring_coordinates": [],
+              "effective_covalent_radius_angstrom": 0.32,
+              "environmental_polarizability_angstrom3": 0.7021071041075974
+            },
+            "parameter_source": "GAFF2_SYNTHON_INTERPOLATION",
+            "polarizability_bohr3": 4.738053589553275,
+            "rmin_half_angstrom": 0.835684790572083,
+            "synthon_contributors": [
+              {
+                "descriptor_distance": 1.3729108192868829,
+                "type": "hc",
+                "weight": 0.10961649586193666
+              },
+              {
+                "descriptor_distance": 1.0937271458174944,
+                "type": "h1",
+                "weight": 0.12603752872307128
+              },
+              {
+                "descriptor_distance": 1.3729108192868829,
+                "type": "ha",
+                "weight": 0.10961649586193666
+              },
+              {
+                "descriptor_distance": 0.501074084593005,
+                "type": "hn",
+                "weight": 0.16950903686288668
+              },
+              {
+                "descriptor_distance": 0.3100536764297397,
+                "type": "ho",
+                "weight": 0.18649724079438348
+              },
+              {
+                "descriptor_distance": 0.657808778470556,
+                "type": "hp",
+                "weight": 0.15673224338969582
+              },
+              {
+                "descriptor_distance": 0.8553597988787194,
+                "type": "hs",
+                "weight": 0.14199095850608937
+              }
+            ],
+            "type": "ho"
+          }
+        ],
+        "torsions": []
+      },
+      "role": "INITIAL_VALUES_AND_REGULARIZED_PRIORS_NOT_HARD_CONSTRAINTS",
+      "schema": "matrix.zaff.full_fit_priors.v1",
+      "weights": {
+        "bend": 0.5,
+        "nonbonded": 0.5,
+        "stretch": 1.0,
+        "torsion": 0.25
+      }
+    },
+    "identifier": "ZAFF_TRANSFERABLE_SEED",
+    "multiplicity": 1,
+    "nonbonded_parameters": {
+      "fmm_minimum_atoms": 256,
+      "fmm_precision": 1e-10,
+      "neighbor_list_minimum_atoms": 64,
+      "regional_neighbor_cutoff_angstrom": 12.0
+    }
+  },
+  "model": "ZAFF_COMPILED_CARTESIAN_HARMONIC_V1",
+  "owner": "ARCHITECT",
+  "reference_coordinates_angstrom": [
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.5448733792306598,
+      0.7037137206320204,
+      0.0
+    ],
+    [
+      0.5448733792306598,
+      -0.7037137206320204,
+      0.0
+    ]
+  ],
+  "runtime_contract": {
+    "atom_order_must_match": true,
+    "batch": true,
+    "charge_response": {
+      "fallback": "VARIATIONAL_QEQ_SQE",
+      "finite_box_boundary": "REQUIRED_AND_SHARED_BY_TEACHER_AND_STUDENT",
+      "local_mode_derivatives": "SPARSE_ANALYTIC_FIRST_AND_SECOND",
+      "local_mode_owner": "ORACLE",
+      "local_mode_parameterization": "PAIRED_CM5_OR_VARIATIONAL_QEQ_SQE_TEACHER",
+      "modes": [
+        "VARIATIONAL_QEQ_SQE",
+        "LOCAL_HBOND_CLOSED_FORM"
+      ]
+    },
+    "consumers": [
+      "LINK",
+      "SENTINEL"
+    ],
+    "coordinates": {
+      "layout": "natoms_by_3",
+      "unit": "angstrom"
+    },
+    "evaluation_schema": "matrix.architect.evaluation.v1",
+    "force_field_schema": "matrix.zaff.force_field.v1",
+    "properties": {
+      "energy": "hartree",
+      "gradient": "hartree/bohr",
+      "hessian": "hartree/bohr^2"
+    },
+    "schema": "matrix.architect.runtime_contract.v1",
+    "zoom_level_selectable": true
+  },
+  "schema": "matrix.zaff.force_field.v1",
+  "stationary": false,
+  "units": {
+    "coordinates": "angstrom",
+    "energy": "hartree",
+    "gradient": "hartree/bohr",
+    "hessian": "hartree/bohr^2"
+  },
+  "zoom_levels": []
+}

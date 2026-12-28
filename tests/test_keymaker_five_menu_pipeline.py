@@ -303,7 +303,7 @@ def test_scheduler_reads_remote_monitor_snapshots_with_profile_metadata(tmp_path
         remote_machines=(
             RemoteMachine(
                 "MAC-STUDIO",
-                "mac-studio.example.invalid",
+                "mac-studio-homenet",
                 limits=MachineLimits(processors=32, memory_gb=512.0),
             ),
         ),
@@ -312,7 +312,7 @@ def test_scheduler_reads_remote_monitor_snapshots_with_profile_metadata(tmp_path
     remote = HostCapabilitySnapshot(
         name="MAC-STUDIO",
         kind="remote",
-        host="mac-studio.example.invalid",
+        host="mac-studio-homenet",
         observed_at_utc=datetime.now(timezone.utc).isoformat(),
         reachable=True,
         operating_system=local.operating_system,
@@ -327,7 +327,7 @@ def test_scheduler_reads_remote_monitor_snapshots_with_profile_metadata(tmp_path
         native_backends=(),
         limits=MachineLimits(processors=32, memory_gb=512.0),
     ).to_dict()
-    remote["profile_contract"] = {"name": "MAC-STUDIO", "host": "mac-studio.example.invalid"}
+    remote["profile_contract"] = {"name": "MAC-STUDIO", "host": "mac-studio-homenet"}
     state = tmp_path / "state"
     state.mkdir()
     (state / "keymaker-remotes.json").write_text(

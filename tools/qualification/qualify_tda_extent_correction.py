@@ -12,9 +12,9 @@ from scipy.optimize import linprog
 
 q,np=r.q,r.np
 OUT=q.ROOT/'docs/reports/tda_extent_correction_20261022'
-AROM=Path('/example/compute-workspace/MATRIX-runs/tda-pyridine-pyrrole-20261022-v1/docs/reports/tda_pyridine_pyrrole_20261022')
-BASES=Path('/example/compute-workspace/MATRIX-runs/tda-frozen-validation-20261022-v1/docs/reports/tda_frozen_validation_20261022')
-URACIL=Path('/example/compute-workspace/MATRIX-runs/tda-uracil-application-20261022-v1/docs/reports/tda_uracil_application_20261022/results/pbe0_avtz')
+AROM=Path('/home/enzo/MATRIX-runs/tda-pyridine-pyrrole-20261022-v1/docs/reports/tda_pyridine_pyrrole_20261022')
+BASES=Path('/home/enzo/MATRIX-runs/tda-frozen-validation-20261022-v1/docs/reports/tda_frozen_validation_20261022')
+URACIL=Path('/home/enzo/MATRIX-runs/tda-uracil-application-20261022-v1/docs/reports/tda_uracil_application_20261022/results/pbe0_avtz')
 
 
 def minimax(rows):

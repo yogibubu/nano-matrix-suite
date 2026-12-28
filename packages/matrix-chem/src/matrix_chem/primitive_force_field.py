@@ -1934,112 +1934,147 @@ def _evaluate_functional_equilibrium_fit(
             nonbonded_gradient_angstrom,
         )
     )
-    # Rebalance the primitive first derivatives after nonlinear function
-    # construction.  This is needed because nonlinear centres can differ
-    # from the provisional harmonic centres used by the typed fit.
-    functions = _primitive_functional_parameters(
-        primitives, fitted_types, reference_values, primitive_gradient,
-        synthons, policy,
-    )
-    torsions = _torsion_fourier_parameters(
-        fitted_types, periodicities, reference_values, primitive_gradient, policy
-    )
-    function_by_type = {item.primitive_type_id: item for item in functions}
-    torsion_by_type = {item.primitive_type_id: item for item in torsions}
-    actual_gradient = np.zeros(len(primitives), dtype=float)
-    for index, (primitive, type_id, q_value) in enumerate(
-        zip(primitives, primitive_type_ids, reference_values, strict=True)
-    ):
-        if primitive.kind == "dihedral":
-            _energy, gradient, _curvature = evaluate_torsion_fourier_parameter(
-                torsion_by_type[type_id], q_value
-            )
-        else:
-            _energy, gradient, _curvature = evaluate_primitive_functional_parameter(
-                function_by_type[type_id], q_value
-            )
-        actual_gradient[index] = gradient
-    # The coupling force must be evaluated about the same nonlinear
-    # equilibrium values that define the runtime primitive functions.  The
-    # typed harmonic fit above supplies provisional centres; Morse/cosine and
-    # Fourier construction can move those centres while preserving the local
-    # gradient/curvature.  Using the provisional centres here leaves a
-    # spurious residual in the total Cartesian gradient.
-    runtime_equilibrium = np.asarray(
-        [
-            (
-                torsion_by_type[type_id].equilibrium_phase
-                if primitive.kind == "dihedral" and type_id in torsion_by_type
-                else _functional_equilibrium_value(
-                    function_by_type.get(type_id), q0[index]
-                )
-            )
-            for index, (primitive, type_id) in enumerate(
-                zip(primitives, primitive_type_ids, strict=True)
-            )
-        ],
-        dtype=float,
-    )
-    displacement = _primitive_equilibrium_displacements(
-        primitives,
-        reference_values,
-        runtime_equilibrium,
-    )
     off_diagonal = np.asarray(sparse_hessian, dtype=float).copy()
     np.fill_diagonal(off_diagonal, 0.0)
-    actual_gradient += off_diagonal @ displacement
-    residual = b_matrix.T @ actual_gradient + np.asarray(
+    nonbonded = np.asarray(
         nonbonded_gradient_angstrom,
         dtype=float,
     ).reshape(-1)
-    for _ in range(500):
-        if np.max(np.abs(residual), initial=0.0) <= 1.0e-10:
-            break
-        # Least-norm primitive-gradient correction that cancels the Cartesian
-        # residual while retaining the typed coordinate support.
-        correction = np.linalg.lstsq(b_matrix.T, -residual, rcond=1.0e-10)[0]
-        primitive_gradient = np.asarray(primitive_gradient, dtype=float) + correction
-        functions = _primitive_functional_parameters(
-            primitives, fitted_types, reference_values, primitive_gradient,
-            synthons, policy,
+
+    def evaluate(
+        candidate_gradient: np.ndarray,
+    ) -> tuple[
+        tuple[PrimitiveFunctionalParameter, ...],
+        tuple[TorsionFourierParameter, ...],
+        np.ndarray,
+    ]:
+        """Build the nonlinear field and return its Cartesian force residual."""
+
+        candidate_functions = _primitive_functional_parameters(
+            primitives,
+            fitted_types,
+            reference_values,
+            candidate_gradient,
+            synthons,
+            policy,
         )
-        torsions = _torsion_fourier_parameters(
-            fitted_types, periodicities, reference_values, primitive_gradient, policy
+        candidate_torsions = _torsion_fourier_parameters(
+            fitted_types,
+            periodicities,
+            reference_values,
+            candidate_gradient,
+            policy,
         )
-        function_by_type = {item.primitive_type_id: item for item in functions}
-        torsion_by_type = {item.primitive_type_id: item for item in torsions}
-        actual_gradient = np.asarray(primitive_gradient, dtype=float).copy()
+        function_by_type = {
+            item.primitive_type_id: item for item in candidate_functions
+        }
+        torsion_by_type = {
+            item.primitive_type_id: item for item in candidate_torsions
+        }
+        actual_gradient = np.zeros(len(primitives), dtype=float)
+        runtime_equilibrium = np.empty(len(primitives), dtype=float)
         for index, (primitive, type_id, q_value) in enumerate(
             zip(primitives, primitive_type_ids, reference_values, strict=True)
         ):
             if primitive.kind == "dihedral":
-                _energy, actual_gradient[index], _curvature = evaluate_torsion_fourier_parameter(
-                    torsion_by_type[type_id], q_value
+                parameter = torsion_by_type[type_id]
+                _energy, gradient, _curvature = evaluate_torsion_fourier_parameter(
+                    parameter, q_value
                 )
+                runtime_equilibrium[index] = parameter.equilibrium_phase
             else:
-                _energy, actual_gradient[index], _curvature = evaluate_primitive_functional_parameter(
-                    function_by_type[type_id], q_value
+                parameter = function_by_type[type_id]
+                _energy, gradient, _curvature = evaluate_primitive_functional_parameter(
+                    parameter, q_value
                 )
-        runtime_equilibrium = np.asarray(
-            [
-                (
-                    torsion_by_type[type_id].equilibrium_phase
-                    if primitive.kind == "dihedral" and type_id in torsion_by_type
-                    else _functional_equilibrium_value(function_by_type.get(type_id), q0[index])
+                runtime_equilibrium[index] = _functional_equilibrium_value(
+                    parameter, q0[index]
                 )
-                for index, (primitive, type_id) in enumerate(
-                    zip(primitives, primitive_type_ids, strict=True)
-                )
-            ],
-            dtype=float,
-        )
+            actual_gradient[index] = gradient
         displacement = _primitive_equilibrium_displacements(
-            primitives, reference_values, runtime_equilibrium
+            primitives,
+            reference_values,
+            runtime_equilibrium,
         )
         actual_gradient += off_diagonal @ displacement
-        residual = b_matrix.T @ actual_gradient + np.asarray(
-            nonbonded_gradient_angstrom, dtype=float
-        ).reshape(-1)
+        return (
+            candidate_functions,
+            candidate_torsions,
+            b_matrix.T @ actual_gradient + nonbonded,
+        )
+
+    # Nonlinear centres and Fourier phases depend on the primitive first
+    # derivatives.  A full fixed-point step can diverge in a redundant PIC
+    # basis, so accept only line-search steps that reduce the Cartesian
+    # residual.  This is a general stationarity solve; it does not depend on
+    # atom types, molecular symmetry, or a particular benchmark system.
+    primitive_gradient = np.asarray(primitive_gradient, dtype=float)
+    functions, torsions, residual = evaluate(primitive_gradient)
+    residual_norm = float(np.linalg.norm(residual))
+    for _ in range(64):
+        if np.max(np.abs(residual), initial=0.0) <= 1.0e-10:
+            break
+        correction = np.linalg.lstsq(b_matrix.T, -residual, rcond=1.0e-10)[0]
+        accepted = None
+        for scale in (2.0 ** -power for power in range(17)):
+            candidate_gradient = primitive_gradient + scale * correction
+            candidate_functions, candidate_torsions, candidate_residual = evaluate(
+                candidate_gradient
+            )
+            candidate_norm = float(np.linalg.norm(candidate_residual))
+            if candidate_norm < residual_norm and (
+                accepted is None or candidate_norm < accepted[-1]
+            ):
+                accepted = (
+                    candidate_gradient,
+                    candidate_functions,
+                    candidate_torsions,
+                    candidate_residual,
+                    candidate_norm,
+                )
+        if accepted is None:
+            break
+        primitive_gradient, functions, torsions, residual, residual_norm = accepted
+
+    # Close the remaining nonlinear residual with the actual Jacobian of the
+    # analytic force model.  The Wilson B matrix is the correct leading
+    # Jacobian, but nonlinear equilibrium centres and Fourier phases add small
+    # response terms.  A compact finite-difference Jacobian is used only after
+    # the inexpensive B-matrix iteration has stalled near the solution.
+    for _ in range(4):
+        if np.max(np.abs(residual), initial=0.0) <= 1.0e-10:
+            break
+        jacobian = np.empty((residual.size, primitive_gradient.size), dtype=float)
+        for column in range(primitive_gradient.size):
+            step = 1.0e-6 * max(1.0, abs(float(primitive_gradient[column])))
+            plus = primitive_gradient.copy()
+            minus = primitive_gradient.copy()
+            plus[column] += step
+            minus[column] -= step
+            plus_residual = evaluate(plus)[2]
+            minus_residual = evaluate(minus)[2]
+            jacobian[:, column] = (plus_residual - minus_residual) / (2.0 * step)
+        correction = np.linalg.lstsq(jacobian, -residual, rcond=1.0e-10)[0]
+        accepted = None
+        for scale in (2.0 ** -power for power in range(17)):
+            candidate_gradient = primitive_gradient + scale * correction
+            candidate_functions, candidate_torsions, candidate_residual = evaluate(
+                candidate_gradient
+            )
+            candidate_norm = float(np.linalg.norm(candidate_residual))
+            if candidate_norm < residual_norm and (
+                accepted is None or candidate_norm < accepted[-1]
+            ):
+                accepted = (
+                    candidate_gradient,
+                    candidate_functions,
+                    candidate_torsions,
+                    candidate_residual,
+                    candidate_norm,
+                )
+        if accepted is None:
+            break
+        primitive_gradient, functions, torsions, residual, residual_norm = accepted
     rms = float(np.sqrt(np.mean(residual * residual))) if residual.size else 0.0
     maximum = float(np.max(np.abs(residual))) if residual.size else 0.0
     return rms, maximum, q0, fitted_types, primitive_gradient, functions, torsions

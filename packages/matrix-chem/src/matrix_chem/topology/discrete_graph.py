@@ -25,6 +25,18 @@ from .covalent_radii import covalent_radius
 BOND_THRESHOLD = 0.2  # minimum continuous connectivity weight
 REFF_SCALE = DISCRETE_DISTANCE_SCALE  # distance sanity factor
 TRANSITIONAL_BRIDGE_MAXIMUM_PAULING_ORDER = 0.55
+# A weak Pauling estimate alone cannot demote a geometrically ordinary
+# covalent bond.  This matters for polar bonds such as O--F, whose empirical
+# Pauling decay may be small even at the equilibrium distance.  Only graph
+# bridges outside the ordinary covalent-radius envelope are transition
+# contacts; compact bonds remain constitutional.
+TRANSITIONAL_BRIDGE_MINIMUM_RADIUS_RATIO = 1.20
+
+
+def validate_transitional_contact_policy(value):
+    if value not in {"compact-protected", "pauling-only"}:
+        raise ValueError(f"unknown transitional contact policy: {value!r}")
+    return value
 
 
 class DiscreteGraph:
@@ -32,7 +44,8 @@ class DiscreteGraph:
     Discrete molecular graph derived from a ContinuousGraph.
     """
 
-    def __init__(self, graph):
+    def __init__(self, graph, *, transitional_contact_policy="compact-protected"):
+        self.transitional_contact_policy = validate_transitional_contact_policy(transitional_contact_policy)
         self.graph = graph
         self.Z = graph.Z
         self.coords = graph.coords
@@ -196,6 +209,7 @@ class DiscreteGraph:
             coordinates=self.coords,
             protected_pairs=bridge_pairs,
             bond_order_overrides=getattr(self.graph, "connectivity_overrides", None),
+            transitional_contact_policy=self.transitional_contact_policy,
         )
         self.near_covalent_contacts = _near_covalent_contacts(
             self.graph,
@@ -290,6 +304,7 @@ def _separate_transitional_contacts(
     coordinates: np.ndarray,
     protected_pairs: set[tuple[int, int]],
     bond_order_overrides=None,
+    transitional_contact_policy="compact-protected",
 ) -> tuple[tuple[tuple[int, int], ...], tuple[tuple[int, int], ...]]:
     """Demote only weak acyclic links from the constitutional graph.
 
@@ -300,6 +315,7 @@ def _separate_transitional_contacts(
     needed by the existing exact interfragment SONIC chart.
     """
 
+    policy = validate_transitional_contact_policy(transitional_contact_policy)
     canonical = tuple(sorted({tuple(sorted(map(int, pair))) for pair in bonds}))
     graph_bridges = _graph_bridge_edges(len(atomic_numbers), canonical)
     retained = []
@@ -322,7 +338,23 @@ def _separate_transitional_contacts(
                 atomic_numbers,
                 coordinates,
             )
-        if order <= TRANSITIONAL_BRIDGE_MAXIMUM_PAULING_ORDER:
+        left_radius = covalent_radius(int(atomic_numbers[left]))
+        right_radius = covalent_radius(int(atomic_numbers[right]))
+        radius_sum = (
+            float(left_radius) + float(right_radius)
+            if left_radius is not None and right_radius is not None
+            else 0.0
+        )
+        distance = float(np.linalg.norm(coordinates[left] - coordinates[right]))
+        outside_compact_covalent_envelope = (
+            radius_sum > 0.0
+            and distance
+            >= TRANSITIONAL_BRIDGE_MINIMUM_RADIUS_RATIO * radius_sum
+        )
+        if (
+            order <= TRANSITIONAL_BRIDGE_MAXIMUM_PAULING_ORDER
+            and (policy == "pauling-only" or outside_compact_covalent_envelope)
+        ):
             transitional.append(pair)
         else:
             retained.append(pair)

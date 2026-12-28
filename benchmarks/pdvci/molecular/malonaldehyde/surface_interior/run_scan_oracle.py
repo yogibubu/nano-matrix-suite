@@ -10,7 +10,7 @@ from pathlib import Path
 
 
 WORK = Path(__file__).resolve().parent
-EXECUTABLE = "/example/compute-workspace/matrix/bin/gdv32run"
+EXECUTABLE = "/home/enzo/matrix/bin/gdv32run"
 
 
 def run_one(point: dict) -> dict:

@@ -12,7 +12,7 @@ import numpy as np
 
 
 WORK = Path(__file__).resolve().parent
-FORMCHK = "/example/compute-workspace/gaussian_versions/gdv.j32/gdv/formchk"
+FORMCHK = "/home/enzo/gaussian_versions/gdv.j32/gdv/formchk"
 BOHR_TO_ANGSTROM = 0.529177210903
 
 

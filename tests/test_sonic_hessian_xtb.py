@@ -35,12 +35,12 @@ def test_sh_action_and_link_seed_use_same_xtb_matrix(sonic_case,monkeypatch):
     # Independent complete diagonalization is allowed only in this small test.
     # It catches missed multiplicities in the matrix-free spectral solver.
     from matrix_chem.structural_corrections import BOHR_TO_ANGSTROM
-    from matrix_chem.lindh_hessian import _condition_anc_eigenvalues
+    from matrix_chem.lindh_hessian import _anc_rigid_mode_indices
     hx=sh.raw.dense(np.eye(xyz.size)*BOHR_TO_ANGSTROM)
     w,vectors=np.linalg.eigh(hx)
-    values,_,_= _condition_anc_eigenvalues(w,vectors,xyz/BOHR_TO_ANGSTROM,linear=False,hlow=.01)
-    active=np.abs(values)>1.e-10
-    values[active]=np.clip(values[active],.01,5.)
+    rigid=_anc_rigid_mode_indices(w,vectors,xyz/BOHR_TO_ANGSTROM,linear=False)
+    values=np.clip(w,1.e-4,5.)
+    values[list(rigid)]=0.
     jb=j/BOHR_TO_ANGSTROM
     np.testing.assert_allclose(expected,jb.T@((vectors*values)@vectors.T)@jb,atol=1.e-8,rtol=1.e-8)
     actual,source=_initial_optimizer_hessian_selection(model,OptimizerSettings(),initial_hessian=None,
@@ -66,6 +66,22 @@ def test_linear_pair_uses_five_rigid_modes_and_xtb_upper_cap(tmp_path):
     values=np.linalg.eigvalsh(h)
     np.testing.assert_allclose(values[:5],0.,atol=1.e-10)
     assert values[-1]==pytest.approx(5.,abs=1.e-10)
+
+
+@pytest.mark.parametrize("pair_tolerance", [None, 1.e-4])
+def test_stretched_linear_pair_floors_only_the_vibrational_mode(tmp_path, pair_tolerance):
+    from matrix_chem.structural_corrections import BOHR_TO_ANGSTROM
+    from matrix_oracle import build_initial_hessian
+
+    path = tmp_path / "pair.xyz"
+    path.write_text("2\nsoft stretch\nH 0 0 0\nH 8 0 0\n")
+    sh = build_initial_hessian(path, pair_error_tolerance=pair_tolerance)
+    stretch = np.array([1., 0., 0., -1., 0., 0.]) / np.sqrt(2.)
+    assert stretch @ sh.raw.cartesian_action(stretch) * BOHR_TO_ANGSTROM**2 < 1.e-4
+    hessian = np.column_stack([sh.cartesian_action(column) for column in np.eye(6)])
+    expected = 1.e-4 * np.outer(stretch, stretch)
+    np.testing.assert_allclose(hessian * BOHR_TO_ANGSTROM**2, expected, atol=1.e-10)
+    assert sh.audit["damping_shift"] == 0.
 
 
 def test_oracle_owns_construction_smith_reuses_without_rebuilding(sonic_case,monkeypatch):

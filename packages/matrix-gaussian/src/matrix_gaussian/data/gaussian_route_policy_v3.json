@@ -1,0 +1,51 @@
+{
+  "schema": "matrix.gaussian.route-policy.v3",
+  "version": "3.0.0",
+  "default_action": "reject",
+  "forbidden_rules": {
+    "nosymm": {
+      "description": "Disabling Gaussian symmetry is always forbidden.",
+      "aliases": [
+        "NoSymm",
+        "NoSymmetry",
+        "Symm=None",
+        "Symmetry=None"
+      ]
+    },
+    "tight": {
+      "description": "Tight Gaussian convergence settings are forbidden by default.",
+      "aliases": [
+        "Tight",
+        "VeryTight",
+        "TightSCF",
+        "VeryTightSCF"
+      ]
+    }
+  },
+  "override_policy": {
+    "explicit": true,
+    "route_digest_required": true,
+    "reason_required": true,
+    "per_rule_authorization": true,
+    "non_overridable_rules": [
+      "nosymm"
+    ]
+  },
+  "frozen_restart_exceptions": [
+    {
+      "id": "indole-QM3-C003-checkpoint-continuation-20261227",
+      "input_path": "/local/scratch/home/enzo/qm3-centroids-20261225/indole/QM3/C003/MC/resume_03_authorized_NoSymm/gauin.gjf",
+      "input_sha256": "2b8382b4d401309a80762f6d057186ba3eae11f1e2cc1031a92716cf639fd47b",
+      "source_input_path": "/local/scratch/home/enzo/qm3-centroids-20261225/indole/QM3/C003/MC/mc.gjf",
+      "source_input_sha256": "c05d1def0a73c825e0ecdfa834e3f33a6a6c7e814585c873f88c7f3c7afe2719",
+      "source_checkpoint_path": "/local/scratch/home/enzo/qm3-centroids-20261225/indole/QM3/C003/MC/state.chk",
+      "source_checkpoint_sha256": "6ef079ecc96930ff1c339cff07eb53ec7d4bc1cb0e9276714c57b81b26e35548",
+      "allowed_rules": [
+        "nosymm"
+      ],
+      "authorized_by": "Vincenzo Barone; explicit approval for C003 only on 27 December 2026",
+      "reason": "Restart the frozen QM/MM input in its original molecule/external-charge frame without changing the general NoSymm prohibition"
+    }
+  ],
+  "change_policy": "new_manifest_version_and_explicit_approval"
+}

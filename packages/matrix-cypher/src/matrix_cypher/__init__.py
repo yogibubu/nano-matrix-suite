@@ -172,3 +172,6 @@ __all__ = [
     "cluster_threshold_sensitivity",
     "cluster_population_bootstrap",
 ]
+
+from .electronic_ensemble import anchor_cached_electronic_values
+__all__ += ["anchor_cached_electronic_values"]

@@ -27,10 +27,10 @@ from matrix_link import (  # noqa: E402
 SCHEMA = "matrix.keymaker.h2o_lite_four_campaign.v2"
 PLAN_DIGEST = re.compile(r"Launch plan SHA-256:\s*([0-9a-f]{64})")
 SOURCE = Path(
-    "/example/compute-workspace/Documents/MATRIX-projects/h2o-junchs-orca-start/inputs/"
+    "/home/enzo/Documents/MATRIX-projects/h2o-junchs-orca-start/inputs/"
     "h2o-junchs-orca-start.optimized.reanalyze.xyz"
 )
-CAMPAIGN = Path("/example/compute-workspace/Documents/MATRIX-projects/h2o-lite-four-tzqz-20260910")
+CAMPAIGN = Path("/home/enzo/Documents/MATRIX-projects/h2o-lite-four-tzqz-20260910")
 PROTOCOLS = (
     "pl2-lite-f12-molpro",
     "pl2-lite-mp2-molpro",

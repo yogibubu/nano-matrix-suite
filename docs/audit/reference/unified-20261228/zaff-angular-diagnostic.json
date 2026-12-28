@@ -1,0 +1,36 @@
+{
+  "schema": "matrix.integration.angular_support_diagnostic.v1",
+  "host": "oracle.sns.it",
+  "reference_case": "archived LaF3 radial field",
+  "central_step_angstrom": 1e-05,
+  "charge_response": "frozen_gaussian diagnostic to isolate angular support",
+  "with_angles": {
+    "finite_difference_radial_curvature_hartree_per_bohr2": 0.42588769377027214,
+    "analytic_radial_curvature_hartree_per_bohr2": 0.4262349865755174
+  },
+  "without_angles": {
+    "finite_difference_radial_curvature_hartree_per_bohr2": 0.42623498668088217,
+    "analytic_radial_curvature_hartree_per_bohr2": 0.4262349865755174
+  },
+  "isolated_spf_bonds": {
+    "finite_difference": 0.40897483440745797,
+    "analytic": 0.4089748343035445
+  },
+  "isolated_fixed_electrostatics": {
+    "finite_difference": 0.01929132254895755,
+    "analytic": 0.019291322547886857
+  },
+  "cause": "The bond-order angular support is clamped to 1 with zero derivatives for distance <= reference, but has nonzero outer derivatives. The central derivative crosses that nonsmooth join.",
+  "proposed_change": "Restore the previously demonstrated continuous normalized bond-order support, consistently in Python and native kernels; preserve coefficients, hierarchy and tolerances and rerun independent E/G/H checks.",
+  "change_authorized": true,
+  "production_field_qualified": false,
+  "resolution": "Removed the reference-radius clamp in the Python and native normalized bond-order factors. The distinct C4 plateau factor remains unchanged. Explicit saved pair-policy selectors replay existing path-weight and covalent-partition owners; canonical default pair physics is unchanged.",
+  "verification": {
+    "oracle_continuity_report": "angular-continuity.xml",
+    "oracle_continuity_passed": 28,
+    "saved_field_replay_report": "saved-field-replay.xml",
+    "saved_field_replay_passed": 40,
+    "frozen_LaF3_curvature_hartree_per_bohr2": 0.4280971794297386,
+    "coefficients_and_tolerances_changed": false
+  }
+}

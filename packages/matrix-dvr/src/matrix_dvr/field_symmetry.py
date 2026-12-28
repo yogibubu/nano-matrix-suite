@@ -4,6 +4,62 @@ import json
 import numpy as np
 
 
+def qualify_reflected_path(reference_angstrom,masses,coordinate_covector,amplitudes,
+        rotation,permutation,*,tolerance_angstrom=1e-8):
+    """Qualify Q -> -Q using an ORACLE molecular reflection, without QM."""
+    x=np.asarray(reference_angstrom,float);m=np.asarray(masses,float)
+    r=np.asarray(rotation,float);p=np.asarray(permutation,int)
+    row=np.asarray(coordinate_covector,float).reshape(x.shape);q=np.asarray(amplitudes,float)
+    if (r.shape!=(3,3) or sorted(p.tolist())!=list(range(len(x)))
+            or not np.array_equal(m[p],m) or not np.array_equal(p[p],np.arange(len(x)))
+            or not np.allclose(r.T@r,np.eye(3),atol=1e-10)
+            or not np.allclose(r@r,np.eye(3),atol=1e-10) or not np.isclose(np.linalg.det(r),-1.,atol=1e-10)):
+        raise ValueError('mass-preserving involutive molecular reflection required')
+    reflected=x[p]@r.T
+    error=float(np.max(abs(reflected-x)))
+    if error>tolerance_angstrom:raise ValueError('molecular reference is not invariant under the supplied reflection')
+    reflected_row=np.empty_like(row);reflected_row[p]=row@r
+    residual=float(np.linalg.norm(reflected_row+row)/max(np.linalg.norm(row),1e-30))
+    if residual>1e-8:raise ValueError('the promoted coordinate is not odd under the molecular reflection')
+    pairs={}
+    for i,value in enumerate(q):
+        j=int(np.argmin(abs(q+value)))
+        if abs(q[j]+value)>1e-10:raise ValueError('approved amplitudes do not form reflection pairs')
+        if value<0:pairs[str(i)]=j
+    return dict(status='PASS',rotation=r.tolist(),permutation=p.tolist(),
+        reference_error_angstrom=error,coordinate_oddness_residual=residual,
+        independent_indices=np.flatnonzero(q>=0).tolist(),dependent_pairs=pairs,
+        independent_count=int(np.count_nonzero(q>=0)),full_amplitude_count=len(q),new_QM=0)
+
+
+def reflect_cartesian_vibronic_operators(*,rotation,electronic_parities,initial_parity,
+        potential_cm=None,transition_dipoles=None,nac_cartesian=None,atom_permutation=None):
+    """Reflect operators in a declared electronic gauge; never infer phases.
+
+    Scalar electronic matrix elements carry the product of state parities.
+    Polar vectors additionally transform in Cartesian space. A derivative
+    coupling bank also follows the declared atom permutation.
+    """
+    r=np.asarray(rotation,float);s=np.asarray(electronic_parities,float)
+    if r.shape!=(3,3) or not np.allclose(r.T@r,np.eye(3),atol=1e-10) or np.any(abs(s)!=1) or initial_parity not in (-1,1):
+        raise ValueError('orthogonal spatial operation and explicit electronic parities required')
+    result={}
+    if potential_cm is not None:
+        h=np.asarray(potential_cm)
+        if h.shape!=(len(s),len(s)):raise ValueError('electronic potential shape mismatch')
+        result['potential_cm']=s[:,None]*h*s[None,:]
+    if transition_dipoles is not None:
+        mu=np.asarray(transition_dipoles)
+        if mu.shape!=(len(s),3):raise ValueError('transition dipole shape mismatch')
+        result['transition_dipoles']=initial_parity*s[:,None]*(mu@r.T)
+    if nac_cartesian is not None:
+        d=np.asarray(nac_cartesian);p=np.asarray(atom_permutation,int)
+        if d.ndim!=4 or d.shape[:2]!=(len(s),len(s)) or d.shape[-1]!=3 or sorted(p.tolist())!=list(range(d.shape[2])):
+            raise ValueError('atom-ordered electronic derivative coupling bank required')
+        result['nac_cartesian']=s[:,None,None,None]*s[None,:,None,None]*(d[:,:,p,:]@r.T)
+    return result
+
+
 def audit_clamped_reflection(tree, reference_values, active_indices, points,
                             masses, plane_normal, *, atom_permutations,
                             tolerance_angstrom=1e-7):

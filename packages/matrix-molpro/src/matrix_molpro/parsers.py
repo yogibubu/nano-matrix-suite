@@ -58,6 +58,41 @@ class MolproPointResult:
     normal_termination: bool
 
 
+def _scope_molpro_element_basis(lines: list[str], atoms: tuple[str, ...] | list[str]) -> list[str]:
+    """Keep the original shell data for the elements used by this geometry."""
+    start = 0
+    while start < len(lines):
+        prefix = lines[start].partition("!")[0].strip().casefold()
+        if prefix not in {"", "spherical", "cartesian"}:
+            break
+        start += 1
+    if start == len(lines) or not re.fullmatch(r"basis\s*=\s*\{", lines[start].strip(), re.I):
+        return lines
+    if lines[-1].strip() != "}":
+        return lines
+    present = {atom.strip().casefold() for atom in atoms}
+    covered: set[str] = set()
+    scoped = lines[: start + 1]
+    current: str | None = None
+    for line in lines[start + 1 : -1]:
+        card = line.partition("!")[0].strip()
+        if not card:
+            continue
+        shell = re.fullmatch(r"[spdfghiklmno]\s*,\s*([a-z]{1,2})\s*,\s*.+", card, re.I)
+        if shell:
+            current = shell.group(1).casefold()
+            covered.add(current)
+        elif current is None or not re.fullmatch(r"c\s*,\s*\d+\.\d+\s*,\s*.+", card, re.I):
+            # Preserve custom/multi-set cards and anything with syntax we
+            # cannot safely identify as a literal element basis.
+            return lines
+        if current in present:
+            scoped.append(line)
+    if not present or not present.issubset(covered):
+        return lines
+    return [*scoped, lines[-1]]
+
+
 def write_molpro_point_input(
     output: Path | str,
     atoms: tuple[str, ...] | list[str],
@@ -182,6 +217,10 @@ def write_molpro_point_input(
                 f"Molpro orbital basis artifact does not exist: {definition_path}"
             )
         definition_lines = definition_path.read_text(encoding="utf-8").strip().splitlines()
+        # Molpro 2027.1 can exhaust BINPUT's data limit while reading a full
+        # element library. The protocol still verifies and keeps the original
+        # artifact; the point deck needs only the shells of its own elements.
+        definition_lines = _scope_molpro_element_basis(definition_lines, atoms)
         standard_f12_cardinal = {
             "cc-pv(d+d)z": ("cc-pVDZ", "vdz-f12/cabs", "avdz"),
             "cc-pv(t+d)z": ("cc-pVTZ", "vtz-f12/cabs", "avtz"),

@@ -19,7 +19,7 @@ def _exports(module: str, names: str, *, absolute: bool = False) -> dict[str, st
 
 
 _LAZY_EXPORTS = {
-    **_exports("reaction_contacts", "ReactionContact OracleReactionContacts hydrogen_abstraction_contacts contacts_from_oracle_channels reaction_contacts_from_request"),
+    **_exports("reaction_contacts", "ReactionContact OracleReactionContacts hydrogen_abstraction_contacts trigonal_carbon_addition_contacts contacts_from_oracle_channels reaction_contacts_from_request"),
     **_exports("matrix_chem.permutation_inversion_scan", "extend_permutation_inversion_from_scan", absolute=True),
     **_exports(
         "matrix_chem.permutation_inversion_grid",
@@ -160,6 +160,10 @@ _LAZY_EXPORTS = {
     **_exports(
         "coordination_input",
         "ORACLE_COORDINATION_INPUT_SCHEMA coordination_input_json_schema load_coordination_input materialize_haptic_interaction_requests validate_coordination_input",
+    ),
+    **_exports(
+        "zaff_background",
+        "ORACLE_ZAFF0_BACKGROUND_SCHEMA OracleHapticInteraction OracleZaff0Background build_zaff0_background",
     ),
     **_exports(
         "auxiliary_contacts",

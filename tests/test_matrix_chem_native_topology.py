@@ -211,7 +211,7 @@ def test_weak_acyclic_link_is_a_transition_contact_not_a_primary_bond():
         np.asarray((6, 6)),
     )
 
-    discrete = DiscreteGraph(graph)
+    discrete = DiscreteGraph(graph, transitional_contact_policy="pauling-only")
 
     assert discrete.bonds == []
     assert discrete.transitional_contacts == ((0, 1),)

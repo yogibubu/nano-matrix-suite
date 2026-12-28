@@ -57,6 +57,10 @@ def contact_chart_primitives(contact, fragments, bonds, coords, *, _topology=Non
                 )
                 if reference is not None:
                     gauges.add(reference)
+                # Collinear fourth atoms do not define a transverse gauge.
+                # The native three-atom convention handles a fully linear side.
+                gauges = {g for g in gauges if linear_bend_reference_atom(
+                    ordered, coords, candidate_indices=(g,)) is not None}
                 for gauge in sorted(gauges) if gauges else (None,):
                     for mode in (-1, -2):
                         yield Primitive("linear_bend", ordered, mode,
@@ -83,7 +87,15 @@ def contact_chart_primitives(contact, fragments, bonds, coords, *, _topology=Non
         outer = tuple(a for a in group if a != endpoint)
         for center, out in permutations(outer, 2):
             for triple in permutations((endpoint-1, opposite-1, out-1)):
-                yield Primitive("out_of_plane", (center-1, *triple))
+                atoms = (center-1, *triple)
+                origin = coords[atoms[0]]
+                normal = np.cross(coords[atoms[1]]-origin, coords[atoms[2]]-origin)
+                out = coords[atoms[3]]-origin
+                denominator = float(np.linalg.norm(normal)*np.linalg.norm(out))
+                # Retain differentiable charts only; U at a zero plane or
+                # exactly +/-pi/2 cannot provide a smooth Wilson row.
+                if denominator > 1.e-12 and abs(float(np.dot(normal,out))) < (1.-1.e-12)*denominator:
+                    yield Primitive("out_of_plane", atoms)
 
 
 def linear_axis_primitives(bonds, coords):

@@ -4,6 +4,8 @@ from dataclasses import dataclass
 import json
 import hashlib
 import numpy as np
+
+from matrix_numerics.fourier_fit import fourier_roughness_weights, solve_fourier_least_squares
 from .periodic_hermite import angular_features
 from .analytic_fit_policy import validate_sample_plan,POLICY_ID,POLICY_SHA256
 
@@ -182,6 +184,7 @@ def fit_rational_periodic_eg(angles,energies,gradients,*,origin,gradient,curvatu
     if isinstance(fourier_degree,bool) or not isinstance(fourier_degree,int) or fourier_degree<2:
         raise ValueError('Fourier degree must be an integer >=2')
     powers=np.arange(4 if reflection_even else 3,2*fourier_degree+1,2 if reflection_even else 1)[:,None]
+    weights = fourier_roughness_weights((powers + 1) // 2)
     A=angular_features(q[:,None],powers,[1]);D=angular_features(q[:,None],powers,[1],[1])
     t=1-np.cos(q);tp=np.sin(q);N=gradient*np.sin(q)+curvature*t;Np=gradient*np.cos(q)+curvature*tp
     def solve(b):
@@ -192,9 +195,10 @@ def fit_rational_periodic_eg(angles,energies,gradients,*,origin,gradient,curvatu
             system=np.vstack((a,derivative_length*da));rhs=np.r_[rhs,derivative_length*(g-db)]
         scale=np.linalg.norm(system,axis=0)
         if np.any(scale==0):raise ValueError('unidentified periodic rational feature')
-        c,_,rank,singular=np.linalg.lstsq(system/scale,rhs,rcond=1.e-12)
+        _,_,rank,singular=np.linalg.lstsq(system/scale,rhs,rcond=1.e-12)
         if rank!=len(powers):raise ValueError('periodic rational fit not identified')
-        c=c/scale;res=system@c-rhs
+        c=solve_fourier_least_squares(system/scale,rhs,weights/scale)/scale
+        res=system@c-rhs
         return float(res@res),c,float(singular[0]/singular[-1])
     search=np.r_[np.linspace(-.499,.5,31),np.geomspace(.501,100,25)]
     best=min(range(len(search)),key=lambda i:solve(search[i])[0])

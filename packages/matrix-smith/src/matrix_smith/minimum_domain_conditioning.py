@@ -1327,8 +1327,12 @@ def _normalized_condition(
 
 
 def _internal_gic_indices(definition: GICDefinition) -> tuple[int, ...]:
+    # Contact L/U retain their mathematical family, but their frozen role
+    # is interfragment. Never project a replaceable support against itself.
+    support = frozenset(_selected_support_slots(definition))
     return tuple(
-        index for index, gic in enumerate(definition.gics) if gic.family not in _INTER_FAMILIES
+        index for index, gic in enumerate(definition.gics)
+        if gic.family not in _INTER_FAMILIES and index not in support
     )
 
 

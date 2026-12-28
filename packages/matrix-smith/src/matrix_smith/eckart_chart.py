@@ -183,6 +183,37 @@ class EckartConstrainedGICChart:
             self._cache[key] = position
         return self._cache[key].copy()
 
+    def cartesian_jet_at_geometry(self, position: np.ndarray, displacement_map=None):
+        """Exact implicit first/second jet in this chart's fixed Eckart gauge.
+
+        Reuses the resident analytic B-prime owner. Unlike the native 1/R
+        displacement adapter this retains the caller's original GIC variables.
+        A supplied map merely selects/scales those same frozen directions.
+        """
+        from matrix_zaff.bmatrix_derivative import build_sparse_gic_b_matrix_derivative
+        x=np.asarray(position,float)
+        if x.shape!=self.reference_angstrom.shape or not np.all(np.isfinite(x)):
+            raise ValueError('Matching finite Cartesian geometry required')
+        n=self.definition.rank
+        transform=np.eye(n) if displacement_map is None else np.asarray(displacement_map,float)
+        if transform.ndim!=2 or transform.shape[0]!=n or not np.all(np.isfinite(transform)):
+            raise ValueError('Finite displacement map in the frozen GIC chart required')
+        b=np.asarray(build_gic_b_matrix(self.definition,coordinates_angstrom=x).rows)
+        prime=build_sparse_gic_b_matrix_derivative(self.definition,coordinates_angstrom=x,parallel_workers=1)
+        if prime.numerical_fallback_primitives:
+            raise ValueError('Analytic B-prime required for the molecular coordinate jet')
+        system=np.vstack((b,self._rigid_rows));m=transform.shape[1]
+        first=np.linalg.solve(system,np.vstack((transform,np.zeros((6,m)))))
+        rhs=np.einsum('aij,ik,jl->akl',prime.to_dense(),first,first,optimize=True)
+        second=-np.linalg.solve(system,np.vstack((rhs.reshape(n,-1),np.zeros((6,m*m))))).reshape(x.size,m,m)
+        return x.copy(),first,second
+
+    def cartesian_jet(self,displacement,displacement_map=None):
+        """Realize a chart point and return its analytic Cartesian two-jet."""
+        q=np.asarray(displacement,float)
+        transform=np.eye(self.definition.rank) if displacement_map is None else np.asarray(displacement_map,float)
+        return self.cartesian_jet_at_geometry(self.geometry_at_displacement_angstrom(transform@q),transform)
+
 
 def build_eckart_constrained_gic_chart(
     definition: GICDefinition,

@@ -88,6 +88,24 @@ def rigid_forces_and_torques(
     return np.asarray(force, dtype=float), np.asarray(torque, dtype=float)
 
 
+def rigid_advance_orientations(quaternions, angular_momenta, inertias, mobile, duration):
+    """Batch the existing implicit-midpoint rotation, at its original tolerance."""
+
+    if _mifune_native is None:
+        raise RuntimeError(f"{NATIVE_EXTENSION_NAME} is unavailable")
+    return np.asarray(_mifune_native.rigid_advance_orientations(
+        quaternions, angular_momenta, inertias, mobile, duration,
+    ))
+
+
+def native_rigid_orientation_available() -> bool:
+    """Older installed extensions retain the scalar reference path."""
+
+    return _mifune_native is not None and hasattr(
+        _mifune_native, "rigid_advance_orientations"
+    )
+
+
 def minimum_site_distance(
     centers_bohr: np.ndarray,
     sites_bohr: np.ndarray,
@@ -109,4 +127,6 @@ __all__ = [
     "native_mifune_build_info",
     "rigid_atomic_coordinates",
     "rigid_forces_and_torques",
+    "rigid_advance_orientations",
+    "native_rigid_orientation_available",
 ]

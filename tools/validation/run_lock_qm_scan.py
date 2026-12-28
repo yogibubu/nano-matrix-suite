@@ -48,7 +48,7 @@ from matrix_gaussian import (
 )
 
 ROUTE = "#p B3LYP/6-311++G(d,p) Opt=(AddGIC,MaxCycles=80) Int=UltraFine SCF=XQC"
-FORMCHK = "/example/compute-workspace/gaussian_versions/gdv.j32/gdv/formchk"
+FORMCHK = "/home/enzo/gaussian_versions/gdv.j32/gdv/formchk"
 COMMAND_LOCK = threading.Lock()
 SSH_OPTIONS = [
     "-o",
@@ -394,7 +394,7 @@ def run_point(out, point_id, manifest, timeout):
                 "env",
                 f"MATRIX_QM_NPROC={manifest['nproc']}",
                 f"MATRIX_QM_MEM={manifest['memory']}",
-                "/example/compute-workspace/matrix/bin/matrix-submit",
+                "/home/enzo/matrix/bin/matrix-submit",
                 manifest["engine"],
                 f"{remote_dir}/{inp.name}",
             ],

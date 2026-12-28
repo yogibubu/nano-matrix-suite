@@ -25,6 +25,7 @@ from .route_policy import (
     gaussian_route_digest,
     gaussian_route_violations,
     validate_gaussian_route_policy,
+    authorized_frozen_restart_rules,
 )
 
 
@@ -312,6 +313,7 @@ def validate_gaussian_input_route_policy(
     """Enforce the frozen route policy immediately before Gaussian execution."""
 
     routes = gaussian_input_routes(input_path)
+    frozen_rules = authorized_frozen_restart_rules(input_path)
     overrides_by_digest = {override.route_sha256: override for override in route_overrides}
     used_digests: set[str] = set()
     for route in routes:
@@ -322,7 +324,8 @@ def validate_gaussian_input_route_policy(
             override = overrides_by_digest.get(digest)
             if override is not None:
                 used_digests.add(digest)
-        validate_gaussian_route_policy(route, override=override)
+        if not (violations and violations <= frozen_rules):
+            validate_gaussian_route_policy(route, override=override)
     unused = set(overrides_by_digest) - used_digests
     if unused:
         raise GaussianRoutePolicyError(

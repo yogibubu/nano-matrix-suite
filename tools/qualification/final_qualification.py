@@ -12,8 +12,8 @@ from matrix_dvr import hardware_benchmark_matrix, validate_before_sync
 
 
 ROOT = Path(__file__).resolve().parents[2]
-H2O2_DESKTOP = Path("/example/local-workspace/Desktop/meyer-caminati-tunneling/examples/h2o2/tunneling-results")
-THF = Path("/example/local-workspace/Desktop/meyer-caminati-tunneling/puckering_dvr/examples/xyz/thf_optimized.xyz")
+H2O2_DESKTOP = Path("/Users/vincenzobarone/Desktop/meyer-caminati-tunneling/examples/h2o2/tunneling-results")
+THF = Path("/Users/vincenzobarone/Desktop/meyer-caminati-tunneling/puckering_dvr/examples/xyz/thf_optimized.xyz")
 
 
 def check_case(name: str, path: Path) -> dict[str, object]:

@@ -67,6 +67,23 @@ class SonicRovibrationalConstants:
         return self.tau_prime_cm / _CM_PER_MHZ
 
 
+def quartic_rotational_tensor_from_modal_metric(frequencies_cm, metric_first_cm, *, retained_modes=None):
+    """Eq. 52 in the supplied body frame, with an explicit passive partition.
+
+    tau multiplies the ordered product Ja Jb Jc Jd / 4. The force/metric
+    normalizations match the full rovibrational contraction below.
+    """
+    w=np.asarray(frequencies_cm,float);g=np.asarray(metric_first_cm,float);n=len(w)
+    if w.ndim!=1 or not n or np.any(w<=0) or not np.all(np.isfinite(w)) or g.ndim!=3 or g.shape[0]!=g.shape[1] or g.shape[2]!=n or g.shape[0]-n not in (2,3) or not np.all(np.isfinite(g)):
+        raise ValueError('Positive modal frequencies and complete first metric required')
+    indices=np.arange(n) if retained_modes is None else np.asarray(retained_modes)
+    if indices.size==0:indices=indices.astype(int)
+    if indices.ndim!=1 or indices.dtype.kind not in 'iu' or len(set(indices.tolist()))!=len(indices) or np.any(indices<0) or np.any(indices>=n):
+        raise ValueError('Unique valid retained mode indices required')
+    derivative=g[n:,n:,:][:,:,indices]
+    return -.5*np.einsum('abi,cdi,i->abcd',derivative,derivative,1/w[indices],optimize=True)
+
+
 def rovibrational_constants_from_modal_derivatives(
     frequencies_cm: np.ndarray,
     cubic_cm: np.ndarray,
@@ -179,11 +196,7 @@ def rovibrational_constants_from_modal_derivatives(
                 alpha[group, :] = alpha[group, :].mean(axis=0)
     # The asymmetric-top alpha formula and Eq. 50 must have the same trace.
     # Report Eq. 50 as the authoritative resonance-free ground-state result.
-    rotational_derivative = g1[n:, n:, :]
-    tau = -0.5 * np.einsum(
-        "abi,cdi,i->abcd", rotational_derivative, rotational_derivative,
-        1 / w, optimize=True,
-    )
+    tau = quartic_rotational_tensor_from_modal_metric(w, g1)
     tau_prime = np.empty((rcount, rcount))
     for axis in range(rcount):
         for other in range(rcount):

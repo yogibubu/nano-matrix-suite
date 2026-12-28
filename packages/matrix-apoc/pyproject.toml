@@ -4,35 +4,36 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "matrix-apoc"
-version = "0.1.0rc9"
+version = "0.1.0rc10"
 description = "APOC electronic-state, density, Fock, and population services for MATRIX"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
-  "matrix-core==0.1.0rc9",
-  "matrix-chem==0.1.0rc9",
-  "matrix-qm==0.1.0rc9",
+  "matrix-core==0.1.0rc10",
+  "matrix-chem==0.1.0rc10",
+  "matrix-qm==0.1.0rc10",
   "numpy>=1.24",
 ]
 
 [project.optional-dependencies]
-gaussian = ["matrix-gaussian==0.1.0rc9"]
-pyscf = ["matrix-pyscf[runtime]==0.1.0rc9"]
+coordinate-embedding = ["matrix-smith==0.1.0rc10"]
+gaussian = ["matrix-gaussian==0.1.0rc10"]
+pyscf = ["matrix-pyscf[runtime]==0.1.0rc10"]
 gaussian-fchk = [
-  "matrix-pyscf[runtime]==0.1.0rc9",
+  "matrix-pyscf[runtime]==0.1.0rc10",
   "qc-iodata>=1.0",
 ]
 trexio = ["trexio>=2.5"]
 orca = [
-  "matrix-orca==0.1.0rc9",
-  "matrix-pyscf[runtime]==0.1.0rc9",
+  "matrix-orca==0.1.0rc10",
+  "matrix-pyscf[runtime]==0.1.0rc10",
   "qc-iodata>=1.0",
   "trexio>=2.5",
 ]
 all = [
-  "matrix-gaussian==0.1.0rc9",
-  "matrix-orca==0.1.0rc9",
-  "matrix-pyscf[runtime]==0.1.0rc9",
+  "matrix-gaussian==0.1.0rc10",
+  "matrix-orca==0.1.0rc10",
+  "matrix-pyscf[runtime]==0.1.0rc10",
   "qc-iodata>=1.0",
   "trexio>=2.5",
 ]

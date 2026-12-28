@@ -103,11 +103,11 @@ Analytic electronic derivative qualification belongs to the unscaled fields.
   of loaded MATRIX sources and the native extension. TI checkpoints remain
   runtime caches on Oracle and are not needed for a fresh calculation.
 
-Oracle run root: `/example/compute-workspace/MATRIX-runs/tda-vh-vacuum-water-20261022-v1`.
-Use `/example/compute-workspace/.venvs/matrix/bin/python`, OMP/OPENBLAS at one thread and 8 SATI
+Oracle run root: `/home/enzo/MATRIX-runs/tda-vh-vacuum-water-20261022-v1`.
+Use `/home/enzo/.venvs/matrix/bin/python`, OMP/OPENBLAS at one thread and 8 SATI
 workers. For each environment run `scale_fields.py --environment ...`, then
 `run.py --environment ...` with SATI_SOURCE set to the existing
-`/example/compute-workspace/Documents/git/software/nano-MATRIX-lock-rovib-v01` checkout.
+`/home/enzo/Documents/git/software/nano-MATRIX-lock-rovib-v01` checkout.
 Run `analyze.py` locally with NumPy, SciPy and Matplotlib for the report and
 figures. The input analytic force fields come from the archived first report;
 no finite-difference Hessian enters the spectra.

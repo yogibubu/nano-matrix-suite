@@ -201,6 +201,9 @@ def default_thermo_export_dir(xyzin: Path | str) -> Path:
 
 
 def load_thermo_kinetics_gui_state(path: Path | str) -> ThermoKineticsGuiState:
+    # KINETICS is an optional GUI adapter. Keep it lazy so importing ORACLE
+    # does not participate in the GF/SMITH/TRINITY integration cycle.
+
     target = Path(path)
     empty = _empty_state(target, exists=target.exists())
     if not target.exists():
@@ -356,3 +359,13 @@ def _existing_path(path: Path) -> Path | None:
 
 def _format_value(value: float | None) -> str:
     return "" if value is None else f"{float(value):.12g}"
+
+
+def __getattr__(name):
+    if name in {'read_kinetics_section'}:
+        from importlib import import_module
+        owner = import_module('matrix_kinetics')
+        value = getattr(owner, {'read_kinetics_section': 'read_kinetics_section'}[name])
+        globals()[name] = value
+        return value
+    raise AttributeError(name)

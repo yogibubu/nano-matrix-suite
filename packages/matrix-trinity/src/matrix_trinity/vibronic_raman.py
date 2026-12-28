@@ -77,15 +77,25 @@ def _channels(model,temperature,initial_quanta,final_quanta,maximum_class,maximu
     return initial,final,ii,ff,population
 
 
-def _results(laser,ground,final,ii,ff,populations,tensor,diagnostics,models,method):
-    wi=models[0].initial_frequencies_cm;shifts=(final[ff]-ground[ii])@wi
-    scattered=laser[:,None]-shifts[None,:]
+def raman_orientation_invariants(tensor):
+    """Existing isotropic 90-degree contractions, reusable for anharmonic tensors.
+
+    Preserve the complex nonsymmetric tensor, including its antisymmetric part.
+    Photon factors, populations and electronic-state amplitudes belong outside.
+    """
     trace=np.trace(tensor,axis1=-2,axis2=-1)
     symmetric=.5*(tensor+tensor.swapaxes(-1,-2));antisymmetric=.5*(tensor-tensor.swapaxes(-1,-2))
-    deviator=symmetric-trace[:,:,None,None]*np.eye(3)[None,None,:,:]/3
+    deviator=symmetric-trace[...,None,None]*np.eye(3)/3
     snorm=np.sum(abs(deviator)**2,axis=(-2,-1));anorm=np.sum(abs(antisymmetric)**2,axis=(-2,-1))
     parallel=abs(trace)**2/9+2*snorm/15
     perpendicular=snorm/10+anorm/6
+    return parallel,perpendicular
+
+
+def _results(laser,ground,final,ii,ff,populations,tensor,diagnostics,models,method):
+    wi=models[0].initial_frequencies_cm;shifts=(final[ff]-ground[ii])@wi
+    scattered=laser[:,None]-shifts[None,:]
+    parallel,perpendicular=raman_orientation_invariants(tensor)
     au_polarizability=physical_constants['atomic unit of electric polarizability'][0]
     # Photon-count differential cross section (power convention adds nu_s/nu_L).
     prefactor=au_polarizability**2/(16*np.pi**2*epsilon_0**2*c**4)

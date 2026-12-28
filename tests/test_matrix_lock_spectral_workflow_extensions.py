@@ -165,12 +165,15 @@ def test_profile_correlated_channel_covariance_and_cli(tmp_path):
 
 def test_lock_studio_review_panel_and_job_action(tmp_path,monkeypatch):
     pytest.importorskip('PySide6');monkeypatch.setenv('QT_QPA_PLATFORM','offscreen')
-    from PySide6.QtWidgets import QApplication
+    from PySide6.QtWidgets import QApplication, QMessageBox
     from matrix_gui.project import open_matrix_project
     from matrix_gui.registry import matrix_tool_window
     from matrix_gui.windows import create_tool_window
     from matrix_gui.actions import lock_assignment_workflow_action
     from matrix_gui.atomic_io import atomic_json_write
+    # Unexpected loading errors must fail this automated check, not leave a
+    # modal dialog waiting indefinitely on an unattended compute host.
+    monkeypatch.setattr(QMessageBox, 'critical', lambda *args: pytest.fail(str(args[2])))
     app=QApplication.instance() or QApplication([])
     state=open_matrix_project(workdir=tmp_path/'workspace')
     window=create_tool_window(matrix_tool_window('rotational'),state,lambda _:None)

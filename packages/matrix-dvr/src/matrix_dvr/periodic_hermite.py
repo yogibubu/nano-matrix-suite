@@ -7,6 +7,8 @@ zero reference value, gradient and Hessian. No electronic callback is present.
 from dataclasses import dataclass
 from functools import lru_cache
 import numpy as np
+
+from matrix_numerics.fourier_fit import fourier_roughness_weights, solve_fourier_least_squares
 from .analytic_fit_policy import validate_sample_plan,POLICY_ID
 
 @lru_cache(maxsize=None)
@@ -184,7 +186,12 @@ def fit_periodic_hermite_surface(coordinates,observations,reference_hessian,*,po
     A=(matrices*f[:,None,None]*w[None,:,None])[observed];rhs=((y-base)*f[:,None]*w)[observed]
     U,s,Vt=np.linalg.svd(A,full_matrices=False)
     if not len(s) or s[0]<=0:raise ValueError("No identifiable periodic coefficients in observed data")
-    keep=s>rcond*s[0];coef=Vt[keep].T@((s[keep]/(s[keep]**2+ridge*s[0]**2))*(U[:,keep].T@rhs))
+    keep = s > rcond * s[0]
+    identified = Vt[keep].T
+    weights = fourier_roughness_weights((p + 1) // 2)
+    coef = identified @ solve_fourier_least_squares(
+        A @ identified, rhs, weights[:, None] * identified, regularization=ridge * s[0]**2,
+    )
     result=PeriodicHermiteSurface(h,p,coef,scale,extent,global_reflection_even);pred=np.array([result.evaluate(q,o) for o in orders]);error=pred-y
     def rms(section):
         values=error[section][observed[section]]

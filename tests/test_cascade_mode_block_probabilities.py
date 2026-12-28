@@ -91,7 +91,11 @@ def test_targeted_native_factory_keeps_complete_resonance_exclusions(monkeypatch
         np.diag(w/(HESSIAN_EIGENVALUE_TO_CM**2/CM_PER_HARTREE)),np.zeros_like(c),np.zeros_like(q),0.,quartic_coverage='semidiagonal')
     full=solve_sonic_gvpt2(field,max_quanta=2,resonance_policy='gdv')
     assert full.blocks
-    reference=dict(states=np.array(full.states),block_count=len(full.blocks))
+    from matrix_trinity.gvpt2_operator import property_fermi_partition
+    partition=property_fermi_partition(full,field)
+    reference=dict(states=np.array(full.states),frequencies_cm=w,block_count=len(full.blocks),
+        virtual_fermi_shifts=np.asarray(partition['fermi_shifts'],dtype=int),
+        virtual_fermi_zero_cm=partition['fermi_numerical_zero_cm'])
     for i,b in enumerate(full.blocks):
         reference[f'indices_{i}']=b['indices'];reference[f'h_{i}']=b['hamiltonian_cm']
     targeted=factory(tmp_path,reference)

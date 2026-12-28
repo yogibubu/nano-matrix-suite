@@ -379,3 +379,23 @@ def test_linear_hcn_semidiagonal_fixture_reproduces_delta_bvib():
         (-2302.52984895, -2302.52984895, 0.0),
         atol=1.0e-6,
     )
+
+
+@pytest.mark.parametrize("excluded,expected", [((1,), (5., 10., 15.)), ((2,), (-1., -2., -3.)), ((1, 2), (0., 0., 0.))])
+def test_explicit_modes_override_printed_full_rotational_corrections(tmp_path, excluded, expected):
+    log=tmp_path / "explicit_modes.log"
+    log.write_text(_gaussian_rovib_log())
+    data=parse_gaussian_rovib_log(log, exclude_modes=excluded)
+    assert data.deltabvib.source == "gaussian-alpha"
+    assert data.deltabvib.excluded_modes == excluded
+    np.testing.assert_allclose((data.deltabvib.delta_A_MHz, data.deltabvib.delta_B_MHz, data.deltabvib.delta_C_MHz), expected)
+
+
+def test_explicit_modes_require_resolved_contributions_when_totals_are_present(tmp_path):
+    text=_gaussian_rovib_log()
+    start=text.index("Vibro-Rot alpha Matrix")
+    end=text.index("Rotational Constants", start)
+    log=tmp_path / "totals_only.log"
+    log.write_text(text[:start]+text[end:])
+    data=parse_gaussian_rovib_log(log, exclude_modes=(1,))
+    assert data.deltabvib is None or not data.deltabvib.available

@@ -322,6 +322,49 @@ def fit_assigned_spectrum(
     model: SpinHyperfineModel,
     request: Mapping[str, Any],
 ) -> SpectralFitResult:
+    """Identify the low-J rotational constants before the requested fit."""
+    working = request
+    starting = {"status": "inapplicable"}
+    if request.get("schema") == SPECTRAL_FIT_SCHEMA and not model.electron.two_S:
+        paths = {f"rotor.{axis}_MHz" for axis in "ABC"}
+        variables = request.get("variables", ())
+        selected = [(i, var) for i, var in enumerate(variables)
+                    if var.get("path") in paths and "targets" not in var]
+        rows = request.get("observations", ())
+        low = [row for i, row in enumerate(rows)
+               if all(state.N <= 6 for state in _observation_states(SpectralObservation.from_dict(row, i)))]
+        starting = {"status": "insufficient_low_J", "J_max": 6, "observations": len(low),
+                    "variables": [var["path"] for _, var in selected]}
+        if selected and len(low) >= len(selected):
+            if len(low) == len(rows) and len(selected) == len(variables):
+                starting["status"] = "rotational_only"
+            else:
+                first = dict(request, observations=low, variables=[var for _, var in selected])
+                # Keep the caller's fixed Hamiltonian and bounds. A small
+                # finite-difference Jacobian also handles resolved quadrupole lines.
+                first["options"] = {**request.get("options", {}), "jacobian": "three_point"}
+                trial = _fit_assigned_spectrum(parameters, model, first)
+                rank = trial.payload["uncertainty_analysis"]["experimental_only"]["rank"]
+                starting.update(rank=rank, status="unresolved")
+                if trial.payload["success"] and rank == len(selected):
+                    fitted = [dict(var) for var in variables]
+                    recognized = {}
+                    for i, var in selected:
+                        name = var["path"].split(".")[1]
+                        value = getattr(trial.parameters, name)
+                        fitted[i]["initial"] = value
+                        recognized[name] = value
+                    working = dict(request, variables=fitted)
+                    starting.update(status="converged", parameters=recognized)
+    result = _fit_assigned_spectrum(parameters, model, working)
+    return replace(result, payload={**result.payload, "rotational_initialization": starting})
+
+
+def _fit_assigned_spectrum(
+    parameters: NativeRotorParameters,
+    model: SpinHyperfineModel,
+    request: Mapping[str, Any],
+) -> SpectralFitResult:
     """Fit a rigid-rotor fine/hyperfine model to assigned line frequencies."""
     if request.get("schema") != SPECTRAL_FIT_SCHEMA:
         raise ValueError(f"unsupported spectral-fit schema: {request.get('schema')!r}")

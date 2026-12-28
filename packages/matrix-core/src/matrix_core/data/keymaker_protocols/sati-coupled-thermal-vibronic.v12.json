@@ -1,0 +1,54 @@
+{
+  "schema": "matrix.keymaker.protocol_manifest.v1",
+  "protocol_id": "sati-coupled-thermal-vibronic.v12",
+  "manifest_version": "12.0.0",
+  "status": "approved",
+  "owner_operation": "trinity",
+  "entrypoint": "KEYMAKER",
+  "title": "Certified trial-subspace enrichment with unchanged thermal propagation",
+  "summary": "Use a separately certified compact operator for trial directions only; retain the complete original Hamiltonian in every physical time exponential. AS uses planar minimum displacements and S0 curvatures; harmonic and DVR models retain their independent convergence tests.",
+  "calculation_protocol": "spectroscopy.variational.v1",
+  "aliases": [],
+  "dependencies": [
+    "sati-coupled-thermal-vibronic.v11"
+  ],
+  "routes": [],
+  "inputs": [
+    {
+      "name": "configuration",
+      "schema": "matrix.trinity.coupled_thermal_request.v12",
+      "required": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "result",
+      "schema": "matrix.trinity.coupled_thermal_result.v12",
+      "required": true
+    }
+  ],
+  "gates": [
+    "Retain the complete common electronic and nuclear gauge, signed potential and kinetic matrices, MC vertical references, FC/HT fields and both DVR sectors",
+    "Project local q2 and p2 operator products before truncating their exterior ladder state",
+    "Qualify the sum-of-products MPO in operator norm; retain its error certificate and all source strengths without renormalization",
+    "Use the same Gaussian linewidth, temperature and declared spectral, initial-state and basis tolerances",
+    "Compare with exact physical Boltzmann spectra, the previous finite operators and the analytic VG TD reference",
+    "Require identified original Gibbs input and artifact checksums, identical initial Hamiltonian, temperature and coordinate reference, original purification tolerance, successive density/partition convergence and a tensor conversion error certificate; retain every physical and auxiliary initial cross term",
+    "Converge local modal spaces and tensor approximation independently; numerical response convergence alone never qualifies a molecular spectrum",
+    "Preserve time-packet checkpoints with identified input and operator hashes; no completed propagation is restarted",
+    "No new electronic points, fit changes or deletion of negative final curvatures; obey the existing workspace and Krylov action limits",
+    "Qualify two-site, nonlocal and coupled FC/HT-DVR responses against the original dense Hamiltonian; test reversal and checkpoint reuse without renormalizing propagated packets",
+    "Compare successive real-time steps and tensor truncations against the unchanged spectral L1 tolerance before molecular promotion; preserve local/modal convergence as a separate test",
+    "Count full H-packet enrichment actions under the existing action budget and report local effective-H actions separately; use only the Gaussian-filtered tail bound for zero padding",
+    "The sum of trial-operator and vector-action error bounds must fit the existing first-order enrichment budget; local exponentials always use the original Hamiltonian",
+    "For AS retain supplied planar minimum positions with initial-state force constants and metric; declare any auxiliary state retaining its VH expansion",
+    "Require independent projected-product error certificates including exterior ladder states for every compressed operator"
+  ],
+  "implementation": {
+    "owner_api": "matrix_trinity.thermal_tensor_response",
+    "action": "run_tensor_thermal_workflow"
+  },
+  "coordinate_policy": "SMITH ESALC-I and LINK retain the approved finite DVR path. All AH/VH fields, signed couplings and optical operators must be transported to one identified nuclear/electronic reference before spectral assembly.",
+  "backend_policy": "SATI consumes completed qualified Gaussian fields and analytic DVR operators on the authorized compute host. New electronic data follow separate approved acquisition protocols.",
+  "change_policy": "new_version_and_explicit_approval"
+}

@@ -5,11 +5,6 @@ from matrix_trinity.hw_h31_protocol import (PROTOCOL_ID,IDENTITIES,
     freeze_hw_h31_plan,qualify_hw_h31)
 
 
-@pytest.fixture(autouse=True)
-def configured_oracle(monkeypatch):
-    monkeypatch.setenv("MATRIX_ORACLE_COMPUTE_HOST", "oracle.example.invalid")
-
-
 def case():
     request=dict(schema='matrix.trinity.perturbative_hw_h31_request.v1',
         protocol_sha256=load_keymaker_protocol_library().resolve(PROTOCOL_ID).sha256,
@@ -26,7 +21,7 @@ def case():
                 metric_derivatives=['fine'],retained_polyad=['closed'],phase_tracking=['matched'])))
     plan=freeze_hw_h31_plan(request)
     ev=dict(schema='matrix.trinity.perturbative_hw_h31_evidence.v1',plan_sha256=plan['plan_sha256'],
-        identities=request['identities'],execution=dict(hostname='oracle.example.invalid',hardware_model=''),
+        identities=request['identities'],execution=dict(hostname='oracle.sns.it',hardware_model=''),
         finite_virtual_closure_complete=True,bare_and_induced_reported=True,both_endpoint_normalization=True,
         no_internal_denominator_divided=True,same_field_two_charts=True,signed_phase_transport=True,
         closed_coefficient_equations_verified=True,PDVCI_not_used_to_define_coefficients=True,

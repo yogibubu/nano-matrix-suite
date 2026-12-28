@@ -140,11 +140,12 @@ def test_native_small_scf_uses_the_same_mixer_rms_as_dense_path() -> None:
     before = calculator._active_native_context.dense_observables(input_density)
     after = calculator._active_native_context.dense_observables(result.density)
     upper = np.triu_indices(3)
+    quadrupole_weight = np.where(upper[0] == upper[1], 1., np.sqrt(2.))
     differences = np.concatenate((
         (after[0] - before[0]).ravel(),
         (after[2] - before[2]).ravel(),
-        (after[3][:, upper[0], upper[1]]
-         - before[3][:, upper[0], upper[1]]).ravel(),
+        ((after[3][:, upper[0], upper[1]]
+          - before[3][:, upper[0], upper[1]]) * quadrupole_weight).ravel(),
     ))
     np.testing.assert_allclose(
         trace["mixer_residual_rms"],

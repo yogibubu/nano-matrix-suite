@@ -185,3 +185,61 @@ same continuity/ambiguity guard to that CSF; use `--mode roks` for two compatibl
 TREXIO states containing the common alpha/beta orbitals and mixed occupations.
 Its physical alpha and beta one-particle densities are equal. This descriptor
 is a spin-pure wavefunction contract, not an exact DFT spin-projection energy.
+
+## Electronic perturbed-matrix method (APOC-PMM)
+
+APOC owns backend-independent electronic PMM references and frame evaluation in
+`matrix_apoc.pmm`. LINK owns electronic backend acquisition and exports native
+GDV references through `matrix_link.electronic_pmm.export_gdv_pmm_reference`.
+The MATRIX-Gaussian package is an internal backend library, not a separate user
+tool. CYPHER retains cluster membership and physical ensemble weights; KeyMaker
+coordinates the solution-spectroscopy protocol. TRINITY owns subsequent
+vibronic/spectral assembly. GFN2's previous projected-charge API remains a
+compatible import of the APOC implementation.
+
+```sh
+matrix-apoc pmm --reference reference.npz --frames solvent_frames.npz --output fluctuations.npz
+```
+
+The frame file contains `point_charge_frames_bohr` and
+`point_charges_electron`. Coordinates, energies and charges use bohr, hartree
+and elementary-charge units. The fixed-geometry atomic-potential projection
+retains particle and hole contributions, signed inter-state matrix elements,
+and all declared TDA roots. It subtracts the representative's solvent field
+before rediagonalization, so the representative correction is exactly zero.
+Its particle-minus-hole form already removes the frozen ground-state
+contribution to excitation energies. It does not claim relaxed orbital or
+full spatial AO Coulomb response.
+
+For GDV, the LINK adapter reads the native eight-byte checkpoint record using
+GDV's own directory, obtains complete signed restricted-singlet TDA vectors,
+and checks them against full-precision binary-array checkpoint energies,
+orbitals and the native unrelaxed one-particle density. Rounded log vectors
+are never used to construct the perturbation. A changed QM region, incomplete
+MO space, full TDDFT vector, wrong spin, fragmented unsupported record or
+inconsistent density is rejected. External bath counts may differ explicitly
+while preserving the declared solvent charge model and total charge; the QM
+region and electronic basis remain unchanged.
+
+### One electronic reference, reusable across partitions
+
+For the common-reference PMM application, LINK provides the isolated solute (or
+an explicitly specified PCM solute), independently of structural clusters.
+APOC computes absolute PMM energies and signed state vectors once for every MD
+frame. The centroid is evaluated by that same model; its PMM energy is distinct
+from its accurate TDA or MC-DFT energy. CYPHER's
+`anchor_cached_electronic_values` forms the accurate centroid energy plus the
+member-minus-centroid PMM difference and reports physical weighted moments.
+Changing cluster count reuses the absolute cache. Cache identities bind the
+quantum reference, trajectory, charge model and units, not labels or centroids.
+See `protocols/keymaker/apoc-common-reference-pmm.v2/README.md`.
+
+### Relaxed electronic PMM
+
+The current route is `matrix-apoc pmm --model relaxed-coulomb`. It imports
+qualified relaxed GDV CI densities through LINK, uses exact Gaussian Coulomb
+integrals and includes the perturbed S0 energy. See the [KeyMaker application](../../protocols/keymaker/apoc-relaxed-electrostatic-pmm.v5/README.md)
+for vacuum, PCM and cluster response comparisons and 8/16/24-state qualification.
+Missing relaxed auxiliary-state densities stop evaluation. Earlier unrelaxed
+models remain explicit diagnostic options. Raw AO potentials can be cached
+independently of electronic states and clustering.

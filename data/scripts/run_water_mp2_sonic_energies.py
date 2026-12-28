@@ -15,7 +15,7 @@ import sys
 import numpy as np
 
 
-SOURCE = Path(os.environ.get("MATRIX_SOURCE", "/example/compute-workspace/nano-MATRIX"))
+SOURCE = Path(os.environ.get("MATRIX_SOURCE", "/home/enzo/nano-MATRIX"))
 sys.path[:0] = [str(path) for path in sorted((SOURCE / "packages").glob("*/src"))]
 
 from matrix_chem import preprocess_to_enriched_xyz, read_xyzin_geometry, write_validation_section
@@ -38,23 +38,23 @@ BACKEND_PROCESSORS = 8
 BACKEND_MEMORY_GB = 128
 
 ROOT = Path(
-    "/example/compute-workspace/nano-MATRIX/one-link-jobs/"
+    "/home/enzo/nano-MATRIX/one-link-jobs/"
     "water-mp2-sonic-energy-hessian-20260914"
 )
 SOURCE_XYZ = Path(
-    "/example/compute-workspace/nano-MATRIX/one-link-jobs/"
+    "/home/enzo/nano-MATRIX/one-link-jobs/"
     "water-mp2-sonic-test-20260914/water-mp2-optimized.xyz"
 )
 PBE0_LOG = Path(
-    "/example/compute-workspace/nano-MATRIX/one-link-jobs/"
+    "/home/enzo/nano-MATRIX/one-link-jobs/"
     "water-mp2-sonic-test-20260914/"
     "water-mp2-opt.log"
 )
 BASIS = Path(
-    "/example/compute-workspace/nano-MATRIX/one-link-jobs/method-step-calibration/"
+    "/home/enzo/nano-MATRIX/one-link-jobs/method-step-calibration/"
     "may-cc-pV(T+d)Z.gbs"
 )
-GDV = "/example/compute-workspace/gaussian_versions/gdv.j32/gdv/gdv"
+GDV = "/home/enzo/gaussian_versions/gdv.j32/gdv/gdv"
 
 
 def _frame_rotation(source: np.ndarray, target: np.ndarray) -> np.ndarray:

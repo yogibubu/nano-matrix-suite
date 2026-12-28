@@ -194,6 +194,56 @@ relation is exposed separately and is explicitly labeled asymptotic: a
 time-dependent metadynamics trajectory is never passed through the static
 umbrella formula.
 
+## Reduction of MOUSE isomer ensembles
+
+`matrix-cypher deduplicate-mouse endpoints.json ensemble.json` identifies
+equivalent optimized MOUSE geometries before L1 single points. Use
+`retain_population=True` in the native MOUSE optimizer and
+`matrix_cypher.mouse_ensemble.mouse_endpoint_record` to serialize coordinates,
+the perceived zero-based edges, final SCC charges, Mayer bond orders and
+available spin populations from the last electronic evaluation. Put these
+records in the manifest's `endpoints` array. Use the same `state` label
+only for matching Hamiltonians, charges, multiplicities and electronic states.
+Candidates without populations stay in the ensemble. The `--geometry-only`
+option supports comparisons on old archives.
+
+An element- and isotope-labelled graph hash and an energy window over sorted
+representatives select possible pairs. Bounds from the principal inertia
+moments and pair distances exclude geometrically incompatible pairs. A graph isomorphism
+supplies the atom mapping for proper-rotation RMSD and maximum displacement.
+The same mapping must agree with the SCC charges, Mayer orders, available spin
+populations and continuous ORACLE synthons. The more expensive synthon checks
+are cached and apply only after the other checks pass. The JSON output records
+the representatives, atom mappings and residuals. Use an optional
+`thresholds` object to override the pilot tolerances.
+
+Pass `--report-torsions` to report the signed angle, central Mayer order and
+classification of each proper bonded path on the surviving endpoints.
+The pilot classifier uses 0.65--1.20 for single-like bonds and 1.60--2.30
+for candidate double-bond stereochemistry. A candidate cis or trans
+assignment also requires a nearly planar path and distinguishable explicit
+substituents where both are present. These are atom-indexed geometric labels.
+Ring bonds, intermediate or weak orders, and nearly collinear planes are
+flagged for review. The orthogonal range is 75--105 degrees in absolute
+angle. The duplicate filter compares periodic angles under the same atom
+mapping as the electronic properties, with a default 30-degree tolerance.
+This avoids hard angular bins in duplicate decisions.
+
+Use `deduplicate_l1_geometries` on unscored inputs when combining distinct
+MOUSE endpoints with independent graph starts. This stricter pass compares
+only geometries in the same declared electronic state. It preserves the
+mapping of identical input geometries under symmetry permutations before any
+L1 single point or optimization is scheduled.
+
+CREGEN provides a literature comparison for sequential filtering by energy,
+rotational constants and RMSD. The use of graph isomorphism for symmetry-aware
+RMSD is also described in spyrmsd. Molassembler represents stereo configuration
+on the graph. The CYPHER workflow combines proper rotations with mapped
+continuous electronic checks and ORACLE synthons.
+[CREGEN](https://doi.org/10.1063/5.0197592),
+[spyrmsd](https://doi.org/10.1186/s13321-020-00455-2),
+[Molassembler](https://doi.org/10.1021/acs.jcim.0c00503).
+
 ## Command line
 
 Cluster a descriptor matrix stored in `.npy`:

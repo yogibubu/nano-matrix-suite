@@ -11,6 +11,27 @@ import numpy as np
 from .damped_periodic import damped_angular_features
 
 
+def inverse_distance_partition(distance, power=3, first=None):
+    """Positive cardinal weights and their analytic directional derivatives.
+
+    Exact coincident hits share unit weight. Callers must establish compatible
+    jets for coincident observations; this helper does not merge observations.
+    No small nonzero coefficient is discarded.
+    """
+    distance=np.asarray(distance,float)
+    if np.any(distance<0) or not np.isfinite(distance).all():raise ValueError('finite squared distances required')
+    hit=distance<1e-22;safe=np.where(hit,1.,distance)
+    logs=-power*np.log(safe);logs-=logs.max(axis=1,keepdims=True)
+    w=np.exp(logs);w/=w.sum(axis=1,keepdims=True)
+    atnode=hit.any(axis=1)
+    w[atnode]=hit[atnode]/hit[atnode].sum(axis=1,keepdims=True)
+    if first is None:return w
+    a=-power*np.asarray(first)/safe[:,:,None]
+    centered=a-np.einsum('pn,pnk->pk',w,a)[:,None,:]
+    dw=w[:,:,None]*centered;dw[atnode]=0.
+    return w,dw
+
+
 @dataclass(frozen=True)
 class PeriodicShepardHermiteField:
     nodes: np.ndarray
@@ -55,9 +76,8 @@ class PeriodicShepardHermiteField:
         delta=q[:,None,:]-self.nodes[None,:,:]
         distance=np.sum((2*np.sin(delta/2)/self.lengths)**2,axis=-1)
         hit=distance<1e-22;safe=np.where(hit,1.,distance)
-        logs=-self.power*np.log(safe);logs-=logs.max(axis=1,keepdims=True)
-        w=np.exp(logs);w/=w.sum(axis=1,keepdims=True)
-        atnode=hit.any(axis=1);w[atnode]=hit[atnode].astype(float)
+        w=inverse_distance_partition(distance,self.power)
+        atnode=hit.any(axis=1)
         weights={(0,)*d:w};eye=np.eye(d,dtype=int)
         if len(axes):
             dp=2*np.sin(delta)/self.lengths**2

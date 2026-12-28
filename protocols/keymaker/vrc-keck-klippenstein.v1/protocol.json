@@ -1,0 +1,48 @@
+{
+  "schema": "matrix.bane.klippenstein_method.v1",
+  "protocol_id": "vrc-keck-klippenstein.v1",
+  "version": "1.0.0",
+  "reference": {
+    "doi": "10.1016/S1540-7489(02)80152-3",
+    "section": "Theory D: Trajectory Simulations"
+  },
+  "launch": {
+    "surface": "canonical_positive_flux_minimum_at_d0",
+    "pivots": "undisplaced_reacting_atoms",
+    "distribution": "incoming_one_way_flux",
+    "partner": "reverse_all_momenta"
+  },
+  "indicator": {
+    "forward": "inner_before_launch_recrossing",
+    "reverse": "outer_before_inner",
+    "pair": "logical_and",
+    "geometry_only": true
+  },
+  "normalization": {
+    "rate": "one_way_launch_flux_times_mean_pair_indicator",
+    "transmission": "dynamic_rate_over_best_EJ_VRC_rate",
+    "no_recrossing_reference": 1,
+    "absolute_to_one_way_factor": 0.5
+  },
+  "reference_CH3_H": {
+    "inner_distance_bohr": 2.8,
+    "outer_distance_bohr": 15.0,
+    "trajectories_per_reported_result": 10000
+  },
+  "forbidden_indicator_fields": [
+    "maximum_energy_hartree",
+    "binding_fraction",
+    "signature_width_angstrom",
+    "minimum_membership",
+    "persistence_fs",
+    "absorber_strength",
+    "flux_side_time_window"
+  ],
+  "owners": {
+    "sampler": "matrix_kinetics.vrc_dynamics.canonical_recrossing",
+    "tracker": "matrix_kinetics.vrc_first_passage.KeckPairTracker",
+    "propagator": "matrix_mifune.rigid.RigidBodyVelocityVerlet",
+    "guard": "matrix_mifune.rigid.RigidBodyCollisionGuard"
+  },
+  "change_policy": "new_version_and_explicit_user_authorization"
+}

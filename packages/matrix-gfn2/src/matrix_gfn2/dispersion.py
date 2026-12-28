@@ -91,6 +91,7 @@ class SparseD4PreparedGeometry:
     pair_factor: np.ndarray
     cutoff_bohr: float
     omitted_pairs: int
+    cutoff_width_bohr: float = 0.05
 
 
 @dataclass(frozen=True)
@@ -105,6 +106,8 @@ class SparseD4Result:
     c6_coordination_left: np.ndarray
     c6_coordination_right: np.ndarray
     omitted_energy_bound_hartree: float
+    cutoff_bohr: float | None = None
+    cutoff_width_bohr: float = 0.05
 
 
 @dataclass(frozen=True)
@@ -117,6 +120,47 @@ class SparseATMResult:
     explicit_gradient_hartree_per_bohr: np.ndarray | None = None
     coordination_derivative_hartree: np.ndarray | None = None
     included_triples: int = 0
+    cutoff_bohr: float | None = None
+    cutoff_width_bohr: float = 0.05
+
+
+def smooth_dispersion_cutoff(distance, cutoff_bohr, width_bohr=0.05):
+    """Quintic real-space switch and its first two radial derivatives.
+
+    The polynomial and default width match xtb 6.8/tblite.  A missing cutoff
+    preserves the complete molecular interaction; zero width selects a hard
+    cutoff.  Derivatives vanish at both ends of a positive-width switch.
+    """
+    distance = np.asarray(distance, dtype=float)
+    if cutoff_bohr is None:
+        return np.ones_like(distance), np.zeros_like(distance), np.zeros_like(distance)
+    if not np.isfinite(cutoff_bohr) or cutoff_bohr <= 0.0:
+        raise ValueError("dispersion cutoff must be positive and finite")
+    if not np.isfinite(width_bohr) or width_bohr < 0.0:
+        raise ValueError("dispersion cutoff width must be nonnegative and finite")
+    if width_bohr == 0.0:
+        return (distance < cutoff_bohr).astype(float), np.zeros_like(distance), np.zeros_like(distance)
+    width = min(width_bohr, cutoff_bohr)
+    x = np.clip((cutoff_bohr - distance) / width, 0.0, 1.0)
+    switch = x**3 * (10.0 + x * (-15.0 + 6.0 * x))
+    first = -30.0 * x**2 * (1.0 - x)**2 / width
+    second = 60.0 * x * (1.0 - x) * (1.0 - 2.0 * x) / width**2
+    return switch, first, second
+
+
+def _atm_cutoff_factors(distances, cutoff_bohr, width_bohr):
+    """Product switch and radial gradient/Hessian for the three triangle edges."""
+    values, first, second = smooth_dispersion_cutoff(distances, cutoff_bohr, width_bohr)
+    switch = np.prod(values, axis=1)
+    gradient = np.empty_like(values)
+    hessian = np.empty((len(values), 3, 3))
+    for i in range(3):
+        j, k = (i + 1) % 3, (i + 2) % 3
+        gradient[:, i] = first[:, i] * values[:, j] * values[:, k]
+        hessian[:, i, i] = second[:, i] * values[:, j] * values[:, k]
+        hessian[:, i, j] = first[:, i] * first[:, j] * values[:, k]
+        hessian[:, i, k] = first[:, i] * first[:, k] * values[:, j]
+    return switch, gradient, hessian
 
 
 
@@ -590,6 +634,16 @@ def d4_charge_potential_radial_direction(
         + 10.0 * parameters.s10 * (49.0 / 40.0) * ratio**2 * distance**9
         / (distance**10 + cutoff**10) ** 2
     )
+    if isinstance(prepared, SparseD4PreparedGeometry):
+        switch, first, _ = smooth_dispersion_cutoff(
+            distance, prepared.cutoff_bohr, prepared.cutoff_width_bohr
+        )
+        unswitched = (
+            parameters.s6 / (distance**6 + cutoff**6)
+            + parameters.s8 * ratio / (distance**8 + cutoff**8)
+            + parameters.s10 * (49.0 / 40.0) * ratio**2 / (distance**10 + cutoff**10)
+        )
+        radial_factor = switch * radial_factor - first * unswitched * distance_direction
     potential_direction = np.zeros(natoms, dtype=float)
     np.add.at(potential_direction, rows, charge_left * radial_factor)
     np.add.at(potential_direction, columns, charge_right * radial_factor)
@@ -639,6 +693,7 @@ def prepare_d4_geometry_sparse(
     parameters: D4Parameters,
     *,
     cutoff_bohr: float,
+    cutoff_width_bohr: float = 0.05,
 ) -> SparseD4PreparedGeometry:
     """Prepare only D4 pairs inside a native cell-list cutoff.
 
@@ -679,10 +734,13 @@ def prepare_d4_geometry_sparse(
         + parameters.s8 * ratio / (distances**8 + damping_cutoff**8)
         + parameters.s10 * (49.0 / 40.0) * ratio**2 / (distances**10 + damping_cutoff**10)
     )
+    switch, _, _ = smooth_dispersion_cutoff(distances, cutoff_bohr, cutoff_width_bohr)
+    pair_factor *= switch
     return SparseD4PreparedGeometry(
         frequency_weights, weights, weight_derivatives, reference_charges,
         references, mask, effective, hardness, rows, columns, distances,
         ratio, pair_factor, float(cutoff_bohr), pairs.omitted_pairs,
+        float(cutoff_width_bohr),
     )
 
 
@@ -726,13 +784,16 @@ def d4_two_body_sparse(
             prepared.pair_factor,
         )
         maximum_ratio = float(np.max(prepared.ratio, initial=0.0))
-        radius = prepared.cutoff_bohr
+        switch, _, _ = smooth_dispersion_cutoff(
+            prepared.distances, prepared.cutoff_bohr, prepared.cutoff_width_bohr
+        )
+        radius = float(np.min(prepared.distances[switch < 1.0], initial=prepared.cutoff_bohr))
         tail_factor = (
             abs(parameters.s6) / radius**6
             + abs(parameters.s8) * maximum_ratio / radius**8
             + abs(parameters.s10) * (49.0 / 40.0) * maximum_ratio**2 / radius**10
         )
-        tail_bound = prepared.omitted_pairs * float(maximum_c6) * tail_factor
+        tail_bound = (prepared.omitted_pairs + np.count_nonzero(switch < 1.0)) * float(maximum_c6) * tail_factor
         return SparseD4Result(
             float(energy),
             np.asarray(charge_derivative),
@@ -743,7 +804,7 @@ def d4_two_body_sparse(
             np.asarray(c8),
             np.asarray(coordination_left),
             np.asarray(coordination_right),
-            float(tail_bound),
+            float(tail_bound), prepared.cutoff_bohr, prepared.cutoff_width_bohr,
         )
     numerator = prepared.effective[:, None] + prepared.reference_charges
     inner = 2.0 * prepared.hardness[:, None] * (
@@ -802,17 +863,20 @@ def d4_two_body_sparse(
     self_c6 = factor * np.sum(alpha * weighted * alpha, axis=1)
     maximum_c6 = float(np.max(self_c6, initial=0.0))
     maximum_ratio = float(np.max(prepared.ratio, initial=0.0))
-    radius = prepared.cutoff_bohr
+    switch, _, _ = smooth_dispersion_cutoff(
+        prepared.distances, prepared.cutoff_bohr, prepared.cutoff_width_bohr
+    )
+    radius = float(np.min(prepared.distances[switch < 1.0], initial=prepared.cutoff_bohr))
     tail_factor = (
         abs(parameters.s6) / radius**6
         + abs(parameters.s8) * maximum_ratio / radius**8
         + abs(parameters.s10) * (49.0 / 40.0) * maximum_ratio**2 / radius**10
     )
-    tail_bound = prepared.omitted_pairs * maximum_c6 * tail_factor
+    tail_bound = (prepared.omitted_pairs + np.count_nonzero(switch < 1.0)) * maximum_c6 * tail_factor
     return SparseD4Result(
         energy, charge_derivative, coordination_derivative,
         rows, columns, c6, c8, coordination_left, coordination_right,
-        float(tail_bound),
+        float(tail_bound), prepared.cutoff_bohr, prepared.cutoff_width_bohr,
     )
 
 
@@ -1919,9 +1983,13 @@ def atm_three_body_energy_sparse(
     s9: float = 5.0,
     a1: float = 0.52,
     a2: float = 5.0,
+    cutoff_bohr: float | None = None,
+    cutoff_width_bohr: float = 0.05,
 ) -> SparseATMResult:
     """Evaluate ATM on triangles of the D4 neighbor graph in linear storage."""
 
+    if cutoff_bohr is None and d4.cutoff_bohr is not None:
+        cutoff_bohr = min(25.0, d4.cutoff_bohr)
     coordinates = np.asarray(coordinates_bohr, dtype=float)
     natoms = len(coordinates)
     if _gfn2_native is None or not hasattr(_gfn2_native, "sparse_triangles"):
@@ -1977,15 +2045,19 @@ def atm_three_body_energy_sparse(
     product_distance = d_lm * d_lh * d_mh
     mean_distance = product_distance ** (1.0 / 3.0)
     damping = 1.0 / (1.0 + 6.0 * (critical / mean_distance) ** 16)
-    terms = s9 * angular * c9 * damping / product_distance**3
+    switch, _, _ = _atm_cutoff_factors(
+        np.column_stack((d_lm, d_lh, d_mh)), cutoff_bohr, cutoff_width_bohr
+    )
+    terms = s9 * angular * c9 * damping / product_distance**3 * switch
     omitted = total_triples - len(triples)
     # |1+3 cos(A)cos(B)cos(C)| <= 4.  Use the weakest retained-edge
     # distance and largest C9 as a deliberately conservative fail-closed tail.
     minimum_edge = float(np.min(np.concatenate((d_lm, d_lh, d_mh))))
     maximum_c9 = float(np.max(c9, initial=0.0))
-    tail_bound = omitted * abs(s9) * 4.0 * maximum_c9 / minimum_edge**9
+    tail_bound = (omitted + np.count_nonzero(switch < 1.0)) * abs(s9) * 4.0 * maximum_c9 / minimum_edge**9
     return SparseATMResult(
-        float(np.sum(terms)), triples, omitted, float(tail_bound), pair_positions
+        float(np.sum(terms)), triples, omitted, float(tail_bound), pair_positions,
+        cutoff_bohr=cutoff_bohr, cutoff_width_bohr=cutoff_width_bohr,
     )
 
 
@@ -1994,6 +2066,7 @@ def atm_three_body_energy_gradient_sparse(
     d4: SparseD4Result,
     *,
     cutoff_bohr: float | None = None,
+    cutoff_width_bohr: float = 0.05,
     s9: float = 5.0,
     a1: float = 0.52,
     a2: float = 5.0,
@@ -2001,7 +2074,28 @@ def atm_three_body_energy_gradient_sparse(
 ) -> SparseATMResult:
     """Fused sparse ATM energy/gradient without allocating the triangle list."""
 
+    if cutoff_bohr is None and d4.cutoff_bohr is not None:
+        cutoff_bohr = min(25.0, d4.cutoff_bohr)
+    # Validate also when an empty graph never enters the native kernel.
+    smooth_dispersion_cutoff(np.empty(0), cutoff_bohr, cutoff_width_bohr)
     coordinates = np.asarray(coordinates_bohr, dtype=float)
+    if _gfn2_native is None or not hasattr(
+        _gfn2_native, "sparse_atm_energy_gradient"
+    ):
+        # Compatibility fallback for an older extension build.
+        atm = atm_three_body_energy_sparse(
+            coordinates, d4, s9=s9, a1=a1, a2=a2,
+            cutoff_bohr=cutoff_bohr, cutoff_width_bohr=cutoff_width_bohr
+        )
+        return SparseATMResult(
+            atm.energy_hartree,
+            atm.triples,
+            atm.omitted_triples,
+            atm.omitted_energy_bound_hartree,
+            atm.pair_positions,
+            included_triples=len(atm.triples),
+            cutoff_bohr=cutoff_bohr, cutoff_width_bohr=cutoff_width_bohr,
+        )
     if cutoff_bohr is not None:
         if not np.isfinite(cutoff_bohr) or cutoff_bohr <= 0.0:
             raise ValueError("ATM cutoff must be positive and finite")
@@ -2016,21 +2110,6 @@ def atm_three_body_energy_gradient_sparse(
             c6_coordination_left=d4.c6_coordination_left[retained],
             c6_coordination_right=d4.c6_coordination_right[retained],
         )
-    if _gfn2_native is None or not hasattr(
-        _gfn2_native, "sparse_atm_energy_gradient"
-    ):
-        # Compatibility fallback for an older extension build.
-        atm = atm_three_body_energy_sparse(
-            coordinates, d4, s9=s9, a1=a1, a2=a2
-        )
-        return SparseATMResult(
-            atm.energy_hartree,
-            atm.triples,
-            atm.omitted_triples,
-            atm.omitted_energy_bound_hartree,
-            atm.pair_positions,
-            included_triples=len(atm.triples),
-        )
     energy, gradient, coordination_derivative, omitted, tail_bound, included = (
         _gfn2_native.sparse_atm_energy_gradient(
             coordinates,
@@ -2044,6 +2123,8 @@ def atm_three_body_energy_gradient_sparse(
             float(a1),
             float(a2),
             float(alpha),
+            0.0 if cutoff_bohr is None else float(cutoff_bohr),
+            float(cutoff_width_bohr),
         )
     )
     return SparseATMResult(
@@ -2054,7 +2135,7 @@ def atm_three_body_energy_gradient_sparse(
         None,
         np.asarray(gradient, dtype=float),
         np.asarray(coordination_derivative, dtype=float),
-        int(included),
+        int(included), cutoff_bohr, cutoff_width_bohr,
     )
 
 

@@ -1,0 +1,45 @@
+{
+  "schema": "matrix.keymaker.protocol_manifest.v1",
+  "protocol_id": "trinity-spectral-preanalysis.v1",
+  "manifest_version": "1.0.0",
+  "status": "approved",
+  "owner_operation": "trinity",
+  "entrypoint": "KEYMAKER",
+  "title": "TRINITY fixed-Hamiltonian spectral preanalysis",
+  "summary": "Fixed-Hamiltonian moments, complete trial overlaps and auxiliary-state group preselection following Huang (10.1021/acs.jctc.6c02112) and Oenen et al. (10.1063/5.0362628). State-count estimates are vibrational planning diagnostics.",
+  "calculation_protocol": "spectroscopy.variational.v1",
+  "aliases": [],
+  "dependencies": [],
+  "routes": [],
+  "inputs": [
+    {
+      "name": "configuration",
+      "schema": "matrix.trinity.spectral_preanalysis_request.v1",
+      "required": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "result",
+      "schema": "matrix.trinity.spectral_preanalysis_result.v1",
+      "required": true
+    }
+  ],
+  "gates": [
+    "Use the identified unchanged Hermitian Hamiltonian, complete kinetic terms and common source basis",
+    "Preserve all electronic and nuclear components; no vectors or states are discarded by a Gram diagonal",
+    "Report moment uncertainties from the existing action-error bounds and retain the optical carrier explicitly",
+    "State counts are finite-basis stochastic planning estimates with separate probe and Krylov errors; never replace an independent completeness count",
+    "For SATI use the full thermal FC/HT source; unweighted state counts do not represent optical intensity",
+    "Keep numerical filter energies separate from physical spectral broadening",
+    "Respect the declared workspace; no electronic calculations or changes to root-selection, promotion or spectral thresholds",
+    "Use saved perturbative or polyad auxiliaries for group preselection; retain optical-strength changes as well as energy changes, and report Q3 separately from final selection criteria"
+  ],
+  "implementation": {
+    "owner_api": "matrix_trinity.vibrational_spectral_preanalysis",
+    "action": "run_spectral_preanalysis"
+  },
+  "coordinate_policy": "Use the supplied curvilinear harmonic/DVR operator representation and its physical scalar product without reconstructing the potential or metric.",
+  "backend_policy": "Read only numeric operator/source archives or already computed packet contractions. No electronic backend is invoked.",
+  "change_policy": "new_version_and_explicit_approval"
+}

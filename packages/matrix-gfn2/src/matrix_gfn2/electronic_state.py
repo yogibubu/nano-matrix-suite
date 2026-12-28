@@ -234,4 +234,17 @@ class GFN2SparseProjectorState:
             raise ValueError("sparse-state truncation bound must be finite and nonnegative")
 
 
-__all__ = ["GFN2OrbitalBasis", "GFN2OrbitalState", "GFN2SparseProjectorState"]
+__all__ = ["GFN2OrbitalBasis", "GFN2OrbitalState", "GFN2SparseProjectorState", "load_orbital_state"]
+
+
+def load_orbital_state(path):
+    """Restore a retained real orbital state from its portable numeric archive."""
+    from dataclasses import fields
+    with np.load(path, allow_pickle=False) as archive:
+        data = dict(archive)
+    basis = GFN2OrbitalBasis(**{f.name: data.pop('basis_'+f.name)
+                               for f in fields(GFN2OrbitalBasis)})
+    for key in ('model_id', 'total_energy_hartree', 'electron_count', 'charge', 'multiplicity'):
+        data[key] = data[key].item()
+    data['ao_shell'] = tuple(data['ao_shell'])
+    return GFN2OrbitalState(basis=basis, **data)

@@ -1,7 +1,7 @@
 # Qualifica locale del riferimento unico — 23 ottobre 2026
 
 Repository privato: https://github.com/yogibubu/nano-matrix-reference.
-Riferimento locale: `/example/local-workspace/Documents/New project/nano-matrix-reference`.
+Riferimento locale: `/Users/vincenzobarone/Documents/New project/nano-matrix-reference`.
 
 ## Esito e perimetro
 

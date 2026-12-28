@@ -265,3 +265,124 @@ operator and finds the inverse eigenvalue of greatest magnitude.
 When an exterior isometry is square, the primitive factorization
 can be reused exactly. At unrestricted ranks this solves the
 whole contracted product space, with no MPS compression.
+
+### Surface-enhanced Raman scattering
+
+Run `matrix-keymaker --sers request.json > spectrum.json` with request
+schema `matrix.trinity.sers_request.v1`. Set `laser_nm`, `temperature_k` and
+`grid_cm` (start, stop, step and fwhm in inverse centimetres). Supply one
+relative source path:
+
+- `gdv_log` for harmonic complex Raman tensors printed by Gaussian.
+- `gdv_transition_log` for complex ground-state transition moments, at 0 K.
+- `link_response` for completed complex electronic responses at signed LINK
+  displacements. The response schema is
+  `matrix.link.complex_raman_displacements.v1`. It includes `laser_nm`,
+  `damping_hartree`, and `modes` with a positive `mode` ID, `shift_cm`,
+  `step_angstrom_sqrt_amu`, and `minus` and `plus` polarizabilities in
+  cubic ångströms. Each matrix component is a [real, imaginary] pair.
+  KeyMaker assembles the derivatives and spectrum from these data.
+
+For closed-shell B3LYP/xTB ONIOM, generate the same LINK displacement
+file with the native GFN2-xTB extension installed:
+
+```sh
+python -m matrix_trinity.oniom_sers oniom.json link-response.json --sers-request request.json
+```
+
+The `matrix.trinity.oniom_complex_raman.v1` input supplies the real
+`atoms`, `reference_coordinates_angstrom`, one-based ordered
+`model_atom_indices`, `laser_nm`, `damping_hartree`, `xtb_roots` and
+`xtb_window_ev`. Specify `real_charge` and `model_charge` for charged
+regions. Both regions currently require a singlet. For each `modes` entry,
+give the LINK mode ID, shift and step above. Its `minus` and `plus`
+objects each contain `coordinates_angstrom`, `high_coordinates_angstrom`
+and `high_tensor_angstrom3`. The latter two describe the B3LYP model
+in the real-system frame at the stated laser and damping. The producer
+combines complex polarizabilities as xTB(real) + B3LYP(model) − xTB(model)
+before the signed finite difference. It holds each sTDA configuration
+selection fixed across the displacements. The optical window and its
+root count still require convergence checks for each cluster.
+
+With `--sers-request`, use an atomistic `omega_fqfmu` request whose
+`link_response` names the produced file. The metal sites in the xTB
+real-system region are excluded from the classical shell. The command
+checks for overlapping sites before evaluating the electronic response
+and then uses the existing excitation and reciprocal-field routines.
+The input modes can come from the existing subtractive ONIOM Hessian
+workflow. The producer evaluates only the optical response on the
+supplied geometries.
+
+Supply complex excitation and reciprocal Stokes field vectors in `fields`,
+with one reciprocal vector per mode or transition in ID order, or specify the
+quasistatic sphere through `sphere`. The molecular tensors and fields must
+use the same Cartesian axes. The two spectra retain the same fields, line
+weights, Gaussian profiles and intensity scale.
+
+For a native atomistic metal substrate, use `omega_fqfmu` in place of
+`sphere` or `fields`. Supply `atoms_bohr`, `probe_bohr`, a homogeneous
+`material` with the atomic-unit parameters listed in
+`matrix_trinity.omega_fqfmu.MATERIAL_KEYS`, and `optical_constants` as
+[wavelength in nm, n, k] rows. Supply `incident` and `detector` as
+three [real, imaginary] pairs. The model calculates both fields from the
+metal coordinates and bulk optical constants. It applies the fields to
+the isolated-molecule Raman response.
+
+Use one probe or pass `probes_bohr` in input atom order with the matching
+GDV atomic-displacement tensors. The optional `core` selects a spherical
+dielectric (center, radius, degree and quadrature order) or
+`epoc_ellipsoid` (center, semiaxes, rotation, degree and quadrature order).
+Positions and semiaxes are in bohr. Production builds compile the C++
+kernels for Gaussian pair integrals and ellipsoidal surface assembly.
+BLAS and LAPACK perform the dense linear algebra. A shared substrate
+assembly supplies the laser and Stokes solutions.
+
+The default `auto` solver selects the dense direct response for up to
+768 sites and the matrix-free response for larger homogeneous substrates.
+Select `matrix_free` explicitly to apply the Coulomb blocks in C++ without
+storing the dense interaction matrix. This path supports spherical and
+ellipsoidal dielectric interiors. `gmres` uses iterative solution of the
+assembled matrix, while `direct` uses factorization. Set `print_multipoles`
+to include induced charges, dipoles, and quasistatic extinction. Alloy
+and molecular transition feedback use an assembled matrix. For a fully
+atomistic alloy, replace `material` and
+`optical_constants` with `species` entries containing those two
+objects, zero-based atom indices in `site_species`, and the symmetric
+pair matrices `neighbor_distance`, `fermi_steepness`, `fermi_scale`,
+and `interband_cutoff` in `pairs`. Atomistic substrates also accept
+`molecular_feedback` with `energies_hartree`, `damping_hartree`,
+`dipoles_au` and `metal_couplings`. The latter contains one row per
+transition density, with the charge integrals followed by the three
+dipole integrals per metal site.
+
+`matrix-keymaker --sers` also accepts `matrix.trinity.metal_response.v1`
+for optical scans and field maps. Provide `wavelength_nm` and an
+`omega_fqfmu` model with `polarization` instead of `incident` and
+`detector`. `probe_bohr` can contain an array of Cartesian map points.
+For a molecular electronic response to a spatially nonuniform optical
+potential, use `matrix.trinity.optical_response.v1`. It takes
+`laser_nm`, `reciprocal_nm`, `damping_hartree`, the atomistic metal
+model and `ao_data` as a NumPy archive with `points_bohr`,
+`weights_bohr3`, `ao_values`, `occupied_coefficients`,
+`virtual_coefficients`, `casida_a`, and `casida_b` in one molecular
+basis and Cartesian frame.
+
+For independent anharmonic intensities, set `trinity_surface` to a
+`matrix.trinity.complex_raman_surface.v1` JSON file and set the
+temperature to 0 K. This route uses the TRINITY GVPT2 vibrational solver.
+Supply `frequencies_cm`, `cubic_cm`, `quartic_cm`, `laser_nm` and
+`damping_hartree`. Cubic and quartic data are derivatives of the
+potential in dimensionless fixed rectilinear normal coordinates
+q=(a+a†)/√2, expressed in inverse centimetres without factorials.
+For `polarizability` supply `first`, `second` and `third` tensors
+with axes Cartesian row, Cartesian column, real/imaginary part,
+and one, two or three mode indices. Alternatively supply
+`step_dimensionless` and `samples` with each record's signed
+integer mode `offset` and Cartesian `tensor_au`. The centered
+stencil needs the origin, the single-mode ±h and ±2h points,
+all pair sign combinations, and all triple sign combinations for
+three distinct modes. The property tensors and values are in atomic
+units and must share the signed modes of the force field. Both
+components of the response use the same perturbative and resonance
+transformations. The resulting moments are expressed in cubic
+ångströms and can be coupled to the native substrate field at a point.

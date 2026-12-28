@@ -240,3 +240,64 @@ def test_dipole_projection_preserves_explicit_diagonal_strengths(monkeypatch,inv
             assert left[key]==pytest.approx(right[key],rel=2e-10,abs=1e-13)
     if not invariant:
         assert any(row['symmetry_sector_l']!=row['symmetry_sector_u'] for row in actual)
+
+
+def test_direct_potential_moments_match_sampled_mixed_tensor(tmp_path):
+    # V=(0.6+0.4 cos(3q)+0.2 sin(3q))(1+0.5 cos(theta_x))(1-0.3 cos(theta_y)).
+    def sampled_potential(points):
+        q, x, y = points.T
+        return ((.6+.4*np.cos(3*q)+.2*np.sin(3*q))
+                * (1+.5*np.cos(np.pi*(x+1)/2))
+                * (1-.3*np.cos(np.pi*(y+1)/2)))
+
+    moments = np.multiply.outer(
+        np.array([.2+.1j, .6, .2-.1j]),
+        np.multiply.outer([2., .5, 0., 0., 0.], [2., -.3, 0., 0., 0.]),
+    )
+    options = dict(
+        bounds=((0., 2*np.pi), (-1., 1.), (-1., 1.)), basis_counts=(5, 2, 2),
+        quadrature_counts=(15, 12, 12), periodic=(True, False, False),
+        symmetry_orders=(3, 1, 1),
+    )
+    fields = {
+        "F_MHz": lambda q: np.broadcast_to(np.diag([2., 3., 4.]), (len(q), 3, 3)),
+        "rho": lambda q: np.zeros((len(q), 3, 3)),
+        "R_MHz": lambda q: np.broadcast_to(np.diag([10., 8., 6.]), (len(q), 3, 3)),
+        "geometric_potential_MHz": lambda q: np.full(len(q), .17),
+    }
+    sampled = fourier_sine_lam_surface(
+        **options, fields={**fields, "potential_MHz": sampled_potential},
+    )
+    direct = fourier_sine_lam_surface(**options, fields=fields, potential_moments_MHz=moments)
+    path = write_lam_rotation_surface(tmp_path/"moments.npz", direct)
+    with np.load(path) as payload:
+        assert payload["schema"].item() == "matrix.lock.lam_rotation_surface.v6"
+    loaded = read_lam_rotation_surface(path)
+    np.testing.assert_array_equal(loaded.potential_moments_MHz, moments)
+    assert not loaded.potential_moments_MHz.flags.writeable
+    expected = solve_lam_rotation(sampled, j_values=[0, 1], lam_state_count=8)
+    actual = solve_lam_rotation(loaded, j_values=[0, 1], lam_state_count=8)
+    for j in expected.blocks:
+        np.testing.assert_allclose(actual.blocks[j].energies_MHz,
+                                   expected.blocks[j].energies_MHz, atol=1e-10)
+    without_scalar = solve_lam_basis(loaded, state_count=8, include_geometric_potential=False)
+    np.testing.assert_allclose(actual.basis.energies_MHz - without_scalar.energies_MHz,
+                               .17, atol=1e-10)
+    altered = replace(loaded, potential_moments_MHz=moments*1.1)
+    with pytest.raises(ValueError, match="changed"):
+        solve_lam_rotation(altered, j_values=[0], lam_state_count=8, lam_basis=actual.basis)
+    with pytest.raises(ValueError, match="cut pruning requires sampled"):
+        solve_lam_basis(loaded, state_count=4, cut_product_count=3)
+
+
+def test_direct_potential_moments_reject_invalid_input():
+    sampled = surface()
+    with pytest.raises(ValueError, match="finite with shape"):
+        replace(sampled, potential_moments_MHz=np.zeros((3, 3)))
+    moments = np.zeros((3, 9), complex)
+    moments[2, 0] = 1j
+    with pytest.raises(ValueError, match="conjugate symmetry"):
+        replace(sampled, potential_moments_MHz=moments)
+    with pytest.raises(ValueError, match="either sampled"):
+        replace(sampled, potential_MHz=np.ones(sampled.grid_shape),
+                potential_moments_MHz=np.zeros((3, 9)))

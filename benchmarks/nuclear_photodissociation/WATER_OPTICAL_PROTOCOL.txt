@@ -1,0 +1,67 @@
+Coupled water optical reference
+==============================
+
+External inputs
+The source archive is pinned in PHOTODISSOCIATION/WATER_REFERENCE_AVAILABILITY.json.
+Obtain the original Wenergy.txt, Wdiplexb.txt and Wdiplexd.txt independently;
+these third-party files are not redistributed here. Place the recomputed
+bound_box/bound.npz and the parameter files in one run directory. The bound
+packet is a physical J=0 state, not an arbitrary distributed binary packet
+whose missing grid endpoints would need to be guessed.
+
+General owners
+matrix_dvr.jacobi_rotor supplies the spin-free J/parity nuclear Hamiltonian,
+associated Legendre angular basis and Coriolis coupling for any real symmetric
+electronic field and compatible radial DVR kinetic matrices. Coordinates are
+bohr, masses electron masses and energies hartree. The electronic basis is
+fixed: R-dependent adiabatic eigenvectors cannot be inserted without their
+derivative connections. Electronic angular momentum and spin are not inferred.
+
+matrix_trinity.quantum_dynamics supplies the existing bounded Chebyshev
+propagator. Real sources and real operators use real polynomial vectors.
+correlate(..., return_final_packet=True) retains the final absolute-H packet
+without retaining a full time-dependent trajectory. initial_energy_cm changes
+the correlation phase only. Default correlation behavior is preserved.
+
+Benchmark maps
+water_optical_reference.py reproduces the original optical frame, signs and
+B/D mixing. qualify_water_optical.py compares transformed moments with a
+separately compiled original provider. No archived executable is used.
+qualify_jacobi_rotor.py checks free rotation, J=0 owner equivalence,
+Hermiticity, exact dense propagation and diagonal final-packet recovery.
+
+Finite calculation
+water_coupled_td.py builds a four-state X/B/D/Eprime J=1 odd-parity packet
+from the J=0 source, with both K=0 and K=1 optical components and the isotropic
+1/3 intensity factor. The two radial coordinates both extend into the two
+equivalent dissociation arrangements. The electronic field is projected as
+a Hermitian operator; exponentials of projected pointwise potentials are not
+used. The bound packet is transferred using its physical quadrature measure.
+No source renormalization, energy shift, intensity fit or invented asymptote
+is applied. Preparation identities include all three parameter files and
+the optical map. An incompatible preparation is rejected, never overwritten.
+
+Convergence and comparison
+qualify_water_optical_grid.py reevaluates saved correlations at common
+Gaussian sigma=0.15 eV. Controls are angular order 48/64, radial FE order 6/7,
+duration 800/1200 atomic units and radial endpoints 10/12 bohr. Observable
+criteria are 1% of the peak for the maximum profile difference, 1% for the
+window area and 0.02 eV for the maximum position, on 8.6--10.8 eV.
+The narrower sigma=0.10 eV angular comparison is retained separately.
+compare_water_optical.py compares absolute cross sections with the downloaded
+Leiden H2O compilation, broadening sigma/omega before restoring omega.
+The measured total includes the C band that is absent from this four-state
+model. Unit-area shape metrics are separate from absolute cross sections.
+
+Interpretation
+These calculations establish broadened absorption from the supplied coupled
+electronic fields. Final diabatic populations are not product branching ratios.
+Resolved OH vibrational/rotational yields require an outgoing asymptotic
+projection and a separate time/domain convergence test. No such yields are
+reported by these absorption scripts.
+
+Execution
+All numerical work runs on a verified remote compute host. The laptop only
+transfers and inspects files. Use isolated run directories and retain each
+prepared.npz, optical_td.npz and optical_td.json. The large packets are private
+calculation records, not public Git contents.

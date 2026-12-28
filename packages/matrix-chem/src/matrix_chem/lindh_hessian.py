@@ -626,6 +626,25 @@ def _condition_anc_eigenvalues(
     hlow: float,
 ) -> tuple[np.ndarray, tuple[int, ...], float]:
     values = np.asarray(eigenvalues, dtype=float).copy()
+    nulled = _anc_rigid_mode_indices(values, eigenvectors, coordinates_bohr, linear=linear)
+    values[list(nulled)] = 0.0
+    retained = values[np.abs(values) > 1.0e-10]
+    if retained.size == 0:
+        damping = 0.0
+    else:
+        damping = max(float(hlow) - float(np.min(retained)), 0.0)
+    shifted = np.abs(values) > 1.0e-11
+    values[shifted] += damping
+    return values, nulled, float(damping)
+
+
+def _anc_rigid_mode_indices(
+    values: np.ndarray,
+    eigenvectors: np.ndarray,
+    coordinates_bohr: np.ndarray,
+    *,
+    linear: bool,
+) -> tuple[int, ...]:
     candidates: list[tuple[float, int]] = []
     natoms = coordinates_bohr.shape[0]
     for index, value in enumerate(values):
@@ -645,16 +664,7 @@ def _condition_anc_eigenvalues(
     null_count = 5 if linear else 6
     if len(candidates) < null_count:
         raise ValueError("Lindh Hessian lacks the expected rigid-body null-space candidates")
-    nulled = tuple(index for _score, index in sorted(candidates)[:null_count])
-    values[list(nulled)] = 0.0
-    retained = values[np.abs(values) > 1.0e-10]
-    if retained.size == 0:
-        damping = 0.0
-    else:
-        damping = max(float(hlow) - float(np.min(retained)), 0.0)
-    shifted = np.abs(values) > 1.0e-11
-    values[shifted] += damping
-    return values, nulled, float(damping)
+    return tuple(index for _score, index in sorted(candidates)[:null_count])
 
 
 __all__ = [

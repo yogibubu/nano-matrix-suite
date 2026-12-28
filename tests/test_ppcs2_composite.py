@@ -1092,6 +1092,10 @@ def test_molpro_canonical_f12_uses_cabs_ri_for_standard_tz_basis(tmp_path: Path)
     )
 
     text = path.read_text(encoding="utf-8")
+    assert "s, H , 3.387000E+01" in text
+    assert "s, O ," in text
+    assert "s, HE ," not in text
+    assert "s, NA ," not in text
     assert "explicit,ri_basis=ri,df_basis=df,df_basis_exch=jk" in text
     assert "default=vtz-f12/cabs" in text
     assert "\nhf\n" in text

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Sequence
+from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
@@ -15,6 +16,129 @@ from matrix_rovib import (
     write_lam_rotation_surface,
     write_variational_rovibronic_model,
 )
+
+
+@dataclass(frozen=True)
+class IRCTerminalTangent:
+    """Hessian-supported outward direction in bohr per bohr sqrt(amu)."""
+
+    origin_bohr: np.ndarray
+    direction: np.ndarray
+    curvature: float
+    minimum_support: float
+
+    def exterior_geometries(self, distances: Sequence[float]) -> np.ndarray:
+        """Generate the explicitly requested ab initio geometries in bohr."""
+        s = np.asarray(distances, dtype=float)
+        if (s.ndim != 1 or not np.all(np.isfinite(s)) or np.any(s < 0)
+                or np.any(np.diff(s) <= 0)):
+            raise ValueError("use increasing nonnegative exterior distances")
+        return self.origin_bohr + s[:, None, None] * self.direction
+
+
+def lock_irc_terminal_tangent(
+    frames_bohr: np.ndarray,
+    masses_amu: Sequence[float],
+    hessian_au: np.ndarray,
+    *,
+    hessian_geometry_bohr: np.ndarray,
+    window: tuple[float, float] = (0.015, 0.060),
+) -> IRCTerminalTangent:
+    """Select a Hessian eigenspace from the IRC approaching a minimum.
+
+    List frames from the minimum into the IRC, preserving the atom order
+    of the Hessian at the minimum. The Hessian is aligned to the first
+    frame, including a change of handedness when needed. The window is in
+    bohr sqrt(amu). The fitted direction and all leave-one-out fits must
+    place at least 75% of their squared norm in the same eigenspace.
+    """
+    from matrix_chem.geometry_alignment import rotate_cartesian_derivatives
+    from matrix_qm.normal_modes import cartesian_normal_modes_from_hessian
+
+    frames = np.asarray(frames_bohr, dtype=float)
+    masses = np.asarray(masses_amu, dtype=float)
+    reference = np.asarray(hessian_geometry_bohr, dtype=float)
+    if (
+        masses.ndim != 1 or masses.size < 2 or frames.ndim != 3
+        or frames.shape[1:] != (masses.size, 3) or frames.shape[0] < 5
+        or not np.all(np.isfinite(frames)) or not np.all(np.isfinite(masses))
+        or np.any(masses <= 0) or not np.all(np.isfinite(window))
+        or len(window) != 2 or not 0 < window[0] < window[1]
+    ):
+        raise ValueError("invalid terminal IRC geometry, masses or tangent window")
+    origin = frames[0]
+    if reference.shape != origin.shape or not np.all(np.isfinite(reference)):
+        raise ValueError("incompatible Cartesian Hessian at IRC terminal geometry")
+    centered = frames - np.average(frames, axis=1, weights=masses)[:, None, :]
+    reference = reference - np.average(reference, axis=0, weights=masses)
+    u, _, vt = np.linalg.svd((reference * masses[:, None]).T @ centered[0])
+    rotation = u @ vt
+    if np.max(np.abs(reference @ rotation - centered[0])) > 1e-6:
+        raise ValueError("incompatible Cartesian Hessian at IRC terminal geometry")
+    _, aligned_hessian = rotate_cartesian_derivatives(
+        np.zeros_like(origin), rotation, hessian_au,
+    )
+    normal = cartesian_normal_modes_from_hessian(aligned_hessian, masses, origin)
+    eigenvalues = normal.eigenvalues
+    if np.any(eigenvalues <= 0):
+        raise ValueError("terminal IRC Hessian must be positive in the vibrational subspace")
+
+    weights = np.sqrt(masses[:, None])
+
+    def aligned_displacement(moving: np.ndarray, fixed: np.ndarray) -> np.ndarray:
+        u, _, vt = np.linalg.svd((moving * masses[:, None]).T @ fixed)
+        u[:, -1] *= np.linalg.det(u @ vt)
+        return (moving @ u @ vt - fixed) * weights
+
+    arc = 0.0
+    contributions = []
+    for previous, point in zip(centered[:-1], centered[1:]):
+        advance = np.linalg.norm(aligned_displacement(point, previous))
+        arc += advance
+        if arc > window[1]:
+            break
+        if arc >= window[0] and advance > 1e-10:
+            contributions.append(arc * aligned_displacement(point, centered[0]).ravel())
+    if len(contributions) < 4:
+        raise ValueError("terminal tangent window needs at least four distinct IRC frames")
+
+    directions = normal.mass_weighted_modes.reshape(len(eigenvalues), -1)
+    fit = np.sum(contributions, axis=0)
+    error = "terminal tangent window lacks a consistent dominant Hessian eigenspace"
+    if np.linalg.norm(fit) == 0:
+        raise ValueError(error)
+    coefficients = directions @ fit
+    groups = []
+    start = 0
+    while start < len(eigenvalues):
+        upper = eigenvalues[start] + 1e-4 * eigenvalues[start]
+        stop = np.searchsorted(eigenvalues, upper, side="right")
+        groups.append(slice(start, stop))
+        start = stop
+    group = max(groups, key=lambda span: np.linalg.norm(coefficients[span]))
+    basis = directions[group]
+    projected = coefficients[group] @ basis
+    length = np.linalg.norm(projected)
+    minimum_support = (length / np.linalg.norm(fit)) ** 2
+    if minimum_support < 0.75:
+        raise ValueError(error)
+    for contribution in contributions:
+        reduced = fit - contribution
+        candidate = (basis @ reduced) @ basis
+        length_candidate = np.linalg.norm(candidate)
+        length_reduced = np.linalg.norm(reduced)
+        if length_reduced == 0:
+            raise ValueError(error)
+        support = (length_candidate / length_reduced) ** 2
+        if support < 0.75 or candidate @ projected < 0.98 * length * length_candidate:
+            raise ValueError(error)
+        minimum_support = min(minimum_support, support)
+    unit = projected / length
+    curvature = np.dot(eigenvalues, (directions @ unit) ** 2)
+    return IRCTerminalTangent(
+        origin.copy(), -unit.reshape(origin.shape) / weights,
+        float(curvature), float(minimum_support),
+    )
 
 
 def build_lock_surface_from_esalc_scan(

@@ -41,7 +41,7 @@ The spatial filter improves the overall Rydberg maximum, while uracil deteriorat
 
 The `extent_exchange_damping` parameter defaults to 0.5 and modifies only K in `ImportedTDAOperator`; explicit None or zero preserves the undamped operator. Positive values require electronic dipoles and `radial_second_moment_ao`. The diagonal and matrix-vector products use the same filtered K. Canonical and projected spaces are supported. The response is re-solved with original root IDs tracked by overlap. No analytic nuclear derivatives are introduced. Applying the separate posteriori extent correction on top of an already filtered K is rejected.
 
-Raw eigenvectors/filter matrices and the archived initial control remain under `/example/compute-workspace/MATRIX-runs/tda-pyridine-pyrrole-20261022-v1/docs/reports/`. Numerical residuals, Hermiticity, origin invariance, assignments and all requested targets are in `summary.json`. No external package is added to the production dependencies.
+Raw eigenvectors/filter matrices and the archived initial control remain under `/home/enzo/MATRIX-runs/tda-pyridine-pyrrole-20261022-v1/docs/reports/`. Numerical residuals, Hermiticity, origin invariance, assignments and all requested targets are in `summary.json`. No external package is added to the production dependencies.
 
 ## Production API qualification
 

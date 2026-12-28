@@ -9,7 +9,7 @@ from matrix_gfn2 import (ImportedTDAOperator,ProjectedTDAVirtualSpace,
 from matrix_gfn2.tda_virtual_space import _reference_fingerprint
 q,np=previous.q,previous.np
 OUT=q.ROOT/'docs/reports/tda_projection_adaptive_20261022'
-ARCH=Path('/example/compute-workspace/MATRIX-runs/tda-extent-stability-20261022-v1/docs/reports/tda_extent_stability_20261022')
+ARCH=Path('/home/enzo/MATRIX-runs/tda-extent-stability-20261022-v1/docs/reports/tda_extent_stability_20261022')
 
 
 def plain(x):

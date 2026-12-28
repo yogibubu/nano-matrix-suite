@@ -131,7 +131,8 @@ class Tip3pFbMifuneEvaluator:
 
         return EvaluatorCapabilities(
             analytic_gradient=True,
-            persistent_long_range=self.electrostatics.persistent_fmm,
+            persistent_long_range=getattr(self.electrostatics, 'persistent_long_range',
+                                          self.electrostatics.persistent_fmm),
             dynamic_pair_list=True,
             thread_safe=False,
             backend=(
@@ -265,7 +266,7 @@ class Tip3pFbMifuneEvaluator:
         np.add.at(gradient, right, -pair_gradient)
         return energy, gradient
 
-    def energy_gradient(self, coordinates_bohr: np.ndarray):
+    def energy_gradient(self, coordinates_bohr: np.ndarray, *, include_reaction_field: bool = True):
         """Evaluate the MC-equivalent physical potential with analytic forces."""
 
         from .cartesian import AnalyticEvaluation
@@ -285,14 +286,19 @@ class Tip3pFbMifuneEvaluator:
         )
         gradient = electrostatic.gradient_hartree_per_bohr.reshape(
             coordinates.shape
-        )
+        ).copy()
         lj_energy, lj_gradient = self._oxygen_lj(waters[:, 0])
         gradient[0::3] += lj_gradient
-        cpcm_energy, cpcm_gradient = self.reaction_field.reaction_energy_gradient(
-            coordinates,
-            self.charges,
-        )
-        gradient += cpcm_gradient
+        if include_reaction_field:
+            cpcm_energy, cpcm_gradient = self.reaction_field.reaction_energy_gradient(
+                coordinates,
+                self.charges,
+            )
+            gradient += cpcm_gradient
+        else:
+            # Composed solute/water fields supply the same full-system
+            # reaction field once, avoiding evaluation then cancellation.
+            cpcm_energy = 0.0
         confinement = self.confinement.evaluate_single_type(
             waters[:, 0],
             TIP3P_FB_UVDW_TYPE,

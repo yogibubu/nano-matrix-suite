@@ -17,10 +17,23 @@ ROOT = str(Path(__file__).resolve().parents[1])
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
+# Shared test fixtures and saved verification scripts are test-only helpers.
+for _directory in (Path(ROOT) / "tests", Path(ROOT) / "scripts",
+                   Path(ROOT) / "benchmarks" / "mode_blocks"):
+    if str(_directory) not in sys.path:
+        sys.path.insert(0, str(_directory))
+
 # A source-tree test run must not mix editable packages from other worktrees.
 # Match matrix_env.sh: this checkout takes precedence over installed sources.
 _SOURCE_ROOTS = [str(path) for path in sorted((Path(ROOT) / "packages").glob("*/src"))]
 sys.path[:] = _SOURCE_ROOTS + [path for path in sys.path if path not in _SOURCE_ROOTS]
+# CLI subprocesses must exercise the same candidate, including when their
+# working directory is a temporary project. Retain external plugin paths only
+# after the complete candidate source prefix.
+_SOURCE_ENV_PATHS = [*_SOURCE_ROOTS, ROOT]
+_SOURCE_ENV_PATHS.extend(path for path in os.environ.get("PYTHONPATH", "").split(os.pathsep)
+                         if path and path not in _SOURCE_ENV_PATHS)
+os.environ["PYTHONPATH"] = os.pathsep.join(_SOURCE_ENV_PATHS)
 
 
 @pytest.fixture

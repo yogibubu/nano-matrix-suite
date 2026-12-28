@@ -48,7 +48,7 @@ def main() -> int:
     backend = pcs_orca_backend(
         charge=0,
         multiplicity=1,
-        executable="/example/local-workspace/orca_6_1_1/orca",
+        executable="/Users/vincenzobarone/orca_6_1_1/orca",
         processors=2,
         memory_gb=8,
         composite_parallel_workers=1,

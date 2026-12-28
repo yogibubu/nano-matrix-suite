@@ -6,6 +6,9 @@ from importlib import import_module
 
 
 _EXPORTS = {
+    'build_vibronic_valence_chart': ('vibronic_chart', 'build_vibronic_valence_chart'),
+    'build_vibronic_esalc_chart': ('vibronic_chart', 'build_vibronic_esalc_chart'),
+    'audit_vibronic_torsion_retention': ('vibronic_chart', 'audit_vibronic_torsion_retention'),
     # Compatibility exports retained for the public SMITH/SONIC contract.
     'ESALC': ('onic_taxonomy', 'ESALC'),
     'SERIALIZED_COORDINATE_METHOD_NAME': ('policy', 'SERIALIZED_COORDINATE_METHOD_NAME'),
@@ -643,3 +646,10 @@ __all__.extend((
     "QIM_KINETIC_COEFFICIENT_MHZ", "SMITH_TUNNELING_COORDINATE_SCHEMA",
     "TunnelingCoordinateContract", "build_tunneling_coordinate_contract",
 ))
+
+# Preserve the existing SATI/TRINITY finite-displacement chart interface.
+__all__.extend(('build_vibronic_valence_chart', 'build_vibronic_esalc_chart', 'audit_vibronic_torsion_retention'))
+
+# Resolve retained import, CLI and resource names through the shared owner.
+from matrix_core.module_aliases import register_module_aliases as _register_module_aliases
+_register_module_aliases({'matrix_smith.survibfit': ('matrix_smith.coordinate_kernel', True), 'matrix_smith.survibfit.__main__': ('matrix_smith.coordinate_kernel.__main__', False), 'matrix_smith.survibfit.auto_report_pipeline': ('matrix_smith.coordinate_kernel.auto_report_pipeline', False), 'matrix_smith.survibfit.bmat': ('matrix_smith.coordinate_kernel.bmat', False), 'matrix_smith.survibfit.config': ('matrix_smith.coordinate_kernel.config', False), 'matrix_smith.survibfit.fragment_pipeline': ('matrix_smith.coordinate_kernel.fragment_pipeline', False), 'matrix_smith.survibfit.gaussian_log': ('matrix_smith.coordinate_kernel.gaussian_log', False), 'matrix_smith.survibfit.geometry': ('matrix_smith.coordinate_kernel.geometry', False), 'matrix_smith.survibfit.modify_geom': ('matrix_smith.coordinate_kernel.modify_geom', False), 'matrix_smith.survibfit.pipeline': ('matrix_smith.coordinate_kernel.pipeline', False), 'matrix_smith.survibfit.primitives': ('matrix_smith.coordinate_kernel.primitives', False), 'matrix_smith.survibfit.puckering_gaussian': ('matrix_smith.coordinate_kernel.puckering_gaussian', False), 'matrix_smith.survibfit.symmetry_classifier': ('matrix_smith.coordinate_kernel.symmetry_classifier', False), 'matrix_smith.survibfit.symmetry_detector': ('matrix_smith.coordinate_kernel.symmetry_detector', False), 'matrix_smith.survibfit.symmetry_global': ('matrix_smith.coordinate_kernel.symmetry_global', False), 'matrix_smith.survibfit.symmetry_local': ('matrix_smith.coordinate_kernel.symmetry_local', False), 'matrix_smith.survibfit.symmetry_ops': ('matrix_smith.coordinate_kernel.symmetry_ops', False), 'matrix_smith.survibfit.synthon_similarity': ('matrix_smith.coordinate_kernel.synthon_similarity', False), 'matrix_smith.survibfit.topo_groups': ('matrix_smith.coordinate_kernel.topo_groups', False), 'matrix_smith.survibfit.transforms': ('matrix_smith.coordinate_kernel.transforms', False)})

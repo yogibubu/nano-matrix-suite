@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ESALC</title>
+  <link rel="stylesheet" href="/keymaker-modern.css">
+  <link rel="stylesheet" href="/esalc-editor.css">
+  <script defer src="/esalc-editor.js"></script>
+</head>
+<body>
+  <main class="esalc-shell">
+    <nav id="engine-nav" class="km-esalc-links" aria-label="Engine" hidden>
+      <a href="/">Keymaker</a>
+      <a id="nav-mrcc" href="?engine=mrcc">MRCC</a>
+      <a id="nav-link" href="?engine=link">LINK</a>
+    </nav>
+    <header class="esalc-header">
+      <h1 id="page-title">ESALC</h1>
+      <nav id="app-nav" class="km-esalc-links" aria-label="Section" hidden>
+        <a href="#input-section">Prepare input</a>
+        <a href="#output-section">Analyze output</a>
+      </nav>
+    </header>
+    <form id="input-section" class="esalc-layout">
+      <section class="km-card esalc-card">
+        <h2>Calculation</h2>
+        <section id="geometry-preparation" class="esalc-stack" hidden>
+          <label>Geometry source<select id="geometry-source"><option value="xyz">Cartesian XYZ</option><option value="smiles">SMILES · SWITCH</option></select></label>
+          <label id="smiles-row" hidden>SMILES<input id="smiles" placeholder="C1CCOC1"></label>
+          <label class="km-check"><input id="zaff0" type="checkbox"><span>Preoptimize with ZAFF0</span></label>
+          <button type="button" class="km-secondary" id="prepare-geometry">Prepare geometry</button>
+          <p id="geometry-status" class="km-status" role="status" aria-live="polite"></p>
+        </section>
+        <label>XYZ file in ångströms<input id="xyz-file" type="file" accept=".xyz,text/plain"></label>
+        <label>XYZ geometry<textarea id="xyz" rows="6" required placeholder="Atom count, comment, coordinates"></textarea></label>
+        <div class="km-inline">
+          <label>Method<input id="method" value="HF" required></label>
+          <label>Basis<input id="basis" value="STO-3G" required></label>
+          <label>Charge<input id="charge" type="number" value="0" required></label>
+          <label>Multiplicity<input id="multiplicity" type="number" value="1" min="1" required></label>
+        </div>
+        <div id="mrcc-settings" class="esalc-stack">
+          <label>Calculation type<select id="job">
+            <option value="minimum">ESALC optimization</option>
+            <option value="native_minimum">Native optimization</option>
+            <option value="ts">ESALC transition-state search</option>
+            <option value="energy">Energy</option>
+            <option value="freq">Native frequencies</option>
+            <option value="esalc_freq">ESALC frequencies from gradients</option>
+          </select></label>
+          <div class="km-inline">
+            <label id="symmetry-row">Optimizer symmetry<select id="symmetry"><option value="off">Off</option><option value="auto">Automatic</option></select></label>
+            <label id="hessian-row">Initial Hessian<select id="hessian"><option value="link">SH / LINK</option><option value="lindh">Lindh</option></select></label>
+          </div>
+          <label id="hessian-file-row" hidden>Cartesian HESSIAN file<input id="hessian-file" type="file"></label>
+          <label>Additional MRCC keywords<textarea id="keywords" rows="3" placeholder="One keyword=value per line"></textarea></label>
+        </div>
+        <label id="link-settings" hidden>LINK backend<select id="backend"><option value="pyscf">PySCF</option><option value="gdv">Gaussian</option><option value="mrcc">MRCC</option></select></label>
+      </section>
+      <section class="km-card esalc-card" id="coordinate-section">
+        <h2>Coordinates and constraints</h2>
+        <label>Import ESALC.CONSTRAINTS<input id="coordinate-file" type="file"></label>
+        <label>Expressions, constraints and scans<textarea id="coordinates" rows="10" spellcheck="false" placeholder="coordinates version 1&#10;let r = distance(1,2)&#10;freeze r&#10;end"></textarea></label>
+        <details>
+          <summary>Build a coordinate or constraint</summary>
+          <div class="esalc-stack">
+            <div class="km-inline">
+              <label>Name<input id="coordinate-name" placeholder="r"></label>
+              <label>Expression<input id="expression" placeholder="distance(1,2)"></label>
+            </div>
+            <label>Action<select id="action"><option value="let">Define</option><option value="freeze">Freeze at the initial value</option><option value="fix">Set a target value</option><option value="scan">Relaxed scan</option></select></label>
+            <div class="km-inline" id="target-row" hidden>
+              <label>Start or target value<input id="target" type="number" step="any"></label>
+              <label>Units<select id="unit"><option>angstrom</option><option>bohr</option><option>deg</option><option>rad</option><option>unitless</option></select></label>
+            </div>
+            <div class="km-inline" id="scan-row" hidden>
+              <label>End value<input id="scan-end" type="number" step="any"></label>
+              <label>Points<input id="scan-count" type="number" value="5" min="2"></label>
+            </div>
+            <button type="button" class="km-secondary" id="add-coordinate">Add to file</button>
+          </div>
+        </details>
+        <details open>
+          <summary>Ring puckering</summary>
+          <div class="esalc-stack">
+            <div class="km-inline">
+              <label>Ring name<input id="ring-name" value="ring1"></label>
+              <label>Atoms in cyclic order<input id="ring-atoms" placeholder="1,4,2,3,5"></label>
+            </div>
+            <p id="ring-description" class="km-muted">Enter 4, 5 or 6 distinct atom indices from the XYZ file.</p>
+            <div class="esalc-shapes">
+              <label>From<select id="ring-start"></select></label>
+              <label>Via<select id="ring-via"></select></label>
+              <label>To<select id="ring-end"></select></label>
+            </div>
+            <div class="esalc-shapes">
+              <label>Amplitude<input id="ring-amplitude" type="number" value="0.38" min="0.000001" step="any"></label>
+              <label>Units<select id="ring-unit"><option>angstrom</option><option>bohr</option></select></label>
+              <label>Points<input id="ring-count" type="number" min="2" value="5"></label>
+            </div>
+            <div class="km-esalc-links"><button type="button" class="km-secondary" id="add-ring">Define ring</button><button type="button" class="km-secondary" id="add-ring-scan">Add path</button></div>
+          </div>
+        </details>
+      </section>
+      <section class="km-card esalc-card esalc-full">
+        <div class="km-esalc-links"><button type="submit" class="km-primary">Validate and prepare</button><a id="download" class="km-secondary" hidden>Download ZIP</a></div>
+        <p id="status" class="km-status" role="status" aria-live="polite"></p>
+        <div id="previews" class="esalc-layout"></div>
+      </section>
+    </form>
+    <section id="output-section" class="km-card esalc-card" hidden>
+      <h2>Analyze MRCC output</h2>
+      <label>MRCC log or points.csv<input id="output-file" type="file" accept=".out,.log,.txt,.csv,text/plain"></label>
+      <label>Or paste the output<textarea id="output-text" rows="5"></textarea></label>
+      <button id="analyze" type="button" class="km-primary">Analyze output</button>
+      <p id="output-status" class="km-status" role="status" aria-live="polite"></p>
+      <div id="output-results" class="esalc-stack"></div>
+    </section>
+  </main>
+</body>
+</html>

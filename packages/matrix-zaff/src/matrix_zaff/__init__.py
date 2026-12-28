@@ -4,9 +4,21 @@ from importlib import import_module
 
 
 _LAZY_EXPORTS = {
+    'available_qualified_lanthanide_radial_cases': ('lanthanides', 'available_qualified_lanthanide_radial_cases'),
+    'load_qualified_lanthanide_radial_model': ('lanthanides', 'load_qualified_lanthanide_radial_model'),
+    'QualifiedLanthanideRadialModel': ('lanthanides', 'QualifiedLanthanideRadialModel'),
+    'LANTHANIDE_REFERENCE_SCHEMA': ('lanthanides', 'LANTHANIDE_REFERENCE_SCHEMA'),
+    'LANTHANIDE_PRIOR_VERSION': ('lanthanides', 'LANTHANIDE_PRIOR_VERSION'),
+    'LanthanideEEQParameters': ('lanthanides', 'LanthanideEEQParameters'),
+    'FrozenLanthanideBondReference': ('lanthanides', 'FrozenLanthanideBondReference'),
+    'lanthanide_eeq_parameters': ('lanthanides', 'lanthanide_eeq_parameters'),
+    'frozen_lanthanide_bond_reference': ('lanthanides', 'frozen_lanthanide_bond_reference'),
     'InverseDistanceProfile': ('radial_from_jet', 'InverseDistanceProfile'),
     'profile_from_derivatives': ('radial_from_jet', 'profile_from_derivatives'),
     'require_variational_xh_profile': ('radial_from_jet', 'require_variational_xh_profile'),
+    'reduced_internal_catalog': ('reduced_internal', 'reduced_internal_catalog'),
+    'plan_reduced_acquisition': ('reduced_internal', 'plan_reduced_acquisition'),
+    'fit_reduced_internal': ('reduced_internal', 'fit_reduced_internal'),
     'IncrementalPotential': ('incremental', 'IncrementalPotential'),
     'InternalCoordinate': ('incremental', 'InternalCoordinate'),
     'CutSamples': ('incremental', 'CutSamples'),
@@ -51,6 +63,9 @@ _LAZY_EXPORTS = {
     'ResolvedExpPEPairTable': ('construction', 'ResolvedExpPEPairTable'),
     'FrozenGFNFFNonbondedPair': ('gfnff_nonbonded', 'FrozenGFNFFNonbondedPair'),
     'GFNFFDynamicGaussianBondModel': ('bonded', 'GFNFFDynamicGaussianBondModel'),
+    'AsymptoticallyCorrectHydrogenBondPotential': ('bonded', 'AsymptoticallyCorrectHydrogenBondPotential'),
+    'automatic_compact_support_radii': ('bonded', 'automatic_compact_support_radii'),
+    'compact_c4_taper_jet': ('bonded', 'compact_c4_taper_jet'),
     'GFNFFEEQModel': ('gfnff_eeq', 'GFNFFEEQModel'),
     'GFNFFEEQResult': ('gfnff_eeq', 'GFNFFEEQResult'),
     'GFNFFEEQSession': ('gfnff_eeq', 'GFNFFEEQSession'),
@@ -88,6 +103,12 @@ _LAZY_EXPORTS = {
     'ZAFFDirectionalParameters': ('gfnff_nonbonded', 'ZAFFDirectionalParameters'),
     'DampedExpPEPotential': ('radial', 'DampedExpPEPotential'),
     'ExpPEPotential': ('radial', 'ExpPEPotential'),
+    'PositiveForceInversePowerPotential': ('radial_positive', 'PositiveForceInversePowerPotential'),
+    'SignedInversePowerPotential': ('radial', 'SignedInversePowerPotential'),
+    'AnchoredSignedInversePowerPotential': ('radial', 'AnchoredSignedInversePowerPotential'),
+    'audit_signed_radial_shape': ('radial_shape', 'audit_signed_radial_shape'),
+    'signed_radial_from_fit_record': ('radial', 'signed_radial_from_fit_record'),
+    'signed_inverse_power_derivative_matrix': ('radial', 'signed_inverse_power_derivative_matrix'),
     'GFNFFReferenceDispersion': ('gfnff_nonbonded', 'GFNFFReferenceDispersion'),
     'GFNFFParameterBundle': ('gfnff_nonbonded', 'GFNFFParameterBundle'),
     'InterfacialPCMReactionField': ('interfacial_pcm', 'InterfacialPCMReactionField'),
@@ -124,6 +145,7 @@ _LAZY_EXPORTS = {
     'load_zaff_artifact': ('artifact', 'load_zaff_artifact'),
     'load_zaff_json': ('compatibility', 'load_zaff_json'),
     'normalize_legacy_zaff_payload': ('compatibility', 'normalize_legacy_zaff_payload'),
+    'migrate_zaff_level_manifest': ('compatibility', 'migrate_zaff_level_manifest'),
     'native_zaff_backend': ('native_kernels', 'native_zaff_backend'),
     'native_zaff_build_info': ('native_kernels', 'native_zaff_build_info'),
     'curvilinear_internal_hessian_from_cartesian': ('bmatrix_derivative', 'curvilinear_internal_hessian_from_cartesian'),
@@ -200,6 +222,13 @@ def __dir__() -> list[str]:
 
 
 __all__ = [
+    'LANTHANIDE_REFERENCE_SCHEMA',
+    'LANTHANIDE_PRIOR_VERSION',
+    'LanthanideEEQParameters',
+    'FrozenLanthanideBondReference',
+    'lanthanide_eeq_parameters',
+    'frozen_lanthanide_bond_reference',
+'reduced_internal_catalog','plan_reduced_acquisition','fit_reduced_internal',
     'RigidWaterModel', 'RigidWaterMicrosolvation', 'rigid_water_model',
     'LEGACY_ZAFF_SCHEMA_PREFIX',
     'ZAFF_SCHEMA_PREFIX',
@@ -237,6 +266,7 @@ __all__ = [
     'ResolvedExpPEPairTable',
     'FrozenGFNFFNonbondedPair',
     'GFNFFDynamicGaussianBondModel',
+    'AsymptoticallyCorrectHydrogenBondPotential',
     'GFNFFEEQModel',
     'GFNFFEEQResult',
     'GFNFFEEQSession',
@@ -327,6 +357,7 @@ __all__ = [
     'attach_interfacial_pcm_reaction_field',
     'batch_candidate_interactions',
     'batch_paired_candidate_interactions',
+    'automatic_compact_support_radii',
     'compile_gfnff_exppe_pair_table',
     'compile_gfnff_synthon_torsion',
     'cached_gfnff_fragment_metadata',
@@ -360,3 +391,7 @@ __all__ = [
     'zaff_molecule_fingerprint',
     'zaff_synthon_type_thresholds',
 ]
+
+# Versioned general bonded priors; electrostatics remains an explicit choice.
+from .gfnff_bonded_parameters import bonded_bond_parameters, bonded_angle_parameters
+__all__ += ['bonded_bond_parameters', 'bonded_angle_parameters']

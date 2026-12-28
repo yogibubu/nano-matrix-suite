@@ -171,13 +171,13 @@ def test_qm_launcher_golden_inputs_can_be_remote_submitted(case_name):
     resources, authorization = _remote_authorization(
         source,
         engine=engine,
-        host="researcher@oracle.example.invalid",
+        host="enzo@oracle",
     )
 
     result = remote_qm_submit(
         source,
         engine=engine,
-        host="researcher@oracle.example.invalid",
+        host="enzo@oracle",
         runner=runner,
         resources=resources,
         launch_authorization=authorization,
@@ -535,10 +535,10 @@ def test_remote_metadata_parser_uses_native_output_when_present():
         "job=job1\n"
         "engine=molpro\n"
         "pid=123\n"
-        "workdir=/example/compute-workspace/matrix/jobs/job1\n"
-        "log=/example/compute-workspace/matrix/logs/job1.log\n"
-        "native_output=/example/compute-workspace/matrix/jobs/job1/molecule.out\n"
-        "input=/example/compute-workspace/matrix/jobs/job1/molecule.com\n"
+        "workdir=/home/enzo/matrix/jobs/job1\n"
+        "log=/home/enzo/matrix/logs/job1.log\n"
+        "native_output=/home/enzo/matrix/jobs/job1/molecule.out\n"
+        "input=/home/enzo/matrix/jobs/job1/molecule.com\n"
     )
 
     assert metadata.job == "job1"
@@ -553,14 +553,14 @@ def test_remote_submit_uses_ssh_scp_and_parses_submit_output(tmp_path):
     resources, authorization = _remote_authorization(
         source,
         engine="gdv32",
-        host="researcher@oracle.example.invalid",
+        host="enzo@oracle",
         extra_args=("--flag",),
     )
 
     result = remote_qm_submit(
         source,
         engine="gdv32",
-        host="researcher@oracle.example.invalid",
+        host="enzo@oracle",
         extra_args=("--flag",),
         runner=runner,
         resources=resources,
@@ -587,7 +587,7 @@ def test_remote_launch_plan_carries_exact_authorized_resources(tmp_path):
     plan = prepare_remote_qm_launch_plan(
         source,
         engine="gdv32",
-        host="researcher@oracle.example.invalid",
+        host="enzo@oracle",
         resources=resources,
     )
 
@@ -651,7 +651,7 @@ def test_remote_submit_fails_before_ssh_without_specific_authorization(tmp_path)
         remote_qm_submit(
             source,
             engine="gdv32",
-            host="researcher@oracle.example.invalid",
+            host="enzo@oracle",
             runner=runner,
             resources=_resources(),
         )
@@ -697,7 +697,7 @@ def test_remote_fetch_writes_output_metadata_and_manifest(tmp_path):
 
     result = remote_qm_fetch(
         "job-molpro",
-        host="researcher@oracle.example.invalid",
+        host="enzo@oracle",
         destination=tmp_path / "fetched",
         promote="none",
         runner=runner,
@@ -718,7 +718,7 @@ def test_remote_fetch_promotes_checksummed_xtb_hessian_bundle(tmp_path):
 
     result = remote_qm_fetch(
         "job-xtb",
-        host="researcher@oracle.example.invalid",
+        host="enzo@oracle",
         destination=tmp_path / "fetched",
         promote="xtb-hessian",
         xyzin=xyzin,
@@ -798,7 +798,7 @@ def test_remote_fetch_can_promote_orca_output(tmp_path):
 
     result = remote_qm_fetch(
         "job-orca",
-        host="researcher@oracle.example.invalid",
+        host="enzo@oracle",
         destination=tmp_path / "fetched",
         promote="auto",
         xyzin=xyzin,
@@ -819,7 +819,7 @@ def test_qm_jobs_controller_exposes_remote_qm_commands(tmp_path):
     controller = OracleQMJobsController(tmp_path / "molecule.xyzin")
 
     submit = controller.remote_submit_command(tmp_path / "job.gjf", engine="gdv32")
-    status = controller.remote_status_command(host="researcher@oracle.example.invalid")
+    status = controller.remote_status_command(host="enzo@oracle")
     fetch = controller.remote_fetch_command("job-gdv32", promote="gaussian-log-hessian")
 
     prefix = matrix_command()
@@ -904,9 +904,9 @@ class _FakeRemoteRunner:
                 stdout=(
                     f"Submitted job-{engine}\n"
                     "PID: 123\n"
-                    f"Workdir: /example/compute-workspace/matrix/jobs/job-{engine}\n"
-                    f"Log: /example/compute-workspace/matrix/logs/job-{engine}.log\n"
-                    f"Native output: /example/compute-workspace/matrix/jobs/job-{engine}/input{suffix}\n"
+                    f"Workdir: /home/enzo/matrix/jobs/job-{engine}\n"
+                    f"Log: /home/enzo/matrix/logs/job-{engine}.log\n"
+                    f"Native output: /home/enzo/matrix/jobs/job-{engine}/input{suffix}\n"
                 ),
                 stderr="",
             )
@@ -919,10 +919,10 @@ class _FakeRemoteRunner:
                         "job=job-orca\n"
                         "engine=orca\n"
                         "pid=123\n"
-                        "workdir=/example/compute-workspace/matrix/jobs/job-orca\n"
-                        "log=/example/compute-workspace/matrix/logs/job-orca.log\n"
-                        "native_output=/example/compute-workspace/matrix/jobs/job-orca/orca.out\n"
-                        "input=/example/compute-workspace/matrix/jobs/job-orca/orca.inp\n"
+                        "workdir=/home/enzo/matrix/jobs/job-orca\n"
+                        "log=/home/enzo/matrix/logs/job-orca.log\n"
+                        "native_output=/home/enzo/matrix/jobs/job-orca/orca.out\n"
+                        "input=/home/enzo/matrix/jobs/job-orca/orca.inp\n"
                     ),
                     stderr="",
                 )
@@ -934,10 +934,10 @@ class _FakeRemoteRunner:
                         "job=job-xtb\n"
                         "engine=xtb\n"
                         "pid=123\n"
-                        "workdir=/example/compute-workspace/matrix/jobs/job-xtb\n"
-                        "log=/example/compute-workspace/matrix/logs/job-xtb.log\n"
-                        "native_output=/example/compute-workspace/matrix/jobs/job-xtb/input.out\n"
-                        "input=/example/compute-workspace/matrix/jobs/job-xtb/input.xyz\n"
+                        "workdir=/home/enzo/matrix/jobs/job-xtb\n"
+                        "log=/home/enzo/matrix/logs/job-xtb.log\n"
+                        "native_output=/home/enzo/matrix/jobs/job-xtb/input.out\n"
+                        "input=/home/enzo/matrix/jobs/job-xtb/input.xyz\n"
                     ),
                     stderr="",
                 )
@@ -948,10 +948,10 @@ class _FakeRemoteRunner:
                     "job=job-molpro\n"
                     "engine=molpro\n"
                     "pid=123\n"
-                    "workdir=/example/compute-workspace/matrix/jobs/job-molpro\n"
-                    "log=/example/compute-workspace/matrix/logs/job-molpro.log\n"
-                    "native_output=/example/compute-workspace/matrix/jobs/job-molpro/molecule.out\n"
-                    "input=/example/compute-workspace/matrix/jobs/job-molpro/molecule.com\n"
+                    "workdir=/home/enzo/matrix/jobs/job-molpro\n"
+                    "log=/home/enzo/matrix/logs/job-molpro.log\n"
+                    "native_output=/home/enzo/matrix/jobs/job-molpro/molecule.out\n"
+                    "input=/home/enzo/matrix/jobs/job-molpro/molecule.com\n"
                 ),
                 stderr="",
             )

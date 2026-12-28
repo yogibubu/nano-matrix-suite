@@ -38,6 +38,42 @@ class QuadraticChartConnection:
     third: np.ndarray | None = None
 
 
+def inverse_internal_coordinate_connection(forward_second, forward_third,
+        native_modes, native_frequencies_cm, reference_modes):
+    """Return the inverse physical-coordinate connection in the actual modal frames.
+
+    Both mode matrices act in the same mass-orthonormal tangent. Their columns
+    may differ by signs, permutations or rotations within degenerate spaces.
+    Physical jets cannot be interpreted as modal jets before this transport.
+    """
+    b=np.asarray(forward_second,float);c=np.asarray(forward_third,float)
+    native=np.asarray(native_modes,float);reference=np.asarray(reference_modes,float)
+    frequencies=np.asarray(native_frequencies_cm,float);n=len(frequencies)
+    if (b.shape!=(n,)*3 or c.shape!=(n,)*4 or native.shape!=(n,n)
+            or reference.shape!=(n,n) or not np.all(np.isfinite(frequencies))
+            or np.any(frequencies<=0)
+            or not np.allclose(native.T@native,np.eye(n),atol=1e-8,rtol=0)
+            or not np.allclose(reference.T@reference,np.eye(n),atol=1e-8,rtol=0)):
+        raise ValueError('matching orthonormal modal frames and finite physical jets required')
+    if not np.all(np.isfinite(b)) or not np.all(np.isfinite(c)):
+        raise ValueError('finite physical coordinate jets required')
+    from .curvilinear_rechart import _symmetric_inputs
+    chain=np.einsum('iaj,akl->ijkl',b,b,optimize=True)
+    inverse_second=-b
+    inverse_third=_symmetric_inputs(-_symmetric_inputs(c)+chain+chain.transpose(0,2,1,3)+chain.transpose(0,3,2,1))
+    second=np.einsum('ia,ijk,jb,kc->abc',native,inverse_second,native,native,optimize=True)
+    third=np.einsum('ia,ijkl,jb,kc,ld->abcd',native,inverse_third,native,native,native,optimize=True)
+    gamma=np.sqrt(frequencies*CM_PER_HARTREE)/HESSIAN_EIGENVALUE_TO_CM
+    scaled=[]
+    for rank,tensor in enumerate((second,third),2):
+        value=tensor*gamma.reshape((-1,)+(1,)*rank)
+        for axis in range(1,rank+1):
+            shape=[1]*(rank+1);shape[axis]=n;value=value/gamma.reshape(shape)
+        scaled.append(value)
+    return QuadraticChartConnection(scaled[0],np.ones(n),np.eye(n),
+        linear=reference.T@native,third=scaled[1])
+
+
 @dataclass(frozen=True)
 class TransportedFermiPolyad:
     indices: tuple[int, ...]
@@ -485,9 +521,9 @@ def _inverse_chart_tensors(
         raise ValueError("second-order chart transport requires finite quadratic and cubic jets")
     inverse_second = -a
     inverse_third = (
-        -b + np.einsum("iaj,jbc->iabc", a, a)
-        + np.einsum("ibj,jac->iabc", a, a)
-        + np.einsum("icj,jab->iabc", a, a)
+        -b + np.einsum("iaj,jbc->iabc", a, a, optimize=True)
+        + np.einsum("ibj,jac->iabc", a, a, optimize=True)
+        + np.einsum("icj,jab->iabc", a, a, optimize=True)
     )
     return inverse_second, inverse_third, linear
 
@@ -507,16 +543,16 @@ def transport_sonic_property_second_order(
             or not all(np.all(np.isfinite(value)) for value in (first, second, third))):
         raise ValueError("second-order property transport requires finite D1/D2/D3")
     u2, u3, linear = _inverse_chart_tensors(connection, n)
-    transformed_second = second + np.einsum("pi,iab->pab", first, u2)
+    transformed_second = second + np.einsum("pi,iab->pab", first, u2, optimize=True)
     transformed_third = (
-        third + np.einsum("pia,ibc->pabc", second, u2)
-        + np.einsum("pib,iac->pabc", second, u2)
-        + np.einsum("pic,iab->pabc", second, u2)
-        + np.einsum("pi,iabc->pabc", first, u3)
+        third + np.einsum("pia,ibc->pabc", second, u2, optimize=True)
+        + np.einsum("pib,iac->pabc", second, u2, optimize=True)
+        + np.einsum("pic,iab->pabc", second, u2, optimize=True)
+        + np.einsum("pi,iabc->pabc", first, u3, optimize=True)
     )
     return SonicPropertyDerivatives(
-        first=np.einsum("pi,ai->pa", first, linear),
-        second=np.einsum("pij,ai,bj->pab", transformed_second, linear, linear),
+        first=np.einsum("pi,ai->pa", first, linear, optimize=True),
+        second=np.einsum("pij,ai,bj->pab", transformed_second, linear, linear, optimize=True),
         third=np.einsum("pijk,ai,bj,ck->pabc", transformed_third,
                         linear, linear, linear, optimize=True),
     )
@@ -541,20 +577,20 @@ def transport_sonic_field_second_order(
     if np.max(abs(linear @ h0 @ linear.T - h0)) > 0.1:
         raise ValueError("chart rotation mixes nondegenerate harmonic modes")
     third = (
-        f3 + np.einsum("ia,ibc->abc", h0, u2)
-        + np.einsum("ib,iac->abc", h0, u2)
-        + np.einsum("ic,iab->abc", h0, u2)
+        f3 + np.einsum("ia,ibc->abc", h0, u2, optimize=True)
+        + np.einsum("ib,iac->abc", h0, u2, optimize=True)
+        + np.einsum("ic,iab->abc", h0, u2, optimize=True)
     )
     fourth = f4.copy()
     for axis in range(4):
         indices = tuple("abcd"[j] for j in range(4) if j != axis)
-        fourth += np.einsum(f"i{'abcd'[axis]},i{''.join(indices)}->abcd", h0, u3)
+        fourth += np.einsum(f"i{'abcd'[axis]},i{''.join(indices)}->abcd", h0, u3, optimize=True)
     for pair in combinations(range(4), 2):
         remaining = tuple(index for index in range(4) if index not in pair)
         letters = "abcd"
         fourth += np.einsum(
             f"i{letters[remaining[0]]}{letters[remaining[1]]},"
-            f"i{letters[pair[0]]}{letters[pair[1]]}->abcd", f3, u2,
+            f"i{letters[pair[0]]}{letters[pair[1]]}->abcd", f3, u2, optimize=True
         )
     for pair in ((0, 1), (0, 2), (0, 3)):
         remaining = tuple(index for index in range(4) if index not in pair)
@@ -562,24 +598,24 @@ def transport_sonic_field_second_order(
         fourth += np.einsum(
             f"ij,i{letters[pair[0]]}{letters[pair[1]]},"
             f"j{letters[remaining[0]]}{letters[remaining[1]]}->abcd",
-            h0, u2, u2,
+            h0, u2, u2, optimize=True
         )
-    jacobian_second = b + np.einsum("aim,mkl->aikl", a, u2)
-    metric_second_native = g2 + np.einsum("ijm,mkl->ijkl", g1, u2)
+    jacobian_second = b + np.einsum("aim,mkl->aikl", a, u2, optimize=True)
+    metric_second_native = g2 + np.einsum("ijm,mkl->ijkl", g1, u2, optimize=True)
     metric_first = (
-        g1 + np.einsum("aik,ib->abk", a, h0)
-        + np.einsum("aj,bjk->abk", h0, a)
+        g1 + np.einsum("aik,ib->abk", a, h0, optimize=True)
+        + np.einsum("aj,bjk->abk", h0, a, optimize=True)
     )
     metric_second = (
         metric_second_native
-        + np.einsum("aikl,ib->abkl", jacobian_second, h0)
-        + np.einsum("aj,bjkl->abkl", h0, jacobian_second)
-        + np.einsum("aik,ibl->abkl", a, g1)
-        + np.einsum("ail,ibk->abkl", a, g1)
-        + np.einsum("ajk,bjl->abkl", g1, a)
-        + np.einsum("ajl,bjk->abkl", g1, a)
-        + np.einsum("aik,ij,bjl->abkl", a, h0, a)
-        + np.einsum("ail,ij,bjk->abkl", a, h0, a)
+        + np.einsum("aikl,ib->abkl", jacobian_second, h0, optimize=True)
+        + np.einsum("aj,bjkl->abkl", h0, jacobian_second, optimize=True)
+        + np.einsum("aik,ibl->abkl", a, g1, optimize=True)
+        + np.einsum("ail,ibk->abkl", a, g1, optimize=True)
+        + np.einsum("ajk,bjl->abkl", g1, a, optimize=True)
+        + np.einsum("ajl,bjk->abkl", g1, a, optimize=True)
+        + np.einsum("aik,ij,bjl->abkl", a, h0, a, optimize=True)
+        + np.einsum("ail,ij,bjk->abkl", a, h0, a, optimize=True)
     )
     f3_reference = np.einsum("ijk,ai,bj,ck->abc", third, linear, linear, linear,
                              optimize=True)
@@ -594,14 +630,14 @@ def transport_sonic_field_second_order(
     return SonicVPT2Input(
         harmonic_sonic=np.diag((frequencies / HESSIAN_EIGENVALUE_TO_CM) ** 2),
         cubic_sonic=np.einsum("ijk,i,j,k->ijk", f3_reference,
-                              gamma, gamma, gamma) / CM_PER_HARTREE,
+                              gamma, gamma, gamma, optimize=True) / CM_PER_HARTREE,
         quartic_sonic=np.einsum("ijkl,i,j,k,l->ijkl", f4_reference,
-                                gamma, gamma, gamma, gamma) / CM_PER_HARTREE,
+                                gamma, gamma, gamma, gamma, optimize=True) / CM_PER_HARTREE,
         metric_sonic=np.eye(n),
         metric_first_sonic=np.einsum("ijk,k,i,j->ijk", g1_reference,
-                                     gamma, 1 / gamma, 1 / gamma) / metric_scale,
+                                     gamma, 1 / gamma, 1 / gamma, optimize=True) / metric_scale,
         metric_second_sonic=np.einsum("ijkl,k,l,i,j->ijkl", g2_reference,
-                                      gamma, gamma, 1 / gamma, 1 / gamma) / metric_scale,
+                                      gamma, gamma, 1 / gamma, 1 / gamma, optimize=True) / metric_scale,
         pseudopotential_cm=field.pseudopotential_cm,
         quartic_coverage=field.quartic_coverage,
     )
@@ -1029,6 +1065,7 @@ def transport_gvpt2_polyads(
 
 __all__ = [
     "QuadraticChartConnection", "CommonGaugeVP2TD", "TransportedFermiPolyad",
+    "inverse_internal_coordinate_connection",
     "TransportedResonancePolyad", "quadratic_chart_connection",
     "transport_fermi_polyad", "transport_resonance_polyad",
     "transport_gvpt2_polyads", "transport_sonic_field_second_order",

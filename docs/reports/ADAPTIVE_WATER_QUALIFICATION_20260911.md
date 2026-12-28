@@ -20,7 +20,7 @@ counts. Maximum corresponding final Cartesian difference between hosts was
 - Shared input SHA256:
   `70d4f119457364bf8204a733f69c74f8dcf3d76b66eb7a19636dbc3d966867fa`.
 - Inputs and raw outputs: `benchmarks/zaff/adaptive_water_20260911/`.
-- ORACLE scratch: `/example/compute-workspace/fast_scratch/adaptive-molecular.0si6H1/`.
+- ORACLE scratch: `/home/enzo/fast_scratch/adaptive-molecular.0si6H1/`.
 - MAC-STUDIO scratch: `/tmp/adaptive-molecular.1hbJP1/`.
 - `results-v2.json` is the qualified result on each host; the original
   `results.json` retains the rejected adapter run for audit.

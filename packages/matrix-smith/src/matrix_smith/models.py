@@ -41,6 +41,7 @@ class GICPrimitive:
     semantic_type: str = ""
     chart: str = "PRINCIPAL"
     chart_reference_radian: float | None = None
+    domain_id: str = ""
 
     def gaussian_expression(self) -> str:
         if self.function == "IMPD":

@@ -895,3 +895,15 @@ the API supplies no universal values or fitted molecular accuracy claim.
 They must be determined and checked together with both diagonal ZAFF fields.
 This mechanism is separately tested from calibration of molecular potentials
 and rates; passing the coupling tests does not qualify OH + CH4.
+
+### Fourier potential fitting
+
+Angular least squares weight sine and cosine at the same wavevector
+equally. The shared spectral penalty is proportional to
+`((1 + |k|²) / 2)^5` for nonconstant harmonics. The constant energy
+offset is free. Exact reference energies, forces and curvatures are
+enforced as equalities. Within roundoff, exactly representable data use
+the frequency-scaled interpolant. Other data use the penalized residual.
+Validation geometries stay outside the fit. Compare the potential at
+successive cutoffs and check the number and character of its minima
+before using it for dynamics.

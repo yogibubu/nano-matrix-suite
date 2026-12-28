@@ -98,6 +98,36 @@ def sum_dynamics_operators(operators):
         lambda x: sum((o.H.matmat(x) for o in operators)))
 
 
+def normalized_wave_dynamics_property(orders, wave_first, wave_second, normalization, *, embedding=None):
+    """Factor the normalized VP2 wave operator with supplied resonance masks.
+
+    The field owner supplies W1, W2 and the internal normalization projector
+    N, including all finite remainders and external intermediates. N is not
+    silently replaced by W1.H W1: selected-polyad normalization is masked.
+    No transition moments are evaluated to apply these factors.
+    """
+    p0, p1, p2 = map(_operator, orders)
+    w1, w2, norm = map(_operator, (wave_first, wave_second, normalization))
+    if any(op.shape != p0.shape for op in (p1, p2, w1, w2, norm)):
+        raise ValueError('Wave and property operators must share an augmented space')
+    def first(x):
+        return p1.matmat(x)+w1.H.matmat(p0.matmat(x))+p0.matmat(w1.matmat(x))
+    def second(x):
+        return (p2.matmat(x)+w1.H.matmat(p1.matmat(x))+p1.matmat(w1.matmat(x))
+                +w2.H.matmat(p0.matmat(x))+p0.matmat(w2.matmat(x))
+                +w1.H.matmat(p0.matmat(w1.matmat(x)))
+                -.5*(norm.matmat(p0.matmat(x))+p0.matmat(norm.matmat(x))))
+    actions = (p0.matmat, first, second)
+    shape = p0.shape
+    if embedding is not None:
+        e = aslinearoperator(embedding)
+        if e.shape[0] != shape[0] or e.shape[1] < 1:
+            raise ValueError('Embedding must map retained to augmented states')
+        actions = tuple((lambda x, action=action:e.H.matmat(action(e.matmat(x)))) for action in actions)
+        shape = (e.shape[1], e.shape[1])
+    return tuple(_action_operator(shape, action, action) for action in actions)
+
+
 @njit(cache=True, nogil=True)
 def _ladder_action(basis, sorted_rows, pointers, modes, creation, annihilation, coefficients, x):
     result = np.zeros((len(basis), x.shape[1]), dtype=np.complex128)

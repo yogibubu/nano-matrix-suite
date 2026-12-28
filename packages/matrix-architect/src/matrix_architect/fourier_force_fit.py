@@ -5,6 +5,7 @@ participates in fitting and no electronic acquisition is performed.
 """
 import numpy as np
 from scipy.linalg import null_space
+from matrix_numerics.fourier_fit import fourier_roughness_weights, solve_fourier_least_squares
 from .multiminimum import MultiMinimumFourierSurface, _fourier_constraint_row
 
 
@@ -38,18 +39,22 @@ def fit_fourier_energy_gradient(phases_radian, energies_hartree, gradients_hartr
             design.append(derivative_weight_radian*_fourier_constraint_row(x, waves, (axis,)))
             targets.append(derivative_weight_radian*gradient[axis])
     design = np.asarray(design); targets = np.asarray(targets)
-    coefficients, residual, rank, singular = np.linalg.lstsq(design, targets, rcond=1e-12)
+    _, _, rank, singular = np.linalg.lstsq(design, targets, rcond=1e-12)
+    weights = fourier_roughness_weights(waves)
+    penalty = np.r_[0.0, weights, weights]
     if rank != design.shape[1]:
         raise ValueError(f'Rank-deficient E/G Fourier fit: {rank}/{design.shape[1]}')
     constraint_residual = 0.
-    if anchor_index is not None:
+    if anchor_index is None:
+        coefficients = solve_fourier_least_squares(design, targets, penalty)
+    else:
         if isinstance(anchor_index, bool) or not isinstance(anchor_index, (int,np.integer)) or not 0<=anchor_index<len(q):
             raise ValueError('Anchor must identify one supplied observation')
         block=slice(anchor_index*(q.shape[1]+1),(anchor_index+1)*(q.shape[1]+1))
         constraint=design[block];observed=targets[block]
-        particular=np.linalg.lstsq(constraint,observed,rcond=1e-12)[0]
-        free=null_space(constraint)
-        coefficients=particular+free@np.linalg.lstsq(design@free,targets-design@particular,rcond=1e-12)[0]
+        coefficients = solve_fourier_least_squares(
+            design, targets, penalty, constraints=constraint, constraint_values=observed,
+        )
         constraint_residual=float(np.max(abs(constraint@coefficients-observed)))
         if constraint_residual>1e-10*max(1.,np.max(abs(observed))):
             raise ValueError('Supplied E/G anchor cannot be retained')
@@ -69,7 +74,7 @@ def fit_regularized_fourier_energy_gradient(phases_radian, energies_hartree,
         lower_bound_points=None, lower_bound_values=None, reference_hessian=None):
     """Smooth periodic E/G regression with exact reference E/G constraints.
 
-    Penalize the squared Laplacian of the Fourier field. An optional inversion
+    Penalize high harmonics by their common periodic Sobolev weights. An optional inversion
     center restricts the field to cosine terms about that center. Regularization
     permits more basis functions than observations. Optional finite interpolation
     geometries impose lower-energy inequalities without acquiring new data.
@@ -119,7 +124,8 @@ def fit_regularized_fourier_energy_gradient(phases_radian, energies_hartree,
     if np.max(abs(C@particular-cy))>1e-10*max(1.,np.max(abs(cy))):
         raise ValueError('Inversion symmetry conflicts with supplied anchor')
     free=null_space(C)
-    penalty=np.r_[0.,np.sum(np.asarray(waves,dtype=float)**2,axis=1),np.sum(np.asarray(waves,dtype=float)**2,axis=1)]
+    weights = fourier_roughness_weights(waves)
+    penalty = np.r_[0.0, weights, weights]
     L=penalty[:,None]*transform*np.sqrt(regularization)
     B=np.vstack([A@free,L@free]);rhs=np.r_[y-A@particular,-L@particular]
     coeff=particular+free@np.linalg.lstsq(B,rhs,rcond=1e-12)[0]

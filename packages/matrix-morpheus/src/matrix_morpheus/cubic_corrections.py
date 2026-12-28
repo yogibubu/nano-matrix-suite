@@ -111,7 +111,15 @@ def corrections_from_gaussian_anharmonic(
     geometry = read_gaussian_fchk_geometry(Path(gaussian_fchk))
     dimension = 3 * geometry.natoms
     hessian = lower_to_symmetric(fchk.cartesian_hessian_lower)
-    modes = np.asarray(fchk.normal_modes, dtype=float).reshape((-1, dimension))
+    from matrix_gaussian.normal_field_gauge import align_gaussian_normal_field
+    aligned, _xyz, _masses, _w, mass_weighted_modes, _evidence = align_gaussian_normal_field(
+        gaussian_log, gaussian_fchk, {3: normal.cubic_qmw_hartree_amu32_bohr3},
+        anharmonic_to_harmonic=normal.anharmonic_to_harmonic,
+    )
+    cart = mass_weighted_modes.reshape((-1, dimension)) / np.sqrt(
+        np.repeat(fchk.masses_amu, 3))[None, :]
+    reduced = 1.0 / np.sum(cart * cart, axis=1)
+    modes = cart * np.sqrt(reduced[:, None])
     updated: list[IsotopologueObservation] = []
     rows: list[IsotopologueDeltaBVib] = []
     for observation in observations:
@@ -119,9 +127,9 @@ def corrections_from_gaussian_anharmonic(
             geometry.atoms,
             geometry.coordinates_angstrom,
             hessian,
-            normal.cubic_qmw_hartree_amu32_bohr3,
+            aligned[3],
             modes,
-            fchk.reduced_masses_amu,
+            reduced,
             fchk.masses_amu,
             substitutions=observation.substitutions,
         )

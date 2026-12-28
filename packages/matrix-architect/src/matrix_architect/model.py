@@ -1022,12 +1022,15 @@ def validate_force_field_derivatives(
     step_bohr: float | None = None,
     gradient_tolerance: float = 1.0e-8,
     hessian_tolerance: float | None = None,
+    evaluator=None,
 ) -> ArchitectDerivativeValidation:
     """Check analytic gradient and Hessian against centered finite differences.
 
     When no geometry is supplied, a deterministic nonzero displacement from
     the reference is used so the energy-to-gradient check does not test only a
     stationary point.
+    An explicit Cartesian evaluator may validate a composed physical response
+    without converting it into another force-field representation.
     """
 
     resolved_step_bohr = (
@@ -1057,7 +1060,12 @@ def validate_force_field_derivatives(
             raise ValueError("ARCHITECT validation geometry shape differs from the ZAFF model")
         probe_bohr = (coordinates - reference).reshape(-1) / BOHR_TO_ANGSTROM
 
-    if xyzin is None:
+    if evaluator is not None:
+        if xyzin is not None or zoom_level is not None:
+            raise ValueError('Explicit evaluator cannot be combined with runtime selectors')
+        def evaluate(coordinates: np.ndarray, properties: Sequence[str]):
+            return evaluator(coordinates)
+    elif xyzin is None:
 
         def evaluate(coordinates: np.ndarray, properties: Sequence[str]) -> ArchitectEvaluation:
             return evaluate_force_field(

@@ -468,13 +468,17 @@ def _product_hessian_vector(
 
 
 def _factor_to_dict(factor: BondOrderRadialFactor) -> dict[str, float]:
-    return {
+    payload = {
         "reference_distance_angstrom": float(factor.reference_distance),
         "covalent_radius_sum_angstrom": float(factor.covalent_radius_sum),
         "strong_decay": float(factor.strong_decay),
         "weak_decay": float(factor.weak_decay),
         "switch_sharpness": float(factor.switch_sharpness),
     }
+    if factor.taper_start is not None:
+        payload["taper_start_angstrom"] = float(factor.taper_start)
+        payload["taper_cutoff_angstrom"] = float(factor.taper_cutoff)
+    return payload
 
 
 def _factor_from_dict(payload: Mapping[str, Any]) -> BondOrderRadialFactor:
@@ -484,6 +488,16 @@ def _factor_from_dict(payload: Mapping[str, Any]) -> BondOrderRadialFactor:
         strong_decay=float(payload["strong_decay"]),
         weak_decay=float(payload["weak_decay"]),
         switch_sharpness=float(payload["switch_sharpness"]),
+        taper_start=(
+            None
+            if payload.get("taper_start_angstrom") is None
+            else float(payload["taper_start_angstrom"])
+        ),
+        taper_cutoff=(
+            None
+            if payload.get("taper_cutoff_angstrom") is None
+            else float(payload["taper_cutoff_angstrom"])
+        ),
     )
 
 

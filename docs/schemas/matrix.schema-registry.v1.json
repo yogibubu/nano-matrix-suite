@@ -60,10 +60,6 @@
       "classification": "internal-contract-tag"
     },
     {
-      "identifier": "matrix.architect.zaff_force_field_protocol.v1",
-      "classification": "internal-contract-tag"
-    },
-    {
       "identifier": "matrix.architect.zaff_validation.v1",
       "classification": "internal-contract-tag"
     },
@@ -126,6 +122,32 @@
   ],
   "classified_contracts": [
     {
+      "identifier": "matrix.lock.thermal_lines.v1",
+      "classification": "numerical-result",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-rovib",
+      "evidence": [
+        {
+          "path": "packages/matrix-rovib/src/matrix_rovib/thermal_rovibrational_workflow.py",
+          "line": 317
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Classification records its source; independent payload validation is not established by this reconciliation."
+    },
+    {
+      "identifier": "matrix.trinity.radiative_cascade_result.v1",
+      "classification": "numerical-result",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-trinity",
+      "evidence": [
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/cascade_workflow.py",
+          "line": 39
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Classification records its source; independent payload validation is not established by this reconciliation."
+    },
+    {
       "identifier": "matrix.architect.adaptive_validation_request.v1",
       "classification": "request",
       "validation_status": "producer-only",
@@ -133,8 +155,7 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/adaptive_validation.py",
-          "line": 123,
-          "scope": "run_validation_transfer"
+          "line": 123
         }
       ],
       "reason": "Versioned request declared by matrix-architect. This source inventory does not certify independent payload validation or scientific qualification."
@@ -147,8 +168,7 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/capture_generation.py",
-          "line": 58,
-          "scope": "verify_capture_electronic_domain"
+          "line": 58
         }
       ],
       "reason": "Versioned workflow-artifact declared by matrix-architect. This source inventory does not certify independent payload validation or scientific qualification."
@@ -161,8 +181,7 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/capture_batch.py",
-          "line": 206,
-          "scope": "__init__"
+          "line": 191
         }
       ],
       "reason": "Versioned workflow-artifact declared by matrix-architect. This source inventory does not certify independent payload validation or scientific qualification."
@@ -175,8 +194,7 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/capture_generation.py",
-          "line": 19,
-          "scope": "verify_capture_validation_set"
+          "line": 19
         }
       ],
       "reason": "Versioned workflow-artifact declared by matrix-architect. This source inventory does not certify independent payload validation or scientific qualification."
@@ -189,8 +207,11 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/positive_completion.py",
-          "line": 216,
-          "scope": "from_dict"
+          "line": 216
+        },
+        {
+          "path": "packages/matrix-architect/src/matrix_architect/positive_completion.py",
+          "line": 210
         }
       ],
       "reason": "Versioned serialized-model declared by matrix-architect. This source inventory does not certify independent payload validation or scientific qualification."
@@ -203,13 +224,11 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/capture_protocol.py",
-          "line": 247,
-          "scope": "load_qualified_capture_field"
+          "line": 247
         },
         {
           "path": "packages/matrix-architect/src/matrix_architect/component_capture.py",
-          "line": 22,
-          "scope": "__init__"
+          "line": 22
         }
       ],
       "reason": "Versioned numerical-result declared by matrix-architect. This source inventory does not certify independent payload validation or scientific qualification."
@@ -222,8 +241,7 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/contact_field_protocol.py",
-          "line": 127,
-          "scope": "run_contact_field_protocol"
+          "line": 122
         }
       ],
       "reason": "Versioned request declared by matrix-architect. This source inventory does not certify independent payload validation or scientific qualification."
@@ -236,8 +254,11 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/contact_field_protocol.py",
-          "line": 142,
-          "scope": "run_contact_field_protocol"
+          "line": 137
+        },
+        {
+          "path": "packages/matrix-architect/src/matrix_architect/contact_field_protocol.py",
+          "line": 159
         }
       ],
       "reason": "Versioned numerical-result declared by matrix-architect. This source inventory does not certify independent payload validation or scientific qualification."
@@ -250,8 +271,11 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/contact_scan.py",
-          "line": 118,
-          "scope": "from_dict"
+          "line": 118
+        },
+        {
+          "path": "packages/matrix-architect/src/matrix_architect/contact_scan.py",
+          "line": 51
         }
       ],
       "reason": "Versioned serialized-model declared by matrix-architect. This source inventory does not certify independent payload validation or scientific qualification."
@@ -264,8 +288,11 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/distance_angular_response.py",
-          "line": 118,
-          "scope": "from_dict"
+          "line": 118
+        },
+        {
+          "path": "packages/matrix-architect/src/matrix_architect/distance_angular_response.py",
+          "line": 111
         }
       ],
       "reason": "Versioned serialized-model declared by matrix-architect. This source inventory does not certify independent payload validation or scientific qualification."
@@ -278,8 +305,11 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/positive_completion.py",
-          "line": 378,
-          "scope": "from_dict"
+          "line": 378
+        },
+        {
+          "path": "packages/matrix-architect/src/matrix_architect/positive_completion.py",
+          "line": 370
         }
       ],
       "reason": "Versioned serialized-model declared by matrix-architect. This source inventory does not certify independent payload validation or scientific qualification."
@@ -292,8 +322,7 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/capture_batch.py",
-          "line": 199,
-          "scope": "__init__"
+          "line": 184
         }
       ],
       "reason": "Versioned numerical-result declared by matrix-architect. This source inventory does not certify independent payload validation or scientific qualification."
@@ -306,13 +335,11 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/capture_pose.py",
-          "line": 117,
-          "scope": "__init__"
+          "line": 117
         },
         {
           "path": "packages/matrix-architect/src/matrix_architect/capture_protocol.py",
-          "line": 244,
-          "scope": "load_qualified_capture_field"
+          "line": 244
         }
       ],
       "reason": "Versioned numerical-result declared by matrix-architect. This source inventory does not certify independent payload validation or scientific qualification."
@@ -325,8 +352,7 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/capture_protocol.py",
-          "line": 231,
-          "scope": "load_qualified_capture_field"
+          "line": 231
         }
       ],
       "reason": "Versioned workflow-artifact declared by matrix-architect. This source inventory does not certify independent payload validation or scientific qualification."
@@ -339,8 +365,7 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/incremental_internal.py",
-          "line": 94,
-          "scope": "run_incremental_internal_protocol"
+          "line": 93
         }
       ],
       "reason": "Versioned numerical-result declared by matrix-architect. This source inventory does not certify independent payload validation or scientific qualification."
@@ -353,8 +378,7 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/incremental_internal.py",
-          "line": 12,
-          "scope": "module"
+          "line": 11
         }
       ],
       "reason": "Versioned request declared by matrix-architect. This source inventory does not certify independent payload validation or scientific qualification."
@@ -367,8 +391,7 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/reactive_bond_order.py",
-          "line": 93,
-          "scope": "__init__"
+          "line": 93
         }
       ],
       "reason": "Versioned serialized-model declared by matrix-architect. This source inventory does not certify independent payload validation or scientific qualification."
@@ -381,36 +404,7 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/irc_hessian_refinement.py",
-          "line": 160,
-          "scope": "__init__"
-        }
-      ],
-      "reason": "Versioned serialized-model declared by matrix-architect. This source inventory does not certify independent payload validation or scientific qualification."
-    },
-    {
-      "identifier": "matrix.architect.irc_zaff_blend.v1",
-      "classification": "serialized-model",
-      "validation_status": "producer-only",
-      "owner_package": "matrix-architect",
-      "evidence": [
-        {
-          "path": "packages/matrix-architect/src/matrix_architect/zaff_reactive.py",
-          "line": 231,
-          "scope": "__init__"
-        }
-      ],
-      "reason": "Versioned serialized-model declared by matrix-architect. This source inventory does not certify independent payload validation or scientific qualification."
-    },
-    {
-      "identifier": "matrix.architect.irc_zaff_weights.v1",
-      "classification": "serialized-model",
-      "validation_status": "producer-only",
-      "owner_package": "matrix-architect",
-      "evidence": [
-        {
-          "path": "packages/matrix-architect/src/matrix_architect/zaff_reactive.py",
-          "line": 191,
-          "scope": "to_dict"
+          "line": 160
         }
       ],
       "reason": "Versioned serialized-model declared by matrix-architect. This source inventory does not certify independent payload validation or scientific qualification."
@@ -423,8 +417,7 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/zaff_reactive.py",
-          "line": 263,
-          "scope": "__init__"
+          "line": 563
         }
       ],
       "reason": "Versioned serialized-model declared by matrix-architect. This source inventory does not certify independent payload validation or scientific qualification."
@@ -437,8 +430,7 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/native_local_completion.py",
-          "line": 353,
-          "scope": "complete_native_asymptotics"
+          "line": 353
         }
       ],
       "reason": "Versioned serialized-model declared by matrix-architect. This source inventory does not certify independent payload validation or scientific qualification."
@@ -451,8 +443,7 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/native_local_completion.py",
-          "line": 617,
-          "scope": "run_internal_quartic_protocol"
+          "line": 617
         }
       ],
       "reason": "Versioned workflow-artifact declared by matrix-architect. This source inventory does not certify independent payload validation or scientific qualification."
@@ -465,8 +456,7 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/native_coupling_completion.py",
-          "line": 176,
-          "scope": "run_native_coupling_completion"
+          "line": 176
         }
       ],
       "reason": "Request consumed by the ARCHITECT native coupling completion owner."
@@ -479,8 +469,7 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/native_coupling_completion.py",
-          "line": 228,
-          "scope": "run_native_coupling_completion"
+          "line": 228
         }
       ],
       "reason": "Result emitted by the ARCHITECT native coupling completion owner."
@@ -493,8 +482,7 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/native_coupling_pruning.py",
-          "line": 92,
-          "scope": "run_native_coupling_pruning"
+          "line": 92
         }
       ],
       "validator": {
@@ -511,8 +499,7 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/native_coupling_pruning.py",
-          "line": 141,
-          "scope": "run_native_coupling_pruning"
+          "line": 141
         }
       ],
       "validator": {
@@ -529,8 +516,7 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/native_exchange_partition.py",
-          "line": 33,
-          "scope": "__init__"
+          "line": 33
         }
       ],
       "reason": "Versioned numerical-result declared by matrix-architect. This source inventory does not certify independent payload validation or scientific qualification."
@@ -543,8 +529,7 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/reaction_path_hessian_fit.py",
-          "line": 128,
-          "scope": "fit_native_hessian_response"
+          "line": 128
         }
       ],
       "reason": "Versioned serialized-model declared by matrix-architect. This source inventory does not certify independent payload validation or scientific qualification."
@@ -557,8 +542,7 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/native_regularized_fit.py",
-          "line": 93,
-          "scope": "validate_native_egh"
+          "line": 92
         }
       ],
       "reason": "Versioned numerical-result declared by matrix-architect. This source inventory does not certify independent payload validation or scientific qualification."
@@ -571,8 +555,7 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/native_local_completion.py",
-          "line": 453,
-          "scope": "audit_native_minima"
+          "line": 453
         }
       ],
       "reason": "Versioned workflow-artifact declared by matrix-architect. This source inventory does not certify independent payload validation or scientific qualification."
@@ -585,8 +568,7 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/native_multi_anchor_fit.py",
-          "line": 128,
-          "scope": "fit_native_observation_blocks"
+          "line": 128
         }
       ],
       "reason": "Versioned numerical-result declared by matrix-architect. This source inventory does not certify independent payload validation or scientific qualification."
@@ -600,8 +582,7 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/native_nonlocal_support.py",
-          "line": 74,
-          "scope": "save_native_observable_cache"
+          "line": 74
         }
       ]
     },
@@ -613,13 +594,19 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/native_coupling_completion.py",
-          "line": 57,
-          "scope": "__init__"
+          "line": 57
         },
         {
           "path": "packages/matrix-architect/src/matrix_architect/native_pic_field.py",
-          "line": 280,
-          "scope": "save_native_pic_field"
+          "line": 280
+        },
+        {
+          "path": "packages/matrix-architect/src/matrix_architect/native_pic_field.py",
+          "line": 310
+        },
+        {
+          "path": "packages/matrix-architect/src/matrix_architect/native_pic_field.py",
+          "line": 308
         }
       ],
       "reason": "Versioned serialized-model declared by matrix-architect. This source inventory does not certify independent payload validation or scientific qualification."
@@ -631,24 +618,20 @@
       "owner_package": "matrix-architect",
       "evidence": [
         {
-          "path": "packages/matrix-architect/src/matrix_architect/native_pic_field.py",
-          "line": 29,
-          "scope": "__init__"
-        },
-        {
-          "path": "packages/matrix-architect/src/matrix_architect/native_pic_field.py",
-          "line": 277,
-          "scope": "save_native_pic_field"
-        },
-        {
-          "path": "packages/matrix-architect/src/matrix_architect/native_pic_field.py",
-          "line": 308,
-          "scope": "load_native_pic_field"
-        },
-        {
           "path": "packages/matrix-architect/src/matrix_architect/model.py",
-          "line": 1151,
-          "scope": "load_force_field"
+          "line": 1159
+        },
+        {
+          "path": "packages/matrix-architect/src/matrix_architect/native_pic_field.py",
+          "line": 29
+        },
+        {
+          "path": "packages/matrix-architect/src/matrix_architect/native_pic_field.py",
+          "line": 277
+        },
+        {
+          "path": "packages/matrix-architect/src/matrix_architect/native_pic_field.py",
+          "line": 308
         }
       ],
       "validator": {
@@ -665,8 +648,7 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/native_regularization_plan.py",
-          "line": 95,
-          "scope": "build_native_regularization_plan"
+          "line": 95
         }
       ],
       "reason": "Plan emitted by the ARCHITECT regularization workflow."
@@ -679,8 +661,7 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/native_regularization_plan.py",
-          "line": 68,
-          "scope": "build_native_regularization_plan"
+          "line": 68
         }
       ],
       "reason": "Request is checked inside the ARCHITECT regularization-plan owner."
@@ -693,8 +674,7 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/native_regularized_fit.py",
-          "line": 55,
-          "scope": "regularize_native_observable_cache"
+          "line": 55
         }
       ],
       "reason": "Versioned numerical-result declared by matrix-architect. This source inventory does not certify independent payload validation or scientific qualification."
@@ -707,8 +687,11 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/native_valence_energy_fit.py",
-          "line": 320,
-          "scope": "load"
+          "line": 320
+        },
+        {
+          "path": "packages/matrix-architect/src/matrix_architect/native_valence_energy_fit.py",
+          "line": 295
         }
       ],
       "reason": "Versioned serialized-model declared by matrix-architect. This source inventory does not certify independent payload validation or scientific qualification."
@@ -721,8 +704,11 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/native_valence_energy_fit.py",
-          "line": 319,
-          "scope": "load"
+          "line": 319
+        },
+        {
+          "path": "packages/matrix-architect/src/matrix_architect/native_valence_energy_fit.py",
+          "line": 297
         }
       ],
       "reason": "Versioned serialized-model declared by matrix-architect. This source inventory does not certify independent payload validation or scientific qualification."
@@ -735,8 +721,7 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/native_nonlocal_fit.py",
-          "line": 171,
-          "scope": "run_native_nonlocal_protocol"
+          "line": 171
         }
       ],
       "validator": {
@@ -753,22 +738,11 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/partitioned_residual.py",
-          "line": 280,
-          "scope": "from_dict"
-        }
-      ],
-      "reason": "Versioned serialized-model declared by matrix-architect. This source inventory does not certify independent payload validation or scientific qualification."
-    },
-    {
-      "identifier": "matrix.architect.partitioned_zaff_residual.v1",
-      "classification": "serialized-model",
-      "validation_status": "producer-only",
-      "owner_package": "matrix-architect",
-      "evidence": [
+          "line": 280
+        },
         {
-          "path": "packages/matrix-architect/src/matrix_architect/zaff_reactive.py",
-          "line": 358,
-          "scope": "__init__"
+          "path": "packages/matrix-architect/src/matrix_architect/partitioned_residual.py",
+          "line": 270
         }
       ],
       "reason": "Versioned serialized-model declared by matrix-architect. This source inventory does not certify independent payload validation or scientific qualification."
@@ -781,8 +755,7 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/reaction_path_hessian_fit.py",
-          "line": 197,
-          "scope": "blend_positive_native_hessians"
+          "line": 197
         }
       ],
       "reason": "Versioned serialized-model declared by matrix-architect. This source inventory does not certify independent payload validation or scientific qualification."
@@ -795,8 +768,7 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/reaction_path_hessian_fit.py",
-          "line": 301,
-          "scope": "gaussian_positive_native_hessians"
+          "line": 301
         }
       ],
       "reason": "Versioned serialized-model declared by matrix-architect. This source inventory does not certify independent payload validation or scientific qualification."
@@ -809,8 +781,7 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/reaction_path_hessian_fit.py",
-          "line": 240,
-          "scope": "rational_positive_native_hessians"
+          "line": 240
         }
       ],
       "reason": "Versioned serialized-model declared by matrix-architect. This source inventory does not certify independent payload validation or scientific qualification."
@@ -823,8 +794,7 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/reaction_path_hessian_fit.py",
-          "line": 81,
-          "scope": "fit_positive_native_hessian_response"
+          "line": 81
         }
       ],
       "reason": "Versioned serialized-model declared by matrix-architect. This source inventory does not certify independent payload validation or scientific qualification."
@@ -837,8 +807,7 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/positive_transverse_protocol.py",
-          "line": 14,
-          "scope": "<module>"
+          "line": 14
         }
       ],
       "reason": "Request schema is owned by the ARCHITECT positive-transverse protocol."
@@ -851,8 +820,7 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/positive_transverse_protocol.py",
-          "line": 78,
-          "scope": "run_positive_transverse_protocol"
+          "line": 78
         }
       ],
       "reason": "Result is emitted by the ARCHITECT positive-transverse protocol."
@@ -865,8 +833,7 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/contact_field_protocol.py",
-          "line": 121,
-          "scope": "complete_contact_extrapolation"
+          "line": 116
         }
       ],
       "reason": "Versioned numerical-result declared by matrix-architect. This source inventory does not certify independent payload validation or scientific qualification."
@@ -879,8 +846,11 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/positive_completion.py",
-          "line": 139,
-          "scope": "from_dict"
+          "line": 139
+        },
+        {
+          "path": "packages/matrix-architect/src/matrix_architect/positive_completion.py",
+          "line": 133
         }
       ],
       "reason": "Versioned serialized-model declared by matrix-architect. This source inventory does not certify independent payload validation or scientific qualification."
@@ -893,8 +863,7 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/positive_completion.py",
-          "line": 91,
-          "scope": "from_dict"
+          "line": 91
         }
       ],
       "reason": "Versioned serialized-model declared by matrix-architect. This source inventory does not certify independent payload validation or scientific qualification."
@@ -907,8 +876,7 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/positive_completion.py",
-          "line": 91,
-          "scope": "from_dict"
+          "line": 91
         }
       ],
       "reason": "Versioned serialized-model declared by matrix-architect. This source inventory does not certify independent payload validation or scientific qualification."
@@ -921,8 +889,11 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/positive_completion.py",
-          "line": 85,
-          "scope": "to_dict"
+          "line": 85
+        },
+        {
+          "path": "packages/matrix-architect/src/matrix_architect/positive_completion.py",
+          "line": 91
         }
       ],
       "reason": "Versioned serialized-model declared by matrix-architect. This source inventory does not certify independent payload validation or scientific qualification."
@@ -935,8 +906,7 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/radial_profiles.py",
-          "line": 8,
-          "scope": "module"
+          "line": 7
         }
       ],
       "reason": "Versioned request declared by matrix-architect. This source inventory does not certify independent payload validation or scientific qualification."
@@ -949,8 +919,7 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/radial_profiles.py",
-          "line": 9,
-          "scope": "module"
+          "line": 8
         }
       ],
       "reason": "Versioned numerical-result declared by matrix-architect. This source inventory does not certify independent payload validation or scientific qualification."
@@ -963,8 +932,7 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/capture_protocol.py",
-          "line": 127,
-          "scope": "run_saved_capture_fit"
+          "line": 127
         }
       ],
       "reason": "Request schema is consumed by the ARCHITECT saved-capture protocol."
@@ -977,8 +945,7 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/capture_protocol.py",
-          "line": 203,
-          "scope": "qualify_saved_capture_fit"
+          "line": 203
         }
       ],
       "reason": "Versioned workflow-artifact declared by matrix-architect. This source inventory does not certify independent payload validation or scientific qualification."
@@ -991,8 +958,7 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/capture_protocol.py",
-          "line": 163,
-          "scope": "qualify_saved_capture_fit"
+          "line": 163
         }
       ],
       "reason": "Qualification request schema is consumed by the ARCHITECT capture owner."
@@ -1005,13 +971,11 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/capture_protocol.py",
-          "line": 250,
-          "scope": "load_qualified_capture_field"
+          "line": 250
         },
         {
           "path": "packages/matrix-architect/src/matrix_architect/scan_completed_capture.py",
-          "line": 22,
-          "scope": "__init__"
+          "line": 22
         }
       ],
       "reason": "Versioned numerical-result declared by matrix-architect. This source inventory does not certify independent payload validation or scientific qualification."
@@ -1024,8 +988,7 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/reference_gate.py",
-          "line": 23,
-          "scope": "run_single_hole_reference_protocol"
+          "line": 23
         }
       ],
       "reason": "Versioned request declared by matrix-architect. This source inventory does not certify independent payload validation or scientific qualification."
@@ -1038,8 +1001,7 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/reference_gate.py",
-          "line": 65,
-          "scope": "run_single_hole_reference_protocol"
+          "line": 65
         }
       ],
       "reason": "Versioned numerical-result declared by matrix-architect. This source inventory does not certify independent payload validation or scientific qualification."
@@ -1051,14 +1013,12 @@
       "owner_package": "matrix-architect",
       "evidence": [
         {
-          "path": "packages/matrix-architect/src/matrix_architect/zaff4.py",
-          "line": 114,
-          "scope": "run_zaff4_native_protocol"
+          "path": "packages/matrix-architect/src/matrix_architect/native_nonlocal_fit.py",
+          "line": 163
         },
         {
-          "path": "packages/matrix-architect/src/matrix_architect/native_nonlocal_fit.py",
-          "line": 163,
-          "scope": "run_native_nonlocal_protocol"
+          "path": "packages/matrix-architect/src/matrix_architect/zaff4.py",
+          "line": 114
         }
       ],
       "validator": {
@@ -1075,8 +1035,7 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/stationary_zaff_refit.py",
-          "line": 84,
-          "scope": "SupportedZAFFRefit"
+          "line": 84
         }
       ],
       "reason": "Versioned numerical-result declared by matrix-architect. This source inventory does not certify independent payload validation or scientific qualification."
@@ -1089,8 +1048,7 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/reactive_valence.py",
-          "line": 83,
-          "scope": "__init__"
+          "line": 83
         }
       ],
       "reason": "Versioned serialized-model declared by matrix-architect. This source inventory does not certify independent payload validation or scientific qualification."
@@ -1103,8 +1061,11 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/adaptive_validation.py",
-          "line": 79,
-          "scope": "plan_validation_transfer"
+          "line": 79
+        },
+        {
+          "path": "packages/matrix-architect/src/matrix_architect/adaptive_validation.py",
+          "line": 106
         }
       ],
       "reason": "Versioned workflow-artifact declared by matrix-architect. This source inventory does not certify independent payload validation or scientific qualification."
@@ -1117,8 +1078,7 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/adaptive_validation.py",
-          "line": 109,
-          "scope": "validation_transfer_receipt"
+          "line": 109
         }
       ],
       "reason": "Versioned workflow-artifact declared by matrix-architect. This source inventory does not certify independent payload validation or scientific qualification."
@@ -1131,8 +1091,7 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/zaff4.py",
-          "line": 78,
-          "scope": "build_native_zaff4_field"
+          "line": 78
         }
       ],
       "validator": {
@@ -1149,8 +1108,7 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/zaff4.py",
-          "line": 96,
-          "scope": "run_zaff4_native_protocol"
+          "line": 96
         }
       ],
       "validator": {
@@ -1167,8 +1125,7 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/native_nonlocal_fit.py",
-          "line": 121,
-          "scope": "fit_native_local_and_nonlocal"
+          "line": 121
         }
       ],
       "validator": {
@@ -1185,8 +1142,7 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/native_nonlocal_fit.py",
-          "line": 142,
-          "scope": "run_native_nonlocal_protocol"
+          "line": 142
         }
       ],
       "validator": {
@@ -1203,13 +1159,11 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/native_nonlocal_fit.py",
-          "line": 178,
-          "scope": "run_native_nonlocal_protocol"
+          "line": 178
         },
         {
           "path": "packages/matrix-architect/src/matrix_architect/native_nonlocal_fit.py",
-          "line": 142,
-          "scope": "run_native_nonlocal_protocol"
+          "line": 142
         }
       ],
       "validator": {
@@ -1226,16 +1180,105 @@
       "evidence": [
         {
           "path": "packages/matrix-architect/src/matrix_architect/native_nonlocal_fit.py",
-          "line": 177,
-          "scope": "run_native_nonlocal_protocol"
+          "line": 177
         },
         {
           "path": "packages/matrix-architect/src/matrix_architect/native_nonlocal_fit.py",
-          "line": 142,
-          "scope": "run_native_nonlocal_protocol"
+          "line": 142
         }
       ],
       "reason": "Versioned request is checked inside the ARCHITECT nonlocal-fit owner."
+    },
+    {
+      "identifier": "matrix.trinity.higher_level_curvature_request.v1",
+      "classification": "request",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-trinity",
+      "evidence": [
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/higher_level_curvatures.py",
+          "line": 15
+        }
+      ],
+      "reason": "Request schema is owned by the TRINITY higher-level curvature workflow."
+    },
+    {
+      "identifier": "matrix.trinity.photophysical_rate_plan.v1",
+      "classification": "workflow-artifact",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-trinity",
+      "evidence": [
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/photophysical_protocols.py",
+          "line": 155
+        }
+      ],
+      "reason": "Preflight plan emitted by the TRINITY photophysical protocol owner."
+    },
+    {
+      "identifier": "matrix.trinity.photophysical_rate_request.v1",
+      "classification": "request",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-trinity",
+      "evidence": [
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/photophysical_protocols.py",
+          "line": 61
+        }
+      ],
+      "reason": "Request schema is consumed by the TRINITY photophysical protocol owner."
+    },
+    {
+      "identifier": "matrix.trinity.reference_consistent_composite_request.v1",
+      "classification": "request",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-trinity",
+      "evidence": [
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/reference_consistent_composite.py",
+          "line": 17
+        }
+      ],
+      "reason": "Version-one request schema is owned by the TRINITY composite-field workflow."
+    },
+    {
+      "identifier": "matrix.trinity.reference_consistent_composite_request.v2",
+      "classification": "request",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-trinity",
+      "evidence": [
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/reference_consistent_composite.py",
+          "line": 19
+        }
+      ],
+      "reason": "Version-two full-Hessian request schema is owned by the TRINITY composite-field workflow."
+    },
+    {
+      "identifier": "matrix.trinity.reference_consistent_composite_result.v1",
+      "classification": "numerical-result",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-trinity",
+      "evidence": [
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/reference_consistent_composite.py",
+          "line": 107
+        }
+      ],
+      "reason": "Version-one result is emitted by the TRINITY composite-field workflow."
+    },
+    {
+      "identifier": "matrix.trinity.reference_consistent_composite_result.v2",
+      "classification": "numerical-result",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-trinity",
+      "evidence": [
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/reference_consistent_composite.py",
+          "line": 176
+        }
+      ],
+      "reason": "Version-two result is emitted by the TRINITY composite-field workflow."
     },
     {
       "identifier": "matrix.lock.adaptive_nmode_couplings.v1",
@@ -1245,8 +1288,7 @@
       "evidence": [
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/adaptive_couplings.py",
-          "line": 294,
-          "scope": "select_nmode_couplings"
+          "line": 294
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -1263,14 +1305,12 @@
       "owner_package": "matrix-rovib",
       "evidence": [
         {
-          "path": "packages/matrix-rovib/src/matrix_rovib/assignment_search.py",
-          "line": 200,
-          "scope": "propose_spectral_assignments"
+          "path": "packages/matrix-rovib/src/matrix_rovib/assignment_review.py",
+          "line": 86
         },
         {
-          "path": "packages/matrix-rovib/src/matrix_rovib/assignment_review.py",
-          "line": 86,
-          "scope": "reviewed_assignment_report"
+          "path": "packages/matrix-rovib/src/matrix_rovib/assignment_search.py",
+          "line": 209
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -1288,13 +1328,11 @@
       "evidence": [
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/assignment_checkpoint.py",
-          "line": 48,
-          "scope": "load_assignment_checkpoint"
+          "line": 48
         },
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/assignment_checkpoint.py",
-          "line": 41,
-          "scope": "save_assignment_checkpoint"
+          "line": 41
         }
       ],
       "reason": "Persisted workspace state; use the owner reader for typed arrays, integrity and identity checks.",
@@ -1311,8 +1349,7 @@
       "evidence": [
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/assignment_exploration.py",
-          "line": 55,
-          "scope": "build_assignment_exploration"
+          "line": 55
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -1330,8 +1367,7 @@
       "evidence": [
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/assignment_hypotheses.py",
-          "line": 115,
-          "scope": "compare_assignment_hypotheses"
+          "line": 115
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -1349,18 +1385,15 @@
       "evidence": [
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/assignment_refinement.py",
-          "line": 251,
-          "scope": "refine_exploratory_assignments"
+          "line": 251
         },
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/assignment_refinement.py",
-          "line": 152,
-          "scope": "refine_exploratory_assignments"
+          "line": 152
         },
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/assignment_spin.py",
-          "line": 397,
-          "scope": "refine_spin_assignments"
+          "line": 397
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -1378,13 +1411,11 @@
       "evidence": [
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/assignment_review.py",
-          "line": 47,
-          "scope": "record_assignment_decision"
+          "line": 47
         },
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/assignment_review.py",
-          "line": 35,
-          "scope": "build_assignment_review"
+          "line": 35
         }
       ],
       "reason": "Workflow evidence or result; qualification flags describe the scope actually checked by the producer.",
@@ -1402,8 +1433,7 @@
       "evidence": [
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/assignment_workflow.py",
-          "line": 16,
-          "scope": "run_assignment_workflow"
+          "line": 16
         }
       ],
       "reason": "Workflow evidence or result; qualification flags describe the scope actually checked by the producer.",
@@ -1420,14 +1450,12 @@
       "owner_package": "matrix-rovib",
       "evidence": [
         {
-          "path": "packages/matrix-rovib/src/matrix_rovib/assignment_workflow.py",
-          "line": 83,
-          "scope": "run_assignment_workflow"
+          "path": "packages/matrix-rovib/src/matrix_rovib/assignment_review.py",
+          "line": 8
         },
         {
-          "path": "packages/matrix-rovib/src/matrix_rovib/assignment_review.py",
-          "line": 8,
-          "scope": "build_assignment_review"
+          "path": "packages/matrix-rovib/src/matrix_rovib/assignment_workflow.py",
+          "line": 83
         }
       ],
       "reason": "Workflow evidence or result; qualification flags describe the scope actually checked by the producer.",
@@ -1445,8 +1473,7 @@
       "evidence": [
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/structured_discrepancy.py",
-          "line": 207,
-          "scope": "cross_validate_lam_blocks"
+          "line": 207
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -1464,8 +1491,7 @@
       "evidence": [
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/erham_fit.py",
-          "line": 21,
-          "scope": "<module>"
+          "line": 21
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -1482,8 +1508,7 @@
       "evidence": [
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/erham.py",
-          "line": 32,
-          "scope": "<module>"
+          "line": 32
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -1500,8 +1525,7 @@
       "evidence": [
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/erham.py",
-          "line": 33,
-          "scope": "<module>"
+          "line": 33
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -1518,8 +1542,7 @@
       "evidence": [
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/closure_diagnostics.py",
-          "line": 36,
-          "scope": "diagnose_spectral_fit"
+          "line": 36
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -1537,8 +1560,7 @@
       "evidence": [
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/fit_benchmark.py",
-          "line": 91,
-          "scope": "benchmark_lam_fit"
+          "line": 91
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -1556,8 +1578,7 @@
       "evidence": [
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/herman_wallis.py",
-          "line": 90,
-          "scope": "to_dict"
+          "line": 156
         }
       ],
       "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Classification records its source; independent payload validation is not established by this reconciliation."
@@ -1570,8 +1591,7 @@
       "evidence": [
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/lam_global_fit.py",
-          "line": 551,
-          "scope": "_fit_global_lam_spectra"
+          "line": 551
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -1589,8 +1609,7 @@
       "evidence": [
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/kinetic_hierarchy.py",
-          "line": 94,
-          "scope": "compare_lam_kinetic_models"
+          "line": 94
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -1608,8 +1627,7 @@
       "evidence": [
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/kinetic_hierarchy.py",
-          "line": 54,
-          "scope": "reduce_lam_kinetic_dependence"
+          "line": 54
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -1627,13 +1645,11 @@
       "evidence": [
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/lam_accuracy.py",
-          "line": 139,
-          "scope": "qualify_lam_accuracy"
+          "line": 139
         },
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/lam_accuracy.py",
-          "line": 121,
-          "scope": "qualify_lam_accuracy"
+          "line": 121
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -1651,8 +1667,7 @@
       "evidence": [
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/lam_qualification.py",
-          "line": 447,
-          "scope": "converge_lam_basis"
+          "line": 447
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -1670,8 +1685,7 @@
       "evidence": [
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/lam_pruning_protocol.py",
-          "line": 21,
-          "scope": "<module>"
+          "line": 21
         }
       ],
       "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Classification records its source; independent payload validation is not established by this reconciliation."
@@ -1684,8 +1698,7 @@
       "evidence": [
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/lam_pruning_protocol.py",
-          "line": 22,
-          "scope": "<module>"
+          "line": 22
         }
       ],
       "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Classification records its source; independent payload validation is not established by this reconciliation."
@@ -1698,8 +1711,7 @@
       "evidence": [
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/lam_manifold.py",
-          "line": 47,
-          "scope": "to_dict"
+          "line": 47
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -1717,8 +1729,7 @@
       "evidence": [
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/resource_planner.py",
-          "line": 197,
-          "scope": "plan_lam_fit_resources"
+          "line": 197
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -1736,8 +1747,7 @@
       "evidence": [
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/lam_model_hierarchy.py",
-          "line": 31,
-          "scope": "to_dict"
+          "line": 31
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -1755,8 +1765,7 @@
       "evidence": [
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/lam_rotational_observables.py",
-          "line": 179,
-          "scope": "lam_rotational_observables"
+          "line": 206
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -1774,8 +1783,7 @@
       "evidence": [
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/lam_checkpoint.py",
-          "line": 11,
-          "scope": "<module>"
+          "line": 11
         }
       ],
       "reason": "Persisted workspace state; use the owner reader for typed arrays, integrity and identity checks.",
@@ -1792,8 +1800,7 @@
       "evidence": [
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/herman_wallis.py",
-          "line": 209,
-          "scope": "to_dict"
+          "line": 275
         }
       ],
       "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Classification records its source; independent payload validation is not established by this reconciliation."
@@ -1806,13 +1813,11 @@
       "evidence": [
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/lam_fit.py",
-          "line": 710,
-          "scope": "fit_lam_assigned_spectrum"
+          "line": 710
         },
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/lam_fit.py",
-          "line": 720,
-          "scope": "record_solver_state"
+          "line": 720
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -1830,8 +1835,7 @@
       "evidence": [
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/lam_model_hierarchy.py",
-          "line": 75,
-          "scope": "capture"
+          "line": 75
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -1849,8 +1853,7 @@
       "evidence": [
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/native_spin_effective.py",
-          "line": 110,
-          "scope": "to_dict"
+          "line": 110
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -1868,8 +1871,7 @@
       "evidence": [
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/spin_reduction_control.py",
-          "line": 163,
-          "scope": "qualify_native_spin_reduction"
+          "line": 163
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -1887,8 +1889,7 @@
       "evidence": [
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/nmode_uncertainty.py",
-          "line": 171,
-          "scope": "propagate_nmode_qm_uncertainty"
+          "line": 171
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -1906,8 +1907,7 @@
       "evidence": [
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/adaptive_couplings.py",
-          "line": 82,
-          "scope": "build_nmode_lam_surface"
+          "line": 82
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -1925,8 +1925,7 @@
       "evidence": [
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/fit_identifiability.py",
-          "line": 47,
-          "scope": "profile_and_predicate_sensitivity"
+          "line": 47
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -1944,8 +1943,7 @@
       "evidence": [
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/physical_spin_response.py",
-          "line": 173,
-          "scope": "physical_spin_matrices"
+          "line": 173
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -1963,13 +1961,11 @@
       "evidence": [
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/prediction_budget.py",
-          "line": 137,
-          "scope": "prediction_uncertainty_budget"
+          "line": 137
         },
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/prediction_budget.py",
-          "line": 193,
-          "scope": "lam_prediction_budget"
+          "line": 193
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -1987,8 +1983,7 @@
       "evidence": [
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/lam_rotation.py",
-          "line": 47,
-          "scope": "<module>"
+          "line": 48
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -2005,8 +2000,7 @@
       "evidence": [
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/qc_acquisition.py",
-          "line": 126,
-          "scope": "select_qc_candidates"
+          "line": 126
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -2024,8 +2018,7 @@
       "evidence": [
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/qm_covariance_qualification.py",
-          "line": 73,
-          "scope": "qualify_qm_covariance"
+          "line": 73
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -2043,8 +2036,7 @@
       "evidence": [
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/qm_parameter_graph.py",
-          "line": 12,
-          "scope": "<module>"
+          "line": 12
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -2062,8 +2054,7 @@
       "evidence": [
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/qm_subspace_fit.py",
-          "line": 123,
-          "scope": "fit_identifiable_qm_subspaces"
+          "line": 123
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -2081,8 +2072,7 @@
       "evidence": [
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/resource_planner.py",
-          "line": 12,
-          "scope": "<module>"
+          "line": 12
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -2100,8 +2090,7 @@
       "evidence": [
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/assignment_review.py",
-          "line": 89,
-          "scope": "reviewed_assignment_report"
+          "line": 89
         }
       ],
       "reason": "Workflow evidence or result; qualification flags describe the scope actually checked by the producer.",
@@ -2119,8 +2108,7 @@
       "evidence": [
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/spectral_discrepancy_intervals.py",
-          "line": 183,
-          "scope": "spectral_discrepancy_intervals"
+          "line": 183
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -2138,8 +2126,7 @@
       "evidence": [
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/spectral_profile.py",
-          "line": 154,
-          "scope": "fit_native_spectral_profile"
+          "line": 154
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -2157,13 +2144,11 @@
       "evidence": [
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/assignment_review.py",
-          "line": 33,
-          "scope": "build_assignment_review"
+          "line": 33
         },
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/spectral_profile.py",
-          "line": 213,
-          "scope": "fit_native_spectral_profile"
+          "line": 213
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -2181,8 +2166,7 @@
       "evidence": [
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/spin_prediction_uncertainty.py",
-          "line": 33,
-          "scope": "spin_fit_information"
+          "line": 33
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -2200,8 +2184,7 @@
       "evidence": [
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/spin_prediction_uncertainty.py",
-          "line": 89,
-          "scope": "spin_prediction_uncertainty"
+          "line": 89
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -2219,8 +2202,7 @@
       "evidence": [
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/staged_project.py",
-          "line": 11,
-          "scope": "<module>"
+          "line": 11
         }
       ],
       "reason": "Persisted scientific model; the owner loader reconstructs and validates its numerical representation.",
@@ -2237,8 +2219,7 @@
       "evidence": [
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/structure_uncertainty.py",
-          "line": 309,
-          "scope": "nonlinear_structure_uncertainty"
+          "line": 309
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -2256,8 +2237,7 @@
       "evidence": [
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/structure_spectrum.py",
-          "line": 668,
-          "scope": "_fit_structure_pes_spectra"
+          "line": 668
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -2275,8 +2255,7 @@
       "evidence": [
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/structured_discrepancy.py",
-          "line": 126,
-          "scope": "structured_model_discrepancy"
+          "line": 126
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -2294,8 +2273,7 @@
       "evidence": [
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/studio_contract.py",
-          "line": 10,
-          "scope": "<module>"
+          "line": 10
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -2313,8 +2291,7 @@
       "evidence": [
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/uncertainty.py",
-          "line": 133,
-          "scope": "propagate_surface_model_uncertainty"
+          "line": 133
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -2332,8 +2309,7 @@
       "evidence": [
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/vscf_tensors.py",
-          "line": 149,
-          "scope": "contract_lam_tabulated_vscf_fields"
+          "line": 149
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -2351,8 +2327,7 @@
       "evidence": [
         {
           "path": "packages/matrix-rovib/src/matrix_rovib/tensor_downfold.py",
-          "line": 28,
-          "scope": "to_dict"
+          "line": 28
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -2370,8 +2345,7 @@
       "evidence": [
         {
           "path": "packages/matrix-morpheus/src/matrix_morpheus/bounded_refinement.py",
-          "line": 98,
-          "scope": "fit_bounded_semiexperimental_geometry"
+          "line": 98
         }
       ],
       "reason": "Versioned numerical-result declared by matrix-morpheus. This source inventory does not certify independent payload validation or scientific qualification."
@@ -2384,8 +2358,7 @@
       "evidence": [
         {
           "path": "packages/matrix-neo/src/matrix_neo/runtime.py",
-          "line": 117,
-          "scope": "correct_optimized_geometry"
+          "line": 117
         }
       ],
       "reason": "NEO writes the realized geometry, model provenance and diagnostics for the reader."
@@ -2398,8 +2371,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/vibronic_active_audit.py",
-          "line": 119,
-          "scope": "audit_active_polynomial"
+          "line": 119
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -2417,8 +2389,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/ground_state_energy.py",
-          "line": 31,
-          "scope": "anharmonic_zero_point_energy"
+          "line": 31
         }
       ],
       "reason": "Versioned numerical-result declared by matrix-trinity. This source inventory does not certify independent payload validation or scientific qualification."
@@ -2431,8 +2402,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/vibronic_td_rates.py",
-          "line": 82,
-          "scope": "coherent_bath_correlation"
+          "line": 82
         }
       ],
       "reason": "Versioned numerical-result declared by matrix-trinity. This source inventory does not certify independent payload validation or scientific qualification."
@@ -2445,8 +2415,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/vibronic_rates.py",
-          "line": 313,
-          "scope": "coherent_bath_filtered_rate"
+          "line": 313
         }
       ],
       "reason": "Versioned numerical-result declared by matrix-trinity. This source inventory does not certify independent payload validation or scientific qualification."
@@ -2459,8 +2428,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/vibronic_common_basis.py",
-          "line": 129,
-          "scope": "factorized_common_coordinate_rate"
+          "line": 129
         }
       ],
       "reason": "Versioned numerical-result declared by matrix-trinity. This source inventory does not certify independent payload validation or scientific qualification."
@@ -2473,8 +2441,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/common_mode_vci.py",
-          "line": 145,
-          "scope": "_container"
+          "line": 145
         }
       ],
       "reason": "Versioned numerical-result declared by matrix-trinity. This source inventory does not certify independent payload validation or scientific qualification."
@@ -2487,8 +2454,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/common_mode_rates.py",
-          "line": 84,
-          "scope": "common_vci_operator_lines"
+          "line": 84
         }
       ],
       "reason": "Versioned numerical-result declared by matrix-trinity. This source inventory does not certify independent payload validation or scientific qualification."
@@ -2501,8 +2467,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/common_mode_rates.py",
-          "line": 151,
-          "scope": "common_vci_radiative_emission_rate"
+          "line": 151
         }
       ],
       "reason": "Versioned numerical-result declared by matrix-trinity. This source inventory does not certify independent payload validation or scientific qualification."
@@ -2515,8 +2480,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/common_mode_rates.py",
-          "line": 208,
-          "scope": "common_vci_nonradiative_rate"
+          "line": 208
         }
       ],
       "reason": "Versioned numerical-result declared by matrix-trinity. This source inventory does not certify independent payload validation or scientific qualification."
@@ -2529,8 +2493,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/hdc_continuous.py",
-          "line": 67,
-          "scope": "complete_continuous_hdc_normal_form"
+          "line": 67
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -2548,8 +2511,11 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/vibronic_energy_windows.py",
-          "line": 246,
-          "scope": "save_prepared_energy_windows"
+          "line": 246
+        },
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/vibronic_energy_windows.py",
+          "line": 259
         }
       ],
       "reason": "Versioned numerical-result declared by matrix-trinity. This source inventory does not certify independent payload validation or scientific qualification."
@@ -2562,8 +2528,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/curvilinear_cc_curvatures.py",
-          "line": 151,
-          "scope": "acquire_curvilinear_cc_curvatures"
+          "line": 196
         }
       ],
       "reason": "Versioned numerical-result declared by matrix-trinity. This source inventory does not certify independent payload validation or scientific qualification."
@@ -2576,8 +2541,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/quadraticized_cc_curvatures.py",
-          "line": 139,
-          "scope": "acquire_quadraticized_cc_curvatures"
+          "line": 153
         }
       ],
       "reason": "Versioned numerical-result declared by matrix-trinity. This source inventory does not certify independent payload validation or scientific qualification."
@@ -2590,8 +2554,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/native_pes_hamiltonian.py",
-          "line": 130,
-          "scope": "build_native_modal_hamiltonian"
+          "line": 145
         }
       ],
       "reason": "Versioned numerical-result declared by matrix-trinity. This source inventory does not certify independent payload validation or scientific qualification."
@@ -2604,8 +2567,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/vibronic_workflow.py",
-          "line": 83,
-          "scope": "run_esalc_vibronic_workflow"
+          "line": 83
         }
       ],
       "reason": "Workflow evidence or result; qualification flags describe the scope actually checked by the producer.",
@@ -2623,8 +2585,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/fcclasses_export.py",
-          "line": 33,
-          "scope": "export_fcclasses_harmonic"
+          "line": 33
         }
       ],
       "reason": "Versioned numerical-result declared by matrix-trinity. This source inventory does not certify independent payload validation or scientific qualification."
@@ -2637,8 +2598,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/vibronic_td_rates.py",
-          "line": 226,
-          "scope": "finite_initial_harmonic_correlation"
+          "line": 226
         }
       ],
       "reason": "Versioned numerical-result declared by matrix-trinity. This source inventory does not certify independent payload validation or scientific qualification."
@@ -2651,8 +2611,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/nonadiabatic_operator.py",
-          "line": 58,
-          "scope": "frozen_born_huang_operator"
+          "line": 58
         }
       ],
       "reason": "Versioned serialized-model declared by matrix-trinity. This source inventory does not certify independent payload validation or scientific qualification."
@@ -2665,13 +2624,11 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/gvpt2_conditional_rates.py",
-          "line": 23,
-          "scope": "<module>"
+          "line": 23
         },
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/gvpt2_hybrid_rates.py",
-          "line": 344,
-          "scope": "load"
+          "line": 344
         }
       ],
       "reason": "Persisted scientific model; the owner loader reconstructs and validates its numerical representation.",
@@ -2688,8 +2645,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/gvpt2_rate_model.py",
-          "line": 18,
-          "scope": "<module>"
+          "line": 18
         }
       ],
       "reason": "Persisted scientific model; the owner loader reconstructs and validates its numerical representation.",
@@ -2706,8 +2662,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/gvpt2_hybrid_rates.py",
-          "line": 19,
-          "scope": "<module>"
+          "line": 19
         }
       ],
       "reason": "Persisted scientific model; the owner loader reconstructs and validates its numerical representation.",
@@ -2724,13 +2679,11 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/gvpt2_conditional_rates.py",
-          "line": 227,
-          "scope": "load"
+          "line": 227
         },
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/gvpt2_hybrid_rates.py",
-          "line": 18,
-          "scope": "<module>"
+          "line": 18
         }
       ],
       "reason": "Persisted scientific model; the owner loader reconstructs and validates its numerical representation.",
@@ -2746,24 +2699,20 @@
       "owner_package": "matrix-trinity",
       "evidence": [
         {
-          "path": "packages/matrix-trinity/src/matrix_trinity/gvpt2_rates.py",
-          "line": 88,
-          "scope": "to_dict"
-        },
-        {
-          "path": "packages/matrix-trinity/src/matrix_trinity/gvpt2_rates.py",
-          "line": 105,
-          "scope": "load"
+          "path": "packages/matrix-trinity/src/matrix_trinity/gvpt2_hybrid_rates.py",
+          "line": 159
         },
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/gvpt2_hybrid_rates.py",
-          "line": 159,
-          "scope": "from_dict"
+          "line": 164
         },
         {
-          "path": "packages/matrix-trinity/src/matrix_trinity/gvpt2_hybrid_rates.py",
-          "line": 164,
-          "scope": "from_dict"
+          "path": "packages/matrix-trinity/src/matrix_trinity/gvpt2_rates.py",
+          "line": 88
+        },
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/gvpt2_rates.py",
+          "line": 105
         }
       ],
       "reason": "Persisted scientific model; the owner loader reconstructs and validates its numerical representation.",
@@ -2780,8 +2729,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/vibronic_active_audit.py",
-          "line": 211,
-          "scope": "harmonic_basis_count_enclosure"
+          "line": 211
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -2799,8 +2747,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/vibronic_rates.py",
-          "line": 128,
-          "scope": "harmonic_nonradiative_rate"
+          "line": 128
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -2818,8 +2765,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/vibronic_rates.py",
-          "line": 56,
-          "scope": "harmonic_radiative_emission_rate"
+          "line": 56
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -2837,13 +2783,11 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/vibronic_td.py",
-          "line": 109,
-          "scope": "harmonic_vibronic_correlation"
+          "line": 109
         },
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/vibronic_td.py",
-          "line": 59,
-          "scope": "harmonic_vibronic_correlation"
+          "line": 59
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -2861,8 +2805,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/vibronic_td.py",
-          "line": 154,
-          "scope": "harmonic_vibronic_td"
+          "line": 154
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -2879,14 +2822,12 @@
       "owner_package": "matrix-trinity",
       "evidence": [
         {
-          "path": "packages/matrix-trinity/src/matrix_trinity/vibronic_ti_adaptive.py",
-          "line": 258,
-          "scope": "harmonic_vibronic_ti_adaptive"
+          "path": "packages/matrix-trinity/src/matrix_trinity/vibronic_ti.py",
+          "line": 258
         },
         {
-          "path": "packages/matrix-trinity/src/matrix_trinity/vibronic_ti.py",
-          "line": 258,
-          "scope": "harmonic_vibronic_ti"
+          "path": "packages/matrix-trinity/src/matrix_trinity/vibronic_ti_adaptive.py",
+          "line": 258
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -2904,8 +2845,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/hdc_transport.py",
-          "line": 104,
-          "scope": "transport_hdc_branches"
+          "line": 104
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -2923,8 +2863,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/hdc_hamiltonian.py",
-          "line": 221,
-          "scope": "complete_hdc_hamiltonian"
+          "line": 221
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -2942,8 +2881,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/hdc_wavefunction_audit.py",
-          "line": 39,
-          "scope": "assess_hdc_energy_frame"
+          "line": 39
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -2961,8 +2899,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/hdc_polynomial.py",
-          "line": 216,
-          "scope": "hdc_isospectral_frame"
+          "line": 216
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -2980,8 +2917,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/hdc_hamiltonian.py",
-          "line": 338,
-          "scope": "complete_hdc_normal_form"
+          "line": 338
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -2999,8 +2935,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/hdc_properties.py",
-          "line": 97,
-          "scope": "hdc_property_matrix"
+          "line": 97
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -3018,8 +2953,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/hdc_statistical.py",
-          "line": 30,
-          "scope": "convolve_hdc_rotational_levels"
+          "line": 30
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -3037,8 +2971,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/hdc_statistical.py",
-          "line": 52,
-          "scope": "converge_hdc_thermal_domain"
+          "line": 52
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -3056,8 +2989,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/hdc_hamiltonian.py",
-          "line": 667,
-          "scope": "hdc_transition_spectrum"
+          "line": 667
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -3075,8 +3007,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/hdc_statistical.py",
-          "line": 75,
-          "scope": "sample_hdc_windowed_wang_landau"
+          "line": 75
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -3087,20 +3018,6 @@
       }
     },
     {
-      "identifier": "matrix.trinity.higher_level_curvature_request.v1",
-      "classification": "request",
-      "validation_status": "producer-only",
-      "owner_package": "matrix-trinity",
-      "evidence": [
-        {
-          "path": "packages/matrix-trinity/src/matrix_trinity/higher_level_curvatures.py",
-          "line": 15,
-          "scope": "<module>"
-        }
-      ],
-      "reason": "Request schema is owned by the TRINITY higher-level curvature workflow."
-    },
-    {
       "identifier": "matrix.trinity.higher_level_curvature_update.v1",
       "classification": "numerical-result",
       "validation_status": "producer-only",
@@ -3108,8 +3025,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/higher_level_curvatures.py",
-          "line": 146,
-          "scope": "prepare_higher_level_curvature_update"
+          "line": 146
         }
       ],
       "reason": "Versioned numerical-result declared by matrix-trinity. This source inventory does not certify independent payload validation or scientific qualification."
@@ -3122,8 +3038,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/isotope_field.py",
-          "line": 147,
-          "scope": "transform_isotope_field_request"
+          "line": 147
         }
       ],
       "reason": "Versioned numerical-result declared by matrix-trinity. This source inventory does not certify independent payload validation or scientific qualification."
@@ -3136,8 +3051,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/vibronic_local_states.py",
-          "line": 134,
-          "scope": "solve_local_potential_ground_state"
+          "line": 134
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -3155,8 +3069,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/local_xh_protocol.py",
-          "line": 88,
-          "scope": "qualify_local_normal_vcd"
+          "line": 88
         }
       ],
       "reason": "Versioned workflow-artifact declared by matrix-trinity. This source inventory does not certify independent payload validation or scientific qualification."
@@ -3169,8 +3082,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/local_xh_protocol.py",
-          "line": 8,
-          "scope": "module"
+          "line": 8
         }
       ],
       "reason": "Versioned request declared by matrix-trinity. This source inventory does not certify independent payload validation or scientific qualification."
@@ -3183,8 +3095,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/vibronic_mode_diagnostics.py",
-          "line": 48,
-          "scope": "normal_mode_motion_diagnostics"
+          "line": 48
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -3202,8 +3113,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/vibronic_td_rates.py",
-          "line": 159,
-          "scope": "native_gaussian_bath_correlation"
+          "line": 159
         }
       ],
       "reason": "Versioned numerical-result declared by matrix-trinity. This source inventory does not certify independent payload validation or scientific qualification."
@@ -3216,8 +3126,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/vibronic_native.py",
-          "line": 46,
-          "scope": "build_native_harmonic_runner"
+          "line": 48
         }
       ],
       "reason": "Versioned numerical-result declared by matrix-trinity. This source inventory does not certify independent payload validation or scientific qualification."
@@ -3230,8 +3139,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/native_pes_variational.py",
-          "line": 17,
-          "scope": "<module>"
+          "line": 17
         }
       ],
       "reason": "NPZ direct native-potential grid with immutable provenance and numerical shape controls.",
@@ -3248,8 +3156,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/native_pes_extension.py",
-          "line": 145,
-          "scope": "build_native_mode_extension"
+          "line": 145
         }
       ],
       "reason": "Versioned numerical-result declared by matrix-trinity. This source inventory does not certify independent payload validation or scientific qualification."
@@ -3262,8 +3169,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/native_pes_variational.py",
-          "line": 16,
-          "scope": "<module>"
+          "line": 16
         }
       ],
       "reason": "External JSON request with strict fields, resource budget and local-state scope.",
@@ -3281,8 +3187,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/native_pes_variational.py",
-          "line": 18,
-          "scope": "<module>"
+          "line": 18
         }
       ],
       "reason": "Workflow evidence or result; qualification flags describe the scope actually checked by the producer.",
@@ -3300,8 +3205,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/rovibrational_protocol.py",
-          "line": 115,
-          "scope": "qualify_native_kinetic"
+          "line": 115
         }
       ],
       "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Classification records its source; independent payload validation is not established by this reconciliation."
@@ -3314,8 +3218,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/rovibrational_protocol.py",
-          "line": 96,
-          "scope": "freeze_native_kinetic_plan"
+          "line": 96
         }
       ],
       "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Classification records its source; independent payload validation is not established by this reconciliation."
@@ -3328,8 +3231,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/rovibrational_protocol.py",
-          "line": 70,
-          "scope": "freeze_native_kinetic_plan"
+          "line": 70
         }
       ],
       "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Classification records its source; independent payload validation is not established by this reconciliation."
@@ -3342,8 +3244,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/rovibrational_protocol.py",
-          "line": 129,
-          "scope": "qualify_native_kinetic"
+          "line": 129
         }
       ],
       "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Classification records its source; independent payload validation is not established by this reconciliation."
@@ -3356,8 +3257,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/vibronic_td_rates.py",
-          "line": 515,
-          "scope": "nonradiative_rate_from_correlation"
+          "line": 515
         }
       ],
       "reason": "Versioned numerical-result declared by matrix-trinity. This source inventory does not certify independent payload validation or scientific qualification."
@@ -3370,8 +3270,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/vibronic_td_rates.py",
-          "line": 253,
-          "scope": "nonradiative_doorway_correlation"
+          "line": 253
         }
       ],
       "reason": "Versioned numerical-result declared by matrix-trinity. This source inventory does not certify independent payload validation or scientific qualification."
@@ -3384,8 +3283,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/occupation_operators.py",
-          "line": 301,
-          "scope": "occupation_transition_lines"
+          "line": 301
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -3403,8 +3301,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/hw_h31_protocol.py",
-          "line": 56,
-          "scope": "qualify_hw_h31"
+          "line": 56
         }
       ],
       "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Classification records its source; independent payload validation is not established by this reconciliation."
@@ -3417,8 +3314,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/hw_h31_protocol.py",
-          "line": 44,
-          "scope": "freeze_hw_h31_plan"
+          "line": 44
         }
       ],
       "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Classification records its source; independent payload validation is not established by this reconciliation."
@@ -3431,8 +3327,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/hw_h31_protocol.py",
-          "line": 86,
-          "scope": "qualify_hw_h31"
+          "line": 86
         }
       ],
       "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Classification records its source; independent payload validation is not established by this reconciliation."
@@ -3445,39 +3340,10 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/hw_h31_protocol.py",
-          "line": 15,
-          "scope": "freeze_hw_h31_plan"
+          "line": 15
         }
       ],
       "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Classification records its source; independent payload validation is not established by this reconciliation."
-    },
-    {
-      "identifier": "matrix.trinity.photophysical_rate_plan.v1",
-      "classification": "workflow-artifact",
-      "validation_status": "producer-only",
-      "owner_package": "matrix-trinity",
-      "evidence": [
-        {
-          "path": "packages/matrix-trinity/src/matrix_trinity/photophysical_protocols.py",
-          "line": 155,
-          "scope": "prepare_photophysical_rate_request"
-        }
-      ],
-      "reason": "Preflight plan emitted by the TRINITY photophysical protocol owner."
-    },
-    {
-      "identifier": "matrix.trinity.photophysical_rate_request.v1",
-      "classification": "request",
-      "validation_status": "producer-only",
-      "owner_package": "matrix-trinity",
-      "evidence": [
-        {
-          "path": "packages/matrix-trinity/src/matrix_trinity/photophysical_protocols.py",
-          "line": 61,
-          "scope": "prepare_photophysical_rate_request"
-        }
-      ],
-      "reason": "Request schema is consumed by the TRINITY photophysical protocol owner."
     },
     {
       "identifier": "matrix.trinity.prepared_gaussian_spectrum.v1",
@@ -3487,13 +3353,11 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/vibronic_spectral_cache.py",
-          "line": 321,
-          "scope": "acquire_gaussian_spectrum"
+          "line": 321
         },
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/vibronic_spectral_cache.py",
-          "line": 349,
-          "scope": "prepare_lowest_spectrum"
+          "line": 349
         }
       ],
       "reason": "Persisted scientific model; the owner loader reconstructs and validates its numerical representation.",
@@ -3510,8 +3374,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/vibronic_native.py",
-          "line": 289,
-          "scope": "write_native_harmonic_input"
+          "line": 291
         }
       ],
       "reason": "Versioned numerical-result declared by matrix-trinity. This source inventory does not certify independent payload validation or scientific qualification."
@@ -3524,8 +3387,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/vibronic_native.py",
-          "line": 108,
-          "scope": "write_native_operator_input"
+          "line": 110
         }
       ],
       "reason": "Versioned numerical-result declared by matrix-trinity. This source inventory does not certify independent payload validation or scientific qualification."
@@ -3538,8 +3400,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/vibronic_td_rates.py",
-          "line": 453,
-          "scope": "prepared_spectator_filtered_rate"
+          "line": 453
         }
       ],
       "reason": "Versioned numerical-result declared by matrix-trinity. This source inventory does not certify independent payload validation or scientific qualification."
@@ -3552,8 +3413,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/vibronic_product_trace.py",
-          "line": 159,
-          "scope": "product_dipole_radiative_spectrum"
+          "line": 159
         }
       ],
       "reason": "Versioned numerical-result declared by matrix-trinity. This source inventory does not certify independent payload validation or scientific qualification."
@@ -3566,8 +3426,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/occupation_transport.py",
-          "line": 80,
-          "scope": "transport_quadratic_occupation_model"
+          "line": 80
         }
       ],
       "reason": "Versioned numerical-result declared by matrix-trinity. This source inventory does not certify independent payload validation or scientific qualification."
@@ -3580,8 +3439,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/vibronic_active_audit.py",
-          "line": 159,
-          "scope": "quartic_descent_witness"
+          "line": 159
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -3592,62 +3450,6 @@
       }
     },
     {
-      "identifier": "matrix.trinity.reference_consistent_composite_request.v1",
-      "classification": "request",
-      "validation_status": "producer-only",
-      "owner_package": "matrix-trinity",
-      "evidence": [
-        {
-          "path": "packages/matrix-trinity/src/matrix_trinity/reference_consistent_composite.py",
-          "line": 17,
-          "scope": "<module>"
-        }
-      ],
-      "reason": "Version-one request schema is owned by the TRINITY composite-field workflow."
-    },
-    {
-      "identifier": "matrix.trinity.reference_consistent_composite_request.v2",
-      "classification": "request",
-      "validation_status": "producer-only",
-      "owner_package": "matrix-trinity",
-      "evidence": [
-        {
-          "path": "packages/matrix-trinity/src/matrix_trinity/reference_consistent_composite.py",
-          "line": 19,
-          "scope": "<module>"
-        }
-      ],
-      "reason": "Version-two full-Hessian request schema is owned by the TRINITY composite-field workflow."
-    },
-    {
-      "identifier": "matrix.trinity.reference_consistent_composite_result.v1",
-      "classification": "numerical-result",
-      "validation_status": "producer-only",
-      "owner_package": "matrix-trinity",
-      "evidence": [
-        {
-          "path": "packages/matrix-trinity/src/matrix_trinity/reference_consistent_composite.py",
-          "line": 107,
-          "scope": "assemble_reference_consistent_field"
-        }
-      ],
-      "reason": "Version-one result is emitted by the TRINITY composite-field workflow."
-    },
-    {
-      "identifier": "matrix.trinity.reference_consistent_composite_result.v2",
-      "classification": "numerical-result",
-      "validation_status": "producer-only",
-      "owner_package": "matrix-trinity",
-      "evidence": [
-        {
-          "path": "packages/matrix-trinity/src/matrix_trinity/reference_consistent_composite.py",
-          "line": 176,
-          "scope": "assemble_reference_consistent_field_full_hessian"
-        }
-      ],
-      "reason": "Version-two result is emitted by the TRINITY composite-field workflow."
-    },
-    {
       "identifier": "matrix.trinity.rovibrational_intensity_evidence.v1",
       "classification": "numerical-result",
       "validation_status": "producer-only",
@@ -3655,8 +3457,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/rovibrational_protocol.py",
-          "line": 158,
-          "scope": "qualify_intensity_convergence"
+          "line": 158
         }
       ],
       "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Classification records its source; independent payload validation is not established by this reconciliation."
@@ -3669,8 +3470,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/rovibrational_protocol.py",
-          "line": 252,
-          "scope": "qualify_intensity_convergence"
+          "line": 252
         }
       ],
       "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Classification records its source; independent payload validation is not established by this reconciliation."
@@ -3683,8 +3483,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/hdc_hamiltonian.py",
-          "line": 767,
-          "scope": "audit_sam_hdc_convergence"
+          "line": 767
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -3702,8 +3501,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/hdc_hamiltonian.py",
-          "line": 529,
-          "scope": "solve_sam_hdcpt2"
+          "line": 529
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -3721,8 +3519,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/hdc_hamiltonian.py",
-          "line": 823,
-          "scope": "sam_quadratic_energy_model"
+          "line": 823
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -3740,8 +3537,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/vibronic_sparse.py",
-          "line": 1080,
-          "scope": "solve_sparse_banded_variational"
+          "line": 1080
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -3759,8 +3555,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/vibronic_sparse.py",
-          "line": 348,
-          "scope": "sparse_gaussian_spectral_density"
+          "line": 348
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -3778,13 +3573,11 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/vibronic_sparse.py",
-          "line": 975,
-          "scope": "sparse_gaussian_spectral_density_batch"
+          "line": 975
         },
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/vibronic_sparse.py",
-          "line": 950,
-          "scope": "sparse_gaussian_spectral_density_batch"
+          "line": 950
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -3802,8 +3595,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/vibronic_sparse.py",
-          "line": 177,
-          "scope": "build_sparse_quartic_hamiltonian"
+          "line": 177
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -3821,8 +3613,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/vibronic_td_rates.py",
-          "line": 301,
-          "scope": "spectator_doorway_correlation"
+          "line": 301
         }
       ],
       "reason": "Versioned numerical-result declared by matrix-trinity. This source inventory does not certify independent payload validation or scientific qualification."
@@ -3835,8 +3626,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/vibronic_rates.py",
-          "line": 395,
-          "scope": "spin_orbit_mixed_electronic_states"
+          "line": 395
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -3854,8 +3644,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/targeted_polyads.py",
-          "line": 614,
-          "scope": "refine_targeted_polyads"
+          "line": 614
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -3873,8 +3662,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/radiative_td.py",
-          "line": 57,
-          "scope": "radiative_rate_from_td_density"
+          "line": 57
         }
       ],
       "reason": "Versioned numerical-result declared by matrix-trinity. This source inventory does not certify independent payload validation or scientific qualification."
@@ -3887,8 +3675,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/transition_state_hdc.py",
-          "line": 138,
-          "scope": "solve_transition_state_hdc"
+          "line": 138
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -3906,8 +3693,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/transition_state.py",
-          "line": 283,
-          "scope": "solve_transition_state_normal_form"
+          "line": 283
         }
       ],
       "reason": "Versioned numerical result or diagnostic emitted by the recorded producer; arrays and scientific objects are governed by the owner API, not an interchangeable JSON request.",
@@ -3925,8 +3711,7 @@
       "evidence": [
         {
           "path": "packages/matrix-trinity/src/matrix_trinity/transition_state_workflow.py",
-          "line": 87,
-          "scope": "run_transition_state_workflow"
+          "line": 87
         }
       ],
       "reason": "Workflow evidence or result; qualification flags describe the scope actually checked by the producer.",
@@ -3935,6 +3720,1095 @@
         "validator": "matrix_core.exchange_contracts.validate_exchange_tree",
         "scope": "Structural and declared-scope validation; numerical accuracy is qualified separately."
       }
+    },
+    {
+      "identifier": "matrix.architect.compact_quadratic_bridge.v1",
+      "classification": "numerical-result",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-architect",
+      "evidence": [
+        {
+          "path": "packages/matrix-architect/src/matrix_architect/zaff_reactive.py",
+          "line": 328
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.architect.essential_gradient_request.v1",
+      "classification": "request",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-architect",
+      "evidence": [
+        {
+          "path": "packages/matrix-architect/src/matrix_architect/reduced_internal_protocol.py",
+          "line": 98
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.architect.essential_gradient_result.v1",
+      "classification": "numerical-result",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-architect",
+      "evidence": [
+        {
+          "path": "packages/matrix-architect/src/matrix_architect/reduced_internal_protocol.py",
+          "line": 136
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.architect.miller_gaussian_evb_coupling.v1",
+      "classification": "serialized-model",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-architect",
+      "evidence": [
+        {
+          "path": "packages/matrix-architect/src/matrix_architect/zaff_reactive.py",
+          "line": 232
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.architect.native_support.v1",
+      "classification": "numerical-result",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-architect",
+      "evidence": [
+        {
+          "path": "packages/matrix-architect/src/matrix_architect/native_support.py",
+          "line": 44
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.architect.parameter_optimization.v1",
+      "classification": "numerical-result",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-architect",
+      "evidence": [
+        {
+          "path": "packages/matrix-architect/src/matrix_architect/parameter_optimizer.py",
+          "line": 15
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.architect.parameter_optimization_result.v1",
+      "classification": "numerical-result",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-architect",
+      "evidence": [
+        {
+          "path": "packages/matrix-architect/src/matrix_architect/parameter_optimizer.py",
+          "line": 17
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.architect.pes_acquisition.v1",
+      "classification": "numerical-result",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-architect",
+      "evidence": [
+        {
+          "path": "packages/matrix-architect/src/matrix_architect/pes_acquisition.py",
+          "line": 89
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.architect.primitive_pes_fit.v1",
+      "classification": "numerical-result",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-architect",
+      "evidence": [
+        {
+          "path": "packages/matrix-architect/src/matrix_architect/primitive_pes_fit.py",
+          "line": 111
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.architect.reduced_internal_request.v1",
+      "classification": "request",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-architect",
+      "evidence": [
+        {
+          "path": "packages/matrix-architect/src/matrix_architect/reduced_internal_protocol.py",
+          "line": 32
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.architect.reduced_internal_result.v1",
+      "classification": "numerical-result",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-architect",
+      "evidence": [
+        {
+          "path": "packages/matrix-architect/src/matrix_architect/reduced_internal_protocol.py",
+          "line": 46
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.architect.signed_radial_fit.problem.v1",
+      "classification": "numerical-result",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-architect",
+      "evidence": [
+        {
+          "path": "packages/matrix-architect/src/matrix_architect/radial_fit.py",
+          "line": 27
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.architect.signed_radial_fit.result.v1",
+      "classification": "numerical-result",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-architect",
+      "evidence": [
+        {
+          "path": "packages/matrix-architect/src/matrix_architect/radial_fit.py",
+          "line": 28
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.architect.signed_radial_summary.v1",
+      "classification": "numerical-result",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-architect",
+      "evidence": [
+        {
+          "path": "packages/matrix-architect/src/matrix_architect/radial_fit.py",
+          "line": 95
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.architect.two_basin_quintic_weights.v1",
+      "classification": "numerical-result",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-architect",
+      "evidence": [
+        {
+          "path": "packages/matrix-architect/src/matrix_architect/zaff_reactive.py",
+          "line": 413
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.architect.zaff0-total-field-stationarity.v1",
+      "classification": "serialized-model",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-architect",
+      "evidence": [
+        {
+          "path": "packages/matrix-architect/src/matrix_architect/seed_compiler.py",
+          "line": 1591
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.architect.zaff_basin_interpolation.v1",
+      "classification": "numerical-result",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-architect",
+      "evidence": [
+        {
+          "path": "packages/matrix-architect/src/matrix_architect/zaff_reactive.py",
+          "line": 662
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.architect.zaff_esalci_acquisition.v1",
+      "classification": "numerical-result",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-architect",
+      "evidence": [
+        {
+          "path": "packages/matrix-architect/src/matrix_architect/esalci_sampling.py",
+          "line": 12
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.architect.zaff_evb_kinetics_certificate.v1",
+      "classification": "numerical-result",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-architect",
+      "evidence": [
+        {
+          "path": "packages/matrix-architect/src/matrix_architect/zaff_reactive.py",
+          "line": 21
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.architect.zaff_force_field_protocol.v2",
+      "classification": "serialized-model",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-architect",
+      "evidence": [
+        {
+          "path": "packages/matrix-architect/src/matrix_architect/protocol.py",
+          "line": 14
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.architect.zaff_incremental_sparse_fit.v1",
+      "classification": "numerical-result",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-architect",
+      "evidence": [
+        {
+          "path": "packages/matrix-architect/src/matrix_architect/incremental_sparse_fit.py",
+          "line": 16
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.architect.zaff_interpolation_kinetics_certificate.v1",
+      "classification": "numerical-result",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-architect",
+      "evidence": [
+        {
+          "path": "packages/matrix-architect/src/matrix_architect/zaff_reactive.py",
+          "line": 23
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.architect.zaff_ladder_report.v1",
+      "classification": "numerical-result",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-architect",
+      "evidence": [
+        {
+          "path": "packages/matrix-architect/src/matrix_architect/zaff_ladder.py",
+          "line": 13
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.architect.zaff_observable_certificate.v1",
+      "classification": "numerical-result",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-architect",
+      "evidence": [
+        {
+          "path": "packages/matrix-architect/src/matrix_architect/observable_certification.py",
+          "line": 13
+        },
+        {
+          "path": "packages/matrix-architect/src/matrix_architect/zaff_certification.py",
+          "line": 194
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.architect.zaff_promotion_certification.v1",
+      "classification": "numerical-result",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-architect",
+      "evidence": [
+        {
+          "path": "packages/matrix-architect/src/matrix_architect/protocol.py",
+          "line": 153
+        },
+        {
+          "path": "packages/matrix-architect/src/matrix_architect/zaff_certification.py",
+          "line": 12
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.architect.zaff_pruning.v1",
+      "classification": "numerical-result",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-architect",
+      "evidence": [
+        {
+          "path": "packages/matrix-architect/src/matrix_architect/zaff_certification.py",
+          "line": 172
+        },
+        {
+          "path": "packages/matrix-architect/src/matrix_architect/zaff_pruning.py",
+          "line": 18
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.architect.zaff_spectroscopic_coverage.v1",
+      "classification": "numerical-result",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-architect",
+      "evidence": [
+        {
+          "path": "packages/matrix-architect/src/matrix_architect/zaff_certification.py",
+          "line": 183
+        },
+        {
+          "path": "packages/matrix-architect/src/matrix_architect/zaff_pruning.py",
+          "line": 23
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.architect.zaff_spectroscopic_coverage.v2",
+      "classification": "numerical-result",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-architect",
+      "evidence": [
+        {
+          "path": "packages/matrix-architect/src/matrix_architect/zaff_certification.py",
+          "line": 183
+        },
+        {
+          "path": "packages/matrix-architect/src/matrix_architect/zaff_pruning.py",
+          "line": 265
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.architect.zaff_spectroscopic_pruning.v1",
+      "classification": "numerical-result",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-architect",
+      "evidence": [
+        {
+          "path": "packages/matrix-architect/src/matrix_architect/zaff_pruning.py",
+          "line": 20
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.lock.lam_rotation_surface.v6",
+      "classification": "serialized-model",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-rovib",
+      "evidence": [
+        {
+          "path": "packages/matrix-rovib/src/matrix_rovib/lam_rotation.py",
+          "line": 46
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.lock.rotational_autofit.v1",
+      "classification": "numerical-result",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-rovib",
+      "evidence": [
+        {
+          "path": "packages/matrix-rovib/src/matrix_rovib/rotational_autofit.py",
+          "line": 22
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.lock.rotational_autofit_result.v1",
+      "classification": "numerical-result",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-rovib",
+      "evidence": [
+        {
+          "path": "packages/matrix-rovib/src/matrix_rovib/_hyperfine_autofit_python.py",
+          "line": 454
+        },
+        {
+          "path": "packages/matrix-rovib/src/matrix_rovib/rotational_autofit.py",
+          "line": 482
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.morpheus.gaussian_deltavib.v1",
+      "classification": "numerical-result",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-morpheus",
+      "evidence": [
+        {
+          "path": "packages/matrix-morpheus/src/matrix_morpheus/gaussian_exchange.py",
+          "line": 14
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.trinity.complex_raman_surface.v1",
+      "classification": "serialized-model",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-trinity",
+      "evidence": [
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/anharmonic_sers.py",
+          "line": 20
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.trinity.coupled_thermal_request.v1",
+      "classification": "request",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-trinity",
+      "evidence": [
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/coupled_thermal_workflow.py",
+          "line": 21
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.trinity.coupled_thermal_request.v10",
+      "classification": "request",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-trinity",
+      "evidence": [
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/thermal_tensor_response.py",
+          "line": 690
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.trinity.coupled_thermal_request.v11",
+      "classification": "request",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-trinity",
+      "evidence": [
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/thermal_tensor_response.py",
+          "line": 690
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.trinity.coupled_thermal_request.v12",
+      "classification": "request",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-trinity",
+      "evidence": [
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/thermal_tensor_response.py",
+          "line": 690
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.trinity.coupled_thermal_request.v13",
+      "classification": "request",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-trinity",
+      "evidence": [
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/correlated_thermal_workflow.py",
+          "line": 125
+        },
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/correlated_thermal_workflow.py",
+          "line": 116
+        },
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/correlated_thermal_workflow.py",
+          "line": 118
+        },
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/correlated_thermal_workflow.py",
+          "line": 129
+        },
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/portable_thermal_quadrature.py",
+          "line": 61
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.trinity.coupled_thermal_request.v14",
+      "classification": "request",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-trinity",
+      "evidence": [
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/thermal_tensor_response.py",
+          "line": 690
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.trinity.coupled_thermal_request.v15",
+      "classification": "request",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-trinity",
+      "evidence": [
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/thermal_tensor_response.py",
+          "line": 690
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.trinity.coupled_thermal_request.v16",
+      "classification": "request",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-trinity",
+      "evidence": [
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/coupled_extended_workflow.py",
+          "line": 19
+        },
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/coupled_extended_workflow.py",
+          "line": 28
+        },
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/independent_reference_workflow.py",
+          "line": 31
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.trinity.coupled_thermal_request.v17",
+      "classification": "request",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-trinity",
+      "evidence": [
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/coupled_extended_workflow.py",
+          "line": 18
+        },
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/coupled_extended_workflow.py",
+          "line": 28
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.trinity.coupled_thermal_request.v18",
+      "classification": "request",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-trinity",
+      "evidence": [
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/independent_reference_workflow.py",
+          "line": 25
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.trinity.coupled_thermal_request.v19",
+      "classification": "request",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-trinity",
+      "evidence": [
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/independent_reference_workflow.py",
+          "line": 24
+        },
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/independent_reference_workflow.py",
+          "line": 25
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.trinity.coupled_thermal_request.v2",
+      "classification": "request",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-trinity",
+      "evidence": [
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/coupled_extended_workflow.py",
+          "line": 13
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.trinity.coupled_thermal_request.v3",
+      "classification": "request",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-trinity",
+      "evidence": [
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/coupled_extended_workflow.py",
+          "line": 20
+        },
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/coupled_extended_workflow.py",
+          "line": 28
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.trinity.coupled_thermal_request.v4",
+      "classification": "request",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-trinity",
+      "evidence": [
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/correlated_thermal_workflow.py",
+          "line": 126
+        },
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/portable_thermal_quadrature.py",
+          "line": 58
+        },
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/thermal_tensor_source.py",
+          "line": 111
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.trinity.coupled_thermal_request.v5",
+      "classification": "request",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-trinity",
+      "evidence": [
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/correlated_thermal_workflow.py",
+          "line": 117
+        },
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/correlated_thermal_workflow.py",
+          "line": 127
+        },
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/portable_thermal_quadrature.py",
+          "line": 59
+        },
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/thermal_tensor_source.py",
+          "line": 111
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.trinity.coupled_thermal_request.v6",
+      "classification": "request",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-trinity",
+      "evidence": [
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/correlated_thermal_workflow.py",
+          "line": 115
+        },
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/correlated_thermal_workflow.py",
+          "line": 118
+        },
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/correlated_thermal_workflow.py",
+          "line": 128
+        },
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/portable_thermal_quadrature.py",
+          "line": 60
+        },
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/thermal_tensor_source.py",
+          "line": 111
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.trinity.coupled_thermal_request.v7",
+      "classification": "request",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-trinity",
+      "evidence": [
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/correlated_thermal_workflow.py",
+          "line": 114
+        },
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/correlated_thermal_workflow.py",
+          "line": 116
+        },
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/correlated_thermal_workflow.py",
+          "line": 118
+        },
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/correlated_thermal_workflow.py",
+          "line": 129
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.trinity.coupled_thermal_request.v8",
+      "classification": "request",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-trinity",
+      "evidence": [
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/correlated_thermal_workflow.py",
+          "line": 113
+        },
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/correlated_thermal_workflow.py",
+          "line": 114
+        },
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/correlated_thermal_workflow.py",
+          "line": 116
+        },
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/correlated_thermal_workflow.py",
+          "line": 118
+        },
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/correlated_thermal_workflow.py",
+          "line": 129
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.trinity.coupled_thermal_request.v9",
+      "classification": "request",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-trinity",
+      "evidence": [
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/thermal_tensor_response.py",
+          "line": 690
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.trinity.coupled_thermal_result.v1",
+      "classification": "numerical-result",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-trinity",
+      "evidence": [
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/coupled_thermal_workflow.py",
+          "line": 22
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.trinity.metal_response.v1",
+      "classification": "numerical-result",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-trinity",
+      "evidence": [
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/metal_response.py",
+          "line": 10
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.trinity.metal_response_result.v1",
+      "classification": "numerical-result",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-trinity",
+      "evidence": [
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/metal_response.py",
+          "line": 48
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.trinity.oniom_complex_raman.v1",
+      "classification": "numerical-result",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-trinity",
+      "evidence": [
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/oniom_sers.py",
+          "line": 16
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.trinity.optical_response.v1",
+      "classification": "numerical-result",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-trinity",
+      "evidence": [
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/optical_potential.py",
+          "line": 10
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.trinity.optical_response_result.v1",
+      "classification": "numerical-result",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-trinity",
+      "evidence": [
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/optical_potential.py",
+          "line": 189
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.trinity.quantum_field_response.v1",
+      "classification": "serialized-model",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-trinity",
+      "evidence": [
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/quantum_field_response.py",
+          "line": 14
+        },
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/sers.py",
+          "line": 135
+        },
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/sers.py",
+          "line": 139
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.trinity.quantum_field_result.v1",
+      "classification": "serialized-model",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-trinity",
+      "evidence": [
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/quantum_field_response.py",
+          "line": 206
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.trinity.quantum_spatial_sers.v1",
+      "classification": "numerical-result",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-trinity",
+      "evidence": [
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/quantum_field_response.py",
+          "line": 15
+        },
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/sers.py",
+          "line": 136
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.trinity.quantum_spatial_sers_result.v1",
+      "classification": "numerical-result",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-trinity",
+      "evidence": [
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/quantum_field_response.py",
+          "line": 267
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.trinity.raman_tensors.v1",
+      "classification": "numerical-result",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-trinity",
+      "evidence": [
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/quantum_field_response.py",
+          "line": 224
+        },
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/sers.py",
+          "line": 161
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.trinity.relaxed_dvr_path_request.v1",
+      "classification": "request",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-trinity",
+      "evidence": [
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/relaxed_dvr_path_workflow.py",
+          "line": 48
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.trinity.sers_request.v1",
+      "classification": "request",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-trinity",
+      "evidence": [
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/sers.py",
+          "line": 13
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.trinity.sers_result.v1",
+      "classification": "numerical-result",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-trinity",
+      "evidence": [
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/sers.py",
+          "line": 14
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.trinity.thermal_channel_task.v1",
+      "classification": "request",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-trinity",
+      "evidence": [
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/correlated_thermal_workflow.py",
+          "line": 307
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.trinity.thermal_channel_task_result.v1",
+      "classification": "numerical-result",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-trinity",
+      "evidence": [
+        {
+          "path": "packages/matrix-trinity/src/matrix_trinity/correlated_thermal_workflow.py",
+          "line": 313
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.architect.metal_cluster_adsorption_request.v1",
+      "classification": "request",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-architect",
+      "evidence": [
+        {
+          "path": "packages/matrix-architect/src/matrix_architect/metal_protocol.py",
+          "line": 54
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.architect.irc_zaff_blend.v1",
+      "classification": "numerical-result",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-architect",
+      "evidence": [
+        {
+          "path": "packages/matrix-architect/src/matrix_architect/zaff_reactive.py",
+          "line": 1161
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.architect.irc_zaff_weights.v1",
+      "classification": "numerical-result",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-architect",
+      "evidence": [
+        {
+          "path": "packages/matrix-architect/src/matrix_architect/zaff_reactive.py",
+          "line": 1119
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
+    },
+    {
+      "identifier": "matrix.architect.partitioned_zaff_residual.v1",
+      "classification": "numerical-result",
+      "validation_status": "producer-only",
+      "owner_package": "matrix-architect",
+      "evidence": [
+        {
+          "path": "packages/matrix-architect/src/matrix_architect/zaff_reactive.py",
+          "line": 1251
+        }
+      ],
+      "reason": "Versioned payload emitted or consumed by the recorded scientific owner. Source classification alone does not establish independent payload validation."
     }
   ]
 }

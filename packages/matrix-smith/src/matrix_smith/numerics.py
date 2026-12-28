@@ -84,14 +84,16 @@ def _sparse_analytic_b_row(
     from matrix_chem.face_primitives import FACE_OPERATORS
     if primitive.function in FACE_OPERATORS.values():
         return SparseBRow.from_dense(_analytic_b_row(primitive, coords))
-    if primitive.function in {"R", "IR", "IR3", "ER"}:
+    if primitive.function in {"R", "IR", "IR3", "IR6", "ER"}:
         i, j = (atom - 1 for atom in primitive.atoms)
         delta = coords[i] - coords[j]
         distance = float(np.linalg.norm(delta))
         if distance <= RANK_TOLERANCE:
             raise FloatingPointError("zero-length distance coordinate")
         unit = delta / distance
-        if primitive.function in {"IR", "IR3"}:
+        if primitive.function == "IR6":
+            unit = -6.0 * unit / distance**7
+        elif primitive.function in {"IR", "IR3"}:
             if primitive.function == "IR":
                 unit = -unit / distance**2
             else:
@@ -210,6 +212,12 @@ def _analytic_b_row(
         if distance <= RANK_TOLERANCE:
             raise FloatingPointError("inverse distance is singular")
         return row / -(distance * distance)
+    if primitive.function == "IR6":
+        row = _distance_b_row(coords, primitive.atoms)
+        distance = _distance_value(coords, primitive.atoms)
+        if distance <= RANK_TOLERANCE:
+            raise FloatingPointError("inverse sixth distance is singular")
+        return row * (-6.0 / distance**7)
     if primitive.function == "IR3":
         row = _distance_b_row(coords, primitive.atoms)
         i, j = primitive.atoms[0] - 1, primitive.atoms[1] - 1
@@ -1111,7 +1119,7 @@ def _primitive_value(
     if primitive.function in FACE_OPERATORS.values():
         from matrix_chem.primitive_coordinates import eval_primitive
         return eval_primitive(face_from_smith(primitive), coords)
-    if primitive.function in {"R", "IR", "IR3", "ER"}:
+    if primitive.function in {"R", "IR", "IR3", "IR6", "ER"}:
         distance = _distance_value(coords, primitive.atoms)
         if primitive.function == "R":
             return distance
@@ -1123,6 +1131,8 @@ def _primitive_value(
             return 1.0 / distance
         if primitive.function == "IR3":
             return 1.0 / distance**3
+        if primitive.function == "IR6":
+            return 1.0 / distance**6
         return float(np.exp(-distance))
     if primitive.function == "A":
         return _angle_value(coords, primitive.atoms)

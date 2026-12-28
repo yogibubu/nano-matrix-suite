@@ -1,0 +1,30 @@
+{
+  "schema": "matrix.keymaker.protocol_manifest.v1",
+  "protocol_id": "sati-coupled-thermal-vibronic.v3",
+  "manifest_version": "3.0.0",
+  "status": "approved",
+  "owner_operation": "trinity",
+  "entrypoint": "KEYMAKER",
+  "title": "Coupled-state AH/VH thermal FC/HT spectra with complete quadratic residuals",
+  "summary": "Extend SATI's local AH/VH models to explicitly coupled electronic states, retaining complete potential and kinetic matrices, residual forces, signed optical operators and supplied mixed DVR/SAM tensors.",
+  "calculation_protocol": "spectroscopy.variational.v1",
+  "aliases": ["sati_coupled_quadratic_thermal"],
+  "dependencies": ["sati-coupled-thermal-vibronic.v2", "trinity-reference-consistent-composite-field.v2"],
+  "routes": [{"menu": "prediction_assignment", "action": "sati.coupled_quadratic_thermal", "option_equals": {}}],
+  "inputs": [{"name": "configuration", "schema": "matrix.trinity.coupled_thermal_request.v3", "required": true}],
+  "outputs": [{"name": "result", "schema": "matrix.trinity.coupled_thermal_result.v3", "required": true}],
+  "gates": [
+    "Common ESALC-I reference and joint potential, kinetic, optical and NAC transport must be qualified",
+    "Declare AH or VH and supply complete quadratic potential and positive kinetic matrices",
+    "Subtract retained-state adiabatic curvature and optical response exactly once before explicit coupling",
+    "Project products before truncation, including virtual ladder intermediates outside the retained basis",
+    "Keep every supplied mixed potential and momentum operator between DVR and SAM coordinates",
+    "The inherited factorized initial DVR/SAM thermal trace requires explicitly zero initial cross operators",
+    "Finite-basis, quadrature, thermal-population and DVR qualifications remain independent requirements",
+    "No electronic acquisition, automatic resource increase or imaginary-frequency deletion"
+  ],
+  "implementation": {"owner_api": "matrix_trinity.coupled_extended_workflow", "action": "run_extended_thermal_workflow"},
+  "coordinate_policy": "SMITH ESALC-I and LINK retain the approved finite DVR path. All AH/VH fields, signed couplings and optical operators must be transported to one identified nuclear/electronic reference before spectral assembly.",
+  "backend_policy": "SATI consumes completed qualified Gaussian fields and analytic DVR operators on the authorized compute host. New electronic data follow separate approved acquisition protocols.",
+  "change_policy": "new_version_and_explicit_approval"
+}

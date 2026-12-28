@@ -197,8 +197,102 @@ class ExactMinusSurrogate:
         )
 
 
+class TorchPointChargeElectrostaticOperator:
+    """All-pairs FP32 Coulomb backend for explicitly qualified mixed-precision MD.
+
+    Reuses the existing compiled Torch pair kernel at every force evaluation;
+    no force clock, pair exclusion, screening or cutoff is introduced. Users
+    must qualify forces and NVE drift against the FP64 reference before MD.
+    """
+
+    persistent_fmm = False
+    persistent_long_range = True
+
+    def __init__(self, charges_e, *, device="mps", block_size=2048, compiled_metal=True):
+        self.kernel = TorchPairwiseElectrostaticSurrogate(
+            charges_e, device=device, block_size=block_size,
+        )
+        self.selected_backend = f"{self.kernel.device}-float32"
+        self._metal = None
+        self._coordinates = None
+        self._evaluation = None
+        torch = _torch()
+        if self.kernel.device == 'mps' and compiled_metal:
+            if not hasattr(torch.mps, 'compile_shader'):
+                raise RuntimeError('Compiled Metal requires torch.mps.compile_shader')
+            count = len(self.kernel.charges_e)
+            # One SIMD group per target. Each lane accumulates a disjoint
+            # strided subset of every other source; no cutoff or pair list.
+            source = r'''
+                #include <metal_stdlib>
+                using namespace metal;
+                kernel void coulomb(device const float* xyz,
+                                    device const float* charge,
+                                    device float* result,
+                                    uint tid [[thread_position_in_grid]],
+                                    ushort lane [[thread_index_in_simdgroup]]) {
+                    constexpr uint n = WATER_SITE_COUNT;
+                    uint i = tid / 32;
+                    if (i >= n) return;
+                    float3 target = float3(xyz[3*i], xyz[3*i+1], xyz[3*i+2]);
+                    float energy=0.; float3 gradient=float3(0.);
+                    for (uint j=lane; j<n; j+=32) {
+                        if (j==i) continue;
+                        float3 delta=target-float3(xyz[3*j],xyz[3*j+1],xyz[3*j+2]);
+                        float r2=dot(delta,delta);
+                        float pair=charge[i]*charge[j]/sqrt(r2);
+                        energy+=pair;
+                        gradient-=pair*delta/r2;
+                    }
+                    energy=simd_sum(energy);
+                    gradient=float3(simd_sum(gradient.x),simd_sum(gradient.y),simd_sum(gradient.z));
+                    if(lane==0) {
+                        result[4*i]=.5*energy;
+                        result[4*i+1]=gradient.x;
+                        result[4*i+2]=gradient.y;
+                        result[4*i+3]=gradient.z;
+                    }
+                }
+            '''.replace('WATER_SITE_COUNT', str(count))
+            self._metal = torch.mps.compile_shader(source)
+            self._charges = torch.tensor(self.kernel.charges_e, dtype=torch.float32, device='mps')
+            self._xyz = torch.empty((count, 3), dtype=torch.float32, device='mps')
+            self._output = torch.empty((count, 4), dtype=torch.float32, device='mps')
+            self.selected_backend = 'mps-metal-float32'
+
+    def evaluate(self, coordinates_bohr):
+        from matrix_zaff.nonbonded import ElectrostaticEnergyGradient
+
+        coordinates = np.asarray(coordinates_bohr, dtype=float)
+        if self._metal is None:
+            value = self.kernel.energy_gradient(coordinates)
+        else:
+            torch = _torch()
+            if coordinates.shape != (len(self.kernel.charges_e), 3) or not np.isfinite(coordinates).all():
+                raise ValueError('Invalid Metal Coulomb coordinates')
+            if self._coordinates is not None and np.array_equal(coordinates, self._coordinates):
+                return self._evaluation
+            self._xyz.copy_(torch.from_numpy(np.asarray(coordinates, dtype=np.float32)))
+            self._metal.coulomb(self._xyz, self._charges, self._output,
+                                threads=len(coordinates)*32, group_size=256)
+            # Only the small final energy reduction needs FP64; pair
+            # arithmetic, SIMD reductions and forces execute in FP32 on GPU.
+            values = self._output.cpu().numpy().astype(float)
+            if not np.isfinite(values).all():
+                raise ValueError('Coincident sites or nonfinite Metal Coulomb result')
+            value = AnalyticEvaluation(float(np.sum(values[:, 0])), values[:, 1:])
+        result = ElectrostaticEnergyGradient(
+            value.energy_hartree, value.gradient_hartree_per_bohr.reshape(-1),
+            self.selected_backend, float(np.finfo(np.float32).eps), 0,
+        )
+        self._coordinates = coordinates.copy()
+        self._evaluation = result
+        return result
+
+
 __all__ = [
     "ExactMinusSurrogate",
     "TorchPairwiseElectrostaticSurrogate",
     "gpu_acceleration_info",
+    "TorchPointChargeElectrostaticOperator",
 ]

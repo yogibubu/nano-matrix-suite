@@ -9,6 +9,7 @@ from typing import Any, Literal, Sequence, TYPE_CHECKING
 
 import numpy as np
 from scipy.sparse import csc_matrix, csr_matrix
+from scipy.linalg import lu_factor, lu_solve
 from scipy.sparse.linalg import LinearOperator, gmres
 from scipy.special import erf
 
@@ -274,6 +275,29 @@ class PersistentAllPairSplitChargeResponse:
     ) -> np.ndarray:
         return _implicit_all_pair_hessian_vector_product(
             self, coordinates_bohr, vector_bohr
+        )
+
+    def hessian_vector_products(
+        self,
+        coordinates_bohr: np.ndarray,
+        vectors_bohr: np.ndarray,
+    ) -> np.ndarray:
+        """Apply the relaxed Hessian to many directions with one base solve."""
+
+        atom_xyz = np.asarray(coordinates_bohr, dtype=float)
+        vectors = np.asarray(vectors_bohr, dtype=float)
+        if vectors.ndim == 2 and vectors.shape[1] == atom_xyz.size:
+            vectors = vectors.reshape(len(vectors), *atom_xyz.shape)
+        if vectors.ndim != 3 or vectors.shape[1:] != atom_xyz.shape:
+            raise ValueError("charge-response Hessian directions have wrong dimensions")
+        prepared = _prepare_implicit_all_pair_hessian(self, atom_xyz)
+        return np.asarray(
+            [
+                _implicit_all_pair_hessian_vector_product_prepared(
+                    self, atom_xyz, direction, prepared
+                )
+                for direction in vectors
+            ]
         )
 
 
@@ -1230,6 +1254,7 @@ def _solve_implicit_site_system(
     site_xyz: np.ndarray,
     right_hand_side: np.ndarray,
     pair_array: np.ndarray | None = None,
+    direct_factor: tuple[np.ndarray, np.ndarray] | None = None,
 ) -> tuple[np.ndarray, int, float]:
     iterations = 0
 
@@ -1245,21 +1270,26 @@ def _solve_implicit_site_system(
         nonlocal iterations
         iterations += 1
 
-    solution, status = gmres(
-        LinearOperator(
-            (len(site_xyz), len(site_xyz)),
-            matvec=product,
-            dtype=float,
-        ),
-        np.asarray(right_hand_side, dtype=float),
-        rtol=float(runtime.tolerance),
-        atol=float(runtime.tolerance),
-        maxiter=int(runtime.maximum_iterations),
-        callback=count_iteration,
-        callback_type="legacy",
-    )
-    if status != 0:
-        raise RuntimeError("implicit all-pair site response did not converge")
+    if direct_factor is not None:
+        solution = lu_solve(direct_factor, np.asarray(right_hand_side, dtype=float))
+        status = 0
+        iterations = 1
+    else:
+        solution, status = gmres(
+            LinearOperator(
+                (len(site_xyz), len(site_xyz)),
+                matvec=product,
+                dtype=float,
+            ),
+            np.asarray(right_hand_side, dtype=float),
+            rtol=float(runtime.tolerance),
+            atol=float(runtime.tolerance),
+            maxiter=int(runtime.maximum_iterations),
+            callback=count_iteration,
+            callback_type="legacy",
+        )
+        if status != 0:
+            raise RuntimeError("implicit all-pair site response did not converge")
     residual = float(np.linalg.norm(product(solution) - right_hand_side))
     target = float(runtime.tolerance) * max(
         1.0, float(np.linalg.norm(right_hand_side))
@@ -1267,6 +1297,33 @@ def _solve_implicit_site_system(
     if residual > 10.0 * target:
         raise RuntimeError("implicit all-pair response failed its residual gate")
     return np.asarray(solution), iterations, residual
+
+
+def _implicit_direct_site_factor(
+    runtime: PersistentAllPairSplitChargeResponse,
+    operator: GaussianChargeResponseOperator,
+    site_xyz: np.ndarray,
+    pair_array: np.ndarray | None,
+) -> tuple[np.ndarray, np.ndarray] | None:
+    """Factor the fixed implicit response matrix once for dense backends."""
+
+    if operator.dense_matrix is None or operator.reaction_field is not None:
+        return None
+    count = len(site_xyz)
+    laplacian = np.zeros((count, count), dtype=float)
+    for left, right in _implicit_pair_chunks(
+        count, int(runtime.pair_chunk_size), pair_array
+    ):
+        _delta, _distances, hardness, switches, _first, _second = (
+            _implicit_pair_fields(runtime, site_xyz, left, right)
+        )
+        values = switches**2 / hardness
+        np.add.at(laplacian, (left, left), values)
+        np.add.at(laplacian, (right, right), values)
+        np.add.at(laplacian, (left, right), -values)
+        np.add.at(laplacian, (right, left), -values)
+    matrix = np.eye(count) + laplacian @ operator.dense_matrix
+    return lu_factor(matrix, check_finite=False)
 
 
 def _solve_implicit_all_pair_response(
@@ -1383,8 +1440,25 @@ def _implicit_all_pair_hessian_vector_product(
         or np.any(~np.isfinite(direction))
     ):
         raise ValueError("charge-response Hessian-vector dimensions are inconsistent")
+    prepared = _prepare_implicit_all_pair_hessian(runtime, atom_xyz)
+    return _implicit_all_pair_hessian_vector_product_prepared(
+        runtime, atom_xyz, direction, prepared
+    )
+
+
+def _prepare_implicit_all_pair_hessian(
+    runtime: PersistentAllPairSplitChargeResponse,
+    atom_xyz: np.ndarray,
+) -> tuple[
+    np.ndarray,
+    csr_matrix,
+    GaussianChargeResponseOperator,
+    np.ndarray | None,
+    np.ndarray,
+    np.ndarray,
+    tuple[np.ndarray, np.ndarray] | None,
+]:
     site_xyz, weights = _site_geometry(atom_xyz, runtime.sites)
-    site_direction = np.asarray(weights @ direction)
     operator = GaussianChargeResponseOperator.compile(
         site_xyz,
         runtime.sites,
@@ -1402,10 +1476,53 @@ def _implicit_all_pair_hessian_vector_product(
     base = runtime._reference + _implicit_base_shift(
         runtime, site_xyz, pair_array=pair_array
     )
+    direct_factor = _implicit_direct_site_factor(
+        runtime, operator, site_xyz, pair_array
+    )
     charges, _iterations, _residual = _solve_implicit_site_system(
-        runtime, operator, site_xyz, base, pair_array
+        runtime,
+        operator,
+        site_xyz,
+        base,
+        pair_array,
+        direct_factor=direct_factor,
     )
     potential = operator.matrix_vector(charges)
+    return (
+        site_xyz,
+        weights,
+        operator,
+        pair_array,
+        charges,
+        potential,
+        direct_factor,
+    )
+
+
+def _implicit_all_pair_hessian_vector_product_prepared(
+    runtime: PersistentAllPairSplitChargeResponse,
+    atom_xyz: np.ndarray,
+    direction: np.ndarray,
+    prepared: tuple[
+        np.ndarray,
+        csr_matrix,
+        GaussianChargeResponseOperator,
+        np.ndarray | None,
+        np.ndarray,
+        np.ndarray,
+        tuple[np.ndarray, np.ndarray] | None,
+    ],
+) -> np.ndarray:
+    (
+        site_xyz,
+        weights,
+        operator,
+        pair_array,
+        charges,
+        potential,
+        direct_factor,
+    ) = prepared
+    site_direction = np.asarray(weights @ direction)
     geometry_potential_dot = operator.directional_matrix_vector(
         charges, site_direction
     )
@@ -1435,7 +1552,12 @@ def _implicit_all_pair_hessian_vector_product(
     )
     charge_dot, _dot_iterations, _dot_residual = (
         _solve_implicit_site_system(
-            runtime, operator, site_xyz, rhs_dot, pair_array
+            runtime,
+            operator,
+            site_xyz,
+            rhs_dot,
+            pair_array,
+            direct_factor=direct_factor,
         )
     )
     potential_dot = geometry_potential_dot + operator.matrix_vector(charge_dot)

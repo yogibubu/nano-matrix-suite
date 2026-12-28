@@ -43,7 +43,7 @@ The same operation can be run directly on a qualified host with:
 ```bash
 python tools/qualification/baker_ts_qualification.py run-shard \
   --run-root /qualified/scratch/baker-ts-mac-studio \
-  --cases all --host mac-studio.example.invalid --workers 3 \
+  --cases all --host mac-studio --workers 3 \
   --output mac-studio-shard.json
 ```
 
@@ -105,7 +105,7 @@ New exact-frequency results are generated on MAC-STUDIO with:
 ```bash
 python tools/qualification/baker_ts_frequency_qualification.py run-shard \
   --run-root /qualified/scratch/baker-ts-frequency-mac-studio \
-  --cases all --host mac-studio.example.invalid --executable /qualified/bin/gdv \
+  --cases all --host mac-studio --executable /qualified/bin/gdv \
   --workers 3 --backend-threads 4 --memory-gb 8 \
   --output mac-studio-frequency-shard.json
 ```

@@ -597,7 +597,7 @@ def _scaled_svd_solve(
     parameter_count = design.shape[1]
     if parameter_count == 0:
         return (
-            np.zeros(0),
+            np.zeros((0,) + target.shape[1:]),
             np.zeros((0, 0)),
             np.zeros(0),
             0,
@@ -614,13 +614,13 @@ def _scaled_svd_solve(
     )
     cutoff = rcond * (singular[0] if len(singular) else 1.0)
     rank = int(np.count_nonzero(singular > cutoff))
-    scaled_solution = np.zeros(parameter_count, dtype=float)
+    scaled_solution = np.zeros((parameter_count,) + target.shape[1:], dtype=float)
     if rank:
         scaled_solution = vt_matrix[:rank].T @ (
-            (u_matrix[:, :rank].T @ target) / singular[:rank]
+            (u_matrix[:, :rank].T @ target) / singular[:rank].reshape((-1,) + (1,)*(target.ndim-1))
         )
     inverse_scale = 1.0 / scales
-    solution = scaled_solution * inverse_scale
+    solution = scaled_solution * inverse_scale.reshape((-1,) + (1,)*(target.ndim-1))
     covariance_scaled = np.zeros((parameter_count, parameter_count), dtype=float)
     if rank:
         covariance_scaled = (vt_matrix[:rank].T / singular[:rank] ** 2) @ vt_matrix[:rank]
@@ -698,3 +698,15 @@ LinearFitProblem = ArchitectLinearFitProblem
 LinearFitDiagnostics = ArchitectLinearFitDiagnostics
 LinearFitResult = ArchitectLinearFitResult
 fit_linear_surface = fit_architect_linear_surface
+
+
+def fit_architect_linear_response_columns(design, targets, *, rcond=1e-10):
+    """Fit several response columns using one resident scaled SVD.
+
+    An unconstrained matrix-target companion to the existing scalar fit;
+    physical constraints must already be represented by the supplied columns.
+    """
+    a=np.asarray(design,float);b=np.asarray(targets,float)
+    if a.ndim!=2 or b.ndim!=2 or a.shape[0]!=b.shape[0] or not a.shape[0] or not np.isfinite(a).all() or not np.isfinite(b).all() or not np.isfinite(rcond) or not 0<rcond<1:
+        raise ValueError('Finite aligned response matrices and rank tolerance required')
+    return _scaled_svd_solve(a,b,float(rcond))[0]

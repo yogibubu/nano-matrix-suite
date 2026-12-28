@@ -1,0 +1,45 @@
+{
+  "schema": "matrix.keymaker.protocol_manifest.v1",
+  "protocol_id": "sati-portable-thermal-quadrature.v1",
+  "manifest_version": "1.0.0",
+  "status": "approved",
+  "owner_operation": "trinity",
+  "entrypoint": "KEYMAKER",
+  "title": "Source-exact portable thermal quadrature",
+  "summary": "Serialize the existing numerical Hamiltonian factors and complete optical source, retaining original recurrence identities for cross-platform channel execution. No Gibbs solve or optical-source reconstruction on import.",
+  "calculation_protocol": "spectroscopy.variational.v1",
+  "aliases": [],
+  "dependencies": [
+    "sati-thermal-channel-tasks.v1"
+  ],
+  "routes": [],
+  "inputs": [
+    {
+      "name": "configuration",
+      "schema": "matrix.sati.portable_thermal_task.v1",
+      "required": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "result",
+      "schema": "matrix.sati.portable_thermal_task_result.v1",
+      "required": true
+    }
+  ],
+  "gates": [
+    "Require an unchanged original request, a budget in its approved plan and a qualified original Gibbs checkpoint",
+    "Export all numerical Hamiltonian factors and optical source columns exactly, including mixed physical and auxiliary DVR terms",
+    "Verify all available original recurrence identities and numerical artifacts before export",
+    "Bind the portable manifest, numeric archive, full source and recurrence to their original content fingerprints",
+    "Reuse completed or partial spectral checkpoints without recomputing eigendecompositions, the Gibbs packet or optical sources",
+    "Keep every numerical control, basis and partition gate unchanged; a partial channel task never qualifies a molecular spectrum"
+  ],
+  "implementation": {
+    "owner_api": "matrix_trinity.portable_thermal_quadrature",
+    "action": "run_portable_thermal_quadrature"
+  },
+  "coordinate_policy": "SMITH ESALC-I and LINK retain the approved finite DVR path. All AH/VH fields, signed couplings and optical operators must be transported to one identified nuclear/electronic reference before spectral assembly.",
+  "backend_policy": "SATI consumes completed qualified Gaussian fields and analytic DVR operators on the authorized compute host. New electronic data follow separate approved acquisition protocols.",
+  "change_policy": "new_version_and_explicit_approval"
+}

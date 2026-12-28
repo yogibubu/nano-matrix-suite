@@ -48,7 +48,7 @@ optimization timings. Reproduce with:
 ```sh
 PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
 PYTHONPATH=$(printf '%s:' packages/*/src) \
-/example/local-workspace/.venvs/matrix/bin/python \
+/Users/vincenzobarone/.venvs/matrix/bin/python \
 benchmarks/smith/benchmark_contact_and_native_plans.py
 ```
 

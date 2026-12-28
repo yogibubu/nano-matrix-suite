@@ -1,0 +1,56 @@
+{
+  "host": "oracle.sns.it",
+  "criteria": {
+    "scope": "Broadened emission at 298.15 K and Gaussian sigma=100 cm^-1; frozen analytic models, no electronic acquisition",
+    "profile_comparison": "Unit-area dipole-strength profiles on 14000-52000 cm^-1, identical energy origin and broadening",
+    "maximum_profile_L1": 0.01,
+    "maximum_peak_normalized_profile_difference": 0.01,
+    "maximum_centroid_difference_cm": 5.0,
+    "maximum_discarded_initial_population": 1e-08,
+    "maximum_torsional_sum_rule_error": 1e-08,
+    "checks": [
+      "61 versus 71 sine functions per rotor",
+      "plus/minus 500 cm^-1 completion above 1500 cm^-1",
+      "1 versus 0.5 cm^-1 energy bins"
+    ],
+    "experimental_shift": "Retain the existing absorption-derived translation; no emission fit",
+    "global_S1_energy_gradient_gates": "Unchanged; failed, not replaced by these observable criteria"
+  },
+  "reference": "basis71, wall75, one-cm bins",
+  "global_potential_qualification": "failed and retained",
+  "new_electronic_jobs": 0,
+  "cases": {
+    "basis61": {
+      "profile_L1": 8.860341609989572e-06,
+      "peak_normalized_profile_difference": 1.0732499589123639e-05,
+      "centroid_change_cm": 0.027906846768019022,
+      "passed": true
+    },
+    "tail_minus": {
+      "profile_L1": 0.0001571287097145551,
+      "peak_normalized_profile_difference": 0.00015492180119452983,
+      "centroid_change_cm": 0.5190889583755052,
+      "passed": true
+    },
+    "tail_plus": {
+      "profile_L1": 5.378751447499411e-05,
+      "peak_normalized_profile_difference": 5.2654254982207726e-05,
+      "centroid_change_cm": -0.17826542749389773,
+      "passed": true
+    },
+    "wall85_basis81": {
+      "profile_L1": 5.752193065995228e-07,
+      "peak_normalized_profile_difference": 9.714430329317178e-07,
+      "centroid_change_cm": -0.0017497821936558466,
+      "passed": true
+    },
+    "bin_half": {
+      "profile_L1": 2.899417905456286e-07,
+      "peak_normalized_profile_difference": 6.56099648453794e-07,
+      "centroid_change_cm": -0.0006062607353669591,
+      "passed": true
+    }
+  },
+  "thermal_and_FC_trace_passed": true,
+  "emission_domain_qualified": true
+}

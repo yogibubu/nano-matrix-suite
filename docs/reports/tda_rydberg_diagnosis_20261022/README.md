@@ -25,4 +25,4 @@ Full re-diagonalizations on pyridine, pyrrole and imidazole are archived separat
 
 The original energy decomposition (orbital gap + 2J - aK) reconstructs the stored eigenvalues to 1.14e-12 eV. This is a numerical implementation check, not a physical accuracy bound.
 
-Raw one-electron model-potential matrices and eigenvectors are retained on Oracle in `/example/compute-workspace/MATRIX-runs/tda-pyridine-pyrrole-20261022-v1/docs/reports/tda_rydberg_diagnosis_20261022/`. Reproduce with `diagnose_tda_rydberg_extent.py --system SYSTEM` and optionally `--solve`, then `summarize_tda_rydberg_extent.py`.
+Raw one-electron model-potential matrices and eigenvectors are retained on Oracle in `/home/enzo/MATRIX-runs/tda-pyridine-pyrrole-20261022-v1/docs/reports/tda_rydberg_diagnosis_20261022/`. Reproduce with `diagnose_tda_rydberg_extent.py --system SYSTEM` and optionally `--solve`, then `summarize_tda_rydberg_extent.py`.

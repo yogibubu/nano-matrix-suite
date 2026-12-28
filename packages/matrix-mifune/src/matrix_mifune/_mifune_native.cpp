@@ -155,6 +155,112 @@ inline void rotation_matrix(const double* quaternion, double* rotation) {
     rotation[8] = 1.0 - 2.0 * (x * x + y * y);
 }
 
+
+// This is the scalar Python midpoint map, batched over independent bodies.
+// Tolerance and iteration limit are intentionally identical to rigid.py.
+inline void normalize_quaternion(double* q) {
+    double n = std::sqrt(q[0]*q[0]+q[1]*q[1]+q[2]*q[2]+q[3]*q[3]);
+    if (q[0] < 0.0) n = -n;
+    for (int j=0; j<4; ++j) q[j] /= n;
+}
+
+bool advance_orientation(const double* q, const double* momentum,
+                         const double* inertia, double dt, double* output) {
+    double initial[4], updated[4], inverse[3];
+    std::copy(q,q+4,initial); normalize_quaternion(initial);
+    std::copy(initial,initial+4,updated);
+    const double threshold = std::max(1.0, std::max({std::abs(inertia[0]),
+        std::abs(inertia[1]),std::abs(inertia[2])}))*1.e-12;
+    for (int j=0;j<3;++j) inverse[j]=inertia[j]>threshold ? 1.0/inertia[j] : 0.0;
+    for (int iter=0;iter<20;++iter) {
+        double midpoint[4], r[9], dot=0.0, body[3]={}, omega[3]={};
+        for (int j=0;j<4;++j) dot+=initial[j]*updated[j];
+        for (int j=0;j<4;++j) midpoint[j]=initial[j]+(dot>=0 ? updated[j] : -updated[j]);
+        normalize_quaternion(midpoint); rotation_matrix(midpoint,r);
+        for (int j=0;j<3;++j) {
+            for (int k=0;k<3;++k) body[j]+=r[3*k+j]*momentum[k];
+            body[j]*=inverse[j];
+        }
+        for (int j=0;j<3;++j) {
+            for (int k=0;k<3;++k) omega[j]+=r[3*j+k]*body[k];
+            omega[j]*=dt;
+        }
+        const double angle=std::sqrt(omega[0]*omega[0]+omega[1]*omega[1]+omega[2]*omega[2]);
+        double dq[4];
+        if (angle<1.e-14) {
+            dq[0]=1.0-angle*angle/8.0;
+            for (int j=0;j<3;++j) dq[j+1]=(0.5-angle*angle/48.0)*omega[j];
+            normalize_quaternion(dq);
+        } else {
+            dq[0]=std::cos(angle/2.0);
+            for (int j=0;j<3;++j) dq[j+1]=std::sin(angle/2.0)*omega[j]/angle;
+        }
+        double candidate[4] = {
+            dq[0]*initial[0]-dq[1]*initial[1]-dq[2]*initial[2]-dq[3]*initial[3],
+            dq[0]*initial[1]+dq[1]*initial[0]+dq[2]*initial[3]-dq[3]*initial[2],
+            dq[0]*initial[2]-dq[1]*initial[3]+dq[2]*initial[0]+dq[3]*initial[1],
+            dq[0]*initial[3]+dq[1]*initial[2]-dq[2]*initial[1]+dq[3]*initial[0]};
+        normalize_quaternion(candidate);
+        double error=0.0;
+        for (int j=0;j<4;++j) {double d=candidate[j]-updated[j];error+=d*d;}
+        if (std::sqrt(error)<=1.e-13) {
+            std::copy(candidate,candidate+4,output);return true;
+        }
+        std::copy(candidate,candidate+4,updated);
+    }
+    return false;
+}
+
+PyObject* rigid_advance_orientations(PyObject*, PyObject* args) {
+    PyObject *qo,*mo,*io,*mobileo; double dt;
+    if (!PyArg_ParseTuple(args,"OOOOd",&qo,&mo,&io,&mobileo,&dt)) return nullptr;
+    auto* q=reinterpret_cast<PyArrayObject*>(PyArray_FROM_OTF(qo,NPY_DOUBLE,NPY_ARRAY_IN_ARRAY));
+    auto* m=reinterpret_cast<PyArrayObject*>(PyArray_FROM_OTF(mo,NPY_DOUBLE,NPY_ARRAY_IN_ARRAY));
+    auto* inertia=reinterpret_cast<PyArrayObject*>(PyArray_FROM_OTF(io,NPY_DOUBLE,NPY_ARRAY_IN_ARRAY));
+    auto* mobile=reinterpret_cast<PyArrayObject*>(PyArray_FROM_OTF(mobileo,NPY_BOOL,NPY_ARRAY_IN_ARRAY));
+    auto release=[&](){Py_XDECREF(q);Py_XDECREF(m);Py_XDECREF(inertia);Py_XDECREF(mobile);};
+    if (!q||!m||!inertia||!mobile) {release();return nullptr;}
+    if (PyArray_NDIM(q)!=2||PyArray_DIM(q,1)!=4||PyArray_NDIM(m)!=2||PyArray_DIM(m,1)!=3
+        ||PyArray_NDIM(inertia)!=2||PyArray_DIM(inertia,1)!=3||PyArray_NDIM(mobile)!=1
+        ||PyArray_DIM(m,0)!=PyArray_DIM(q,0)||PyArray_DIM(inertia,0)!=PyArray_DIM(q,0)
+        ||PyArray_DIM(mobile,0)!=PyArray_DIM(q,0)||!std::isfinite(dt)) {
+        PyErr_SetString(PyExc_ValueError,"invalid batched rigid orientation arrays or duration");
+        release();return nullptr;
+    }
+    const npy_intp n=PyArray_DIM(q,0);
+    const double* qp=static_cast<double*>(PyArray_DATA(q));
+    const double* mp=static_cast<double*>(PyArray_DATA(m));
+    const double* ip=static_cast<double*>(PyArray_DATA(inertia));
+    const npy_bool* enabled=static_cast<npy_bool*>(PyArray_DATA(mobile));
+    for (npy_intp b=0;b<n;++b) {
+        double norm=0.0;
+        for(int j=0;j<4;++j) {
+            if(!std::isfinite(qp[4*b+j])) {PyErr_SetString(PyExc_ValueError,"nonfinite quaternion");release();return nullptr;}
+            norm+=qp[4*b+j]*qp[4*b+j];
+        }
+        if(!(norm>std::numeric_limits<double>::min())||!std::isfinite(norm)) {
+            PyErr_SetString(PyExc_ValueError,"invalid quaternion norm");release();return nullptr;
+        }
+        for(int j=0;j<3;++j) if(!std::isfinite(mp[3*b+j])||!std::isfinite(ip[3*b+j])||ip[3*b+j]<0) {
+            PyErr_SetString(PyExc_ValueError,"invalid rigid momentum or inertia");release();return nullptr;
+        }
+    }
+    auto* result=reinterpret_cast<PyArrayObject*>(PyArray_NewCopy(q,NPY_CORDER));
+    if(!result) {release();return nullptr;}
+    double* out=static_cast<double*>(PyArray_DATA(result));int failed=0;
+    Py_BEGIN_ALLOW_THREADS
+#ifdef _OPENMP
+#pragma omp parallel for schedule(static) reduction(|:failed) if(n>=128)
+#endif
+    for(npy_intp b=0;b<n;++b) if(enabled[b]) {
+        if(!advance_orientation(qp+4*b,mp+3*b,ip+3*b,dt,out+4*b)) failed=1;
+    }
+    Py_END_ALLOW_THREADS
+    release();
+    if(failed) {Py_DECREF(result);PyErr_SetString(PyExc_RuntimeError,"implicit quaternion midpoint failed to converge");return nullptr;}
+    return reinterpret_cast<PyObject*>(result);
+}
+
 PyObject* rigid_atomic_coordinates(PyObject*, PyObject* args) {
     PyObject *centers_object, *quaternions_object, *body_object, *offsets_object;
     if (!PyArg_ParseTuple(
@@ -382,6 +488,8 @@ PyObject* build_info(PyObject*, PyObject*) {
 }
 
 PyMethodDef methods[] = {
+    {"rigid_advance_orientations", rigid_advance_orientations, METH_VARARGS,
+     "Parallel original implicit-midpoint rigid rotations."},
     {"rigid_atomic_coordinates", rigid_atomic_coordinates, METH_VARARGS,
      "Reconstruct atomic coordinates from rigid-body coordinates."},
     {"rigid_forces_and_torques", rigid_forces_and_torques, METH_VARARGS,

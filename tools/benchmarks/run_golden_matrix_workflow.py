@@ -53,7 +53,7 @@ def _sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
-def run_workflow(output: Path) -> dict[str, object]:
+def run_workflow(output: Path, *, seed_reference: Path | None = None) -> dict[str, object]:
     output.mkdir(parents=True, exist_ok=True)
     native_identity = compiled_chem_kernel_identity()
     if native_identity.get("implementation") == "unavailable":
@@ -116,13 +116,20 @@ def run_workflow(output: Path) -> dict[str, object]:
     )
 
     charges = np.asarray((-0.834, 0.417, 0.417))
-    field = build_zaff_seed_force_field(
-        geometry.atoms,
-        geometry.coordinates_angstrom,
-        charges,
-        charge_source="TIP3P-FB golden workflow",
-        bond_order_source="ORACLE golden topology",
-    )
+    if seed_reference is None:
+        field = build_zaff_seed_force_field(
+            geometry.atoms,
+            geometry.coordinates_angstrom,
+            charges,
+            charge_source="TIP3P-FB golden workflow",
+            bond_order_source="ORACLE golden topology",
+        )
+    else:
+        from matrix_architect.model import ZaffForceField
+        field = ZaffForceField.from_dict(json.loads(seed_reference.read_text()))
+        if (tuple(field.atoms) != tuple(geometry.atoms) or not np.array_equal(
+                field.reference_coordinates_angstrom, geometry.coordinates_angstrom)):
+            raise ValueError("golden replay requires the exact archived field geometry")
     zaff_path = output / "03-zaff-seed.json"
     zaff_path.write_text(
         json.dumps(field.to_dict(), indent=2, sort_keys=True) + "\n",
@@ -275,8 +282,9 @@ def run_workflow(output: Path) -> dict[str, object]:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--seed-reference", type=Path, help="Explicit archived field for fixed-model replay")
     args = parser.parse_args()
-    manifest = run_workflow(args.output.resolve())
+    manifest = run_workflow(args.output.resolve(), seed_reference=args.seed_reference)
     print(json.dumps(manifest, indent=2, sort_keys=True))
     return 0 if manifest["passed"] else 1
 

@@ -20,7 +20,7 @@ def test_remote_qm_smoke_tool_is_dry_run_by_default(tmp_path):
         remote_machines=(
             RemoteMachine(
                 "MAC-STUDIO",
-                "mac-studio.example.invalid",
+                "mac-studio-homenet",
                 engines=("gdv",),
             ),
         ),
@@ -41,4 +41,4 @@ def test_remote_qm_smoke_tool_is_dry_run_by_default(tmp_path):
     )
     assert "DRY-RUN" in result.stdout
     assert "MAC-STUDIO" in result.stdout
-    assert "mac-studio.example.invalid" in result.stdout
+    assert "mac-studio-homenet" in result.stdout

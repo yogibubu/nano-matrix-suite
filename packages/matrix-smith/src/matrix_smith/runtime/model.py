@@ -1048,6 +1048,7 @@ def _validate_primitive(primitive: Primitive, natoms: int, index: int) -> None:
     expected = {
         "bond": 2,
         "inverse_bond": 2,
+        "inverse_sixth_bond": 2,
         "angle": 3,
         "dihedral": 4,
         "out_of_plane": 4,

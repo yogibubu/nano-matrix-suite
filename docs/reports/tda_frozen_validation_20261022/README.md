@@ -93,6 +93,6 @@ All final spectra retain every supplied virtual. Reduced 50/100 eV windows are d
 
 ## Reproduction
 
-Run `tools/qualification/qualify_tda_frozen_validation.py --system SYSTEM` on Oracle. Raw reference, eigenvector NPZ files, SCF checkpoints and std2 logs remain in `/example/compute-workspace/MATRIX-runs/tda-frozen-validation-20261022-v1`. Run the same script with `--refresh-assignments` to apply the documented Cs projector classifier to archived vectors. Summarize on Oracle with `summarize_tda_frozen_validation.py --basis-overlap`, then copy JSON/CSV here. No production derivatives are changed.
+Run `tools/qualification/qualify_tda_frozen_validation.py --system SYSTEM` on Oracle. Raw reference, eigenvector NPZ files, SCF checkpoints and std2 logs remain in `/home/enzo/MATRIX-runs/tda-frozen-validation-20261022-v1`. Run the same script with `--refresh-assignments` to apply the documented Cs projector classifier to archived vectors. Summarize on Oracle with `summarize_tda_frozen_validation.py --basis-overlap`, then copy JSON/CSV here. No production derivatives are changed.
 
 QUEST source: https://github.com/pfloos/QUESTDB/tree/460482bcc6231dab41fe32188dc43959a7c2bdaa ; redistributed reference inputs under CC BY-SA 4.0 (license included).

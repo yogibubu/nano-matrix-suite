@@ -72,6 +72,23 @@ class SeparableFunction:
             result += value
         return result
 
+    def derivative(self, coordinate):
+        """Exact native-coordinate derivative in the existing finite SOP algebra."""
+        result = self.constant(0)
+        for key, coefficient in self.terms.items():
+            for position, (axis, kind, power) in enumerate(key):
+                if axis != coordinate:
+                    continue
+                factor = self.constant(coefficient*power)
+                for j, (i, f, p) in enumerate(key):
+                    factor *= self.factor(i, f, p-1 if j == position else p)
+                if kind == "sin":
+                    factor *= self.factor(axis, "cos")
+                elif kind == "cos":
+                    factor *= -self.factor(axis, "sin")
+                result += factor
+        return result
+
 
 class BondFixedKinetic:
     """Generic spanning-tree polyspherical geometry and exact kinetic SOP.
@@ -158,6 +175,40 @@ class BondFixedKinetic:
                     result[a, b] = value
         return result
 
+    def logarithmic_metric_sop(self):
+        """Same metric in u=(log r, log tan(theta/2), phi), including rotations."""
+        inverse = [SeparableFunction.factor(i,"r",-1) for i in range(self.bonds)]
+        inverse += [SeparableFunction.factor(i,"sin",-1)
+                    for i in range(self.bonds,2*self.bonds-1)]
+        inverse += [SeparableFunction.constant(1)]*(self.dimension+3-len(inverse))
+        return {(i,j): value*inverse[i]*inverse[j]
+                for (i,j),value in self.metric_sop().items()}
+
+    def logarithmic_flat_scalar_sop(self):
+        """Expand the existing density connection once, in flat log-coordinate measure.
+
+        This is U=div(G ell)/4 + ell.G.ell/8, equivalent to the original
+        covariant-derivative weak form. It is not an extra physical potential.
+        A subsequent constant linear coordinate map leaves this scalar unchanged.
+        """
+        one, zero = SeparableFunction.constant(1), SeparableFunction.constant(0)
+        chain = [SeparableFunction.factor(i,"r") for i in range(self.bonds)]
+        chain += [SeparableFunction.factor(i,"sin")
+                  for i in range(self.bonds,2*self.bonds-1)]
+        chain += [one]*(self.dimension-len(chain))
+        ell = [3*one for _ in range(self.bonds)]
+        ell += [2*SeparableFunction.factor(i,"cos")
+                for i in range(self.bonds,2*self.bonds-1)]
+        ell += [zero]*(self.dimension-len(ell))
+        result = zero
+        for (i,j),g in self.logarithmic_metric_sop().items():
+            if j >= self.dimension:
+                continue
+            for a,b in ((i,j),) if i == j else ((i,j),(j,i)):
+                result += .25*chain[a]*(g*ell[b]).derivative(a)
+                result += .125*ell[a]*g*ell[b]
+        return result
+
     def gradient(self, points):
         q = self._points(points)
         result = np.zeros(q.shape[:-1]+(self.dimension+3, 3*len(self.masses)))
@@ -227,6 +278,49 @@ class ModalProduct:
 
     coefficient: complex
     factors: tuple
+
+
+class LogNormalKinetic:
+    """Same native operator in q=A(u-u0), with the density connection explicit.
+
+    The normal basis is independent of the bond-fixed rotational frame.
+    Return G(q) and U(q) for .5*p G p + U, with zero density gradient.
+    U replaces the connection already present in the weak derivatives;
+    it must never be added while retaining those original derivatives.
+    """
+
+    def __init__(self, model, log_reference, normal_from_log, *, kinetic_conversion=1.):
+        self.model=model
+        self.reference=np.asarray(log_reference,float).copy()
+        self.normal_map=np.asarray(normal_from_log,float).copy()
+        d=model.dimension
+        if (self.reference.shape!=(d,) or self.normal_map.shape!=(d,d)
+                or not np.all(np.isfinite(self.reference))
+                or not np.all(np.isfinite(self.normal_map))
+                or not np.isfinite(kinetic_conversion) or kinetic_conversion<=0):
+            raise ValueError('finite nonsingular log-normal map and positive conversion required')
+        self.inverse_map=np.linalg.inv(self.normal_map)
+        self.conversion=float(kinetic_conversion)
+        self.scalar=model.logarithmic_flat_scalar_sop()
+        self.transform=np.eye(d+3)
+        self.transform[:d,:d]=self.normal_map
+
+    def values(self, points):
+        q=np.atleast_2d(np.asarray(points,float))
+        d,b=self.model.dimension,self.model.bonds
+        if q.ndim!=2 or q.shape[1]!=d or not np.all(np.isfinite(q)):
+            raise ValueError('finite normal-coordinate points required')
+        u=self.reference+q@self.inverse_map.T
+        native=np.concatenate((np.exp(u[:,:b]),2*np.arctan(np.exp(u[:,b:2*b-1])),
+                               u[:,2*b-1:]),axis=1)
+        h=np.concatenate((native[:,:b],np.sin(native[:,b:2*b-1]),
+                          np.ones((len(q),b+1))),axis=1)
+        gradient=self.model.gradient(native)
+        mass=np.repeat(self.model.masses,3)
+        g=np.einsum('pia,pja->pij',gradient/mass,gradient,optimize=True)
+        g*=self.conversion/h[:,:,None]/h[:,None,:]
+        metric=np.einsum('ai,pij,bj->pab',self.transform,g,self.transform,optimize=True)
+        return metric,self.conversion*self.scalar.evaluate(native),native
 
 
 def project_kinetic_sop(model, axes, *, kinetic_conversion=1.):

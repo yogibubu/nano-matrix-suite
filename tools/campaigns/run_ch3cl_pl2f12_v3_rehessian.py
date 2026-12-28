@@ -10,7 +10,7 @@ else:
 
 
 job.CAMPAIGN_ROOT = Path(
-    "/example/compute-workspace/Documents/MATRIX-projects/ch3cl-pl2f12-v3-rehessian-20260911"
+    "/home/enzo/Documents/MATRIX-projects/ch3cl-pl2f12-v3-rehessian-20260911"
 )
 job.PROJECT_NAME = "ch3cl-04-pl2-lite-f12-v3-rehessian"
 job.LAST_GEOMETRY = (

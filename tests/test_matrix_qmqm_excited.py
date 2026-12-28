@@ -99,7 +99,9 @@ def test_native_apoc_selects_reordered_root_and_trials_do_not_advance(tmp_path, 
         lambda c,x: (c.evaluate(x), {'test_double': True}))
     # Two configurations yield orthogonal AO transition densities.
     excited = SimpleNamespace(converged=True, occupied_orbitals=np.array([0,1]),
-        virtual_orbitals=np.array([1,0]), amplitudes=np.eye(2), excitation_energies_hartree=np.array([.1,.2]))
+        virtual_orbitals=np.array([1,0]), amplitudes=np.eye(2), excitation_energies_hartree=np.array([.1,.2]),
+        selection=SimpleNamespace(shift_model='synthetic-state-following'),
+        reference_model_id='synthetic-state-following', absolute_grimme_reference_compatible=False)
     monkeypatch.setattr(stda, 'grimme_xtb_stda', lambda *a, **k: excited)
     monkeypatch.setattr(stda, 'freeze_closed_shell_stda_selection', lambda s,e,**k: e)
     component = CappedQMComponent(QMScanBackend(name='matrix_gfn2', electronic_state=1),

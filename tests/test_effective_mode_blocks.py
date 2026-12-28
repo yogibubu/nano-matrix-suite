@@ -98,7 +98,8 @@ def test_exact_fermi_block_retains_coherent_local_columns():
     np.testing.assert_allclose(abs(actual),abs(np.asarray(expected)),atol=1e-12)
 
 
-def test_weak_fundamental_contacts_inside_a_fermi_polyad_are_closed():
+@pytest.mark.parametrize('policy', ['gdv', 'gdv_legacy'])
+def test_fundamental_contacts_use_the_requested_screening_in_both_solvers(policy):
     from itertools import permutations
     from matrix_trinity.mode_blocks import _modal_field
     f3=np.zeros((3,)*3)
@@ -106,9 +107,9 @@ def test_weak_fundamental_contacts_inside_a_fermi_polyad_are_closed():
         for indices in set(permutations((0,0,mode))):f3[indices]=value
     field=_modal_field(np.array([1000.,2000.,2010.]),
         (f3,np.zeros((3,)*4),np.zeros((3,)*3),np.zeros((3,)*4)),'complete')
-    full=solve_sonic_gvpt2(field,max_quanta=2,resonance_policy='gdv')
+    full=solve_sonic_gvpt2(field,max_quanta=2,resonance_policy=policy)
     model=solve_vacuum_dressed_mode_blocks(field,VibrationalModePartition(3,((0,1,2),)),
-        coordinate_id='closure',candidate_states_per_block=(full.states,),solver_options={'resonance_policy':'gdv'})
+        coordinate_id='closure',candidate_states_per_block=(full.states,),solver_options={'resonance_policy':policy})
     assert any(len(b['indices'])==3 for b in full.blocks)
     np.testing.assert_allclose(model.results[0].energies_cm,full.energies_cm,atol=1e-10)
 

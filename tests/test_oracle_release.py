@@ -21,6 +21,7 @@ def test_oracle_release_closure_reports_a_missing_matrix_dependency():
     projects = [name for name in build_oracle_release.BASE_PROJECTS if name != "matrix-qm"]
 
     assert build_oracle_release._missing_internal_dependencies(ROOT, projects) == [
+        "matrix-apoc -> matrix-qm",
         "matrix-gfn2 -> matrix-qm",
         "matrix-oracle -> matrix-qm",
     ]

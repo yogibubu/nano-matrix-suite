@@ -33,9 +33,9 @@ LEGACY_MATRIX_XYZ_PRIMITIVES_SCHEMA = "matrix.xyz.primitives.v1"
 LEGACY_ORACLE_XYZ_PRIMITIVES_SCHEMA = "oracle.xyz.primitives.v1"
 LINEAR_ANGLE_DEGREES = 165.0
 EXPONENTIAL_BOND_ALPHA = 1.0
-# v5 records the complete SMITH radial atlas and its corrected IR3 Jacobian.
+# v6 adds IR6 to the local and complete SMITH radial atlases.
 # Cached plans produced by the pre-correction kernel must not be reused.
-COMPILED_CHEM_ABI_VERSION = "matrix-chem-native-abi.v5"
+COMPILED_CHEM_ABI_VERSION = "matrix-chem-native-abi.v6"
 
 
 def compiled_chem_kernel_identity() -> dict[str, object]:
@@ -74,6 +74,7 @@ class Primitive:
             "bond": "R",
             "inverse_bond": "IR",
             "inverse_cubic_bond": "IR3",
+            "inverse_sixth_bond": "IR6",
             "exponential_bond": "ER",
             "hbond_dist": "R",
             "pseudo_bond": "R",
@@ -207,13 +208,15 @@ def eval_primitive(primitive: Primitive, coords: np.ndarray) -> float:
         return compiled_face_value_gradient(primitive, xyz)[0]
     if primitive.kind in {"frag_rot", "frag_trans", "frag_linear_trans", "frag_axis"}:
         return float(_compiled_fragment_rotation(primitive, xyz)[0][0])
-    if primitive.kind in {"bond", "hbond_dist", "pseudo_bond", "inverse_bond", "inverse_cubic_bond", "exponential_bond"}:
+    if primitive.kind in {"bond", "hbond_dist", "pseudo_bond", "inverse_bond", "inverse_cubic_bond", "inverse_sixth_bond", "exponential_bond"}:
         i, j = primitive.atoms
         distance = float(np.linalg.norm(xyz[i] - xyz[j]))
         if primitive.kind == "inverse_bond":
             return float(1.0 / distance)
         if primitive.kind == "inverse_cubic_bond":
             return float(1.0 / distance**3)
+        if primitive.kind == "inverse_sixth_bond":
+            return float(1.0 / distance**6)
         if primitive.kind == "exponential_bond":
             return float(np.exp(-EXPONENTIAL_BOND_ALPHA * distance))
         return distance
@@ -265,6 +268,7 @@ _COMPILED_LOCAL_PRIMITIVE_CODES = {
     "linear_bend": 6,
     "inverse_bond": 7,
     "inverse_cubic_bond": 8,
+    "inverse_sixth_bond": 10,
     "exponential_bond": 9,
 }
 
@@ -290,6 +294,8 @@ def compile_local_primitive_plan(
 
     if any(p.kind in FACE_OPERATORS for p in primitive_tuple):
         codes = dict(_COMPILED_LOCAL_PRIMITIVE_CODES)
+        # Mixed face plans use the complete SMITH code namespace.
+        codes["inverse_sixth_bond"] = 26
         codes.update({kind: 18 + i for i, kind in enumerate(FACE_OPERATORS)})
         if any(p.kind not in codes for p in primitive_tuple):
             return None
@@ -540,14 +546,14 @@ def grad_primitive(primitive: Primitive, coords: np.ndarray, fd_step: float = 1.
         for column, value in compiled_face_value_gradient(primitive, xyz)[1]:
             result[column] = value
         return result.reshape(xyz.shape)
-    if primitive.kind in {"bond", "hbond_dist", "pseudo_bond", "inverse_bond", "inverse_cubic_bond", "exponential_bond"}:
+    if primitive.kind in {"bond", "hbond_dist", "pseudo_bond", "inverse_bond", "inverse_cubic_bond", "inverse_sixth_bond", "exponential_bond"}:
         gradient = _bond_grad(*primitive.atoms, xyz)
         distance = float(np.linalg.norm(xyz[primitive.atoms[0]] - xyz[primitive.atoms[1]]))
         if distance <= 1.0e-12:
             raise FloatingPointError("zero-length distance is singular")
-        if primitive.kind in {"inverse_bond", "inverse_cubic_bond"}:
-            power = 2 if primitive.kind == "inverse_bond" else 4
-            exponent = 1 if primitive.kind == "inverse_bond" else 3
+        if primitive.kind in {"inverse_bond", "inverse_cubic_bond", "inverse_sixth_bond"}:
+            exponent = {"inverse_bond": 1, "inverse_cubic_bond": 3, "inverse_sixth_bond": 6}[primitive.kind]
+            power = exponent + 1
             gradient *= -exponent / distance**power
         elif primitive.kind == "exponential_bond":
             gradient *= -EXPONENTIAL_BOND_ALPHA * np.exp(-EXPONENTIAL_BOND_ALPHA * distance)

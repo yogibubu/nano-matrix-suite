@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
+import warnings
 import numpy as np
 
 
@@ -132,3 +133,64 @@ def polarizability_jacobian_from_gaussian_fchk(path, **options):
     return decode_polarizability_derivatives(
         blocks["Polarizability Derivatives"], len(atoms), **options
     )
+
+
+class RamanThirdDifferenceMonitor:
+    """Screen third-derivative stencils for cancellation in existing samples.
+
+    The signal fraction is the norm of the numerator divided by the sum of
+    the norms of its weighted terms. A small fraction warns of sensitivity
+    to sample errors. Symmetry can also make a derivative vanish. This
+    diagnostic does not estimate finite-difference truncation error.
+    """
+
+    def __init__(self):
+        self.signal_fractions = {}
+        self.threshold = 1e-6
+
+    def observe(self, modes, numerator, weighted_samples):
+        scale = sum(np.linalg.norm(term.ravel()) for term in weighted_samples)
+        fraction = float(np.linalg.norm(numerator.ravel()) / scale) if scale > 0 else 1.0
+        self.signal_fractions[tuple(sorted(modes))] = fraction
+
+    def warn(self):
+        flagged = sorted(
+            (fraction, modes) for modes, fraction in self.signal_fractions.items()
+            if fraction < self.threshold
+        )
+        if flagged:
+            directions = sorted({mode for _, modes in flagged for mode in modes})
+            worst_fraction, worst_modes = flagged[0]
+            warnings.warn(
+                f"Cancellation in {len(flagged)} complex Raman third-derivative stencil(s). "
+                f"One-based mode directions: {', '.join(str(mode) for mode in directions)}. "
+                f"Smallest signal fraction {worst_fraction:.2g} for modes {worst_modes}. "
+                "Check whether these terms vanish by symmetry before testing another step.",
+                RuntimeWarning, stacklevel=2,
+            )
+
+
+def raman_third_central_slices(center, plus, minus, step):
+    """Assemble semidiagonal third derivatives from displaced Raman Jacobians.
+
+    The last Jacobian axis is the differentiated mode. The displaced arrays
+    have one additional axis for the displacement direction. Returned slices
+    end in (differentiated mode, repeated displacement direction).
+    """
+    center, plus, minus = map(np.asarray, (center, plus, minus))
+    if (center.ndim < 2 or not center.shape[-1]
+            or plus.shape != (*center.shape, center.shape[-1]) or minus.shape != plus.shape):
+        raise ValueError("Incompatible reference and displaced Raman Jacobians")
+    if not np.isfinite(step) or step <= 0:
+        raise ValueError("Raman displacement step must be positive and finite")
+
+    central_term = -2 * center
+    numerator = plus + minus + central_term[..., None]
+    monitor = RamanThirdDifferenceMonitor()
+    for repeat in range(center.shape[-1]):
+        for other in range(center.shape[-1]):
+            monitor.observe(
+                (repeat + 1, repeat + 1, other + 1), numerator[..., other, repeat],
+                (plus[..., other, repeat], minus[..., other, repeat], central_term[..., other]),
+            )
+    return numerator / step**2, monitor

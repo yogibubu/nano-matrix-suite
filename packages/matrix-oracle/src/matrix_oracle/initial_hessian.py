@@ -1,17 +1,20 @@
 """ORACLE-owned xTB initial-Hessian construction and ANC conditioning.
 
-The raw xTB pair model is not linear scaling. ANC spectral corrections are
-represented explicitly as a scalar shift plus low-rank updates; the Cartesian
-Hessian is never assembled densely. A spectral budget failure is explicit.
+The raw xTB pair model is not linear scaling. ANC conditions individual modes
+through low-rank updates to the operator. A spectral budget failure is explicit.
 """
 from dataclasses import dataclass
 import numpy as np
 from scipy.sparse.linalg import LinearOperator, eigsh
 from matrix_chem import read_enriched_xyz
 from matrix_chem.structural_corrections import BOHR_TO_ANGSTROM
-from matrix_chem.lindh_hessian import _condition_anc_eigenvalues
+from matrix_chem.lindh_hessian import _anc_rigid_mode_indices
 from matrix_chem.vibrational import is_linear_geometry
 from matrix_chem.lindh_operator import simple_lindh_operator
+
+
+SH_CURVATURE_FLOOR = 1.e-4
+SH_CURVATURE_CEILING = 5.
 
 
 @dataclass(frozen=True)
@@ -61,11 +64,14 @@ class OracleInitialHessian:
         return result
 
 
-def build_initial_hessian(path, *, coordinates_angstrom=None, spectral_budget=128, pair_error_tolerance=None):
+def build_initial_hessian(path, *, coordinates_angstrom=None, spectral_budget=None, pair_error_tolerance=None):
     geometry=read_enriched_xyz(path)
     xyz=np.asarray(geometry.coordinates_angstrom if coordinates_angstrom is None else coordinates_angstrom,dtype=float)
     raw=simple_lindh_operator(geometry.atoms,xyz, pair_error_tolerance=pair_error_tolerance)
     n=xyz.size
+    if spectral_budget is None:
+        # Local models can have many independent soft modes below the floor.
+        spectral_budget=256 if pair_error_tolerance is not None else 128
     if n<6:raise ValueError('xTB ANC SH requires at least two atoms')
     if spectral_budget<6:raise ValueError('SH spectral budget must be at least six')
     if pair_error_tolerance is not None:
@@ -110,25 +116,27 @@ def build_initial_hessian(path, *, coordinates_angstrom=None, spectral_budget=12
     low=np.r_[np.zeros(3),low[physical]]
     lv=np.column_stack((translations,lv[:,physical]))
     order=np.argsort(low);low=low[order];lv=lv[:,order]
-    conditioned,nulled,shift=_condition_anc_eigenvalues(low,lv,xyz/BOHR_TO_ANGSTROM,
-        linear=is_linear_geometry(xyz),hlow=.01)
-    # xTB shifts only eigenvalues retained by its numerical zero threshold.
-    excluded=np.flatnonzero(np.abs(conditioned)<=1.e-10)
-    vectors=[lv[:,i] for i in excluded]
-    values=[-low[i]-shift for i in excluded]
+    nulled=_anc_rigid_mode_indices(low,lv,xyz/BOHR_TO_ANGSTROM,linear=is_linear_geometry(xyz))
+    low_targets=np.maximum(low,SH_CURVATURE_FLOOR)
+    low_targets[list(nulled)]=0.
+    low_corrections=low_targets-low
+    changed=np.flatnonzero(low_corrections)
+    vectors=[lv[:,i] for i in changed]
+    values=list(low_corrections[changed])
     if len(low)==n:
         high,hv=low,lv
     else:
-        high,hv=spectrum('LA',5.-shift)
+        high,hv=spectrum('LA',SH_CURVATURE_CEILING)
     for i,value in enumerate(high):
-        if value+shift>5.:
-            vectors.append(hv[:,i]);values.append(5.-value-shift)
+        if value>SH_CURVATURE_CEILING:
+            vectors.append(hv[:,i]);values.append(SH_CURVATURE_CEILING-value)
     u=np.column_stack(vectors) if vectors else np.empty((n,0))
     frozen_xyz=xyz.copy()
     frozen_xyz.setflags(write=False)
-    return OracleInitialHessian(raw,float(shift),u,np.asarray(values),dict(raw.audit,
-        owner='ORACLE',model='XTB_ANC_INITIAL_HESSIAN',formula='H_xTB_ANC',anc_conditioning=True,
-        damping_shift=float(shift),spectral_correction_rank=len(values),
+    return OracleInitialHessian(raw,0.,u,np.asarray(values),dict(raw.audit,
+        owner='ORACLE',model='XTB_ANC_INITIAL_HESSIAN',formula='SH with individual mode bounds',anc_conditioning=True,
+        damping_shift=0.,curvature_floor=SH_CURVATURE_FLOOR,curvature_ceiling=SH_CURVATURE_CEILING,
+        spectral_correction_rank=len(values),
         spectral_budget=spectral_budget,dense_cartesian_hessian=False,
         raw_model_scaling=raw.audit['scaling'],
         conditioned_model_scaling='NOT_CERTIFIED_LINEAR_SCALING',

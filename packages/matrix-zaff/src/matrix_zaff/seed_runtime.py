@@ -10,7 +10,10 @@ from types import SimpleNamespace
 from typing import Any, Callable, Mapping, Sequence
 
 import numpy as np
+from .coordination_angles import COORDINATION_ANGLE_FORM, python_angle_records, seed_angle_potential
 
+from .metal_contact import metal_contact_contribution, validate_metal_contacts
+from .gupta import gupta_seed_contribution, gupta_filter_vdw_pairs, validate_gupta_clusters
 from .compatibility import normalize_legacy_zaff_payload
 
 from matrix_chem import (
@@ -22,23 +25,23 @@ from matrix_chem import (
 )
 from matrix_chem.topology.covalent_radii import covalent_radius
 from matrix_chem.topology.descriptor_parameters import CNA_SCALE
+from matrix_chem.continuous_nonbonded import continuous_topology_pair_corrections
 from matrix_chem.topology.elements import atomic_number
-from matrix_chem.spatial_regions import bounded_topological_distances
-from matrix_chem.continuous_nonbonded import (
-    continuous_topology_pair_corrections,
-    continuous_topology_pair_scales,
-)
 
 from .basic_primitive_derivative import analytic_basic_primitive_hessian_vector
 from .bonded import (
+    AsymptoticallyCorrectHydrogenBondPotential,
     BondOrderDampedAnglePotential,
     BondOrderDampedOutOfPlanePotential,
     BondOrderDampedTorsionPotential,
+    BondOrderDampedTorsionPairPotential,
     BondOrderRadialFactor,
+    CompactPlateauRadialFactor,
     GFNFFDynamicGaussianBondModel,
+    EvenOutOfPlanePolynomial,
     GaussianBondPotential,
+    RingSupportedAngleCorrectionPotential,
     UFFFourierTerm,
-    SinOutOfPlanePolynomial,
 )
 from .charge_response import (
     ChargeResponseSite,
@@ -47,8 +50,8 @@ from .charge_response import (
     PersistentSplitChargeResponse,
     SplitChargeChannel,
 )
-from matrix_epoc.confinement import EllipsoidalVdwConfinement, vdw_confinement_from_record
-from matrix_epoc.cpcm import CPCMReactionField, cpcm_confinement_from_record
+from .confinement import EllipsoidalVdwConfinement, vdw_confinement_from_record
+from .cpcm import CPCMReactionField, cpcm_confinement_from_record
 from .interfacial_pcm import (
     InterfacialPCMReactionField,
     interfacial_pcm_reaction_field_from_record,
@@ -58,9 +61,11 @@ from .gfnff_eeq import GFNFFEEQSession
 from .gfnff_valence import GFNFFValenceModel
 from .local_charge_electrostatics import evaluate_local_charge_electrostatics
 from .native_kernels import (
-    exppe_energy as _native_exppe_energy,
-    exppe_energy_gradient as _native_exppe_energy_gradient,
-    exppe_hessian_vector as _native_exppe_hessian_vector,
+    damped_exppe_hessian as _native_damped_exppe_hessian,
+    damped_exppe_energy as _native_damped_exppe_energy,
+    damped_exppe_energy_gradient as _native_damped_exppe_energy_gradient,
+    damped_exppe_hessian_vector as _native_damped_exppe_hessian_vector,
+    direct_gaussian_hessian as _native_direct_gaussian_hessian,
     dynamic_gaussian_bond_energy_gradient as _native_dynamic_gaussian_bond_energy_gradient,
     dynamic_gaussian_bond_hessian_vector as _native_dynamic_gaussian_bond_hessian_vector,
     gaussian_bond_energy as _native_gaussian_bond_energy,
@@ -68,10 +73,17 @@ from .native_kernels import (
     gaussian_bond_hessian_vector as _native_gaussian_bond_hessian_vector,
     local_valence_energy as _native_local_valence_energy,
     local_valence_energy_gradient as _native_local_valence_energy_gradient,
+    local_valence_hessian as _native_local_valence_hessian,
     local_valence_hessian_vector as _native_local_valence_hessian_vector,
     morse_bond_energy as _native_morse_bond_energy,
     morse_bond_energy_gradient as _native_morse_bond_energy_gradient,
     morse_bond_hessian_vector as _native_morse_bond_hessian_vector,
+    inverse_power_bond_energy as _native_inverse_power_bond_energy,
+    inverse_power_bond_energy_gradient as _native_inverse_power_bond_energy_gradient,
+    inverse_power_bond_hessian_vector as _native_inverse_power_bond_hessian_vector,
+    spf_bond_energy as _native_spf_bond_energy,
+    spf_bond_energy_gradient as _native_spf_bond_energy_gradient,
+    spf_bond_hessian_vector as _native_spf_bond_hessian_vector,
     native_zaff_backend,
 )
 from .nonbonded import (
@@ -97,12 +109,6 @@ ZAFF_FAST_RIGID_TORSIONAL_ZOOM = "FAST_RIGID_TORSIONAL"
 KCAL_MOL_TO_HARTREE = 1.0 / 627.5094740631
 WaterChargeResponseEvaluator = Callable[..., Any]
 ZAFF_GFNFF_COMPONENTS_SCHEMA = "matrix.zaff.gfnff_components.v1"
-ZAFF_CONTINUOUS_EXPPE_POLICY = (
-    "CONTINUOUS_ERF_PATH_WEIGHTS_FOR_EXPPE_SEPARATE_FROM_COVALENT"
-)
-ZAFF_LEGACY_COVALENT_EXPPE_PARTITION_POLICY = (
-    "CONTINUOUS_COVALENT_EXPPE_PARTITION_ERF_PATHS_FULL_1_4"
-)
 
 
 def _zaff_gfnff_components(model: Mapping[str, Any]) -> frozenset[str]:
@@ -121,9 +127,17 @@ def _zaff_gfnff_components(model: Mapping[str, Any]) -> frozenset[str]:
 def _selected_charge_response_model(
     model: Mapping[str, Any], requested: str | None
 ) -> str:
+    if model.get("metal_ligand_contacts") and requested not in {None, "frozen_gaussian"}:
+        raise ValueError("Cappelli contacts cannot add a second host polarization model")
     eeq_enabled = "eeq" in _zaff_gfnff_components(model)
     if requested is None:
-        return "gfnff_eeq" if eeq_enabled else "variational_qeq_sqe"
+        if eeq_enabled:
+            return "gfnff_eeq"
+        return str(
+            dict(model.get("charge_response", {})).get(
+                "default_model", "variational_qeq_sqe"
+            )
+        ).strip().casefold()
     selected = str(requested).strip().casefold()
     if (selected == "gfnff_eeq") != eeq_enabled:
         raise ValueError(
@@ -167,6 +181,150 @@ class ZaffSeedCoverageError(ValueError):
     """The transferable library cannot parameterize the requested molecule."""
 
 
+def _bond_support_from_record(
+    record: Mapping[str, Any],
+) -> BondOrderRadialFactor | CompactPlateauRadialFactor:
+    """Restore chemical bond support, including the optional compact taper."""
+
+    if record.get("support_mode") == "COMPACT_C4_PLATEAU":
+        return CompactPlateauRadialFactor(
+            float(record["reference_distance_angstrom"]),
+            float(record["taper_start_angstrom"]),
+            float(record["taper_cutoff_angstrom"]),
+        )
+    return BondOrderRadialFactor(
+        float(record["reference_distance_angstrom"]),
+        float(record["covalent_radius_sum_angstrom"]),
+        taper_start=(
+            None
+            if record.get("taper_start_angstrom") is None
+            else float(record["taper_start_angstrom"])
+        ),
+        taper_cutoff=(
+            None
+            if record.get("taper_cutoff_angstrom") is None
+            else float(record["taper_cutoff_angstrom"])
+        ),
+    )
+
+
+def _seed_torsion_pair_internal(record, xyz):
+    if record.get('schema') != 'matrix.zaff.supported_torsion_pair.v1':
+        raise ValueError('unsupported ZAFF torsion-pair record')
+    primitives = tuple(Primitive('bond', tuple(b)) for b in record['bond_atoms']) + (
+        Primitive('dihedral', tuple(record['left_atoms'])),
+        Primitive('dihedral', tuple(record['right_atoms'])))
+    if len(record['bond_atoms']) != len(record['radial_factors']):
+        raise ValueError('torsion-pair support coverage mismatch')
+    potential = BondOrderDampedTorsionPairPotential(
+        tuple(_bond_support_from_record(f) for f in record['radial_factors']),
+        tuple(record['periodicities']), tuple(record['reference_phases_radian']),
+        tuple(record['kinds']), float(record['amplitude_hartree']))
+    return primitives, potential.derivatives(*(eval_primitive(p, xyz) for p in primitives))
+
+
+def _seed_exppe_derivatives(model, radial, distance, reference):
+    if _seed_uses_continuous_exppe_weights(model):
+        jet=radial.derivatives(distance)
+        return jet.energy,jet.first,jet.second
+    return _guarded_exppe_derivatives(radial,distance,reference)
+
+
+def _guarded_exppe_derivatives(
+    radial, distance: float, rmin: float
+):
+    """Close the damped Exp-PE channel by a monotone C2 inverse-r wall."""
+
+    raw = radial.derivatives(distance)
+    ratio = (0.72 * rmin / distance) ** 8
+    switch = 1.0 / (1.0 + ratio)
+    switch_first = 8.0 * switch * (1.0 - switch) / distance
+    switch_second = (
+        8.0 * switch * (1.0 - switch)
+        * (8.0 * (1.0 - 2.0 * switch) - 1.0) / distance**2
+    )
+    damped = (
+        switch * raw.energy,
+        switch * raw.first + switch_first * raw.energy,
+        switch * raw.second + 2.0 * switch_first * raw.first
+        + switch_second * raw.energy,
+    )
+    join_fraction = 0.36
+    x = distance / rmin
+    # ``join`` is obtained by multiplying the same floating-point ``rmin``.
+    # Accept the roundoff-sized lower-side representation as the join itself;
+    # otherwise the recursive evaluation of the matching jet never reaches
+    # the damped branch for a small subset of distances.
+    if x >= join_fraction * (1.0 - 16.0 * np.finfo(float).eps):
+        return damped
+    join = join_fraction * rmin
+    join_values = _guarded_exppe_derivatives(radial, join, rmin)
+    a = -join * join_values[1]
+    b = 0.5 * (join**2 * join_values[2] - 2.0 * a)
+    c = float(radial.epsilon)
+    if a > 0.0 and b < 0.0:
+        c = max(c, 1.01 * b**2 / (3.0 * a))
+    calibration_distance = 0.24 * rmin
+    calibration_y = join / calibration_distance - 1.0
+    calibrated_c = (
+        radial.energy(calibration_distance)
+        - join_values[0]
+        - a * calibration_y
+        - b * calibration_y**2
+    ) / calibration_y**3
+    c = max(c, calibrated_c)
+    y = join / distance - 1.0
+    y_first = -join / distance**2
+    y_second = 2.0 * join / distance**3
+    derivative_y = a + 2.0 * b * y + 3.0 * c * y**2
+    second_y = 2.0 * b + 6.0 * c * y
+    return (
+        join_values[0] + a * y + b * y**2 + c * y**3,
+        derivative_y * y_first,
+        second_y * y_first**2 + derivative_y * y_second,
+    )
+
+
+def _angle_potential_from_record(record):
+    """Route explicit rational donors to their existing analytic owner."""
+    if record.get("functional_form") == COORDINATION_ANGLE_FORM:
+        return seed_angle_potential(record)
+    factors = tuple(_bond_support_from_record(item) for item in record["radial_factors"])
+    return BondOrderDampedAnglePotential(
+        2.0 * float(record["k_hartree_per_radian2"]),
+        float(record["theta0_radian"]), factors[0], factors[1],
+    )
+
+
+def _zaff_hydrogen_bond_internal(
+    record: Mapping[str, Any], coordinates_angstrom: np.ndarray
+) -> tuple[tuple[Primitive, Primitive, Primitive], Any]:
+    if record.get("schema") != "matrix.zaff.hydrogen_bond_residual.v1":
+        raise ValueError("unsupported ZAFF hydrogen-bond residual schema")
+    donor, hydrogen, acceptor = tuple(int(value) for value in record["atoms"])
+    primitives = (
+        Primitive("bond", (donor, hydrogen)),
+        Primitive("bond", (hydrogen, acceptor)),
+        Primitive("bond", (donor, acceptor)),
+    )
+    potential = AsymptoticallyCorrectHydrogenBondPotential(
+        donor_support=_bond_support_from_record(record["donor_support"]),
+        reference_distance_angstrom=float(record["reference_distance_angstrom"]),
+        beta_per_angstrom=float(record["beta_per_angstrom"]),
+        depth_hartree=float(record["depth_hartree"]),
+        angular_power=int(record.get("angular_power", 4)),
+        polynomial_coefficients_hartree=tuple(
+            float(value)
+            for value in record.get(
+                "polynomial_coefficients_hartree_orders_3_plus", ()
+            )
+        ),
+    )
+    return primitives, potential.derivatives(
+        *(eval_primitive(item, coordinates_angstrom) for item in primitives)
+    )
+
+
 @dataclass(frozen=True)
 class ZaffSeedEvaluation:
     energy_hartree: float
@@ -188,25 +346,42 @@ class ZaffSeedDynamicsRuntime:
         water_charge_response_evaluator: WaterChargeResponseEvaluator | None = None,
         exclude_electrostatics_12_13: bool = False,
     ) -> None:
+        validate_gupta_clusters(model)
+        validate_metal_contacts(model)
         self.model = model
         self.fast = _fast_zoom_selected(zoom_level)
         self.zoom_level = zoom_level
         response_model = _selected_charge_response_model(model, charge_response_model)
         from .electrostatic_exclusions import exclusions_12_13, ExcludedGaussianElectrostaticOperator
 
+        model_local_policy = str(
+            model.get("nonbonded", {}).get(
+                "local_electrostatics_policy", "REFIT_LOCAL_TERMS"
+            )
+        ).upper()
+        exclude_local_pairs = bool(exclude_electrostatics_12_13) or (
+            model_local_policy == "EXCLUDE_1_2_1_3"
+        )
         self.electrostatic_excluded_pairs = (
             exclusions_12_13(len(model["atoms"]), (item["atoms"] for item in model["bonds"]))
-            if exclude_electrostatics_12_13 else ()
+            if exclude_local_pairs else ()
         )
-        if exclude_electrostatics_12_13 and response_model != "variational_qeq_sqe":
-            raise ValueError("diagnostic electrostatic exclusions require the variational QEq/SQE model")
+        if exclude_local_pairs and response_model not in {
+            "frozen_gaussian",
+            "variational_qeq_sqe",
+        }:
+            raise ValueError(
+                "1-2/1-3 electrostatic exclusions require frozen Gaussian or "
+                "variational QEq/SQE electrostatics"
+            )
         if response_model not in {
+            "frozen_gaussian",
             "variational_qeq_sqe",
             "water_hbond_surrogate",
             "gfnff_eeq",
         }:
             raise ValueError("unsupported ZAFF charge-response runtime model")
-        if self.fast and response_model != "variational_qeq_sqe":
+        if self.fast and response_model not in {"frozen_gaussian", "variational_qeq_sqe"}:
             raise ValueError(
                 "rigid-torsional zoom cannot be combined with an alternative "
                 "charge-response contract"
@@ -271,6 +446,8 @@ class ZaffSeedDynamicsRuntime:
                 minimum_angle_degrees=90.0,
             ).new_pair_list(skin_angstrom=float(neighbor_skin_angstrom))
         self.morse_bond_arrays = _seed_morse_bond_arrays(model)
+        self.inverse_power_bond_arrays = _seed_inverse_power_bond_arrays(model)
+        self.spf_bond_arrays = _seed_spf_bond_arrays(model)
         self.gaussian_bond_arrays = _seed_gaussian_bond_arrays(model)
         self.local_valence_arrays = _seed_local_valence_arrays(model)
         self.shared_valence = _gfnff_special_torsions_from_model(model)
@@ -289,6 +466,8 @@ class ZaffSeedDynamicsRuntime:
             charge_response_runtime=self.charge_response,
             runtime_policy=self.policy,
             morse_bond_arrays=self.morse_bond_arrays,
+            inverse_power_bond_arrays=self.inverse_power_bond_arrays,
+            spf_bond_arrays=self.spf_bond_arrays,
             gaussian_bond_arrays=self.gaussian_bond_arrays,
             local_valence_arrays=self.local_valence_arrays,
             shared_valence_model=self.shared_valence,
@@ -338,6 +517,8 @@ class ZaffSeedDynamicsRuntime:
             charge_response_runtime=self.charge_response,
             runtime_policy=self.policy,
             morse_bond_arrays=self.morse_bond_arrays,
+            inverse_power_bond_arrays=self.inverse_power_bond_arrays,
+            spf_bond_arrays=self.spf_bond_arrays,
             gaussian_bond_arrays=self.gaussian_bond_arrays,
             local_valence_arrays=self.local_valence_arrays,
             charge_response_model=self.charge_response_model,
@@ -345,6 +526,2570 @@ class ZaffSeedDynamicsRuntime:
             shared_nci_model=self.shared_nci,
             gfnff_eeq_session=self.gfnff_eeq,
         )
+
+    def energy_gradient_hessian(
+        self,
+        coordinates_angstrom: np.ndarray,
+        *,
+        interfacial_batch_size: int = 32,
+    ) -> ZaffSeedEvaluation:
+        """Evaluate E, G and H while compiling reusable operators only once.
+
+        The dense Hessian is assembled from analytic products.  Bonded arrays,
+        neighbor lists, electrostatics, charge response and GFN-FF components
+        remain resident for every Cartesian column.
+        """
+
+        first_order = self.evaluate(coordinates_angstrom)
+        xyz = np.asarray(coordinates_angstrom, dtype=float)
+        ncart = xyz.size
+        matrix = np.zeros((ncart, ncart), dtype=float)
+        interfacial_field = _model_interfacial_pcm_field(self.model)
+        coordinates_bohr = xyz / BOHR_TO_ANGSTROM
+        numerical = native_zaff_backend(len(xyz))
+        dynamic_gaussian_arrays = _seed_dynamic_gaussian_bond_arrays(
+            self.model, xyz, self.neighbor_list
+        )
+        nonbonded_pairs = _seed_nonbonded_pairs(
+            xyz,
+            coordinates_bohr,
+            self.policy.short_range_backend,
+            float(self.model["nonbonded"]["short_range_cutoff_angstrom"]),
+            self.neighbor_list,
+            native=numerical.accelerated,
+        )
+        nonbonded_pairs = gupta_filter_vdw_pairs(self.model, nonbonded_pairs)
+        response_model = self.charge_response_model
+        dense_fixed_electrostatics = (
+            numerical.accelerated
+            and response_model != "gfnff_eeq"
+            and type(self.electrostatics) is PersistentGaussianElectrostaticOperator
+            and self.electrostatics.selected_backend == "direct"
+        )
+        if dense_fixed_electrostatics:
+            matrix += _native_direct_gaussian_hessian(
+                coordinates_bohr,
+                self.electrostatics.charges,
+                self.electrostatics.widths_bohr,
+            )
+        atom_parameters = tuple(self.model["nonbonded_atoms"])
+        dense_exppe = numerical.accelerated
+        if dense_exppe:
+            matrix += _native_damped_exppe_hessian(
+                xyz,
+                np.asarray(
+                    [float(item["epsilon_hartree"]) for item in atom_parameters]
+                ),
+                np.asarray(
+                    [float(item["rmin_half_angstrom"]) for item in atom_parameters]
+                ),
+                np.asarray(nonbonded_pairs, dtype=np.intp).reshape(-1, 2),
+                float(self.model["nonbonded"]["short_range_cutoff_angstrom"]),
+                apply_covalent_damping=not _seed_uses_continuous_exppe_weights(self.model),
+            )
+        dense_local_valence = (
+            numerical.accelerated
+            and not self.fast
+            and bool(
+                len(self.local_valence_arrays[0])
+                or len(self.local_valence_arrays[2])
+            )
+        )
+        if dense_local_valence:
+            matrix += _native_local_valence_hessian(
+                xyz, *self.local_valence_arrays
+            )
+        dense_charge_response = (
+            not self.fast
+            and response_model == "variational_qeq_sqe"
+            and isinstance(
+                self.charge_response, PersistentAllPairSplitChargeResponse
+            )
+        )
+        if dense_charge_response:
+            directions = np.eye(ncart, dtype=float)
+            matrix += self.charge_response.hessian_vector_products(
+                coordinates_bohr, directions
+            ).T
+        direction = np.zeros(ncart, dtype=float)
+        for column in range(ncart):
+            direction[column] = 1.0
+            matrix[:, column] += _seed_hessian_vector_product(
+                self.model,
+                xyz,
+                direction,
+                fast=self.fast,
+                neighbor_list=self.neighbor_list,
+                electrostatic_operator=self.electrostatics,
+                charge_response_runtime=self.charge_response,
+                runtime_policy=self.policy,
+                morse_bond_arrays=self.morse_bond_arrays,
+                inverse_power_bond_arrays=self.inverse_power_bond_arrays,
+                spf_bond_arrays=self.spf_bond_arrays,
+                gaussian_bond_arrays=self.gaussian_bond_arrays,
+                dynamic_gaussian_bond_arrays=dynamic_gaussian_arrays,
+                dynamic_gaussian_bond_arrays_prepared=True,
+                local_valence_arrays=self.local_valence_arrays,
+                include_fixed_reaction_field=interfacial_field is None,
+                include_fixed_electrostatics=not dense_fixed_electrostatics,
+                include_exppe=not dense_exppe,
+                include_local_valence=not dense_local_valence,
+                include_charge_response=not dense_charge_response,
+                charge_response_model=self.charge_response_model,
+                shared_valence_model=self.shared_valence,
+                shared_nci_model=self.shared_nci,
+                gfnff_eeq_session=self.gfnff_eeq,
+                nonbonded_pairs=nonbonded_pairs,
+            )
+            direction[column] = 0.0
+        execution = {
+            **dict(first_order.execution),
+            "hessian_runtime": "persistent_analytic_dense_plus_hvp",
+            "hessian_operator_compilations": 1,
+            "hessian_vector_products": ncart,
+            "hessian_geometry_pair_builds": 1,
+            "hessian_dynamic_bond_builds": int(dynamic_gaussian_arrays is not None),
+            "hessian_dense_fixed_electrostatics": dense_fixed_electrostatics,
+            "hessian_dense_exppe": dense_exppe,
+            "hessian_dense_local_valence": dense_local_valence,
+            "hessian_batched_charge_response": dense_charge_response,
+        }
+        if interfacial_field is not None:
+            charges = np.asarray(
+                [
+                    float(item["atomic_charge"])
+                    for item in self.model["nonbonded_atoms"]
+                ]
+            )
+            batch_size = max(1, int(interfacial_batch_size))
+            for start in range(0, ncart, batch_size):
+                stop = min(ncart, start + batch_size)
+                directions = np.zeros((stop - start, ncart), dtype=float)
+                directions[np.arange(stop - start), np.arange(start, stop)] = 1.0
+                products = interfacial_field.hessian_vector_products(
+                    coordinates_bohr,
+                    charges,
+                    directions,
+                )
+                matrix[:, start:stop] += products.T
+            execution["interfacial_hessian_batch_size"] = batch_size
+        matrix = 0.5 * (matrix + matrix.T)
+        return ZaffSeedEvaluation(
+            first_order.energy_hartree,
+            first_order.gradient_hartree_per_bohr,
+            matrix,
+            execution,
+        )
+
+
+@lru_cache(maxsize=16)
+def _compile_cpcm_record(payload: str) -> CPCMReactionField:
+    return CPCMReactionField.compile(
+        cpcm_confinement_from_record(normalize_legacy_zaff_payload(json.loads(payload)))
+    )
+
+
+def _model_cpcm_field(model: Mapping[str, Any]) -> CPCMReactionField | None:
+    raw = model.get("cpcm_reaction_field")
+    if raw is None:
+        return None
+    return _compile_cpcm_record(
+        json.dumps(dict(raw), sort_keys=True, separators=(",", ":"))
+    )
+
+
+@lru_cache(maxsize=16)
+def _compile_interfacial_pcm_record(
+    payload: str,
+) -> InterfacialPCMReactionField:
+    return interfacial_pcm_reaction_field_from_record(
+        normalize_legacy_zaff_payload(json.loads(payload))
+    )
+
+
+def _model_interfacial_pcm_field(
+    model: Mapping[str, Any],
+) -> InterfacialPCMReactionField | None:
+    raw = model.get("interfacial_pcm_reaction_field")
+    if raw is None:
+        return None
+    return _compile_interfacial_pcm_record(
+        json.dumps(dict(raw), sort_keys=True, separators=(",", ":"))
+    )
+
+
+def _model_reaction_field(
+    model: Mapping[str, Any],
+) -> CPCMReactionField | InterfacialPCMReactionField | None:
+    cpcm = _model_cpcm_field(model)
+    interfacial = _model_interfacial_pcm_field(model)
+    if cpcm is not None and interfacial is not None:
+        raise ValueError(
+            "ZAFF model cannot combine homogeneous CPCM and interfacial PCM"
+        )
+    return cpcm if cpcm is not None else interfacial
+
+
+def _persistent_charge_response_from_model(
+    model: Mapping[str, Any],
+    *,
+    backend: str,
+    reaction_field: CPCMReactionField | InterfacialPCMReactionField | None,
+    excluded_atom_pairs: tuple[tuple[int, int], ...] = (),
+) -> (
+    PersistentSplitChargeResponse
+    | PersistentAllPairSplitChargeResponse
+    | PersistentLocalPairSplitChargeResponse
+):
+    response_record = dict(model["charge_response"])
+    sites = tuple(
+        ChargeResponseSite(
+            float(item["reference_charge"]),
+            float(item["gaussian_width_bohr"]),
+            tuple(
+                (int(parent), float(weight))
+                for parent, weight in item["atom_weights"]
+            ),
+            str(item["label"]),
+        )
+        for item in response_record["sites"]
+    )
+    nonbonded = dict(model["nonbonded"])
+    generator = response_record.get("channel_generator")
+    if excluded_atom_pairs:
+        # The diagnostic atomic mask must not be guessed for affine/virtual sites.
+        if len(sites) != len(model["atoms"]) or any(
+            site.atom_weights != ((index, 1.0),) for index, site in enumerate(sites)
+        ):
+            raise ValueError("diagnostic 1-2/1-3 exclusions require one ordered charge site per atom")
+        if generator is None:
+            raise ValueError("diagnostic seed exclusions require local-pair response with rebuilt reference biases")
+    if generator is not None:
+        generated = dict(generator)
+        local = generated.get("representation") == "IMPLICIT_LOCAL_PAIR_SITE_SCHUR"
+        if not local:
+            raise ValueError(
+                "legacy all-pair ZAFF response is quadratic; recompile the "
+                "artifact with ARCHITECT's local-pair response"
+            )
+        return PersistentLocalPairSplitChargeResponse(
+            sites,
+            np.asarray(generated["response_lengths"], dtype=float),
+            np.asarray(generated["rmin_half_angstrom"], dtype=float),
+            np.asarray(
+                response_record["reference_geometry_angstrom"], dtype=float
+            )
+            / BOHR_TO_ANGSTROM,
+            tolerance=1.0e-11,
+            excluded_pairs=excluded_atom_pairs,
+            backend=backend,
+            fmm_precision=float(nonbonded["fmm_precision"]),
+            fmm_minimum_sites=int(nonbonded["fmm_minimum_atoms"]),
+            reaction_field=reaction_field,
+            switch_minimum_angstrom=float(
+                generated.get("switch_minimum_angstrom", 4.0)
+            ),
+            switch_scale=float(generated.get("switch_scale", 1.25)),
+            switch_exponent=int(generated.get("switch_exponent", 6)),
+            pair_chunk_size=int(generated.get("pair_chunk_size", 65536)),
+            channel_cutoff_angstrom=float(
+                generated["channel_cutoff_angstrom"]
+            ),
+            taper_start_fraction=float(
+                generated.get("taper_start_fraction", 0.75)
+            ),
+        )
+    channels = tuple(
+        SplitChargeChannel(
+            int(item["left_site"]),
+            int(item["right_site"]),
+            float(item["hardness_hartree"]),
+            float(item["switch_radius_bohr"]),
+            int(item["switch_exponent"]),
+            float(item["reference_bias_hartree"]),
+        )
+        for item in response_record["channels"]
+    )
+    degree = np.zeros(len(sites), dtype=np.intp)
+    for channel in channels:
+        degree[channel.left_site] += 1
+        degree[channel.right_site] += 1
+    if int(np.max(degree, initial=0)) > 64:
+        raise ValueError(
+            "ZAFF explicit response exceeds the bounded local degree required "
+            "for linear scaling"
+        )
+    return PersistentSplitChargeResponse(
+        sites,
+        channels,
+        tolerance=1.0e-11,
+        backend=backend,
+        fmm_precision=float(nonbonded["fmm_precision"]),
+        fmm_minimum_sites=int(nonbonded["fmm_minimum_atoms"]),
+        reaction_field=reaction_field,
+    )
+
+
+@lru_cache(maxsize=16)
+def _compile_vdw_confinement_record(payload: str) -> EllipsoidalVdwConfinement:
+    return vdw_confinement_from_record(
+        normalize_legacy_zaff_payload(json.loads(payload))
+    )
+
+
+def _model_vdw_confinement(
+    model: Mapping[str, Any],
+    *,
+    cpcm_field: CPCMReactionField | None = None,
+) -> EllipsoidalVdwConfinement | None:
+    raw = model.get("vdw_confinement")
+    if raw is None:
+        return None
+    calibration = model.get("vdw_calibration")
+    if calibration is not None and str(
+        dict(calibration).get("status", "")
+    ) != "FROZEN_FOR_PRODUCTION":
+        raise ValueError("ZAFF runtime refuses a non-frozen UvdW calibration")
+    confinement = _compile_vdw_confinement_record(
+        json.dumps(dict(raw), sort_keys=True, separators=(",", ":"))
+    )
+    if cpcm_field is not None:
+        cpcm = cpcm_field.confinement
+        if not (
+            np.allclose(
+                confinement.center_bohr, cpcm.center_bohr, rtol=0.0, atol=1.0e-10
+            )
+            and np.allclose(
+                confinement.semiaxes_bohr,
+                cpcm.semiaxes_bohr,
+                rtol=0.0,
+                atol=1.0e-10,
+            )
+            and np.allclose(
+                confinement.rotation, cpcm.rotation, rtol=0.0, atol=1.0e-10
+            )
+        ):
+            raise ValueError("CPCM and UvdW must share one confinement ellipsoid")
+    return confinement
+
+
+
+def evaluate_zaff_seed_model(
+    model: Mapping[str, Any],
+    coordinates_angstrom: np.ndarray,
+    *,
+    hessian: bool = False,
+    zoom_level: str | None = None,
+) -> ZaffSeedEvaluation:
+    """Evaluate transferable ZAFF with analytic energy, gradient and Hessian."""
+
+    fast = _fast_zoom_selected(zoom_level)
+    if hessian:
+        runtime = ZaffSeedDynamicsRuntime(model, zoom_level=zoom_level)
+        return runtime.energy_gradient_hessian(coordinates_angstrom)
+    energy, gradient, execution = _seed_energy_gradient(
+        model, coordinates_angstrom, fast=fast
+    )
+    return ZaffSeedEvaluation(energy, gradient, None, execution)
+
+
+def evaluate_zaff_fast_rigid_torsional_batch_energies(
+    model: Mapping[str, Any],
+    geometries_angstrom: Sequence[np.ndarray] | np.ndarray,
+    *,
+    chunk_size: int = 256,
+) -> np.ndarray:
+    """Vectorized energy-only hot loop for rigid-torsional population ranking."""
+
+    geometries = np.asarray(geometries_angstrom, dtype=float)
+    natoms = len(model["atoms"])
+    if (
+        geometries.ndim != 3
+        or geometries.shape[1:] != (natoms, 3)
+        or np.any(~np.isfinite(geometries))
+    ):
+        raise ValueError("fast ZAFF batch must have shape (ncandidate, natoms, 3)")
+    block_size = max(1, int(chunk_size))
+    if len(geometries) == 0:
+        return np.zeros(0)
+    if (_seed_uses_continuous_exppe_weights(model) or model.get('torsion_pairs')
+            or model.get("metallic_clusters") or model.get("metal_ligand_contacts")):
+        return np.asarray([evaluate_zaff_seed_energy(model, xyz,
+            zoom_level=ZAFF_FAST_RIGID_TORSIONAL_ZOOM)[0] for xyz in geometries])
+    pair_left, pair_right = np.triu_indices(natoms, k=1)
+    atom_parameters = tuple(model["nonbonded_atoms"])
+    charges = np.asarray([float(item["atomic_charge"]) for item in atom_parameters])
+    widths = np.asarray(
+        [
+            float(covalent_radius(int(atomic_number(symbol) or 0)) or 0.75)
+            / BOHR_TO_ANGSTROM
+            for symbol in model["atoms"]
+        ]
+    )
+    pair_charge = charges[pair_left] * charges[pair_right]
+    pair_beta = 1.0 / np.sqrt(
+        2.0 * (widths[pair_left] ** 2 + widths[pair_right] ** 2)
+    )
+    epsilon = np.sqrt(
+        np.asarray(
+            [
+                float(atom_parameters[index]["epsilon_hartree"])
+                for index in pair_left
+            ]
+        )
+        * np.asarray(
+            [
+                float(atom_parameters[index]["epsilon_hartree"])
+                for index in pair_right
+            ]
+        )
+    )
+    r_min = np.asarray(
+        [
+            float(atom_parameters[left]["rmin_half_angstrom"])
+            + float(atom_parameters[right]["rmin_half_angstrom"])
+            for left, right in zip(pair_left, pair_right, strict=True)
+        ]
+    )
+    alpha = np.asarray(
+        [
+            exppe_from_minimum(
+                mie_minimum_derivatives(float(depth), float(radius), 12.0, 6.0)
+            ).alpha
+            for depth, radius in zip(epsilon, r_min, strict=True)
+        ]
+    )
+    try:
+        from scipy.special import erf as vector_erf
+    except ImportError:  # pragma: no cover - MATRIX-SMITH normally supplies SciPy.
+        vector_erf = np.vectorize(math.erf, otypes=[float])
+
+    energies = np.zeros(len(geometries))
+    cpcm_field = _model_cpcm_field(model)
+    reaction_field = _model_reaction_field(model)
+    vdw_confinement = _model_vdw_confinement(model, cpcm_field=cpcm_field)
+    for start in range(0, len(geometries), block_size):
+        stop = min(start + block_size, len(geometries))
+        block = geometries[start:stop]
+        delta = block[:, pair_left, :] - block[:, pair_right, :]
+        distance_angstrom = np.linalg.norm(delta, axis=2)
+        if np.any(distance_angstrom <= 1.0e-12):
+            raise ValueError("coincident atoms in fast ZAFF batch")
+        distance_bohr = distance_angstrom / BOHR_TO_ANGSTROM
+        electrostatic = np.sum(
+            pair_charge[None, :]
+            * vector_erf(pair_beta[None, :] * distance_bohr)
+            / distance_bohr,
+            axis=1,
+        )
+        scaled = distance_angstrom / r_min[None, :]
+        exp_full = np.exp(alpha[None, :] * (1.0 - scaled))
+        exp_half = np.exp(0.5 * alpha[None, :] * (1.0 - scaled))
+        polynomial = scaled**4 - 2.0 * scaled**2 + 3.0
+        radial = epsilon[None, :] * (exp_full - polynomial * exp_half)
+        ratio = (0.72 * r_min[None, :] / distance_angstrom) ** 8
+        damped = radial / (1.0 + ratio)
+        join_x = 0.36
+        join_exp_full = np.exp(alpha * (1.0 - join_x))
+        join_exp_half = np.exp(0.5 * alpha * (1.0 - join_x))
+        join_poly = join_x**4 - 2.0 * join_x**2 + 3.0
+        join_poly_1 = 4.0 * join_x**3 - 4.0 * join_x
+        join_poly_2 = 12.0 * join_x**2 - 4.0
+        join_raw = epsilon * (join_exp_full - join_poly * join_exp_half)
+        join_raw_first = epsilon / r_min * (
+            -alpha * join_exp_full
+            - join_exp_half * (join_poly_1 - 0.5 * alpha * join_poly)
+        )
+        join_raw_second = epsilon / r_min**2 * (
+            alpha**2 * join_exp_full
+            + join_exp_half
+            * (-join_poly_2 + alpha * join_poly_1 - 0.25 * alpha**2 * join_poly)
+        )
+        join_distance = join_x * r_min
+        join_ratio = (0.72 / join_x) ** 8
+        join_switch = 1.0 / (1.0 + join_ratio)
+        join_switch_first = (
+            8.0 * join_switch * (1.0 - join_switch) / join_distance
+        )
+        join_switch_second = (
+            8.0 * join_switch * (1.0 - join_switch)
+            * (8.0 * (1.0 - 2.0 * join_switch) - 1.0)
+            / join_distance**2
+        )
+        join_energy = join_switch * join_raw
+        join_first = join_switch * join_raw_first + join_switch_first * join_raw
+        join_second = (
+            join_switch * join_raw_second
+            + 2.0 * join_switch_first * join_raw_first
+            + join_switch_second * join_raw
+        )
+        coefficient_a = -join_distance * join_first
+        coefficient_b = 0.5 * (join_distance**2 * join_second - 2.0 * coefficient_a)
+        coefficient_c = epsilon.copy()
+        negative_b = (coefficient_a > 0.0) & (coefficient_b < 0.0)
+        coefficient_c[negative_b] = np.maximum(
+            coefficient_c[negative_b],
+            1.01 * coefficient_b[negative_b] ** 2 / (3.0 * coefficient_a[negative_b]),
+        )
+        calibration_x = 0.24
+        calibration_exp_full = np.exp(alpha * (1.0 - calibration_x))
+        calibration_exp_half = np.exp(0.5 * alpha * (1.0 - calibration_x))
+        calibration_poly = calibration_x**4 - 2.0 * calibration_x**2 + 3.0
+        calibration_energy = epsilon * (
+            calibration_exp_full - calibration_poly * calibration_exp_half
+        )
+        calibration_y = join_x / calibration_x - 1.0
+        calibrated_c = (
+            calibration_energy
+            - join_energy
+            - coefficient_a * calibration_y
+            - coefficient_b * calibration_y**2
+        ) / calibration_y**3
+        coefficient_c = np.maximum(coefficient_c, calibrated_c)
+        y = join_x / scaled - 1.0
+        continuation = (
+            join_energy[None, :]
+            + coefficient_a[None, :] * y
+            + coefficient_b[None, :] * y**2
+            + coefficient_c[None, :] * y**3
+        )
+        collective = np.sum(np.where(scaled < join_x, continuation, damped), axis=1)
+        torsional = np.zeros(stop - start)
+        for raw in model["torsions"]:
+            i, j, k, ell = (int(value) for value in raw["atoms"])
+            b1 = block[:, i, :] - block[:, j, :]
+            b2 = block[:, k, :] - block[:, j, :]
+            b3 = block[:, ell, :] - block[:, k, :]
+            n1 = np.cross(b1, b2)
+            n2 = np.cross(b2, b3)
+            b2_unit = b2 / np.linalg.norm(b2, axis=1)[:, None]
+            phi = np.arctan2(
+                np.einsum("bi,bi->b", np.cross(n1, n2), b2_unit),
+                np.einsum("bi,bi->b", n1, n2),
+            )
+            for term in raw["terms"]:
+                torsional += float(term["amplitude_hartree"]) * (
+                    1.0
+                    + np.cos(
+                        int(term["periodicity"]) * phi
+                        - float(term["phase_radian"])
+                    )
+                )
+        reaction = (
+            np.zeros(stop - start)
+            if reaction_field is None
+            else reaction_field.reaction_batch_energies(
+                block / BOHR_TO_ANGSTROM, charges
+            )
+        )
+        vdw = (
+            np.zeros(stop - start)
+            if vdw_confinement is None
+            else vdw_confinement.batch_energies(
+                block / BOHR_TO_ANGSTROM, model["atoms"]
+            )
+        )
+        energies[start:stop] = (
+            electrostatic + collective + torsional + reaction + vdw
+        )
+    return energies
+
+
+def evaluate_zaff_seed_energy(
+    model: Mapping[str, Any],
+    coordinates_angstrom: np.ndarray,
+    *,
+    zoom_level: str | None = None,
+    neighbor_list: PersistentVerletNeighborList | None = None,
+    electrostatic_operator: PersistentGaussianElectrostaticOperator | None = None,
+    charge_response_runtime: (
+        PersistentSplitChargeResponse | PersistentAllPairSplitChargeResponse | None
+    ) = None,
+    runtime_policy: MMRuntimePolicy | None = None,
+    morse_bond_arrays: tuple[
+        np.ndarray, np.ndarray, np.ndarray, np.ndarray
+    ] | None = None,
+    inverse_power_bond_arrays: tuple[
+        np.ndarray, np.ndarray, np.ndarray, np.ndarray
+    ] | None = None,
+    spf_bond_arrays: tuple[
+        np.ndarray, np.ndarray, np.ndarray
+    ] | None = None,
+    gaussian_bond_arrays: tuple[
+        np.ndarray, np.ndarray, np.ndarray, np.ndarray
+    ] | None = None,
+    local_valence_arrays: tuple[np.ndarray, ...] | None = None,
+    charge_response_model: str | None = None,
+    shared_valence_model: GFNFFValenceModel | None = None,
+    shared_nci_model: GFNFFNCIModel | None = None,
+    gfnff_eeq_session: GFNFFEEQSession | None = None,
+) -> tuple[float, dict[str, Any]]:
+    """Evaluate a general seed field without constructing any derivatives."""
+
+    if model.get("schema") != ZAFF_SEED_MODEL_SCHEMA:
+        raise ValueError("unsupported ZAFF seed model schema")
+    xyz = np.asarray(coordinates_angstrom, dtype=float)
+    if xyz.shape != (len(model["atoms"]), 3) or np.any(~np.isfinite(xyz)):
+        raise ValueError("ZAFF seed evaluation geometry has wrong shape")
+    fast = _fast_zoom_selected(zoom_level)
+    response_model = _selected_charge_response_model(model, charge_response_model)
+    if fast and response_model == "gfnff_eeq":
+        raise ValueError("GFN-FF EEQ is not available in rigid-torsional ZAFF zoom")
+    numerical = native_zaff_backend(len(xyz))
+    energy = 0.0
+    if not fast:
+        morse_arrays = (
+            morse_bond_arrays
+            if morse_bond_arrays is not None
+            else _seed_morse_bond_arrays(model)
+        )
+        inverse_power_arrays = (
+            inverse_power_bond_arrays
+            if inverse_power_bond_arrays is not None
+            else _seed_inverse_power_bond_arrays(model)
+        )
+        spf_arrays = (
+            spf_bond_arrays
+            if spf_bond_arrays is not None
+            else _seed_spf_bond_arrays(model)
+        )
+        gaussian_arrays = (
+            gaussian_bond_arrays
+            if gaussian_bond_arrays is not None
+            else _seed_gaussian_bond_arrays(model)
+        )
+        if numerical.accelerated and len(morse_arrays[0]):
+            bond_energy, _bond_count = _native_morse_bond_energy(
+                xyz,
+                *morse_arrays,
+            )
+            energy += bond_energy
+        if numerical.accelerated and len(inverse_power_arrays[0]):
+            bond_energy, _bond_count = _native_inverse_power_bond_energy(
+                xyz, *inverse_power_arrays
+            )
+            energy += bond_energy
+        if numerical.accelerated and len(spf_arrays[0]):
+            bond_energy, _bond_count = _native_spf_bond_energy(
+                xyz, *spf_arrays
+            )
+            energy += bond_energy
+        if numerical.accelerated and len(gaussian_arrays[0]):
+            bond_energy, _bond_count = _native_gaussian_bond_energy(
+                xyz,
+                *gaussian_arrays,
+            )
+            energy += bond_energy
+        for raw in (() if numerical.accelerated else model["bonds"]):
+            if _bond_functional_form(raw) == "CONSTRAINED_SPF_STRETCH":
+                distance = eval_primitive(
+                    Primitive("bond", tuple(int(value) for value in raw["atoms"])),
+                    xyz,
+                )
+                energy += _spf_bond_potential(raw).derivatives(distance).energy
+        dynamic_arrays = _seed_dynamic_gaussian_bond_arrays(
+            model, xyz, neighbor_list
+        )
+        if dynamic_arrays is not None:
+            if numerical.accelerated:
+                bond_energy, _bond_gradient, _bond_count = (
+                    _native_dynamic_gaussian_bond_energy_gradient(
+                        xyz, *dynamic_arrays
+                    )
+                )
+            else:
+                bond_energy, _bond_gradient, _bond_product, _cn = (
+                    GFNFFDynamicGaussianBondModel(*dynamic_arrays).evaluate(xyz)
+                )
+            energy += bond_energy
+        if not numerical.accelerated:
+            for raw in model["bonds"]:
+                if raw.get("reference_response") == "DYNAMIC_GFNFF_LOG_CN":
+                    continue
+                if _bond_functional_form(raw) == "CONSTRAINED_SPF_STRETCH":
+                    continue
+                distance = eval_primitive(
+                    Primitive("bond", tuple(int(value) for value in raw["atoms"])),
+                    xyz,
+                )
+                if _bond_functional_form(raw) == "GFNFF_GAUSSIAN":
+                    energy += _gaussian_bond_potential(raw).energy(distance)
+                elif _bond_functional_form(raw) == "INVERSE_POWER_STRETCH":
+                    energy += _inverse_power_bond_potential(raw).derivatives(
+                        distance
+                    ).energy
+                else:
+                    exponent = math.exp(
+                        -float(raw["alpha_per_angstrom"])
+                        * (distance - float(raw["r0_angstrom"]))
+                    )
+                    energy += float(raw["d_e_hartree"]) * (1.0 - exponent) ** 2
+        valence_arrays = (
+            local_valence_arrays
+            if local_valence_arrays is not None
+            else _seed_local_valence_arrays(model)
+        )
+        if numerical.accelerated and (
+            len(valence_arrays[0]) or len(valence_arrays[2])
+        ):
+            valence_energy, _valence_count = _native_local_valence_energy(
+                xyz, *valence_arrays
+            )
+            energy += valence_energy
+        for raw in python_angle_records(model, numerical.accelerated):
+            if bool(raw.get("linear_bend", False)):
+                continue
+            atoms3 = tuple(int(value) for value in raw["atoms"])
+            primitives = (
+                Primitive("bond", (atoms3[0], atoms3[1])),
+                Primitive("bond", (atoms3[1], atoms3[2])),
+                Primitive("angle", atoms3),
+            )
+            energy += _angle_potential_from_record(raw).energy(
+                *(eval_primitive(item, xyz) for item in primitives))
+        if not fast:
+            for raw in model["angles"]:
+                if not bool(raw.get("linear_bend", False)):
+                    continue
+                for _primitives, internal in _seed_linear_bend_internals(raw, xyz):
+                    energy += internal.energy
+            for raw in model.get("out_of_planes", ()):
+                _primitives, internal = _seed_out_of_plane_internal(raw, xyz)
+                energy += internal.energy
+        for raw in model.get("ring_angle_corrections", ()):
+            _primitives, internal = _ring_angle_correction_internal(raw, xyz)
+            energy += internal.energy
+        for raw in model.get("hydrogen_bonds", ()):
+            _primitives, internal = _zaff_hydrogen_bond_internal(raw, xyz)
+            energy += internal.energy
+    if fast:
+        for raw in model.get("hydrogen_bonds", ()):
+            _primitives, internal = _zaff_hydrogen_bond_internal(raw, xyz)
+            energy += internal.energy
+    for raw in (
+        model["torsions"]
+        if fast or not numerical.accelerated
+        else ()
+    ):
+        atoms4 = tuple(int(value) for value in raw["atoms"])
+        phi = eval_primitive(Primitive("dihedral", atoms4), xyz)
+        terms = tuple(
+            UFFFourierTerm(
+                float(item["amplitude_hartree"]),
+                int(item["periodicity"]),
+                float(item["phase_radian"]),
+            )
+            for item in raw["terms"]
+        )
+        if fast:
+            energy += sum(
+                term.amplitude
+                * (1.0 + math.cos(term.periodicity * phi - term.phase))
+                for term in terms
+            )
+        else:
+            bonds = (
+                Primitive("bond", (atoms4[0], atoms4[1])),
+                Primitive("bond", (atoms4[1], atoms4[2])),
+                Primitive("bond", (atoms4[2], atoms4[3])),
+            )
+            factors = tuple(
+                _bond_support_from_record(item)
+                for item in raw["radial_factors"]
+            )
+            energy += BondOrderDampedTorsionPotential(
+                factors[0], factors[1], factors[2], terms
+            ).energy(
+                *(eval_primitive(item, xyz) for item in bonds),
+                phi,
+            )
+
+    for raw in model.get('torsion_pairs', ()):
+        _primitives, internal = _seed_torsion_pair_internal(raw, xyz)
+        energy += internal.energy
+    if not fast:
+        shared_valence_model = shared_valence_model or _gfnff_special_torsions_from_model(model)
+        shared_nci_model = shared_nci_model or _gfnff_nci_from_model(model)
+    if not fast and shared_valence_model is not None:
+        energy += shared_valence_model.evaluate(xyz / BOHR_TO_ANGSTROM).energy_hartree
+    if not fast and shared_nci_model is not None:
+        energy += shared_nci_model.evaluate(
+            xyz / BOHR_TO_ANGSTROM
+        ).energy_hartree
+
+    nonbonded = dict(model["nonbonded"])
+    policy = runtime_policy or select_mm_runtime_policy(
+        xyz,
+        cutoff_angstrom=float(nonbonded["short_range_cutoff_angstrom"]),
+        neighbor_list_minimum_atoms=int(nonbonded["neighbor_list_minimum_atoms"]),
+        fmm_minimum_atoms=int(nonbonded["fmm_minimum_atoms"]),
+        fmm_precision=float(nonbonded["fmm_precision"]),
+        require_linear_scaling=True,
+    )
+    atom_parameters = tuple(model["nonbonded_atoms"])
+    charges = np.asarray([float(item["atomic_charge"]) for item in atom_parameters])
+    coordinates_bohr = xyz / BOHR_TO_ANGSTROM
+    cpcm_field = _model_cpcm_field(model)
+    reaction_field = _model_reaction_field(model)
+    operator = electrostatic_operator
+    eeq_result = None
+    if response_model == "gfnff_eeq":
+        if reaction_field is not None:
+            raise ValueError("GFN-FF EEQ in ZAFF does not yet support a reaction field")
+        eeq_runtime = gfnff_eeq_session or GFNFFEEQSession.from_model(model)
+        eeq_result = eeq_runtime.evaluate(coordinates_bohr, compute_gradient=False)
+        energy += eeq_result.energy_hartree
+    else:
+        if operator is None:
+            operator = PersistentGaussianElectrostaticOperator(
+                charges,
+                tuple(int(atomic_number(symbol) or 0) for symbol in model["atoms"]),
+                backend=policy.electrostatic_backend,
+                fmm_precision=float(nonbonded["fmm_precision"]),
+                fmm_minimum_atoms=int(nonbonded["fmm_minimum_atoms"]),
+            )
+        energy += operator.energy(coordinates_bohr)
+        if reaction_field is not None:
+            energy += float(
+                reaction_field.reaction_batch_energies(
+                    coordinates_bohr[None, :, :], charges
+                )[0]
+            )
+    response = None
+    response_runtime = None
+    if not fast and response_model == "variational_qeq_sqe":
+        response_runtime = charge_response_runtime or (
+            _persistent_charge_response_from_model(
+                model,
+                backend=policy.electrostatic_backend,
+                reaction_field=reaction_field,
+            )
+        )
+        response = response_runtime.solve(
+            coordinates_bohr,
+            compute_gradient=False,
+        )
+        energy += response.energy_correction_hartree
+    vdw_confinement = _model_vdw_confinement(model, cpcm_field=cpcm_field)
+    if vdw_confinement is not None:
+        energy += float(
+            vdw_confinement.batch_energies(
+                coordinates_bohr[None, :, :], model["atoms"]
+            )[0]
+        )
+    pairs = _seed_nonbonded_pairs(
+        xyz,
+        coordinates_bohr,
+        policy.short_range_backend,
+        float(nonbonded["short_range_cutoff_angstrom"]),
+        neighbor_list,
+        native=numerical.accelerated,
+    )
+    pairs = gupta_filter_vdw_pairs(model, pairs)
+    if numerical.accelerated:
+        radial_energy, _pair_count = _native_damped_exppe_energy(
+            xyz,
+            np.asarray(
+                [float(item["epsilon_hartree"]) for item in atom_parameters]
+            ),
+            np.asarray(
+                [float(item["rmin_half_angstrom"]) for item in atom_parameters]
+            ),
+            pairs,
+            float(nonbonded["short_range_cutoff_angstrom"]),
+            apply_covalent_damping=not _seed_uses_continuous_exppe_weights(model),
+        )
+        energy += radial_energy
+    else:
+        for left, right in pairs:
+            left_parameter = atom_parameters[left]
+            right_parameter = atom_parameters[right]
+            epsilon = math.sqrt(
+                float(left_parameter["epsilon_hartree"])
+                * float(right_parameter["epsilon_hartree"])
+            )
+            r_min = float(left_parameter["rmin_half_angstrom"]) + float(
+                right_parameter["rmin_half_angstrom"]
+            )
+            distance = float(np.linalg.norm(xyz[left] - xyz[right]))
+            radial = exppe_from_minimum(
+                mie_minimum_derivatives(epsilon, r_min, 12.0, 6.0)
+            )
+            energy += _seed_exppe_derivatives(model, radial, distance, r_min)[0]
+    energy += gupta_seed_contribution(model, xyz)[0]
+    energy += metal_contact_contribution(model, xyz)[0]
+    if _seed_uses_continuous_exppe_weights(model):
+        correction, _, _, _ = _seed_continuous_exppe_correction(
+            model, coordinates_bohr,
+            cutoff_angstrom=float(nonbonded["short_range_cutoff_angstrom"]),
+        )
+        energy += correction
+        if not fast:
+            energy += _seed_morse_partition_correction(model, xyz)[0]
+    return float(energy), {
+        "gupta_cluster_count": len(model.get("metallic_clusters", ())),
+        "gupta_three_body_cluster_count": sum(r.get("three_body") is not None for r in model.get("metallic_clusters", ())),
+        "backend": "zaff_seed_energy_only",
+        "mm_runtime": policy.to_dict(),
+        "electrostatic_backend": (
+            eeq_result.backend if eeq_result is not None else operator.selected_backend
+        ),
+        "cpcm_backend": (
+            "DISABLED" if cpcm_field is None else cpcm_field.modal_backend
+        ),
+        "reaction_field_backend": (
+            "DISABLED"
+            if reaction_field is None
+            else reaction_field.modal_backend
+        ),
+        "vdw_confinement_backend": (
+            "DISABLED"
+            if vdw_confinement is None
+            else "ELLIPSOIDAL_HOMOTHETIC_POLYNOMIAL"
+        ),
+        "polarization_iterations": (
+            eeq_result.iterations
+            if eeq_result is not None
+            else 0 if response is None else response.iterations
+        ),
+        "polarization_channel_count": 0 if response is None else response.channel_count,
+        "linear_scaling_certified": bool(
+            policy.linear_scaling_certified and reaction_field is None
+            and not model.get("metallic_clusters")
+        ),
+        "linear_scaling_blockers": (
+            (() if reaction_field is None else ("reaction_field",))
+            + (("gupta_quadratic_small_cluster",) if model.get("metallic_clusters") else ())
+        ),
+        "coordinate_transform_backend": "NONE_ENERGY_ONLY",
+        "zaff_gfnff_components": tuple(sorted(_zaff_gfnff_components(model))),
+    }
+
+
+def _seed_energy_gradient(
+    model: Mapping[str, Any],
+    coordinates_angstrom: np.ndarray,
+    *,
+    fast: bool = False,
+    neighbor_list: PersistentVerletNeighborList | None = None,
+    electrostatic_operator: PersistentGaussianElectrostaticOperator | None = None,
+    charge_response_runtime: (
+        PersistentSplitChargeResponse | PersistentAllPairSplitChargeResponse | None
+    ) = None,
+    runtime_policy: MMRuntimePolicy | None = None,
+    morse_bond_arrays: tuple[
+        np.ndarray, np.ndarray, np.ndarray, np.ndarray
+    ] | None = None,
+    inverse_power_bond_arrays: tuple[
+        np.ndarray, np.ndarray, np.ndarray, np.ndarray
+    ] | None = None,
+    spf_bond_arrays: tuple[
+        np.ndarray, np.ndarray, np.ndarray
+    ] | None = None,
+    gaussian_bond_arrays: tuple[
+        np.ndarray, np.ndarray, np.ndarray, np.ndarray
+    ] | None = None,
+    local_valence_arrays: tuple[np.ndarray, ...] | None = None,
+    charge_response_model: str | None = None,
+    water_charge_response_evaluator: WaterChargeResponseEvaluator | None = None,
+    hbond_pair_list: HydrogenBondPairList | None = None,
+    shared_valence_model: GFNFFValenceModel | None = None,
+    shared_nci_model: GFNFFNCIModel | None = None,
+    gfnff_eeq_session: GFNFFEEQSession | None = None,
+) -> tuple[float, np.ndarray, dict[str, Any]]:
+    if model.get("schema") != ZAFF_SEED_MODEL_SCHEMA:
+        raise ValueError("unsupported ZAFF seed model schema")
+    xyz = np.asarray(coordinates_angstrom, dtype=float)
+    if xyz.shape != (len(model["atoms"]), 3) or np.any(~np.isfinite(xyz)):
+        raise ValueError("ZAFF seed evaluation geometry has wrong shape")
+    energy = 0.0
+    gradient_angstrom = np.zeros(xyz.size, dtype=float)
+    primitives: list[Primitive] = []
+    coordinate_gradients: list[float] = []
+    numerical = native_zaff_backend(len(xyz))
+    if not fast:
+        morse_arrays = (
+            morse_bond_arrays
+            if morse_bond_arrays is not None
+            else _seed_morse_bond_arrays(model)
+        )
+        inverse_power_arrays = (
+            inverse_power_bond_arrays
+            if inverse_power_bond_arrays is not None
+            else _seed_inverse_power_bond_arrays(model)
+        )
+        spf_arrays = (
+            spf_bond_arrays
+            if spf_bond_arrays is not None
+            else _seed_spf_bond_arrays(model)
+        )
+        gaussian_arrays = (
+            gaussian_bond_arrays
+            if gaussian_bond_arrays is not None
+            else _seed_gaussian_bond_arrays(model)
+        )
+        if numerical.accelerated and len(morse_arrays[0]):
+            bond_energy, bond_gradient, _bond_count = (
+                _native_morse_bond_energy_gradient(
+                    xyz,
+                    *morse_arrays,
+                )
+            )
+            energy += bond_energy
+            gradient_angstrom += (
+                bond_gradient.reshape(-1) / BOHR_TO_ANGSTROM
+            )
+        if numerical.accelerated and len(inverse_power_arrays[0]):
+            bond_energy, bond_gradient, _bond_count = (
+                _native_inverse_power_bond_energy_gradient(
+                    xyz, *inverse_power_arrays
+                )
+            )
+            energy += bond_energy
+            gradient_angstrom += bond_gradient.reshape(-1) / BOHR_TO_ANGSTROM
+        if numerical.accelerated and len(spf_arrays[0]):
+            bond_energy, bond_gradient, _bond_count = (
+                _native_spf_bond_energy_gradient(xyz, *spf_arrays)
+            )
+            energy += bond_energy
+            gradient_angstrom += bond_gradient.reshape(-1) / BOHR_TO_ANGSTROM
+        if numerical.accelerated and len(gaussian_arrays[0]):
+            bond_energy, bond_gradient, _bond_count = (
+                _native_gaussian_bond_energy_gradient(
+                    xyz,
+                    *gaussian_arrays,
+                )
+            )
+            energy += bond_energy
+            gradient_angstrom += (
+                bond_gradient.reshape(-1) / BOHR_TO_ANGSTROM
+            )
+        for raw in (() if numerical.accelerated else model["bonds"]):
+            if _bond_functional_form(raw) != "CONSTRAINED_SPF_STRETCH":
+                continue
+            primitive = Primitive(
+                "bond", tuple(int(value) for value in raw["atoms"])
+            )
+            radial = _spf_bond_potential(raw).derivatives(
+                eval_primitive(primitive, xyz)
+            )
+            energy += radial.energy
+            coordinate_gradients.append(radial.first)
+            primitives.append(primitive)
+        dynamic_arrays = _seed_dynamic_gaussian_bond_arrays(
+            model, xyz, neighbor_list
+        )
+        if dynamic_arrays is not None:
+            if numerical.accelerated:
+                bond_energy, bond_gradient, _bond_count = (
+                    _native_dynamic_gaussian_bond_energy_gradient(
+                        xyz, *dynamic_arrays
+                    )
+                )
+                bond_gradient_angstrom = bond_gradient / BOHR_TO_ANGSTROM
+            else:
+                bond_energy, bond_gradient_angstrom, _bond_product, _cn = (
+                    GFNFFDynamicGaussianBondModel(*dynamic_arrays).evaluate(xyz)
+                )
+            energy += bond_energy
+            gradient_angstrom += bond_gradient_angstrom.reshape(-1)
+        if not numerical.accelerated:
+            for raw in model["bonds"]:
+                if raw.get("reference_response") == "DYNAMIC_GFNFF_LOG_CN":
+                    continue
+                if _bond_functional_form(raw) == "CONSTRAINED_SPF_STRETCH":
+                    continue
+                primitive = Primitive(
+                    "bond", tuple(int(value) for value in raw["atoms"])
+                )
+                distance = eval_primitive(primitive, xyz)
+                if _bond_functional_form(raw) == "GFNFF_GAUSSIAN":
+                    radial = _gaussian_bond_potential(raw).derivatives(distance)
+                    energy += radial.value
+                    coordinate_gradients.append(radial.first)
+                elif _bond_functional_form(raw) == "INVERSE_POWER_STRETCH":
+                    radial = _inverse_power_bond_potential(raw).derivatives(distance)
+                    energy += radial.energy
+                    coordinate_gradients.append(radial.first)
+                else:
+                    exponent = math.exp(
+                        -float(raw["alpha_per_angstrom"])
+                        * (distance - float(raw["r0_angstrom"]))
+                    )
+                    depth = float(raw["d_e_hartree"])
+                    alpha = float(raw["alpha_per_angstrom"])
+                    energy += depth * (1.0 - exponent) ** 2
+                    coordinate_gradients.append(
+                        2.0 * depth * alpha * exponent * (1.0 - exponent)
+                    )
+                primitives.append(primitive)
+    valence_arrays = (
+        local_valence_arrays
+        if local_valence_arrays is not None
+        else _seed_local_valence_arrays(model)
+    )
+    if (
+        not fast
+        and numerical.accelerated
+        and (len(valence_arrays[0]) or len(valence_arrays[2]))
+    ):
+        valence_energy, valence_gradient, _valence_count = (
+            _native_local_valence_energy_gradient(xyz, *valence_arrays)
+        )
+        energy += valence_energy
+        gradient_angstrom += valence_gradient.reshape(-1) / BOHR_TO_ANGSTROM
+    for raw in (
+        () if fast else python_angle_records(model, numerical.accelerated)
+    ):
+        if bool(raw.get("linear_bend", False)):
+            continue
+        atoms3 = tuple(int(value) for value in raw["atoms"])
+        primitive = Primitive("angle", atoms3)
+        left_bond = Primitive("bond", (atoms3[0], atoms3[1]))
+        right_bond = Primitive("bond", (atoms3[1], atoms3[2]))
+        potential = _angle_potential_from_record(raw)
+        internal = potential.derivatives(
+            eval_primitive(left_bond, xyz),
+            eval_primitive(right_bond, xyz),
+            eval_primitive(primitive, xyz),
+        )
+        energy += internal.energy
+        primitives.extend((left_bond, right_bond, primitive))
+        coordinate_gradients.extend(float(value) for value in internal.gradient)
+    if not fast:
+        for raw in model["angles"]:
+            if not bool(raw.get("linear_bend", False)):
+                continue
+            for component_primitives, internal in _seed_linear_bend_internals(raw, xyz):
+                energy += internal.energy
+                primitives.extend(component_primitives)
+                coordinate_gradients.extend(float(value) for value in internal.gradient)
+        for raw in model.get("out_of_planes", ()):
+            component_primitives, internal = _seed_out_of_plane_internal(raw, xyz)
+            energy += internal.energy
+            primitives.extend(component_primitives)
+            coordinate_gradients.extend(float(value) for value in internal.gradient)
+    for raw in (
+        model["torsions"]
+        if fast or not numerical.accelerated
+        else ()
+    ):
+        atoms4 = tuple(int(value) for value in raw["atoms"])
+        primitive = Primitive("dihedral", atoms4)
+        torsion_bonds = (
+            Primitive("bond", (atoms4[0], atoms4[1])),
+            Primitive("bond", (atoms4[1], atoms4[2])),
+            Primitive("bond", (atoms4[2], atoms4[3])),
+        )
+        terms = tuple(
+            UFFFourierTerm(
+                float(item["amplitude_hartree"]),
+                int(item["periodicity"]),
+                float(item["phase_radian"]),
+            )
+            for item in raw["terms"]
+        )
+        if fast:
+            phi = eval_primitive(primitive, xyz)
+            value = first = 0.0
+            for term in terms:
+                argument = term.periodicity * phi - term.phase
+                value += term.amplitude * (1.0 + math.cos(argument))
+                first -= (
+                    term.amplitude * term.periodicity * math.sin(argument)
+                )
+            energy += value
+            primitives.append(primitive)
+            coordinate_gradients.append(first)
+            continue
+        factors = tuple(
+            _bond_support_from_record(item)
+            for item in raw["radial_factors"]
+        )
+        internal = BondOrderDampedTorsionPotential(
+            factors[0], factors[1], factors[2], terms
+        ).derivatives(
+            *(eval_primitive(bond, xyz) for bond in torsion_bonds),
+            eval_primitive(primitive, xyz),
+        )
+        energy += internal.energy
+        primitives.extend((*torsion_bonds, primitive))
+        coordinate_gradients.extend(float(value) for value in internal.gradient)
+    for raw in model.get('torsion_pairs', ()):
+        pair_primitives, internal = _seed_torsion_pair_internal(raw, xyz)
+        energy += internal.energy
+        primitives.extend(pair_primitives)
+        coordinate_gradients.extend(float(value) for value in internal.gradient)
+    if not fast:
+        for raw in model.get("ring_angle_corrections", ()):
+            ring_primitives, internal = _ring_angle_correction_internal(raw, xyz)
+            energy += internal.energy
+            primitives.extend(ring_primitives)
+            coordinate_gradients.extend(float(value) for value in internal.gradient)
+        for raw in model.get("hydrogen_bonds", ()):
+            hbond_primitives, internal = _zaff_hydrogen_bond_internal(raw, xyz)
+            energy += internal.energy
+            primitives.extend(hbond_primitives)
+            coordinate_gradients.extend(float(value) for value in internal.gradient)
+    if fast:
+        for raw in model.get("hydrogen_bonds", ()):
+            hbond_primitives, internal = _zaff_hydrogen_bond_internal(raw, xyz)
+            energy += internal.energy
+            primitives.extend(hbond_primitives)
+            coordinate_gradients.extend(float(value) for value in internal.gradient)
+    if primitives:
+        gradient_angstrom += primitive_b_matrix(primitives, xyz).T @ np.asarray(
+            coordinate_gradients
+        )
+
+    nonbonded = dict(model["nonbonded"])
+    policy = runtime_policy or select_mm_runtime_policy(
+        xyz,
+        cutoff_angstrom=float(nonbonded["short_range_cutoff_angstrom"]),
+        neighbor_list_minimum_atoms=int(nonbonded["neighbor_list_minimum_atoms"]),
+        fmm_minimum_atoms=int(nonbonded["fmm_minimum_atoms"]),
+        fmm_precision=float(nonbonded["fmm_precision"]),
+        require_linear_scaling=True,
+    )
+    atom_parameters = tuple(model["nonbonded_atoms"])
+    charges = np.asarray([float(item["atomic_charge"]) for item in atom_parameters])
+    gradient_bohr = gradient_angstrom * BOHR_TO_ANGSTROM
+    if not fast:
+        shared_valence_model = shared_valence_model or _gfnff_special_torsions_from_model(model)
+        shared_nci_model = shared_nci_model or _gfnff_nci_from_model(model)
+    if not fast and shared_valence_model is not None:
+        shared_valence = shared_valence_model.evaluate(xyz / BOHR_TO_ANGSTROM)
+        energy += shared_valence.energy_hartree
+        gradient_bohr += shared_valence.gradient_hartree_per_bohr
+    if not fast and shared_nci_model is not None:
+        shared_nci = shared_nci_model.evaluate(xyz / BOHR_TO_ANGSTROM)
+        energy += shared_nci.energy_hartree
+        gradient_bohr += shared_nci.gradient_hartree_per_bohr
+    cpcm_field = _model_cpcm_field(model)
+    reaction_field = _model_reaction_field(model)
+    response_model = _selected_charge_response_model(model, charge_response_model)
+    local_response = None
+    eeq_result = None
+    if response_model == "water_hbond_surrogate":
+        if water_charge_response_evaluator is None:
+            raise RuntimeError(
+                "water_hbond_surrogate requires an explicit perception callback"
+            )
+        waters = _water_groups_from_seed_model(model)
+        local_response = water_charge_response_evaluator(
+            xyz / BOHR_TO_ANGSTROM,
+            waters,
+            reference_charges_e=charges,
+            recognition=hbond_pair_list,
+        )
+        widths = np.asarray(
+            [
+                float(item["gaussian_width_bohr"])
+                for item in model["charge_response"]["sites"]
+            ]
+        )
+        local_electrostatic = evaluate_local_charge_electrostatics(
+            xyz / BOHR_TO_ANGSTROM,
+            widths,
+            local_response,
+            backend=policy.electrostatic_backend,
+            fmm_precision=float(nonbonded["fmm_precision"]),
+            fmm_minimum_sites=int(nonbonded["fmm_minimum_atoms"]),
+            reaction_field=reaction_field,
+        )
+        energy += local_electrostatic.energy_hartree
+        gradient_bohr += local_electrostatic.gradient_hartree_per_bohr
+        electrostatic_backend = local_electrostatic.backend
+        pair_correction_count = 0
+    elif response_model in {"frozen_gaussian", "variational_qeq_sqe"}:
+        electrostatic = (
+            electrostatic_energy_gradient(
+                xyz / BOHR_TO_ANGSTROM,
+                charges,
+                (),
+                atomic_numbers=tuple(
+                    int(atomic_number(symbol) or 0) for symbol in model["atoms"]
+                ),
+                electrostatic_model="gaussian_erf_all_pairs",
+                backend="auto",
+                fmm_precision=float(nonbonded["fmm_precision"]),
+                fmm_minimum_atoms=int(nonbonded["fmm_minimum_atoms"]),
+            )
+            if electrostatic_operator is None
+            else electrostatic_operator.evaluate(xyz / BOHR_TO_ANGSTROM)
+        )
+        energy += electrostatic.energy_hartree
+        gradient_bohr += electrostatic.gradient_hartree_per_bohr.reshape(-1)
+        electrostatic_backend = electrostatic.backend
+        pair_correction_count = electrostatic.pair_correction_count
+        if reaction_field is not None:
+            reaction_energy, reaction_gradient = (
+                reaction_field.reaction_energy_gradient(
+                    xyz / BOHR_TO_ANGSTROM, charges
+                )
+            )
+            energy += reaction_energy
+            gradient_bohr += reaction_gradient.reshape(-1)
+    elif response_model == "gfnff_eeq":
+        if fast:
+            raise ValueError("GFN-FF EEQ is not available in rigid-torsional ZAFF zoom")
+        if reaction_field is not None:
+            raise ValueError("GFN-FF EEQ in ZAFF does not yet support a reaction field")
+        eeq_runtime = gfnff_eeq_session or GFNFFEEQSession.from_model(model)
+        eeq_result = eeq_runtime.evaluate(xyz / BOHR_TO_ANGSTROM)
+        energy += eeq_result.energy_hartree
+        gradient_bohr += eeq_result.gradient_hartree_per_bohr
+        electrostatic_backend = eeq_result.backend
+        pair_correction_count = 0
+    else:
+        raise ValueError("unsupported ZAFF charge-response runtime model")
+    vdw_confinement = _model_vdw_confinement(model, cpcm_field=cpcm_field)
+    if vdw_confinement is not None:
+        vdw_result = vdw_confinement.evaluate(
+            xyz / BOHR_TO_ANGSTROM, model["atoms"]
+        )
+        energy += vdw_result.energy_hartree
+        gradient_bohr += vdw_result.gradient_hartree_per_bohr
+    response = None
+    response_runtime = None
+    if not fast and response_model == "variational_qeq_sqe":
+        response_runtime = charge_response_runtime or (
+            _persistent_charge_response_from_model(
+                model,
+                backend=policy.electrostatic_backend,
+                reaction_field=reaction_field,
+            )
+        )
+        response = response_runtime.solve(xyz / BOHR_TO_ANGSTROM)
+        energy += response.energy_correction_hartree
+        gradient_bohr += response.gradient_correction_hartree_per_bohr
+
+    coordinates_bohr = xyz / BOHR_TO_ANGSTROM
+    pairs = _seed_nonbonded_pairs(
+        xyz,
+        coordinates_bohr,
+        policy.short_range_backend,
+        float(nonbonded["short_range_cutoff_angstrom"]),
+        neighbor_list,
+        native=numerical.accelerated,
+    )
+    pairs = gupta_filter_vdw_pairs(model, pairs)
+    if numerical.accelerated:
+        radial_energy, radial_gradient, _pair_count = (
+            _native_damped_exppe_energy_gradient(
+                xyz,
+                np.asarray(
+                    [float(item["epsilon_hartree"]) for item in atom_parameters]
+                ),
+                np.asarray(
+                    [
+                        float(item["rmin_half_angstrom"])
+                        for item in atom_parameters
+                    ]
+                ),
+                pairs,
+                float(nonbonded["short_range_cutoff_angstrom"]),
+                apply_covalent_damping=not _seed_uses_continuous_exppe_weights(model),
+            )
+        )
+        energy += radial_energy
+        gradient_bohr += radial_gradient.reshape(-1)
+    else:
+        for left, right in pairs:
+            left_parameter, right_parameter = (
+                atom_parameters[left],
+                atom_parameters[right],
+            )
+            epsilon = math.sqrt(
+                float(left_parameter["epsilon_hartree"])
+                * float(right_parameter["epsilon_hartree"])
+            )
+            r_min = float(left_parameter["rmin_half_angstrom"]) + float(
+                right_parameter["rmin_half_angstrom"]
+            )
+            potential = exppe_from_minimum(
+                mie_minimum_derivatives(epsilon, r_min, 12.0, 6.0)
+            )
+            delta = xyz[left] - xyz[right]
+            distance = float(np.linalg.norm(delta))
+            radial_energy, radial_first, _radial_second = _seed_exppe_derivatives(
+                model, potential, distance, r_min
+            )
+            energy += radial_energy
+            pair_gradient_bohr = (
+                radial_first * BOHR_TO_ANGSTROM * delta / distance
+            )
+            gradient_bohr[3 * left : 3 * left + 3] += pair_gradient_bohr
+            gradient_bohr[3 * right : 3 * right + 3] -= pair_gradient_bohr
+    contact_energy, contact_gradient = metal_contact_contribution(model, xyz, gradient=True)
+    energy += contact_energy
+    gradient_bohr += contact_gradient
+    gupta_energy, gupta_gradient = gupta_seed_contribution(model, xyz)
+    energy += gupta_energy
+    gradient_bohr += gupta_gradient
+    fast_terms = (
+        (
+            "electrostatics",
+            "exppe_nonbonded",
+            "torsions",
+            "reaction_field",
+            "vdw_confinement",
+        )
+        if fast
+        else (
+            "covalent_bonds",
+            "angles",
+            "torsions",
+            "electrostatics",
+            "charge_response_polarization",
+            "reaction_field",
+            "exppe_nonbonded",
+            "vdw_confinement",
+        )
+    )
+    omitted_terms = (
+        ("covalent_bonds", "angles", "charge_response_polarization")
+        if fast
+        else ()
+    )
+    if not fast and response_model == "gfnff_eeq":
+        fast_terms = tuple(
+            term
+            for term in fast_terms
+            if term not in {"electrostatics", "charge_response_polarization"}
+        ) + ("gfnff_eeq",)
+    if not fast and response_model == "frozen_gaussian":
+        fast_terms = tuple(
+            term for term in fast_terms if term != "charge_response_polarization"
+        )
+    if not fast and shared_nci_model is not None:
+        fast_terms = (*fast_terms, "shared_gfnff_h_x_bonds")
+    if not fast and shared_valence_model is not None:
+        fast_terms = (*fast_terms, "shared_gfnff_special_torsion")
+    if model.get("hydrogen_bonds"):
+        fast_terms = (*fast_terms, "zaff_hydrogen_bonds")
+    if model.get("metallic_clusters"):
+        fast_terms += ("gupta_metallic_cohesion",)
+        if any(r.get("three_body") is not None for r in model["metallic_clusters"]):
+            fast_terms += ("gupta_three_body_angular",)
+    if model.get("metal_ligand_contacts"):
+        fast_terms += ("cappelli_static_charge_dipole", "metal_ligand_residual")
+    if _seed_uses_continuous_exppe_weights(model):
+        correction, correction_gradient, _, _ = _seed_continuous_exppe_correction(
+            model, coordinates_bohr,
+            cutoff_angstrom=float(nonbonded["short_range_cutoff_angstrom"]),
+        )
+        energy += correction
+        gradient_bohr += correction_gradient.reshape(-1)
+        if not fast:
+            correction, correction_gradient, _, _ = _seed_morse_partition_correction(model, xyz)
+            energy += correction
+            gradient_bohr += correction_gradient.reshape(-1)
+    return float(energy), gradient_bohr, {
+        "gupta_cluster_count": len(model.get("metallic_clusters", ())),
+        "gupta_three_body_cluster_count": sum(r.get("three_body") is not None for r in model.get("metallic_clusters", ())),
+        "backend": (
+            "zaff_fast_rigid_torsional"
+            if fast
+            else "zaff_diagonal_seed"
+        ),
+        "mm_runtime": policy.to_dict(),
+        "electrostatic_backend": electrostatic_backend,
+        "polarization_backend": (
+            "DISABLED_BY_FAST_RIGID_TORSIONAL_CONTRACT"
+            if fast
+            else (
+                "FROZEN_GAUSSIAN_CHARGES"
+                if response_model == "frozen_gaussian"
+                else (
+                "MATRIX_SHARED_LOCAL_HBOND_RESPONSE"
+                if local_response is not None
+                else (
+                    eeq_result.backend
+                    if eeq_result is not None
+                    else response.backend
+                )
+                )
+            )
+        ),
+        "cpcm_backend": (
+            "DISABLED"
+            if cpcm_field is None
+            else cpcm_field.modal_backend
+        ),
+        "reaction_field_backend": (
+            "DISABLED"
+            if reaction_field is None
+            else reaction_field.modal_backend
+        ),
+        "vdw_confinement_backend": (
+            "DISABLED"
+            if vdw_confinement is None
+            else "ELLIPSOIDAL_HOMOTHETIC_POLYNOMIAL"
+        ),
+        "polarization_iterations": (
+            eeq_result.iterations
+            if eeq_result is not None
+            else 0 if response is None else response.iterations
+        ),
+        "polarization_residual_norm": (
+            eeq_result.residual_norm
+            if eeq_result is not None
+            else 0.0 if response is None else response.residual_norm
+        ),
+        "polarization_channel_count": 0 if response is None else response.channel_count,
+        "linear_scaling_certified": bool(
+            policy.linear_scaling_certified and reaction_field is None
+            and not model.get("metallic_clusters")
+        ),
+        "linear_scaling_blockers": (
+            (() if reaction_field is None else ("reaction_field",))
+            + (("gupta_quadratic_small_cluster",) if model.get("metallic_clusters") else ())
+        ),
+        "coordinate_transform_backend": (
+            "NONE_DIRECT_CARTESIAN_DIHEDRALS"
+            if fast
+            else "MATRIX_PRIMITIVE_ANALYTIC"
+        ),
+        "pair_correction_count": pair_correction_count,
+        "included_terms": fast_terms,
+        "omitted_terms": omitted_terms,
+        "gradient_backend": "ANALYTIC_CARTESIAN",
+        "zaff_gfnff_components": tuple(sorted(_zaff_gfnff_components(model))),
+    }
+
+
+def _water_groups_from_seed_model(
+    model: Mapping[str, Any],
+) -> tuple[tuple[int, int, int], ...]:
+    """Return O-H-H groups without assuming contiguous atom ordering."""
+
+    atoms = tuple(str(value).strip().upper() for value in model["atoms"])
+    if any(atom not in {"O", "H"} for atom in atoms):
+        raise ValueError(
+            "the closed-form water response currently requires an all-water system"
+        )
+    adjacency: dict[int, list[int]] = {index: [] for index in range(len(atoms))}
+    for item in model["bonds"]:
+        left, right = (int(value) for value in item["atoms"])
+        adjacency[left].append(right)
+        adjacency[right].append(left)
+    waters: list[tuple[int, int, int]] = []
+    assigned: set[int] = set()
+    for oxygen, atom in enumerate(atoms):
+        if atom != "O":
+            continue
+        hydrogens = sorted(
+            neighbor
+            for neighbor in adjacency[oxygen]
+            if atoms[neighbor] == "H"
+        )
+        if len(hydrogens) != 2:
+            raise ValueError("each surrogate water oxygen must have exactly two hydrogens")
+        group = (oxygen, hydrogens[0], hydrogens[1])
+        if any(index in assigned for index in group):
+            raise ValueError("surrogate water groups overlap")
+        assigned.update(group)
+        waters.append(group)
+    if len(assigned) != len(atoms):
+        raise ValueError("every atom must belong to one surrogate water group")
+    return tuple(waters)
+
+
+def _seed_hessian_vector_product(
+    model: Mapping[str, Any],
+    coordinates_angstrom: np.ndarray,
+    vector_bohr: np.ndarray,
+    *,
+    fast: bool = False,
+    neighbor_list: PersistentVerletNeighborList | None = None,
+    electrostatic_operator: PersistentGaussianElectrostaticOperator | None = None,
+    charge_response_runtime: (
+        PersistentSplitChargeResponse | PersistentAllPairSplitChargeResponse | None
+    ) = None,
+    runtime_policy: MMRuntimePolicy | None = None,
+    morse_bond_arrays: tuple[
+        np.ndarray, np.ndarray, np.ndarray, np.ndarray
+    ] | None = None,
+    inverse_power_bond_arrays: tuple[
+        np.ndarray, np.ndarray, np.ndarray, np.ndarray
+    ] | None = None,
+    spf_bond_arrays: tuple[
+        np.ndarray, np.ndarray, np.ndarray
+    ] | None = None,
+    gaussian_bond_arrays: tuple[
+        np.ndarray, np.ndarray, np.ndarray, np.ndarray
+    ] | None = None,
+    dynamic_gaussian_bond_arrays: tuple[np.ndarray, ...] | None = None,
+    dynamic_gaussian_bond_arrays_prepared: bool = False,
+    local_valence_arrays: tuple[np.ndarray, ...] | None = None,
+    include_fixed_reaction_field: bool = True,
+    include_fixed_electrostatics: bool = True,
+    include_exppe: bool = True,
+    include_local_valence: bool = True,
+    include_charge_response: bool = True,
+    charge_response_model: str | None = None,
+    shared_valence_model: GFNFFValenceModel | None = None,
+    shared_nci_model: GFNFFNCIModel | None = None,
+    gfnff_eeq_session: GFNFFEEQSession | None = None,
+    nonbonded_pairs: tuple[tuple[int, int], ...] | np.ndarray | None = None,
+) -> np.ndarray:
+    """Apply the exact analytic seed Hessian without numerical differentiation."""
+
+    xyz = np.asarray(coordinates_angstrom, dtype=float)
+    direction = np.asarray(vector_bohr, dtype=float).reshape(-1)
+    if xyz.shape != (len(model["atoms"]), 3) or direction.size != xyz.size:
+        raise ValueError("ZAFF seed Hessian-vector dimensions are inconsistent")
+    product = np.zeros(xyz.size)
+    numerical = native_zaff_backend(len(xyz))
+    if not fast:
+        morse_arrays = (
+            morse_bond_arrays
+            if morse_bond_arrays is not None
+            else _seed_morse_bond_arrays(model)
+        )
+        inverse_power_arrays = (
+            inverse_power_bond_arrays
+            if inverse_power_bond_arrays is not None
+            else _seed_inverse_power_bond_arrays(model)
+        )
+        spf_arrays = (
+            spf_bond_arrays
+            if spf_bond_arrays is not None
+            else _seed_spf_bond_arrays(model)
+        )
+        gaussian_arrays = (
+            gaussian_bond_arrays
+            if gaussian_bond_arrays is not None
+            else _seed_gaussian_bond_arrays(model)
+        )
+        if numerical.accelerated and len(morse_arrays[0]):
+            bond_product, _bond_count = _native_morse_bond_hessian_vector(
+                xyz,
+                *morse_arrays,
+                direction.reshape(xyz.shape),
+            )
+            product += bond_product.reshape(-1)
+        if numerical.accelerated and len(inverse_power_arrays[0]):
+            bond_product, _bond_count = _native_inverse_power_bond_hessian_vector(
+                xyz,
+                *inverse_power_arrays,
+                direction.reshape(xyz.shape),
+            )
+            product += bond_product.reshape(-1)
+        if numerical.accelerated and len(spf_arrays[0]):
+            bond_product, _bond_count = _native_spf_bond_hessian_vector(
+                xyz,
+                *spf_arrays,
+                direction.reshape(xyz.shape),
+            )
+            product += bond_product.reshape(-1)
+        if numerical.accelerated and len(gaussian_arrays[0]):
+            bond_product, _bond_count = _native_gaussian_bond_hessian_vector(
+                xyz,
+                *gaussian_arrays,
+                direction.reshape(xyz.shape),
+            )
+            product += bond_product.reshape(-1)
+        dynamic_arrays = (
+            dynamic_gaussian_bond_arrays
+            if dynamic_gaussian_bond_arrays_prepared
+            else _seed_dynamic_gaussian_bond_arrays(model, xyz, neighbor_list)
+        )
+        if dynamic_arrays is not None:
+            if numerical.accelerated:
+                bond_product, _bond_count = (
+                    _native_dynamic_gaussian_bond_hessian_vector(
+                        xyz,
+                        *dynamic_arrays[:7],
+                        direction.reshape(xyz.shape),
+                        *dynamic_arrays[7:],
+                    )
+                )
+            else:
+                _energy, _gradient, product_angstrom, _cn = (
+                    GFNFFDynamicGaussianBondModel(*dynamic_arrays).evaluate(
+                        xyz, direction.reshape(xyz.shape)
+                    )
+                )
+                assert product_angstrom is not None
+                bond_product = product_angstrom * BOHR_TO_ANGSTROM**2
+            product += bond_product.reshape(-1)
+        for raw in (() if numerical.accelerated else model["bonds"]):
+            if _bond_functional_form(raw) != "CONSTRAINED_SPF_STRETCH":
+                continue
+            primitive = Primitive(
+                "bond", tuple(int(value) for value in raw["atoms"])
+            )
+            radial = _spf_bond_potential(raw).derivatives(
+                eval_primitive(primitive, xyz)
+            )
+            product += _internal_term_hessian_vector_product(
+                (primitive,),
+                np.asarray([radial.first]),
+                np.asarray([[radial.second]]),
+                xyz,
+                direction,
+            )
+        if not numerical.accelerated:
+            for raw in model["bonds"]:
+                if raw.get("reference_response") == "DYNAMIC_GFNFF_LOG_CN":
+                    continue
+                if _bond_functional_form(raw) == "CONSTRAINED_SPF_STRETCH":
+                    continue
+                primitive = Primitive(
+                    "bond", tuple(int(value) for value in raw["atoms"])
+                )
+                distance = eval_primitive(primitive, xyz)
+                if _bond_functional_form(raw) == "GFNFF_GAUSSIAN":
+                    radial = _gaussian_bond_potential(raw).derivatives(distance)
+                    gradient_internal = np.asarray([radial.first])
+                    hessian_internal = np.asarray([[radial.second]])
+                elif _bond_functional_form(raw) == "INVERSE_POWER_STRETCH":
+                    radial = _inverse_power_bond_potential(raw).derivatives(distance)
+                    gradient_internal = np.asarray([radial.first])
+                    hessian_internal = np.asarray([[radial.second]])
+                else:
+                    alpha = float(raw["alpha_per_angstrom"])
+                    depth = float(raw["d_e_hartree"])
+                    exponent = math.exp(
+                        -alpha * (distance - float(raw["r0_angstrom"]))
+                    )
+                    gradient_internal = np.asarray(
+                        [2.0 * depth * alpha * exponent * (1.0 - exponent)]
+                    )
+                    hessian_internal = np.asarray(
+                        [
+                            [
+                                2.0
+                                * depth
+                                * alpha**2
+                                * (2.0 * exponent**2 - exponent)
+                            ]
+                        ]
+                    )
+                product += _internal_term_hessian_vector_product(
+                    (primitive,),
+                    gradient_internal,
+                    hessian_internal,
+                    xyz,
+                    direction,
+                )
+    valence_arrays = (
+        local_valence_arrays
+        if local_valence_arrays is not None
+        else _seed_local_valence_arrays(model)
+    )
+    if (
+        include_local_valence
+        and not fast
+        and numerical.accelerated
+        and (len(valence_arrays[0]) or len(valence_arrays[2]))
+    ):
+        valence_product, _valence_count = _native_local_valence_hessian_vector(
+            xyz, *valence_arrays, direction.reshape(xyz.shape)
+        )
+        product += valence_product.reshape(-1)
+    for raw in (
+        () if fast else python_angle_records(model, numerical.accelerated)
+    ):
+        if bool(raw.get("linear_bend", False)):
+            continue
+        atoms3 = tuple(int(value) for value in raw["atoms"])
+        primitives = (
+            Primitive("bond", (atoms3[0], atoms3[1])),
+            Primitive("bond", (atoms3[1], atoms3[2])),
+            Primitive("angle", atoms3),
+        )
+        internal = _angle_potential_from_record(raw).derivatives(
+            *(eval_primitive(item, xyz) for item in primitives))
+        product += _internal_term_hessian_vector_product(
+            primitives,
+            internal.gradient,
+            internal.hessian,
+            xyz,
+            direction,
+        )
+    if not fast:
+        for raw in model["angles"]:
+            if not bool(raw.get("linear_bend", False)):
+                continue
+            for component_primitives, internal in _seed_linear_bend_internals(raw, xyz):
+                product += _internal_term_hessian_vector_product(
+                    component_primitives,
+                    internal.gradient,
+                    internal.hessian,
+                    xyz,
+                    direction,
+                )
+        for raw in model.get("out_of_planes", ()):
+            component_primitives, internal = _seed_out_of_plane_internal(raw, xyz)
+            product += _internal_term_hessian_vector_product(
+                component_primitives,
+                internal.gradient,
+                internal.hessian,
+                xyz,
+                direction,
+            )
+    # Ring corrections are not part of the fixed-width native angle table:
+    # each carries the complete, variable-length closure path.  They must
+    # therefore remain in the HVP sweep even when ordinary local valence
+    # blocks were assembled as one dense native Hessian above.
+    if not fast:
+        for raw in model.get("ring_angle_corrections", ()):
+            ring_primitives, internal = _ring_angle_correction_internal(raw, xyz)
+            product += _internal_term_hessian_vector_product(
+                ring_primitives,
+                internal.gradient,
+                internal.hessian,
+                xyz,
+                direction,
+            )
+        for raw in model.get("hydrogen_bonds", ()):
+            hbond_primitives, internal = _zaff_hydrogen_bond_internal(raw, xyz)
+            product += _internal_term_hessian_vector_product(
+                hbond_primitives,
+                internal.gradient,
+                internal.hessian,
+                xyz,
+                direction,
+            )
+    if fast:
+        for raw in model.get("hydrogen_bonds", ()):
+            hbond_primitives, internal = _zaff_hydrogen_bond_internal(raw, xyz)
+            product += _internal_term_hessian_vector_product(
+                hbond_primitives,
+                internal.gradient,
+                internal.hessian,
+                xyz,
+                direction,
+            )
+    for raw in (
+        model["torsions"]
+        if fast or not numerical.accelerated
+        else ()
+    ):
+        atoms4 = tuple(int(value) for value in raw["atoms"])
+        if fast:
+            primitive = Primitive("dihedral", atoms4)
+            phi = eval_primitive(primitive, xyz)
+            first = second = 0.0
+            for item in raw["terms"]:
+                amplitude = float(item["amplitude_hartree"])
+                periodicity = int(item["periodicity"])
+                argument = periodicity * phi - float(item["phase_radian"])
+                first -= amplitude * periodicity * math.sin(argument)
+                second -= amplitude * periodicity**2 * math.cos(argument)
+            product += _internal_term_hessian_vector_product(
+                (primitive,),
+                np.asarray([first]),
+                np.asarray([[second]]),
+                xyz,
+                direction,
+            )
+            continue
+        primitives = (
+            Primitive("bond", (atoms4[0], atoms4[1])),
+            Primitive("bond", (atoms4[1], atoms4[2])),
+            Primitive("bond", (atoms4[2], atoms4[3])),
+            Primitive("dihedral", atoms4),
+        )
+        factors = tuple(
+            _bond_support_from_record(item)
+            for item in raw["radial_factors"]
+        )
+        internal = BondOrderDampedTorsionPotential(
+            factors[0],
+            factors[1],
+            factors[2],
+            tuple(
+                UFFFourierTerm(
+                    float(item["amplitude_hartree"]),
+                    int(item["periodicity"]),
+                    float(item["phase_radian"]),
+                )
+                for item in raw["terms"]
+            ),
+        ).derivatives(*(eval_primitive(item, xyz) for item in primitives))
+        product += _internal_term_hessian_vector_product(
+            primitives,
+            internal.gradient,
+            internal.hessian,
+            xyz,
+            direction,
+        )
+
+    for raw in model.get('torsion_pairs', ()):
+        primitives, internal = _seed_torsion_pair_internal(raw, xyz)
+        product += _internal_term_hessian_vector_product(
+            primitives, internal.gradient, internal.hessian, xyz, direction)
+    if not fast:
+        shared_valence_model = shared_valence_model or _gfnff_special_torsions_from_model(model)
+        shared_nci_model = shared_nci_model or _gfnff_nci_from_model(model)
+    if not fast and shared_valence_model is not None:
+        product += shared_valence_model.hessian_vector_product(
+            xyz / BOHR_TO_ANGSTROM,
+            direction.reshape(xyz.shape),
+        )
+    if not fast and shared_nci_model is not None:
+        product += shared_nci_model.hessian_vector_product(
+            xyz / BOHR_TO_ANGSTROM,
+            direction.reshape(xyz.shape),
+        )
+
+    nonbonded = dict(model["nonbonded"])
+    atom_parameters = tuple(model["nonbonded_atoms"])
+    charges = np.asarray([float(item["atomic_charge"]) for item in atom_parameters])
+    coordinates_bohr = xyz / BOHR_TO_ANGSTROM
+    cpcm_field = _model_cpcm_field(model)
+    reaction_field = _model_reaction_field(model)
+    response_model = _selected_charge_response_model(model, charge_response_model)
+    if response_model == "gfnff_eeq":
+        if fast:
+            raise ValueError("GFN-FF EEQ is not available in rigid-torsional ZAFF zoom")
+        if reaction_field is not None:
+            raise ValueError("GFN-FF EEQ in ZAFF does not yet support a reaction field")
+        eeq_runtime = gfnff_eeq_session or GFNFFEEQSession.from_model(model)
+        product += eeq_runtime.hessian_vector_product(
+            coordinates_bohr, direction.reshape(xyz.shape)
+        )
+    elif include_fixed_electrostatics:
+        if electrostatic_operator is None:
+            product += electrostatic_hessian_vector_product(
+                coordinates_bohr,
+                charges,
+                direction,
+                (),
+                atomic_numbers=tuple(
+                    int(atomic_number(symbol) or 0) for symbol in model["atoms"]
+                ),
+                electrostatic_model="gaussian_erf_all_pairs",
+                backend="auto",
+                fmm_precision=float(nonbonded["fmm_precision"]),
+                fmm_minimum_atoms=int(nonbonded["fmm_minimum_atoms"]),
+            )
+        else:
+            product += electrostatic_operator.hessian_vector_product(
+                coordinates_bohr,
+                direction,
+            )
+    if (
+        response_model != "gfnff_eeq"
+        and reaction_field is not None
+        and include_fixed_reaction_field
+    ):
+        product += reaction_field.hessian_vector_product(
+            coordinates_bohr, charges, direction
+        )
+    vdw_confinement = _model_vdw_confinement(model, cpcm_field=cpcm_field)
+    if vdw_confinement is not None:
+        product += vdw_confinement.hessian_vector_product(
+            coordinates_bohr, model["atoms"], direction
+        )
+    if include_charge_response and not fast and response_model == "variational_qeq_sqe":
+        if charge_response_runtime is None:
+            response_runtime = _persistent_charge_response_from_model(
+                model,
+                backend="auto",
+                reaction_field=reaction_field,
+            )
+            product += response_runtime.hessian_vector_product(
+                coordinates_bohr,
+                direction,
+            )
+        else:
+            product += charge_response_runtime.hessian_vector_product(
+                coordinates_bohr,
+                direction,
+            )
+
+    policy = runtime_policy or select_mm_runtime_policy(
+        xyz,
+        cutoff_angstrom=float(nonbonded["short_range_cutoff_angstrom"]),
+        neighbor_list_minimum_atoms=int(nonbonded["neighbor_list_minimum_atoms"]),
+        fmm_minimum_atoms=int(nonbonded["fmm_minimum_atoms"]),
+        fmm_precision=float(nonbonded["fmm_precision"]),
+        require_linear_scaling=True,
+    )
+    pairs = (
+        nonbonded_pairs
+        if nonbonded_pairs is not None
+        else _seed_nonbonded_pairs(
+            xyz,
+            coordinates_bohr,
+            policy.short_range_backend,
+            float(nonbonded["short_range_cutoff_angstrom"]),
+            neighbor_list,
+            native=numerical.accelerated,
+        )
+    )
+    pairs = gupta_filter_vdw_pairs(model, pairs)
+    direction_xyz = direction.reshape(xyz.shape)
+    if include_exppe and numerical.accelerated:
+        radial_product, _pair_count = _native_damped_exppe_hessian_vector(
+            xyz,
+            np.asarray(
+                [float(item["epsilon_hartree"]) for item in atom_parameters]
+            ),
+            np.asarray(
+                [float(item["rmin_half_angstrom"]) for item in atom_parameters]
+            ),
+            pairs,
+            float(nonbonded["short_range_cutoff_angstrom"]),
+            direction_xyz,
+            apply_covalent_damping=not _seed_uses_continuous_exppe_weights(model),
+        )
+        product += radial_product.reshape(-1)
+    elif include_exppe:
+        for left, right in pairs:
+            left_parameter, right_parameter = (
+                atom_parameters[left],
+                atom_parameters[right],
+            )
+            epsilon = math.sqrt(
+                float(left_parameter["epsilon_hartree"])
+                * float(right_parameter["epsilon_hartree"])
+            )
+            r_min = float(left_parameter["rmin_half_angstrom"]) + float(
+                right_parameter["rmin_half_angstrom"]
+            )
+            radial = exppe_from_minimum(
+                mie_minimum_derivatives(epsilon, r_min, 12.0, 6.0)
+            )
+            delta = xyz[left] - xyz[right]
+            distance = float(np.linalg.norm(delta))
+            unit = delta / distance
+            _energy, first, second = _seed_exppe_derivatives(
+                model, radial, distance, r_min
+            )
+            block = (second - first / distance) * np.outer(unit, unit)
+            block += (first / distance) * np.eye(3)
+            pair_direction = direction_xyz[left] - direction_xyz[right]
+            pair_product = BOHR_TO_ANGSTROM**2 * (block @ pair_direction)
+            product[3 * left : 3 * left + 3] += pair_product
+            product[3 * right : 3 * right + 3] -= pair_product
+    product += gupta_seed_contribution(model, xyz, direction)[1]
+    product += metal_contact_contribution(model, xyz, vector_bohr=direction)[1]
+    if _seed_uses_continuous_exppe_weights(model):
+        _, _, correction_product, _ = _seed_continuous_exppe_correction(
+            model, coordinates_bohr,
+            cutoff_angstrom=float(nonbonded["short_range_cutoff_angstrom"]),
+            vector_bohr=direction_xyz,
+        )
+        if correction_product is not None:
+            product += correction_product.reshape(-1)
+        if not fast:
+            _, _, correction_product, _ = _seed_morse_partition_correction(
+                model, xyz, vector_bohr=direction_xyz,
+            )
+            if correction_product is not None:
+                product += correction_product.reshape(-1)
+    return product
+
+
+def _seed_nonbonded_pairs(
+    coordinates_angstrom: np.ndarray,
+    coordinates_bohr: np.ndarray,
+    short_range_backend: str,
+    cutoff_angstrom: float,
+    neighbor_list: PersistentVerletNeighborList | None,
+    *,
+    native: bool,
+) -> tuple[tuple[int, int], ...] | np.ndarray:
+    if short_range_backend == "spatial_neighbor_list":
+        if neighbor_list is not None:
+            if native:
+                return neighbor_list.native_candidates(coordinates_bohr)
+            return neighbor_list.pairs(coordinates_bohr)
+        pairs = build_nonbonded_neighbor_list(
+            coordinates_bohr,
+            cutoff_bohr=float(cutoff_angstrom) / BOHR_TO_ANGSTROM,
+        )
+    else:
+        left, right = np.triu_indices(len(coordinates_angstrom), k=1)
+        if native:
+            return np.column_stack((left, right)).astype(np.intp, copy=False)
+        return tuple(zip(left.tolist(), right.tolist(), strict=True))
+    if native:
+        return np.asarray(pairs, dtype=np.intp).reshape(-1, 2)
+    return pairs
+
+
+def _seed_morse_bond_arrays(
+    model: Mapping[str, Any],
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    records = tuple(
+        raw
+        for raw in model["bonds"]
+        if _bond_functional_form(raw) == "MORSE"
+    )
+    arrays = (
+        np.asarray(
+            [tuple(int(value) for value in raw["atoms"]) for raw in records],
+            dtype=np.intp,
+        ).reshape(-1, 2),
+        np.asarray(
+            [float(raw["d_e_hartree"]) for raw in records],
+            dtype=float,
+        ),
+        np.asarray(
+            [float(raw["alpha_per_angstrom"]) for raw in records],
+            dtype=float,
+        ),
+        np.asarray(
+            [float(raw["r0_angstrom"]) for raw in records],
+            dtype=float,
+        ),
+    )
+    for array in arrays:
+        array.setflags(write=False)
+    return arrays
+
+
+def _seed_inverse_power_bond_arrays(
+    model: Mapping[str, Any],
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    records = tuple(
+        raw
+        for raw in model["bonds"]
+        if _bond_functional_form(raw) == "INVERSE_POWER_STRETCH"
+    )
+    arrays = (
+        np.asarray(
+            [tuple(int(value) for value in raw["atoms"]) for raw in records],
+            dtype=np.intp,
+        ).reshape(-1, 2),
+        np.asarray([float(raw["d_e_hartree"]) for raw in records], dtype=float),
+        np.asarray([float(raw["exponent"]) for raw in records], dtype=float),
+        np.asarray([float(raw["r0_angstrom"]) for raw in records], dtype=float),
+    )
+    for array in arrays:
+        array.setflags(write=False)
+    return arrays
+
+
+def _spf_coefficients(record: Mapping[str, Any]) -> tuple[float, ...]:
+    canonical = record.get("spf_coefficients_hartree")
+    historical = record.get("coefficients_hartree")
+    if canonical is None and historical is None:
+        raise ValueError("SPF coefficients are required")
+    if canonical is not None and historical is not None and tuple(canonical) != tuple(historical):
+        raise ValueError("conflicting SPF coefficient representations")
+    return tuple(float(value) for value in (canonical if canonical is not None else historical))
+
+
+def _seed_spf_bond_arrays(
+    model: Mapping[str, Any],
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    records = tuple(
+        raw
+        for raw in model["bonds"]
+        if _bond_functional_form(raw) == "CONSTRAINED_SPF_STRETCH"
+    )
+    width = max(
+        (len(_spf_coefficients(raw)) for raw in records),
+        default=1,
+    )
+    coefficients = np.zeros((len(records), width), dtype=float)
+    for row, raw in enumerate(records):
+        values = np.asarray(_spf_coefficients(raw), dtype=float)
+        coefficients[row, : len(values)] = values
+    arrays = (
+        np.asarray(
+            [tuple(int(value) for value in raw["atoms"]) for raw in records],
+            dtype=np.intp,
+        ).reshape(-1, 2),
+        coefficients,
+        np.asarray([float(raw["r0_angstrom"]) for raw in records], dtype=float),
+    )
+    for array in arrays:
+        array.setflags(write=False)
+    return arrays
+
+
+def _seed_gaussian_bond_arrays(
+    model: Mapping[str, Any],
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    """Pack GFN-FF Gaussian bond records once for the native runtime."""
+
+    records = tuple(
+        raw
+        for raw in model["bonds"]
+        if _bond_functional_form(raw) == "GFNFF_GAUSSIAN"
+        and raw.get("reference_response") != "DYNAMIC_GFNFF_LOG_CN"
+    )
+    arrays = (
+        np.asarray(
+            [tuple(int(value) for value in raw["atoms"]) for raw in records],
+            dtype=np.intp,
+        ).reshape(-1, 2),
+        np.asarray(
+            [float(raw["amplitude_hartree"]) for raw in records],
+            dtype=float,
+        ),
+        np.asarray(
+            [float(raw["exponent_per_angstrom2"]) for raw in records],
+            dtype=float,
+        ),
+        np.asarray(
+            [float(raw["r0_angstrom"]) for raw in records],
+            dtype=float,
+        ),
+    )
+    for array in arrays:
+        array.setflags(write=False)
+    return arrays
+
+
+def _seed_dynamic_gaussian_bond_arrays(
+    model: Mapping[str, Any],
+    coordinates_angstrom: np.ndarray,
+    neighbor_list: PersistentVerletNeighborList | None,
+) -> tuple[np.ndarray, ...] | None:
+    """Pack sparse dynamic-CN bonds without constructing dense derivatives."""
+
+    records = tuple(
+        raw
+        for raw in model["bonds"]
+        if _bond_functional_form(raw) == "GFNFF_GAUSSIAN"
+        and raw.get("reference_response") == "DYNAMIC_GFNFF_LOG_CN"
+    )
+    if not records:
+        return None
+    coordination = model.get("gfnff_coordination")
+    if not isinstance(coordination, Mapping):
+        raise ValueError("dynamic GFN-FF bonds require a coordination record")
+    cutoff_angstrom = float(coordination["cutoff_angstrom"])
+    coordinates_bohr = coordinates_angstrom / BOHR_TO_ANGSTROM
+    cutoff_bohr = cutoff_angstrom / BOHR_TO_ANGSTROM
+    if neighbor_list is not None and neighbor_list.cutoff_bohr >= cutoff_bohr:
+        candidates = neighbor_list.native_candidates(coordinates_bohr)
+        delta = coordinates_angstrom[candidates[:, 0]] - coordinates_angstrom[candidates[:, 1]]
+        pairs = candidates[np.sum(delta * delta, axis=1) <= cutoff_angstrom**2]
+    else:
+        pairs = np.asarray(
+            build_nonbonded_neighbor_list(
+                coordinates_bohr, cutoff_bohr=cutoff_bohr
+            ),
+            dtype=np.intp,
+        ).reshape(-1, 2)
+    atom_radii = np.asarray(coordination["covalent_radii_angstrom"], dtype=float)
+    if len(atom_radii) != len(coordinates_angstrom):
+        raise ValueError("GFN-FF coordination radii do not cover all atoms")
+    arrays = (
+        pairs,
+        atom_radii[pairs[:, 0]] + atom_radii[pairs[:, 1]],
+        np.asarray([raw["atoms"] for raw in records], dtype=np.intp).reshape(-1, 2),
+        np.asarray([raw["amplitude_hartree"] for raw in records], dtype=float),
+        np.asarray([raw["exponent_per_angstrom2"] for raw in records], dtype=float),
+        np.asarray([raw["reference_base_angstrom"] for raw in records], dtype=float),
+        np.asarray(
+            [raw["reference_cn_coefficients_angstrom"] for raw in records],
+            dtype=float,
+        ).reshape(-1, 2),
+        float(coordination.get("cn_max", 4.4)),
+        float(coordination.get("steepness", 7.5)),
+    )
+    return arrays
+
+
+def _bond_functional_form(record: Mapping[str, Any]) -> str:
+    value = (
+        str(record.get("functional_form", "MORSE"))
+        .strip()
+        .upper()
+        .replace("-", "_")
+    )
+    aliases = {
+        "MORSE": "MORSE",
+        "CONSTRAINED_SPF_STRETCH": "CONSTRAINED_SPF_STRETCH",
+        "SPF_STRETCH": "CONSTRAINED_SPF_STRETCH",
+        "SPF": "CONSTRAINED_SPF_STRETCH",
+        "SPF_INVERSE_DISTANCE": "CONSTRAINED_SPF_STRETCH",
+        "SIMONS_PARR_FINLAN_INVERSE_DISTANCE": "CONSTRAINED_SPF_STRETCH",
+        "INVERSE_POWER_STRETCH": "INVERSE_POWER_STRETCH",
+        "INVERSE_POWER": "INVERSE_POWER_STRETCH",
+        "GENERALIZED_KRATZER": "INVERSE_POWER_STRETCH",
+        "GFNFF_GAUSSIAN": "GFNFF_GAUSSIAN",
+        "GFN_FF_GAUSSIAN": "GFNFF_GAUSSIAN",
+        "GAUSSIAN": "GFNFF_GAUSSIAN",
+    }
+    try:
+        return aliases[value]
+    except KeyError as exc:
+        raise ValueError(f"unsupported covalent bond functional form: {value}") from exc
+
+
+def _gaussian_bond_potential(record: Mapping[str, Any]) -> GaussianBondPotential:
+    return GaussianBondPotential(
+        amplitude_hartree=float(record["amplitude_hartree"]),
+        exponent_per_angstrom2=float(record["exponent_per_angstrom2"]),
+        reference_distance_angstrom=float(record["r0_angstrom"]),
+    )
+
+
+def _inverse_power_bond_potential(
+    record: Mapping[str, Any],
+) -> InversePowerStretchPotential:
+    return InversePowerStretchPotential(
+        depth=float(record["d_e_hartree"]),
+        r0=float(record["r0_angstrom"]),
+        exponent=float(record["exponent"]),
+    )
+
+
+def _spf_bond_potential(record: Mapping[str, Any]) -> SPFStretchPotential:
+    return SPFStretchPotential(
+        r0=float(record["r0_angstrom"]),
+        coefficients=tuple(
+            float(value) for value in _spf_coefficients(record)
+        ),
+    )
+
+
+def _ring_angle_correction_internal(
+    record: Mapping[str, Any],
+    coordinates_angstrom: np.ndarray,
+):
+    """Evaluate one cycle-supported ring donor in primitive coordinates."""
+
+    cycle_records = tuple(record["cycle_bonds"])
+    cycle_primitives = tuple(
+        Primitive("bond", tuple(int(value) for value in item["atoms"]))
+        for item in cycle_records
+    )
+    angle_primitive = Primitive(
+        "angle", tuple(int(value) for value in record["atoms"])
+    )
+    potential = RingSupportedAngleCorrectionPotential(
+        base_force_constant=2.0 * float(record["base_k_hartree_per_radian2"]),
+        base_theta0=float(record["base_theta0_radian"]),
+        ring_force_constant=2.0 * float(record["ring_k_hartree_per_radian2"]),
+        ring_theta0=float(record["ring_theta0_radian"]),
+        cycle_bonds=tuple(
+            _bond_support_from_record(item["radial_factor"])
+            for item in cycle_records
+        ),
+        path_weight=float(record.get("path_weight", 1.0)),
+    )
+    primitives = (*cycle_primitives, angle_primitive)
+    internal = potential.derivatives(
+        tuple(eval_primitive(item, coordinates_angstrom) for item in cycle_primitives),
+        eval_primitive(angle_primitive, coordinates_angstrom),
+    )
+    return primitives, internal
+
+
+def _seed_linear_bend_internals(
+    record: Mapping[str, Any], coordinates_angstrom: np.ndarray
+):
+    """Return the two regular transverse components of a linear bend."""
+
+    atoms3 = tuple(int(value) for value in record["atoms"])
+    left_bond = Primitive("bond", (atoms3[0], atoms3[1]))
+    right_bond = Primitive("bond", (atoms3[1], atoms3[2]))
+    factors = tuple(
+        _bond_support_from_record(item) for item in record["radial_factors"]
+    )
+    potential = BondOrderDampedAnglePotential(
+        2.0 * float(record["k_hartree_per_radian2"]),
+        0.0,
+        factors[0],
+        factors[1],
+    )
+    for mode in (-1, -2):
+        bend = Primitive("linear_bend", atoms3, mode=mode)
+        primitives = (left_bond, right_bond, bend)
+        internal = potential.derivatives(
+            eval_primitive(left_bond, coordinates_angstrom),
+            eval_primitive(right_bond, coordinates_angstrom),
+            eval_primitive(bend, coordinates_angstrom),
+        )
+        yield primitives, internal
+
+
+def _seed_out_of_plane_internal(
+    record: Mapping[str, Any], coordinates_angstrom: np.ndarray
+):
+    atoms4 = tuple(int(value) for value in record["atoms"])
+    center, first, second, out = atoms4
+    bond_primitives = (
+        Primitive("bond", (center, first)),
+        Primitive("bond", (center, second)),
+        Primitive("bond", (center, out)),
+    )
+    primitive = Primitive("out_of_plane", atoms4)
+    factors = tuple(
+        _bond_support_from_record(item) for item in record["radial_factors"]
+    )
+    potential = BondOrderDampedOutOfPlanePotential(
+        factors[0],
+        factors[1],
+        factors[2],
+        EvenOutOfPlanePolynomial(
+            c0=float(record["c0_hartree"]),
+            c2=float(record["c2_hartree"]),
+            c4=float(record["c4_hartree"]),
+            c6=float(record["c6_hartree"]),
+        ),
+    )
+    primitives = (*bond_primitives, primitive)
+    internal = potential.derivatives(
+        *(eval_primitive(item, coordinates_angstrom) for item in primitives)
+    )
+    return primitives, internal
+
+
+def _seed_local_valence_arrays(
+    model: Mapping[str, Any],
+) -> tuple[np.ndarray, ...]:
+    """Pack angle/torsion records once for the portable native runtime."""
+
+    def factor_fields(factor: Mapping[str, Any]) -> tuple[float, float, float, float]:
+        compact = str(factor.get("support_mode", "")).upper() == "COMPACT_C4_PLATEAU"
+        return (
+            float(factor["reference_distance_angstrom"]),
+            0.0 if compact else float(factor["covalent_radius_sum_angstrom"]),
+            float(factor.get("taper_start_angstrom", 0.0)),
+            float(factor.get("taper_cutoff_angstrom", 0.0)),
+        )
+
+    angle_records = tuple(
+        raw for raw in model["angles"] if not bool(raw.get("linear_bend", False))
+        and raw.get("functional_form") != COORDINATION_ANGLE_FORM
+    )
+    torsion_records = tuple(model["torsions"])
+    angle_atoms = np.asarray(
+        [tuple(int(value) for value in raw["atoms"]) for raw in angle_records],
+        dtype=np.intp,
+    ).reshape(-1, 3)
+    angle_parameters = np.asarray(
+        [
+            (
+                2.0 * float(raw["k_hartree_per_radian2"]),
+                float(raw["theta0_radian"]),
+                *factor_fields(raw["radial_factors"][0]),
+                *factor_fields(raw["radial_factors"][1]),
+            )
+            for raw in angle_records
+        ],
+        dtype=float,
+    ).reshape(-1, 10)
+    torsion_atoms = np.asarray(
+        [tuple(int(value) for value in raw["atoms"]) for raw in torsion_records],
+        dtype=np.intp,
+    ).reshape(-1, 4)
+    torsion_parameters = np.asarray(
+        [
+            tuple(
+                value
+                for factor in raw["radial_factors"]
+                for value in factor_fields(factor)
+            )
+            for raw in torsion_records
+        ],
+        dtype=float,
+    ).reshape(-1, 12)
+    offsets = np.zeros(len(torsion_records) + 1, dtype=np.intp)
+    for index, raw in enumerate(torsion_records):
+        offsets[index + 1] = offsets[index] + len(raw["terms"])
+    terms = np.asarray(
+        [
+            (
+                float(term["amplitude_hartree"]),
+                float(term["periodicity"]),
+                float(term["phase_radian"]),
+            )
+            for raw in torsion_records
+            for term in raw["terms"]
+        ],
+        dtype=float,
+    ).reshape(-1, 3)
+    arrays = (
+        angle_atoms,
+        angle_parameters,
+        torsion_atoms,
+        torsion_parameters,
+        offsets,
+        terms,
+    )
+    for array in arrays:
+        array.setflags(write=False)
+    return arrays
+
+
+def _fast_zoom_selected(zoom_level: str | None) -> bool:
+    if zoom_level is None:
+        return False
+    normalized = str(zoom_level).strip().upper().replace("-", "_")
+    if normalized != ZAFF_FAST_RIGID_TORSIONAL_ZOOM:
+        raise ValueError(f"unsupported transferable ZAFF zoom level: {zoom_level}")
+    return True
+
+
+def _internal_term_hessian_vector_product(
+    primitives: Sequence[Primitive],
+    gradient_internal: np.ndarray,
+    hessian_internal: np.ndarray,
+    coordinates_angstrom: np.ndarray,
+    vector_bohr: np.ndarray,
+) -> np.ndarray:
+    """Apply ``B.T F B + sum(g_i B'_i)`` with analytic primitive B-prime."""
+
+    b_matrix = primitive_b_matrix(primitives, coordinates_angstrom)
+    direction_angstrom = (
+        BOHR_TO_ANGSTROM * np.asarray(vector_bohr, dtype=float).reshape(-1)
+    )
+    product_angstrom = b_matrix.T @ (
+        np.asarray(hessian_internal, dtype=float) @ (b_matrix @ direction_angstrom)
+    )
+    function_map = {
+        "bond": "R",
+        "angle": "A",
+        "linear_bend": "L",
+        "out_of_plane": "U",
+        "dihedral": "D",
+    }
+    for primitive, coefficient in zip(
+        primitives, np.asarray(gradient_internal, dtype=float), strict=True
+    ):
+        # At the stationary center of an exactly linear bend the internal
+        # gradient is zero, so its B-prime contribution vanishes identically.
+        # Evaluating the scalar acos Hessian anyway is both unnecessary and
+        # singular at theta=pi.  The quadratic B.T F B contribution above is
+        # retained and supplies the regular pair of transverse linear bends.
+        if abs(float(coefficient)) <= 1.0e-14:
+            continue
+        proxy = SimpleNamespace(
+            function=function_map[primitive.kind],
+            atoms=tuple(int(atom) + 1 for atom in primitive.atoms),
+            ref_atoms=(),
+            frame_atoms=(),
+            ref_frame_atoms=(),
+            identifier=f"SEED_{primitive.kind}_{primitive.atoms}",
+            mode=int(primitive.mode),
+        )
+        product_angstrom += float(
+            coefficient
+        ) * analytic_basic_primitive_hessian_vector(
+            proxy,
+            coordinates_angstrom,
+            direction_angstrom,
+        )
+    return BOHR_TO_ANGSTROM * product_angstrom
+
+
+
+__all__ = [
+    "ZAFF_FAST_RIGID_TORSIONAL_ZOOM",
+    "ZAFF_SEED_MODEL_SCHEMA",
+    "ZaffSeedCoverageError",
+    "ZaffSeedDynamicsRuntime",
+    "ZaffSeedEvaluation",
+    "evaluate_zaff_fast_rigid_torsional_batch_energies",
+    "evaluate_zaff_seed_energy",
+    "evaluate_zaff_seed_model",
+]
 
 
 class ZaffSecondOrderAnchoredSeedRuntime:
@@ -476,1727 +3221,15 @@ class ZaffSecondOrderAnchoredSeedRuntime:
         )
 
 
-@lru_cache(maxsize=16)
-def _compile_cpcm_record(payload: str) -> CPCMReactionField:
-    return CPCMReactionField.compile(
-        cpcm_confinement_from_record(normalize_legacy_zaff_payload(json.loads(payload)))
-    )
+
+ZAFF_CONTINUOUS_EXPPE_POLICY = (
+    "CONTINUOUS_ERF_PATH_WEIGHTS_FOR_EXPPE_SEPARATE_FROM_COVALENT"
+)
 
 
-def _model_cpcm_field(model: Mapping[str, Any]) -> CPCMReactionField | None:
-    raw = model.get("cpcm_reaction_field")
-    if raw is None:
-        return None
-    return _compile_cpcm_record(
-        json.dumps(dict(raw), sort_keys=True, separators=(",", ":"))
-    )
-
-
-@lru_cache(maxsize=16)
-def _compile_interfacial_pcm_record(
-    payload: str,
-) -> InterfacialPCMReactionField:
-    return interfacial_pcm_reaction_field_from_record(
-        normalize_legacy_zaff_payload(json.loads(payload))
-    )
-
-
-def _model_interfacial_pcm_field(
-    model: Mapping[str, Any],
-) -> InterfacialPCMReactionField | None:
-    raw = model.get("interfacial_pcm_reaction_field")
-    if raw is None:
-        return None
-    return _compile_interfacial_pcm_record(
-        json.dumps(dict(raw), sort_keys=True, separators=(",", ":"))
-    )
-
-
-def _model_reaction_field(
-    model: Mapping[str, Any],
-) -> CPCMReactionField | InterfacialPCMReactionField | None:
-    cpcm = _model_cpcm_field(model)
-    interfacial = _model_interfacial_pcm_field(model)
-    if cpcm is not None and interfacial is not None:
-        raise ValueError(
-            "ZAFF model cannot combine homogeneous CPCM and interfacial PCM"
-        )
-    return cpcm if cpcm is not None else interfacial
-
-
-def _persistent_charge_response_from_model(
-    model: Mapping[str, Any],
-    *,
-    backend: str,
-    reaction_field: CPCMReactionField | InterfacialPCMReactionField | None,
-    excluded_atom_pairs: tuple[tuple[int, int], ...] = (),
-) -> (
-    PersistentSplitChargeResponse
-    | PersistentAllPairSplitChargeResponse
-    | PersistentLocalPairSplitChargeResponse
-):
-    response_record = dict(model["charge_response"])
-    sites = tuple(
-        ChargeResponseSite(
-            float(item["reference_charge"]),
-            float(item["gaussian_width_bohr"]),
-            tuple(
-                (int(parent), float(weight))
-                for parent, weight in item["atom_weights"]
-            ),
-            str(item["label"]),
-        )
-        for item in response_record["sites"]
-    )
-    nonbonded = dict(model["nonbonded"])
-    generator = response_record.get("channel_generator")
-    if excluded_atom_pairs:
-        # The diagnostic atomic mask must not be guessed for affine/virtual sites.
-        if len(sites) != len(model["atoms"]) or any(
-            site.atom_weights != ((index, 1.0),) for index, site in enumerate(sites)
-        ):
-            raise ValueError("diagnostic 1-2/1-3 exclusions require one ordered charge site per atom")
-        if generator is None:
-            raise ValueError("diagnostic seed exclusions require local-pair response with rebuilt reference biases")
-    if generator is not None:
-        generated = dict(generator)
-        local = generated.get("representation") == "IMPLICIT_LOCAL_PAIR_SITE_SCHUR"
-        if not local:
-            raise ValueError(
-                "legacy all-pair ZAFF response is quadratic; recompile the "
-                "artifact with ARCHITECT's local-pair response"
-            )
-        return PersistentLocalPairSplitChargeResponse(
-            sites,
-            np.asarray(generated["response_lengths"], dtype=float),
-            np.asarray(generated["rmin_half_angstrom"], dtype=float),
-            np.asarray(
-                response_record["reference_geometry_angstrom"], dtype=float
-            )
-            / BOHR_TO_ANGSTROM,
-            tolerance=1.0e-11,
-            excluded_pairs=excluded_atom_pairs,
-            backend=backend,
-            fmm_precision=float(nonbonded["fmm_precision"]),
-            fmm_minimum_sites=int(nonbonded["fmm_minimum_atoms"]),
-            reaction_field=reaction_field,
-            switch_minimum_angstrom=float(
-                generated.get("switch_minimum_angstrom", 4.0)
-            ),
-            switch_scale=float(generated.get("switch_scale", 1.25)),
-            switch_exponent=int(generated.get("switch_exponent", 6)),
-            pair_chunk_size=int(generated.get("pair_chunk_size", 65536)),
-            channel_cutoff_angstrom=float(
-                generated["channel_cutoff_angstrom"]
-            ),
-            taper_start_fraction=float(
-                generated.get("taper_start_fraction", 0.75)
-            ),
-        )
-    channels = tuple(
-        SplitChargeChannel(
-            int(item["left_site"]),
-            int(item["right_site"]),
-            float(item["hardness_hartree"]),
-            float(item["switch_radius_bohr"]),
-            int(item["switch_exponent"]),
-            float(item["reference_bias_hartree"]),
-            float(item.get("overlap_bias_hartree", 0.0)),
-        )
-        for item in response_record["channels"]
-    )
-    degree = np.zeros(len(sites), dtype=np.intp)
-    for channel in channels:
-        degree[channel.left_site] += 1
-        degree[channel.right_site] += 1
-    if int(np.max(degree, initial=0)) > 64:
-        raise ValueError(
-            "ZAFF explicit response exceeds the bounded local degree required "
-            "for linear scaling"
-        )
-    return PersistentSplitChargeResponse(
-        sites,
-        channels,
-        tolerance=1.0e-11,
-        backend=backend,
-        fmm_precision=float(nonbonded["fmm_precision"]),
-        fmm_minimum_sites=int(nonbonded["fmm_minimum_atoms"]),
-        reaction_field=reaction_field,
-    )
-
-
-@lru_cache(maxsize=16)
-def _compile_vdw_confinement_record(payload: str) -> EllipsoidalVdwConfinement:
-    return vdw_confinement_from_record(
-        normalize_legacy_zaff_payload(json.loads(payload))
-    )
-
-
-def _model_vdw_confinement(
-    model: Mapping[str, Any],
-    *,
-    cpcm_field: CPCMReactionField | None = None,
-) -> EllipsoidalVdwConfinement | None:
-    raw = model.get("vdw_confinement")
-    if raw is None:
-        return None
-    calibration = model.get("vdw_calibration")
-    if calibration is not None and str(
-        dict(calibration).get("status", "")
-    ) != "FROZEN_FOR_PRODUCTION":
-        raise ValueError("ZAFF runtime refuses a non-frozen UvdW calibration")
-    confinement = _compile_vdw_confinement_record(
-        json.dumps(dict(raw), sort_keys=True, separators=(",", ":"))
-    )
-    if cpcm_field is not None:
-        cpcm = cpcm_field.confinement
-        if not (
-            np.allclose(
-                confinement.center_bohr, cpcm.center_bohr, rtol=0.0, atol=1.0e-10
-            )
-            and np.allclose(
-                confinement.semiaxes_bohr,
-                cpcm.semiaxes_bohr,
-                rtol=0.0,
-                atol=1.0e-10,
-            )
-            and np.allclose(
-                confinement.rotation, cpcm.rotation, rtol=0.0, atol=1.0e-10
-            )
-        ):
-            raise ValueError("CPCM and UvdW must share one confinement ellipsoid")
-    return confinement
-
-
-
-def evaluate_zaff_seed_model(
-    model: Mapping[str, Any],
-    coordinates_angstrom: np.ndarray,
-    *,
-    hessian: bool = False,
-    zoom_level: str | None = None,
-) -> ZaffSeedEvaluation:
-    """Evaluate transferable ZAFF with analytic energy, gradient and Hessian."""
-
-    fast = _fast_zoom_selected(zoom_level)
-    energy, gradient, execution = _seed_energy_gradient(
-        model, coordinates_angstrom, fast=fast
-    )
-    matrix = None
-    if hessian:
-        xyz = np.asarray(coordinates_angstrom, dtype=float)
-        ncart = xyz.size
-        matrix = np.zeros((ncart, ncart), dtype=float)
-        interfacial_field = _model_interfacial_pcm_field(model)
-        for column in range(ncart):
-            direction = np.zeros(ncart)
-            direction[column] = 1.0
-            matrix[:, column] = _seed_hessian_vector_product(
-                model,
-                xyz,
-                direction,
-                fast=fast,
-                include_fixed_reaction_field=interfacial_field is None,
-            )
-        if interfacial_field is not None:
-            charges = np.asarray(
-                [
-                    float(item["atomic_charge"])
-                    for item in model["nonbonded_atoms"]
-                ]
-            )
-            coordinates_bohr = xyz / BOHR_TO_ANGSTROM
-            batch_size = 32
-            for start in range(0, ncart, batch_size):
-                stop = min(ncart, start + batch_size)
-                directions = np.zeros((stop - start, ncart), dtype=float)
-                directions[np.arange(stop - start), np.arange(start, stop)] = 1.0
-                products = interfacial_field.hessian_vector_products(
-                    coordinates_bohr,
-                    charges,
-                    directions,
-                )
-                matrix[:, start:stop] += products.T
-            execution = {
-                **dict(execution),
-                "interfacial_hessian_batch_size": batch_size,
-            }
-        matrix = 0.5 * (matrix + matrix.T)
-    return ZaffSeedEvaluation(energy, gradient, matrix, execution)
-
-
-def evaluate_zaff_fast_rigid_torsional_batch_energies(
-    model: Mapping[str, Any],
-    geometries_angstrom: Sequence[np.ndarray] | np.ndarray,
-    *,
-    chunk_size: int = 256,
-) -> np.ndarray:
-    """Vectorized energy-only hot loop for rigid-torsional population ranking."""
-
-    geometries = np.asarray(geometries_angstrom, dtype=float)
-    natoms = len(model["atoms"])
-    if (
-        geometries.ndim != 3
-        or geometries.shape[1:] != (natoms, 3)
-        or np.any(~np.isfinite(geometries))
-    ):
-        raise ValueError("fast ZAFF batch must have shape (ncandidate, natoms, 3)")
-    block_size = max(1, int(chunk_size))
-    if len(geometries) == 0:
-        return np.zeros(0)
-    pair_left, pair_right = np.triu_indices(natoms, k=1)
-    excluded_vdw_pairs = _seed_excluded_vdw_pairs(model)
-    vdw_pair_mask = np.asarray(
-        [
-            (int(left), int(right)) not in excluded_vdw_pairs
-            for left, right in zip(pair_left, pair_right, strict=True)
-        ],
-        dtype=bool,
-    )
-    atom_parameters = tuple(model["nonbonded_atoms"])
-    charges = np.asarray([float(item["atomic_charge"]) for item in atom_parameters])
-    widths = np.asarray(
-        [
-            float(covalent_radius(int(atomic_number(symbol) or 0)) or 0.75)
-            / BOHR_TO_ANGSTROM
-            for symbol in model["atoms"]
-        ]
-    )
-    pair_charge = charges[pair_left] * charges[pair_right]
-    pair_beta = 1.0 / np.sqrt(
-        2.0 * (widths[pair_left] ** 2 + widths[pair_right] ** 2)
-    )
-    epsilon = np.sqrt(
-        np.asarray(
-            [
-                float(atom_parameters[index]["epsilon_hartree"])
-                for index in pair_left
-            ]
-        )
-        * np.asarray(
-            [
-                float(atom_parameters[index]["epsilon_hartree"])
-                for index in pair_right
-            ]
-        )
-    )
-    r_min = np.asarray(
-        [
-            float(atom_parameters[left]["rmin_half_angstrom"])
-            + float(atom_parameters[right]["rmin_half_angstrom"])
-            for left, right in zip(pair_left, pair_right, strict=True)
-        ]
-    )
-    alpha = np.asarray(
-        [
-            exppe_from_minimum(
-                mie_minimum_derivatives(float(depth), float(radius), 12.0, 6.0)
-            ).alpha
-            for depth, radius in zip(epsilon, r_min, strict=True)
-        ]
-    )
-    try:
-        from scipy.special import erf as vector_erf
-    except ImportError:  # pragma: no cover - MATRIX-SMITH normally supplies SciPy.
-        vector_erf = np.vectorize(math.erf, otypes=[float])
-
-    energies = np.zeros(len(geometries))
-    cpcm_field = _model_cpcm_field(model)
-    reaction_field = _model_reaction_field(model)
-    vdw_confinement = _model_vdw_confinement(model, cpcm_field=cpcm_field)
-    for start in range(0, len(geometries), block_size):
-        stop = min(start + block_size, len(geometries))
-        block = geometries[start:stop]
-        delta = block[:, pair_left, :] - block[:, pair_right, :]
-        distance_angstrom = np.linalg.norm(delta, axis=2)
-        if np.any(distance_angstrom <= 1.0e-12):
-            raise ValueError("coincident atoms in fast ZAFF batch")
-        distance_bohr = distance_angstrom / BOHR_TO_ANGSTROM
-        electrostatic = np.sum(
-            pair_charge[None, :]
-            * vector_erf(pair_beta[None, :] * distance_bohr)
-            / distance_bohr,
-            axis=1,
-        )
-        scaled = distance_angstrom / r_min[None, :]
-        exp_full = np.exp(alpha[None, :] * (1.0 - scaled))
-        exp_half = np.exp(0.5 * alpha[None, :] * (1.0 - scaled))
-        polynomial = scaled**4 - 2.0 * scaled**2 + 3.0
-        radial = epsilon[None, :] * (exp_full - polynomial * exp_half)
-        if _seed_uses_continuous_exppe_weights(model):
-            numbers = np.asarray(
-                [int(atomic_number(symbol) or 0) for symbol in model["atoms"]],
-                dtype=int,
-            )
-            topology_alpha = float(
-                model["nonbonded"].get("topology_switch_alpha_per_angstrom", 12.0)
-            )
-            one_four_scale = float(model["nonbonded"].get("one_four_scale", 1.0))
-            weights = np.asarray(
-                [
-                    [
-                        continuous_topology_pair_scales(
-                            geometry / BOHR_TO_ANGSTROM,
-                            numbers,
-                            one_four_scale=one_four_scale,
-                            switch_alpha_per_angstrom=topology_alpha,
-                        )[(int(left) + 1, int(right) + 1)]
-                        for left, right in zip(pair_left, pair_right, strict=True)
-                    ]
-                    for geometry in block
-                ],
-                dtype=float,
-            )
-            collective = np.sum(weights * radial, axis=1)
-        else:
-            collective = np.sum(radial[:, vdw_pair_mask], axis=1)
-        torsional = np.zeros(stop - start)
-        for raw in model["torsions"]:
-            i, j, k, ell = (int(value) for value in raw["atoms"])
-            b1 = block[:, i, :] - block[:, j, :]
-            b2 = block[:, k, :] - block[:, j, :]
-            b3 = block[:, ell, :] - block[:, k, :]
-            n1 = np.cross(b1, b2)
-            n2 = np.cross(b2, b3)
-            b2_unit = b2 / np.linalg.norm(b2, axis=1)[:, None]
-            phi = np.arctan2(
-                np.einsum("bi,bi->b", np.cross(n1, n2), b2_unit),
-                np.einsum("bi,bi->b", n1, n2),
-            )
-            for term in raw["terms"]:
-                torsional += float(term["amplitude_hartree"]) * (
-                    1.0
-                    + np.cos(
-                        int(term["periodicity"]) * phi
-                        - float(term["phase_radian"])
-                    )
-                )
-        reaction = (
-            np.zeros(stop - start)
-            if reaction_field is None
-            else reaction_field.reaction_batch_energies(
-                block / BOHR_TO_ANGSTROM, charges
-            )
-        )
-        vdw = (
-            np.zeros(stop - start)
-            if vdw_confinement is None
-            else vdw_confinement.batch_energies(
-                block / BOHR_TO_ANGSTROM, model["atoms"]
-            )
-        )
-        energies[start:stop] = (
-            electrostatic + collective + torsional + reaction + vdw
-        )
-    return energies
-
-
-def evaluate_zaff_seed_energy(
-    model: Mapping[str, Any],
-    coordinates_angstrom: np.ndarray,
-    *,
-    zoom_level: str | None = None,
-    neighbor_list: PersistentVerletNeighborList | None = None,
-    electrostatic_operator: PersistentGaussianElectrostaticOperator | None = None,
-    charge_response_runtime: (
-        PersistentSplitChargeResponse | PersistentAllPairSplitChargeResponse | None
-    ) = None,
-    runtime_policy: MMRuntimePolicy | None = None,
-    morse_bond_arrays: tuple[
-        np.ndarray, np.ndarray, np.ndarray, np.ndarray
-    ] | None = None,
-    gaussian_bond_arrays: tuple[
-        np.ndarray, np.ndarray, np.ndarray, np.ndarray
-    ] | None = None,
-    local_valence_arrays: tuple[np.ndarray, ...] | None = None,
-    charge_response_model: str | None = None,
-    shared_valence_model: GFNFFValenceModel | None = None,
-    shared_nci_model: GFNFFNCIModel | None = None,
-    gfnff_eeq_session: GFNFFEEQSession | None = None,
-) -> tuple[float, dict[str, Any]]:
-    """Evaluate a general seed field without constructing any derivatives."""
-
-    if model.get("schema") != ZAFF_SEED_MODEL_SCHEMA:
-        raise ValueError("unsupported ZAFF seed model schema")
-    xyz = np.asarray(coordinates_angstrom, dtype=float)
-    if xyz.shape != (len(model["atoms"]), 3) or np.any(~np.isfinite(xyz)):
-        raise ValueError("ZAFF seed evaluation geometry has wrong shape")
-    fast = _fast_zoom_selected(zoom_level)
-    response_model = _selected_charge_response_model(model, charge_response_model)
-    if fast and response_model == "gfnff_eeq":
-        raise ValueError("GFN-FF EEQ is not available in rigid-torsional ZAFF zoom")
-    numerical = native_zaff_backend(len(xyz))
-    energy = 0.0
-    if not fast:
-        morse_arrays = (
-            morse_bond_arrays
-            if morse_bond_arrays is not None
-            else _seed_morse_bond_arrays(model)
-        )
-        gaussian_arrays = (
-            gaussian_bond_arrays
-            if gaussian_bond_arrays is not None
-            else _seed_gaussian_bond_arrays(model)
-        )
-        if numerical.accelerated and len(morse_arrays[0]):
-            bond_energy, _bond_count = _native_morse_bond_energy(
-                xyz,
-                *morse_arrays,
-            )
-            energy += bond_energy
-        if numerical.accelerated and len(gaussian_arrays[0]):
-            bond_energy, _bond_count = _native_gaussian_bond_energy(
-                xyz,
-                *gaussian_arrays,
-            )
-            energy += bond_energy
-        dynamic_arrays = _seed_dynamic_gaussian_bond_arrays(
-            model, xyz, neighbor_list
-        )
-        if dynamic_arrays is not None:
-            if numerical.accelerated:
-                bond_energy, _bond_gradient, _bond_count = (
-                    _native_dynamic_gaussian_bond_energy_gradient(
-                        xyz, *dynamic_arrays
-                    )
-                )
-            else:
-                bond_energy, _bond_gradient, _bond_product, _cn = (
-                    GFNFFDynamicGaussianBondModel(*dynamic_arrays).evaluate(xyz)
-                )
-            energy += bond_energy
-        for raw in _seed_inverse_distance_bond_records(model):
-            distance = eval_primitive(
-                Primitive("bond", tuple(int(value) for value in raw["atoms"])),
-                xyz,
-            )
-            energy += _inverse_distance_bond_potential(raw).derivatives(distance).energy
-        if not numerical.accelerated:
-            for raw in model["bonds"]:
-                if raw.get("reference_response") == "DYNAMIC_GFNFF_LOG_CN":
-                    continue
-                distance = eval_primitive(
-                    Primitive("bond", tuple(int(value) for value in raw["atoms"])),
-                    xyz,
-                )
-                functional_form = _bond_functional_form(raw)
-                if functional_form in {"INVERSE_POWER_STRETCH", "SPF_INVERSE_DISTANCE"}:
-                    continue
-                if functional_form == "GFNFF_GAUSSIAN":
-                    energy += _gaussian_bond_potential(raw).energy(distance)
-                else:
-                    exponent = math.exp(
-                        -float(raw["alpha_per_angstrom"])
-                        * (distance - float(raw["r0_angstrom"]))
-                    )
-                    energy += float(raw["d_e_hartree"]) * (1.0 - exponent) ** 2
-        valence_arrays = (
-            local_valence_arrays
-            if local_valence_arrays is not None
-            else _seed_local_valence_arrays(model)
-        )
-        if numerical.accelerated and (
-            len(valence_arrays[0]) or len(valence_arrays[2])
-        ):
-            valence_energy, _valence_count = _native_local_valence_energy(
-                xyz, *valence_arrays
-            )
-            energy += valence_energy
-        for raw in (() if numerical.accelerated else model["angles"]):
-            atoms3 = tuple(int(value) for value in raw["atoms"])
-            primitives = (
-                Primitive("bond", (atoms3[0], atoms3[1])),
-                Primitive("bond", (atoms3[1], atoms3[2])),
-                Primitive("angle", atoms3),
-            )
-            factors = tuple(
-                BondOrderRadialFactor(
-                    float(item["reference_distance_angstrom"]),
-                    float(item["covalent_radius_sum_angstrom"]),
-                )
-                for item in raw["radial_factors"]
-            )
-            energy += BondOrderDampedAnglePotential(
-                2.0 * float(raw["k_hartree_per_radian2"]),
-                float(raw["theta0_radian"]),
-                factors[0],
-                factors[1],
-            ).energy(*(eval_primitive(item, xyz) for item in primitives))
-        for raw in (() if fast else _seed_out_of_plane_records(model)):
-            primitives = _seed_out_of_plane_primitives(raw)
-            potential = _seed_out_of_plane_potential(raw)
-            energy += potential.energy(
-                *(eval_primitive(item, xyz) for item in primitives)
-            )
-    for raw in (
-        model["torsions"]
-        if fast or not numerical.accelerated
-        else ()
-    ):
-        atoms4 = tuple(int(value) for value in raw["atoms"])
-        phi = eval_primitive(Primitive("dihedral", atoms4), xyz)
-        terms = tuple(
-            UFFFourierTerm(
-                float(item["amplitude_hartree"]),
-                int(item["periodicity"]),
-                float(item["phase_radian"]),
-            )
-            for item in raw["terms"]
-        )
-        if fast:
-            energy += sum(
-                term.amplitude
-                * (1.0 + math.cos(term.periodicity * phi - term.phase))
-                for term in terms
-            )
-        else:
-            bonds = (
-                Primitive("bond", (atoms4[0], atoms4[1])),
-                Primitive("bond", (atoms4[1], atoms4[2])),
-                Primitive("bond", (atoms4[2], atoms4[3])),
-            )
-            factors = tuple(
-                BondOrderRadialFactor(
-                    float(item["reference_distance_angstrom"]),
-                    float(item["covalent_radius_sum_angstrom"]),
-                )
-                for item in raw["radial_factors"]
-            )
-            energy += BondOrderDampedTorsionPotential(
-                factors[0], factors[1], factors[2], terms
-            ).energy(
-                *(eval_primitive(item, xyz) for item in bonds),
-                phi,
-            )
-
-    if not fast:
-        shared_valence_model = shared_valence_model or _gfnff_special_torsions_from_model(model)
-        shared_nci_model = shared_nci_model or _gfnff_nci_from_model(model)
-    if not fast and shared_valence_model is not None:
-        energy += shared_valence_model.evaluate(xyz / BOHR_TO_ANGSTROM).energy_hartree
-    if not fast and shared_nci_model is not None:
-        energy += shared_nci_model.evaluate(
-            xyz / BOHR_TO_ANGSTROM
-        ).energy_hartree
-
-    nonbonded = dict(model["nonbonded"])
-    policy = runtime_policy or select_mm_runtime_policy(
-        xyz,
-        cutoff_angstrom=float(nonbonded["short_range_cutoff_angstrom"]),
-        neighbor_list_minimum_atoms=int(nonbonded["neighbor_list_minimum_atoms"]),
-        fmm_minimum_atoms=int(nonbonded["fmm_minimum_atoms"]),
-        fmm_precision=float(nonbonded["fmm_precision"]),
-        require_linear_scaling=True,
-    )
-    atom_parameters = tuple(model["nonbonded_atoms"])
-    charges = np.asarray([float(item["atomic_charge"]) for item in atom_parameters])
-    coordinates_bohr = xyz / BOHR_TO_ANGSTROM
-    cpcm_field = _model_cpcm_field(model)
-    reaction_field = _model_reaction_field(model)
-    operator = electrostatic_operator
-    eeq_result = None
-    if response_model == "gfnff_eeq":
-        if reaction_field is not None:
-            raise ValueError("GFN-FF EEQ in ZAFF does not yet support a reaction field")
-        eeq_runtime = gfnff_eeq_session or GFNFFEEQSession.from_model(model)
-        eeq_result = eeq_runtime.evaluate(coordinates_bohr, compute_gradient=False)
-        energy += eeq_result.energy_hartree
-    else:
-        if operator is None:
-            operator = PersistentGaussianElectrostaticOperator(
-                charges,
-                tuple(int(atomic_number(symbol) or 0) for symbol in model["atoms"]),
-                backend=policy.electrostatic_backend,
-                fmm_precision=float(nonbonded["fmm_precision"]),
-                fmm_minimum_atoms=int(nonbonded["fmm_minimum_atoms"]),
-            )
-        energy += operator.energy(coordinates_bohr)
-        if reaction_field is not None:
-            energy += float(
-                reaction_field.reaction_batch_energies(
-                    coordinates_bohr[None, :, :], charges
-                )[0]
-            )
-    response = None
-    response_runtime = None
-    if not fast and response_model == "variational_qeq_sqe":
-        response_runtime = charge_response_runtime or (
-            _persistent_charge_response_from_model(
-                model,
-                backend=policy.electrostatic_backend,
-                reaction_field=reaction_field,
-            )
-        )
-        response = response_runtime.solve(
-            coordinates_bohr,
-            compute_gradient=False,
-        )
-        energy += response.energy_correction_hartree
-    vdw_confinement = _model_vdw_confinement(model, cpcm_field=cpcm_field)
-    if vdw_confinement is not None:
-        energy += float(
-            vdw_confinement.batch_energies(
-                coordinates_bohr[None, :, :], model["atoms"]
-            )[0]
-        )
-    pairs = _seed_nonbonded_pairs(
-        xyz,
-        coordinates_bohr,
-        policy.short_range_backend,
-        float(nonbonded["short_range_cutoff_angstrom"]),
-        neighbor_list,
-        native=numerical.accelerated,
-        excluded_pairs=_seed_excluded_vdw_pairs(model),
-    )
-    if numerical.accelerated:
-        radial_energy, _pair_count = _native_exppe_energy(
-            xyz,
-            np.asarray(
-                [float(item["epsilon_hartree"]) for item in atom_parameters]
-            ),
-            np.asarray(
-                [float(item["rmin_half_angstrom"]) for item in atom_parameters]
-            ),
-            pairs,
-            float(nonbonded["short_range_cutoff_angstrom"]),
-        )
-        energy += radial_energy
-    else:
-        for left, right in pairs:
-            left_parameter = atom_parameters[left]
-            right_parameter = atom_parameters[right]
-            epsilon = math.sqrt(
-                float(left_parameter["epsilon_hartree"])
-                * float(right_parameter["epsilon_hartree"])
-            )
-            r_min = float(left_parameter["rmin_half_angstrom"]) + float(
-                right_parameter["rmin_half_angstrom"]
-            )
-            distance = float(np.linalg.norm(xyz[left] - xyz[right]))
-            radial = exppe_from_minimum(
-                mie_minimum_derivatives(epsilon, r_min, 12.0, 6.0)
-            ).energy(distance)
-            energy += radial
-    exppe_correction, _gradient, _product, exppe_correction_count = (
-        _seed_continuous_exppe_correction(
-            model,
-            coordinates_bohr,
-            cutoff_angstrom=float(nonbonded["short_range_cutoff_angstrom"]),
-        )
-    )
-    morse_correction, _gradient, _product, morse_partition_count = (
-        _seed_morse_partition_correction(model, xyz)
-        if not fast
-        else (0.0, np.zeros(xyz.size), None, 0)
-    )
-    energy += exppe_correction + morse_correction
-    return float(energy), {
-        "backend": "zaff_seed_energy_only",
-        "exppe_partition": (
-            "continuous_erf_paths" if _seed_uses_continuous_exppe_weights(model)
-            else "discrete_graph"
-        ),
-        "exppe_partition_correction_count": exppe_correction_count,
-        "morse_partition_count": morse_partition_count,
-        "mm_runtime": policy.to_dict(),
-        "electrostatic_backend": (
-            eeq_result.backend if eeq_result is not None else operator.selected_backend
-        ),
-        "cpcm_backend": (
-            "DISABLED" if cpcm_field is None else cpcm_field.modal_backend
-        ),
-        "reaction_field_backend": (
-            "DISABLED"
-            if reaction_field is None
-            else reaction_field.modal_backend
-        ),
-        "vdw_confinement_backend": (
-            "DISABLED"
-            if vdw_confinement is None
-            else "ELLIPSOIDAL_HOMOTHETIC_POLYNOMIAL"
-        ),
-        "polarization_iterations": (
-            eeq_result.iterations
-            if eeq_result is not None
-            else 0 if response is None else response.iterations
-        ),
-        "polarization_channel_count": 0 if response is None else response.channel_count,
-        "linear_scaling_certified": bool(
-            policy.linear_scaling_certified and reaction_field is None
-        ),
-        "linear_scaling_blockers": (
-            () if reaction_field is None else ("reaction_field",)
-        ),
-        "coordinate_transform_backend": "NONE_ENERGY_ONLY",
-        "zaff_gfnff_components": tuple(sorted(_zaff_gfnff_components(model))),
-    }
-
-
-def _seed_energy_gradient(
-    model: Mapping[str, Any],
-    coordinates_angstrom: np.ndarray,
-    *,
-    fast: bool = False,
-    neighbor_list: PersistentVerletNeighborList | None = None,
-    electrostatic_operator: PersistentGaussianElectrostaticOperator | None = None,
-    charge_response_runtime: (
-        PersistentSplitChargeResponse | PersistentAllPairSplitChargeResponse | None
-    ) = None,
-    runtime_policy: MMRuntimePolicy | None = None,
-    morse_bond_arrays: tuple[
-        np.ndarray, np.ndarray, np.ndarray, np.ndarray
-    ] | None = None,
-    gaussian_bond_arrays: tuple[
-        np.ndarray, np.ndarray, np.ndarray, np.ndarray
-    ] | None = None,
-    local_valence_arrays: tuple[np.ndarray, ...] | None = None,
-    charge_response_model: str | None = None,
-    water_charge_response_evaluator: WaterChargeResponseEvaluator | None = None,
-    hbond_pair_list: HydrogenBondPairList | None = None,
-    shared_valence_model: GFNFFValenceModel | None = None,
-    shared_nci_model: GFNFFNCIModel | None = None,
-    gfnff_eeq_session: GFNFFEEQSession | None = None,
-) -> tuple[float, np.ndarray, dict[str, Any]]:
-    if model.get("schema") != ZAFF_SEED_MODEL_SCHEMA:
-        raise ValueError("unsupported ZAFF seed model schema")
-    xyz = np.asarray(coordinates_angstrom, dtype=float)
-    if xyz.shape != (len(model["atoms"]), 3) or np.any(~np.isfinite(xyz)):
-        raise ValueError("ZAFF seed evaluation geometry has wrong shape")
-    energy = 0.0
-    gradient_angstrom = np.zeros(xyz.size, dtype=float)
-    primitives: list[Primitive] = []
-    coordinate_gradients: list[float] = []
-    numerical = native_zaff_backend(len(xyz))
-    if not fast:
-        morse_arrays = (
-            morse_bond_arrays
-            if morse_bond_arrays is not None
-            else _seed_morse_bond_arrays(model)
-        )
-        gaussian_arrays = (
-            gaussian_bond_arrays
-            if gaussian_bond_arrays is not None
-            else _seed_gaussian_bond_arrays(model)
-        )
-        if numerical.accelerated and len(morse_arrays[0]):
-            bond_energy, bond_gradient, _bond_count = (
-                _native_morse_bond_energy_gradient(
-                    xyz,
-                    *morse_arrays,
-                )
-            )
-            energy += bond_energy
-            gradient_angstrom += (
-                bond_gradient.reshape(-1) / BOHR_TO_ANGSTROM
-            )
-        if numerical.accelerated and len(gaussian_arrays[0]):
-            bond_energy, bond_gradient, _bond_count = (
-                _native_gaussian_bond_energy_gradient(
-                    xyz,
-                    *gaussian_arrays,
-                )
-            )
-            energy += bond_energy
-            gradient_angstrom += (
-                bond_gradient.reshape(-1) / BOHR_TO_ANGSTROM
-            )
-        dynamic_arrays = _seed_dynamic_gaussian_bond_arrays(
-            model, xyz, neighbor_list
-        )
-        if dynamic_arrays is not None:
-            if numerical.accelerated:
-                bond_energy, bond_gradient, _bond_count = (
-                    _native_dynamic_gaussian_bond_energy_gradient(
-                        xyz, *dynamic_arrays
-                    )
-                )
-                bond_gradient_angstrom = bond_gradient / BOHR_TO_ANGSTROM
-            else:
-                bond_energy, bond_gradient_angstrom, _bond_product, _cn = (
-                    GFNFFDynamicGaussianBondModel(*dynamic_arrays).evaluate(xyz)
-                )
-            energy += bond_energy
-            gradient_angstrom += bond_gradient_angstrom.reshape(-1)
-        for raw in _seed_inverse_distance_bond_records(model):
-            primitive = Primitive(
-                "bond", tuple(int(value) for value in raw["atoms"])
-            )
-            radial = _inverse_distance_bond_potential(raw).derivatives(
-                eval_primitive(primitive, xyz)
-            )
-            energy += radial.energy
-            coordinate_gradients.append(radial.first)
-            primitives.append(primitive)
-        if not numerical.accelerated:
-            for raw in model["bonds"]:
-                if raw.get("reference_response") == "DYNAMIC_GFNFF_LOG_CN":
-                    continue
-                primitive = Primitive(
-                    "bond", tuple(int(value) for value in raw["atoms"])
-                )
-                distance = eval_primitive(primitive, xyz)
-                functional_form = _bond_functional_form(raw)
-                if functional_form in {"INVERSE_POWER_STRETCH", "SPF_INVERSE_DISTANCE"}:
-                    continue
-                if functional_form == "GFNFF_GAUSSIAN":
-                    radial = _gaussian_bond_potential(raw).derivatives(distance)
-                    energy += radial.value
-                    coordinate_gradients.append(radial.first)
-                else:
-                    exponent = math.exp(
-                        -float(raw["alpha_per_angstrom"])
-                        * (distance - float(raw["r0_angstrom"]))
-                    )
-                    depth = float(raw["d_e_hartree"])
-                    alpha = float(raw["alpha_per_angstrom"])
-                    energy += depth * (1.0 - exponent) ** 2
-                    coordinate_gradients.append(
-                        2.0 * depth * alpha * exponent * (1.0 - exponent)
-                    )
-                primitives.append(primitive)
-    valence_arrays = (
-        local_valence_arrays
-        if local_valence_arrays is not None
-        else _seed_local_valence_arrays(model)
-    )
-    if (
-        not fast
-        and numerical.accelerated
-        and (len(valence_arrays[0]) or len(valence_arrays[2]))
-    ):
-        valence_energy, valence_gradient, _valence_count = (
-            _native_local_valence_energy_gradient(xyz, *valence_arrays)
-        )
-        energy += valence_energy
-        gradient_angstrom += valence_gradient.reshape(-1) / BOHR_TO_ANGSTROM
-    for raw in (
-        ()
-        if fast or numerical.accelerated
-        else model["angles"]
-    ):
-        atoms3 = tuple(int(value) for value in raw["atoms"])
-        primitive = Primitive("angle", atoms3)
-        left_bond = Primitive("bond", (atoms3[0], atoms3[1]))
-        right_bond = Primitive("bond", (atoms3[1], atoms3[2]))
-        factors = tuple(
-            BondOrderRadialFactor(
-                float(item["reference_distance_angstrom"]),
-                float(item["covalent_radius_sum_angstrom"]),
-            )
-            for item in raw["radial_factors"]
-        )
-        potential = BondOrderDampedAnglePotential(
-            2.0 * float(raw["k_hartree_per_radian2"]),
-            float(raw["theta0_radian"]),
-            factors[0],
-            factors[1],
-        )
-        internal = potential.derivatives(
-            eval_primitive(left_bond, xyz),
-            eval_primitive(right_bond, xyz),
-            eval_primitive(primitive, xyz),
-        )
-        energy += internal.energy
-        primitives.extend((left_bond, right_bond, primitive))
-        coordinate_gradients.extend(float(value) for value in internal.gradient)
-    for raw in (() if fast else _seed_out_of_plane_records(model)):
-        primitives_soop = _seed_out_of_plane_primitives(raw)
-        potential = _seed_out_of_plane_potential(raw)
-        internal = potential.derivatives(
-            *(eval_primitive(item, xyz) for item in primitives_soop)
-        )
-        energy += internal.energy
-        primitives.extend(primitives_soop)
-        coordinate_gradients.extend(float(value) for value in internal.gradient)
-    for raw in (
-        model["torsions"]
-        if fast or not numerical.accelerated
-        else ()
-    ):
-        atoms4 = tuple(int(value) for value in raw["atoms"])
-        primitive = Primitive("dihedral", atoms4)
-        torsion_bonds = (
-            Primitive("bond", (atoms4[0], atoms4[1])),
-            Primitive("bond", (atoms4[1], atoms4[2])),
-            Primitive("bond", (atoms4[2], atoms4[3])),
-        )
-        terms = tuple(
-            UFFFourierTerm(
-                float(item["amplitude_hartree"]),
-                int(item["periodicity"]),
-                float(item["phase_radian"]),
-            )
-            for item in raw["terms"]
-        )
-        if fast:
-            phi = eval_primitive(primitive, xyz)
-            value = first = 0.0
-            for term in terms:
-                argument = term.periodicity * phi - term.phase
-                value += term.amplitude * (1.0 + math.cos(argument))
-                first -= (
-                    term.amplitude * term.periodicity * math.sin(argument)
-                )
-            energy += value
-            primitives.append(primitive)
-            coordinate_gradients.append(first)
-            continue
-        factors = tuple(
-            BondOrderRadialFactor(
-                float(item["reference_distance_angstrom"]),
-                float(item["covalent_radius_sum_angstrom"]),
-            )
-            for item in raw["radial_factors"]
-        )
-        internal = BondOrderDampedTorsionPotential(
-            factors[0], factors[1], factors[2], terms
-        ).derivatives(
-            *(eval_primitive(bond, xyz) for bond in torsion_bonds),
-            eval_primitive(primitive, xyz),
-        )
-        energy += internal.energy
-        primitives.extend((*torsion_bonds, primitive))
-        coordinate_gradients.extend(float(value) for value in internal.gradient)
-    if primitives:
-        gradient_angstrom += primitive_b_matrix(primitives, xyz).T @ np.asarray(
-            coordinate_gradients
-        )
-
-    nonbonded = dict(model["nonbonded"])
-    policy = runtime_policy or select_mm_runtime_policy(
-        xyz,
-        cutoff_angstrom=float(nonbonded["short_range_cutoff_angstrom"]),
-        neighbor_list_minimum_atoms=int(nonbonded["neighbor_list_minimum_atoms"]),
-        fmm_minimum_atoms=int(nonbonded["fmm_minimum_atoms"]),
-        fmm_precision=float(nonbonded["fmm_precision"]),
-        require_linear_scaling=True,
-    )
-    atom_parameters = tuple(model["nonbonded_atoms"])
-    charges = np.asarray([float(item["atomic_charge"]) for item in atom_parameters])
-    gradient_bohr = gradient_angstrom * BOHR_TO_ANGSTROM
-    if not fast:
-        shared_valence_model = shared_valence_model or _gfnff_special_torsions_from_model(model)
-        shared_nci_model = shared_nci_model or _gfnff_nci_from_model(model)
-    if not fast and shared_valence_model is not None:
-        shared_valence = shared_valence_model.evaluate(xyz / BOHR_TO_ANGSTROM)
-        energy += shared_valence.energy_hartree
-        gradient_bohr += shared_valence.gradient_hartree_per_bohr
-    if not fast and shared_nci_model is not None:
-        shared_nci = shared_nci_model.evaluate(xyz / BOHR_TO_ANGSTROM)
-        energy += shared_nci.energy_hartree
-        gradient_bohr += shared_nci.gradient_hartree_per_bohr
-    cpcm_field = _model_cpcm_field(model)
-    reaction_field = _model_reaction_field(model)
-    response_model = _selected_charge_response_model(model, charge_response_model)
-    local_response = None
-    eeq_result = None
-    if response_model == "water_hbond_surrogate":
-        if water_charge_response_evaluator is None:
-            raise RuntimeError(
-                "water_hbond_surrogate requires an explicit perception callback"
-            )
-        waters = _water_groups_from_seed_model(model)
-        local_response = water_charge_response_evaluator(
-            xyz / BOHR_TO_ANGSTROM,
-            waters,
-            reference_charges_e=charges,
-            recognition=hbond_pair_list,
-        )
-        widths = np.asarray(
-            [
-                float(item["gaussian_width_bohr"])
-                for item in model["charge_response"]["sites"]
-            ]
-        )
-        local_electrostatic = evaluate_local_charge_electrostatics(
-            xyz / BOHR_TO_ANGSTROM,
-            widths,
-            local_response,
-            backend=policy.electrostatic_backend,
-            fmm_precision=float(nonbonded["fmm_precision"]),
-            fmm_minimum_sites=int(nonbonded["fmm_minimum_atoms"]),
-            reaction_field=reaction_field,
-        )
-        energy += local_electrostatic.energy_hartree
-        gradient_bohr += local_electrostatic.gradient_hartree_per_bohr
-        electrostatic_backend = local_electrostatic.backend
-        pair_correction_count = 0
-    elif response_model == "variational_qeq_sqe":
-        electrostatic = (
-            electrostatic_energy_gradient(
-                xyz / BOHR_TO_ANGSTROM,
-                charges,
-                (),
-                atomic_numbers=tuple(
-                    int(atomic_number(symbol) or 0) for symbol in model["atoms"]
-                ),
-                electrostatic_model="gaussian_erf_all_pairs",
-                backend="auto",
-                fmm_precision=float(nonbonded["fmm_precision"]),
-                fmm_minimum_atoms=int(nonbonded["fmm_minimum_atoms"]),
-            )
-            if electrostatic_operator is None
-            else electrostatic_operator.evaluate(xyz / BOHR_TO_ANGSTROM)
-        )
-        energy += electrostatic.energy_hartree
-        gradient_bohr += electrostatic.gradient_hartree_per_bohr.reshape(-1)
-        electrostatic_backend = electrostatic.backend
-        pair_correction_count = electrostatic.pair_correction_count
-        if reaction_field is not None:
-            reaction_energy, reaction_gradient = (
-                reaction_field.reaction_energy_gradient(
-                    xyz / BOHR_TO_ANGSTROM, charges
-                )
-            )
-            energy += reaction_energy
-            gradient_bohr += reaction_gradient.reshape(-1)
-    elif response_model == "gfnff_eeq":
-        if fast:
-            raise ValueError("GFN-FF EEQ is not available in rigid-torsional ZAFF zoom")
-        if reaction_field is not None:
-            raise ValueError("GFN-FF EEQ in ZAFF does not yet support a reaction field")
-        eeq_runtime = gfnff_eeq_session or GFNFFEEQSession.from_model(model)
-        eeq_result = eeq_runtime.evaluate(xyz / BOHR_TO_ANGSTROM)
-        energy += eeq_result.energy_hartree
-        gradient_bohr += eeq_result.gradient_hartree_per_bohr
-        electrostatic_backend = eeq_result.backend
-        pair_correction_count = 0
-    else:
-        raise ValueError("unsupported ZAFF charge-response runtime model")
-    vdw_confinement = _model_vdw_confinement(model, cpcm_field=cpcm_field)
-    if vdw_confinement is not None:
-        vdw_result = vdw_confinement.evaluate(
-            xyz / BOHR_TO_ANGSTROM, model["atoms"]
-        )
-        energy += vdw_result.energy_hartree
-        gradient_bohr += vdw_result.gradient_hartree_per_bohr
-    response = None
-    response_runtime = None
-    if not fast and response_model == "variational_qeq_sqe":
-        response_runtime = charge_response_runtime or (
-            _persistent_charge_response_from_model(
-                model,
-                backend=policy.electrostatic_backend,
-                reaction_field=reaction_field,
-            )
-        )
-        response = response_runtime.solve(xyz / BOHR_TO_ANGSTROM)
-        energy += response.energy_correction_hartree
-        gradient_bohr += response.gradient_correction_hartree_per_bohr
-
-    coordinates_bohr = xyz / BOHR_TO_ANGSTROM
-    pairs = _seed_nonbonded_pairs(
-        xyz,
-        coordinates_bohr,
-        policy.short_range_backend,
-        float(nonbonded["short_range_cutoff_angstrom"]),
-        neighbor_list,
-        native=numerical.accelerated,
-        excluded_pairs=_seed_excluded_vdw_pairs(model),
-    )
-    if numerical.accelerated:
-        radial_energy, radial_gradient, _pair_count = (
-            _native_exppe_energy_gradient(
-                xyz,
-                np.asarray(
-                    [float(item["epsilon_hartree"]) for item in atom_parameters]
-                ),
-                np.asarray(
-                    [
-                        float(item["rmin_half_angstrom"])
-                        for item in atom_parameters
-                    ]
-                ),
-                pairs,
-                float(nonbonded["short_range_cutoff_angstrom"]),
-            )
-        )
-        energy += radial_energy
-        gradient_bohr += radial_gradient.reshape(-1)
-    else:
-        for left, right in pairs:
-            left_parameter, right_parameter = (
-                atom_parameters[left],
-                atom_parameters[right],
-            )
-            epsilon = math.sqrt(
-                float(left_parameter["epsilon_hartree"])
-                * float(right_parameter["epsilon_hartree"])
-            )
-            r_min = float(left_parameter["rmin_half_angstrom"]) + float(
-                right_parameter["rmin_half_angstrom"]
-            )
-            potential = exppe_from_minimum(
-                mie_minimum_derivatives(epsilon, r_min, 12.0, 6.0)
-            )
-            delta = xyz[left] - xyz[right]
-            distance = float(np.linalg.norm(delta))
-            radial = potential.derivatives(distance)
-            energy += radial.energy
-            pair_gradient_bohr = radial.first * BOHR_TO_ANGSTROM * delta / distance
-            gradient_bohr[3 * left : 3 * left + 3] += pair_gradient_bohr
-            gradient_bohr[3 * right : 3 * right + 3] -= pair_gradient_bohr
-    exppe_correction, exppe_gradient, _product, exppe_correction_count = (
-        _seed_continuous_exppe_correction(
-            model,
-            coordinates_bohr,
-            cutoff_angstrom=float(nonbonded["short_range_cutoff_angstrom"]),
-        )
-    )
-    morse_correction, morse_gradient, _product, morse_partition_count = (
-        _seed_morse_partition_correction(model, xyz)
-        if not fast
-        else (0.0, np.zeros(xyz.size), None, 0)
-    )
-    energy += exppe_correction + morse_correction
-    gradient_bohr += exppe_gradient.reshape(-1) + morse_gradient.reshape(-1)
-    fast_terms = (
-        (
-            "electrostatics",
-            "exppe_nonbonded",
-            "torsions",
-            "reaction_field",
-            "vdw_confinement",
-        )
-        if fast
-        else (
-            "covalent_bonds",
-            "angles",
-            "torsions",
-            "electrostatics",
-            "charge_response_polarization",
-            "reaction_field",
-            "exppe_nonbonded",
-            "vdw_confinement",
-        )
-    )
-    omitted_terms = (
-        ("covalent_bonds", "angles", "charge_response_polarization")
-        if fast
-        else ()
-    )
-    if not fast and response_model == "gfnff_eeq":
-        fast_terms = tuple(
-            term
-            for term in fast_terms
-            if term not in {"electrostatics", "charge_response_polarization"}
-        ) + ("gfnff_eeq",)
-    if not fast and shared_nci_model is not None:
-        fast_terms = (*fast_terms, "shared_gfnff_h_x_bonds")
-    if not fast and shared_valence_model is not None:
-        fast_terms = (*fast_terms, "shared_gfnff_special_torsion")
-    return float(energy), gradient_bohr, {
-        "backend": (
-            "zaff_fast_rigid_torsional"
-            if fast
-            else "zaff_diagonal_seed"
-        ),
-        "mm_runtime": policy.to_dict(),
-        "electrostatic_backend": electrostatic_backend,
-        "polarization_backend": (
-            "DISABLED_BY_FAST_RIGID_TORSIONAL_CONTRACT"
-            if fast
-            else (
-                "MATRIX_SHARED_LOCAL_HBOND_RESPONSE"
-                if local_response is not None
-                else (
-                    eeq_result.backend
-                    if eeq_result is not None
-                    else response.backend
-                )
-            )
-        ),
-        "cpcm_backend": (
-            "DISABLED"
-            if cpcm_field is None
-            else cpcm_field.modal_backend
-        ),
-        "reaction_field_backend": (
-            "DISABLED"
-            if reaction_field is None
-            else reaction_field.modal_backend
-        ),
-        "vdw_confinement_backend": (
-            "DISABLED"
-            if vdw_confinement is None
-            else "ELLIPSOIDAL_HOMOTHETIC_POLYNOMIAL"
-        ),
-        "polarization_iterations": (
-            eeq_result.iterations
-            if eeq_result is not None
-            else 0 if response is None else response.iterations
-        ),
-        "polarization_residual_norm": (
-            eeq_result.residual_norm
-            if eeq_result is not None
-            else 0.0 if response is None else response.residual_norm
-        ),
-        "polarization_channel_count": 0 if response is None else response.channel_count,
-        "linear_scaling_certified": bool(
-            policy.linear_scaling_certified and reaction_field is None
-        ),
-        "linear_scaling_blockers": (
-            () if reaction_field is None else ("reaction_field",)
-        ),
-        "coordinate_transform_backend": (
-            "NONE_DIRECT_CARTESIAN_DIHEDRALS"
-            if fast
-            else "MATRIX_PRIMITIVE_ANALYTIC"
-        ),
-        "pair_correction_count": pair_correction_count,
-        "exppe_partition": (
-            "continuous_erf_paths"
-            if _seed_uses_continuous_exppe_weights(model)
-            else "discrete_graph"
-        ),
-        "exppe_partition_correction_count": exppe_correction_count,
-        "morse_partition_count": morse_partition_count,
-        "included_terms": fast_terms,
-        "omitted_terms": omitted_terms,
-        "gradient_backend": "ANALYTIC_CARTESIAN",
-        "zaff_gfnff_components": tuple(sorted(_zaff_gfnff_components(model))),
-    }
-
-
-def _water_groups_from_seed_model(
-    model: Mapping[str, Any],
-) -> tuple[tuple[int, int, int], ...]:
-    """Return O-H-H groups without assuming contiguous atom ordering."""
-
-    atoms = tuple(str(value).strip().upper() for value in model["atoms"])
-    if any(atom not in {"O", "H"} for atom in atoms):
-        raise ValueError(
-            "the closed-form water response currently requires an all-water system"
-        )
-    adjacency: dict[int, list[int]] = {index: [] for index in range(len(atoms))}
-    for item in model["bonds"]:
-        left, right = (int(value) for value in item["atoms"])
-        adjacency[left].append(right)
-        adjacency[right].append(left)
-    waters: list[tuple[int, int, int]] = []
-    assigned: set[int] = set()
-    for oxygen, atom in enumerate(atoms):
-        if atom != "O":
-            continue
-        hydrogens = sorted(
-            neighbor
-            for neighbor in adjacency[oxygen]
-            if atoms[neighbor] == "H"
-        )
-        if len(hydrogens) != 2:
-            raise ValueError("each surrogate water oxygen must have exactly two hydrogens")
-        group = (oxygen, hydrogens[0], hydrogens[1])
-        if any(index in assigned for index in group):
-            raise ValueError("surrogate water groups overlap")
-        assigned.update(group)
-        waters.append(group)
-    if len(assigned) != len(atoms):
-        raise ValueError("every atom must belong to one surrogate water group")
-    return tuple(waters)
-
-
-def _seed_hessian_vector_product(
-    model: Mapping[str, Any],
-    coordinates_angstrom: np.ndarray,
-    vector_bohr: np.ndarray,
-    *,
-    fast: bool = False,
-    neighbor_list: PersistentVerletNeighborList | None = None,
-    electrostatic_operator: PersistentGaussianElectrostaticOperator | None = None,
-    charge_response_runtime: (
-        PersistentSplitChargeResponse | PersistentAllPairSplitChargeResponse | None
-    ) = None,
-    runtime_policy: MMRuntimePolicy | None = None,
-    morse_bond_arrays: tuple[
-        np.ndarray, np.ndarray, np.ndarray, np.ndarray
-    ] | None = None,
-    gaussian_bond_arrays: tuple[
-        np.ndarray, np.ndarray, np.ndarray, np.ndarray
-    ] | None = None,
-    local_valence_arrays: tuple[np.ndarray, ...] | None = None,
-    include_fixed_reaction_field: bool = True,
-    charge_response_model: str | None = None,
-    shared_valence_model: GFNFFValenceModel | None = None,
-    shared_nci_model: GFNFFNCIModel | None = None,
-    gfnff_eeq_session: GFNFFEEQSession | None = None,
-) -> np.ndarray:
-    """Apply the exact analytic seed Hessian without numerical differentiation."""
-
-    xyz = np.asarray(coordinates_angstrom, dtype=float)
-    direction = np.asarray(vector_bohr, dtype=float).reshape(-1)
-    if xyz.shape != (len(model["atoms"]), 3) or direction.size != xyz.size:
-        raise ValueError("ZAFF seed Hessian-vector dimensions are inconsistent")
-    product = np.zeros(xyz.size)
-    numerical = native_zaff_backend(len(xyz))
-    if not fast:
-        morse_arrays = (
-            morse_bond_arrays
-            if morse_bond_arrays is not None
-            else _seed_morse_bond_arrays(model)
-        )
-        gaussian_arrays = (
-            gaussian_bond_arrays
-            if gaussian_bond_arrays is not None
-            else _seed_gaussian_bond_arrays(model)
-        )
-        if numerical.accelerated and len(morse_arrays[0]):
-            bond_product, _bond_count = _native_morse_bond_hessian_vector(
-                xyz,
-                *morse_arrays,
-                direction.reshape(xyz.shape),
-            )
-            product += bond_product.reshape(-1)
-        if numerical.accelerated and len(gaussian_arrays[0]):
-            bond_product, _bond_count = _native_gaussian_bond_hessian_vector(
-                xyz,
-                *gaussian_arrays,
-                direction.reshape(xyz.shape),
-            )
-            product += bond_product.reshape(-1)
-        dynamic_arrays = _seed_dynamic_gaussian_bond_arrays(
-            model, xyz, neighbor_list
-        )
-        if dynamic_arrays is not None:
-            if numerical.accelerated:
-                bond_product, _bond_count = (
-                    _native_dynamic_gaussian_bond_hessian_vector(
-                        xyz,
-                        *dynamic_arrays[:7],
-                        direction.reshape(xyz.shape),
-                        *dynamic_arrays[7:],
-                    )
-                )
-            else:
-                _energy, _gradient, product_angstrom, _cn = (
-                    GFNFFDynamicGaussianBondModel(*dynamic_arrays).evaluate(
-                        xyz, direction.reshape(xyz.shape)
-                    )
-                )
-                assert product_angstrom is not None
-                bond_product = product_angstrom * BOHR_TO_ANGSTROM**2
-            product += bond_product.reshape(-1)
-        for raw in _seed_inverse_distance_bond_records(model):
-            primitive = Primitive(
-                "bond", tuple(int(value) for value in raw["atoms"])
-            )
-            radial = _inverse_distance_bond_potential(raw).derivatives(
-                eval_primitive(primitive, xyz)
-            )
-            product += _internal_term_hessian_vector_product(
-                (primitive,),
-                np.asarray([radial.first]),
-                np.asarray([[radial.second]]),
-                xyz,
-                direction,
-            )
-        if not numerical.accelerated:
-            for raw in model["bonds"]:
-                if raw.get("reference_response") == "DYNAMIC_GFNFF_LOG_CN":
-                    continue
-                primitive = Primitive(
-                    "bond", tuple(int(value) for value in raw["atoms"])
-                )
-                distance = eval_primitive(primitive, xyz)
-                functional_form = _bond_functional_form(raw)
-                if functional_form in {"INVERSE_POWER_STRETCH", "SPF_INVERSE_DISTANCE"}:
-                    continue
-                if functional_form == "GFNFF_GAUSSIAN":
-                    radial = _gaussian_bond_potential(raw).derivatives(distance)
-                    gradient_internal = np.asarray([radial.first])
-                    hessian_internal = np.asarray([[radial.second]])
-                else:
-                    alpha = float(raw["alpha_per_angstrom"])
-                    depth = float(raw["d_e_hartree"])
-                    exponent = math.exp(
-                        -alpha * (distance - float(raw["r0_angstrom"]))
-                    )
-                    gradient_internal = np.asarray(
-                        [2.0 * depth * alpha * exponent * (1.0 - exponent)]
-                    )
-                    hessian_internal = np.asarray(
-                        [
-                            [
-                                2.0
-                                * depth
-                                * alpha**2
-                                * (2.0 * exponent**2 - exponent)
-                            ]
-                        ]
-                    )
-                product += _internal_term_hessian_vector_product(
-                    (primitive,),
-                    gradient_internal,
-                    hessian_internal,
-                    xyz,
-                    direction,
-                )
-    valence_arrays = (
-        local_valence_arrays
-        if local_valence_arrays is not None
-        else _seed_local_valence_arrays(model)
-    )
-    if (
-        not fast
-        and numerical.accelerated
-        and (len(valence_arrays[0]) or len(valence_arrays[2]))
-    ):
-        valence_product, _valence_count = _native_local_valence_hessian_vector(
-            xyz, *valence_arrays, direction.reshape(xyz.shape)
-        )
-        product += valence_product.reshape(-1)
-    for raw in (
-        ()
-        if fast or numerical.accelerated
-        else model["angles"]
-    ):
-        atoms3 = tuple(int(value) for value in raw["atoms"])
-        primitives = (
-            Primitive("bond", (atoms3[0], atoms3[1])),
-            Primitive("bond", (atoms3[1], atoms3[2])),
-            Primitive("angle", atoms3),
-        )
-        factors = tuple(
-            BondOrderRadialFactor(
-                float(item["reference_distance_angstrom"]),
-                float(item["covalent_radius_sum_angstrom"]),
-            )
-            for item in raw["radial_factors"]
-        )
-        internal = BondOrderDampedAnglePotential(
-            2.0 * float(raw["k_hartree_per_radian2"]),
-            float(raw["theta0_radian"]),
-            factors[0],
-            factors[1],
-        ).derivatives(*(eval_primitive(item, xyz) for item in primitives))
-        product += _internal_term_hessian_vector_product(
-            primitives,
-            internal.gradient,
-            internal.hessian,
-            xyz,
-            direction,
-        )
-    for raw in (() if fast else _seed_out_of_plane_records(model)):
-        primitives_soop = _seed_out_of_plane_primitives(raw)
-        potential = _seed_out_of_plane_potential(raw)
-        internal = potential.derivatives(
-            *(eval_primitive(item, xyz) for item in primitives_soop)
-        )
-        product += _internal_term_hessian_vector_product(
-            primitives_soop,
-            internal.gradient,
-            internal.hessian,
-            xyz,
-            direction,
-        )
-    for raw in (
-        model["torsions"]
-        if fast or not numerical.accelerated
-        else ()
-    ):
-        atoms4 = tuple(int(value) for value in raw["atoms"])
-        if fast:
-            primitive = Primitive("dihedral", atoms4)
-            phi = eval_primitive(primitive, xyz)
-            first = second = 0.0
-            for item in raw["terms"]:
-                amplitude = float(item["amplitude_hartree"])
-                periodicity = int(item["periodicity"])
-                argument = periodicity * phi - float(item["phase_radian"])
-                first -= amplitude * periodicity * math.sin(argument)
-                second -= amplitude * periodicity**2 * math.cos(argument)
-            product += _internal_term_hessian_vector_product(
-                (primitive,),
-                np.asarray([first]),
-                np.asarray([[second]]),
-                xyz,
-                direction,
-            )
-            continue
-        primitives = (
-            Primitive("bond", (atoms4[0], atoms4[1])),
-            Primitive("bond", (atoms4[1], atoms4[2])),
-            Primitive("bond", (atoms4[2], atoms4[3])),
-            Primitive("dihedral", atoms4),
-        )
-        factors = tuple(
-            BondOrderRadialFactor(
-                float(item["reference_distance_angstrom"]),
-                float(item["covalent_radius_sum_angstrom"]),
-            )
-            for item in raw["radial_factors"]
-        )
-        internal = BondOrderDampedTorsionPotential(
-            factors[0],
-            factors[1],
-            factors[2],
-            tuple(
-                UFFFourierTerm(
-                    float(item["amplitude_hartree"]),
-                    int(item["periodicity"]),
-                    float(item["phase_radian"]),
-                )
-                for item in raw["terms"]
-            ),
-        ).derivatives(*(eval_primitive(item, xyz) for item in primitives))
-        product += _internal_term_hessian_vector_product(
-            primitives,
-            internal.gradient,
-            internal.hessian,
-            xyz,
-            direction,
-        )
-
-    if not fast:
-        shared_valence_model = shared_valence_model or _gfnff_special_torsions_from_model(model)
-        shared_nci_model = shared_nci_model or _gfnff_nci_from_model(model)
-    if not fast and shared_valence_model is not None:
-        product += shared_valence_model.hessian_vector_product(
-            xyz / BOHR_TO_ANGSTROM,
-            direction.reshape(xyz.shape),
-        )
-    if not fast and shared_nci_model is not None:
-        product += shared_nci_model.hessian_vector_product(
-            xyz / BOHR_TO_ANGSTROM,
-            direction.reshape(xyz.shape),
-        )
-
-    nonbonded = dict(model["nonbonded"])
-    atom_parameters = tuple(model["nonbonded_atoms"])
-    charges = np.asarray([float(item["atomic_charge"]) for item in atom_parameters])
-    coordinates_bohr = xyz / BOHR_TO_ANGSTROM
-    cpcm_field = _model_cpcm_field(model)
-    reaction_field = _model_reaction_field(model)
-    response_model = _selected_charge_response_model(model, charge_response_model)
-    if response_model == "gfnff_eeq":
-        if fast:
-            raise ValueError("GFN-FF EEQ is not available in rigid-torsional ZAFF zoom")
-        if reaction_field is not None:
-            raise ValueError("GFN-FF EEQ in ZAFF does not yet support a reaction field")
-        eeq_runtime = gfnff_eeq_session or GFNFFEEQSession.from_model(model)
-        product += eeq_runtime.hessian_vector_product(
-            coordinates_bohr, direction.reshape(xyz.shape)
-        )
-    else:
-        if electrostatic_operator is None:
-            product += electrostatic_hessian_vector_product(
-                coordinates_bohr,
-                charges,
-                direction,
-                (),
-                atomic_numbers=tuple(
-                    int(atomic_number(symbol) or 0) for symbol in model["atoms"]
-                ),
-                electrostatic_model="gaussian_erf_all_pairs",
-                backend="auto",
-                fmm_precision=float(nonbonded["fmm_precision"]),
-                fmm_minimum_atoms=int(nonbonded["fmm_minimum_atoms"]),
-            )
-        else:
-            product += electrostatic_operator.hessian_vector_product(
-                coordinates_bohr,
-                direction,
-            )
-        if reaction_field is not None and include_fixed_reaction_field:
-            product += reaction_field.hessian_vector_product(
-                coordinates_bohr, charges, direction
-            )
-    vdw_confinement = _model_vdw_confinement(model, cpcm_field=cpcm_field)
-    if vdw_confinement is not None:
-        product += vdw_confinement.hessian_vector_product(
-            coordinates_bohr, model["atoms"], direction
-        )
-    if not fast and response_model == "variational_qeq_sqe":
-        if charge_response_runtime is None:
-            response_runtime = _persistent_charge_response_from_model(
-                model,
-                backend="auto",
-                reaction_field=reaction_field,
-            )
-            product += response_runtime.hessian_vector_product(
-                coordinates_bohr,
-                direction,
-            )
-        else:
-            product += charge_response_runtime.hessian_vector_product(
-                coordinates_bohr,
-                direction,
-            )
-
-    policy = runtime_policy or select_mm_runtime_policy(
-        xyz,
-        cutoff_angstrom=float(nonbonded["short_range_cutoff_angstrom"]),
-        neighbor_list_minimum_atoms=int(nonbonded["neighbor_list_minimum_atoms"]),
-        fmm_minimum_atoms=int(nonbonded["fmm_minimum_atoms"]),
-        fmm_precision=float(nonbonded["fmm_precision"]),
-        require_linear_scaling=True,
-    )
-    pairs = _seed_nonbonded_pairs(
-        xyz,
-        coordinates_bohr,
-        policy.short_range_backend,
-        float(nonbonded["short_range_cutoff_angstrom"]),
-        neighbor_list,
-        native=numerical.accelerated,
-        excluded_pairs=_seed_excluded_vdw_pairs(model),
-    )
-    direction_xyz = direction.reshape(xyz.shape)
-    if numerical.accelerated:
-        radial_product, _pair_count = _native_exppe_hessian_vector(
-            xyz,
-            np.asarray(
-                [float(item["epsilon_hartree"]) for item in atom_parameters]
-            ),
-            np.asarray(
-                [float(item["rmin_half_angstrom"]) for item in atom_parameters]
-            ),
-            pairs,
-            float(nonbonded["short_range_cutoff_angstrom"]),
-            direction_xyz,
-        )
-        product += radial_product.reshape(-1)
-    else:
-        for left, right in pairs:
-            left_parameter, right_parameter = (
-                atom_parameters[left],
-                atom_parameters[right],
-            )
-            epsilon = math.sqrt(
-                float(left_parameter["epsilon_hartree"])
-                * float(right_parameter["epsilon_hartree"])
-            )
-            r_min = float(left_parameter["rmin_half_angstrom"]) + float(
-                right_parameter["rmin_half_angstrom"]
-            )
-            radial = exppe_from_minimum(
-                mie_minimum_derivatives(epsilon, r_min, 12.0, 6.0)
-            ).derivatives(float(np.linalg.norm(xyz[left] - xyz[right])))
-            delta = xyz[left] - xyz[right]
-            distance = float(np.linalg.norm(delta))
-            unit = delta / distance
-            first = radial.first
-            second = radial.second
-            block = (second - first / distance) * np.outer(unit, unit)
-            block += (first / distance) * np.eye(3)
-            pair_direction = direction_xyz[left] - direction_xyz[right]
-            pair_product = BOHR_TO_ANGSTROM**2 * (block @ pair_direction)
-            product[3 * left : 3 * left + 3] += pair_product
-            product[3 * right : 3 * right + 3] -= pair_product
-    _energy, _gradient, exppe_product, _count = _seed_continuous_exppe_correction(
-        model,
-        coordinates_bohr,
-        cutoff_angstrom=float(nonbonded["short_range_cutoff_angstrom"]),
-        vector_bohr=direction_xyz,
-    )
-    _energy, _gradient, morse_product, _count = _seed_morse_partition_correction(
-        model,
-        xyz,
-        vector_bohr=direction_xyz,
-    )
-    if exppe_product is not None:
-        product += exppe_product.reshape(-1)
-    if morse_product is not None:
-        product += morse_product.reshape(-1)
-    return product
+ZAFF_LEGACY_COVALENT_EXPPE_PARTITION_POLICY = (
+    "CONTINUOUS_COVALENT_EXPPE_PARTITION_ERF_PATHS_FULL_1_4"
+)
 
 
 def _seed_uses_continuous_exppe_weights(model: Mapping[str, Any]) -> bool:
@@ -2349,418 +3382,3 @@ def _seed_morse_partition_correction(
         None if product is None else product.reshape(-1)
     ), count
 
-
-def _seed_nonbonded_pairs(
-    coordinates_angstrom: np.ndarray,
-    coordinates_bohr: np.ndarray,
-    short_range_backend: str,
-    cutoff_angstrom: float,
-    neighbor_list: PersistentVerletNeighborList | None,
-    *,
-    native: bool,
-    excluded_pairs: frozenset[tuple[int, int]] = frozenset(),
-) -> tuple[tuple[int, int], ...] | np.ndarray:
-    if short_range_backend == "spatial_neighbor_list":
-        if neighbor_list is not None:
-            if native:
-                return neighbor_list.native_candidates(coordinates_bohr)
-            return neighbor_list.pairs(coordinates_bohr)
-        pairs = build_nonbonded_neighbor_list(
-            coordinates_bohr,
-            cutoff_bohr=float(cutoff_angstrom) / BOHR_TO_ANGSTROM,
-        )
-    else:
-        left, right = np.triu_indices(len(coordinates_angstrom), k=1)
-        pairs = np.column_stack((left, right)).astype(np.intp, copy=False)
-        if excluded_pairs:
-            pairs = pairs[
-                [tuple(map(int, pair)) not in excluded_pairs for pair in pairs]
-            ]
-        if native:
-            return pairs
-        return tuple(map(tuple, pairs.tolist()))
-    if excluded_pairs:
-        pairs = tuple(
-            (int(left), int(right)) for left, right in pairs
-            if tuple(sorted((int(left), int(right)))) not in excluded_pairs
-        )
-    if native:
-        return np.asarray(pairs, dtype=np.intp).reshape(-1, 2)
-    return pairs
-
-
-def _seed_excluded_vdw_pairs(model: Mapping[str, Any]) -> frozenset[tuple[int, int]]:
-    policy = str(model.get("nonbonded", {}).get("collective_pair_policy", ""))
-    if policy != "NONCOVALENT_EXCLUDE_1_2_1_3_FULL_1_4":
-        return frozenset()
-    bonds = tuple(
-        tuple(sorted((int(left), int(right))))
-        for left, right in model.get("topology_bonds", ())
-    )
-    return _cached_seed_excluded_vdw_pairs(bonds)
-
-
-@lru_cache(maxsize=128)
-def _cached_seed_excluded_vdw_pairs(
-    bonds: tuple[tuple[int, int], ...],
-) -> frozenset[tuple[int, int]]:
-    adjacency: dict[int, set[int]] = {}
-    for left, right in bonds:
-        adjacency.setdefault(left, set()).add(right)
-        adjacency.setdefault(right, set()).add(left)
-    distances = bounded_topological_distances(adjacency, maximum_distance=2)
-    return frozenset(pair for pair, distance in distances.items() if distance <= 2)
-
-
-def _seed_morse_bond_arrays(
-    model: Mapping[str, Any],
-) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
-    records = tuple(
-        raw
-        for raw in model["bonds"]
-        if _bond_functional_form(raw) == "MORSE"
-    )
-    arrays = (
-        np.asarray(
-            [tuple(int(value) for value in raw["atoms"]) for raw in records],
-            dtype=np.intp,
-        ).reshape(-1, 2),
-        np.asarray(
-            [float(raw["d_e_hartree"]) for raw in records],
-            dtype=float,
-        ),
-        np.asarray(
-            [float(raw["alpha_per_angstrom"]) for raw in records],
-            dtype=float,
-        ),
-        np.asarray(
-            [float(raw["r0_angstrom"]) for raw in records],
-            dtype=float,
-        ),
-    )
-    for array in arrays:
-        array.setflags(write=False)
-    return arrays
-
-
-def _seed_inverse_distance_bond_records(
-    model: Mapping[str, Any],
-) -> tuple[Mapping[str, Any], ...]:
-    return tuple(
-        raw
-        for raw in model["bonds"]
-        if _bond_functional_form(raw)
-        in {"INVERSE_POWER_STRETCH", "SPF_INVERSE_DISTANCE"}
-    )
-
-
-def _inverse_distance_bond_potential(
-    record: Mapping[str, Any],
-) -> InversePowerStretchPotential | SPFStretchPotential:
-    if _bond_functional_form(record) == "INVERSE_POWER_STRETCH":
-        return InversePowerStretchPotential(
-            float(record.get("depth_hartree", record["d_e_hartree"])),
-            float(record["r0_angstrom"]),
-            float(record["exponent"]),
-        )
-    return SPFStretchPotential(
-        float(record["r0_angstrom"]),
-        tuple(float(value) for value in record["coefficients_hartree"]),
-    )
-
-
-def _seed_gaussian_bond_arrays(
-    model: Mapping[str, Any],
-) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
-    """Pack GFN-FF Gaussian bond records once for the native runtime."""
-
-    records = tuple(
-        raw
-        for raw in model["bonds"]
-        if _bond_functional_form(raw) == "GFNFF_GAUSSIAN"
-        and raw.get("reference_response") != "DYNAMIC_GFNFF_LOG_CN"
-    )
-    arrays = (
-        np.asarray(
-            [tuple(int(value) for value in raw["atoms"]) for raw in records],
-            dtype=np.intp,
-        ).reshape(-1, 2),
-        np.asarray(
-            [float(raw["amplitude_hartree"]) for raw in records],
-            dtype=float,
-        ),
-        np.asarray(
-            [float(raw["exponent_per_angstrom2"]) for raw in records],
-            dtype=float,
-        ),
-        np.asarray(
-            [float(raw["r0_angstrom"]) for raw in records],
-            dtype=float,
-        ),
-    )
-    for array in arrays:
-        array.setflags(write=False)
-    return arrays
-
-
-def _seed_dynamic_gaussian_bond_arrays(
-    model: Mapping[str, Any],
-    coordinates_angstrom: np.ndarray,
-    neighbor_list: PersistentVerletNeighborList | None,
-) -> tuple[np.ndarray, ...] | None:
-    """Pack sparse dynamic-CN bonds without constructing dense derivatives."""
-
-    records = tuple(
-        raw
-        for raw in model["bonds"]
-        if _bond_functional_form(raw) == "GFNFF_GAUSSIAN"
-        and raw.get("reference_response") == "DYNAMIC_GFNFF_LOG_CN"
-    )
-    if not records:
-        return None
-    coordination = model.get("gfnff_coordination")
-    if not isinstance(coordination, Mapping):
-        raise ValueError("dynamic GFN-FF bonds require a coordination record")
-    cutoff_angstrom = float(coordination["cutoff_angstrom"])
-    coordinates_bohr = coordinates_angstrom / BOHR_TO_ANGSTROM
-    cutoff_bohr = cutoff_angstrom / BOHR_TO_ANGSTROM
-    if neighbor_list is not None and neighbor_list.cutoff_bohr >= cutoff_bohr:
-        candidates = neighbor_list.native_candidates(coordinates_bohr)
-        delta = coordinates_angstrom[candidates[:, 0]] - coordinates_angstrom[candidates[:, 1]]
-        pairs = candidates[np.sum(delta * delta, axis=1) <= cutoff_angstrom**2]
-    else:
-        pairs = np.asarray(
-            build_nonbonded_neighbor_list(
-                coordinates_bohr, cutoff_bohr=cutoff_bohr
-            ),
-            dtype=np.intp,
-        ).reshape(-1, 2)
-    atom_radii = np.asarray(coordination["covalent_radii_angstrom"], dtype=float)
-    if len(atom_radii) != len(coordinates_angstrom):
-        raise ValueError("GFN-FF coordination radii do not cover all atoms")
-    arrays = (
-        pairs,
-        atom_radii[pairs[:, 0]] + atom_radii[pairs[:, 1]],
-        np.asarray([raw["atoms"] for raw in records], dtype=np.intp).reshape(-1, 2),
-        np.asarray([raw["amplitude_hartree"] for raw in records], dtype=float),
-        np.asarray([raw["exponent_per_angstrom2"] for raw in records], dtype=float),
-        np.asarray([raw["reference_base_angstrom"] for raw in records], dtype=float),
-        np.asarray(
-            [raw["reference_cn_coefficients_angstrom"] for raw in records],
-            dtype=float,
-        ).reshape(-1, 2),
-        float(coordination.get("cn_max", 4.4)),
-        float(coordination.get("steepness", 7.5)),
-    )
-    return arrays
-
-
-def _bond_functional_form(record: Mapping[str, Any]) -> str:
-    value = (
-        str(record.get("functional_form", "MORSE"))
-        .strip()
-        .upper()
-        .replace("-", "_")
-    )
-    aliases = {
-        "MORSE": "MORSE",
-        "INVERSE_POWER_STRETCH": "INVERSE_POWER_STRETCH",
-        "GENERALIZED_KRATZER": "INVERSE_POWER_STRETCH",
-        "SPF": "SPF_INVERSE_DISTANCE",
-        "SPF_INVERSE_DISTANCE": "SPF_INVERSE_DISTANCE",
-        "SIMONS_PARR_FINLAN_INVERSE_DISTANCE": "SPF_INVERSE_DISTANCE",
-        "GFNFF_GAUSSIAN": "GFNFF_GAUSSIAN",
-        "GFN_FF_GAUSSIAN": "GFNFF_GAUSSIAN",
-        "GAUSSIAN": "GFNFF_GAUSSIAN",
-    }
-    try:
-        return aliases[value]
-    except KeyError as exc:
-        raise ValueError(f"unsupported covalent bond functional form: {value}") from exc
-
-
-def _seed_out_of_plane_records(model: Mapping[str, Any]) -> tuple[Mapping[str, Any], ...]:
-    """Return SOOP records while accepting both spellings used by artifacts."""
-
-    records = model.get("out_of_plane", model.get("out_of_planes", ()))
-    if records is None:
-        return ()
-    if not isinstance(records, Sequence) or isinstance(records, (str, bytes)):
-        raise ValueError("ZAFF SOOP records must be a sequence")
-    return tuple(records)
-
-
-def _seed_out_of_plane_primitives(raw: Mapping[str, Any]) -> tuple[Primitive, ...]:
-    atoms = tuple(int(value) for value in raw["atoms"])
-    if len(atoms) != 4:
-        raise ValueError("ZAFF SOOP records require center, three neighbors, and one moving atom")
-    center, plane1, plane2, moving = atoms
-    return (
-        Primitive("bond", (center, plane1)),
-        Primitive("bond", (center, plane2)),
-        Primitive("bond", (center, moving)),
-        Primitive("out_of_plane", atoms),
-    )
-
-
-def _seed_out_of_plane_potential(raw: Mapping[str, Any]) -> BondOrderDampedOutOfPlanePotential:
-    switches = raw.get("radial_factors", raw.get("switches"))
-    if not isinstance(switches, Sequence) or len(switches) != 3:
-        raise ValueError("ZAFF SOOP records require exactly three radial switches")
-    factors = tuple(
-        BondOrderRadialFactor(
-            float(item["reference_distance_angstrom"]),
-            float(item["covalent_radius_sum_angstrom"]),
-        )
-        for item in switches
-    )
-    coefficients = raw.get("coefficients_hartree", raw.get("coefficients"))
-    if coefficients is None:
-        # Compatibility with the provisional shifted-well representation.
-        amplitude = float(raw["amplitude_hartree"])
-        sine0 = math.sin(float(raw.get("chi0_radian", 0.0)))
-        coefficients = (amplitude * sine0**2, -2.0 * amplitude * sine0, amplitude)
-    shape = SinOutOfPlanePolynomial(tuple(float(value) for value in coefficients))
-    return BondOrderDampedOutOfPlanePotential(
-        factors[0], factors[1], factors[2], shape
-    )
-
-
-def _gaussian_bond_potential(record: Mapping[str, Any]) -> GaussianBondPotential:
-    return GaussianBondPotential(
-        amplitude_hartree=float(record["amplitude_hartree"]),
-        exponent_per_angstrom2=float(record["exponent_per_angstrom2"]),
-        reference_distance_angstrom=float(record["r0_angstrom"]),
-    )
-
-
-def _seed_local_valence_arrays(
-    model: Mapping[str, Any],
-) -> tuple[np.ndarray, ...]:
-    """Pack angle/torsion records once for the portable native runtime."""
-
-    angle_records = tuple(model["angles"])
-    torsion_records = tuple(model["torsions"])
-    angle_atoms = np.asarray(
-        [tuple(int(value) for value in raw["atoms"]) for raw in angle_records],
-        dtype=np.intp,
-    ).reshape(-1, 3)
-    angle_parameters = np.asarray(
-        [
-            (
-                2.0 * float(raw["k_hartree_per_radian2"]),
-                float(raw["theta0_radian"]),
-                float(raw["radial_factors"][0]["reference_distance_angstrom"]),
-                float(raw["radial_factors"][0]["covalent_radius_sum_angstrom"]),
-                float(raw["radial_factors"][1]["reference_distance_angstrom"]),
-                float(raw["radial_factors"][1]["covalent_radius_sum_angstrom"]),
-            )
-            for raw in angle_records
-        ],
-        dtype=float,
-    ).reshape(-1, 6)
-    torsion_atoms = np.asarray(
-        [tuple(int(value) for value in raw["atoms"]) for raw in torsion_records],
-        dtype=np.intp,
-    ).reshape(-1, 4)
-    torsion_parameters = np.asarray(
-        [
-            tuple(
-                value
-                for factor in raw["radial_factors"]
-                for value in (
-                    float(factor["reference_distance_angstrom"]),
-                    float(factor["covalent_radius_sum_angstrom"]),
-                )
-            )
-            for raw in torsion_records
-        ],
-        dtype=float,
-    ).reshape(-1, 6)
-    offsets = np.zeros(len(torsion_records) + 1, dtype=np.intp)
-    for index, raw in enumerate(torsion_records):
-        offsets[index + 1] = offsets[index] + len(raw["terms"])
-    terms = np.asarray(
-        [
-            (
-                float(term["amplitude_hartree"]),
-                float(term["periodicity"]),
-                float(term["phase_radian"]),
-            )
-            for raw in torsion_records
-            for term in raw["terms"]
-        ],
-        dtype=float,
-    ).reshape(-1, 3)
-    arrays = (
-        angle_atoms,
-        angle_parameters,
-        torsion_atoms,
-        torsion_parameters,
-        offsets,
-        terms,
-    )
-    for array in arrays:
-        array.setflags(write=False)
-    return arrays
-
-
-def _fast_zoom_selected(zoom_level: str | None) -> bool:
-    if zoom_level is None:
-        return False
-    normalized = str(zoom_level).strip().upper().replace("-", "_")
-    if normalized != ZAFF_FAST_RIGID_TORSIONAL_ZOOM:
-        raise ValueError(f"unsupported transferable ZAFF zoom level: {zoom_level}")
-    return True
-
-
-def _internal_term_hessian_vector_product(
-    primitives: Sequence[Primitive],
-    gradient_internal: np.ndarray,
-    hessian_internal: np.ndarray,
-    coordinates_angstrom: np.ndarray,
-    vector_bohr: np.ndarray,
-) -> np.ndarray:
-    """Apply ``B.T F B + sum(g_i B'_i)`` with analytic primitive B-prime."""
-
-    b_matrix = primitive_b_matrix(primitives, coordinates_angstrom)
-    direction_angstrom = (
-        BOHR_TO_ANGSTROM * np.asarray(vector_bohr, dtype=float).reshape(-1)
-    )
-    product_angstrom = b_matrix.T @ (
-        np.asarray(hessian_internal, dtype=float) @ (b_matrix @ direction_angstrom)
-    )
-    function_map = {"bond": "R", "angle": "A", "dihedral": "D", "out_of_plane": "U"}
-    for primitive, coefficient in zip(
-        primitives, np.asarray(gradient_internal, dtype=float), strict=True
-    ):
-        proxy = SimpleNamespace(
-            function=function_map[primitive.kind],
-            atoms=tuple(int(atom) + 1 for atom in primitive.atoms),
-            ref_atoms=(),
-            frame_atoms=(),
-            ref_frame_atoms=(),
-            identifier=f"SEED_{primitive.kind}_{primitive.atoms}",
-        )
-        product_angstrom += float(
-            coefficient
-        ) * analytic_basic_primitive_hessian_vector(
-            proxy,
-            coordinates_angstrom,
-            direction_angstrom,
-        )
-    return BOHR_TO_ANGSTROM * product_angstrom
-
-
-
-__all__ = [
-    "ZAFF_FAST_RIGID_TORSIONAL_ZOOM",
-    "ZAFF_SEED_MODEL_SCHEMA",
-    "ZaffSeedCoverageError",
-    "ZaffSeedDynamicsRuntime",
-    "ZaffSecondOrderAnchoredSeedRuntime",
-    "ZaffSeedEvaluation",
-    "evaluate_zaff_fast_rigid_torsional_batch_energies",
-    "evaluate_zaff_seed_energy",
-    "evaluate_zaff_seed_model",
-]

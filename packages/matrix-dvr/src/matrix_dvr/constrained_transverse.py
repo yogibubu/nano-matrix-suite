@@ -21,11 +21,12 @@ def constrained_transverse_harmonic(coordinates_angstrom,masses_amu,gradient_har
     _,s,V=np.linalg.svd(rows,full_matrices=True);rank=int(sum(s>1e-10*s[0]));expected=6+len(B)
     if rank!=expected:raise ValueError('Rigid and active constraint rows are not independent')
     Q=V[rank:].T;L=H-np.einsum('k,kij->ij',lagrange,curv);projected=Q.T@(L/root[:,None]/root[None,:])@Q
-    projected=.5*(projected+projected.T);eigen=np.linalg.eigvalsh(projected)
+    projected=.5*(projected+projected.T);eigen,vectors=np.linalg.eigh(projected)
     if min(eigen)<=0:raise ValueError('Nonpositive observed constrained transverse Hessian')
     forces=Q.T@(g/root);step=-np.linalg.solve(projected,forces)
     frequencies=np.sqrt(KINETIC_CM_AMU_ANGSTROM2*HARTREE_TO_CM*eigen)
     return dict(frequencies_cm=frequencies,ZPE_cm=float(.5*sum(frequencies)),
+        mass_weighted_vectors=Q@vectors,
         quadratic_stationarity_energy_change_cm=float(.5*forces@step*HARTREE_TO_CM),
         maximum_projected_mass_weighted_force_hartree=float(abs(forces).max()),
         lagrange_multipliers_hartree=lagrange,minimum_transverse_eigenvalue=float(min(eigen)))

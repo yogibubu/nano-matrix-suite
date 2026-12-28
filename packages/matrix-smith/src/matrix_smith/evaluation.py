@@ -25,7 +25,7 @@ from .parallel import resolve_local_workers
 
 
 # ABI-stable primitive kinds consumed by the compiled SMITH evaluator.  The
-# inverse-distance codes are intentionally 23--25: codes 7--9 belong to the
+# inverse-distance codes are intentionally 23--26: codes 7--10 belong to the
 # smaller ORACLE local-primitive kernel, whereas the complete SMITH atlas has
 # its own namespace (see _smith_primitive_native.hpp).  Keeping this table in
 # one place prevents the fullerene IR chart from being rejected as an unknown
@@ -38,7 +38,7 @@ _COMPILED_GIC_FUNCTION_CODES = {
     "FACE_FLAP": 18, "CENTER_FACE_DIST": 19,
     "FACE_DIRECTION_ANGLE": 20, "FACE_HINGE": 21,
     "CONTACT_CENTER_ANGLE": 22,
-    "IR": 23, "IR3": 24, "ER": 25,
+    "IR": 23, "IR3": 24, "ER": 25, "IR6": 26,
 }
 
 
@@ -1202,7 +1202,7 @@ def _compiled_gic_topology_plan(primitives, reference_key):
                     )
                 )
         expected_atoms = {
-            "R": 2, "IR": 2, "IR3": 2, "ER": 2,
+            "R": 2, "IR": 2, "IR3": 2, "IR6": 2, "ER": 2,
             "A": 3, "L": 3, "D": 4, "IMPD": 4, "U": 4, "H": 4,
         }
         if function in expected_atoms and len(atoms) != expected_atoms[function]:
@@ -1830,6 +1830,8 @@ def _coordinate_kernel_primitive_from_gic_primitive(
         return Primitive("inverse_bond", atoms)
     if primitive.function == "IR3":
         return Primitive("inverse_cubic_bond", atoms)
+    if primitive.function == "IR6":
+        return Primitive("inverse_sixth_bond", atoms)
     if primitive.function == "ER":
         return Primitive("exponential_bond", atoms)
     if primitive.function == "A":

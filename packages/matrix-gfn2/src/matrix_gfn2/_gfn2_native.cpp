@@ -814,6 +814,31 @@ double primitive_moment_second_derivative(
     return value;
 }
 
+// Cache only geometry-independent preparation. Adjacent center coincidence is
+// part of the key because shell grouping must split/merge when centers do.
+struct MultipolePreparationNative {
+    std::vector<unsigned char> key;
+    std::vector<npy_intp> shell_id, shell_representative;
+    std::vector<int> shell_maximum_power, right_counts, axis_sizes;
+    std::vector<std::size_t> pair_index, axis_offsets;
+    std::vector<std::pair<npy_intp, npy_intp>> unique_pairs;
+    std::size_t builds = 0, hits = 0;
+    bool matches(const std::vector<unsigned char>& candidate) {
+        if (builds && key == candidate) { ++hits; return true; }
+        key = candidate; ++builds; return false;
+    }
+};
+MultipolePreparationNative& multipole_preparation() {
+    static thread_local MultipolePreparationNative plan;
+    return plan;
+}
+PyObject* multipole_preparation_cache_info(PyObject*, PyObject*) {
+    const auto& plan = multipole_preparation();
+    return Py_BuildValue("{sK,sK,sK}", "builds", static_cast<unsigned long long>(plan.builds),
+        "hits", static_cast<unsigned long long>(plan.hits),
+        "key_bytes", static_cast<unsigned long long>(plan.key.size()));
+}
+
 PyObject* multipole_pair_batch(PyObject*, PyObject* args) {
     PyObject *centers_o, *angular_o, *exponents_o, *coefficients_o;
     PyObject *counts_o, *left_o, *right_o, *norms_o, *origin_o;
@@ -868,24 +893,56 @@ PyObject* multipole_pair_batch(PyObject*, PyObject* args) {
     auto* out_dr = static_cast<double*>(PyArray_DATA(dr));
     const npy_intp max_primitives = PyArray_DIM(exponents, 1);
     const npy_intp orbital_count = PyArray_DIM(angular, 0);
-    std::vector<npy_intp> shell_id(static_cast<std::size_t>(orbital_count));
-    std::vector<npy_intp> shell_representative;
-    shell_representative.reserve(static_cast<std::size_t>(orbital_count));
-    for (npy_intp orbital = 0; orbital < orbital_count; ++orbital) {
-        bool same_shell = orbital > 0 && nprim[orbital] == nprim[orbital-1];
-        for (int axis = 0; same_shell && axis < 3; ++axis)
-            same_shell = c[3*orbital+axis] == c[3*(orbital-1)+axis];
-        for (npy_intp primitive = 0;
-                same_shell && primitive < nprim[orbital]; ++primitive) {
-            same_shell = e[orbital*max_primitives+primitive]
-                    == e[(orbital-1)*max_primitives+primitive]
-                && coef[orbital*max_primitives+primitive]
-                    == coef[(orbital-1)*max_primitives+primitive];
+    auto& preparation = multipole_preparation();
+    std::vector<unsigned char> preparation_key;
+    const auto add_key = [&](const void* data, std::size_t bytes) {
+        const auto* begin = static_cast<const unsigned char*>(data);
+        preparation_key.insert(preparation_key.end(), begin, begin+bytes);
+    };
+    add_key(&max_primitives, sizeof(max_primitives));
+    add_key(&orbital_count, sizeof(orbital_count));
+    add_key(&pair_count, sizeof(pair_count));
+    add_key(&normalized_coefficients, sizeof(normalized_coefficients));
+    for (auto* array : {angular, exponents, coefficients, counts, pair_left, pair_right})
+        add_key(PyArray_DATA(array), static_cast<std::size_t>(PyArray_NBYTES(array)));
+    for (npy_intp orbital = 1; orbital < orbital_count; ++orbital) {
+        const unsigned char same_center = c[3*orbital] == c[3*(orbital-1)]
+            && c[3*orbital+1] == c[3*(orbital-1)+1]
+            && c[3*orbital+2] == c[3*(orbital-1)+2];
+        add_key(&same_center, sizeof(same_center));
+    }
+    const bool reuse_preparation = preparation.matches(preparation_key);
+    auto& shell_id = preparation.shell_id;
+    auto& shell_maximum_power = preparation.shell_maximum_power;
+    auto& shell_representative = preparation.shell_representative;
+    if (!reuse_preparation) {
+        shell_id.resize(static_cast<std::size_t>(orbital_count));
+        shell_maximum_power.clear(); shell_representative.clear();
+        shell_representative.reserve(static_cast<std::size_t>(orbital_count));
+        for (npy_intp orbital = 0; orbital < orbital_count; ++orbital) {
+            bool same_shell = orbital > 0 && nprim[orbital] == nprim[orbital-1];
+            for (int axis = 0; same_shell && axis < 3; ++axis)
+                same_shell = c[3*orbital+axis] == c[3*(orbital-1)+axis];
+            for (npy_intp primitive = 0;
+                    same_shell && primitive < nprim[orbital]; ++primitive) {
+                same_shell = e[orbital*max_primitives+primitive]
+                        == e[(orbital-1)*max_primitives+primitive]
+                    && coef[orbital*max_primitives+primitive]
+                        == coef[(orbital-1)*max_primitives+primitive];
+            }
+            if (!same_shell) {
+                shell_representative.push_back(orbital);
+                shell_maximum_power.push_back(0);
+            }
+            shell_id[orbital] = static_cast<npy_intp>(shell_representative.size()-1);
+            for (int axis = 0; axis < 3; ++axis)
+                shell_maximum_power.back() = std::max(shell_maximum_power.back(),
+                    static_cast<int>(a[3*orbital+axis]));
         }
-        if (!same_shell) shell_representative.push_back(orbital);
-        shell_id[orbital] = static_cast<npy_intp>(shell_representative.size()-1);
     }
     const npy_intp shell_count = static_cast<npy_intp>(shell_representative.size());
+    const bool fixed_sp_cache = std::all_of(shell_maximum_power.begin(),
+        shell_maximum_power.end(), [](int power) { return power <= 1; });
     const std::size_t primitive_stride = static_cast<std::size_t>(
         max_primitives*max_primitives);
     // Retain the large shell-pair workspaces on the calling thread.  Their
@@ -893,32 +950,53 @@ PyObject* multipole_pair_batch(PyObject*, PyObject* args) {
     // resident trajectory calls and avoids repeated multi-megabyte allocation.
     thread_local std::vector<double> shell_pair_prefactors;
     thread_local std::vector<double> shell_pair_axis_tables;
-    thread_local std::vector<std::size_t> shell_pair_index;
+    auto& shell_pair_index = preparation.pair_index;
+    auto& shell_pair_axis_offsets = preparation.axis_offsets;
+    auto& shell_pair_right_counts = preparation.right_counts;
+    auto& shell_pair_axis_sizes = preparation.axis_sizes;
     if (normalized_coefficients) {
-        std::unordered_map<std::uint64_t, std::size_t> shell_pair_slots;
-        shell_pair_slots.reserve(static_cast<std::size_t>(pair_count));
-        std::vector<std::pair<npy_intp, npy_intp>> unique_shell_pairs;
-        unique_shell_pairs.reserve(static_cast<std::size_t>(pair_count));
-        shell_pair_index.resize(static_cast<std::size_t>(pair_count));
-        for (npy_intp pair = 0; pair < pair_count; ++pair) {
-            const auto left_shell = shell_id[pl[pair]];
-            const auto right_shell = shell_id[pr[pair]];
-            const auto key = static_cast<std::uint64_t>(left_shell)
-                *static_cast<std::uint64_t>(shell_count)
-                +static_cast<std::uint64_t>(right_shell);
-            const auto slot = unique_shell_pairs.size();
-            const auto [found, inserted] = shell_pair_slots.emplace(key, slot);
-            if (inserted)
-                unique_shell_pairs.emplace_back(
-                    shell_representative[left_shell],
-                    shell_representative[right_shell]);
-            shell_pair_index[static_cast<std::size_t>(pair)] = found->second;
+        auto& unique_shell_pairs = preparation.unique_pairs;
+        if (!reuse_preparation) {
+            unique_shell_pairs.clear();
+            std::unordered_map<std::uint64_t, std::size_t> shell_pair_slots;
+            shell_pair_slots.reserve(static_cast<std::size_t>(pair_count));
+            unique_shell_pairs.reserve(static_cast<std::size_t>(pair_count));
+            shell_pair_index.resize(static_cast<std::size_t>(pair_count));
+            for (npy_intp pair = 0; pair < pair_count; ++pair) {
+                const auto left_shell = shell_id[pl[pair]];
+                const auto right_shell = shell_id[pr[pair]];
+                const auto key = static_cast<std::uint64_t>(left_shell)
+                    *static_cast<std::uint64_t>(shell_count)
+                    +static_cast<std::uint64_t>(right_shell);
+                const auto slot = unique_shell_pairs.size();
+                const auto [found, inserted] = shell_pair_slots.emplace(key, slot);
+                if (inserted)
+                    unique_shell_pairs.emplace_back(
+                        shell_representative[left_shell],
+                        shell_representative[right_shell]);
+                shell_pair_index[static_cast<std::size_t>(pair)] = found->second;
+            }
+            const std::size_t unique_pair_count = unique_shell_pairs.size();
+            // Size each recurrence to its actual shell angular momenta.  The
+            // same cache now covers d shells. In mixed bases, s-s pairs need
+            // only 4x1; pure s/p bases retain the dedicated 5x2 recurrence.
+            shell_pair_axis_offsets.resize(unique_pair_count+1);
+            shell_pair_right_counts.resize(unique_pair_count);
+            shell_pair_axis_sizes.resize(unique_pair_count);
+            shell_pair_axis_offsets[0] = 0;
+            for (std::size_t slot = 0; slot < unique_pair_count; ++slot) {
+                const auto [left, right] = unique_shell_pairs[slot];
+                const int left_count = fixed_sp_cache ? 5 : shell_maximum_power[shell_id[left]]+4;
+                const int right_count = fixed_sp_cache ? 2 : shell_maximum_power[shell_id[right]]+1;
+                shell_pair_right_counts[slot] = right_count;
+                shell_pair_axis_sizes[slot] = left_count*right_count;
+                shell_pair_axis_offsets[slot+1] = shell_pair_axis_offsets[slot]
+                    +primitive_stride*3*left_count*right_count;
+            }
         }
         const std::size_t unique_pair_count = unique_shell_pairs.size();
         shell_pair_prefactors.resize(unique_pair_count*primitive_stride);
-        constexpr std::size_t axis_table_stride = 3*5*2;
-        shell_pair_axis_tables.resize(
-            unique_pair_count*primitive_stride*axis_table_stride);
+        shell_pair_axis_tables.resize(shell_pair_axis_offsets.back());
         for (std::size_t shell_pair = 0;
                 shell_pair < unique_pair_count; ++shell_pair) {
             const auto [left, right] = unique_shell_pairs[shell_pair];
@@ -938,27 +1016,66 @@ PyObject* multipole_pair_batch(PyObject*, PyObject* args) {
                         coef[left*max_primitives+li]
                         *coef[right*max_primitives+ri]
                         *std::exp(-reduced*center_distance2);
-                    auto* cached_tables = shell_pair_axis_tables.data()
-                        +(static_cast<std::size_t>(shell_pair)*primitive_stride
-                            +li*max_primitives+ri)*axis_table_stride;
-                    for (int axis = 0; axis < 3; ++axis) {
-                        auto* table = cached_tables+axis*10;
-                        const double total = le+re;
-                        const double product = (le*c[3*left+axis]
-                            +re*c[3*right+axis])/total;
-                        table[0] = std::sqrt(M_PI/total);
-                        for (int left_power = 1; left_power <= 4; ++left_power) {
-                            table[left_power*2] = (product-c[3*left+axis])
-                                *table[(left_power-1)*2];
-                            if (left_power > 1)
-                                table[left_power*2] += (left_power-1)
-                                    *table[(left_power-2)*2]/(2.0*total);
+                    if (fixed_sp_cache) {
+                        constexpr std::size_t axis_table_stride = 30;
+                        auto* cached_tables = shell_pair_axis_tables.data()
+                            +(static_cast<std::size_t>(shell_pair)*primitive_stride
+                                +li*max_primitives+ri)*axis_table_stride;
+                        for (int axis = 0; axis < 3; ++axis) {
+                            auto* table = cached_tables+axis*10;
+                            const double total = le+re;
+                            const double product = (le*c[3*left+axis]
+                                +re*c[3*right+axis])/total;
+                            table[0] = std::sqrt(M_PI/total);
+                            for (int left_power = 1; left_power <= 4; ++left_power) {
+                                table[left_power*2] = (product-c[3*left+axis])
+                                    *table[(left_power-1)*2];
+                                if (left_power > 1)
+                                    table[left_power*2] += (left_power-1)
+                                        *table[(left_power-2)*2]/(2.0*total);
+                            }
+                            table[1] = (product-c[3*right+axis])*table[0];
+                            for (int left_power = 1; left_power <= 4; ++left_power)
+                                table[left_power*2+1] =
+                                    (product-c[3*right+axis])*table[left_power*2]
+                                    +left_power*table[(left_power-1)*2]/(2.0*total);
                         }
-                        table[1] = (product-c[3*right+axis])*table[0];
-                        for (int left_power = 1; left_power <= 4; ++left_power)
-                            table[left_power*2+1] =
-                                (product-c[3*right+axis])*table[left_power*2]
-                                +left_power*table[(left_power-1)*2]/(2.0*total);
+                    } else {
+                        const int right_count = shell_pair_right_counts[shell_pair];
+                        const int axis_size = shell_pair_axis_sizes[shell_pair];
+                        const int left_count = axis_size/right_count;
+                        auto* cached_tables = shell_pair_axis_tables.data()
+                            +shell_pair_axis_offsets[shell_pair]
+                            +(li*max_primitives+ri)*3*axis_size;
+                        const double total = le+re;
+                        const double inverse_twice_total = 0.5/total;
+                        const double zeroth = std::sqrt(M_PI/total);
+                        for (int axis = 0; axis < 3; ++axis) {
+                            auto* table = cached_tables+axis*axis_size;
+                            const double product = (le*c[3*left+axis]
+                                +re*c[3*right+axis])/total;
+                            const double left_shift = product-c[3*left+axis];
+                            const double right_shift = product-c[3*right+axis];
+                            table[0] = zeroth;
+                            for (int lp = 1; lp < left_count; ++lp) {
+                                table[lp*right_count] = left_shift*table[(lp-1)*right_count];
+                                if (lp > 1)
+                                    table[lp*right_count] += (lp-1)*inverse_twice_total
+                                        *table[(lp-2)*right_count];
+                            }
+                            for (int rp = 1; rp < right_count; ++rp) {
+                                table[rp] = right_shift*table[rp-1];
+                                if (rp > 1)
+                                    table[rp] += (rp-1)*inverse_twice_total*table[rp-2];
+                                for (int lp = 1; lp < left_count; ++lp) {
+                                    table[lp*right_count+rp] = right_shift*table[lp*right_count+rp-1]
+                                        +lp*inverse_twice_total*table[(lp-1)*right_count+rp-1];
+                                    if (rp > 1)
+                                        table[lp*right_count+rp] += (rp-1)*inverse_twice_total
+                                            *table[lp*right_count+rp-2];
+                                }
+                            }
+                        }
                     }
                 }
             }
@@ -971,6 +1088,9 @@ PyObject* multipole_pair_batch(PyObject*, PyObject* args) {
     const double* shell_pair_prefactor_data = shell_pair_prefactors.data();
     const double* shell_pair_axis_table_data = shell_pair_axis_tables.data();
     const std::size_t* shell_pair_index_data = shell_pair_index.data();
+    const std::size_t* shell_pair_axis_offset_data = shell_pair_axis_offsets.data();
+    const int* shell_pair_right_count_data = shell_pair_right_counts.data();
+    const int* shell_pair_axis_size_data = shell_pair_axis_sizes.data();
     constexpr int moments[13][3] = {
         {0,0,0}, {1,0,0}, {0,1,0}, {0,0,1},
         {2,0,0}, {1,1,0}, {1,0,1}, {1,1,0}, {0,2,0},
@@ -1011,10 +1131,7 @@ PyObject* multipole_pair_batch(PyObject*, PyObject* args) {
                     prefactor *= std::exp(-reduced*center_distance2);
                 }
                 double base[3][3], raised[3][3], lowered[3][3] = {};
-                const bool sp_pair = normalized_coefficients
-                    && left_a[0]+left_a[1]+left_a[2] <= 1
-                    && right_a[0]+right_a[1]+right_a[2] <= 1;
-                if (sp_pair) {
+                if (normalized_coefficients && fixed_sp_cache) {
                     constexpr std::size_t axis_table_stride = 3*5*2;
                     const auto shell_pair =
                         shell_pair_index_data[static_cast<std::size_t>(pair)];
@@ -1029,6 +1146,31 @@ PyObject* multipole_pair_batch(PyObject*, PyObject* args) {
                             const double s0=table[left_power*2+rp];
                             const double s1=table[(left_power+1)*2+rp];
                             const double s2=table[(left_power+2)*2+rp];
+                            output[0]=s0;
+                            output[1]=left_relative[axis]*s0+s1;
+                            output[2]=left_relative[axis]*left_relative[axis]*s0
+                                +2.0*left_relative[axis]*s1+s2;
+                        };
+                        moments(lp,base[axis]);
+                        moments(lp+1,raised[axis]);
+                        if(lp>0)moments(lp-1,lowered[axis]);
+                    }
+                } else if (normalized_coefficients) {
+                    const auto shell_pair =
+                        shell_pair_index_data[static_cast<std::size_t>(pair)];
+                    const int right_count = shell_pair_right_count_data[shell_pair];
+                    const int axis_size = shell_pair_axis_size_data[shell_pair];
+                    const auto* cached_tables = shell_pair_axis_table_data
+                        +shell_pair_axis_offset_data[shell_pair]
+                        +(li*max_primitives+ri)*3*axis_size;
+                    for (int axis = 0; axis < 3; ++axis) {
+                        const auto* table = cached_tables+axis*axis_size;
+                        const int lp = static_cast<int>(left_a[axis]);
+                        const int rp = static_cast<int>(right_a[axis]);
+                        const auto moments = [&](int left_power, double* output) {
+                            const double s0=table[left_power*right_count+rp];
+                            const double s1=table[(left_power+1)*right_count+rp];
+                            const double s2=table[(left_power+2)*right_count+rp];
                             output[0]=s0;
                             output[1]=left_relative[axis]*s0+s1;
                             output[2]=left_relative[axis]*left_relative[axis]*s0
@@ -2294,12 +2436,8 @@ PyObject* context_configure_scf_native(PyObject*, PyObject* args) {
     Py_RETURN_NONE;
 }
 
-PyObject* context_generalized_eigh_native(PyObject*, PyObject* args) {
-    PyObject *capsule, *fock_o;
-    if (!PyArg_ParseTuple(args, "OO", &capsule, &fock_o)) return nullptr;
-    auto* context = static_cast<IntegralContextNative*>(
-        PyCapsule_GetPointer(capsule, integral_context_capsule_name));
-    if (!context) return nullptr;
+PyObject* context_generalized_eigh_impl(IntegralContextNative* context, PyObject* fock_o,
+        PyArrayObject* reusable_values, PyArrayObject* reusable_vectors) {
     if (!context->overlap) {
         PyErr_SetString(PyExc_RuntimeError,
             "native GFN2 context has no overlap matrix");
@@ -2330,10 +2468,10 @@ PyObject* context_generalized_eigh_native(PyObject*, PyObject* args) {
     int lda = std::max(1, n), ldb = std::max(1, n), itype = 1;
     char jobz = 'V', uplo = 'L';
     context->generalized_eigh_matrix.resize(static_cast<std::size_t>(n)*n);
-    context->generalized_eigh_factor = context->overlap_cholesky;
     context->generalized_eigh_values.resize(n);
     auto& a = context->generalized_eigh_matrix;
-    auto& factor = context->generalized_eigh_factor;
+    // DSYGST and DTRSM read the geometry-fixed Cholesky factor.
+    auto& factor = context->overlap_cholesky;
     auto& values = context->generalized_eigh_values;
     const auto* f = static_cast<const double*>(PyArray_DATA(fock));
     // LAPACK is column-major.  The matrices are symmetric, nevertheless copy
@@ -2394,9 +2532,13 @@ PyObject* context_generalized_eigh_native(PyObject*, PyObject* args) {
     }
     npy_intp value_dims[1] = {n_numpy};
     npy_intp vector_dims[2] = {n_numpy, n_numpy};
-    auto* value_array = reinterpret_cast<PyArrayObject*>(
+    auto* value_array = reusable_values;
+    auto* vector_array = reusable_vectors;
+    if (value_array) Py_INCREF(value_array);
+    else value_array = reinterpret_cast<PyArrayObject*>(
         PyArray_EMPTY(1, value_dims, NPY_DOUBLE, 0));
-    auto* vector_array = reinterpret_cast<PyArrayObject*>(
+    if (vector_array) Py_INCREF(vector_array);
+    else vector_array = reinterpret_cast<PyArrayObject*>(
         PyArray_EMPTY(2, vector_dims, NPY_DOUBLE, 0));
     if (!value_array || !vector_array) {
         Py_XDECREF(value_array); Py_XDECREF(vector_array);
@@ -2409,6 +2551,14 @@ PyObject* context_generalized_eigh_native(PyObject*, PyObject* args) {
         vectors[row*n + column] = a[row + column*n];
     return Py_BuildValue("NN", value_array, vector_array);
 #endif
+}
+
+PyObject* context_generalized_eigh_native(PyObject*, PyObject* args) {
+    PyObject *capsule, *fock;
+    if (!PyArg_ParseTuple(args, "OO", &capsule, &fock)) return nullptr;
+    auto* context = static_cast<IntegralContextNative*>(
+        PyCapsule_GetPointer(capsule, integral_context_capsule_name));
+    return context ? context_generalized_eigh_impl(context, fock, nullptr, nullptr) : nullptr;
 }
 
 PyObject* d4_two_body_pairs_native(PyObject*, PyObject* args) {
@@ -2581,12 +2731,8 @@ PyObject* d4_two_body_pairs_native(PyObject*, PyObject* args) {
         coordination_left_array, coordination_right_array, maximum_self_c6);
 }
 
-PyObject* context_scf_state_fock_native(PyObject*, PyObject* args) {
-    PyObject *capsule, *density_o;
-    if (!PyArg_ParseTuple(args, "OO", &capsule, &density_o)) return nullptr;
-    auto* context = static_cast<IntegralContextNative*>(
-        PyCapsule_GetPointer(capsule, integral_context_capsule_name));
-    if (!context) return nullptr;
+PyObject* context_scf_state_fock_impl(IntegralContextNative* context,
+        PyObject* capsule, PyObject* density_o) {
     if (!context_has_dense_model(context)
         || context->scf_arrays.size() != SCF_ARRAY_COUNT) {
         PyErr_SetString(PyExc_RuntimeError,
@@ -2694,6 +2840,14 @@ PyObject* context_scf_state_fock_native(PyObject*, PyObject* args) {
     return Py_BuildValue("Nd", fock, total_energy);
 }
 
+PyObject* context_scf_state_fock_native(PyObject*, PyObject* args) {
+    PyObject *capsule, *density;
+    if (!PyArg_ParseTuple(args, "OO", &capsule, &density)) return nullptr;
+    auto* context = static_cast<IntegralContextNative*>(
+        PyCapsule_GetPointer(capsule, integral_context_capsule_name));
+    return context ? context_scf_state_fock_impl(context, capsule, density) : nullptr;
+}
+
 PyObject* context_last_scf_state_native(PyObject*, PyObject* args) {
     PyObject* capsule;
     if (!PyArg_ParseTuple(args, "O", &capsule)) return nullptr;
@@ -2740,6 +2894,47 @@ std::vector<double> native_spin_occupations(
         else low = chemical_potential;
     }
     return occupations;
+}
+
+// P = (C sqrt(f))(C sqrt(f))^T.  Only strictly zero trailing
+// occupations are omitted: finite-temperature tails are retained in full.
+// SYRK evaluates one triangle and the caller receives an exactly symmetric
+// matrix. Workspace capacity is reused across resident DIIS iterations.
+void resident_density_product(const double* coefficients, const double* occupations,
+        int n, double* density, std::vector<double>& workspace) {
+    int occupied = n;
+    while (occupied > 0 && occupations[occupied-1] <= 0.0) --occupied;
+    if (occupied == 0) {
+        std::fill(density, density+static_cast<std::size_t>(n)*n, 0.0);
+        return;
+    }
+    const std::size_t count = static_cast<std::size_t>(n)*occupied;
+    workspace.resize(count+occupied);
+    double* weighted = workspace.data();
+    double* scales = workspace.data()+count;
+    for (int orbital = 0; orbital < occupied; ++orbital)
+        scales[orbital] = std::sqrt(std::max(0.0, occupations[orbital]));
+    for (int row = 0; row < n; ++row)
+        for (int orbital = 0; orbital < occupied; ++orbital)
+            weighted[static_cast<std::size_t>(row)*occupied+orbital]
+                = coefficients[static_cast<std::size_t>(row)*n+orbital]*scales[orbital];
+    Py_BEGIN_ALLOW_THREADS
+#ifdef MATRIX_GFN2_NATIVE_LAPACK
+    cblas_dsyrk(CblasRowMajor, CblasLower, CblasNoTrans,
+        n, occupied, 1.0, weighted, occupied, 0.0, density, n);
+#else
+    for (int row = 0; row < n; ++row) for (int column = 0; column <= row; ++column) {
+        double value = 0.0;
+        for (int orbital = 0; orbital < occupied; ++orbital)
+            value += weighted[static_cast<std::size_t>(row)*occupied+orbital]
+                *weighted[static_cast<std::size_t>(column)*occupied+orbital];
+        density[static_cast<std::size_t>(row)*n+column] = value;
+    }
+#endif
+    for (int row = 0; row < n; ++row) for (int column = 0; column < row; ++column)
+        density[static_cast<std::size_t>(column)*n+row]
+            = density[static_cast<std::size_t>(row)*n+column];
+    Py_END_ALLOW_THREADS
 }
 
 PyObject* context_resident_iscf_native(PyObject*, PyObject* args) {
@@ -2794,27 +2989,11 @@ PyObject* context_resident_iscf_native(PyObject*, PyObject* args) {
     const auto* coefficient_values = static_cast<const double*>(
         PyArray_DATA(coefficients));
     auto* density_values = static_cast<double*>(PyArray_DATA(updated));
-    std::vector<double> weighted_coefficients(static_cast<std::size_t>(n)*n);
-    for (npy_intp orbital = 0; orbital < n; ++orbital) {
+    for (npy_intp orbital = 0; orbital < n; ++orbital)
         occupation_values[orbital] = alpha[orbital]+beta[orbital];
-        const double scale = std::sqrt(std::max(0.0, occupation_values[orbital]));
-        for (npy_intp row = 0; row < n; ++row)
-            weighted_coefficients[row*n+orbital] = coefficient_values[row*n+orbital]*scale;
-    }
-#ifdef MATRIX_GFN2_NATIVE_LAPACK
-    const int ni = static_cast<int>(n);
-    cblas_dgemm(CblasRowMajor, CblasNoTrans, CblasTrans,
-        ni, ni, ni, 1.0, weighted_coefficients.data(), ni,
-        weighted_coefficients.data(), ni, 0.0, density_values, ni);
-#else
-    for (npy_intp row = 0; row < n; ++row) for (npy_intp column = 0; column < n; ++column) {
-        double value = 0.0;
-        for (npy_intp orbital = 0; orbital < n; ++orbital)
-            value += weighted_coefficients[row*n+orbital]
-                *weighted_coefficients[column*n+orbital];
-        density_values[row*n+column] = value;
-    }
-#endif
+    std::vector<double> density_workspace;
+    resident_density_product(coefficient_values, occupation_values,
+        static_cast<int>(n), density_values, density_workspace);
     const auto* initial_density = static_cast<const double*>(PyArray_DATA(density));
     double density_residual = 0.0;
     for (npy_intp index = 0; index < n*n; ++index)
@@ -2880,9 +3059,10 @@ bool solve_small_dense_system(std::vector<double>& matrix,
 
 void dense_commutator_residual(const double* fock, const double* density,
                                const double* overlap, int size,
-                               std::vector<double>& residual) {
+                               std::vector<double>& residual,
+                               std::vector<double>& fp, std::vector<double>& fps) {
     const std::size_t count = static_cast<std::size_t>(size)*size;
-    std::vector<double> fp(count), fps(count);
+    fp.resize(count); fps.resize(count);
     cblas_dgemm(CblasRowMajor, CblasNoTrans, CblasNoTrans, size, size, size,
         1.0, fock, size, density, size, 0.0, fp.data(), size);
     cblas_dgemm(CblasRowMajor, CblasNoTrans, CblasNoTrans, size, size, size,
@@ -2897,17 +3077,37 @@ void dense_commutator_residual(const double* fock, const double* density,
                 - fps[static_cast<std::size_t>(column)*size+row];
 }
 
-std::vector<double> resident_diis_fock(
+struct ResidentDIISGram {
+    static constexpr int capacity = 8;
+    std::array<double, capacity*capacity> values{};
+    int size = 0;
+    void append(const std::vector<std::vector<double>>& errors) {
+        if (size == capacity) {
+            for (int row = 0; row < capacity-1; ++row)
+                for (int column = 0; column < capacity-1; ++column)
+                    values[row*capacity+column] = values[(row+1)*capacity+column+1];
+            --size;
+        }
+        const auto& newest = errors.back();
+        for (int row = 0; row <= size; ++row) {
+            const double value = std::inner_product(
+                errors[row].begin(), errors[row].end(), newest.begin(), 0.0);
+            values[row*capacity+size] = values[size*capacity+row] = value;
+        }
+        ++size;
+    }
+};
+
+void resident_diis_fock(
         const std::vector<std::vector<double>>& focks,
-        const std::vector<std::vector<double>>& errors) {
-    if (focks.size() < 2) return focks.back();
+        const ResidentDIISGram& gram, std::vector<double>& result) {
+    if (focks.size() < 2) { result = focks.back(); return; }
     const int count = static_cast<int>(focks.size());
     const int dimension = count + 1;
     std::vector<double> system(static_cast<std::size_t>(dimension)*dimension, 0.0);
     double scale = 1.0;
     for (int row = 0; row < count; ++row) for (int column = 0; column < count; ++column) {
-        const double value = std::inner_product(
-            errors[row].begin(), errors[row].end(), errors[column].begin(), 0.0);
+        const double value = gram.values[row*ResidentDIISGram::capacity+column];
         system[row*dimension + column] = value;
         scale = std::max(scale, std::abs(value));
     }
@@ -2918,21 +3118,20 @@ std::vector<double> resident_diis_fock(
     }
     std::vector<double> rhs(dimension, 0.0);
     rhs[count] = -1.0;
-    if (!solve_small_dense_system(system, rhs, dimension)) return focks.back();
+    if (!solve_small_dense_system(system, rhs, dimension)) { result = focks.back(); return; }
     double coefficient_sum = 0.0, absolute_sum = 0.0, maximum = 0.0;
     for (int index = 0; index < count; ++index) {
-        if (!std::isfinite(rhs[index])) return focks.back();
+        if (!std::isfinite(rhs[index])) { result = focks.back(); return; }
         coefficient_sum += rhs[index];
         absolute_sum += std::abs(rhs[index]);
         maximum = std::max(maximum, std::abs(rhs[index]));
     }
     if (std::abs(coefficient_sum - 1.0) > 1.0e-8
-        || maximum > 8.0 || absolute_sum > 16.0) return focks.back();
-    std::vector<double> result(focks.back().size(), 0.0);
+        || maximum > 8.0 || absolute_sum > 16.0) { result = focks.back(); return; }
+    result.assign(focks.back().size(), 0.0);
     for (int item = 0; item < count; ++item)
         for (std::size_t index = 0; index < result.size(); ++index)
             result[index] += rhs[item]*focks[item][index];
-    return result;
 }
 
 double native_tblite_mixer_rms(PyObject* before, PyObject* after) {
@@ -2958,7 +3157,9 @@ double native_tblite_mixer_rms(PyObject* before, PyObject* after) {
     for (npy_intp atom = 0; atom < PyArray_DIM(left, 0); ++atom)
         for (int index : upper) {
             const double difference = second[atom*9+index]-first[atom*9+index];
-            squared += difference*difference;
+            // The off-diagonal entries occur twice in the full tensor.
+            squared += (index == 1 || index == 2 || index == 5 ? 2.0 : 1.0)
+                * difference*difference;
             ++components;
         }
     return components ? std::sqrt(squared/components)
@@ -2990,10 +3191,8 @@ PyObject* context_resident_diis_native(PyObject*, PyObject* args) {
     const std::size_t matrix_count = static_cast<std::size_t>(n)*n;
     const auto* overlap = static_cast<const double*>(PyArray_DATA(context->overlap));
     auto state_for = [&](PyArrayObject* candidate) -> PyObject* {
-        auto* packed = PyTuple_Pack(2, capsule, candidate);
-        auto* state = packed ? context_scf_state_fock_native(nullptr, packed) : nullptr;
-        Py_XDECREF(packed);
-        return state;
+        return context_scf_state_fock_impl(context, capsule,
+            reinterpret_cast<PyObject*>(candidate));
     };
     auto* initial_state = state_for(input_density);
     if (!initial_state) { Py_DECREF(input_density); return nullptr; }
@@ -3001,10 +3200,13 @@ PyObject* context_resident_diis_native(PyObject*, PyObject* args) {
         PyTuple_GET_ITEM(initial_state, 0));
     const double initial_energy = PyFloat_AsDouble(PyTuple_GET_ITEM(initial_state, 1));
     std::vector<std::vector<double>> focks(1), errors(1);
+    std::vector<double> commutator_fp, commutator_fps, effective;
+    ResidentDIISGram gram;
     const auto* initial_fock = static_cast<const double*>(PyArray_DATA(initial_fock_object));
     focks[0].assign(initial_fock, initial_fock + matrix_count);
     dense_commutator_residual(initial_fock,
-        static_cast<const double*>(PyArray_DATA(input_density)), overlap, n, errors[0]);
+        static_cast<const double*>(PyArray_DATA(input_density)), overlap, n, errors[0], commutator_fp, commutator_fps);
+    gram.append(errors);
     npy_intp matrix_dims[2] = {n,n};
     auto* initial_fock_copy = reinterpret_cast<PyArrayObject*>(
         PyArray_SimpleNew(2, matrix_dims, NPY_DOUBLE));
@@ -3020,6 +3222,9 @@ PyObject* context_resident_diis_native(PyObject*, PyObject* args) {
     PyArrayObject *final_energies = nullptr, *final_coefficients = nullptr;
     PyArrayObject *final_occupations = nullptr, *final_fock = initial_fock_copy;
     PyArrayObject* restart_density = nullptr;
+    PyArrayObject* effective_array = reinterpret_cast<PyArrayObject*>(
+        PyArray_SimpleNew(2, matrix_dims, NPY_DOUBLE));
+    std::array<PyArrayObject*, 2> eigen_values{}, eigen_vectors{}, density_buffers{}, occupation_buffers{};
     const double* converged_density = nullptr;
     double* restart_values = nullptr;
     double contraction = 0.0, correction = 0.0;
@@ -3031,30 +3236,34 @@ PyObject* context_resident_diis_native(PyObject*, PyObject* args) {
     bool converged = false;
     int completed_cycles = 0;
     std::vector<double> previous_density_error, final_density_error;
+    std::vector<double> density_workspace;
     const int alpha_count = (electrons+unpaired)/2;
     const int beta_count = electrons-alpha_count;
     for (int cycle = 1; cycle <= maximum_cycles; ++cycle) {
-        auto effective = resident_diis_fock(focks, errors);
-        auto* effective_array = reinterpret_cast<PyArrayObject*>(
-            PyArray_SimpleNew(2, matrix_dims, NPY_DOUBLE));
+        resident_diis_fock(focks, gram, effective);
         if (!effective_array) goto resident_diis_failure;
+        const int buffer = (cycle-1)%2;
+        if (!eigen_values[buffer]) {
+            npy_intp dims[1] = {n};
+            eigen_values[buffer] = reinterpret_cast<PyArrayObject*>(PyArray_EMPTY(1, dims, NPY_DOUBLE, 0));
+            eigen_vectors[buffer] = reinterpret_cast<PyArrayObject*>(PyArray_EMPTY(2, matrix_dims, NPY_DOUBLE, 0));
+            density_buffers[buffer] = reinterpret_cast<PyArrayObject*>(PyArray_EMPTY(2, matrix_dims, NPY_DOUBLE, 0));
+            occupation_buffers[buffer] = reinterpret_cast<PyArrayObject*>(PyArray_EMPTY(1, dims, NPY_DOUBLE, 0));
+        }
+        if (!eigen_values[buffer] || !eigen_vectors[buffer]
+                || !density_buffers[buffer] || !occupation_buffers[buffer]) goto resident_diis_failure;
         std::copy(effective.begin(), effective.end(),
             static_cast<double*>(PyArray_DATA(effective_array)));
-        auto* eigen_args = PyTuple_Pack(2, capsule, effective_array);
-        auto* eigen = eigen_args
-            ? context_generalized_eigh_native(nullptr, eigen_args) : nullptr;
-        Py_XDECREF(eigen_args); Py_DECREF(effective_array);
+        auto* eigen = context_generalized_eigh_impl(context,
+            reinterpret_cast<PyObject*>(effective_array), eigen_values[buffer], eigen_vectors[buffer]);
         if (!eigen) goto resident_diis_failure;
         auto* energies = reinterpret_cast<PyArrayObject*>(PyTuple_GET_ITEM(eigen, 0));
         auto* coefficients = reinterpret_cast<PyArrayObject*>(PyTuple_GET_ITEM(eigen, 1));
         const auto* eigenvalues = static_cast<const double*>(PyArray_DATA(energies));
         auto alpha = native_spin_occupations(eigenvalues, n, alpha_count, temperature);
         auto beta = native_spin_occupations(eigenvalues, n, beta_count, temperature);
-        npy_intp vector_dims[1] = {n};
-        auto* occupations = reinterpret_cast<PyArrayObject*>(
-            PyArray_EMPTY(1, vector_dims, NPY_DOUBLE, 0));
-        auto* updated = reinterpret_cast<PyArrayObject*>(
-            PyArray_EMPTY(2, matrix_dims, NPY_DOUBLE, 0));
+        auto* occupations = occupation_buffers[buffer]; Py_INCREF(occupations);
+        auto* updated = density_buffers[buffer]; Py_INCREF(updated);
         if (!occupations || !updated) {
             Py_XDECREF(occupations); Py_XDECREF(updated); Py_DECREF(eigen);
             goto resident_diis_failure;
@@ -3062,16 +3271,10 @@ PyObject* context_resident_diis_native(PyObject*, PyObject* args) {
         auto* occupation_values = static_cast<double*>(PyArray_DATA(occupations));
         const auto* coefficient_values = static_cast<const double*>(PyArray_DATA(coefficients));
         auto* density_values = static_cast<double*>(PyArray_DATA(updated));
-        std::vector<double> weighted(matrix_count);
-        for (int orbital = 0; orbital < n; ++orbital) {
+        for (int orbital = 0; orbital < n; ++orbital)
             occupation_values[orbital] = alpha[orbital]+beta[orbital];
-            const double scale = std::sqrt(std::max(0.0, occupation_values[orbital]));
-            for (int row = 0; row < n; ++row)
-                weighted[row*n+orbital] = coefficient_values[row*n+orbital]*scale;
-        }
-        cblas_dgemm(CblasRowMajor, CblasNoTrans, CblasTrans,
-            n, n, n, 1.0, weighted.data(), n, weighted.data(), n,
-            0.0, density_values, n);
+        resident_density_product(coefficient_values, occupation_values,
+            n, density_values, density_workspace);
         const auto* old_density = static_cast<const double*>(PyArray_DATA(current_density));
         final_density_residual = 0.0;
         previous_density_error = std::move(final_density_error);
@@ -3115,10 +3318,11 @@ PyObject* context_resident_diis_native(PyObject*, PyObject* args) {
         const auto* fock_values = static_cast<const double*>(PyArray_DATA(updated_fock));
         std::vector<double> next_fock(fock_values, fock_values+matrix_count);
         std::vector<double> next_error;
-        dense_commutator_residual(fock_values, density_values, overlap, n, next_error);
+        dense_commutator_residual(fock_values, density_values, overlap, n, next_error, commutator_fp, commutator_fps);
         focks.push_back(std::move(next_fock));
         errors.push_back(std::move(next_error));
         if (focks.size() > 8) { focks.erase(focks.begin()); errors.erase(errors.begin()); }
+        gram.append(errors);
         Py_DECREF(updated_state); Py_DECREF(eigen);
         converged = final_energy_residual < energy_tolerance
             && (mixer_tolerance > 0.0
@@ -3152,6 +3356,11 @@ PyObject* context_resident_diis_native(PyObject*, PyObject* args) {
         restart_values[index] = converged_density[index]
             + correction*(final_density_error.empty() ? 0.0
                                                        : final_density_error[index]);
+    Py_XDECREF(effective_array);
+    for (int buffer = 0; buffer < 2; ++buffer) {
+        Py_XDECREF(eigen_values[buffer]); Py_XDECREF(eigen_vectors[buffer]);
+        Py_XDECREF(density_buffers[buffer]); Py_XDECREF(occupation_buffers[buffer]);
+    }
     Py_DECREF(input_density);
     return Py_BuildValue("iNNNNNNNddddi", converged ? 1 : 0,
         current_density, final_energies, final_coefficients, final_occupations,
@@ -3160,6 +3369,11 @@ PyObject* context_resident_diis_native(PyObject*, PyObject* args) {
         completed_cycles);
 
 resident_diis_failure:
+    Py_XDECREF(effective_array);
+    for (int buffer = 0; buffer < 2; ++buffer) {
+        Py_XDECREF(eigen_values[buffer]); Py_XDECREF(eigen_vectors[buffer]);
+        Py_XDECREF(density_buffers[buffer]); Py_XDECREF(occupation_buffers[buffer]);
+    }
     Py_DECREF(input_density); Py_DECREF(current_density);
     Py_DECREF(initial_fock_copy); Py_XDECREF(final_energies);
     Py_XDECREF(final_coefficients); Py_XDECREF(final_occupations);
@@ -6009,6 +6223,17 @@ PyObject* anisotropic_fock_derivatives_native(PyObject*, PyObject* args) {
     return Py_BuildValue("NN",output_left,output_right);
 }
 
+// Quintic switch used by xtb 6.8/tblite; derivatives are with respect to r.
+inline std::array<double, 3> dispersion_cutoff(double r, double cutoff, double width) {
+    if (cutoff <= 0.0) return {1.0, 0.0, 0.0};
+    if (width <= 0.0) return {r < cutoff ? 1.0 : 0.0, 0.0, 0.0};
+    width = std::min(width, cutoff);
+    const double x = std::min(1.0, std::max(0.0, (cutoff-r)/width));
+    return {x*x*x*(10.0+x*(-15.0+6.0*x)),
+        -30.0*x*x*(1.0-x)*(1.0-x)/width,
+        60.0*x*(1.0-x)*(1.0-2.0*x)/(width*width)};
+}
+
 struct DirectionalDual {
     double value;
     double direction;
@@ -6216,7 +6441,7 @@ PyObject* atm_three_body_hvp_core_native(PyObject*, PyObject* args) {
     // The CN-gradient and CN-Hessian contractions remain in their existing
     // native-backed sparse routines on the Python side.
     constexpr int count = 11;
-    if (PyTuple_GET_SIZE(args) != count+4) {
+    if (PyTuple_GET_SIZE(args) != count+4 && PyTuple_GET_SIZE(args) != count+6) {
         PyErr_SetString(PyExc_TypeError, "ATM HVP core needs 11 arrays and 4 scalars");
         return nullptr;
     }
@@ -6235,6 +6460,10 @@ PyObject* atm_three_body_hvp_core_native(PyObject*, PyObject* args) {
     const double a1 = PyFloat_AsDouble(PyTuple_GET_ITEM(args, 12));
     const double a2 = PyFloat_AsDouble(PyTuple_GET_ITEM(args, 13));
     const double alpha = PyFloat_AsDouble(PyTuple_GET_ITEM(args, 14));
+    const double cutoff = PyTuple_GET_SIZE(args) == count+6
+        ? PyFloat_AsDouble(PyTuple_GET_ITEM(args, 15)) : 0.0;
+    const double width = PyTuple_GET_SIZE(args) == count+6
+        ? PyFloat_AsDouble(PyTuple_GET_ITEM(args, 16)) : 0.05;
     if (PyErr_Occurred()) {
         for (auto* item : arrays) Py_DECREF(item);
         return nullptr;
@@ -6347,9 +6576,21 @@ PyObject* atm_three_body_hvp_core_native(PyObject*, PyObject* args) {
             DirectionalDual dang = -0.375*polynomial/r5;
             return c9*(-dang*fdmp+angular*dfdmp)/ra;
         };
-        DirectionalDual cij = coefficient(a,c,b);
-        DirectionalDual cik = coefficient(b,c,a);
-        DirectionalDual cjk = coefficient(c,b,a);
+        DirectionalDual distances[3] = {directional_sqrt(a), directional_sqrt(b), directional_sqrt(c)};
+        DirectionalDual sw[3], ds[3];
+        for (int edge = 0; edge < 3; ++edge) {
+            auto values = dispersion_cutoff(distances[edge].value, cutoff, width);
+            sw[edge] = {values[0], values[1]*distances[edge].direction};
+            ds[edge] = {values[1], values[2]*distances[edge].direction};
+        }
+        DirectionalDual switch_all = sw[0]*sw[1]*sw[2];
+        DirectionalDual cij = switch_all*coefficient(a,c,b)
+            - energy*ds[0]*sw[1]*sw[2]/distances[0];
+        DirectionalDual cik = switch_all*coefficient(b,c,a)
+            - energy*ds[1]*sw[0]*sw[2]/distances[1];
+        DirectionalDual cjk = switch_all*coefficient(c,b,a)
+            - energy*ds[2]*sw[0]*sw[1]/distances[2];
+        energy = energy*switch_all;
         for (int axis = 0; axis < 3; ++axis) {
             const double dgij = (cij*vij[axis]).direction;
             const double dgik = (cik*vik[axis]).direction;
@@ -7059,9 +7300,9 @@ PyObject* sparse_triangles_native(PyObject*, PyObject* args) {
 
 PyObject* sparse_atm_energy_gradient_native(PyObject*, PyObject* args) {
     PyObject *coordinates_o,*rows_o,*columns_o,*c6_o,*c8_o,*dc6_left_o,*dc6_right_o;
-    double s9,a1,a2,alpha;
-    if(!PyArg_ParseTuple(args,"OOOOOOOdddd",&coordinates_o,&rows_o,&columns_o,
-            &c6_o,&c8_o,&dc6_left_o,&dc6_right_o,&s9,&a1,&a2,&alpha))return nullptr;
+    double s9,a1,a2,alpha,cutoff=0.0,width=0.05;
+    if(!PyArg_ParseTuple(args,"OOOOOOOdddd|dd",&coordinates_o,&rows_o,&columns_o,
+            &c6_o,&c8_o,&dc6_left_o,&dc6_right_o,&s9,&a1,&a2,&alpha,&cutoff,&width))return nullptr;
     auto real_array=[](PyObject* object){return reinterpret_cast<PyArrayObject*>(
         PyArray_FROM_OTF(object,NPY_DOUBLE,NPY_ARRAY_IN_ARRAY));};
     auto integer_array=[](PyObject* object){return reinterpret_cast<PyArrayObject*>(
@@ -7083,7 +7324,8 @@ PyObject* sparse_atm_energy_gradient_native(PyObject*, PyObject* args) {
         &&PyArray_SIZE(columns)==edges&&PyArray_SIZE(c6)==edges
         &&PyArray_SIZE(c8)==edges&&PyArray_SIZE(dc6_left)==edges
         &&PyArray_SIZE(dc6_right)==edges&&std::isfinite(s9)
-        &&std::isfinite(a1)&&std::isfinite(a2)&&std::isfinite(alpha)&&alpha>0.0;
+        &&std::isfinite(a1)&&std::isfinite(a2)&&std::isfinite(alpha)&&alpha>0.0
+        &&std::isfinite(cutoff)&&cutoff>=0.0&&std::isfinite(width)&&width>=0.0;
     if(!valid){
         Py_XDECREF(coordinates);Py_XDECREF(rows);Py_XDECREF(columns);Py_XDECREF(c6);
         Py_XDECREF(c8);Py_XDECREF(dc6_left);Py_XDECREF(dc6_right);
@@ -7140,6 +7382,7 @@ PyObject* sparse_atm_energy_gradient_native(PyObject*, PyObject* args) {
     std::int64_t triangle_count=0;
     double energy=0.0,minimum_edge2=std::numeric_limits<double>::infinity();
     double maximum_c9=0.0;
+    std::int64_t attenuated=0;
     Py_BEGIN_ALLOW_THREADS
     for(std::int64_t low=0;low<n;++low){
         const auto& low_neighbors=upper[static_cast<std::size_t>(low)];
@@ -7175,7 +7418,12 @@ PyObject* sparse_atm_energy_gradient_native(PyObject*, PyObject* args) {
                 const double positive_c9=std::sqrt(c6ij*c6ik*c6jk);
                 const double c9=-s9*positive_c9;
                 const double de=angular*damping*c9;
-                energy+=s9*angular*positive_c9*damping;
+                const auto swij=dispersion_cutoff(std::sqrt(r2ij),cutoff,width);
+                const auto swik=dispersion_cutoff(std::sqrt(r2ik),cutoff,width);
+                const auto swjk=dispersion_cutoff(std::sqrt(r2jk),cutoff,width);
+                const double switch_all=swij[0]*swik[0]*swjk[0];
+                if (switch_all < 1.0) ++attenuated;
+                energy+=s9*angular*positive_c9*damping*switch_all;
                 maximum_c9=std::max(maximum_c9,positive_c9);
                 minimum_edge2=std::min(minimum_edge2,
                     std::min(r2ij,std::min(r2ik,r2jk)));
@@ -7186,16 +7434,19 @@ PyObject* sparse_atm_energy_gradient_native(PyObject*, PyObject* args) {
                     const double df=-2.0*alpha*ratio*damping*damping;
                     return c9*(-dang*damping+angular*df)/ra;
                 };
-                const double cij=coefficient(r2ij,r2jk,r2ik);
-                const double cik=coefficient(r2ik,r2jk,r2ij);
-                const double cjk=coefficient(r2jk,r2ik,r2ij);
+                const double cij=switch_all*coefficient(r2ij,r2jk,r2ik)
+                    -de*swij[1]*swik[0]*swjk[0]/std::sqrt(r2ij);
+                const double cik=switch_all*coefficient(r2ik,r2jk,r2ij)
+                    -de*swik[1]*swij[0]*swjk[0]/std::sqrt(r2ik);
+                const double cjk=switch_all*coefficient(r2jk,r2ik,r2ij)
+                    -de*swjk[1]*swij[0]*swik[0]/std::sqrt(r2jk);
                 for(int axis=0;axis<3;++axis){
                     const double dgij=cij*vij[axis],dgik=cik*vik[axis],dgjk=cjk*vjk[axis];
                     grad[high*3+axis]-=dgij+dgik;
                     grad[middle*3+axis]+=dgij-dgjk;
                     grad[low*3+axis]+=dgik+dgjk;
                 }
-                const double scale=-0.5*de;
+                const double scale=-0.5*de*switch_all;
                 dedcn[high]+=scale*(pdc6_left[edge_mh]/c6ij+pdc6_left[edge_lh]/c6ik);
                 dedcn[middle]+=scale*(pdc6_right[edge_mh]/c6ij+pdc6_left[edge_lm]/c6jk);
                 dedcn[low]+=scale*(pdc6_right[edge_lh]/c6ik+pdc6_right[edge_lm]/c6jk);
@@ -7209,7 +7460,7 @@ PyObject* sparse_atm_energy_gradient_native(PyObject*, PyObject* args) {
     const std::int64_t omitted=total_triangles-triangle_count;
     const double tail_bound=triangle_count==0
         ?(total_triangles?std::numeric_limits<double>::infinity():0.0)
-        :omitted*std::abs(s9)*4.0*maximum_c9
+        :(omitted+attenuated)*std::abs(s9)*4.0*maximum_c9
             /std::pow(std::sqrt(minimum_edge2),9.0);
     PyObject* output=PyTuple_New(6);
     if(!output){Py_DECREF(gradient);Py_DECREF(dedcn_array);Py_DECREF(coordinates);
@@ -8445,6 +8696,8 @@ PyObject* context_extreme_singlepoint_native(PyObject*, PyObject* args) {
 }
 
 PyMethodDef methods[] = {
+    {"multipole_preparation_cache_info", multipole_preparation_cache_info, METH_NOARGS,
+        "Return calling-thread preparation cache counters (no integral values cached)."},
     {"multipole_pair_batch", multipole_pair_batch, METH_VARARGS,
      "Fused AO multipole values and centre derivatives."},
     {"create_integral_context", create_integral_context_native, METH_VARARGS,

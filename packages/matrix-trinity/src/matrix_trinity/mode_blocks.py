@@ -321,7 +321,7 @@ def solve_mode_blocks(field, partition, *, coordinate_id, max_quanta=3,
         raise ValueError('global basis/gauge/refinement options cannot be silently reused for local blocks')
     from inspect import signature
     signature(solve_sonic_gvpt2).bind_partial(field, **options)
-    if options.get('resonance_policy', 'auto') not in {'auto', 'all', 'fermi', 'fermi_auto', 'gdv', 'intensity', 'none'}:
+    if options.get('resonance_policy', 'auto') not in {'auto', 'all', 'fermi', 'fermi_auto', 'gdv', 'gdv_legacy', 'intensity', 'yang_bloino', 'none'}:
         raise ValueError('unsupported local resonance policy')
     modal = _modalize_sonic_field(field)
     omega, modes = modal[:2]

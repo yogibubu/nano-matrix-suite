@@ -8,11 +8,6 @@ from matrix_trinity.rovibrational_protocol import (
 )
 
 
-@pytest.fixture(autouse=True)
-def configured_oracle(monkeypatch):
-    monkeypatch.setenv("MATRIX_ORACLE_COMPUTE_HOST", "oracle.example.invalid")
-
-
 def inputs():
     library = load_keymaker_protocol_library()
     request = dict(schema='matrix.trinity.nonpolynomial_kinetic_plan_request.v1',
@@ -26,7 +21,7 @@ def inputs():
             checkpoint_policy='resume_verified_completed_work', new_qm_jobs=0,
             control_ladders={key: ['tight'] for key in REQUIRED_CONTROLS}))
     plan = freeze_native_kinetic_plan(request)
-    execution = dict(hostname='oracle.example.invalid', hardware_model='')
+    execution = dict(hostname='oracle.sns.it', hardware_model='')
     kinetic = dict(schema='matrix.trinity.nonpolynomial_kinetic_evidence.v1',
         plan_sha256=plan['plan_sha256'], identities=request['identities'], execution=execution,
         metric_relative_error=1e-13, inverse_jacobian_error=1e-13,

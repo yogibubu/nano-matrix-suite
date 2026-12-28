@@ -6,12 +6,10 @@ promote a finite operator test into molecular convergence.
 import hashlib
 import json
 import math
+import platform
+import subprocess
 from copy import deepcopy
 from types import MappingProxyType
-
-from matrix_numerics.compute_hosts import (
-    configured_oracle_matches, configured_studio_matches, verify_compute_host,
-)
 
 
 KINETIC_PROTOCOL = 'trinity-nonpolynomial-kinetic.v1'
@@ -54,15 +52,16 @@ def _protocol(identifier, fingerprint):
 
 def compute_host_evidence():
     """Actual preflight; numerical owners call this before launching work."""
-    verified = verify_compute_host()
-    result = dict(hostname=verified['fqdn'], hardware_model=verified['hardware_model'])
+    host = platform.node()
+    model = subprocess.check_output(['sysctl', '-n', 'hw.model'], text=True).strip() if platform.system() == 'Darwin' else ''
+    result = dict(hostname=host, hardware_model=model)
     _host(result)
     return result
 
 
 def _host(evidence):
     host, model = evidence.get('hostname', ''), evidence.get('hardware_model', '')
-    if not (configured_oracle_matches(host) or (configured_studio_matches(host) and model == 'Mac15,14')):
+    if not (host == 'oracle.sns.it' or (host.startswith('Mac-2.') and model == 'Mac15,14')):
         raise ValueError('Verified Oracle or MAC-STUDIO execution evidence required')
 
 

@@ -1,0 +1,39 @@
+Periodic transverse-gradient refinement, version 1
+24 November 2026. Existing ZAFF/DVR fit and PDVCI algebra owners.
+
+A periodic LAM needs periodic mixed coefficient functions, in addition to a
+periodic diagonal potential. A local Taylor expansion in sin(tau) matches
+reference derivatives but need not represent transverse forces elsewhere.
+
+Reuse every transverse gradient recorded on the acquired full-period scan.
+For each transverse coordinate i, fit f_i(tau)=dV/dq_i at q_transverse=0.
+Use the existing anchored periodic E/G function with force observations as
+its scalar data and no invented angular derivative observations. Preserve
+f_i(0), f_i'(0)=F_i,tau and f_i''(0)=F_i,tau,tau from the matched shared field.
+Hold out independent angular observations. The declared Fourier space and
+force-unit error gate are fixed before examining vibrational eigenvalues or
+experimental band positions. Retain all measured transverse directions.
+
+Insert [f_i(tau)-f_i(0)] q_i as a mixed potential coefficient. Remove the
+already represented F_i,tau sin(tau) q_i and
+F_i,tau,tau sin(tau)^2 q_i/2 before adding the fitted remainder. Use primitive
+DVR integration before contraction to compute the coefficient-function
+matrices. Never approximate their integrals by products of pruned matrices.
+Diagonal stretch treatment, local DVR functions and kinetic operators stay
+fixed in this comparison. No additional electronic evaluation is required
+when the original scan already supplies Cartesian gradients.
+
+Update the saved algebraic reference only for this newly acquired operator
+family, with the same protected diagonal contact transport. Reuse existing
+X and generators; selected-space enlargement never resums external states.
+Initialize the selected block from the requested characters and significant
+direct resonance partners using the existing targeted closure. Recursion
+through an entire weakly connected component is a separate legacy control.
+Promotion batches may grow proportionally to the selected dimension, using
+the existing ranker; frequency/intensity tolerances are unchanged. Preserve
+and verify target checkpoints before changing this computational batch size.
+
+Different candidate ceilings and occupation domains are independent controls,
+not a reason to retune an experimental assignment or the acquired field.
+The fit is a transverse force-function refinement, not an acquisition of the
+entire coordinate-dependent transverse Hessian or higher mixed surfaces.

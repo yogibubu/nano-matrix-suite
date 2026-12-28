@@ -9,6 +9,63 @@ import hashlib
 import numpy as np
 
 
+def retain_response_orbitals(path,*,source_sha256,coefficients=None,
+        orbital_energies=None,occupations=None,symmetry_labels=None,
+        context_signature='',allow_legacy=False):
+    """Persist the exact orbital frame used by saved response amplitudes.
+
+    Degenerate orbitals may rotate or change sign when reconstructed with a
+    different numerical backend. Restore these actual coefficients rather than
+    attaching an old response vector to a newly reconstructed orbital frame.
+    Legacy frames require explicit qualification by the calling solver, which
+    must check their response residual before reusing or upgrading amplitudes.
+    """
+    import tempfile
+    path=Path(path)
+    if (not isinstance(source_sha256,str) or len(source_sha256)!=64
+            or any(v not in '0123456789abcdef' for v in source_sha256)
+            or not isinstance(context_signature,str)):
+        raise ValueError('Supply the electronic source SHA256 and context signature')
+    stored_signature=None;legacy=False
+    if path.exists():
+        with np.load(path,allow_pickle=False) as data:
+            source=str(data['source_sha256'] if 'source_sha256' in data else data['fchk_sha256'])
+            if source!=source_sha256 or str(data.get('context_signature',''))!=context_signature:
+                raise ValueError('Retained orbitals belong to a different electronic reference')
+            coefficients=data['coefficients'];orbital_energies=data['energies']
+            occupations=data['occupations'];symmetry_labels=data['irreps']
+            stored_signature=str(data['reference_sha256']) if 'reference_sha256' in data else None
+        legacy=stored_signature is None
+        if legacy and not allow_legacy:
+            raise ValueError('Legacy orbital frame requires explicit response qualification')
+    c=np.asarray(coefficients);e=np.asarray(orbital_energies);o=np.asarray(occupations)
+    if c.ndim!=2 or e.ndim!=1:
+        raise ValueError('Supply retained coefficients and orbital energies')
+    labels=np.zeros(len(e),dtype=np.int64) if symmetry_labels is None else np.asarray(symmetry_labels)
+    if (c.ndim!=2 or e.ndim!=1 or c.shape[1]!=len(e) or o.shape!=e.shape
+            or labels.shape!=e.shape or labels.dtype.kind not in 'iu'
+            or any(np.iscomplexobj(v) for v in (c,e,o))
+            or not all(np.isfinite(v).all() for v in (c,e,o))
+            or np.any(o<0) or np.any(o>2)):
+        raise ValueError('Invalid retained coefficients, energies, occupations or symmetry labels')
+    signature=hashlib.sha256(c.tobytes()+e.tobytes()+o.tobytes()+labels.tobytes()
+                            +source_sha256.encode()+context_signature.encode()).hexdigest()
+    if stored_signature is not None and stored_signature!=signature:
+        raise ValueError('Retained orbital coefficients or metadata have changed')
+    if not path.exists():
+        path.parent.mkdir(parents=True,exist_ok=True)
+        with tempfile.NamedTemporaryFile(dir=path.parent,suffix='.npz',delete=False) as handle:
+            temporary=Path(handle.name)
+            np.savez(handle,coefficients=c,energies=e,occupations=o,irreps=labels,
+                source_sha256=source_sha256,fchk_sha256=source_sha256,
+                context_signature=context_signature,reference_sha256=signature)
+        try:temporary.replace(path)
+        finally:
+            if temporary.exists():temporary.unlink()
+    return dict(coefficients=c,energies=e,occupations=o,irreps=labels,
+                reference_sha256=signature,legacy_requires_qualification=legacy)
+
+
 def project_checkpoint_reference(mol, checkpoint, *, expected_sha256):
     from pyscf import scf
     from pyscf.scf import hf_symm, uhf_symm

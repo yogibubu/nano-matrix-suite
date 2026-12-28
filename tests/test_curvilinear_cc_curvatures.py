@@ -11,6 +11,29 @@ def test_frequency_bands():
     ]
 
 
+def test_energy_only_projection_subtracts_the_nonstationary_path_term():
+    calls = []
+
+    def geometry(q):
+        return np.array([[q[0] + 0.2 * q[0] ** 2, 0.0, 0.0]])
+
+    def energy(x):
+        calls.append(x.copy())
+        q = 2 * x[0, 0] / (1 + np.sqrt(1 + 0.8 * x[0, 0]))
+        return 0.1 * q**2 + 0.01 * q
+
+    result = acquire_curvilinear_cc_curvatures(
+        frequencies_cm=[2000.0], masses_amu=[1.0],
+        cartesian_tangents_bohr=[[[1.0, 0.0, 0.0]]], geometry_at_q=geometry,
+        revdsd_energy_hartree=energy, coupled_cluster_energy_hartree=energy,
+    )
+    row = result["rows"][0]
+    assert row["curvature_hartree_per_q2"] == pytest.approx(0.2)
+    assert row["cartesian_path_term_hartree_per_q2"] == pytest.approx(0.004)
+    assert row["cartesian_projected_curvature_hartree_per_q2"] == pytest.approx(0.196)
+    assert len(calls) == 8
+
+
 @pytest.mark.parametrize("sign", [1, -1])
 def test_curvilinear_geometry_adaptation_and_outer_shell(sign):
     calls = {"revDSD": [], "CC": []}

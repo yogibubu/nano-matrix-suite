@@ -92,3 +92,12 @@ def test_rigid_restart_validation_rejects_changed_hamiltonian():
     assert validated.energy_hartree == state.energy_hartree
     with pytest.raises(ValueError, match="active Hamiltonian"):
         validate_rigid_body_restart(state, _HarmonicEvaluator(scale=0.21))
+
+
+def test_serialized_canonical_orientations_are_bitwise_idempotent():
+    state = _state()
+    for _ in range(5):
+        restored = RigidBodyState.from_state_dict(json.loads(json.dumps(state.state_dict())))
+        np.testing.assert_array_equal(restored.quaternions, state.quaternions)
+        np.testing.assert_array_equal(restored.atomic_coordinates_bohr(), state.atomic_coordinates_bohr())
+        state = restored

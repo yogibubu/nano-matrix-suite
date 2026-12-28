@@ -435,6 +435,9 @@ def build_gic_definition_from_xyzin(
                 native_definition,
                 rank_tolerance=rank_tolerance,
             )
+        from .primitive_handoff import bind_oracle_domains
+
+        native_definition = bind_oracle_domains(native_definition, oracle_pool)
         candidate = _condition_transition_state_salc_alternatives(
             native_definition,
             context=context,
@@ -1234,6 +1237,7 @@ def _candidate_chart_for_bonds(
     candidates = _with_transition_state_reaction_distance_family(
         candidates,
         context.prescribed_ts_reaction_distances,
+        coordinate_atlas_contract=context.coordinate_atlas_contract,
     )
     candidates, reactive_zone_diagnostics = apply_reactive_zone_exclusions(
         candidates,
@@ -2034,6 +2038,8 @@ def _smith_runtime_primitive(
         return GICPrimitive(identifier, identifier, family, "R", atoms, refs=refs)
     if kind == "inverse_bond":
         return GICPrimitive(identifier, identifier, family, "IR", atoms, refs=refs)
+    if kind == "inverse_sixth_bond":
+        return GICPrimitive(identifier, identifier, family, "IR6", atoms, refs=refs)
     if kind == "inverse_cubic_bond":
         return GICPrimitive(identifier, identifier, family, "IR3", atoms, refs=refs)
     if kind == "exponential_bond":

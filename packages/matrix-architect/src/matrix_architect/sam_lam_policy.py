@@ -8,6 +8,8 @@ from typing import Mapping, Sequence
 
 import numpy as np
 
+from matrix_numerics.fourier_fit import fourier_roughness_weights, solve_fourier_least_squares
+
 from .native_sparse_fit import (
     NativeSparseFit, fit_native_sparse_refinement,
     native_zaff_candidate_powers, native_zaff_value_gradient,
@@ -327,6 +329,7 @@ def fit_periodic_lam_difference(
     independent_target -= origin
     best: PeriodicLamDifferenceFit | None = None
     best_cv = float("inf")
+    cv_roundoff = 1e-12 * max(1.0, float(np.max(np.abs(target))))
     for order in range(1, maximum_harmonic_order + 1):
         if 1 + 2 * order > len(angles):
             break
@@ -338,18 +341,20 @@ def fit_periodic_lam_difference(
                   for function in (np.cos, np.sin)),
             ])
         fit = design(angles)
-        coefficients, *_ = np.linalg.lstsq(fit, target, rcond=1.0e-12)
+        waves = np.repeat(np.arange(1, order + 1), 2)[:, None]
+        penalty = np.r_[0.0, fourier_roughness_weights(waves)]
+        coefficients = solve_fourier_least_squares(fit, target, penalty)
         training_error = float(np.max(np.abs(fit @ coefficients - target)))
         # Select complexity using training data alone; the independent points
         # are inspected only once after the model has been fixed.
         if fit.shape[1] >= len(angles):
             continue
-        leverage = np.sum(fit * (fit @ np.linalg.pinv(fit.T @ fit)), axis=1)
-        if np.any(1.0 - leverage < 1.0e-8):
-            continue
-        cross_validation_error = float(np.max(np.abs(
-            (fit @ coefficients - target) / (1.0 - leverage)
-        )))
+        deleted_errors = []
+        for held_out in range(len(angles)):
+            training = np.arange(len(angles)) != held_out
+            deleted = solve_fourier_least_squares(fit[training], target[training], penalty)
+            deleted_errors.append(abs(fit[held_out] @ deleted - target[held_out]))
+        cross_validation_error = float(max(deleted_errors))
         independent_error = float(np.max(np.abs(
             design(independent) @ coefficients - independent_target
         )))
@@ -357,7 +362,7 @@ def fit_periodic_lam_difference(
             order, coefficients, training_error, cross_validation_error,
             independent_error,
         )
-        if cross_validation_error < best_cv:
+        if cross_validation_error < best_cv - cv_roundoff:
             best_cv = cross_validation_error
             best = result
     if best is None:

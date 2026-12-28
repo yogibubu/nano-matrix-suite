@@ -1,0 +1,20 @@
+# using ifort and MKL
+FC = ifort -r8 -O
+LIBS = -mkl=sequential
+
+%.o: %.f90 
+	$(FC) -c $<
+
+OBJFIT := pes_shell.o\
+		  hco_wks.o
+          
+
+OBJGET := pes_shell.o\
+		hco_wks.o
+	
+
+pes.x : $(OBJFIT) 
+	$(FC) -o $@ $^ $(LIBS)
+
+clean:
+	rm -f *.o *.mod *.x	

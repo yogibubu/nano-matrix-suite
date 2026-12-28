@@ -4,7 +4,7 @@ The user requested both **B3LYP/6-31+G*** anharmonic calculations on **oracle**.
 GDV Opt/Freq=Anharmonic finished normally for the neutral singlet and cation
 doublet in 8.3 and 9.7 s wall time, respectively, using 4 threads/4 GB each.
 Inputs and resource/request provenance are recorded in `launch_manifest.json`.
-The remote directory is `/example/compute-workspace/sati_h2o_ionization_20261020`.
+The remote directory is `/local/scratch/home/enzo/sati_h2o_ionization_20261020`.
 The native checkpoints remain there. Original logs and formatted checkpoints
 are retained locally in `results/`; hashes are in `qualification.json`.
 

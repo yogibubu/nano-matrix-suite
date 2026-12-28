@@ -33,6 +33,7 @@ def build_topology_objects(
     force_aromatic=False,
     electronic_connectivity=False,
     candidate_pairs=None,
+    transitional_contact_policy="compact-protected",
 ):
     """
     Build all topology-related objects from Cartesian coordinates.
@@ -65,7 +66,7 @@ def build_topology_objects(
     # --------------------------------------------------------
     # Discrete topology (H-robust)
     # --------------------------------------------------------
-    dg = DiscreteGraph(cg)
+    dg = DiscreteGraph(cg, transitional_contact_policy=transitional_contact_policy)
 
     # Charges and bond orders are independent synthon observables.  A complete
     # CM5 vector is therefore retained even when Mayer data are unavailable,
@@ -88,7 +89,7 @@ def build_topology_objects(
             connectivity_overrides=(selected_orders if electronic_connectivity else None),
             candidate_pairs_override=candidate_pairs,
         )
-        dg = DiscreteGraph(cg)
+        dg = DiscreteGraph(cg, transitional_contact_policy=transitional_contact_policy)
 
     # --------------------------------------------------------
     # Ring detection

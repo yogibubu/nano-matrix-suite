@@ -209,13 +209,20 @@ def second_order_transition_property_orders(property_orders, final_wave_operator
 
 
 def _graded_transition_contraction(operators, left, right):
-    """The existing order-two collection, shared by waves and retained gauges."""
+    """Collect declared grades, reusing each operator/right-wave action once.
+
+    ``None`` denotes an exactly zero operator grade. Existing dense/sparse
+    three-grade inputs retain their original canonical contraction.
+    """
+    count=min(len(operators),len(left),len(right))
+    acted={(j,k):operators[j]@right[k] for j in range(count)
+           if operators[j] is not None for k in range(count-j)}
     return tuple(np.real_if_close(sum(
-        (left[i].conj().T@(operators[j]@right[k])
+        (left[i].conj().T@acted[j,order-i-j]
          for i in range(order+1) for j in range(order-i+1)
-         for k in (order-i-j,)),
+         if (j,order-i-j) in acted),
         np.zeros((left[0].shape[1],right[0].shape[1]),complex)))
-        for order in range(3))
+        for order in range(count))
 
 
 def canonical_wavefunction_orders(wave, full_dimension, columns=None):

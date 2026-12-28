@@ -138,7 +138,7 @@ central-charge Born limit, preparation identity, positive reorganization energy,
 independent finite differences on spherical/triaxial cavities, modal density
 response, synthetic AO contractions and diagonal/off-diagonal Fock signs,
 invalid records, and the absorption/emission cycle. See the
-qualification report in the [scientific archive](../SCIENTIFIC_DATA.md).
+[qualification report](../reports/nonequilibrium_solvation_20261023/README.md).
 
 This qualifies the implemented library contracts and local numerical derivatives.
 It does not qualify a real molecular solvent spectrum or an external SCF backend;

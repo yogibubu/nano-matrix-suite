@@ -30,7 +30,7 @@ for package_source in reversed(PACKAGE_SOURCES):
 SUBPROCESS_ENV = {
     **os.environ,
     "PYTHONPATH": os.pathsep.join(str(path) for path in PACKAGE_SOURCES),
-    "MATRIX_G16_EXE": "/example/compute-workspace/micromamba/envs/amk_env/bin/g16",
+    "MATRIX_G16_EXE": "/home/enzo/micromamba/envs/amk_env/bin/g16",
     "MATRIX_MOLPRO_EXE": "/opt/molpro/2025.3/bin/molpro",
 }
 
@@ -44,17 +44,17 @@ from matrix_link import (  # noqa: E402
 CAMPAIGN_SCHEMA = "matrix.keymaker.six_model_campaign.v1"
 PLAN_DIGEST = re.compile(r"Launch plan SHA-256:\s*([0-9a-f]{64})")
 MOLECULES = (
-    ("h2o", "/example/compute-workspace/Documents/MATRIX-projects/h2o-junchs-orca-start/inputs/h2o.xyz"),
-    ("h2s", "/example/compute-workspace/Documents/MATRIX-projects/h2s-junchs-g16c02-v1/inputs/h2s.xyz"),
-    ("h2co", "/example/compute-workspace/Documents/MATRIX-projects/h2co-junchs-g16c02-v1/inputs/h2co.xyz"),
-    ("h2cs", "/example/compute-workspace/Documents/MATRIX-projects/h2cs-junchs-g16c02-v1/inputs/h2cs.xyz"),
-    ("hcn", "/example/compute-workspace/Documents/MATRIX-projects/hcn-junchs-g16c02-v1/inputs/hcn.xyz"),
-    ("hnc", "/example/compute-workspace/Documents/MATRIX-projects/hnc-junchs-g16c02-v1/inputs/hnc.xyz"),
-    ("ethane", "/example/compute-workspace/Documents/MATRIX-projects/ethane-junchs-cfour-threaded-v1/inputs/ethane.xyz"),
-    ("ethylene", "/example/compute-workspace/Documents/MATRIX-projects/ethylene-junchs-cfour-threaded-v1/inputs/ethylene.xyz"),
-    ("h2o2", "/example/compute-workspace/Documents/MATRIX-projects/h2o2-junchs-cfour2-v1/inputs/h2o2.xyz"),
-    ("n2o", "/example/compute-workspace/Documents/MATRIX-projects/n2o-junchs-cfour2-v1/inputs/n2o.xyz"),
-    ("so2", "/example/compute-workspace/Documents/MATRIX-projects/so2-junchs-cfour2-v1/inputs/so2.xyz"),
+    ("h2o", "/home/enzo/Documents/MATRIX-projects/h2o-junchs-orca-start/inputs/h2o.xyz"),
+    ("h2s", "/home/enzo/Documents/MATRIX-projects/h2s-junchs-g16c02-v1/inputs/h2s.xyz"),
+    ("h2co", "/home/enzo/Documents/MATRIX-projects/h2co-junchs-g16c02-v1/inputs/h2co.xyz"),
+    ("h2cs", "/home/enzo/Documents/MATRIX-projects/h2cs-junchs-g16c02-v1/inputs/h2cs.xyz"),
+    ("hcn", "/home/enzo/Documents/MATRIX-projects/hcn-junchs-g16c02-v1/inputs/hcn.xyz"),
+    ("hnc", "/home/enzo/Documents/MATRIX-projects/hnc-junchs-g16c02-v1/inputs/hnc.xyz"),
+    ("ethane", "/home/enzo/Documents/MATRIX-projects/ethane-junchs-cfour-threaded-v1/inputs/ethane.xyz"),
+    ("ethylene", "/home/enzo/Documents/MATRIX-projects/ethylene-junchs-cfour-threaded-v1/inputs/ethylene.xyz"),
+    ("h2o2", "/home/enzo/Documents/MATRIX-projects/h2o2-junchs-cfour2-v1/inputs/h2o2.xyz"),
+    ("n2o", "/home/enzo/Documents/MATRIX-projects/n2o-junchs-cfour2-v1/inputs/n2o.xyz"),
+    ("so2", "/home/enzo/Documents/MATRIX-projects/so2-junchs-cfour2-v1/inputs/so2.xyz"),
 )
 PROTOCOLS = (
     ("01-l2-f12", "pcs2-molpro", "L2-F12"),
@@ -300,7 +300,7 @@ def main() -> int:
     parser.add_argument(
         "--campaign-root",
         type=Path,
-        default=Path("/example/compute-workspace/Documents/MATRIX-projects/systematic-five-models-20260910"),
+        default=Path("/home/enzo/Documents/MATRIX-projects/systematic-five-models-20260910"),
     )
     parser.add_argument("--prep-workers", type=int, default=4)
     args = parser.parse_args()

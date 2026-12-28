@@ -1,0 +1,65 @@
+ZAFF local-normal shared-gradient protocol, version 4
+24 November 2026. Supersedes v3 for new acquisitions; preserves older fields.
+
+1. Define independent curvilinear coordinates before acquiring derivatives.
+   Keep X-H stretches primitive, including symmetry-equivalent X-H bonds.
+   Equivalent non-XH stretches may form groups of any size (2, 3, 4, ...).
+   Determine their symmetric and independent contrast combinations from
+   verified whole-molecule permutations preserving geometry, elements and
+   isotopes. These combinations require no electronic harmonic calculation.
+   They need not diagonalize either F or G: retain all residual couplings.
+   Preserve each declared torsional/inversion DVR direction before screening
+   native derivatives. An already available inexpensive harmonic reference
+   can define the remaining complementary directions, frozen thereafter.
+
+2. Use the same method, basis, integration grid and convergence settings for
+   the measured equilibrium gradient and every displaced gradient. Reference
+   gradients from another job may be reused only after this check. A constant
+   reference offset is amplified by 1/h^2 in repeated-index cubic differences.
+   Transform each gradient with the Jacobian at its own geometry.
+
+3. Reuse the existing finite-difference owner for F2_ij and F3_ijj. A symmetric
+   two-gradient stencil gives the numerical harmonic field and n^2 unique
+   one-/two-index cubics. Four gradients (+/-h, +/-2h) additionally give axial
+   F4_ijjj, including diagonal quartics, with a finite-step accuracy check.
+   They do not supply F4_iijj with i != j; these require mixed probes.
+   Transform the complete acquired tensors to the final mixed reference.
+   Keep every generated term, regardless of its number of mixed-basis indices.
+
+4. Acquire diagonal local energies inside finite declared intervals. Use the
+   existing nonpolynomial fits and independent interpolation controls; never
+   extrapolate. Remove duplicated Taylor terms when inserting local profiles.
+   Stretch diagonal anharmonicities always remain analytic one-dimensional
+   VPT2. They are never promoted to a variational quartic stretching ladder.
+   Solve each nonpolynomial LAM by DVR; save retained eigenvectors and ordered
+   q/p operator matrices. Couple and prune LAM blocks before further coupling.
+
+5. Select missing native mixed quartics and three-index cubics from chemical
+   connectivity, preliminary energies, coupling amplitudes and transition
+   sensitivity. Acquire only the missing independent observations using the
+   existing planner. Keep all geometric kinetic terms independently of this
+   electronic-cost selection.
+
+6. Prepare complete X, generators and transition operators for the declared
+   field once. Reuse them throughout PDVCI refinement, subtracting only the
+   promoted perturbative contributions. Never repeat sums over external SAM
+   states during selected-space enlargement. New acquired operator families
+   update the existing reference with the established increment owner.
+
+7. Recycle target vectors between nested candidate domains and assign roots
+   using the existing overlap-and-character owner. Validate Hamiltonian and
+   domain-policy identity before continuation. Report both frequency and
+   intensity changes. Exhausting a finite candidate domain or reaching a
+   resource limit is not evidence of physical convergence. Retain checkpoints.
+
+8. Report mechanical gradient acquisition, additional diagonal energies,
+   missing mixed families, response acquisition and nuclear solution separately.
+   Compare near-harmonic acquisition with the same finite-difference harmonic
+   stencil, not with an analytic Hessian. Separate reused and new observations.
+   A rotational calculation additionally requires its own contraction and
+   property controls; line strengths alone do not constitute a thermal spectrum.
+
+Heavy calculations run only on verified Oracle or MAC-STUDIO. Existing v2/v3
+results retain their original field identities and measured cost scopes.
+Owners: matrix_gf, matrix_architect, matrix_zaff and matrix_pdvci. No replacement
+fitting, dressing, assignment or eigensolver algorithm is introduced here.

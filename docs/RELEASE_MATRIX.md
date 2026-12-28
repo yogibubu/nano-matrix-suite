@@ -1,6 +1,6 @@
 # MATRIX release-candidate procedure
 
-Release candidate 9 is the integrated freeze of the current MATRIX codebase.
+Release candidate 10 is the integrated freeze of the current MATRIX codebase.
 It adds the complete capability-driven desktop surface for Keymaker and every
 scientific tool, persistent workflow/job coordination, artifact dashboards,
 the shared ZAFF force-field library with an explicit GFN-FF fallback, the
@@ -32,7 +32,7 @@ promoted by strain-induced delocalization proxies.  Ferrocene eligibility
 ignores metal--ring coordination contacts when counting the non-metal valence
 environment.
 
-The current integrated candidate is `0.1.0rc9`; a stable `0.1.0` is created
+The current integrated candidate is `0.1.0rc10`; a stable `0.1.0` is created
 only after the consumer and clean-install gates below pass. All in-tree
 components use the version in the root `VERSION` file and pin one another to
 that exact value. The integrated tag freezes one coherent repository revision,
@@ -64,7 +64,7 @@ generated `matrix-wheelhouse-manifest.json` uses
 versions, Python ABI, operating system, architecture, SHA-256 and compiled
 extensions present in each wheel. The builder refuses a non-empty destination,
 missing/duplicate distributions and a native package that does not actually
-contain its required extension. Coherence means that all 41 wheels come from
+contain its required extension. Coherence means that all 43 wheels come from
 the same repository revision and carry the root `VERSION` value.
 
 Produce a separate wheelhouse on every supported platform tuple. In
@@ -110,7 +110,7 @@ checksum; `oracle-clean-install.json` records the out-of-tree smoke result.
 4. ORACLE orientation, finite-group and quasi-symmetry validation.
 5. SMITH standalone examples and direct LINK/MORPHEUS consumption.
 6. Clean architecture-local wheelhouse build with a v2 manifest containing all
-   41 packages and every required native extension.
+   43 packages and every required native extension.
 7. Green GitHub Actions check on the release commit.
 8. Standalone ORACLE install and five-case publication smoke corpus.
 9. Machine-readable tool-ownership and artifact-edge contract tests.

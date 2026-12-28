@@ -9,7 +9,7 @@ from tools.audit import verify_isolated_package_imports
 def test_package_dependencies_are_declared_and_import_time_graph_is_acyclic() -> None:
     audit = _audit()
 
-    assert audit["package_count"] == 45
+    assert audit["package_count"] == 46
     assert "matrix-numerics" in audit["packages"]
     assert "matrix-turbomole" in audit["packages"]
     assert audit["undeclared_edges"] == []

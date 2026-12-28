@@ -24,6 +24,7 @@ BASE_PROJECTS = (
     "matrix-fragments",
     "matrix-switch",
     "matrix-qm",
+    "matrix-apoc",
     "matrix-gfn2",
     "matrix-oracle",
 )
@@ -79,6 +80,7 @@ RELEASE_INPUTS = (
     "packages/matrix-fragments",
     "packages/matrix-switch",
     "packages/matrix-qm",
+    "packages/matrix-apoc",
     "packages/matrix-gfn2",
     "packages/matrix-oracle",
     "docs/ORACLE_QUICKSTART.md",

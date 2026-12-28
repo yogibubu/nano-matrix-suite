@@ -75,32 +75,23 @@ def test_canonical_matrix_sources_do_not_import_oracle_compatibility_namespaces(
     assert violations == []
 
 
-def test_matrix_core_integrations_are_declared_and_lazy() -> None:
-    from tools.audit.check_package_dependencies import _eager_import_nodes
-
+def test_matrix_core_does_not_import_scientific_packages() -> None:
     repository = Path(__file__).resolve().parents[1]
     source_root = repository / "packages" / "matrix-core" / "src" / "matrix_core"
-    project = tomllib.loads((source_root.parents[1] / "pyproject.toml").read_text())["project"]
-    integrations = {
-        requirement.split("==", 1)[0].replace("-", "_")
-        for requirement in project["optional-dependencies"]["integrations"]
-    }
     violations: list[str] = []
     for path in sorted(source_root.rglob("*.py")):
         tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
-        eager = set(_eager_import_nodes(tree))
         for node in ast.walk(tree):
             if isinstance(node, ast.Import):
                 modules = tuple(alias.name for alias in node.names)
-            elif isinstance(node, ast.ImportFrom) and node.module is not None and node.level == 0:
+            elif isinstance(node, ast.ImportFrom) and node.module is not None:
                 modules = (node.module,)
             else:
                 continue
             for module in modules:
                 root = module.split(".", 1)[0]
                 if root.startswith("matrix_") and root != "matrix_core":
-                    if node in eager or root not in integrations:
-                        violations.append(f"{path.relative_to(repository)}:{node.lineno}: {module}")
+                    violations.append(f"{path.relative_to(repository)}:{node.lineno}: {module}")
     assert violations == []
 
 
@@ -235,12 +226,20 @@ def test_architect_library_reuses_canonical_zaff_read_contract() -> None:
 
 
 @pytest.mark.parametrize(
-    ("function", "atoms"),
-    (("R", (1, 2)), ("A", (1, 2, 3)), ("D", (1, 2, 3, 4))),
+    ("function", "atoms", "mode"),
+    (
+        ("R", (1, 2), 0),
+        ("A", (1, 2, 3), 0),
+        ("D", (1, 2, 3, 4), 0),
+        ("L", (1, 2, 3), -1),
+        ("L", (1, 2, 3), -2),
+        ("U", (1, 2, 3, 4), 0),
+    ),
 )
 def test_basic_zaff_primitive_second_derivatives_match_general_runtime(
     function: str,
     atoms: tuple[int, ...],
+    mode: int,
 ):
     from matrix_zaff.primitive_second_derivative import (
         analytic_primitive_second_derivative,
@@ -264,6 +263,7 @@ def test_basic_zaff_primitive_second_derivatives_match_general_runtime(
         ref_atoms=(),
         frame_atoms=(),
         ref_frame_atoms=(),
+        mode=mode,
         identifier=f"BASIC_{function}",
     )
     expected = analytic_primitive_second_derivative(primitive, coordinates)
@@ -293,3 +293,13 @@ def test_basic_zaff_primitive_second_derivatives_match_general_runtime(
         rtol=0.0,
         atol=1.0e-13,
     )
+
+
+def test_guarded_exppe_join_is_finite_without_recursive_roundoff() -> None:
+    from matrix_zaff.radial import ExpPEPotential
+    from matrix_zaff.seed_runtime import _guarded_exppe_derivatives
+
+    radial = ExpPEPotential(epsilon=0.002, r_min=1.35, alpha=8.0)
+    for distance in (0.10, 0.24 * radial.r_min, 0.36 * radial.r_min):
+        values = _guarded_exppe_derivatives(radial, distance, radial.r_min)
+        assert np.all(np.isfinite(values))

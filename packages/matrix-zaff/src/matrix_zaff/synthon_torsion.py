@@ -6,7 +6,7 @@ import hashlib
 import json
 import math
 from functools import lru_cache
-from typing import Sequence
+from typing import Mapping, Sequence
 
 import numpy as np
 
@@ -22,6 +22,14 @@ from .synthon_nonbonded import SynthonDescriptor
 ZAFF_SYNTHON_TORSION_SCHEMA = "matrix.zaff.synthon_torsion.v1"
 BOHR_TO_ANGSTROM = 0.529177210903
 GFNFF_TORSION_DAMPING_SCALE = 0.505
+GFNFF_SP3_MINIMUM_ELECTRON_DOMAINS = 2.5
+
+
+def _gfnff_to_zaff_phase(periodicity: int, phi0: float) -> float:
+    """Convert xTB's torsion convention to the ZAFF primitive convention."""
+
+    order = int(periodicity)
+    return float((order * float(phi0) - order * math.pi - math.pi) % (2.0 * math.pi))
 
 
 def _gfnff_reference_torsion_damping(
@@ -78,14 +86,42 @@ def compile_gfnff_synthon_torsion(
     reference_coordinates_angstrom: Sequence[Sequence[float]] | np.ndarray,
     ring_size: int = 0,
     parameter_bundle: GFNFFParameterBundle | None = None,
+    torsion_rule: Mapping[str, object] | None = None,
+    construction_policy: str = "oracle-chemical",
+    cyclic_central_bond: bool = False,
 ) -> dict[str, object] | None:
     """Compile one GFN-FF torsional prior into a four-synthon lookup record.
+
+    The default ``oracle-chemical`` retains ARCHITECT's canonical construction.
+    ``gfnff-neutral`` explicitly selects the preserved 19040caa5 procedure;
+    it cannot be combined with an ORACLE chemical rule. Both serialize into
+    the existing torsion runtime without changing the ZAFF level hierarchy.
 
     GFN-FF's charge, coordination and element factors are evaluated once from
     the complete intrinsic descriptors.  The serialized runtime parameter is
     thereafter selected only by the four fixed synthon keys; no geometry- or
     noncovalent-contact-dependent retyping or charge/CN rescaling is allowed.
     """
+
+    if construction_policy == "gfnff-neutral":
+        if torsion_rule is not None:
+            raise ValueError("gfnff-neutral cannot be combined with an ORACLE torsion rule")
+        from ._retained_synthon_torsion import compile_gfnff_synthon_torsion as retained_compile
+
+        record = retained_compile(
+            descriptors, atoms, central_bond_order=central_bond_order,
+            reference_coordinates_angstrom=reference_coordinates_angstrom,
+            ring_size=ring_size, cyclic_central_bond=cyclic_central_bond,
+            parameter_bundle=parameter_bundle,
+        )
+        if record is not None:
+            record["construction_policy"] = construction_policy
+            record["construction_reference"] = "19040caa5"
+        return record
+    if construction_policy != "oracle-chemical":
+        raise ValueError(f"unknown torsion construction policy: {construction_policy!r}")
+    if cyclic_central_bond:
+        raise ValueError("oracle-chemical uses the frozen torsion_rule and ring_size")
 
     indices = tuple(int(value) for value in atoms)
     if len(indices) != 4 or len(set(indices)) != 4:
@@ -128,61 +164,105 @@ def compile_gfnff_synthon_torsion(
         bundle,
     )
 
-    pi_bond = float(np.clip(float(central_bond_order) - 1.0, 0.0, 1.0))
-    pi_factor = 0.0
-    if pi_bond > 0.0:
-        pi_factor = pi_bond * math.exp(-2.5 * (1.24 - pi_bond) ** 14)
-
-    ring = int(ring_size)
-    if ring < 0:
-        raise ValueError("ring size cannot be negative")
-    sp3_left = pi_central_left < 0.20 and float(central_left.values[2]) >= 3.5
-    sp3_right = pi_central_right < 0.20 and float(central_right.values[2]) >= 3.5
+    from matrix_chem.topology.torsion_policy import (
+        torsion_chemical_rule, saturated_torsion_center, TORSION_CHEMICAL_POLICY_SCHEMA)
+    if torsion_rule is None:
+        # Compatibility for direct prior compilation from frozen descriptors.
+        # Production ARCHITECT supplies ORACLE's record explicitly below.
+        rule=torsion_chemical_rule((z_central_left,z_central_right),
+            (central_left.values[1],central_right.values[1]),
+            (central_left.values[2],central_right.values[2]),
+            (pi_central_left,pi_central_right),
+            central_bond_order=central_bond_order,ring_size=ring_size)
+        rule['terminal_saturated_centres']=[saturated_torsion_center(d.values[1],d.values[2],d.values[9]) for d in (left,right)]
+        rule['atoms']=list(indices)
+    else:
+        rule=dict(torsion_rule)
+        if (rule.get('schema')!=TORSION_CHEMICAL_POLICY_SCHEMA or rule.get('owner')!='ORACLE'
+                or sorted(rule['central_atomic_numbers'])!=sorted((z_central_left,z_central_right))
+                or abs(float(rule['central_bond_order'])-float(central_bond_order))>1.e-12
+                or int(rule['ring_size'])!=int(ring_size)
+                or rule.get('central_bond')!=sorted(indices[1:3])
+                or rule.get('atoms')!=list(indices)
+                or len(rule.get('terminal_saturated_centres',()))!=2):
+            raise ValueError('ZAFF torsion rule differs from the frozen ORACLE central bond')
+    pi_factor=float(rule['pi_weight'])
+    ring=int(rule['ring_size'])
+    sp3_left,sp3_right=map(bool,rule['saturated_centres'])
     sigma_factor = 1.0
     phi0 = math.pi
-    periodicity = 3 if sp3_left and sp3_right else 1
-    if pi_bond > 0.0:
-        periodicity = 2
-        sigma_factor = 0.55
-    if ring in {3, 4, 5, 6} and pi_bond == 0.0:
-        periodicity, phi0, sigma_factor = {
-            3: (1, 0.0, 0.3),
-            4: (6, math.pi / 6.0, 1.0),
-            5: (6, math.pi / 6.0, 1.5),
-            6: (3, math.pi / 3.0, 5.7),
+    periodicity = int(rule["sigma_periodicity"])
+    # The sigma rotor is classified by the already perceived synthons.
+    # Fractional Mayer orders must not change its integer Fourier order.
+    if ring in {3, 4, 5, 6}:
+        phi0, sigma_factor = {
+            3: (0.0, 0.3),
+            4: (math.pi / 6.0, 1.0),
+            5: (math.pi / 6.0, 1.5),
+            6: (math.pi / 3.0, 5.7),
         }[ring]
+    if ring == 0 and sp3_left and sp3_right:
+        pnictogens = {7, 15, 33, 51, 83, 115}
+        chalcogens = {8, 16, 34, 52, 84, 116}
+        central_pair = {z_central_left, z_central_right}
+        if z_central_left in pnictogens and z_central_right in pnictogens:
+            phi0, sigma_factor = math.pi / 3.0, 3.0
+        elif (
+            (z_central_left in pnictogens and z_central_right in chalcogens)
+            or (z_central_left in chalcogens and z_central_right in pnictogens)
+        ):
+            phi0, sigma_factor = math.pi / 2.0, 1.0
+            if min(central_pair) >= 15:
+                sigma_factor = 20.0
+        elif z_central_left in chalcogens and z_central_right in chalcogens:
+            phi0, sigma_factor = math.pi / 2.0, 5.0
+            if min(central_pair) >= 16:
+                sigma_factor = 25.0
 
-    source_amplitude = (
-        sigma_factor + 10.0 * 1.18 * pi_factor
-    ) * charge_factor * central_factor * terminal_factor
+    common_factor = charge_factor * central_factor * terminal_factor
+    sigma_weight = 1.0-pi_factor
+    source_amplitude = sigma_factor * sigma_weight * common_factor
     amplitude = source_amplitude * reference_damping
-    terms: list[dict[str, float | int]] = []
-    if abs(amplitude) >= 1.0e-3:
+    terms: list[dict[str, float | int | str]] = []
+    if amplitude != 0.0:
         terms.append(
             {
                 "amplitude_hartree": float(amplitude),
                 "periodicity": int(periodicity),
-                "phase_radian": float(
-                    (periodicity * phi0 + math.pi) % (2.0 * math.pi)
-                ),
+                "phase_radian": _gfnff_to_zaff_phase(periodicity, phi0),
+                "channel": "sigma",
             }
         )
+    # Keep a distinct twofold pi channel. Its weight is continuous in the
+    # supplied bond order; a single bond with Mayer order 1+epsilon remains
+    # the same sigma rotor. At the double-bond limit the pi channel dominates.
+    pi_source_amplitude = (0.55 + 10.0*1.18)*pi_factor*common_factor
+    pi_amplitude = pi_source_amplitude*reference_damping
+    if pi_amplitude != 0.0:
+        pi_period=int(rule["pi_periodicity"])
+        terms.append(dict(amplitude_hartree=float(pi_amplitude),periodicity=pi_period,
+            phase_radian=_gfnff_to_zaff_phase(pi_period,math.pi),channel="pi"))
 
-    all_sp3 = sp3_left and sp3_right and pi_left < 0.20 and pi_right < 0.20
-    if all_sp3 and ring == 0 and pi_bond < 0.35:
+    # The optional GFN-FF rot=1 correction requires all four atoms to
+    # carry ORACLE's saturated-centre evidence. Hydrogen cannot acquire that
+    # label merely because its pi descriptor vanishes.
+    terminal_sp3_left,terminal_sp3_right=map(bool,rule["terminal_saturated_centres"])
+    all_sp3 = sp3_left and sp3_right and terminal_sp3_left and terminal_sp3_right
+    if all_sp3 and ring == 0:
         extra = -0.90
         if 7 in (z_central_left, z_central_right):
             extra = 0.70
         if 8 in (z_central_left, z_central_right):
             extra = -2.00
-        extra_source_amplitude = extra * charge_factor * central_factor * terminal_factor
+        extra_source_amplitude = extra * sigma_weight * common_factor
         extra_amplitude = extra_source_amplitude * reference_damping
-        if abs(extra_amplitude) >= 1.0e-3:
+        if extra_amplitude != 0.0:
             terms.append(
                 {
                     "amplitude_hartree": float(extra_amplitude),
                     "periodicity": 1,
-                    "phase_radian": 0.0,
+                    "phase_radian": _gfnff_to_zaff_phase(1, math.pi),
+                    "channel": "sigma_rot1",
                 }
             )
     periodic_fallback = False
@@ -199,14 +279,14 @@ def compile_gfnff_synthon_torsion(
             {
                 "amplitude_hartree": float(amplitude),
                 "periodicity": int(periodicity),
-                "phase_radian": float(
-                    (periodicity * phi0 + math.pi) % (2.0 * math.pi)
-                ),
+                "phase_radian": _gfnff_to_zaff_phase(periodicity, phi0),
+                "channel": "sigma_fallback",
             }
         )
 
     return {
         "schema": ZAFF_SYNTHON_TORSION_SCHEMA,
+        "construction_policy": construction_policy,
         "atoms": list(indices),
         "synthon_types": [synthon_type_key(item) for item in selected],
         "terms": terms,
@@ -221,6 +301,9 @@ def compile_gfnff_synthon_torsion(
         ),
         "runtime_parameterization": "FOUR_SYNTHON_LOOKUP_NO_SEPARATE_CHARGE_OR_COORDINATION_SCALING",
         "central_bond_order": float(central_bond_order),
+        "sigma_periodicity_source": str(rule["owner"]),
+        "torsion_chemical_rule": rule,
+        "central_coordination": [float(central_left.values[1]), float(central_right.values[1])],
         "ring_size": ring,
         "source_components": {
             "charge_factor": float(charge_factor),
@@ -228,7 +311,10 @@ def compile_gfnff_synthon_torsion(
             "terminal_atomic_and_coordination_factor": float(terminal_factor),
             "pi_factor": float(pi_factor),
             "gfnff_reference_radial_damping": float(reference_damping),
-            "undamped_primary_amplitude_hartree": float(source_amplitude),
+            "undamped_primary_amplitude_hartree": float(source_amplitude+pi_source_amplitude),
+            "sigma_weight": float(sigma_weight),
+            "undamped_sigma_amplitude_hartree": float(source_amplitude),
+            "undamped_pi_amplitude_hartree": float(pi_source_amplitude),
         },
     }
 

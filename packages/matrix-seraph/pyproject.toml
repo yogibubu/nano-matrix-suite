@@ -4,21 +4,27 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "matrix-seraph"
-version = "0.1.0rc9"
+version = "0.1.0rc10"
 description = "Solvent Environment Reconstruction by Adaptive Placement and Handoff"
 requires-python = ">=3.11"
 dependencies = [
-  "matrix-core==0.1.0rc9",
-  "matrix-epoc==0.1.0rc9",
-  "matrix-chem==0.1.0rc9",
-  "matrix-numerics==0.1.0rc9",
-  "matrix-qm==0.1.0rc9",
-  "matrix-zaff==0.1.0rc9",
+  "matrix-core==0.1.0rc10",
+  "matrix-epoc==0.1.0rc10",
+  "matrix-chem==0.1.0rc10",
+  "matrix-numerics==0.1.0rc10",
+  "matrix-qm==0.1.0rc10",
+  "matrix-zaff==0.1.0rc10",
   "numba>=0.62,<0.63",
   "numpy>=1.24,<2.4",
 ]
 
 [project.optional-dependencies]
+solution = [
+  "matrix-oracle==0.1.0rc10",
+  "matrix-architect==0.1.0rc10",
+  "matrix-mifune==0.1.0rc10",
+  "matrix-cypher[solution]==0.1.0rc10",
+]
 gpu = ["torch>=2.6"]
 
 [project.scripts]

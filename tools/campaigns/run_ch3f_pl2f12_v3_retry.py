@@ -16,9 +16,9 @@ from matrix_gui.keymaker import KeymakerSession
 from matrix_link import load_composite_protocol
 
 
-PROJECTS_ROOT = Path("/example/compute-workspace/Documents/MATRIX-projects")
+PROJECTS_ROOT = Path("/local/scratch/home/enzo/Documents/MATRIX-projects")
 CAMPAIGN_ROOT = Path(
-    "/example/compute-workspace/Documents/MATRIX-projects/ch3f-pl2f12-v3-from-l2f12-20260911"
+    "/home/enzo/Documents/MATRIX-projects/ch3f-pl2f12-v3-from-l2f12-20260911"
 )
 PROJECT_NAME = "ch3f-04-pl2-lite-f12-v3-from-l2f12"
 LAST_GEOMETRY = (

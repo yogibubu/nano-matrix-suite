@@ -8,6 +8,8 @@ from typing import Sequence
 
 import numpy as np
 
+from matrix_numerics.fourier_fit import fourier_roughness_weights, solve_fourier_least_squares
+
 
 @dataclass(frozen=True)
 class FourierStationaryPoint:
@@ -155,7 +157,7 @@ def fit_multiminimum_fourier_surface(
     coefficient_regularization: float = 1.0e-6,
     maximum_constraint_residual: float = 1.0e-9,
 ) -> MultiMinimumFourierSurface:
-    """Fit one minimum-norm Fourier surface to exact E/G/H constraints."""
+    """Fit a roughness-regularized surface to exact E/G/H constraints."""
 
     points = tuple(stationary_points)
     controls = tuple(energy_points)
@@ -186,38 +188,18 @@ def fit_multiminimum_fourier_surface(
     regularization = float(coefficient_regularization)
     if not isfinite(regularization) or regularization < 0.0:
         raise ValueError("Fourier coefficient regularization must be finite and nonnegative")
-    if controls:
-        design = np.vstack(
-            [
-                _fourier_constraint_row(np.asarray(point.phases_radian, dtype=float), waves, ())
-                for point in controls
-            ]
-        )
-        observed = np.asarray([point.energy_hartree for point in controls], dtype=float)
-        penalty = np.eye(design.shape[1], dtype=float)
-        penalty[0, 0] = 0.0
-        normal = design.T @ design + regularization * penalty
-        kkt = np.block(
-            [
-                [normal, constraints.T],
-                [constraints, np.zeros((len(constraints), len(constraints)), dtype=float)],
-            ]
-        )
-        solution, *_ = np.linalg.lstsq(
-            kkt,
-            np.concatenate(
-                (
-                    design.T @ observed,
-                    constrained_values,
-                )
-            ),
-            rcond=1.0e-12,
-        )
-        coefficients = solution[: design.shape[1]]
-        energy_rmse = float(np.sqrt(np.mean((design @ coefficients - observed) ** 2)))
-    else:
-        coefficients, *_ = np.linalg.lstsq(constraints, constrained_values, rcond=1.0e-12)
-        energy_rmse = 0.0
+    weights = fourier_roughness_weights(waves)
+    penalty = np.r_[0.0, weights, weights]
+    observed = np.asarray([point.energy_hartree for point in controls])
+    design = np.array([
+        _fourier_constraint_row(np.asarray(point.phases_radian), waves, ())
+        for point in controls
+    ]).reshape(-1, constraints.shape[1])
+    coefficients = solve_fourier_least_squares(
+        design, observed, penalty, constraints=constraints,
+        constraint_values=constrained_values, regularization=regularization,
+    )
+    energy_rmse = float(np.sqrt(np.mean((design @ coefficients - observed) ** 2))) if controls else 0.0
     residual = constraints @ coefficients - constrained_values
     maximum = float(np.max(np.abs(residual)))
     if maximum > float(maximum_constraint_residual):

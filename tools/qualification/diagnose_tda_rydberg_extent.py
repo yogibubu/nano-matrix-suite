@@ -16,12 +16,12 @@ from scipy.sparse.linalg import LinearOperator,eigsh
 
 q,np=r.q,r.np
 OUT=q.ROOT/'docs/reports/tda_rydberg_diagnosis_20261022'
-SOURCES={'pyridine':Path('/example/compute-workspace/MATRIX-runs/tda-pyridine-pyrrole-20261022-v1/docs/reports/tda_pyridine_pyrrole_20261022'),
-         'pyrrole':Path('/example/compute-workspace/MATRIX-runs/tda-pyridine-pyrrole-20261022-v1/docs/reports/tda_pyridine_pyrrole_20261022'),
-         'imidazole':Path('/example/compute-workspace/MATRIX-runs/tda-frozen-validation-20261022-v1/docs/reports/tda_frozen_validation_20261022'),
-         'cytosine':Path('/example/compute-workspace/MATRIX-runs/tda-frozen-validation-20261022-v1/docs/reports/tda_frozen_validation_20261022'),
-         'thymine':Path('/example/compute-workspace/MATRIX-runs/tda-frozen-validation-20261022-v1/docs/reports/tda_frozen_validation_20261022'),
-         'uracil':Path('/example/compute-workspace/MATRIX-runs/tda-uracil-application-20261022-v1/docs/reports/tda_uracil_application_20261022')}
+SOURCES={'pyridine':Path('/home/enzo/MATRIX-runs/tda-pyridine-pyrrole-20261022-v1/docs/reports/tda_pyridine_pyrrole_20261022'),
+         'pyrrole':Path('/home/enzo/MATRIX-runs/tda-pyridine-pyrrole-20261022-v1/docs/reports/tda_pyridine_pyrrole_20261022'),
+         'imidazole':Path('/home/enzo/MATRIX-runs/tda-frozen-validation-20261022-v1/docs/reports/tda_frozen_validation_20261022'),
+         'cytosine':Path('/home/enzo/MATRIX-runs/tda-frozen-validation-20261022-v1/docs/reports/tda_frozen_validation_20261022'),
+         'thymine':Path('/home/enzo/MATRIX-runs/tda-frozen-validation-20261022-v1/docs/reports/tda_frozen_validation_20261022'),
+         'uracil':Path('/home/enzo/MATRIX-runs/tda-uracil-application-20261022-v1/docs/reports/tda_uracil_application_20261022')}
 
 def calculate(system,solve=False):
     q.lib.num_threads(8);folder=SOURCES[system]/('results/pbe0_avtz' if system=='uracil' else system+'/results/pbe0_avtz')

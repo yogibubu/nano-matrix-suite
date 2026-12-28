@@ -209,13 +209,13 @@ class AtomicSynthons:
     # Electronic domains
     # --------------------------------------------------------
 
-    def nlp_nos(self, i):
+    def nlp_nos(self, i, *, coordination=None):
         Z = int(self.Z[i])
         nval = nval_main_group(Z)
         if nval == 0:
             return 0.0, 0.0
 
-        CNA = self.cna(i)
+        CNA = self.cna(i) if coordination is None else float(coordination)
         Npi = self.pi_index(i) + self.pi_pi_index(i)
         Nres = nval - CNA - Npi
 
@@ -229,6 +229,12 @@ class AtomicSynthons:
         CNA = self.cna(i)
         NLP, NOS = self.nlp_nos(i)
         return CNA + NLP + NOS
+
+    def sigma_electron_domains(self, i):
+        """Local valence domains using the summed covalent sigma occupancies."""
+        sigma = self.sigma_index(i)
+        lone_pairs, unpaired = self.nlp_nos(i, coordination=sigma)
+        return sigma + lone_pairs + unpaired
 
     def _electron_domains(self, i):
         return self.electron_domains(i)

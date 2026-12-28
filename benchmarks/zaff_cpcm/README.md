@@ -25,7 +25,7 @@ not hard test thresholds; correctness contracts remain in the test suite.
 
 `prepare_uracil_water_clusters.py` generates deterministic starting structures
 with 4, 5, 6, 8, or 10 water molecules.  The committed structures in
-`uracil_water/` were optimized independently with GFN-FF on `researcher@oracle.example.invalid`.
+`uracil_water/` were optimized independently with GFN-FF on `enzo@oracle`.
 A complete Cartesian Hessian was calculated at every optimized structure:
 none has an imaginary vibrational frequency, so all seven structures are
 verified local minima rather than geometry-only stationary candidates.

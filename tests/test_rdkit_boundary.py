@@ -26,3 +26,15 @@ def test_rdkit_boundary_excludes_experimental_gfn2_benchmark(tmp_path: Path):
     experimental.write_text("from rdkit import Chem\n", encoding="utf-8")
 
     assert violations(tmp_path) == []
+
+
+def test_reference_modules_keep_the_default_shape_and_optional_bond_adapter():
+    import pytest
+    pytest.importorskip('rdkit')
+    from matrix_switch.rdkit_fallback import rdkit_reference_modules
+    standard=rdkit_reference_modules()
+    extended=rdkit_reference_modules(include_bond_determination=True)
+    assert len(standard)==3
+    assert len(extended)==4
+    assert all(a is b for a,b in zip(standard,extended[:3]))
+    assert callable(extended[3].DetermineBonds)

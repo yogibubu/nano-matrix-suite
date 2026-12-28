@@ -607,7 +607,11 @@ WORKFLOW_RECIPES: tuple[WorkflowRecipe, ...] = (
          _step("architect_build", "architect", "build", "Construct and validate ZAFF",
                depends_on=("qm_hessian",),
                required_sections=("BASIC", "PRIMITIVES", "SYNTHONS", "CARTESIAN_HESSIAN"),
-               produced_artifacts=("matrix.zaff.force_field.v1", "matrix.architect.derivative_validation.v1"))),
+               produced_artifacts=(
+                   "matrix.zaff.force_field.v1",
+                   "matrix.architect.derivative_validation.v1",
+                   "matrix.architect.zaff_promotion_certification.v1",
+               ))),
     ),
     WorkflowRecipe(
         "zaff_library_resolution",

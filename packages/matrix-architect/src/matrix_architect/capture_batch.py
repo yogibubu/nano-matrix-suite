@@ -30,6 +30,8 @@ def capture_implementation_identity():
     files = {'matrix_architect/'+name:root/name for name in
              ('capture_batch.py','partitioned_residual.py','positive_completion.py','contact_scan.py')}
     files['matrix_smith/fragment_response.py']=Path(matrix_smith.fragment_response.__file__)
+    import matrix_engines.virtual_sites
+    files['matrix_engines/virtual_sites.py']=Path(matrix_engines.virtual_sites.__file__)
     zaff = Path(matrix_zaff.__file__).parent
     files.update({'matrix_zaff/'+p.relative_to(zaff).as_posix():p
                   for p in zaff.rglob('*.py')})
@@ -112,26 +114,9 @@ def contact_pose_descriptors(x, record, *, unit=_unit, stack=np.stack):
 
 
 def mapped_sites(x, recipes, *, unit=_unit, stack=np.stack, cross=np.cross):
-    """Evaluate existing atom, axis, bisector and transverse-ring site maps."""
-    result = [x[:, i] for i in range(x.shape[1])]
-    for recipe in recipes:
-        kind = recipe['kind']
-        origin = x[:, recipe['origin']]
-        u = unit(x[:, recipe['axis']]-origin)
-        if kind == 'axis':
-            direction = recipe.get('sign', 1.)*u
-        elif kind == 'bisector_normal':
-            v = unit(x[:, recipe['plane']]-origin)
-            direction = (recipe['bisector']*unit(u+v)
-                         +recipe['normal']*unit(cross(u, v)))
-        elif kind == 'transverse_ring':
-            v = x[:, recipe['plane']]-origin
-            v = unit(v-u*(v*u).sum(-1)[:, None])
-            direction = np.cos(recipe['angle'])*v+np.sin(recipe['angle'])*cross(u, v)
-        else:
-            raise ValueError('unsupported mapped site recipe')
-        result.append(origin+recipe['distance_angstrom']*direction)
-    return stack(result, axis=1)
+    """Delegate the shared rigid-frame map to the independent geometry owner."""
+    from matrix_engines.virtual_sites import mapped_sites as evaluate
+    return evaluate(x, recipes, unit=unit, stack=stack, cross=cross)
 
 
 def gaussian_charge_flow_components(sites, record, *, operations=None):

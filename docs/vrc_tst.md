@@ -373,7 +373,7 @@ compilation, retained mixed ESALC evaluation, isotope/atom-order mapping, stale
 frame rejection and completeness of nonlinear relative-pose coordinates.
 These are numerical and integration
 checks. The first molecular numerical benchmark is the rigid-water entrance
-flux in the water benchmark report in the [scientific archive](SCIENTIFIC_DATA.md).
+flux in [the water benchmark report](reports/vrc_tst_water_20261105/README.md).
 It compares the original DEGAUSS O–O double exponential with its existing
 Exp-PE translation using unchanged Gaussian charges; it is distinct from a
 benchmark of the transferable ZAFF0 library or a prediction of stabilized
@@ -490,7 +490,7 @@ operator, not angular/J completeness or molecular accuracy.
 ### Independent validation
 
 Run `benchmarks/vrc_tst/qualify_quantum_channels.py` on Oracle or Mac Studio.
-The quantum results in the [scientific archive](SCIENTIFIC_DATA.md) compare transmission and thermal
+[Results](reports/vrc_quantum_20261105/README.md) compare transmission and thermal
 integration against the exact symmetric Eckart solution and a two-channel
 continuum ODE solution. No electronic data are fitted to these results.
 
@@ -568,10 +568,10 @@ The finer resolved integration gives a 0.159% reduction after angular
 shape selection. The OH + methanol check preserves the sum over the
 automatically assigned CH and OH approach channels in every replicate
 of its 16 selected energy and angular-momentum cells.
-NH3 + Br results are recorded in `relaxed_shaped_capture.json` in the scientific archive.
-OH + methanol results are recorded there in `shaped_flux_check.json`.
+[NH3 + Br results](papers/vrc_tst/data/nh3_br/relaxed_shaped_capture.json).
+[OH + methanol results](papers/vrc_tst/data/acquired_reaction_domains/shaped_flux_check.json).
 
-The second molecular check, OH + methanol,
+The second molecular check, [OH + methanol](reports/vrc_oh_methanol_20261105/README.md),
 uses two automatically generated exposed contact facets and the existing
 published full-dimensional PES. Independent angular integration agrees with
 randomized production within 0.091%. `test_vrc_radial_reference.py` checks the

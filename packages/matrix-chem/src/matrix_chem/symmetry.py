@@ -440,6 +440,48 @@ def symmetrize_cartesian_gradient(
     return projected.reshape(-1) if flattened else projected
 
 
+def symmetrize_cartesian_hessian(
+    hessian_hartree_per_bohr2: np.ndarray,
+    symmetry: MolecularSymmetry,
+) -> np.ndarray:
+    """Project a Cartesian Hessian onto the invariant molecular subspace.
+
+    The projection uses the same complete Cartesian group representation as
+    geometry and gradient symmetrization.  It must be applied before normal
+    modes or finite-difference displacements are constructed: symmetrizing
+    only the eigenvectors cannot repair a Hessian evaluated at a geometry that
+    was allowed to drift away from its declared point group.
+    """
+
+    hessian = np.asarray(hessian_hartree_per_bohr2, dtype=float)
+    if hessian.ndim != 2 or hessian.shape[0] != hessian.shape[1]:
+        raise ValueError("Cartesian Hessians must be square matrices")
+    if hessian.shape[0] % 3:
+        raise ValueError("Cartesian Hessian dimension must be 3N")
+    if not np.all(np.isfinite(hessian)):
+        raise ValueError("Cartesian Hessian contains non-finite values")
+    point_group = symmetry.point_group.strip().upper()
+    if point_group in {"", "C1", "UNKNOWN"}:
+        return 0.5 * (hessian + hessian.T)
+    expected_order = _finite_point_group_order(point_group)
+    if expected_order is not None and len(symmetry.operations) != expected_order:
+        raise ValueError(
+            "Cartesian Hessian symmetrization requires the complete point group"
+        )
+    natoms = hessian.shape[0] // 3
+    projected = np.zeros_like(hessian)
+    for operation in symmetry.operations:
+        mapping = tuple(int(atom) - 1 for atom in operation.permutation)
+        action = cartesian_operation_matrix(
+            operation.rotation,
+            mapping,
+            natoms=natoms,
+        )
+        projected += action @ hessian @ action.T
+    projected /= float(len(symmetry.operations))
+    return 0.5 * (projected + projected.T)
+
+
 def canonicalize_molecular_geometry_by_symmetry(
     geometry: MolecularGeometry,
     *,

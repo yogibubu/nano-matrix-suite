@@ -1,0 +1,1001 @@
+ Entering Gaussian System, Link 0=/home/enzo/gaussian_versions/gdv.j32/gdv/gdv
+ Initial command:
+ "/home/enzo/gaussian_versions/gdv.j32/gdv/l1.exe" -scrdir="/local/scratch/home/enzo/sparks_epichlorohydrin_nr2_20261107/scratch/" "/local/scratch/home/enzo/sparks_epichlorohydrin_nr2_20261107/scratch/Gau-78247.inp" 
+ Entering Link 1 = /home/enzo/gaussian_versions/gdv.j32/gdv/l1.exe PID=     78248.
+  
+ Copyright (c) 1988-2025, Gaussian, Inc.  All Rights Reserved.
+  
+ This is the private, development version of
+ the Gaussian(R) DV system of programs. It is based on
+ the Gaussian(R) 16 system (copyright 2016, Gaussian, Inc.),
+ the Gaussian(R) 09 system (copyright 2009, Gaussian, Inc.),
+ the Gaussian(R) 03 system (copyright 2003, Gaussian, Inc.),
+ the Gaussian(R) 98 system (copyright 1998, Gaussian, Inc.),
+ the Gaussian(R) 94 system (copyright 1995, Gaussian, Inc.),
+ the Gaussian 92(TM) system (copyright 1992, Gaussian, Inc.),
+ the Gaussian 90(TM) system (copyright 1990, Gaussian, Inc.),
+ the Gaussian 88(TM) system (copyright 1988, Gaussian, Inc.),
+ the Gaussian 86(TM) system (copyright 1986, Carnegie Mellon
+ University), and the Gaussian 82(TM) system (copyright 1983,
+ Carnegie Mellon University). Gaussian is a federally registered
+ trademark of Gaussian, Inc.
+  
+ This software contains proprietary and confidential information,
+ including trade secrets, belonging to Gaussian, Inc.
+  
+ This software is provided under written license and may be
+ used, copied, transmitted, or stored only in accord with that
+ written license.
+  
+ The following legend is applicable only to US Government
+ contracts under FAR:
+  
+                    RESTRICTED RIGHTS LEGEND
+  
+ Use, reproduction and disclosure by the US Government is
+ subject to restrictions as set forth in subparagraphs (a)
+ and (c) of the Commercial Computer Software - Restricted
+ Rights clause in FAR 52.227-19.
+  
+ Gaussian, Inc.
+ 340 Quinnipiac St., Bldg. 40, Wallingford CT 06492
+  
+  
+ ---------------------------------------------------------------
+ Warning -- This program may not be used in any manner that
+ competes with the business of Gaussian, Inc. or will provide
+ assistance to any competitor of Gaussian, Inc.  The licensee
+ of this program is prohibited from giving any competitor of
+ Gaussian, Inc. access to this program.  By using this program,
+ the user acknowledges that Gaussian, Inc. is engaged in the
+ business of creating and licensing software in the field of
+ computational chemistry and represents and warrants to the
+ licensee that it is not a competitor of Gaussian, Inc. and that
+ it will not use this program in any manner prohibited above.
+ ---------------------------------------------------------------
+  
+
+ Cite this work as:
+ Gaussian Development Version, Revision J.32+,
+ M. J. Frisch, G. W. Trucks, G. Scalmani, J. R. Cheeseman, X. Li, 
+ J. Bloino, B. G. Janesko, A. V. Marenich, J. Zheng, F. Lipparini, 
+ A. Jenkins, A. Liu, H. Liu, H. B. Schlegel, G. E. Scuseria, 
+ M. A. Robb, V. Barone, G. A. Petersson, H. Nakatsuji, B. Mennucci, 
+ C. Adamo, N. Rega, M. Caricato, H. P. Hratchian, J. V. Ortiz, 
+ F. Pawlowski, A. F. Izmaylov, H. Hu, C. Liao, J. L. Sonnenberg, 
+ D. Williams-Young, F. Ding, R. Gomperts, F. Egidi, J. Goings, 
+ B. Peng, A. Petrone, T. Henderson, D. Ranasinghe, V. G. Zakrzewski, 
+ J. Gao, G. Zheng, M. Mendolicchio, W. Liang, M. Hada, M. Ehara, 
+ K. Toyota, R. Fukuda, J. Hasegawa, M. Ishida, T. Nakajima, Y. Honda, 
+ O. Kitao, H. Nakai, T. Vreven, K. Throssell, J. A. Montgomery, Jr., 
+ J. E. Peralta, F. Ogliaro, M. J. Bearpark, J. J. Heyd, 
+ E. N. Brothers, K. N. Kudin, V. N. Staroverov, T. A. Keith, 
+ R. Kobayashi, J. Normand, K. Raghavachari, A. P. Rendell, 
+ J. C. Burant, S. S. Iyengar, M. Cossi, J. M. Millam, M. Klene, 
+ R. Cammi, R. L. Martin, O. Farkas, J. B. Foresman, and D. J. Fox, 
+ Gaussian, Inc., Wallingford CT, 2024.
+ 
+ *******************************************
+ Gaussian DV:  ES64L-GDVRevJ.32+ 19-Oct-2025
+                  7-Nov-2026 
+ *******************************************
+ %mem=128GB
+ %nprocshared=8
+ Will use up to    8 processors via shared memory.
+ %chk=job.chk
+ %rwf=job.rwf
+ --------------------------------
+ #p RHF/aug-cc-pVDZ ExtraOverlays
+ --------------------------------
+ Additional overlay cards (at end):
+ --------------------------------------
+ 8/6=5,10=2,9=120000/1,4; 9/5=21,9=7/9;
+ --------------------------------------
+ 1/37=210000000,38=1,172=1/1;
+ 2/12=2/2;
+ 3/5=16,7=10,11=1,25=1,30=1,116=1/1,2,3;
+ 4//1;
+ 5/5=2,8=3,13=1,38=5/2,8;
+ 6/7=2,8=2,9=2,10=2,28=1/1;
+ 8/6=5,9=120000,10=2/1,4;
+ 9/5=21,9=7/9;
+ 99/5=1,9=1/99;
+ Leave Link    1 at Sat Nov  7 11:33:39 2026, MaxMem= 17179869184 cpu:               0.0 elap:               0.0
+ (Enter /home/enzo/gaussian_versions/gdv.j32/gdv/l101.exe)
+ --------------------------------------------------
+ Epichlorohydrin g-II NR2, published fixed geometry
+ --------------------------------------------------
+ Symbolic Z-matrix:
+ Charge =     0 Multiplicity =     1
+ C                    -0.91578   0.82928  -1.41512 
+ C                     0.19178   0.13689  -0.77507 
+ O                     0.37171   1.43002  -1.32702 
+ C                     0.29255   0.09908   0.70133 
+ Cl                   -0.37164  -1.43005   1.32701 
+ H                    -1.68907   1.28039  -0.78 
+ H                    -1.22436   0.53635  -2.42547 
+ H                     0.68852  -0.6832   -1.31312 
+ H                     1.34138   0.16207   1.02809 
+ H                    -0.27366   0.93361   1.14218 
+ 
+ ITRead=  0  0  0  0  0  0  0  0  0  0
+ MicOpt= -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+ NAtoms=     10 NQM=       10 NQMF=       0 NMMI=      0 NMMIF=      0
+                NMic=       0 NMicF=      0.
+                    Isotopes and Nuclear Properties:
+ (Nuclear quadrupole moments (NQMom) in fm**2, nuclear magnetic moments (NMagM)
+  in nuclear magnetons)
+
+  Atom         1           2           3           4           5           6           7           8           9          10
+ IAtWgt=          12          12          16          12          35           1           1           1           1           1
+ AtmWgt=  12.0000000  12.0000000  15.9949146  12.0000000  34.9688527   1.0078250   1.0078250   1.0078250   1.0078250   1.0078250
+ NucSpn=           0           0           0           0           3           1           1           1           1           1
+ AtZEff=   -0.000000   -0.000000   -0.000000   -0.000000   -0.000000   -0.000000   -0.000000   -0.000000   -0.000000   -0.000000
+ NQMom=    0.0000000   0.0000000   0.0000000   0.0000000  -8.1650000   0.0000000   0.0000000   0.0000000   0.0000000   0.0000000
+ NMagM=    0.0000000   0.0000000   0.0000000   0.0000000   0.8218740   2.7928460   2.7928460   2.7928460   2.7928460   2.7928460
+ AtZNuc=   6.0000000   6.0000000   8.0000000   6.0000000  17.0000000   1.0000000   1.0000000   1.0000000   1.0000000   1.0000000
+ Leave Link  101 at Sat Nov  7 11:33:39 2026, MaxMem= 17179869184 cpu:               0.1 elap:               0.1
+ (Enter /home/enzo/gaussian_versions/gdv.j32/gdv/l202.exe)
+                          Input orientation:                          
+ ---------------------------------------------------------------------
+ Center     Atomic      Atomic             Coordinates (Angstroms)
+ Number     Number       Type             X           Y           Z
+ ---------------------------------------------------------------------
+      1          6           0       -0.915777    0.829279   -1.415119
+      2          6           0        0.191780    0.136889   -0.775074
+      3          8           0        0.371712    1.430022   -1.327017
+      4          6           0        0.292550    0.099080    0.701326
+      5         17           0       -0.371636   -1.430050    1.327008
+      6          1           0       -1.689075    1.280394   -0.779998
+      7          1           0       -1.224364    0.536349   -2.425469
+      8          1           0        0.688521   -0.683200   -1.313122
+      9          1           0        1.341385    0.162071    1.028087
+     10          1           0       -0.273656    0.933610    1.142179
+ ---------------------------------------------------------------------
+                    Distance matrix (angstroms):
+                    1          2          3          4          5
+     1  C    0.000000
+     2  C    1.454560   0.000000
+     3  O    1.423475   1.417466   0.000000
+     4  C    2.544128   1.480318   2.427314   0.000000
+     5  Cl   3.594429   2.681694   3.971955   1.780691   0.000000
+     6  H    1.097668   2.201191   2.137396   2.741653   3.677176
+     7  H    1.096285   2.211072   2.133707   3.502725   4.321453
+     8  H    2.207208   1.099452   2.136883   2.196988   2.941429
+     9  H    3.392522   2.138601   2.845080   1.100361   2.357678
+    10  H    2.638745   2.127734   2.599972   1.100627   2.372899
+                    6          7          8          9         10
+     6  H    0.000000
+     7  H    1.864708   0.000000
+     8  H    3.129359   2.526607   0.000000
+     9  H    3.701824   4.318588   2.573320   0.000000
+    10  H    2.412143   3.713459   3.093277   1.793501   0.000000
+ Stoichiometry    C3H5ClO
+ Framework group  C1[X(C3H5ClO)]
+ Deg. of freedom    24
+ Full point group                 C1      NOp   1
+ Largest Abelian subgroup         C1      NOp   1
+ Largest concise Abelian subgroup C1      NOp   1
+                         Standard orientation:                         
+ ---------------------------------------------------------------------
+ Center     Atomic      Atomic             Coordinates (Angstroms)
+ Number     Number       Type             X           Y           Z
+ ---------------------------------------------------------------------
+      1          6           0       -1.656417    0.829728   -0.204725
+      2          6           0       -0.751592   -0.092430    0.463603
+      3          8           0       -2.023500   -0.528022    0.014470
+      4          6           0        0.380557   -0.692782   -0.277449
+      5         17           0        1.877513    0.218991    0.036635
+      6          1           0       -1.453259    1.098625   -1.249375
+      7          1           0       -2.214216    1.564035    0.388146
+      8          1           0       -0.630665   -0.022339    1.554134
+      9          1           0        0.554064   -1.732193    0.039277
+     10          1           0        0.179066   -0.673904   -1.359311
+ ---------------------------------------------------------------------
+ Rotational constants (GHZ):          13.5494963           2.0380423           1.9062007
+ Leave Link  202 at Sat Nov  7 11:33:39 2026, MaxMem= 17179869184 cpu:               0.0 elap:               0.0
+ (Enter /home/enzo/gaussian_versions/gdv.j32/gdv/l301.exe)
+ Standard basis: Aug-CC-pVDZ (5D, 7F)
+ Ernie: Thresh=  0.10000D-02 Tol=  0.10000D-05 Strict=F.
+ Ernie:  18 primitive shells out of 188 were deleted.
+ There are   174 symmetry adapted cartesian basis functions of A   symmetry.
+ There are   164 symmetry adapted basis functions of A   symmetry.
+   164 basis functions,   308 primitive gaussians,   174 cartesian basis functions
+    24 alpha electrons       24 beta electrons
+       nuclear repulsion energy       216.8637157853 Hartrees.
+ IExCor=         0 DFT=F Ex=HF Corr=None N6=None ScaHFX=  1.000000
+ ScaDFX=  1.000000  1.000000  1.000000  1.000000  1.000000  0.000000
+ ScaDFX=  0.000000  0.000000  0.000000  0.000000  0.000000  0.000000
+ Grid=UltraFine IRanWt=     -1 IRanGd=            0 ICorTp=0 IEDCtl=  2004
+ NAtoms=   10 NActive=   10 NUniq=   10 SFac= 1.00D+00 NAtFMM=   60 NAOKFM=F Big=F
+ Integral buffers will be    131072 words long.
+ Raffenetti 1 integral format.
+ Two-electron integral symmetry is turned on.
+ Leave Link  301 at Sat Nov  7 11:33:39 2026, MaxMem= 17179869184 cpu:               0.0 elap:               0.0
+ (Enter /home/enzo/gaussian_versions/gdv.j32/gdv/l302.exe)
+ NPDir=0 NMtPBC=     1 NCelOv=     1 NCel=       1 NClECP=     1 NCelD=      1
+         NCelK=      1 NCelE2=     1 NClLst=     1 CellRange=     0.0.
+ One-electron integrals computed using PRISM.
+ One-electron integral symmetry used in STVInt
+ NBasis=   164 RedAO= T EigKep=  3.37D-05  NBF=   164
+ NBsUse=   164 1.00D-06 EigRej= -1.00D+00 NBFU=   164
+ Leave Link  302 at Sat Nov  7 11:33:39 2026, MaxMem= 17179869184 cpu:               0.4 elap:               0.1
+ (Enter /home/enzo/gaussian_versions/gdv.j32/gdv/l303.exe)
+ DipDrv:  MaxL=1.
+ Leave Link  303 at Sat Nov  7 11:33:39 2026, MaxMem= 17179869184 cpu:               0.1 elap:               0.0
+ (Enter /home/enzo/gaussian_versions/gdv.j32/gdv/l401.exe)
+ ExpMin= 2.97D-02 ExpMax= 1.28D+05 ExpMxC= 1.24D+03 IAcc=3 Grid=UltraFine AccDes= 0.00D+00
+ Harris functional with IExCor= 2005 and Grid=UltraFine diagonalized for initial guess.
+ HarFok:  IExCor=    2005 AccDes= 0.00D+00 Grid=UltraFine IDoV= 1 UseB2=F ITyADJ=14 ICtDFT=  3500011
+ FoFCou: FMM=F IPFlag=           0 FMFlag=      100000 FMFlg1=           0
+         NFxFlg=           0 DoJE=T BraDBF=F KetDBF=T FulRan=T
+         wScrn=  0.000000 ICntrl=       500 IOpCl=  0 I1Cent=   200000004 NGrid=           0
+         NMat0=    1 NMatS0=      1 NMatT0=    0 NMatD0=    1 NMtDS0=    0 NMtDT0=    0
+ Petite list used in FoFCou.
+ Harris En= -650.622439986604    
+ JPrj=0 DoOrth=F DoCkMO=F.
+ Leave Link  401 at Sat Nov  7 11:33:39 2026, MaxMem= 17179869184 cpu:               1.5 elap:               0.2
+ (Enter /home/enzo/gaussian_versions/gdv.j32/gdv/l502.exe)
+ Keep R1 ints in memory in canonical form, NReq=94218093.
+ FoFCou: FMM=F IPFlag=           0 FMFlag=           0 FMFlg1=           0
+         NFxFlg=           0 DoJE=F BraDBF=F KetDBF=F FulRan=T
+         wScrn=  0.000000 ICntrl=       600 IOpCl=  0 I1Cent=           0 NGrid=           0
+         NMat0=    1 NMatS0=  13530 NMatT0=    0 NMatD0=    1 NMtDS0=    0 NMtDT0=    0
+ Symmetry not used in FoFCou.
+ Two-electron integral symmetry not used.
+ Closed shell SCF:
+ Using DIIS extrapolation, IDIIS=  1040.
+ NGot= 17179869184 LenX= 17088241173 LenY= 17088210456
+ Requested convergence on RMS density matrix=1.00D-08 within  48 cycles.
+ Requested convergence on MAX density matrix=1.00D-06.
+ Requested convergence on             energy=1.00D-06.
+ No special actions if energy rises.
+
+ Cycle   1  Pass 1  IDiag  1:
+ E= -650.711054451328    
+ DIIS: error= 1.92D-02 at cycle   1 NSaved=   1.
+ NSaved= 1 IEnMin= 1 EnMin= -650.711054451328     IErMin= 1 ErrMin= 1.92D-02
+ ErrMax= 1.92D-02  0.00D+00 EMaxC= 1.00D-01 BMatC= 1.13D-01 BMatP= 1.13D-01
+ Rises=F IDIUse=3 WtCom= 8.08D-01 WtEn= 1.92D-01
+ Coeff-Com:  0.100D+01
+ Coeff-En:   0.100D+01
+ Coeff:      0.100D+01
+ Gap=     0.709 Goal=   None    Shift=    0.000
+ GapD=    0.709 DampG=2.000 DampE=0.500 DampFc=1.0000 IDamp=-1.
+ RMSDP=1.33D-02 MaxDP=3.26D-01              OVMax= 9.86D-02
+
+ Cycle   2  Pass 1  IDiag  1:
+ E= -650.834365884294     Delta-E=       -0.123311432966 Rises=F Damp=F AM=F Ri=F Fa=F
+ DIIS: error= 7.13D-03 at cycle   2 NSaved=   2.
+ NSaved= 2 IEnMin= 2 EnMin= -650.834365884294     IErMin= 2 ErrMin= 7.13D-03
+ ErrMax= 7.13D-03  0.00D+00 EMaxC= 1.00D-01 BMatC= 1.24D-02 BMatP= 1.13D-01
+ Rises=F IDIUse=3 WtCom= 9.40D-01 WtEn= 6.02D-02
+ Coeff-Com:  0.172D+00 0.828D+00
+ Coeff-En:   0.000D+00 0.100D+01
+ Coeff:      0.162D+00 0.838D+00
+ Gap=     0.516 Goal=   None    Shift=    0.000
+ RMSDP=1.57D-03 MaxDP=2.78D-02 DE=-1.23D-01 OVMax= 4.01D-02
+
+ Cycle   3  Pass 1  IDiag  1:
+ E= -650.856055039056     Delta-E=       -0.021689154761 Rises=F Damp=F AM=F Ri=F Fa=F
+ DIIS: error= 2.10D-03 at cycle   3 NSaved=   3.
+ NSaved= 3 IEnMin= 3 EnMin= -650.856055039056     IErMin= 3 ErrMin= 2.10D-03
+ ErrMax= 2.10D-03  0.00D+00 EMaxC= 1.00D-01 BMatC= 1.10D-03 BMatP= 1.24D-02
+ Rises=F IDIUse=3 WtCom= 9.90D-01 WtEn= 9.64D-03
+ Coeff-Com: -0.261D-01 0.185D+00 0.841D+00
+ Coeff-En:   0.000D+00 0.000D+00 0.100D+01
+ Coeff:     -0.258D-01 0.183D+00 0.843D+00
+ Gap=     0.481 Goal=   None    Shift=    0.000
+ RMSDP=4.80D-04 MaxDP=8.12D-03 DE=-2.17D-02 OVMax= 1.26D-02
+
+ Cycle   4  Pass 1  IDiag  1:
+ E= -650.858304426757     Delta-E=       -0.002249387702 Rises=F Damp=F AM=F Ri=F Fa=F
+ DIIS: error= 4.05D-04 at cycle   4 NSaved=   4.
+ NSaved= 4 IEnMin= 4 EnMin= -650.858304426757     IErMin= 4 ErrMin= 4.05D-04
+ ErrMax= 4.05D-04  0.00D+00 EMaxC= 1.00D-01 BMatC= 2.65D-05 BMatP= 1.10D-03
+ Rises=F IDIUse=3 WtCom= 9.99D-01 WtEn= 8.15D-04
+ Coeff-Com: -0.604D-02-0.113D-02 0.871D-01 0.920D+00
+ Coeff-En:   0.000D+00 0.000D+00 0.000D+00 0.100D+01
+ Coeff:     -0.603D-02-0.112D-02 0.870D-01 0.920D+00
+ Gap=     0.478 Goal=   None    Shift=    0.000
+ RMSDP=1.02D-04 MaxDP=1.45D-03 DE=-2.25D-03 OVMax= 2.01D-03
+
+ Cycle   5  Pass 1  IDiag  1:
+ E= -650.858376768285     Delta-E=       -0.000072341528 Rises=F Damp=F AM=F Ri=F Fa=F
+ DIIS: error= 1.17D-04 at cycle   5 NSaved=   5.
+ NSaved= 5 IEnMin= 5 EnMin= -650.858376768285     IErMin= 5 ErrMin= 1.17D-04
+ ErrMax= 1.17D-04  0.00D+00 EMaxC= 1.00D-01 BMatC= 4.20D-06 BMatP= 2.65D-05
+ Rises=F IDIUse=3 WtCom= 1.00D+00 WtEn= 1.27D-04
+ Coeff-Com:  0.138D-02-0.210D-01-0.728D-01 0.166D+00 0.926D+00
+ Coeff-En:   0.000D+00 0.000D+00 0.000D+00 0.000D+00 0.100D+01
+ Coeff:      0.138D-02-0.210D-01-0.728D-01 0.166D+00 0.926D+00
+ Gap=     0.477 Goal=   None    Shift=    0.000
+ RMSDP=3.87D-05 MaxDP=7.31D-04 DE=-7.23D-05 OVMax= 1.06D-03
+
+ Cycle   6  Pass 1  IDiag  1:
+ E= -650.858388689577     Delta-E=       -0.000011921292 Rises=F Damp=F AM=F Ri=F Fa=F
+ DIIS: error= 3.42D-05 at cycle   6 NSaved=   6.
+ NSaved= 6 IEnMin= 6 EnMin= -650.858388689577     IErMin= 6 ErrMin= 3.42D-05
+ ErrMax= 3.42D-05  0.00D+00 EMaxC= 1.00D-01 BMatC= 2.73D-07 BMatP= 4.20D-06
+ Rises=F IDIUse=1 WtCom= 1.00D+00 WtEn= 0.00D+00
+ Coeff-Com:  0.644D-03-0.365D-02-0.169D-01-0.356D-01 0.142D+00 0.913D+00
+ Coeff:      0.644D-03-0.365D-02-0.169D-01-0.356D-01 0.142D+00 0.913D+00
+ Gap=     0.477 Goal=   None    Shift=    0.000
+ RMSDP=1.40D-05 MaxDP=2.94D-04 DE=-1.19D-05 OVMax= 3.37D-04
+
+ Cycle   7  Pass 1  IDiag  1:
+ E= -650.858389644505     Delta-E=       -0.000000954928 Rises=F Damp=F AM=F Ri=F Fa=F
+ DIIS: error= 1.38D-05 at cycle   7 NSaved=   7.
+ NSaved= 7 IEnMin= 7 EnMin= -650.858389644505     IErMin= 7 ErrMin= 1.38D-05
+ ErrMax= 1.38D-05  0.00D+00 EMaxC= 1.00D-01 BMatC= 4.48D-08 BMatP= 2.73D-07
+ Rises=F IDIUse=1 WtCom= 1.00D+00 WtEn= 0.00D+00
+ Coeff-Com:  0.467D-04 0.935D-03 0.242D-02-0.253D-01-0.567D-01 0.191D+00
+ Coeff-Com:  0.888D+00
+ Coeff:      0.467D-04 0.935D-03 0.242D-02-0.253D-01-0.567D-01 0.191D+00
+ Coeff:      0.888D+00
+ Gap=     0.477 Goal=   None    Shift=    0.000
+ RMSDP=5.23D-06 MaxDP=1.52D-04 DE=-9.55D-07 OVMax= 1.35D-04
+
+ Cycle   8  Pass 1  IDiag  1:
+ E= -650.858389809173     Delta-E=       -0.000000164668 Rises=F Damp=F AM=F Ri=F Fa=F
+ DIIS: error= 7.48D-06 at cycle   8 NSaved=   8.
+ NSaved= 8 IEnMin= 8 EnMin= -650.858389809173     IErMin= 8 ErrMin= 7.48D-06
+ ErrMax= 7.48D-06  0.00D+00 EMaxC= 1.00D-01 BMatC= 5.20D-09 BMatP= 4.48D-08
+ Rises=F IDIUse=1 WtCom= 1.00D+00 WtEn= 0.00D+00
+ Coeff-Com: -0.100D-03 0.582D-03 0.286D-02 0.673D-02-0.193D-01-0.163D+00
+ Coeff-Com: -0.480D-02 0.118D+01
+ Coeff:     -0.100D-03 0.582D-03 0.286D-02 0.673D-02-0.193D-01-0.163D+00
+ Coeff:     -0.480D-02 0.118D+01
+ Gap=     0.477 Goal=   None    Shift=    0.000
+ RMSDP=2.99D-06 MaxDP=9.07D-05 DE=-1.65D-07 OVMax= 8.22D-05
+
+ Cycle   9  Pass 1  IDiag  1:
+ E= -650.858389839331     Delta-E=       -0.000000030157 Rises=F Damp=F AM=F Ri=F Fa=F
+ DIIS: error= 1.58D-06 at cycle   9 NSaved=   9.
+ NSaved= 9 IEnMin= 9 EnMin= -650.858389839331     IErMin= 9 ErrMin= 1.58D-06
+ ErrMax= 1.58D-06  0.00D+00 EMaxC= 1.00D-01 BMatC= 2.70D-10 BMatP= 5.20D-09
+ Rises=F IDIUse=1 WtCom= 1.00D+00 WtEn= 0.00D+00
+ Coeff-Com:  0.392D-05-0.112D-03-0.390D-03 0.833D-03 0.558D-02 0.399D-02
+ Coeff-Com: -0.624D-01-0.133D+00 0.119D+01
+ Coeff:      0.392D-05-0.112D-03-0.390D-03 0.833D-03 0.558D-02 0.399D-02
+ Coeff:     -0.624D-01-0.133D+00 0.119D+01
+ Gap=     0.477 Goal=   None    Shift=    0.000
+ RMSDP=7.39D-07 MaxDP=1.51D-05 DE=-3.02D-08 OVMax= 1.85D-05
+
+ Cycle  10  Pass 1  IDiag  1:
+ E= -650.858389841077     Delta-E=       -0.000000001747 Rises=F Damp=F AM=F Ri=F Fa=F
+ DIIS: error= 3.62D-07 at cycle  10 NSaved=  10.
+ NSaved=10 IEnMin=10 EnMin= -650.858389841077     IErMin=10 ErrMin= 3.62D-07
+ ErrMax= 3.62D-07  0.00D+00 EMaxC= 1.00D-01 BMatC= 1.91D-11 BMatP= 2.70D-10
+ Rises=F IDIUse=1 WtCom= 1.00D+00 WtEn= 0.00D+00
+ Coeff-Com:  0.549D-05-0.328D-04-0.152D-03-0.594D-03 0.815D-03 0.134D-01
+ Coeff-Com:  0.464D-02-0.895D-01-0.447D-01 0.112D+01
+ Coeff:      0.549D-05-0.328D-04-0.152D-03-0.594D-03 0.815D-03 0.134D-01
+ Coeff:      0.464D-02-0.895D-01-0.447D-01 0.112D+01
+ Gap=     0.477 Goal=   None    Shift=    0.000
+ RMSDP=1.75D-07 MaxDP=3.56D-06 DE=-1.75D-09 OVMax= 3.56D-06
+
+ Cycle  11  Pass 1  IDiag  1:
+ E= -650.858389841179     Delta-E=       -0.000000000102 Rises=F Damp=F AM=F Ri=F Fa=F
+ DIIS: error= 7.96D-08 at cycle  11 NSaved=  11.
+ NSaved=11 IEnMin=11 EnMin= -650.858389841179     IErMin=11 ErrMin= 7.96D-08
+ ErrMax= 7.96D-08  0.00D+00 EMaxC= 1.00D-01 BMatC= 1.41D-12 BMatP= 1.91D-11
+ Rises=F IDIUse=1 WtCom= 1.00D+00 WtEn= 0.00D+00
+ Coeff-Com: -0.398D-06 0.962D-05 0.353D-04-0.307D-04-0.466D-03-0.116D-02
+ Coeff-Com:  0.426D-02 0.138D-01-0.705D-01-0.103D+00 0.116D+01
+ Coeff:     -0.398D-06 0.962D-05 0.353D-04-0.307D-04-0.466D-03-0.116D-02
+ Coeff:      0.426D-02 0.138D-01-0.705D-01-0.103D+00 0.116D+01
+ Gap=     0.477 Goal=   None    Shift=    0.000
+ RMSDP=4.24D-08 MaxDP=7.72D-07 DE=-1.02D-10 OVMax= 1.03D-06
+
+ Cycle  12  Pass 1  IDiag  1:
+ E= -650.858389841190     Delta-E=       -0.000000000011 Rises=F Damp=F AM=F Ri=F Fa=F
+ DIIS: error= 2.59D-08 at cycle  12 NSaved=  12.
+ NSaved=12 IEnMin=12 EnMin= -650.858389841190     IErMin=12 ErrMin= 2.59D-08
+ ErrMax= 2.59D-08  0.00D+00 EMaxC= 1.00D-01 BMatC= 1.64D-13 BMatP= 1.41D-12
+ Rises=F IDIUse=1 WtCom= 1.00D+00 WtEn= 0.00D+00
+ Coeff-Com: -0.535D-06 0.271D-05 0.123D-04 0.664D-04-0.482D-04-0.123D-02
+ Coeff-Com: -0.561D-03 0.753D-02 0.101D-01-0.977D-01-0.662D-01 0.115D+01
+ Coeff:     -0.535D-06 0.271D-05 0.123D-04 0.664D-04-0.482D-04-0.123D-02
+ Coeff:     -0.561D-03 0.753D-02 0.101D-01-0.977D-01-0.662D-01 0.115D+01
+ Gap=     0.477 Goal=   None    Shift=    0.000
+ RMSDP=1.25D-08 MaxDP=2.60D-07 DE=-1.09D-11 OVMax= 4.04D-07
+
+ Cycle  13  Pass 1  IDiag  1:
+ E= -650.858389841191     Delta-E=       -0.000000000001 Rises=F Damp=F AM=F Ri=F Fa=F
+ DIIS: error= 1.03D-08 at cycle  13 NSaved=  13.
+ NSaved=13 IEnMin=13 EnMin= -650.858389841191     IErMin=13 ErrMin= 1.03D-08
+ ErrMax= 1.03D-08  0.00D+00 EMaxC= 1.00D-01 BMatC= 1.81D-14 BMatP= 1.64D-13
+ Rises=F IDIUse=1 WtCom= 1.00D+00 WtEn= 0.00D+00
+ Coeff-Com:  0.785D-07-0.135D-05-0.540D-05 0.712D-05 0.619D-04 0.104D-03
+ Coeff-Com: -0.584D-03-0.165D-02 0.910D-02 0.906D-02-0.143D+00 0.297D-01
+ Coeff-Com:  0.110D+01
+ Coeff:      0.785D-07-0.135D-05-0.540D-05 0.712D-05 0.619D-04 0.104D-03
+ Coeff:     -0.584D-03-0.165D-02 0.910D-02 0.906D-02-0.143D+00 0.297D-01
+ Coeff:      0.110D+01
+ Gap=     0.477 Goal=   None    Shift=    0.000
+ RMSDP=4.97D-09 MaxDP=9.70D-08 DE=-7.96D-13 OVMax= 1.44D-07
+
+ SCF Done:  E(RHF) =  -650.858389841     A.U. after   13 cycles
+            NFock= 13  Conv=0.50D-08     -V/T= 2.0003
+ KE=         650.652636 PE=       -1976.422478 EE=         458.047737
+ Leave Link  502 at Sat Nov  7 11:33:41 2026, MaxMem= 17179869184 cpu:               5.8 elap:               1.6
+ (Enter /home/enzo/gaussian_versions/gdv.j32/gdv/l508.exe)
+ QCSCF skips out because SCF is already converged.
+ Leave Link  508 at Sat Nov  7 11:33:41 2026, MaxMem= 17179869184 cpu:               0.0 elap:               0.0
+ (Enter /home/enzo/gaussian_versions/gdv.j32/gdv/l601.exe)
+ Copying SCF densities to generalized density rwf, IOpCl= 0 IROHF=0.
+ 
+ **********************************************************************
+ 
+               Population analysis using the SCF Density.
+ 
+ **********************************************************************
+ 
+ Orbital symmetries:
+       Occupied  (A) (A) (A) (A) (A) (A) (A) (A) (A) (A) (A) (A)
+                 (A) (A) (A) (A) (A) (A) (A) (A) (A) (A) (A) (A)
+       Virtual   (A) (A) (A) (A) (A) (A) (A) (A) (A) (A) (A) (A)
+                 (A) (A) (A) (A) (A) (A) (A) (A) (A) (A) (A) (A)
+                 (A) (A) (A) (A) (A) (A) (A) (A) (A) (A) (A) (A)
+                 (A) (A) (A) (A) (A) (A) (A) (A) (A) (A) (A) (A)
+                 (A) (A) (A) (A) (A) (A) (A) (A) (A) (A) (A) (A)
+                 (A) (A) (A) (A) (A) (A) (A) (A) (A) (A) (A) (A)
+                 (A) (A) (A) (A) (A) (A) (A) (A) (A) (A) (A) (A)
+                 (A) (A) (A) (A) (A) (A) (A) (A) (A) (A) (A) (A)
+                 (A) (A) (A) (A) (A) (A) (A) (A) (A) (A) (A) (A)
+                 (A) (A) (A) (A) (A) (A) (A) (A) (A) (A) (A) (A)
+                 (A) (A) (A) (A) (A) (A) (A) (A) (A) (A) (A) (A)
+                 (A) (A) (A) (A) (A) (A) (A) (A)
+ The electronic state is 1-A.
+ Alpha  occ. eigenvalues --     -104.83307     -20.59674     -11.31152     -11.31074     -11.30474
+ Alpha  occ. eigenvalues --      -10.55947      -8.02716      -8.02394      -8.02386      -1.44176
+ Alpha  occ. eigenvalues --       -1.15166      -0.98801      -0.92205      -0.82736      -0.71782
+ Alpha  occ. eigenvalues --       -0.67393      -0.61982      -0.59815      -0.55508      -0.53583
+ Alpha  occ. eigenvalues --       -0.47147      -0.46036      -0.44257      -0.44009
+ Alpha virt. eigenvalues --        0.03732       0.04473       0.04560       0.06457       0.07199
+ Alpha virt. eigenvalues --        0.07903       0.10193       0.12038       0.13696       0.13967
+ Alpha virt. eigenvalues --        0.14636       0.15293       0.16400       0.16911       0.17358
+ Alpha virt. eigenvalues --        0.18020       0.18259       0.19471       0.20545       0.21876
+ Alpha virt. eigenvalues --        0.25043       0.27000       0.28406       0.29029       0.29849
+ Alpha virt. eigenvalues --        0.31487       0.32105       0.32872       0.33587       0.35098
+ Alpha virt. eigenvalues --        0.36301       0.38927       0.40647       0.41557       0.43146
+ Alpha virt. eigenvalues --        0.44441       0.45575       0.46773       0.47195       0.48724
+ Alpha virt. eigenvalues --        0.50902       0.52428       0.52890       0.54308       0.56130
+ Alpha virt. eigenvalues --        0.56738       0.58304       0.59272       0.60348       0.60495
+ Alpha virt. eigenvalues --        0.63207       0.64213       0.65044       0.66503       0.67750
+ Alpha virt. eigenvalues --        0.69558       0.70538       0.70851       0.71691       0.74472
+ Alpha virt. eigenvalues --        0.75792       0.78016       0.79155       0.80625       0.81683
+ Alpha virt. eigenvalues --        0.84547       0.88833       0.89617       0.90777       0.92335
+ Alpha virt. eigenvalues --        0.96600       1.00900       1.06694       1.08850       1.10664
+ Alpha virt. eigenvalues --        1.12782       1.14679       1.17813       1.20717       1.23477
+ Alpha virt. eigenvalues --        1.24312       1.29157       1.31543       1.39288       1.41087
+ Alpha virt. eigenvalues --        1.42030       1.43818       1.44363       1.46533       1.47325
+ Alpha virt. eigenvalues --        1.48578       1.54362       1.59154       1.61041       1.63998
+ Alpha virt. eigenvalues --        1.67823       1.70112       1.71193       1.75542       1.79494
+ Alpha virt. eigenvalues --        1.81773       1.86587       1.88548       1.90337       1.92310
+ Alpha virt. eigenvalues --        1.94851       1.96720       2.01408       2.03700       2.09501
+ Alpha virt. eigenvalues --        2.13000       2.18843       2.21159       2.24463       2.24814
+ Alpha virt. eigenvalues --        2.28383       2.32780       2.36023       2.39885       2.46343
+ Alpha virt. eigenvalues --        2.46914       2.50653       2.54170       2.58481       2.62519
+ Alpha virt. eigenvalues --        2.65606       2.75110       2.78591       2.87298       2.97456
+ Alpha virt. eigenvalues --        3.01404       3.04007       3.17504       3.47927       3.73670
+ Alpha virt. eigenvalues --        3.79100       3.82129       3.94265       3.95412       3.97456
+          Condensed to atoms (all electrons):
+               1          2          3          4          5          6
+     1  C    4.668300   0.032775   0.178344  -0.209104   0.038856   0.281613
+     2  C    0.032775   4.906762  -0.142161   0.450332  -0.244661  -0.048003
+     3  O    0.178344  -0.142161   9.016460   0.027351   0.017439  -0.057285
+     4  C   -0.209104   0.450332   0.027351   5.155558   0.324005  -0.053695
+     5  Cl   0.038856  -0.244661   0.017439   0.324005  17.190927  -0.003394
+     6  H    0.281613  -0.048003  -0.057285  -0.053695  -0.003394   1.184442
+     7  H    0.216836   0.046311  -0.058299   0.042068   0.001170  -0.171739
+     8  H   -0.029414   0.229761  -0.109678  -0.149918  -0.024836   0.051218
+     9  H    0.042672   0.031594   0.004580   0.272845  -0.091738  -0.000509
+    10  H   -0.046395  -0.080128  -0.000710   0.367831  -0.077929  -0.007073
+               7          8          9         10
+     1  C    0.216836  -0.029414   0.042672  -0.046395
+     2  C    0.046311   0.229761   0.031594  -0.080128
+     3  O   -0.058299  -0.109678   0.004580  -0.000710
+     4  C    0.042068  -0.149918   0.272845   0.367831
+     5  Cl   0.001170  -0.024836  -0.091738  -0.077929
+     6  H   -0.171739   0.051218  -0.000509  -0.007073
+     7  H    1.146557  -0.056595  -0.000806   0.009561
+     8  H   -0.056595   1.334037  -0.030787   0.038204
+     9  H   -0.000806  -0.030787   0.773111  -0.129182
+    10  H    0.009561   0.038204  -0.129182   0.861187
+ Mulliken charges:
+               1
+     1  C    0.825516
+     2  C    0.817417
+     3  O   -0.876041
+     4  C   -0.227274
+     5  Cl  -0.129840
+     6  H   -0.175576
+     7  H   -0.175064
+     8  H   -0.251993
+     9  H    0.128219
+    10  H    0.064636
+ Sum of Mulliken charges=  -0.00000
+ Mulliken charges with hydrogens summed into heavy atoms:
+               1
+     1  C    0.474876
+     2  C    0.565424
+     3  O   -0.876041
+     4  C   -0.034419
+     5  Cl  -0.129840
+ Electronic spatial extent (au):  <R**2>=            608.4976
+ Charge=             -0.0000 electrons
+ Dipole moment (field-independent basis, Debye):
+    X=             -0.3680    Y=              0.5725    Z=             -0.1639  Tot=              0.7001
+ Quadrupole moment (field-independent basis, Debye-Ang):
+   XX=            -44.4362   YY=            -35.8279   ZZ=            -35.1229
+   XY=             -4.9871   XZ=             -0.1547   YZ=             -0.1580
+ Traceless Quadrupole moment (field-independent basis, Debye-Ang):
+   XX=             -5.9739   YY=              2.6344   ZZ=              3.3394
+   XY=             -4.9871   XZ=             -0.1547   YZ=             -0.1580
+ Octapole moment (field-independent basis, Debye-Ang**2):
+  XXX=              5.2143  YYY=             -2.4868  ZZZ=             -0.6356  XYY=             -0.2280
+  XXY=             11.1146  XXZ=              0.6986  XZZ=             -2.7017  YZZ=             -0.0482
+  YYZ=              0.4454  XYZ=              0.4831
+ Hexadecapole moment (field-independent basis, Debye-Ang**3):
+ XXXX=           -610.3540 YYYY=           -111.8369 ZZZZ=            -66.8589 XXXY=            -10.0511
+ XXXZ=              2.8411 YYYX=             -2.4343 YYYZ=             -0.6588 ZZZX=             -0.7124
+ ZZZY=             -0.4343 XXYY=           -114.0524 XXZZ=           -111.1817 YYZZ=            -31.5858
+ XXYZ=              2.2593 YYXZ=             -0.6844 ZZXY=             -0.8641
+ N-N=         216.863716 E-N=       -1976.422478  KE=         650.652636
+ No NMR shielding tensors so no spin-rotation constants.
+ Leave Link  601 at Sat Nov  7 11:33:41 2026, MaxMem= 17179869184 cpu:               0.3 elap:               0.1
+ (Enter /home/enzo/gaussian_versions/gdv.j32/gdv/l801.exe)
+ Windowed orbitals will be sorted by symmetry type.
+ ExpMin= 2.97D-02 ExpMax= 1.28D+05 ExpMxC= 1.24D+03 IAcc=3 Grid=UltraFine AccDes= 0.00D+00
+ HarFok:  IExCor=    2005 AccDes= 0.00D+00 Grid=UltraFine IDoV=-2 UseB2=F ITyADJ=14 ICtDFT= 12500011
+ Largest valence mixing into a core orbital is  2.89D-04
+ Largest core mixing into a valence orbital is  1.00D-04
+ Range of M.O.s used for correlation:    10   164
+ NBasis=   164 NAE=    24 NBE=    24 NFC=     9 NFV=     0
+ NROrb=    155 NOA=    15 NOB=    15 NVA=   140 NVB=   140
+
+ **** Warning!!: The largest alpha MO coefficient is  0.43793707D+02
+
+ Leave Link  801 at Sat Nov  7 11:33:41 2026, MaxMem= 17179869184 cpu:               0.2 elap:               0.0
+ (Enter /home/enzo/gaussian_versions/gdv.j32/gdv/l804.exe)
+ Closed-shell transformation, MDV=   17179869184 ITran=5 ISComp=1.
+ Unit  1 TFree=         13654 TCopy=        764130.
+ Semi-Direct transformation.
+ ModeAB=             2 MOrb=             155 LenV=     17178925728
+ LASXX=      122145415 LTotXX=     170848930 LenRXX=     184070250
+ LTotAB=      26587800 MaxLAS=     184070250 LenRXY=      26587800
+ NonZer=     244290830 LenScr=     514556928 LnRSAI=             0
+ LnScr1=             0 LExtra=             0 Total=      725214978
+ MaxDsk=            -1 SrtSym=           F ITran=              5
+ DoSDTr:  NPSUse=  8
+ JobTyp=0 Pass  1:  I=   1 to 155.
+ (rs|ai) integrals will be sorted in core.
+ Complete sort for first half transformation.
+ First half transformation complete.
+ Begin second half transformation for I=  10.
+ Begin second half transformation for I=  20.
+ Begin second half transformation for I=  30.
+ Begin second half transformation for I=  40.
+ Begin second half transformation for I=  50.
+ Begin second half transformation for I=  60.
+ Begin second half transformation for I=  70.
+ Begin second half transformation for I=  80.
+ Begin second half transformation for I=  90.
+ Begin second half transformation for I= 100.
+ Begin second half transformation for I= 110.
+ Begin second half transformation for I= 120.
+ Begin second half transformation for I= 130.
+ Begin second half transformation for I= 140.
+ Begin second half transformation for I= 150.
+ Begin second half transformation for I=  10.
+ Begin second half transformation for I=  20.
+ Begin second half transformation for I=  30.
+ Begin second half transformation for I=  40.
+ Begin second half transformation for I=  50.
+ Begin second half transformation for I=  60.
+ Begin second half transformation for I=  70.
+ Begin second half transformation for I=  80.
+ Begin second half transformation for I=  90.
+ Begin second half transformation for I= 100.
+ Begin second half transformation for I= 110.
+ Begin second half transformation for I= 120.
+ Begin second half transformation for I= 130.
+ Begin second half transformation for I= 140.
+ Begin second half transformation for I= 150.
+ Complete sort for second half transformation.
+ Second half transformation complete.
+ SymMOI:  orbitals are not symmetric.
+ Spin components of T(2) and E(2):
+     alpha-alpha T2 =       0.3461497334D-01 E2=     -0.9894784442D-01
+     alpha-beta  T2 =       0.1919164797D+00 E2=     -0.5745840286D+00
+     beta-beta   T2 =       0.3461497334D-01 E2=     -0.9894784442D-01
+ ANorm=    0.1123007759D+01
+ E2 =    -0.7724797175D+00 EUMP2 =    -0.65163086955867D+03
+ Leave Link  804 at Sat Nov  7 11:33:54 2026, MaxMem= 17179869184 cpu:              76.6 elap:              13.1
+ (Enter /home/enzo/gaussian_versions/gdv.j32/gdv/l909.exe)
+ MaxMI        1000
+ LimitGs,LimitA           100000000           500000000
+ Method in ADCDRV, Type of ConsD3      21    F
+
+ NR2: IPs NR2: IPs NR2: IPs NR2: IPs NR2: IPs NR2: IPs NR2: IPs NR2: IPs NR2: IPs 
+
+ Calculation of the poles in the range from  -13.000000 to   -9.000000  eV
+  Poles to retain,TolPol  0.1000D-05 Pole to print ThshPr  0.1000D-01
+  Zero order diagonal elements 2ph case
+  Zero order diagonal elements 2hp case
+ Guesses in h/p subspace by symmetry    4
+ Guesses in 2hp subspace by symmetry    0
+ Guesses in 2ph subspace by symmetry    0
+ Total number of guesses       4
+ Will process     4 guesses in pass    1
+ AdDiag:  Conv0 =  0.1000D-06 TolPol  0.1000D-05
+ Eigenvalues at iteration     1  for representation   1
+ Root      1:    -0.4714690205        -12.8293 (eV)
+ Root      2:    -0.4603646816        -12.5272 (eV)
+ Root      3:    -0.4425663789        -12.0428 (eV)
+ Root      4:    -0.4400906313        -11.9755 (eV)
+ AdDiag:  current number of vectors       4
+ ISym=   1 New state      1 was old state      2
+ ISym=   1 Root      1 not converged, maximum delta is   0.284492675445432
+ ISym=   1 New state      2 was old state      1
+ ISym=   1 Root      2 not converged, maximum delta is   0.619897864878395
+ ISym=   1 New state      3 was old state      4
+ ISym=   1 Root      3 not converged, maximum delta is   0.151535861517798
+ ISym=   1 New state      4 was old state      3
+ ISym=   1 Root      4 not converged, maximum delta is   0.602312832811805
+ Eigenvalues at iteration     2  for representation   1
+ Root      1:    -0.4234474003        -11.5226 (eV)   Change is   0.0369172813
+ Root      2:    -0.4128276283        -11.2336 (eV)   Change is   0.0586413922
+ Root      3:    -0.4033219792        -10.9749 (eV)   Change is   0.0367686521
+ Root      4:    -0.3832893544        -10.4298 (eV)   Change is   0.0592770245
+ AdDiag:  current number of vectors       8
+ ISym=   1 Root      1 not converged, maximum delta is   0.042981390248000
+ ISym=   1 Root      2 not converged, maximum delta is   0.030327398512259
+ ISym=   1 Root      3 not converged, maximum delta is   0.013423072377722
+ ISym=   1 Root      4 not converged, maximum delta is   0.075346117011422
+ Eigenvalues at iteration     3  for representation   1
+ Root      1:    -0.4210267336        -11.4567 (eV)   Change is   0.0024206667
+ Root      2:    -0.4098788381        -11.1534 (eV)   Change is   0.0029487902
+ Root      3:    -0.4009755546        -10.9111 (eV)   Change is   0.0023464247
+ Root      4:    -0.3789443108        -10.3116 (eV)   Change is   0.0043450436
+ AdDiag:  current number of vectors      12
+ ISym=   1 Root      1 not converged, maximum delta is   0.004852986119723
+ ISym=   1 Root      2 not converged, maximum delta is   0.006804685724311
+ ISym=   1 Root      3 not converged, maximum delta is   0.004226673078191
+ ISym=   1 Root      4 not converged, maximum delta is   0.006439095347090
+ Eigenvalues at iteration     4  for representation   1
+ Root      1:    -0.4207645817        -11.4496 (eV)   Change is   0.0002621519
+ Root      2:    -0.4095893824        -11.1455 (eV)   Change is   0.0002894557
+ Root      3:    -0.4008470605        -10.9076 (eV)   Change is   0.0001284940
+ Root      4:    -0.3785060337        -10.2997 (eV)   Change is   0.0004382771
+ AdDiag:  current number of vectors      16
+ ISym=   1 Root      1 not converged, maximum delta is
+ ISym=   1 New state      2 was old state      1
+ ISym=   1 Root      2 not converged, maximum delta is   0.005059152452434
+ ISym=   1 New state      3 was old state      2
+ ISym=   1 Root      3 not converged, maximum delta is   0.003173863200891
+ ISym=   1 New state      4 was old state      3
+ ISym=   1 Root      4 not converged, maximum delta is   0.001663916803366
+ ISym=   1 New state      5 was old state      4
+ ISym=   1 Root      5 not converged, maximum delta is   0.003292829529191
+ Eigenvalues at iteration     5  for representation   1
+ Root      1:    -0.4661590127        -12.6848 (eV)
+ Root      2:    -0.4208071621        -11.4507 (eV)   Change is  -0.0000425805
+ Root      3:    -0.4095445635        -11.1443 (eV)   Change is   0.0000448189
+ Root      4:    -0.4008261650        -10.9070 (eV)   Change is   0.0000208956
+ Root      5:    -0.3784422128        -10.2979 (eV)   Change is   0.0000638209
+ AdDiag:  current number of vectors      20
+ ISym=   1 Root      1 not converged, maximum delta is   0.118272914270769
+ ISym=   1 Root      2 not converged, maximum delta is   0.001240941541750
+ ISym=   1 Root      3 not converged, maximum delta is   0.001358096528005
+ ISym=   1 Root      4 not converged, maximum delta is   0.003234094869818
+ ISym=   1 Root      5 not converged, maximum delta is
+ ISym=   1 New state      6 was old state      5
+ ISym=   1 Root      6 not converged, maximum delta is   0.003501668181866
+ Eigenvalues at iteration     6  for representation   1
+ Root      1:    -0.4712219694        -12.8226 (eV)   Change is  -0.0050629568
+ Root      2:    -0.4207997168        -11.4505 (eV)   Change is   0.0000074453
+ Root      3:    -0.4095405818        -11.1442 (eV)   Change is   0.0000039818
+ Root      4:    -0.4008283482        -10.9071 (eV)   Change is  -0.0000021833
+ Root      5:    -0.3963241842        -10.7845 (eV)
+ Root      6:    -0.3784356797        -10.2978 (eV)   Change is   0.0000065331
+ AdDiag:  current number of vectors      25
+ ISym=   1 New state      1 was old state      5
+ ISym=   1 Root      1 not converged, maximum delta is   0.308098252112040
+ ISym=   1 New state      2 was old state      1
+ ISym=   1 Root      2 not converged, maximum delta is   0.275062258606850
+ ISym=   1 New state      3 was old state      2
+ ISym=   1 Root      3 not converged, maximum delta is   0.000654394485733
+ ISym=   1 New state      4 was old state      3
+ ISym=   1 Root      4 not converged, maximum delta is   0.001209841333355
+ ISym=   1 New state      5 was old state      4
+ ISym=   1 Root      5 not converged, maximum delta is   0.002263003121655
+ ISym=   1 Root      6 not converged, maximum delta is   0.000590363851027
+ Eigenvalues at iteration     7  for representation   1
+ Root      1:    -0.4747708692        -12.9192 (eV)   Change is  -0.0784466850
+ Root      2:    -0.4353943235        -11.8477 (eV)   Change is   0.0358276459
+ Root      3:    -0.4207988351        -11.4505 (eV)   Change is   0.0000008817
+ Root      4:    -0.4095392540        -11.1441 (eV)   Change is   0.0000013278
+ Root      5:    -0.4008242173        -10.9070 (eV)   Change is   0.0000041309
+ Root      6:    -0.3784346125        -10.2977 (eV)   Change is   0.0000010673
+ AdDiag:  current number of vectors      31
+ ISym=   1 New state      1 was old state      3
+ ISym=   1 Root      1 not converged, maximum delta is   0.000125878427649
+ ISym=   1 New state      2 was old state      4
+ ISym=   1 Root      2 not converged, maximum delta is   0.000626722662429
+ ISym=   1 New state      3 was old state      5
+ ISym=   1 Root      3 not converged, maximum delta is   0.000565068061665
+ ISym=   1 Root      4 not converged, maximum delta is
+ ISym=   1 New state      5 was old state      2
+ ISym=   1 Root      5 not converged, maximum delta is   0.206040304606725
+ Eigenvalues at iteration     8  for representation   1
+ Root      1:    -0.4207987648        -11.4505 (eV)   Change is   0.0000000704
+ Root      2:    -0.4095394339        -11.1441 (eV)   Change is  -0.0000001799
+ Root      3:    -0.4008242370        -10.9070 (eV)   Change is  -0.0000000198
+ Root      4:    -0.3784343736        -10.2977 (eV)
+ Root      5:    -0.3730500620        -10.1512 (eV)   Change is   0.0623442615
+ AdDiag:  current number of vectors      37
+ ISym=   1 Root      1 not converged, maximum delta is   0.000235682272700
+ ISym=   1 Root      2 not converged, maximum delta is   0.000064127905504
+ ISym=   1 Root      3 not converged, maximum delta is   0.000016898723252
+ ISym=   1 Root      4 not converged, maximum delta is   0.001566677770802
+ ISym=   1 Root      5 not converged, maximum delta is   0.116875136336616
+ Eigenvalues at iteration     9  for representation   1
+ Root      1:    -0.4207987458        -11.4505 (eV)   Change is   0.0000000189
+ Root      2:    -0.4095394247        -11.1441 (eV)   Change is   0.0000000092
+ Root      3:    -0.4008242332        -10.9070 (eV)   Change is   0.0000000039
+ Root      4:    -0.3784342845        -10.2977 (eV)   Change is   0.0000000891
+ Root      5:    -0.3348284118         -9.1111 (eV)   Change is   0.0382216502
+ AdDiag:  current number of vectors      42
+ ISym=   1 Root      1 not converged, maximum delta is
+ ISym=   1 New state      2 was old state      1
+ ISym=   1 Root      2 not converged, maximum delta is   0.000120586131902
+ ISym=   1 New state      3 was old state      2
+ ISym=   1 Root      3 not converged, maximum delta is   0.000040264670457
+ ISym=   1 New state      4 was old state      3
+ ISym=   1 Root      4 not converged, maximum delta is   0.000022264319865
+ ISym=   1 New state      5 was old state      4
+ ISym=   1 Root      5 not converged, maximum delta is   0.000013990270192
+ ISym=   1 New state      6 was old state      5
+ ISym=   1 Root      6 not converged, maximum delta is   0.109553274516471
+ Eigenvalues at iteration    10  for representation   1
+ Root      1:    -0.4294082097        -11.6848 (eV)
+ Root      2:    -0.4207987423        -11.4505 (eV)   Change is   0.0000000035
+ Root      3:    -0.4095394197        -11.1441 (eV)   Change is   0.0000000049
+ Root      4:    -0.4008242315        -10.9070 (eV)   Change is   0.0000000016
+ Root      5:    -0.3784342826        -10.2977 (eV)   Change is   0.0000000020
+ Root      6:    -0.3627542320         -9.8710 (eV)   Change is  -0.0279258202
+ AdDiag:  current number of vectors      47
+ ISym=   1 New state      1 was old state      2
+ ISym=   1 Root      1 not converged, maximum delta is   0.000053117445485
+ ISym=   1 New state      2 was old state      3
+ ISym=   1 Root      2 not converged, maximum delta is   0.000188257183170
+ ISym=   1 New state      3 was old state      1
+ ISym=   1 Root      3 not converged, maximum delta is   0.265254674931860
+ ISym=   1 Root      4 not converged, maximum delta is   0.000018379876589
+ ISym=   1 Root      5 not converged, maximum delta is   0.000014037360912
+ Eigenvalues at iteration    11  for representation   1
+ Root      1:    -0.4207987430        -11.4505 (eV)   Change is  -0.0000000007
+ Root      2:    -0.4095394195        -11.1441 (eV)   Change is   0.0000000003
+ Root      3:    -0.4093714274        -11.1396 (eV)   Change is   0.0200367823
+ Root      4:    -0.4008242307        -10.9070 (eV)   Change is   0.0000000008
+ Root      5:    -0.3784342814        -10.2977 (eV)   Change is   0.0000000011
+ AdDiag:  current number of vectors      53
+ ISym=   1 Root      1 not converged, maximum delta is   0.000001888404082
+ ISym=   1 Root      2 not converged, maximum delta is   0.000337957525801
+ ISym=   1 New state      3 was old state      4
+ ISym=   1 Root      3 not converged, maximum delta is   0.000024198411547
+ ISym=   1 Root      4 not converged, maximum delta is
+ ISym=   1 Root      5 not converged, maximum delta is   0.000020891646316
+ Eigenvalues at iteration    12  for representation   1
+ Root      1:    -0.4207987430        -11.4505 (eV)   Change is   0.0000000000
+ Root      2:    -0.4095394192        -11.1441 (eV)   Change is   0.0000000003
+ Root      3:    -0.4008242307        -10.9070 (eV)   Change is  -0.0000000000
+ Root      4:    -0.3862798963        -10.5112 (eV)
+ Root      5:    -0.3784342815        -10.2977 (eV)   Change is  -0.0000000001
+ AdDiag:  current number of vectors      58
+ ISym=   1 Root      1 not converged, maximum delta is
+ ISym=   1 New state      2 was old state      1
+ ISym=   1 Root      2 not converged, maximum delta is   0.000002226938801
+ ISym=   1 New state      3 was old state      2
+ ISym=   1 Root      3 not converged, maximum delta is   0.000000853754769
+ ISym=   1 New state      4 was old state      3
+ ISym=   1 Root      4 not converged, maximum delta is   0.000002181558088
+ ISym=   1 Root      5 not converged, maximum delta is   0.000002636595513
+ ISym=   1 New state      6 was old state      4
+ ISym=   1 Root      6 not converged, maximum delta is   0.065515362166807
+ Eigenvalues at iteration    13  for representation   1
+ Root      1:    -0.4637151267        -12.6183 (eV)
+ Root      2:    -0.4207987430        -11.4505 (eV)   Change is   0.0000000000
+ Root      3:    -0.4095394192        -11.1441 (eV)   Change is   0.0000000000
+ Root      4:    -0.4008242307        -10.9070 (eV)   Change is   0.0000000000
+ Root      5:    -0.3784342815        -10.2977 (eV)   Change is   0.0000000000
+ Root      6:    -0.3562935159         -9.6952 (eV)   Change is   0.0299863804
+ AdDiag:  current number of vectors      63
+ ISym=   1 Root      1 not converged, maximum delta is   0.000001405414207
+ ISym=   1 Root      2 not converged, maximum delta is   0.000001185544917
+ ISym=   1 Root      3 not converged, maximum delta is   0.000000344302072
+ ISym=   1 Root      4 not converged, maximum delta is   0.000000598170230
+ Eigenvalues at iteration    14  for representation   1
+ Root      1:    -0.4207987430        -11.4505 (eV)   Change is   0.0000000000
+ Root      2:    -0.4095394192        -11.1441 (eV)   Change is   0.0000000000
+ Root      3:    -0.4008242307        -10.9070 (eV)   Change is   0.0000000000
+ Root      4:    -0.3784342815        -10.2977 (eV)   Change is   0.0000000000
+ AdDiag:  current number of vectors      69
+ ISym=   1 Root      1 not converged, maximum delta is   0.000000213496045
+ ISym=   1 Root      2 not converged, maximum delta is   0.000000723397130
+ ISym=   1 Root      3 not converged, maximum delta is   0.000000237004271
+ ISym=   1 Root      4 not converged, maximum delta is   0.000000392409065
+ Eigenvalues at iteration    15  for representation   1
+ Root      1:    -0.4207987430        -11.4505 (eV)   Change is   0.0000000000
+ Root      2:    -0.4095394192        -11.1441 (eV)   Change is   0.0000000000
+ Root      3:    -0.4008242307        -10.9070 (eV)   Change is   0.0000000000
+ Root      4:    -0.3784342815        -10.2977 (eV)   Change is   0.0000000000
+ AdDiag:  current number of vectors      73
+ ISym=   1 Root      1 not converged, maximum delta is   0.000000135398660
+ ISym=   1 Root      2 has converged
+ ISym=   1 Root      3 not converged, maximum delta is   0.000000101535511
+ ISym=   1 Root      4 not converged, maximum delta is   0.000000102463394
+ Eigenvalues at iteration    16  for representation   1
+ Root      1:    -0.4207987430        -11.4505 (eV)   Change is   0.0000000000
+ Root      2:    -0.4095394192        -11.1441 (eV)   Change is   0.0000000000
+ This one is converged
+ State    6   -11.14413 eV  X*X=  0.0008
+ State    7   -11.14413 eV  X*X=  0.0006
+ State    8   -11.14413 eV  X*X=  0.0004
+ State   11   -11.14413 eV  X*X=  0.0005
+ State   12   -11.14413 eV  X*X=  0.4235
+ State   13   -11.14413 eV  X*X=  0.0446
+ State   14   -11.14413 eV  X*X=  0.4222
+ State   15   -11.14413 eV  X*X=  0.0040
+ Root      3:    -0.4008242307        -10.9070 (eV)   Change is   0.0000000000
+ Root      4:    -0.3784342815        -10.2977 (eV)   Change is  -0.0000000000
+  Some vectors have converged for ISym=    1
+ AdDiag:  current number of vectors       0
+ Eigenvalues at iteration    17  for representation   1
+ Root      1:    -0.4207987430        -11.4505 (eV)
+ Root      2:    -0.4008242307        -10.9070 (eV)
+ Root      3:    -0.3784342815        -10.2977 (eV)
+ AdDiag:  current number of vectors       3
+ ISym=   1 Root      1 not converged, maximum delta is   0.000000285866728
+ ISym=   1 Root      2 has converged
+ ISym=   1 Root      3 has converged
+ Eigenvalues at iteration    18  for representation   1
+ Root      1:    -0.4207987430        -11.4505 (eV)   Change is  -0.0000000000
+ Root      2:    -0.4008242307        -10.9070 (eV)   Change is   0.0000000000
+ This one is converged
+ State   12   -10.90698 eV  X*X=  0.0005
+ State   13   -10.90698 eV  X*X=  0.0083
+ State   14   -10.90698 eV  X*X=  0.0211
+ State   15   -10.90698 eV  X*X=  0.8730
+ Root      3:    -0.3784342815        -10.2977 (eV)   Change is   0.0000000000
+ This one is converged
+ State    5   -10.29772 eV  X*X=  0.0002
+ State    6   -10.29772 eV  X*X=  0.0045
+ State    7   -10.29772 eV  X*X=  0.0015
+ State    8   -10.29772 eV  X*X=  0.0025
+ State   11   -10.29772 eV  X*X=  0.0002
+ State   12   -10.29772 eV  X*X=  0.3746
+ State   13   -10.29772 eV  X*X=  0.0277
+ State   14   -10.29772 eV  X*X=  0.4520
+ State   15   -10.29772 eV  X*X=  0.0185
+ State   40   -10.29772 eV  X*X=  0.0003
+ State   43   -10.29772 eV  X*X=  0.0002
+  Some vectors have converged for ISym=    1
+ AdDiag:  current number of vectors       0
+ Eigenvalues at iteration    19  for representation   1
+ Root      1:    -0.4207987430        -11.4505 (eV)
+ AdDiag:  current number of vectors       1
+ ISym=   1 Root      1 not converged, maximum delta is   0.000000267515025
+ Eigenvalues at iteration    20  for representation   1
+ Root      1:    -0.4207987430        -11.4505 (eV)   Change is   0.0000000000
+ AdDiag:  current number of vectors       2
+ ISym=   1 Root      1 not converged, maximum delta is   0.000000316337767
+ Eigenvalues at iteration    21  for representation   1
+ Root      1:    -0.4207987430        -11.4505 (eV)   Change is  -0.0000000000
+ AdDiag:  current number of vectors       3
+ ISym=   1 Root      1 not converged, maximum delta is   0.000000768564017
+ Eigenvalues at iteration    22  for representation   1
+ Root      1:    -0.4207987430        -11.4505 (eV)   Change is   0.0000000000
+ AdDiag:  current number of vectors       4
+ ISym=   1 Root      1 not converged, maximum delta is   0.000003733154157
+ Eigenvalues at iteration    23  for representation   1
+ Root      1:    -0.4207987430        -11.4505 (eV)   Change is   0.0000000000
+ AdDiag:  current number of vectors       5
+ ISym=   1 Root      1 not converged, maximum delta is   0.000001878902267
+ Eigenvalues at iteration    24  for representation   1
+ Root      1:    -0.4207987430        -11.4505 (eV)   Change is  -0.0000000000
+ AdDiag:  current number of vectors       6
+ ISym=   1 Root      1 not converged, maximum delta is   0.000000326925601
+ Eigenvalues at iteration    25  for representation   1
+ Root      1:    -0.4207987430        -11.4505 (eV)   Change is   0.0000000000
+ AdDiag:  current number of vectors       7
+ ISym=   1 Root      1 has converged
+ Eigenvalues at iteration    26  for representation   1
+ Root      1:    -0.4207987430        -11.4505 (eV)   Change is   0.0000000000
+ This one is converged
+ State    1   -11.45052 eV  X*X=  0.0002
+ State    3   -11.45052 eV  X*X=  0.0002
+ State    4   -11.45052 eV  X*X=  0.0001
+ State    7   -11.45052 eV  X*X=  0.0008
+ State   10   -11.45052 eV  X*X=  0.0003
+ State   11   -11.45052 eV  X*X=  0.0001
+ State   12   -11.45052 eV  X*X=  0.0735
+ State   13   -11.45052 eV  X*X=  0.8105
+ State   15   -11.45052 eV  X*X=  0.0064
+  All Vectors converged in representation    1
+ AdDiag:  current number of vectors       8
+ Orbital energies by symmetry in eV
+    -39.23217    -31.33838    -26.88507    -25.09019    -22.51355
+    -19.53295    -18.33866    -16.86610    -16.27636    -15.10444
+    -14.58055    -12.82933    -12.52716    -12.04284    -11.97548
+      1.01540      1.21707      1.24090      1.75713      1.95896
+      2.15054      2.77374      3.27577      3.72684      3.80064
+      3.98255      4.16140      4.46262      4.60177      4.72324
+      4.90338      4.96840      5.29835      5.59066      5.95283
+      6.81467      7.34710      7.72976      7.89913      8.12241
+      8.56799      8.73612      8.94489      9.13955      9.55072
+      9.87795     10.59264     11.06065     11.30829     11.74074
+     12.09311     12.40153     12.72769     12.84241     13.25846
+     13.85122     14.26625     14.39203     14.77800     15.27385
+     15.43909     15.86526     16.12885     16.42158     16.46155
+     17.19949     17.47318     17.69934     18.09639     18.43571
+     18.92776     19.19436     19.27966     19.50816     20.26474
+     20.62398     21.22919     21.53908     21.93911     22.22700
+     23.00651     24.17270     24.38599     24.70158     25.12567
+     26.28609     27.45630     29.03304     29.61964     30.11324
+     30.68962     31.20564     32.05847     32.84867     33.59974
+     33.82711     35.14528     35.79477     37.90208     38.39171
+     38.64833     39.13496     39.28317     39.87358     40.08923
+     40.43004     42.00409     43.30790     43.82155     44.62600
+     45.66692     46.28982     46.58407     47.76741     48.84287
+     49.46287     50.77291     51.30645     51.79331     52.33017
+     53.02160     53.53030     54.80579     55.42949     57.00824
+     57.96031     59.55028     60.18043     61.07962     61.17499
+     62.14630     63.34266     64.22513     65.27598     67.03345
+     67.18868     68.20622     69.16331     70.33613     71.43493
+     72.27507     74.86121     75.80856     78.17774     80.94190
+     82.01615     82.72450     86.39732     94.67566    101.68083
+    103.15842    103.98253    107.28497    107.59721    108.15322
+
+
+
+ The 1st number under polestrength is X**2 of leading term;
+ Polestrength is Sum_(i=all(h,p)): the 2nd number
+ Sums of X**2 in 2hp and 2ph subspaces are given
+
+
+  Final roots for representation     1
+
+ Eigenvalue (eV)     -11.144135 State  12**(-1) polestrength  0.4235  0.8974
+ This is also a   13**(-1) state  0.0446
+ This is also a   14**(-1) state  0.4222
+ Sum X**2 2h1p  0.083841 sum X**2 1h2p  0.018727
+
+ Eigenvalue (eV)     -10.906982 State  15**(-1) polestrength  0.8730  0.9037
+ This is also a   14**(-1) state  0.0211
+ Sum X**2 2h1p  0.077096 sum X**2 1h2p  0.019154
+
+ Eigenvalue (eV)     -10.297721 State  14**(-1) polestrength  0.4520  0.8834
+ This is also a   12**(-1) state  0.3746
+ This is also a   13**(-1) state  0.0277
+ This is also a   15**(-1) state  0.0185
+ Sum X**2 2h1p  0.097867 sum X**2 1h2p  0.018702
+
+ Eigenvalue (eV)     -11.450517 State  13**(-1) polestrength  0.8105  0.8932
+ This is also a   12**(-1) state  0.0735
+ Sum X**2 2h1p  0.082802 sum X**2 1h2p  0.024034
+ Leave Link  909 at Sat Nov  7 11:34:12 2026, MaxMem= 17179869184 cpu:              30.2 elap:              17.3
+ (Enter /home/enzo/gaussian_versions/gdv.j32/gdv/l9999.exe)
+
+ No summary archive entry generated for this type of calculation.
+
+
+ THE ATTENTION SPAN OF A COMPUTER IS AS LONG
+ AS ITS EXTENSION CORD.
+ Job cpu time:       0 days  0 hours  1 minutes 55.6 seconds.
+ Elapsed time:       0 days  0 hours  0 minutes 32.6 seconds.
+ File lengths (MBytes):  RWF=   5585 Int=      0 D2E=      0 Chk=      3 Scr=      1
+ Normal termination of Gaussian DV at Sat Nov  7 11:34:12 2026.

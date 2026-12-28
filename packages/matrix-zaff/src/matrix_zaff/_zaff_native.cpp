@@ -189,6 +189,25 @@ inline void displacement(
     r2 = dx * dx + dy * dy + dz * dz;
 }
 
+inline void scatter_pair_hessian(
+    double* hessian, npy_intp atoms, npy_intp left, npy_intp right,
+    const double block[9]) {
+    const npy_intp ncart = 3 * atoms;
+    for (int row = 0; row < 3; ++row) {
+        const npy_intp left_row = 3 * left + row;
+        const npy_intp right_row = 3 * right + row;
+        for (int column = 0; column < 3; ++column) {
+            const npy_intp left_column = 3 * left + column;
+            const npy_intp right_column = 3 * right + column;
+            const double value = block[3 * row + column];
+            hessian[left_row * ncart + left_column] += value;
+            hessian[right_row * ncart + right_column] += value;
+            hessian[left_row * ncart + right_column] -= value;
+            hessian[right_row * ncart + left_column] -= value;
+        }
+    }
+}
+
 inline void gaussian_correction(
     double distance, double product, double width_left, double width_right,
     double& energy, double& first, double& second) {
@@ -416,7 +435,8 @@ npy_intp accumulate_penetration_potential_pairs(
 
 inline void damped_exppe(
     double distance, double epsilon, double rmin,
-    double& energy, double& first, double& second) {
+    double& energy, double& first, double& second,
+    bool apply_covalent_damping = true) {
     constexpr double alpha = 12.649110640673517;  // sqrt(160), UFF 12-6 curvature
     const double x = distance / rmin;
     const double exp_full = std::exp(alpha * (1.0 - x));
@@ -437,15 +457,80 @@ inline void damped_exppe(
     const double radial_energy = epsilon * dimensionless_0;
     const double radial_first = epsilon * dimensionless_1 / rmin;
     const double radial_second = epsilon * dimensionless_2 / (rmin * rmin);
-    energy = radial_energy;
-    first = radial_first;
-    second = radial_second;
+    if (!apply_covalent_damping) {
+        energy = radial_energy;
+        first = radial_first;
+        second = radial_second;
+        return;
+    }
+    const double ratio_base = 0.72 * rmin / distance;
+    const double ratio2 = ratio_base * ratio_base;
+    const double ratio4 = ratio2 * ratio2;
+    const double ratio8 = ratio4 * ratio4;
+    const double sw = 1.0 / (1.0 + ratio8);
+    const double sw_first = 8.0 * sw * (1.0 - sw) / distance;
+    const double sw_second =
+        8.0 * sw * (1.0 - sw) * (8.0 * (1.0 - 2.0 * sw) - 1.0) /
+        (distance * distance);
+    const double damped_energy = sw * radial_energy;
+    const double damped_first = sw * radial_first + sw_first * radial_energy;
+    const double damped_second =
+        sw * radial_second + 2.0 * sw_first * radial_first +
+        sw_second * radial_energy;
+    // Rational damping is retained over the chemically sampled region.  Its
+    // zero-distance channel is closed for every pair by a C2, monotone
+    // inverse-distance continuation below 0.36 rmin.  This construction has
+    // no topology and remains valid under dissociation and contact formation.
+    constexpr double join_fraction = 0.36;
+    if (x >= join_fraction) {
+        energy = damped_energy;
+        first = damped_first;
+        second = damped_second;
+        return;
+    }
+    const double join_distance = join_fraction * rmin;
+    double join_energy, join_first, join_second;
+    damped_exppe(
+        join_distance, epsilon, rmin,
+        join_energy, join_first, join_second, true);
+    const double a = -join_distance * join_first;
+    const double b = 0.5 * (
+        join_distance * join_distance * join_second - 2.0 * a);
+    double c = epsilon;
+    if (a > 0.0 && b < 0.0) {
+        c = std::max(c, 1.01 * b * b / (3.0 * a));
+    }
+    constexpr double calibration_fraction = 0.24;
+    const double calibration_exp_full = std::exp(
+        alpha * (1.0 - calibration_fraction));
+    const double calibration_exp_half = std::exp(
+        0.5 * alpha * (1.0 - calibration_fraction));
+    const double calibration_polynomial =
+        std::pow(calibration_fraction, 4) -
+        2.0 * calibration_fraction * calibration_fraction + 3.0;
+    const double calibration_energy = epsilon * (
+        calibration_exp_full - calibration_polynomial * calibration_exp_half);
+    const double calibration_y = join_fraction / calibration_fraction - 1.0;
+    const double calibrated_c = (
+        calibration_energy - join_energy - a * calibration_y -
+        b * calibration_y * calibration_y) /
+        (calibration_y * calibration_y * calibration_y);
+    c = std::max(c, calibrated_c);
+    const double y = join_distance / distance - 1.0;
+    const double y_first = -join_distance / (distance * distance);
+    const double y_second = 2.0 * join_distance /
+        (distance * distance * distance);
+    const double derivative_y = a + 2.0 * b * y + 3.0 * c * y * y;
+    const double second_y = 2.0 * b + 6.0 * c * y;
+    energy = join_energy + a * y + b * y * y + c * y * y * y;
+    first = derivative_y * y_first;
+    second = second_y * y_first * y_first + derivative_y * y_second;
 }
 
 npy_intp accumulate_damped_exppe_pairs(
     const RadialInputs& input, const PairInputs& pair_input, double cutoff,
     double& energy, double* gradient, const double* direction,
-    double* hessian_product) {
+    double* hessian_product, bool apply_covalent_damping = true) {
     constexpr double bohr_to_angstrom = 0.52917721092;
     const double* xyz =
         static_cast<const double*>(PyArray_DATA(input.coordinates));
@@ -474,7 +559,8 @@ npy_intp accumulate_damped_exppe_pairs(
         const double pair_rmin = rmin_half[left] + rmin_half[right];
         double pair_energy, first, second;
         damped_exppe(
-            distance, pair_epsilon, pair_rmin, pair_energy, first, second);
+            distance, pair_epsilon, pair_rmin, pair_energy, first, second,
+            apply_covalent_damping);
         energy += pair_energy;
         ++count;
         const double inverse_r = 1.0 / distance;
@@ -620,6 +706,84 @@ PyObject* direct_gaussian_hessian_vector(PyObject*, PyObject* args) {
         return nullptr;
     }
     return reinterpret_cast<PyObject*>(product);
+}
+
+PyObject* direct_gaussian_hessian(PyObject*, PyObject* args) {
+    PyObject *coordinates, *charges, *widths;
+    if (!PyArg_ParseTuple(args, "OOO", &coordinates, &charges, &widths)) {
+        return nullptr;
+    }
+    Inputs input{nullptr, nullptr, nullptr, 0};
+    if (!parse_inputs(coordinates, charges, widths, input)) {
+        return nullptr;
+    }
+    const npy_intp ncart = 3 * input.atoms;
+    npy_intp dimensions[2] = {ncart, ncart};
+    PyArrayObject* hessian = reinterpret_cast<PyArrayObject*>(
+        PyArray_ZEROS(2, dimensions, NPY_DOUBLE, 0));
+    if (hessian == nullptr) {
+        release_inputs(input);
+        return nullptr;
+    }
+    const double* xyz = static_cast<const double*>(PyArray_DATA(input.coordinates));
+    const double* q = static_cast<const double*>(PyArray_DATA(input.charges));
+    const double* widths_data = static_cast<const double*>(PyArray_DATA(input.widths));
+    double* output = static_cast<double*>(PyArray_DATA(hessian));
+    bool valid = true;
+    Py_BEGIN_ALLOW_THREADS
+    for (npy_intp left = 0; left < input.atoms && valid; ++left) {
+        for (npy_intp right = left + 1; right < input.atoms; ++right) {
+            double dx, dy, dz, r2;
+            displacement(xyz, left, right, dx, dy, dz, r2);
+            const double distance = std::sqrt(r2);
+            if (distance <= kCoincidentTolerance) {
+                valid = false;
+                break;
+            }
+            const double delta[3] = {dx, dy, dz};
+            const double product = q[left] * q[right];
+            const double inverse_r = 1.0 / distance;
+            const double inverse_r3 = inverse_r / r2;
+            const double inverse_r5 = inverse_r3 / r2;
+            double block[9];
+            for (int row = 0; row < 3; ++row) {
+                for (int column = 0; column < 3; ++column) {
+                    block[3 * row + column] = product * (
+                        3.0 * delta[row] * delta[column] * inverse_r5 -
+                        (row == column ? inverse_r3 : 0.0));
+                }
+            }
+            const double beta = 1.0 / std::sqrt(
+                2.0 * (widths_data[left] * widths_data[left] +
+                       widths_data[right] * widths_data[right]));
+            if (beta * distance < kPenetrationArgument) {
+                double correction_energy, first, second;
+                gaussian_correction(
+                    distance, product, widths_data[left], widths_data[right],
+                    correction_energy, first, second);
+                const double unit[3] = {
+                    dx * inverse_r, dy * inverse_r, dz * inverse_r};
+                const double transverse = first * inverse_r;
+                const double longitudinal = second - transverse;
+                for (int row = 0; row < 3; ++row) {
+                    for (int column = 0; column < 3; ++column) {
+                        block[3 * row + column] +=
+                            longitudinal * unit[row] * unit[column] +
+                            (row == column ? transverse : 0.0);
+                    }
+                }
+            }
+            scatter_pair_hessian(output, input.atoms, left, right, block);
+        }
+    }
+    Py_END_ALLOW_THREADS
+    release_inputs(input);
+    if (!valid) {
+        Py_DECREF(hessian);
+        PyErr_SetString(PyExc_ValueError, "coincident atoms in electrostatic pair");
+        return nullptr;
+    }
+    return reinterpret_cast<PyObject*>(hessian);
 }
 
 PyObject* direct_gaussian_potential(PyObject*, PyObject* args) {
@@ -1049,9 +1213,10 @@ PyObject* sonic_local_pairs(PyObject*, PyObject* args) {
 PyObject* damped_exppe_energy(PyObject*, PyObject* args) {
     PyObject *coordinates, *epsilon, *rmin_half, *pairs;
     double cutoff;
+    int apply_covalent_damping = 1;
     if (!PyArg_ParseTuple(
-            args, "OOOOd", &coordinates, &epsilon, &rmin_half, &pairs,
-            &cutoff)) {
+            args, "OOOOd|p", &coordinates, &epsilon, &rmin_half, &pairs,
+            &cutoff, &apply_covalent_damping)) {
         return nullptr;
     }
     if (!std::isfinite(cutoff) || cutoff <= 0.0) {
@@ -1071,7 +1236,8 @@ PyObject* damped_exppe_energy(PyObject*, PyObject* args) {
     npy_intp count;
     Py_BEGIN_ALLOW_THREADS
     count = accumulate_damped_exppe_pairs(
-        input, pair_input, cutoff, energy, nullptr, nullptr, nullptr);
+        input, pair_input, cutoff, energy, nullptr, nullptr, nullptr,
+        apply_covalent_damping != 0);
     Py_END_ALLOW_THREADS
     Py_DECREF(pair_input.pairs);
     release_radial_inputs(input);
@@ -1085,9 +1251,10 @@ PyObject* damped_exppe_energy(PyObject*, PyObject* args) {
 PyObject* damped_exppe_energy_gradient(PyObject*, PyObject* args) {
     PyObject *coordinates, *epsilon, *rmin_half, *pairs;
     double cutoff;
+    int apply_covalent_damping = 1;
     if (!PyArg_ParseTuple(
-            args, "OOOOd", &coordinates, &epsilon, &rmin_half, &pairs,
-            &cutoff)) {
+            args, "OOOOd|p", &coordinates, &epsilon, &rmin_half, &pairs,
+            &cutoff, &apply_covalent_damping)) {
         return nullptr;
     }
     if (!std::isfinite(cutoff) || cutoff <= 0.0) {
@@ -1116,7 +1283,8 @@ PyObject* damped_exppe_energy_gradient(PyObject*, PyObject* args) {
     double* gradient_data = static_cast<double*>(PyArray_DATA(gradient));
     Py_BEGIN_ALLOW_THREADS
     count = accumulate_damped_exppe_pairs(
-        input, pair_input, cutoff, energy, gradient_data, nullptr, nullptr);
+        input, pair_input, cutoff, energy, gradient_data, nullptr, nullptr,
+        apply_covalent_damping != 0);
     Py_END_ALLOW_THREADS
     Py_DECREF(pair_input.pairs);
     release_radial_inputs(input);
@@ -1131,9 +1299,10 @@ PyObject* damped_exppe_energy_gradient(PyObject*, PyObject* args) {
 PyObject* damped_exppe_hessian_vector(PyObject*, PyObject* args) {
     PyObject *coordinates, *epsilon, *rmin_half, *pairs, *direction_object;
     double cutoff;
+    int apply_covalent_damping = 1;
     if (!PyArg_ParseTuple(
-            args, "OOOOdO", &coordinates, &epsilon, &rmin_half, &pairs,
-            &cutoff, &direction_object)) {
+            args, "OOOOdO|p", &coordinates, &epsilon, &rmin_half, &pairs,
+            &cutoff, &direction_object, &apply_covalent_damping)) {
         return nullptr;
     }
     if (!std::isfinite(cutoff) || cutoff <= 0.0) {
@@ -1178,7 +1347,7 @@ PyObject* damped_exppe_hessian_vector(PyObject*, PyObject* args) {
     Py_BEGIN_ALLOW_THREADS
     count = accumulate_damped_exppe_pairs(
         input, pair_input, cutoff, unused_energy, nullptr, direction_data,
-        product_data);
+        product_data, apply_covalent_damping != 0);
     Py_END_ALLOW_THREADS
     Py_DECREF(direction);
     Py_DECREF(pair_input.pairs);
@@ -1189,6 +1358,90 @@ PyObject* damped_exppe_hessian_vector(PyObject*, PyObject* args) {
         return nullptr;
     }
     return Py_BuildValue("NL", product, static_cast<long long>(count));
+}
+
+PyObject* damped_exppe_hessian(PyObject*, PyObject* args) {
+    PyObject *coordinates, *epsilon, *rmin_half, *pairs;
+    double cutoff;
+    int apply_covalent_damping = 1;
+    if (!PyArg_ParseTuple(
+            args, "OOOOd|p", &coordinates, &epsilon, &rmin_half, &pairs,
+            &cutoff, &apply_covalent_damping)) {
+        return nullptr;
+    }
+    if (!std::isfinite(cutoff) || cutoff <= 0.0) {
+        PyErr_SetString(PyExc_ValueError, "native Exp-PE cutoff must be positive");
+        return nullptr;
+    }
+    RadialInputs input{nullptr, nullptr, nullptr, 0};
+    if (!parse_radial_inputs(coordinates, epsilon, rmin_half, input)) {
+        return nullptr;
+    }
+    PairInputs pair_input{nullptr, 0};
+    if (!parse_pairs(pairs, input.atoms, pair_input)) {
+        release_radial_inputs(input);
+        return nullptr;
+    }
+    const npy_intp ncart = 3 * input.atoms;
+    npy_intp dimensions[2] = {ncart, ncart};
+    PyArrayObject* hessian = reinterpret_cast<PyArrayObject*>(
+        PyArray_ZEROS(2, dimensions, NPY_DOUBLE, 0));
+    if (hessian == nullptr) {
+        Py_DECREF(pair_input.pairs);
+        release_radial_inputs(input);
+        return nullptr;
+    }
+    const double* xyz = static_cast<const double*>(PyArray_DATA(input.coordinates));
+    const double* eps = static_cast<const double*>(PyArray_DATA(input.epsilon));
+    const double* rmin = static_cast<const double*>(PyArray_DATA(input.rmin_half));
+    const npy_intp* pair_data =
+        static_cast<const npy_intp*>(PyArray_DATA(pair_input.pairs));
+    double* output = static_cast<double*>(PyArray_DATA(hessian));
+    const double cutoff2 = cutoff * cutoff;
+    constexpr double bohr_to_angstrom = 0.52917721092;
+    bool valid = true;
+    Py_BEGIN_ALLOW_THREADS
+    for (npy_intp pair = 0; pair < pair_input.count; ++pair) {
+        const npy_intp left = pair_data[2 * pair];
+        const npy_intp right = pair_data[2 * pair + 1];
+        double dx, dy, dz, r2;
+        displacement(xyz, left, right, dx, dy, dz, r2);
+        if (r2 > cutoff2) continue;
+        const double distance = std::sqrt(r2);
+        if (distance <= kCoincidentTolerance) {
+            valid = false;
+            break;
+        }
+        double energy, first, second;
+        damped_exppe(
+            distance, std::sqrt(eps[left] * eps[right]),
+            rmin[left] + rmin[right], energy, first, second,
+            apply_covalent_damping != 0);
+        const double inverse_r = 1.0 / distance;
+        const double unit[3] = {
+            dx * inverse_r, dy * inverse_r, dz * inverse_r};
+        const double transverse = first * inverse_r;
+        const double longitudinal = second - transverse;
+        const double scale = bohr_to_angstrom * bohr_to_angstrom;
+        double block[9];
+        for (int row = 0; row < 3; ++row) {
+            for (int column = 0; column < 3; ++column) {
+                block[3 * row + column] = scale * (
+                    longitudinal * unit[row] * unit[column] +
+                    (row == column ? transverse : 0.0));
+            }
+        }
+        scatter_pair_hessian(output, input.atoms, left, right, block);
+    }
+    Py_END_ALLOW_THREADS
+    Py_DECREF(pair_input.pairs);
+    release_radial_inputs(input);
+    if (!valid) {
+        Py_DECREF(hessian);
+        PyErr_SetString(PyExc_ValueError, "coincident atoms in Exp-PE pair");
+        return nullptr;
+    }
+    return reinterpret_cast<PyObject*>(hessian);
 }
 
 PyObject* switched_lj_energy_gradient(PyObject*, PyObject* args) {
@@ -1579,6 +1832,311 @@ PyObject* morse_bond_hessian_vector(PyObject*, PyObject* args) {
         PyErr_SetString(PyExc_ValueError, "coincident atoms in Morse bond");
         return nullptr;
     }
+    return Py_BuildValue("NL", product, static_cast<long long>(count));
+}
+
+npy_intp accumulate_inverse_power_bonds(
+    const MorseBondInputs& input, double& energy, double* gradient,
+    const double* direction, double* product) {
+    constexpr double bohr_to_angstrom = 0.52917721092;
+    const auto* xyz = static_cast<const double*>(PyArray_DATA(input.coordinates));
+    const auto* bonds = static_cast<const npy_intp*>(PyArray_DATA(input.bonds));
+    const auto* depths = static_cast<const double*>(PyArray_DATA(input.depths));
+    const auto* powers = static_cast<const double*>(PyArray_DATA(input.alphas));
+    const auto* references = static_cast<const double*>(PyArray_DATA(input.references));
+    for (npy_intp bond = 0; bond < input.count; ++bond) {
+        const npy_intp left = bonds[2 * bond];
+        const npy_intp right = bonds[2 * bond + 1];
+        double dx, dy, dz, r2;
+        displacement(xyz, left, right, dx, dy, dz, r2);
+        const double distance = std::sqrt(r2);
+        if (distance <= kCoincidentTolerance) return -1;
+        const double inverse = 1.0 / distance;
+        const double scaled = std::pow(references[bond] * inverse, powers[bond]);
+        const double shape = 1.0 - scaled;
+        const double shape_first = powers[bond] * scaled * inverse;
+        const double shape_second =
+            -powers[bond] * (powers[bond] + 1.0) * scaled * inverse * inverse;
+        const double first = 2.0 * depths[bond] * shape * shape_first;
+        const double second = 2.0 * depths[bond] *
+            (shape_first * shape_first + shape * shape_second);
+        energy += depths[bond] * shape * shape;
+        const double unit[3] = {dx * inverse, dy * inverse, dz * inverse};
+        if (gradient != nullptr) {
+            for (int axis = 0; axis < 3; ++axis) {
+                const double value = first * bohr_to_angstrom * unit[axis];
+                gradient[3 * left + axis] += value;
+                gradient[3 * right + axis] -= value;
+            }
+        }
+        if (product != nullptr) {
+            double delta_direction[3];
+            for (int axis = 0; axis < 3; ++axis) {
+                delta_direction[axis] = direction[3 * left + axis] - direction[3 * right + axis];
+            }
+            const double transverse = first * inverse;
+            const double longitudinal = second - transverse;
+            for (int row = 0; row < 3; ++row) {
+                double value = 0.0;
+                for (int column = 0; column < 3; ++column) {
+                    const double block = longitudinal * unit[row] * unit[column] +
+                        (row == column ? transverse : 0.0);
+                    value += block * delta_direction[column];
+                }
+                value *= bohr_to_angstrom * bohr_to_angstrom;
+                product[3 * left + row] += value;
+                product[3 * right + row] -= value;
+            }
+        }
+    }
+    return input.count;
+}
+
+PyObject* inverse_power_bond_energy(PyObject*, PyObject* args) {
+    PyObject *coordinates, *bonds, *depths, *powers, *references;
+    if (!PyArg_ParseTuple(args, "OOOOO", &coordinates, &bonds, &depths, &powers, &references)) return nullptr;
+    MorseBondInputs input{nullptr, nullptr, nullptr, nullptr, nullptr, 0, 0};
+    if (!parse_morse_bond_inputs(coordinates, bonds, depths, powers, references, input)) return nullptr;
+    double energy = 0.0; npy_intp count;
+    Py_BEGIN_ALLOW_THREADS
+    count = accumulate_inverse_power_bonds(input, energy, nullptr, nullptr, nullptr);
+    Py_END_ALLOW_THREADS
+    release_morse_bond_inputs(input);
+    if (count < 0) { PyErr_SetString(PyExc_ValueError, "coincident atoms in inverse-power bond"); return nullptr; }
+    return Py_BuildValue("dL", energy, static_cast<long long>(count));
+}
+
+PyObject* inverse_power_bond_energy_gradient(PyObject*, PyObject* args) {
+    PyObject *coordinates, *bonds, *depths, *powers, *references;
+    if (!PyArg_ParseTuple(args, "OOOOO", &coordinates, &bonds, &depths, &powers, &references)) return nullptr;
+    MorseBondInputs input{nullptr, nullptr, nullptr, nullptr, nullptr, 0, 0};
+    if (!parse_morse_bond_inputs(coordinates, bonds, depths, powers, references, input)) return nullptr;
+    npy_intp dimensions[2] = {input.atoms, 3};
+    PyArrayObject* gradient = reinterpret_cast<PyArrayObject*>(PyArray_ZEROS(2, dimensions, NPY_DOUBLE, 0));
+    if (gradient == nullptr) { release_morse_bond_inputs(input); return nullptr; }
+    double energy = 0.0; npy_intp count;
+    Py_BEGIN_ALLOW_THREADS
+    count = accumulate_inverse_power_bonds(input, energy, static_cast<double*>(PyArray_DATA(gradient)), nullptr, nullptr);
+    Py_END_ALLOW_THREADS
+    release_morse_bond_inputs(input);
+    if (count < 0) { Py_DECREF(gradient); PyErr_SetString(PyExc_ValueError, "coincident atoms in inverse-power bond"); return nullptr; }
+    return Py_BuildValue("dNL", energy, gradient, static_cast<long long>(count));
+}
+
+PyObject* inverse_power_bond_hessian_vector(PyObject*, PyObject* args) {
+    PyObject *coordinates, *bonds, *depths, *powers, *references, *direction_object;
+    if (!PyArg_ParseTuple(args, "OOOOOO", &coordinates, &bonds, &depths, &powers, &references, &direction_object)) return nullptr;
+    MorseBondInputs input{nullptr, nullptr, nullptr, nullptr, nullptr, 0, 0};
+    if (!parse_morse_bond_inputs(coordinates, bonds, depths, powers, references, input)) return nullptr;
+    PyArrayObject* direction = reinterpret_cast<PyArrayObject*>(PyArray_FROM_OTF(direction_object, NPY_DOUBLE, NPY_ARRAY_IN_ARRAY));
+    if (direction == nullptr || PyArray_NDIM(direction) != 2 || PyArray_DIM(direction, 0) != input.atoms || PyArray_DIM(direction, 1) != 3) {
+        Py_XDECREF(direction); release_morse_bond_inputs(input);
+        PyErr_SetString(PyExc_ValueError, "native inverse-power direction must have shape (N,3)"); return nullptr;
+    }
+    npy_intp dimensions[2] = {input.atoms, 3};
+    PyArrayObject* product = reinterpret_cast<PyArrayObject*>(PyArray_ZEROS(2, dimensions, NPY_DOUBLE, 0));
+    if (product == nullptr) { Py_DECREF(direction); release_morse_bond_inputs(input); return nullptr; }
+    double unused = 0.0; npy_intp count;
+    Py_BEGIN_ALLOW_THREADS
+    count = accumulate_inverse_power_bonds(input, unused, nullptr, static_cast<const double*>(PyArray_DATA(direction)), static_cast<double*>(PyArray_DATA(product)));
+    Py_END_ALLOW_THREADS
+    Py_DECREF(direction); release_morse_bond_inputs(input);
+    if (count < 0) { Py_DECREF(product); PyErr_SetString(PyExc_ValueError, "coincident atoms in inverse-power bond"); return nullptr; }
+    return Py_BuildValue("NL", product, static_cast<long long>(count));
+}
+
+struct SPFBondInputs {
+    PyArrayObject* coordinates;
+    PyArrayObject* bonds;
+    PyArrayObject* coefficients;
+    PyArrayObject* references;
+    npy_intp atoms;
+    npy_intp count;
+    npy_intp terms;
+};
+
+void release_spf_bond_inputs(SPFBondInputs& input) {
+    Py_XDECREF(input.coordinates);
+    Py_XDECREF(input.bonds);
+    Py_XDECREF(input.coefficients);
+    Py_XDECREF(input.references);
+}
+
+bool parse_spf_bond_inputs(
+    PyObject* coordinates, PyObject* bonds, PyObject* coefficients,
+    PyObject* references, SPFBondInputs& out) {
+    out.coordinates = reinterpret_cast<PyArrayObject*>(
+        PyArray_FROM_OTF(coordinates, NPY_DOUBLE, NPY_ARRAY_IN_ARRAY));
+    out.bonds = reinterpret_cast<PyArrayObject*>(
+        PyArray_FROM_OTF(bonds, NPY_INTP, NPY_ARRAY_IN_ARRAY));
+    out.coefficients = reinterpret_cast<PyArrayObject*>(
+        PyArray_FROM_OTF(coefficients, NPY_DOUBLE, NPY_ARRAY_IN_ARRAY));
+    out.references = reinterpret_cast<PyArrayObject*>(
+        PyArray_FROM_OTF(references, NPY_DOUBLE, NPY_ARRAY_IN_ARRAY));
+    if (out.coordinates == nullptr || out.bonds == nullptr ||
+        out.coefficients == nullptr || out.references == nullptr) {
+        release_spf_bond_inputs(out);
+        return false;
+    }
+    if (PyArray_NDIM(out.coordinates) != 2 ||
+        PyArray_DIM(out.coordinates, 1) != 3 ||
+        PyArray_NDIM(out.bonds) != 2 || PyArray_DIM(out.bonds, 1) != 2 ||
+        PyArray_NDIM(out.coefficients) != 2 ||
+        PyArray_NDIM(out.references) != 1) {
+        PyErr_SetString(
+            PyExc_ValueError,
+            "native SPF bond arrays require (N,3), (B,2), (B,C), and (B,) arrays");
+        release_spf_bond_inputs(out);
+        return false;
+    }
+    out.atoms = PyArray_DIM(out.coordinates, 0);
+    out.count = PyArray_DIM(out.bonds, 0);
+    out.terms = PyArray_DIM(out.coefficients, 1);
+    if (out.terms <= 0 || PyArray_DIM(out.coefficients, 0) != out.count ||
+        PyArray_DIM(out.references, 0) != out.count) {
+        PyErr_SetString(PyExc_ValueError, "native SPF bond parameter dimensions differ");
+        release_spf_bond_inputs(out);
+        return false;
+    }
+    const auto* indices = static_cast<const npy_intp*>(PyArray_DATA(out.bonds));
+    const auto* coefficient_values = static_cast<const double*>(PyArray_DATA(out.coefficients));
+    const auto* reference_values = static_cast<const double*>(PyArray_DATA(out.references));
+    for (npy_intp bond = 0; bond < out.count; ++bond) {
+        const npy_intp left = indices[2 * bond];
+        const npy_intp right = indices[2 * bond + 1];
+        if (left < 0 || right < 0 || left >= out.atoms || right >= out.atoms ||
+            left == right || !std::isfinite(reference_values[bond]) || reference_values[bond] <= 0.0) {
+            PyErr_SetString(PyExc_ValueError, "native SPF bond record is invalid");
+            release_spf_bond_inputs(out);
+            return false;
+        }
+        for (npy_intp term = 0; term < out.terms; ++term) {
+            if (!std::isfinite(coefficient_values[bond * out.terms + term])) {
+                PyErr_SetString(PyExc_ValueError, "native SPF coefficient is invalid");
+                release_spf_bond_inputs(out);
+                return false;
+            }
+        }
+    }
+    return true;
+}
+
+npy_intp accumulate_spf_bonds(
+    const SPFBondInputs& input, double& energy, double* gradient,
+    const double* direction, double* product) {
+    constexpr double bohr_to_angstrom = 0.52917721092;
+    const auto* xyz = static_cast<const double*>(PyArray_DATA(input.coordinates));
+    const auto* bonds = static_cast<const npy_intp*>(PyArray_DATA(input.bonds));
+    const auto* coefficients = static_cast<const double*>(PyArray_DATA(input.coefficients));
+    const auto* references = static_cast<const double*>(PyArray_DATA(input.references));
+    for (npy_intp bond = 0; bond < input.count; ++bond) {
+        const npy_intp left = bonds[2 * bond];
+        const npy_intp right = bonds[2 * bond + 1];
+        double dx, dy, dz, r2;
+        displacement(xyz, left, right, dx, dy, dz, r2);
+        const double distance = std::sqrt(r2);
+        if (distance <= kCoincidentTolerance) return -1;
+        const double inverse = 1.0 / distance;
+        const double y = 1.0 - references[bond] * inverse;
+        double polynomial = 0.0;
+        double polynomial_first = 0.0;
+        double polynomial_second = 0.0;
+        for (npy_intp term = 0; term < input.terms; ++term) {
+            const double coefficient = coefficients[bond * input.terms + term];
+            const int integer_power = static_cast<int>(term + 2);
+            const double power = static_cast<double>(integer_power);
+            const double y_power = std::pow(y, integer_power);
+            polynomial += coefficient * y_power;
+            polynomial_first += coefficient * power * std::pow(y, integer_power - 1);
+            polynomial_second += coefficient * power * (power - 1.0) *
+                std::pow(y, integer_power - 2);
+        }
+        const double y_first = references[bond] * inverse * inverse;
+        const double y_second = -2.0 * references[bond] * inverse * inverse * inverse;
+        const double first = polynomial_first * y_first;
+        const double second = polynomial_second * y_first * y_first + polynomial_first * y_second;
+        energy += polynomial;
+        const double unit[3] = {dx * inverse, dy * inverse, dz * inverse};
+        if (gradient != nullptr) {
+            for (int axis = 0; axis < 3; ++axis) {
+                const double value = first * bohr_to_angstrom * unit[axis];
+                gradient[3 * left + axis] += value;
+                gradient[3 * right + axis] -= value;
+            }
+        }
+        if (product != nullptr) {
+            double delta_direction[3];
+            for (int axis = 0; axis < 3; ++axis) {
+                delta_direction[axis] = direction[3 * left + axis] - direction[3 * right + axis];
+            }
+            const double transverse = first * inverse;
+            const double longitudinal = second - transverse;
+            for (int row = 0; row < 3; ++row) {
+                double value = 0.0;
+                for (int column = 0; column < 3; ++column) {
+                    const double block = longitudinal * unit[row] * unit[column] +
+                        (row == column ? transverse : 0.0);
+                    value += block * delta_direction[column];
+                }
+                value *= bohr_to_angstrom * bohr_to_angstrom;
+                product[3 * left + row] += value;
+                product[3 * right + row] -= value;
+            }
+        }
+    }
+    return input.count;
+}
+
+PyObject* spf_bond_energy(PyObject*, PyObject* args) {
+    PyObject *coordinates, *bonds, *coefficients, *references;
+    if (!PyArg_ParseTuple(args, "OOOO", &coordinates, &bonds, &coefficients, &references)) return nullptr;
+    SPFBondInputs input{nullptr, nullptr, nullptr, nullptr, 0, 0, 0};
+    if (!parse_spf_bond_inputs(coordinates, bonds, coefficients, references, input)) return nullptr;
+    double energy = 0.0; npy_intp count;
+    Py_BEGIN_ALLOW_THREADS
+    count = accumulate_spf_bonds(input, energy, nullptr, nullptr, nullptr);
+    Py_END_ALLOW_THREADS
+    release_spf_bond_inputs(input);
+    if (count < 0) { PyErr_SetString(PyExc_ValueError, "coincident atoms in SPF bond"); return nullptr; }
+    return Py_BuildValue("dL", energy, static_cast<long long>(count));
+}
+
+PyObject* spf_bond_energy_gradient(PyObject*, PyObject* args) {
+    PyObject *coordinates, *bonds, *coefficients, *references;
+    if (!PyArg_ParseTuple(args, "OOOO", &coordinates, &bonds, &coefficients, &references)) return nullptr;
+    SPFBondInputs input{nullptr, nullptr, nullptr, nullptr, 0, 0, 0};
+    if (!parse_spf_bond_inputs(coordinates, bonds, coefficients, references, input)) return nullptr;
+    npy_intp dimensions[2] = {input.atoms, 3};
+    PyArrayObject* gradient = reinterpret_cast<PyArrayObject*>(PyArray_ZEROS(2, dimensions, NPY_DOUBLE, 0));
+    if (gradient == nullptr) { release_spf_bond_inputs(input); return nullptr; }
+    double energy = 0.0; npy_intp count;
+    Py_BEGIN_ALLOW_THREADS
+    count = accumulate_spf_bonds(input, energy, static_cast<double*>(PyArray_DATA(gradient)), nullptr, nullptr);
+    Py_END_ALLOW_THREADS
+    release_spf_bond_inputs(input);
+    if (count < 0) { Py_DECREF(gradient); PyErr_SetString(PyExc_ValueError, "coincident atoms in SPF bond"); return nullptr; }
+    return Py_BuildValue("dNL", energy, gradient, static_cast<long long>(count));
+}
+
+PyObject* spf_bond_hessian_vector(PyObject*, PyObject* args) {
+    PyObject *coordinates, *bonds, *coefficients, *references, *direction_object;
+    if (!PyArg_ParseTuple(args, "OOOOO", &coordinates, &bonds, &coefficients, &references, &direction_object)) return nullptr;
+    SPFBondInputs input{nullptr, nullptr, nullptr, nullptr, 0, 0, 0};
+    if (!parse_spf_bond_inputs(coordinates, bonds, coefficients, references, input)) return nullptr;
+    PyArrayObject* direction = reinterpret_cast<PyArrayObject*>(PyArray_FROM_OTF(direction_object, NPY_DOUBLE, NPY_ARRAY_IN_ARRAY));
+    if (direction == nullptr || PyArray_NDIM(direction) != 2 || PyArray_DIM(direction, 0) != input.atoms || PyArray_DIM(direction, 1) != 3) {
+        Py_XDECREF(direction); release_spf_bond_inputs(input);
+        PyErr_SetString(PyExc_ValueError, "native SPF direction must have shape (N,3)"); return nullptr;
+    }
+    npy_intp dimensions[2] = {input.atoms, 3};
+    PyArrayObject* product = reinterpret_cast<PyArrayObject*>(PyArray_ZEROS(2, dimensions, NPY_DOUBLE, 0));
+    if (product == nullptr) { Py_DECREF(direction); release_spf_bond_inputs(input); return nullptr; }
+    double unused = 0.0; npy_intp count;
+    Py_BEGIN_ALLOW_THREADS
+    count = accumulate_spf_bonds(input, unused, nullptr, static_cast<const double*>(PyArray_DATA(direction)), static_cast<double*>(PyArray_DATA(product)));
+    Py_END_ALLOW_THREADS
+    Py_DECREF(direction); release_spf_bond_inputs(input);
+    if (count < 0) { Py_DECREF(product); PyErr_SetString(PyExc_ValueError, "coincident atoms in SPF bond"); return nullptr; }
     return Py_BuildValue("NL", product, static_cast<long long>(count));
 }
 
@@ -2934,10 +3492,26 @@ JetVector jet_divide(const JetVector& value, const DirectionalJet& scale) {
 }
 
 DirectionalJet bond_order_factor(
-    const DirectionalJet& distance, double reference, double radius_sum) {
+    const DirectionalJet& distance, double reference, double radius_sum,
+    double taper_start, double taper_cutoff) {
     constexpr double strong_decay = 0.20;
     constexpr double weak_decay = 0.40;
     constexpr double sharpness = 20.0;
+    // A zero radius sum is the serialized native tag for the distinct
+    // CompactPlateauRadialFactor.  It must not acquire the bond-order decay
+    // used by BondOrderRadialFactor before its taper starts.
+    if (radius_sum == 0.0) {
+        if (distance.value <= taper_start) return jet_constant(1.0);
+        if (distance.value >= taper_cutoff) return jet_constant(0.0);
+        const DirectionalJet x =
+            (distance - taper_start) / (taper_cutoff - taper_start);
+        const DirectionalJet x2 = x * x;
+        const DirectionalJet x4 = x2 * x2;
+        const DirectionalJet x5 = x4 * x;
+        return 1.0 - 126.0 * x5 + 420.0 * x5 * x
+            - 540.0 * x5 * x2 + 315.0 * x5 * x2 * x
+            - 70.0 * x5 * x4;
+    }
     const auto raw = [&](const DirectionalJet& r) {
         const DirectionalJet x = (r - radius_sum) / radius_sum;
         const DirectionalJet weight =
@@ -2958,7 +3532,23 @@ DirectionalJet bond_order_factor(
     const double normalization =
         reference_weak +
         reference_weight * (reference_strong - reference_weak);
-    return raw(distance) / normalization;
+    DirectionalJet support = raw(distance) / normalization;
+    if (taper_start > reference && taper_cutoff > taper_start) {
+        if (distance.value >= taper_cutoff) return jet_constant(0.0);
+        if (distance.value > taper_start) {
+            const DirectionalJet x =
+                (distance - taper_start) / (taper_cutoff - taper_start);
+            const DirectionalJet x2 = x * x;
+            const DirectionalJet x4 = x2 * x2;
+            const DirectionalJet x5 = x4 * x;
+            const DirectionalJet taper =
+                1.0 - 126.0 * x5 + 420.0 * x5 * x
+                - 540.0 * x5 * x2 + 315.0 * x5 * x2 * x
+                - 70.0 * x5 * x4;
+            support = support * taper;
+        }
+    }
+    return support;
 }
 
 DirectionalJet gfnff_distance_damping(
@@ -3901,11 +4491,11 @@ bool parse_local_valence_inputs(
         PyArray_NDIM(out.angle_atoms) != 2 ||
         PyArray_DIM(out.angle_atoms, 1) != 3 ||
         PyArray_NDIM(out.angle_parameters) != 2 ||
-        PyArray_DIM(out.angle_parameters, 1) != 6 ||
+        PyArray_DIM(out.angle_parameters, 1) != 10 ||
         PyArray_NDIM(out.torsion_atoms) != 2 ||
         PyArray_DIM(out.torsion_atoms, 1) != 4 ||
         PyArray_NDIM(out.torsion_parameters) != 2 ||
-        PyArray_DIM(out.torsion_parameters, 1) != 6 ||
+        PyArray_DIM(out.torsion_parameters, 1) != 12 ||
         PyArray_NDIM(out.term_offsets) != 1 ||
         PyArray_NDIM(out.terms) != 2 || PyArray_DIM(out.terms, 1) != 3) {
         PyErr_SetString(
@@ -3965,7 +4555,7 @@ bool parse_local_valence_inputs(
     }
     for (npy_intp item = 0; item < out.angle_count; ++item) {
         const npy_intp* atoms = angle_indices + 3 * item;
-        const double* parameters = angle_values + 6 * item;
+        const double* parameters = angle_values + 10 * item;
         if (atoms[0] < 0 || atoms[1] < 0 || atoms[2] < 0 ||
             atoms[0] >= out.atoms || atoms[1] >= out.atoms ||
             atoms[2] >= out.atoms || atoms[0] == atoms[1] ||
@@ -3976,9 +4566,20 @@ bool parse_local_valence_inputs(
             release_local_valence_inputs(out);
             return false;
         }
-        for (int parameter = 2; parameter < 6; ++parameter) {
-            if (!std::isfinite(parameters[parameter]) ||
-                parameters[parameter] <= 0.0) {
+        for (int factor = 0; factor < 2; ++factor) {
+            const int base = 2 + 4 * factor;
+            const bool taper_absent = parameters[base + 2] == 0.0 &&
+                parameters[base + 3] == 0.0;
+            const bool compact_plateau = parameters[base + 1] == 0.0 &&
+                !taper_absent;
+            if (!std::isfinite(parameters[base]) || parameters[base] <= 0.0 ||
+                !std::isfinite(parameters[base + 1]) ||
+                (!compact_plateau && parameters[base + 1] <= 0.0) ||
+                (!taper_absent &&
+                 (!std::isfinite(parameters[base + 2]) ||
+                  !std::isfinite(parameters[base + 3]) ||
+                  !(parameters[base] < parameters[base + 2] &&
+                    parameters[base + 2] < parameters[base + 3])))) {
                 PyErr_SetString(
                     PyExc_ValueError,
                     "native angle radial parameters must be finite and positive");
@@ -3989,7 +4590,7 @@ bool parse_local_valence_inputs(
     }
     for (npy_intp item = 0; item < out.torsion_count; ++item) {
         const npy_intp* atoms = torsion_indices + 4 * item;
-        const double* parameters = torsion_values + 6 * item;
+        const double* parameters = torsion_values + 12 * item;
         bool invalid = false;
         for (int atom = 0; atom < 4; ++atom) {
             invalid = invalid || atoms[atom] < 0 || atoms[atom] >= out.atoms;
@@ -3997,9 +4598,20 @@ bool parse_local_valence_inputs(
                 invalid = invalid || atoms[atom] == atoms[other];
             }
         }
-        for (int parameter = 0; parameter < 6; ++parameter) {
-            invalid = invalid || !std::isfinite(parameters[parameter]) ||
-                parameters[parameter] <= 0.0;
+        for (int factor = 0; factor < 3; ++factor) {
+            const int base = 4 * factor;
+            const bool taper_absent = parameters[base + 2] == 0.0 &&
+                parameters[base + 3] == 0.0;
+            const bool compact_plateau = parameters[base + 1] == 0.0 &&
+                !taper_absent;
+            invalid = invalid || !std::isfinite(parameters[base]) ||
+                parameters[base] <= 0.0 || !std::isfinite(parameters[base + 1]) ||
+                (!compact_plateau && parameters[base + 1] <= 0.0) ||
+                (!taper_absent &&
+                 (!std::isfinite(parameters[base + 2]) ||
+                  !std::isfinite(parameters[base + 3]) ||
+                  !(parameters[base] < parameters[base + 2] &&
+                    parameters[base + 2] < parameters[base + 3])));
         }
         if (invalid) {
             PyErr_SetString(PyExc_ValueError, "native torsion atom is out of range");
@@ -4032,9 +4644,10 @@ bool parse_local_valence_inputs(
     return true;
 }
 
-bool accumulate_local_valence(
+bool accumulate_local_valence_range(
     const LocalValenceInputs& input, double& energy, double* gradient,
-    double* product) {
+    double* product, npy_intp angle_begin, npy_intp angle_end,
+    npy_intp torsion_begin, npy_intp torsion_end) {
     const auto* xyz =
         static_cast<const double*>(PyArray_DATA(input.coordinates));
     const auto* direction =
@@ -4086,9 +4699,9 @@ bool accumulate_local_valence(
             }
         }
     };
-    for (npy_intp item = 0; item < input.angle_count; ++item) {
+    for (npy_intp item = angle_begin; item < angle_end; ++item) {
         const npy_intp* atoms = angle_atoms + 3 * item;
-        const double* parameters = angle_parameters + 6 * item;
+        const double* parameters = angle_parameters + 10 * item;
         const auto position = make_positions(atoms, 3);
         const JetVector left = jet_subtract(position[0], position[1]);
         const JetVector right = jet_subtract(position[2], position[1]);
@@ -4099,33 +4712,30 @@ bool accumulate_local_valence(
             return false;
         }
         const DirectionalJet cosine = jet_dot(left, right) / (r1 * r2);
-        if (std::abs(cosine.value) >= 1.0 - 1.0e-12) {
-            return false;
-        }
-        const DirectionalJet theta = jet_acos(cosine);
         const double force = parameters[0];
         const double theta0 = parameters[1];
         const DirectionalJet radial =
-            bond_order_factor(r1, parameters[2], parameters[3]) *
-            bond_order_factor(r2, parameters[4], parameters[5]);
+            bond_order_factor(r1, parameters[2], parameters[3], parameters[4], parameters[5]) *
+            bond_order_factor(r2, parameters[6], parameters[7], parameters[8], parameters[9]);
         DirectionalJet shape;
         double amplitude;
-        if (std::abs(std::sin(theta0)) <= 1.0e-5) {
-            const DirectionalJet sine = jet_sin(theta);
-            shape = sine * sine;
+        if (std::abs(std::sin(theta0)) <= 1.5e-1) {
+            // 1-cos(theta)^2 is analytic at a linear geometry, whereas
+            // differentiating acos(cos(theta)) is singular there.
+            shape = 1.0 - cosine * cosine;
             amplitude = 0.5 * force;
         } else {
             const DirectionalJet difference =
-                jet_cos(theta) - std::cos(theta0);
+                cosine - std::cos(theta0);
             shape = difference * difference;
             const double sine0 = std::sin(theta0);
             amplitude = force / (2.0 * sine0 * sine0);
         }
         scatter(amplitude * radial * shape, atoms, 3);
     }
-    for (npy_intp item = 0; item < input.torsion_count; ++item) {
+    for (npy_intp item = torsion_begin; item < torsion_end; ++item) {
         const npy_intp* atoms = torsion_atoms + 4 * item;
-        const double* parameters = torsion_parameters + 6 * item;
+        const double* parameters = torsion_parameters + 12 * item;
         const auto position = make_positions(atoms, 4);
         const JetVector b1 = jet_subtract(position[0], position[1]);
         const JetVector b2 = jet_subtract(position[2], position[1]);
@@ -4154,12 +4764,20 @@ bool accumulate_local_valence(
                 amplitude * (1.0 + jet_cos(periodicity * phi - phase));
         }
         const DirectionalJet radial =
-            bond_order_factor(r1, parameters[0], parameters[1]) *
-            bond_order_factor(r2, parameters[2], parameters[3]) *
-            bond_order_factor(r3, parameters[4], parameters[5]);
+            bond_order_factor(r1, parameters[0], parameters[1], parameters[2], parameters[3]) *
+            bond_order_factor(r2, parameters[4], parameters[5], parameters[6], parameters[7]) *
+            bond_order_factor(r3, parameters[8], parameters[9], parameters[10], parameters[11]);
         scatter(radial * fourier, atoms, 4);
     }
     return true;
+}
+
+bool accumulate_local_valence(
+    const LocalValenceInputs& input, double& energy, double* gradient,
+    double* product) {
+    return accumulate_local_valence_range(
+        input, energy, gradient, product, 0, input.angle_count, 0,
+        input.torsion_count);
 }
 
 PyObject* local_valence_energy(PyObject*, PyObject* args) {
@@ -4264,6 +4882,88 @@ PyObject* local_valence_hessian_vector(PyObject*, PyObject* args) {
         return nullptr;
     }
     return Py_BuildValue("NL", product, static_cast<long long>(count));
+}
+
+PyObject* local_valence_hessian(PyObject*, PyObject* args) {
+    PyObject *coordinates, *angle_atoms, *angle_parameters, *torsion_atoms;
+    PyObject *torsion_parameters, *term_offsets, *terms;
+    if (!PyArg_ParseTuple(
+            args, "OOOOOOO", &coordinates, &angle_atoms, &angle_parameters,
+            &torsion_atoms, &torsion_parameters, &term_offsets, &terms)) {
+        return nullptr;
+    }
+    PyArrayObject* coordinate_array = reinterpret_cast<PyArrayObject*>(
+        PyArray_FROM_OTF(coordinates, NPY_DOUBLE, NPY_ARRAY_IN_ARRAY));
+    if (coordinate_array == nullptr || PyArray_NDIM(coordinate_array) != 2 ||
+        PyArray_DIM(coordinate_array, 1) != 3) {
+        Py_XDECREF(coordinate_array);
+        PyErr_SetString(PyExc_ValueError, "native local-valence coordinates must have shape (N,3)");
+        return nullptr;
+    }
+    npy_intp direction_dimensions[2] = {
+        PyArray_DIM(coordinate_array, 0), 3};
+    PyArrayObject* direction = reinterpret_cast<PyArrayObject*>(
+        PyArray_ZEROS(2, direction_dimensions, NPY_DOUBLE, 0));
+    Py_DECREF(coordinate_array);
+    if (direction == nullptr) return nullptr;
+    LocalValenceInputs input;
+    if (!parse_local_valence_inputs(
+            coordinates, angle_atoms, angle_parameters, torsion_atoms,
+            torsion_parameters, term_offsets, terms,
+            reinterpret_cast<PyObject*>(direction), input)) {
+        Py_DECREF(direction);
+        return nullptr;
+    }
+    const npy_intp ncart = 3 * input.atoms;
+    npy_intp hessian_dimensions[2] = {ncart, ncart};
+    PyArrayObject* hessian = reinterpret_cast<PyArrayObject*>(
+        PyArray_ZEROS(2, hessian_dimensions, NPY_DOUBLE, 0));
+    std::vector<double> product(static_cast<std::size_t>(ncart), 0.0);
+    double* direction_data = static_cast<double*>(PyArray_DATA(direction));
+    double* output = hessian == nullptr
+        ? nullptr : static_cast<double*>(PyArray_DATA(hessian));
+    bool valid = hessian != nullptr;
+    const auto* angle_indices =
+        static_cast<const npy_intp*>(PyArray_DATA(input.angle_atoms));
+    const auto* torsion_indices =
+        static_cast<const npy_intp*>(PyArray_DATA(input.torsion_atoms));
+    Py_BEGIN_ALLOW_THREADS
+    for (npy_intp family = 0; family < 2 && valid; ++family) {
+        const npy_intp count = family == 0 ? input.angle_count : input.torsion_count;
+        const int width = family == 0 ? 3 : 4;
+        const npy_intp* indices = family == 0 ? angle_indices : torsion_indices;
+        for (npy_intp item = 0; item < count && valid; ++item) {
+            for (int local_atom = 0; local_atom < width && valid; ++local_atom) {
+                const npy_intp atom = indices[width * item + local_atom];
+                for (int axis = 0; axis < 3; ++axis) {
+                    const npy_intp column = 3 * atom + axis;
+                    direction_data[column] = 1.0;
+                    std::fill(product.begin(), product.end(), 0.0);
+                    double unused_energy = 0.0;
+                    valid = family == 0
+                        ? accumulate_local_valence_range(
+                              input, unused_energy, nullptr, product.data(),
+                              item, item + 1, 0, 0)
+                        : accumulate_local_valence_range(
+                              input, unused_energy, nullptr, product.data(),
+                              0, 0, item, item + 1);
+                    direction_data[column] = 0.0;
+                    for (npy_intp row = 0; row < ncart; ++row) {
+                        output[row * ncart + column] += product[row];
+                    }
+                }
+            }
+        }
+    }
+    Py_END_ALLOW_THREADS
+    release_local_valence_inputs(input);
+    Py_DECREF(direction);
+    if (!valid) {
+        Py_XDECREF(hessian);
+        PyErr_SetString(PyExc_FloatingPointError, "singular native local valence geometry");
+        return nullptr;
+    }
+    return reinterpret_cast<PyObject*>(hessian);
 }
 
 PyObject* planar_image_potential_gradient(PyObject*, PyObject* args) {
@@ -4558,6 +5258,8 @@ PyMethodDef methods[] = {
      "Direct Gaussian electrostatic energy and analytic gradient."},
     {"direct_gaussian_hessian_vector", direct_gaussian_hessian_vector, METH_VARARGS,
      "Direct Gaussian electrostatic analytic Hessian-vector product."},
+    {"direct_gaussian_hessian", direct_gaussian_hessian, METH_VARARGS,
+     "Direct Gaussian electrostatic analytic dense Hessian."},
     {"direct_gaussian_potential", direct_gaussian_potential, METH_VARARGS,
      "Direct Gaussian electrostatic matrix-vector product including self terms."},
     {"direct_gaussian_directional_potential", direct_gaussian_directional_potential,
@@ -4574,18 +5276,14 @@ PyMethodDef methods[] = {
      "Gaussian penetration correction potential on a pair list."},
     {"sonic_local_pairs", sonic_local_pairs, METH_VARARGS,
      "Shared Exp-PE and Gaussian-penetration E/G/Hv pair loop."},
-    {"exppe_energy", damped_exppe_energy, METH_VARARGS,
-     "Undamped Exp-PE energy on a cutoff pair list."},
-    {"exppe_energy_gradient", damped_exppe_energy_gradient, METH_VARARGS,
-     "Undamped Exp-PE energy and analytic gradient."},
-    {"exppe_hessian_vector", damped_exppe_hessian_vector, METH_VARARGS,
-     "Undamped Exp-PE analytic Hessian-vector product."},
     {"damped_exppe_energy", damped_exppe_energy, METH_VARARGS,
-     "Undamped Exp-PE energy on a cutoff pair list."},
+     "Rationally damped Exp-PE energy on a cutoff pair list."},
     {"damped_exppe_energy_gradient", damped_exppe_energy_gradient, METH_VARARGS,
-     "Undamped Exp-PE energy and analytic gradient."},
+     "Rationally damped Exp-PE energy and analytic gradient."},
     {"damped_exppe_hessian_vector", damped_exppe_hessian_vector, METH_VARARGS,
-     "Undamped Exp-PE analytic Hessian-vector product."},
+     "Rationally damped Exp-PE analytic Hessian-vector product."},
+    {"damped_exppe_hessian", damped_exppe_hessian, METH_VARARGS,
+     "Rationally damped Exp-PE analytic dense Hessian."},
     {"switched_lj_energy_gradient", switched_lj_energy_gradient, METH_VARARGS,
      "C2-switched Lennard-Jones energy and analytic gradient."},
     {"morse_bond_energy", morse_bond_energy, METH_VARARGS,
@@ -4594,6 +5292,18 @@ PyMethodDef methods[] = {
      "Morse bond energy and analytic Cartesian gradient."},
     {"morse_bond_hessian_vector", morse_bond_hessian_vector, METH_VARARGS,
      "Morse bond analytic Cartesian Hessian-vector product."},
+    {"inverse_power_bond_energy", inverse_power_bond_energy, METH_VARARGS,
+     "Inverse-power bond energy."},
+    {"inverse_power_bond_energy_gradient", inverse_power_bond_energy_gradient, METH_VARARGS,
+     "Inverse-power bond energy and analytic Cartesian gradient."},
+    {"inverse_power_bond_hessian_vector", inverse_power_bond_hessian_vector, METH_VARARGS,
+     "Inverse-power bond analytic Cartesian Hessian-vector product."},
+    {"spf_bond_energy", spf_bond_energy, METH_VARARGS,
+     "SPF inverse-distance polynomial bond energy."},
+    {"spf_bond_energy_gradient", spf_bond_energy_gradient, METH_VARARGS,
+     "SPF bond energy and analytic Cartesian gradient."},
+    {"spf_bond_hessian_vector", spf_bond_hessian_vector, METH_VARARGS,
+     "SPF bond analytic Cartesian Hessian-vector product."},
     {"gaussian_bond_energy", gaussian_bond_energy, METH_VARARGS,
      "GFN-FF Gaussian bond energy."},
     {"gaussian_bond_energy_gradient", gaussian_bond_energy_gradient, METH_VARARGS,
@@ -4626,6 +5336,8 @@ PyMethodDef methods[] = {
      "Bond-order-damped angle and torsion energy and analytic gradient."},
     {"local_valence_hessian_vector", local_valence_hessian_vector, METH_VARARGS,
      "Bond-order-damped angle and torsion analytic Hessian-vector product."},
+    {"local_valence_hessian", local_valence_hessian, METH_VARARGS,
+     "Bond-order-damped angle and torsion analytic sparse dense Hessian."},
     {"planar_image_potential_gradient", planar_image_potential_gradient, METH_VARARGS,
      "Direct planar image potential and target gradient."},
     {"planar_image_hessian_vector", planar_image_hessian_vector, METH_VARARGS,

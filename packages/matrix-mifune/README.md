@@ -23,6 +23,20 @@ gradient values. It provides:
 - quantitative NVE drift, canonical-distribution, equipartition and restart
 validation.
 
+For deterministic NVE propagation, `RigidBodyCollisionGuard` can also bound the
+absolute local total-energy error through
+`maximum_energy_error_rate_hartree_per_atomic_time`. It reuses the existing
+recursive subdivision for both energy gains and losses; the allowed error
+scales with the elapsed substep, with a floating-point allowance. This control
+is disabled by default and rejects use with a stochastic bath. Global energy
+checks and a comparison at tighter accuracy remain necessary for a dynamical
+transmission estimate.
+
+`energy_roundoff_allowance_hartree` optionally supplies the measured absolute
+evaluation noise floor. Subdivision cannot resolve errors below that floor.
+Its default is zero; the machine-precision allowance remains active. A supplied
+floor requires a separate global-drift check and a tighter-floor comparison.
+
 ## Collective variables and enhanced sampling
 
 Collective variables are defined once in `matrix-chem` and retain the same

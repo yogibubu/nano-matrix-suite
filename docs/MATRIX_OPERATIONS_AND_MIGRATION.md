@@ -181,7 +181,7 @@ equivalent deployment.
 Machine identity and SSH transport are separate. MATRIX commands use the
 configured logical names `ORACLE` and `MAC-STUDIO`; `environment.json` is the
 only source of truth that maps them to the canonical SSH aliases
-`oracle.example.invalid` and `mac-studio.example.invalid`. Use `--machine`, not a hostname or a
+`oracle-enzo` and `mac-studio-homenet`. Use `--machine`, not a hostname or a
 `user@host` spelling, in operational commands.
 
 At startup, MATRIX observes local OS, architecture, Python ABI, exact Git

@@ -319,7 +319,7 @@ def test_adaptive_three_quantum_targets_are_optional() -> None:
     assert (3, 0) in three.states
 
 
-def test_gdv_spectator_occupation_does_not_create_a_spurious_fermi_exclusion() -> None:
+def test_gdv_legacy_spectator_occupation_does_not_create_a_spurious_fermi_exclusion() -> None:
     from itertools import permutations
 
     frequencies = np.array([77.87096, 545.16616, 582.61494])
@@ -330,7 +330,7 @@ def test_gdv_spectator_occupation_does_not_create_a_spurious_fermi_exclusion() -
     field = _modal_field(frequencies, cubic, np.zeros((3,) * 4))
     reference = solve_sonic_gvpt2(field, max_quanta=2, resonance_policy="none")
     selected = solve_sonic_gvpt2(
-        field, max_quanta=2, resonance_policy="gdv",
+        field, max_quanta=2, resonance_policy="gdv_legacy",
         fermi_basis_policy="tars_auto",
     )
     combination = (1, 1, 0)
@@ -346,7 +346,7 @@ def test_gdv_spectator_occupation_does_not_create_a_spurious_fermi_exclusion() -
     )
 
 
-def test_gdv_polyad_retains_weak_fundamental_dd_inside_selected_block() -> None:
+def test_gdv_legacy_polyad_retains_weak_fundamental_dd_inside_selected_block() -> None:
     from itertools import permutations
 
     frequencies = np.array([490.0, 1000.0, 1040.0])
@@ -356,10 +356,10 @@ def test_gdv_polyad_retains_weak_fundamental_dd_inside_selected_block() -> None:
         for indices in set(permutations((mode, 0, 0))):
             cubic[indices] = 25.0
     for indices in set(permutations((1, 2, 0, 0))):
-        quartic[indices] = 2.4
+        quartic[indices] = 18.0
     result = solve_sonic_gvpt2(
         _modal_field(frequencies, cubic, quartic), max_quanta=2,
-        resonance_policy="gdv", fermi_basis_policy="complete",
+        resonance_policy="gdv_legacy", fermi_basis_policy="complete",
     )
     first = result.states.index((0, 1, 0))
     second = result.states.index((0, 0, 1))
@@ -1916,3 +1916,61 @@ def test_quartic_expectation_even_index_contraction_matches_full_scan():
         assert _quartic_expectation(state, f4, g2, 0.3, 0.0) == pytest.approx(
             reference, abs=1e-12,
         )
+
+
+def test_dd_deperturbs_only_the_resonant_denominator() -> None:
+    from itertools import permutations
+
+    from matrix_trinity.gvpt2_operator import GVPT2EffectiveOperator
+
+    frequencies = np.array([500.0, 980.0, 1060.0])
+    cubic = np.zeros((3,) * 3)
+    for mode, derivative in ((1, 60.0), (2, 18.0)):
+        for axes in set(permutations((0, 0, mode))):
+            cubic[axes] = derivative
+    field = _modal_field(frequencies, cubic, np.zeros((3,) * 4))
+    a, b, overtone = (0, 1, 0), (0, 0, 1), (2, 0, 0)
+    for policy in ("auto", "gdv"):
+        one_leg = GVPT2EffectiveOperator(
+            field, resonance_policy=policy, martin_threshold_cm=0.1)
+        both_legs = GVPT2EffectiveOperator(
+            field, resonance_policy=policy, martin_threshold_cm=0.001)
+        va, vb = one_leg.cubic(a)[overtone], one_leg.cubic(b)[overtone]
+        product = (va.conjugate() * vb).real
+        assert one_leg.resonant_fermi(a, overtone, va)
+        assert not one_leg.resonant_fermi(b, overtone, vb)
+        assert both_legs.resonant_fermi(a, overtone, va)
+        assert both_legs.resonant_fermi(b, overtone, vb)
+
+        def one_intermediate(state, *, retain=True):
+            return {overtone: {a: va, b: vb}[state]}
+
+        one_leg.cubic = both_legs.cubic = one_intermediate
+        assert one_leg.dd_coupling(a, b, "1-1") == pytest.approx(
+            0.5 * product / 60.0)
+        assert both_legs.dd_coupling(a, b, "1-1") == pytest.approx(0.0)
+
+
+def test_automatic_dd_screens_the_normalized_overtone_combination_element() -> None:
+    from itertools import permutations
+
+    frequencies = np.array([930.0, 1000.0, 1040.0])
+    overtone, combination = (0, 2, 0), (1, 0, 1)
+    for coupling in (-2.80269, -2.87871):
+        quartic = np.zeros((3,) * 4)
+        for indices in set(permutations((1, 1, 0, 2))):
+            quartic[indices] = 4 * np.sqrt(2.0) * coupling
+        field = _modal_field(frequencies, np.zeros((3,) * 3), quartic)
+        for policy in ("auto", "gdv"):
+            for threshold, selected in ((3.0, False), (2.7, True)):
+                result = solve_sonic_gvpt2(
+                    field, max_quanta=2, resonance_policy=policy,
+                    dd_coupling_threshold_cm=threshold,
+                )
+                i, j = sorted(result.states.index(state) for state in (overtone, combination))
+                pair = next(record for record in result.resonances
+                            if (record["i"], record["j"]) == (i, j))
+                assert pair["coupling_cm"] == pytest.approx(coupling)
+                assert pair["screening_coupling_cm"] == pytest.approx(abs(coupling))
+                assert (pair["decision"] == "accepted") == selected
+                assert any({i, j} <= set(block["indices"]) for block in result.blocks) == selected

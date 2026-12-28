@@ -73,7 +73,7 @@ def test_installed_keymaker_protocol_library_is_complete_and_stable() -> None:
 
     library = load_keymaker_protocol_library()
     identifiers = {item.protocol_id for item in library.manifests}
-    assert len(library.manifests) == len(identifiers) == 120
+    assert len(library.manifests) == len(identifiers) == 157
     assert {"lcb26-mp2-harmonic.v1", "lcb26-mp2-harmonic.v2"} <= identifiers
     assert len(library.sha256) == 64
     assert library.sha256 == EXPECTED_KEYMAKER_PROTOCOL_LIBRARY_SHA256
@@ -237,3 +237,41 @@ def test_every_registered_owner_action_exists() -> None:
     for manifest in load_keymaker_protocol_library().manifests:
         module = importlib.import_module(manifest.owner_api)
         assert callable(getattr(module, manifest.action))
+
+
+@pytest.mark.parametrize(
+    ("flag", "owner_api", "arguments"),
+    [
+        ("--sparks-response", "matrix_sparks.response_cli", ["response.npz", "screened.npz"]),
+        (
+            "--sparks-photoelectron",
+            "matrix_sparks.photoelectron_cli",
+            ["--continuum", "continuum.npz", "--nuclear", "nuclear.npz",
+             "--photon-energies-ev", "21.2", "--output", "lines.npz"],
+        ),
+    ],
+)
+def test_sparks_protocol_delegates_to_registered_owner(monkeypatch, flag, owner_api, arguments):
+    from matrix_gui.keymaker_cli import run
+
+    calls = []
+    monkeypatch.setattr(importlib.import_module(owner_api), "main", calls.append)
+    assert run([flag, *arguments]) == 0
+    assert calls == [arguments]
+
+
+def test_thermal_rovibrational_delegates_saved_request(monkeypatch, tmp_path, capsys):
+    from matrix_gui.keymaker_cli import run
+    from matrix_rovib import thermal_rovibrational_workflow
+
+    calls = []
+
+    def owner(request):
+        calls.append(request)
+        return {"schema": "matrix.lock.thermal_rovibrational_result.v1"}
+
+    monkeypatch.setattr(thermal_rovibrational_workflow, "run_thermal_rovibrational_workflow", owner)
+    request = tmp_path / "thermal.json"
+    assert run(["--thermal-rovibrational", str(request)]) == 0
+    assert calls == [request]
+    assert "matrix.lock.thermal_rovibrational_result.v1" in capsys.readouterr().out

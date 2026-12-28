@@ -153,8 +153,11 @@ def contracted_dvr_mode(
     primitive_momentum: np.ndarray | None = None,
     primitive_operators: Mapping[str, np.ndarray] | None = None,
     maximum_coordinate_power: int = 6,
+    store_primitive_vectors: bool = False,
 ) -> ContractedModeBasis:
     """Diagonalize a primitive DVR and retain only low one-mode eigenstates."""
+    if not isinstance(store_primitive_vectors, bool):
+        raise ValueError("store_primitive_vectors must be boolean")
     points = np.asarray(grid, dtype=float).reshape(-1)
     kinetic = np.asarray(kinetic_cm, dtype=float)
     potential = np.asarray(potential_cm, dtype=float).reshape(-1)
@@ -205,5 +208,9 @@ def contracted_dvr_mode(
         virtual_size=virtual_size,
         primitive_dimension=size,
         operators=operators,
-        metadata={"grid_min": float(points.min()), "grid_max": float(points.max())},
+        metadata={"grid_min": float(points.min()), "grid_max": float(points.max()),
+                  **({"primitive_nodes": points.tolist(),
+                      "primitive_vectors": transform.tolist(),
+                      "normalization": "orthonormal primitive DVR coefficients"}
+                     if store_primitive_vectors else {})},
     )

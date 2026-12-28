@@ -71,6 +71,11 @@ class SymmetryAdaptedCartesianBasis:
     covariance_residual: float
 
     @property
+    def metric(self) -> str:
+        """Global SYCART uses physical Cartesian lengths, without mass weights."""
+        return "EUCLIDEAN"
+
+    @property
     def target_rank(self) -> int:
         return int(self.cartesian_from_q.shape[1])
 

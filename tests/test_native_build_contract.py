@@ -43,11 +43,13 @@ def test_native_build_prerequisites_fail_when_python_header_is_missing(
     tmp_path: Path,
     monkeypatch,
 ) -> None:
+    import numpy
+
     numpy_include = tmp_path / "numpy-include"
     (numpy_include / "numpy").mkdir(parents=True)
     (numpy_include / "numpy" / "arrayobject.h").write_text("", encoding="utf-8")
     monkeypatch.setattr(native_build_contract.sysconfig, "get_path", lambda _key: str(tmp_path))
-    monkeypatch.setattr(native_build_contract.numpy, "get_include", lambda: str(numpy_include))
+    monkeypatch.setattr(numpy, "get_include", lambda: str(numpy_include))
     monkeypatch.setattr(native_build_contract.sysconfig, "get_config_var", lambda _key: "c++")
     monkeypatch.setattr(native_build_contract.shutil, "which", lambda _name: "/usr/bin/c++")
 

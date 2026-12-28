@@ -33,6 +33,24 @@ def _process_surface_map(function, items, *, workers):
         delayed(function)(index) for index in items)
 
 
+def _append_refined_surfaces(radial, refined, metadata, proposals, baseline_count):
+    """Retain the radius family and its indices when adding pivot proposals."""
+    radial, refined = tuple(radial), tuple(refined)
+    if radial[:baseline_count] != refined[:baseline_count]:
+        raise ValueError('radius and pivot families require the same baseline surfaces')
+    metadata = (None,)*len(refined) if metadata is None else tuple(metadata)
+    if len(metadata) != len(refined) or len(proposals) != len(refined)-baseline_count:
+        raise ValueError('refined surface metadata and proposals must remain aligned')
+    surfaces, owners, accepted = list(radial), [None]*len(radial), []
+    for surface, owner, proposal in zip(refined[baseline_count:],
+            metadata[baseline_count:], proposals, strict=True):
+        if surface not in surfaces:
+            surfaces.append(surface)
+            owners.append(owner)
+            accepted.append(proposal)
+    return tuple(surfaces), tuple(owners), tuple(accepted)
+
+
 def run_qualified_capture(request_path):
     from matrix_architect.capture_protocol import load_qualified_capture_field
     from matrix_architect.capture_generation import (
@@ -53,9 +71,9 @@ def run_qualified_capture(request_path):
     if type(refine_resolved) is not bool:
         raise ValueError('resolved pivot refinement must be a boolean')
     independent_radii = request.get('independent_contact_radii_angstrom')
-    if independent_radii is not None and (request['mode'] != 'resolved' or refine_resolved
+    if independent_radii is not None and (request['mode'] != 'resolved'
             or 'reaction_contacts' not in request):
-        raise ValueError('independent contact radii require resolved mode with fixed perceived pivots')
+        raise ValueError('independent contact radii require resolved reaction contacts')
     shape_amplitudes = request.get('angular_shape_amplitudes', ())
     interface_options = request.get('domain_interfaces')
     if interface_options is not None and (not isinstance(interface_options, dict)
@@ -253,9 +271,10 @@ def run_qualified_capture(request_path):
             from .vrc_pivots import refined_capture_family
             if refine_resolved:
                 surfaces, metadata, proposals = refined_capture_family(binding, engine, temperatures,
-                    seed=settings.get('seed', 0), support=trial_support)
+                    seed=settings.get('seed', 0), support=trial_support, refinement_controls=refinement)
             else:
                 surfaces, metadata, proposals = binding.surfaces, None, ()
+            surface_labels = [*radii, *(f'refined-{i+1}' for i in range(len(proposals)))]
             independent_audit = None
             if independent_radii is not None:
                 from .vrc_contact_radii import independent_radius_candidates
@@ -267,13 +286,19 @@ def run_qualified_capture(request_path):
                     coordinate_id=binding.coordinate_id, required_radii=required)
                 enclosed = (json.loads(path('enclosed_configurations').read_text())
                             if 'enclosed_configurations' in request else None)
-                surfaces, independent_audit = independent_radius_candidates(binding, trial_grid,
+                radial_surfaces, independent_audit = independent_radius_candidates(binding, trial_grid,
                     support=trial_support, enclosed_coordinates=enclosed)
+                surfaces, metadata, proposals = _append_refined_surfaces(radial_surfaces,
+                    surfaces, metadata, proposals, len(binding.surfaces))
+                surface_labels = [*radii, *('radii-'+','.join(f'{f.radius_angstrom:g}' for f in surface)
+                    for surface in radial_surfaces[len(binding.surfaces):]),
+                    *(f'refined-{i+1}' for i in range(len(proposals)))]
                 report['independent_contact_radii'] = independent_audit
                 if inner_certificate is not None:
                     report['inner_radius_saturation'] = inner_certificate
                 (output/'independent_radius_support.json').write_text(json.dumps(independent_audit,indent=2))
             report['pivot_proposals']=proposals
+            report['resolved_surface_labels']=surface_labels
             shape_proposals = ()
             if shape_amplitudes:
                 from .vrc_shapes import angular_shape_candidates, angular_shape_directions
@@ -328,10 +353,7 @@ def run_qualified_capture(request_path):
         if mode=='resolved':
             selected=np.asarray(result.provenance['selected_surface_indices'])
             contributions={}
-            labels = [*radii, *(f'refined-{i+1}' for i in range(len(proposals)))]
-            if independent_audit is not None:
-                labels.extend('radii-'+','.join(f'{f.radius_angstrom:g}' for f in surface)
-                              for surface in surfaces[len(binding.surfaces):])
+            labels = list(surface_labels)
             labels.extend(f'shaped-{i+1}' for i in range(len(surfaces)-len(labels)))
             if result.provenance['include_separated_asymptote']:
                 labels.append('separated')

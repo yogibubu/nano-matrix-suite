@@ -11,6 +11,23 @@ def _sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+def _fragment_reference(job):
+    if job.get('single_hole_fragment_reference') and job.get('degenerate_fragment_reference'):
+        raise ValueError('supply one unambiguous fragment orbital reference')
+    return job.get('single_hole_fragment_reference', job.get('degenerate_fragment_reference'))
+
+
+def _load_checkpoint_molecule(path):
+    # PySCF's Mole class can retain the stdout active at its first import.
+    # Long-lived workers must bind each reloaded molecule to the current job
+    # stream, rather than a log file closed by an earlier geometry.
+    import sys
+    from pyscf import lib
+    mol = lib.chkfile.load_mol(str(path))
+    mol.stdout = sys.stdout
+    return mol
+
+
 def replay_reference(job, output_directory, *, compute_host, processors=2):
     """Refine orbital/force precision without acquiring a nuclear geometry.
 
@@ -20,7 +37,7 @@ def replay_reference(job, output_directory, *, compute_host, processors=2):
     """
     if socket.getfqdn().lower() != compute_host.lower():
         raise ValueError('reference replay requires the verified declared compute host')
-    if job.get('degenerate_fragment_reference'):
+    if _fragment_reference(job):
         from .single_hole_multistart import require_single_hole_search
         require_single_hole_search(job.get('single_hole_multistart'))
         if job.get('reuse_qualified_source'):
@@ -46,7 +63,7 @@ def replay_reference(job, output_directory, *, compute_host, processors=2):
         result = json.loads(result_file.read_text())
         proof = result['result'].get('reference_force_precision', {})
         verify_reference_force_precision(proof)
-        if job.get('degenerate_fragment_reference'):
+        if _fragment_reference(job):
             from .single_hole_reference import verify_single_hole_continuity
             verify_single_hole_continuity(result['result'].get('reference_state_continuity'))
         if job.get('single_hole_multistart'):
@@ -78,7 +95,7 @@ def replay_reference(job, output_directory, *, compute_host, processors=2):
         (out/'result.tmp').write_text(json.dumps(reused, indent=2)+'\n')
         (out/'result.tmp').replace(result_file)
         return reused
-    mol = lib.chkfile.load_mol(str(checkpoint))
+    mol = _load_checkpoint_molecule(str(checkpoint))
     mol.verbose, mol.max_memory = 3, 12000
     if (list(inputs['atoms']) != [mol.atom_symbol(i) for i in range(mol.natm)]
             or mol.spin != int(inputs['multiplicity'])-1
@@ -127,7 +144,7 @@ def replay_reference(job, output_directory, *, compute_host, processors=2):
     mc.e_tot = float(mc.energy_tot(mo_coeff=mo, ci=ci)[0])
     if orbital_source == checkpoint and abs(mc.e_tot-original['result']['energy_pdft_hartree']) > 1.e-8:
         raise ValueError('saved orbitals do not reproduce the original MC-PDFT energy')
-    state_definition = job.get('degenerate_fragment_reference')
+    state_definition = _fragment_reference(job)
     seed_file = out/'state_seed.json'
     if state_definition and ncas == 2 and not seed_file.exists():
         from .single_hole_reference import verify_single_hole_continuity
@@ -136,11 +153,11 @@ def replay_reference(job, output_directory, *, compute_host, processors=2):
         seed_file.write_text(json.dumps(prior_state['fixed_seed'], indent=2)+'\n')
     if state_definition and ncas == 1:
         from pyscf import gto, fci
-        from .single_hole_reference import linear_pi_pair, single_hole_seed
+        from .single_hole_reference import linear_pi_pair, transport_linear_orbital, single_hole_seed
         pair_checkpoint = Path(state_definition['checkpoint'])
         if _sha(pair_checkpoint) != state_definition['sha256']:
             raise ValueError('isolated electronic-state reference changed')
-        fragment = lib.chkfile.load_mol(str(pair_checkpoint))
+        fragment = _load_checkpoint_molecule(str(pair_checkpoint))
         fragment_mo = lib.chkfile.load(str(pair_checkpoint), 'mcscf/mo_coeff')
         fragment_core = int(lib.chkfile.load(str(pair_checkpoint), 'mcscf/ncore'))
         indices = np.asarray(state_definition['fragment_atoms_zero_based'])
@@ -150,10 +167,22 @@ def replay_reference(job, output_directory, *, compute_host, processors=2):
                 or fragment.natm != len(indices)
                 or not np.array_equal(fragment.atom_charges(), mol.atom_charges()[indices])
                 or nelecas != (1, 0)):
-            raise ValueError('declared Pi fragment and single-open-orbital reference required')
-        fragment, pair = linear_pi_pair(fragment, fragment_mo[:, fragment_core],
-                                        mol.atom_coords()[indices])
-        projection = mo.T@gto.intor_cross('int1e_ovlp', mol, fragment)@pair
+            raise ValueError('declared linear fragment and single-open-orbital reference required')
+        character = state_definition.get('orbital_character', 'pi')
+        if character == 'pi':
+            fragment, pair = linear_pi_pair(fragment, fragment_mo[:, fragment_core],
+                                            mol.atom_coords()[indices])
+            projection = mo.T@gto.intor_cross('int1e_ovlp', mol, fragment)@pair
+        elif character == 'sigma':
+            fragment, orbital = transport_linear_orbital(fragment, fragment_mo[:, fragment_core],
+                                                         mol.atom_coords()[indices])
+            sigma = mo.T@gto.intor_cross('int1e_ovlp', mol, fragment)@orbital[:, 0]
+            # The supplied Sigma orbital identifies its occupied partner;
+            # the other column is the current open orbital of this same
+            # determinant. The existing one-hole search exchanges the hole.
+            projection = np.column_stack((sigma, np.eye(mo.shape[1])[:, mc.ncore]))
+        else:
+            raise ValueError('linear fragment orbital character must be pi or sigma')
         labels = (symm.label_orb_symm(mol, mol.irrep_id, mol.symm_orb, mo)
                   if mol.symmetry else None)
         expanded_mo, expanded_ci, seed = single_hole_seed(
@@ -239,7 +268,7 @@ def replay_reference(job, output_directory, *, compute_host, processors=2):
                 raise ValueError('selected determinant and its single-hole Hamiltonian disagree')
             mc.compute_pdft_energy_(dump_chk=False)
         if destination.exists():
-            resumed_mol = lib.chkfile.load_mol(str(destination))
+            resumed_mol = _load_checkpoint_molecule(str(destination))
             if (not np.array_equal(resumed_mol.atom_charges(), mol.atom_charges())
                     or not np.allclose(resumed_mol.atom_coords(), mol.atom_coords(), atol=1.e-10, rtol=0)
                     or resumed_mol.spin != mol.spin or resumed_mol.groupname != mol.groupname
@@ -262,7 +291,7 @@ def replay_reference(job, output_directory, *, compute_host, processors=2):
         if (_sha(resume_checkpoint) != completed_resume['checkpoint_sha256']
                 or _sha(resume_packet) != completed_resume['endpoint_packet_sha256']):
             raise ValueError('completed state-following checkpoint or endpoint packet changed')
-        resume_mol = lib.chkfile.load_mol(str(resume_checkpoint))
+        resume_mol = _load_checkpoint_molecule(str(resume_checkpoint))
         if (not state_definition or resume_mol.spin != mol.spin
                 or resume_mol.groupname != mol.groupname
                 or not np.array_equal(resume_mol.atom_charges(), mol.atom_charges())

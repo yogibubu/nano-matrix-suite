@@ -10,7 +10,7 @@ an independent parity oracle, not a fallback implementation.
 from __future__ import annotations
 
 from copy import deepcopy
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 import json
 from pathlib import Path
 from typing import Any, Mapping
@@ -93,6 +93,7 @@ class GfnffPreparedEEQLayer:
     maximum_iterations: int = 500
     fmm_precision: float = 1.0e-10
     fmm_minimum_atoms: int = 256
+    parameter_source: str = GFNFF_REFERENCE_VERSION
 
     def __post_init__(self) -> None:
         arrays = {
@@ -155,6 +156,8 @@ class GfnffPreparedEEQLayer:
             raise ValueError("GFN-FF EEQ parameters do not cover all atoms")
         return {
             "kind": "GFNFF_EEQ_GAUSSIAN",
+            **({"parameter_source": self.parameter_source}
+               if self.parameter_source != GFNFF_REFERENCE_VERSION else {}),
             "electronegativities_hartree": self.electronegativities_hartree.tolist(),
             "cn_coefficients_hartree": self.cn_coefficients_hartree.tolist(),
             "gaussian_alpha_bohr2": self.gaussian_alpha_bohr2.tolist(),
@@ -169,6 +172,54 @@ class GfnffPreparedEEQLayer:
             "matrix_storage": "MATRIX_FREE",
             "constraint_solver": "FRAGMENT_PROJECTED_PCG",
         }
+
+
+def update_gfnff_lanthanide_eeq_layer(
+    atomic_numbers,
+    reference_layer: GfnffPreparedEEQLayer,
+) -> GfnffPreparedEEQLayer:
+    """Explicitly update La--Lu coefficients on a frozen 6.7.1 EEQ layer.
+
+    This is only for the selected ZAFF/GFN-FF EEQ hybrid. It never replaces
+    intrinsic CM5 or prepares/retypes a molecular topology. Source deltas
+    retain the caller's frozen molecular chi/gamma/width corrections; a
+    complete 6.8 GFN-FF topology rebuild is a different operation.
+    """
+    from matrix_zaff.lanthanides import lanthanide_eeq_parameters
+
+    if reference_layer.parameter_source != GFNFF_REFERENCE_VERSION:
+        raise ValueError("lanthanide EEQ update requires an xTB-6.7.1-GFN-FF source layer")
+    numbers = np.asarray(atomic_numbers)
+    if (numbers.ndim != 1 or len(numbers) != len(reference_layer.hardness_hartree)
+            or not np.all(np.isfinite(numbers)) or np.any(numbers != numbers.astype(int))
+            or np.any(numbers < 1) or np.any(numbers > 118)):
+        raise ValueError("atomic numbers must cover the prepared EEQ layer")
+    if not np.any((numbers >= 57) & (numbers <= 71)):
+        return reference_layer
+    chi = reference_layer.electronegativities_hartree.copy()
+    gamma = reference_layer.hardness_hartree.copy()
+    cnf = reference_layer.cn_coefficients_hartree.copy()
+    widths = reference_layer.gaussian_alpha_bohr2.copy()
+    for atom, z in enumerate(numbers.astype(int)):
+        if not 57 <= z <= 71:
+            continue
+        old = lanthanide_eeq_parameters(z, version="v6.7.1")
+        new = lanthanide_eeq_parameters(z)
+        chi[atom] += old.chi - new.chi  # resident RHS is -chi, not +chi
+        gamma[atom] += new.gam - old.gam
+        cnf[atom] += new.cnf - old.cnf
+        # Preserve the molecular width shift on the positive Gaussian-width
+        # branch. Reject a nonphysical update rather than squaring it away.
+        width = np.sqrt(widths[atom]) + new.alp - old.alp
+        if width <= 0.0:
+            raise ValueError("updated lanthanide Gaussian width must be positive")
+        widths[atom] = width**2
+    return replace(
+        reference_layer,
+        electronegativities_hartree=chi, hardness_hartree=gamma,
+        cn_coefficients_hartree=cnf, gaussian_alpha_bohr2=widths,
+        parameter_source="xTB-6.8.0-La-Lu-deltas-on-frozen-6.7.1-EEQ.v1",
+    )
 
 
 @dataclass(frozen=True)
@@ -918,6 +969,7 @@ def load_complete_gfnff_model(path: Path | str) -> dict[str, Any]:
 __all__ = [
     "GFNFF_MIGRATION_SCHEMA",
     "GFNFF_REFERENCE_VERSION",
+    "update_gfnff_lanthanide_eeq_layer",
     "GFNFF_REQUIRED_TERM_FAMILIES",
     "GfnffPreparedCoordinationLayer",
     "GfnffPreparedEEQLayer",

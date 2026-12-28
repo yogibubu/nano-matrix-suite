@@ -56,7 +56,7 @@ remote machine.
 A configured remote is excluded from scheduling unless its snapshot is:
 
 1. reachable and no more than 15 minutes old;
-2. produced from `matrix.package-capability-registry.v1` with all 41 package
+2. produced from `matrix.package-capability-registry.v1` with all 43 package
    definitions;
 3. on the exact MATRIX commit used by the Keymaker host;
 4. consistent with the operating system, architecture and Python ABI pinned

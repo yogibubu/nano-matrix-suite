@@ -1,0 +1,449 @@
+{
+  "schema": "matrix.spin.zero-temperature-native-verification.v1",
+  "host": "oracle.sns.it",
+  "test_counts": {
+    "tests": 293,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 2
+  },
+  "passed": 291,
+  "junit_sha256": "b10453e5a0b71a6d7b89a4fbc8adb987b042ddce56874aea6e8c33d5b1b94554",
+  "frozen_fit_sha256": "93300972c31873f45cf56126254c3bc37edb89ed478c7fd3ffd332e3dbc925a0",
+  "native_predictions": {
+    "predictions": [
+      {
+        "case": "feII_carbonyl4",
+        "baseline_gap_hartree": -0.054993424229493826,
+        "candidate_gap_hartree": -0.09159291223973298
+      },
+      {
+        "case": "feII_carbonyl6",
+        "baseline_gap_hartree": 0.31234907716494575,
+        "candidate_gap_hartree": 0.29761347867982124
+      },
+      {
+        "case": "feIII_aqua6",
+        "baseline_gap_hartree": 0.0027981761069071354,
+        "candidate_gap_hartree": -0.05245652847907678
+      },
+      {
+        "case": "feIII_ammine6",
+        "baseline_gap_hartree": 0.07973581091573578,
+        "candidate_gap_hartree": 0.03630705617235819
+      }
+    ],
+    "failures": []
+  },
+  "states": [
+    {
+      "case": "feIII_ammine6",
+      "multiplicity": 2,
+      "profile_sha256": "16400c5c9c1e9b037732f98fee74937fdb2ceb37f8ffd2c0b89f091ad93e004b",
+      "source_sha256": "10fead8ea1839455f3677f5f5d263d93e00f9a167e7bf7588b8b060195338604",
+      "energy_hartree": -28.279407325090276,
+      "density_solver": "unrestricted-orbital-minimization",
+      "orbital_stability": {
+        "status": "stable",
+        "sector": "integer-collinear-fixed-count",
+        "tangent_dimension": 1298,
+        "lowest_preconditioned_curvature": 0.14315905750069563,
+        "preconditioned_eigenpair_residual": 1.3554585297171832e-10,
+        "mode_curvature_hartree": 0.002235153284479357,
+        "curvature_tolerance": 1e-07
+      },
+      "recovery": {
+        "strategy": "orbital-minimization",
+        "converged": true,
+        "temperature_kelvin": 0.0,
+        "diagnostics": {
+          "iteration": 25,
+          "density_residual": 2.7755575615628914e-16,
+          "energy_residual_hartree": 0.0,
+          "solver": "zero-temperature-orbital-minimization",
+          "physical_orbital_gradient_hartree": 8.31493191322657e-08,
+          "convergence_criterion": "physical occupied-virtual energy gradient < 1e-6 Eh",
+          "converged": true
+        }
+      },
+      "record_sha256": "c79419193c8a5daaebace099cb1d8ee5f4494e11891e1b06cf3df8f5917dfab8"
+    },
+    {
+      "case": "feIII_ammine6",
+      "multiplicity": 6,
+      "profile_sha256": "16400c5c9c1e9b037732f98fee74937fdb2ceb37f8ffd2c0b89f091ad93e004b",
+      "source_sha256": "10fead8ea1839455f3677f5f5d263d93e00f9a167e7bf7588b8b060195338604",
+      "energy_hartree": -28.19967151417454,
+      "density_solver": "unrestricted-diagonalization",
+      "orbital_stability": {
+        "status": "stable",
+        "sector": "integer-collinear-fixed-count",
+        "tangent_dimension": 1286,
+        "lowest_preconditioned_curvature": 0.6606387721001078,
+        "preconditioned_eigenpair_residual": 2.147280711120985e-08,
+        "mode_curvature_hartree": 0.8419499272350767,
+        "curvature_tolerance": 1e-07
+      },
+      "recovery": null,
+      "record_sha256": "cd18a84dfff4ac378f2ca78fcdffa419ac4adcc6e95ce57736a981fe82fb5f7a"
+    },
+    {
+      "case": "feIII_aqua6",
+      "multiplicity": 2,
+      "profile_sha256": "16400c5c9c1e9b037732f98fee74937fdb2ceb37f8ffd2c0b89f091ad93e004b",
+      "source_sha256": "10fead8ea1839455f3677f5f5d263d93e00f9a167e7bf7588b8b060195338604",
+      "energy_hartree": -32.108718288600706,
+      "density_solver": "unrestricted-diagonalization",
+      "orbital_stability": {
+        "status": "stable",
+        "sector": "integer-collinear-fixed-count",
+        "tangent_dimension": 980,
+        "lowest_preconditioned_curvature": 0.7200853830347211,
+        "preconditioned_eigenpair_residual": 4.748510234361766e-08,
+        "mode_curvature_hartree": 0.48493121656428206,
+        "curvature_tolerance": 1e-07
+      },
+      "recovery": null,
+      "record_sha256": "a484d556fd6095d958cd6e17487d8a2861799522cac907d7025dc3677fbb82ff"
+    },
+    {
+      "case": "feIII_aqua6",
+      "multiplicity": 6,
+      "profile_sha256": "16400c5c9c1e9b037732f98fee74937fdb2ceb37f8ffd2c0b89f091ad93e004b",
+      "source_sha256": "10fead8ea1839455f3677f5f5d263d93e00f9a167e7bf7588b8b060195338604",
+      "energy_hartree": -32.1059201124938,
+      "density_solver": "unrestricted-diagonalization",
+      "orbital_stability": {
+        "status": "stable",
+        "sector": "integer-collinear-fixed-count",
+        "tangent_dimension": 968,
+        "lowest_preconditioned_curvature": 0.7615572703490037,
+        "preconditioned_eigenpair_residual": 9.093998276687671e-09,
+        "mode_curvature_hartree": 1.1652356516777551,
+        "curvature_tolerance": 1e-07
+      },
+      "recovery": null,
+      "record_sha256": "db33a9f9f949e196dfb7a04be7cf532cc41c836cd22caa5e42763c0fa20d7698"
+    },
+    {
+      "case": "feII_carbonyl4",
+      "multiplicity": 1,
+      "profile_sha256": "16400c5c9c1e9b037732f98fee74937fdb2ceb37f8ffd2c0b89f091ad93e004b",
+      "source_sha256": "10fead8ea1839455f3677f5f5d263d93e00f9a167e7bf7588b8b060195338604",
+      "energy_hartree": -26.640975206640018,
+      "density_solver": "unrestricted-orbital-minimization",
+      "orbital_stability": {
+        "status": "stable",
+        "sector": "restricted-singlet",
+        "tangent_dimension": 414,
+        "lowest_preconditioned_curvature": 0.7016377027420728,
+        "preconditioned_eigenpair_residual": 4.5726595653946575e-08,
+        "mode_curvature_hartree": 0.8593697538570734,
+        "curvature_tolerance": 1e-07
+      },
+      "recovery": {
+        "strategy": "orbital-minimization",
+        "converged": true,
+        "temperature_kelvin": 0.0,
+        "diagnostics": {
+          "iteration": 24,
+          "density_residual": 2.220446049250313e-16,
+          "energy_residual_hartree": 0.0,
+          "solver": "zero-temperature-orbital-minimization",
+          "physical_orbital_gradient_hartree": 7.209097661322008e-08,
+          "convergence_criterion": "physical occupied-virtual energy gradient < 1e-6 Eh",
+          "converged": true
+        }
+      },
+      "record_sha256": "f011e1946d3bc24ceafe3817cedfb2a36fea053a886ce3ce5ab50e9d199f5c8b"
+    },
+    {
+      "case": "feII_carbonyl4",
+      "multiplicity": 5,
+      "profile_sha256": "16400c5c9c1e9b037732f98fee74937fdb2ceb37f8ffd2c0b89f091ad93e004b",
+      "source_sha256": "10fead8ea1839455f3677f5f5d263d93e00f9a167e7bf7588b8b060195338604",
+      "energy_hartree": -26.695968630869512,
+      "density_solver": "unrestricted-orbital-minimization",
+      "orbital_stability": {
+        "status": "stable",
+        "sector": "integer-collinear-fixed-count",
+        "tangent_dimension": 820,
+        "lowest_preconditioned_curvature": 0.01755182804548022,
+        "preconditioned_eigenpair_residual": 6.039088338774302e-10,
+        "mode_curvature_hartree": 0.0004141337185903145,
+        "curvature_tolerance": 1e-07
+      },
+      "recovery": {
+        "strategy": "orbital-minimization",
+        "converged": true,
+        "temperature_kelvin": 0.0,
+        "diagnostics": {
+          "iteration": 26,
+          "density_residual": 5.461560331886584e-07,
+          "energy_residual_hartree": 2.4868995751603507e-14,
+          "solver": "zero-temperature-orbital-minimization",
+          "physical_orbital_gradient_hartree": 1.0971796303088175e-08,
+          "convergence_criterion": "physical occupied-virtual energy gradient < 1e-6 Eh",
+          "converged": true
+        }
+      },
+      "record_sha256": "270a879cfeb9b4fbe31b363e57d755e75c8796094bd236c1a851118d652fe8bc"
+    },
+    {
+      "case": "feII_carbonyl6",
+      "multiplicity": 1,
+      "profile_sha256": "16400c5c9c1e9b037732f98fee74937fdb2ceb37f8ffd2c0b89f091ad93e004b",
+      "source_sha256": "10fead8ea1839455f3677f5f5d263d93e00f9a167e7bf7588b8b060195338604",
+      "energy_hartree": -39.16267220504294,
+      "density_solver": "unrestricted-diagonalization",
+      "orbital_stability": {
+        "status": "stable",
+        "sector": "restricted-singlet",
+        "tangent_dimension": 792,
+        "lowest_preconditioned_curvature": 0.7098065046961985,
+        "preconditioned_eigenpair_residual": 3.320754621350409e-08,
+        "mode_curvature_hartree": 2.2083152476413197,
+        "curvature_tolerance": 1e-07
+      },
+      "recovery": null,
+      "record_sha256": "35289f7789d3dc398915bc520bb5beb8dd81b08649f26ac88d88458c7a8d27ae"
+    },
+    {
+      "case": "feII_carbonyl6",
+      "multiplicity": 5,
+      "profile_sha256": "16400c5c9c1e9b037732f98fee74937fdb2ceb37f8ffd2c0b89f091ad93e004b",
+      "source_sha256": "10fead8ea1839455f3677f5f5d263d93e00f9a167e7bf7588b8b060195338604",
+      "energy_hartree": -38.85032312787799,
+      "density_solver": "unrestricted-orbital-minimization",
+      "orbital_stability": {
+        "status": "stable",
+        "sector": "integer-collinear-fixed-count",
+        "tangent_dimension": 1576,
+        "lowest_preconditioned_curvature": 0.145821047199047,
+        "preconditioned_eigenpair_residual": 3.2143213471595666e-09,
+        "mode_curvature_hartree": 0.0013932748568492306,
+        "curvature_tolerance": 1e-07
+      },
+      "recovery": {
+        "strategy": "orbital-minimization",
+        "converged": true,
+        "temperature_kelvin": 0.0,
+        "diagnostics": {
+          "iteration": 173,
+          "density_residual": 1.276786173176614e-06,
+          "energy_residual_hartree": 1.4210854715202004e-14,
+          "solver": "zero-temperature-orbital-minimization",
+          "physical_orbital_gradient_hartree": 2.0595703016783187e-07,
+          "convergence_criterion": "physical occupied-virtual energy gradient < 1e-6 Eh",
+          "converged": true
+        }
+      },
+      "record_sha256": "eebe0d97d873a66ad927dae5127e24edc59abc6521103e39d66a40c8f6f11bfd"
+    },
+    {
+      "case": "feIII_ammine6",
+      "multiplicity": 2,
+      "profile_sha256": "e7bfcf3157d55ffce2be57719c1a4861a321c46a31e248145048f4ff36b46750",
+      "source_sha256": "10fead8ea1839455f3677f5f5d263d93e00f9a167e7bf7588b8b060195338604",
+      "energy_hartree": -28.284808815882982,
+      "density_solver": "unrestricted-orbital-minimization",
+      "orbital_stability": {
+        "status": "stable",
+        "sector": "integer-collinear-fixed-count",
+        "tangent_dimension": 1298,
+        "lowest_preconditioned_curvature": 0.15562138841542328,
+        "preconditioned_eigenpair_residual": 1.511352436897406e-09,
+        "mode_curvature_hartree": 0.0024555061108930518,
+        "curvature_tolerance": 1e-07
+      },
+      "recovery": {
+        "strategy": "orbital-minimization",
+        "converged": true,
+        "temperature_kelvin": 0.0,
+        "diagnostics": {
+          "iteration": 35,
+          "density_residual": 5.066829194821931e-07,
+          "energy_residual_hartree": 3.552713678800501e-15,
+          "solver": "zero-temperature-orbital-minimization",
+          "physical_orbital_gradient_hartree": 7.285705670799148e-08,
+          "convergence_criterion": "physical occupied-virtual energy gradient < 1e-6 Eh",
+          "converged": true
+        }
+      },
+      "record_sha256": "64d7f15d9b63a9203cf1f8536b08babe3b7e56dc313f00d80dc6927e5346097d"
+    },
+    {
+      "case": "feIII_ammine6",
+      "multiplicity": 6,
+      "profile_sha256": "e7bfcf3157d55ffce2be57719c1a4861a321c46a31e248145048f4ff36b46750",
+      "source_sha256": "10fead8ea1839455f3677f5f5d263d93e00f9a167e7bf7588b8b060195338604",
+      "energy_hartree": -28.248501759710624,
+      "density_solver": "unrestricted-diagonalization",
+      "orbital_stability": {
+        "status": "stable",
+        "sector": "integer-collinear-fixed-count",
+        "tangent_dimension": 1286,
+        "lowest_preconditioned_curvature": 0.6614933224849012,
+        "preconditioned_eigenpair_residual": 6.001055733374147e-09,
+        "mode_curvature_hartree": 0.8489526056639145,
+        "curvature_tolerance": 1e-07
+      },
+      "recovery": null,
+      "record_sha256": "0451ab0860de71c10d5fb94dcefa18a342a2b6b26728c17d9a7335a248b7c36a"
+    },
+    {
+      "case": "feIII_aqua6",
+      "multiplicity": 2,
+      "profile_sha256": "e7bfcf3157d55ffce2be57719c1a4861a321c46a31e248145048f4ff36b46750",
+      "source_sha256": "10fead8ea1839455f3677f5f5d263d93e00f9a167e7bf7588b8b060195338604",
+      "energy_hartree": -32.111656363938174,
+      "density_solver": "unrestricted-diagonalization",
+      "orbital_stability": {
+        "status": "stable",
+        "sector": "integer-collinear-fixed-count",
+        "tangent_dimension": 980,
+        "lowest_preconditioned_curvature": 0.6954774281362172,
+        "preconditioned_eigenpair_residual": 3.818155687720925e-08,
+        "mode_curvature_hartree": 0.3661865345732969,
+        "curvature_tolerance": 1e-07
+      },
+      "recovery": null,
+      "record_sha256": "ebaac93ae1398dd538cd1088c3bf5a12fb17d3848fef30d79c4de944499925fe"
+    },
+    {
+      "case": "feIII_aqua6",
+      "multiplicity": 6,
+      "profile_sha256": "e7bfcf3157d55ffce2be57719c1a4861a321c46a31e248145048f4ff36b46750",
+      "source_sha256": "10fead8ea1839455f3677f5f5d263d93e00f9a167e7bf7588b8b060195338604",
+      "energy_hartree": -32.16411289241725,
+      "density_solver": "unrestricted-diagonalization",
+      "orbital_stability": {
+        "status": "stable",
+        "sector": "integer-collinear-fixed-count",
+        "tangent_dimension": 968,
+        "lowest_preconditioned_curvature": 0.7619551040885911,
+        "preconditioned_eigenpair_residual": 1.7526272929292504e-08,
+        "mode_curvature_hartree": 1.180481593539473,
+        "curvature_tolerance": 1e-07
+      },
+      "recovery": null,
+      "record_sha256": "71a8af6c058f58dcc8e2aca2ac67f5fe54ea14ffd3a7a304d5bf37d7312624cf"
+    },
+    {
+      "case": "feII_carbonyl4",
+      "multiplicity": 1,
+      "profile_sha256": "e7bfcf3157d55ffce2be57719c1a4861a321c46a31e248145048f4ff36b46750",
+      "source_sha256": "10fead8ea1839455f3677f5f5d263d93e00f9a167e7bf7588b8b060195338604",
+      "energy_hartree": -26.640975206640043,
+      "density_solver": "unrestricted-orbital-minimization",
+      "orbital_stability": {
+        "status": "stable",
+        "sector": "restricted-singlet",
+        "tangent_dimension": 414,
+        "lowest_preconditioned_curvature": 0.7016377064219573,
+        "preconditioned_eigenpair_residual": 2.7506476672829826e-08,
+        "mode_curvature_hartree": 0.8593696891400054,
+        "curvature_tolerance": 1e-07
+      },
+      "recovery": {
+        "strategy": "orbital-minimization",
+        "converged": true,
+        "temperature_kelvin": 0.0,
+        "diagnostics": {
+          "iteration": 22,
+          "density_residual": 8.903029263831094e-08,
+          "energy_residual_hartree": 3.552713678800501e-15,
+          "solver": "zero-temperature-orbital-minimization",
+          "physical_orbital_gradient_hartree": 3.78919635652251e-08,
+          "convergence_criterion": "physical occupied-virtual energy gradient < 1e-6 Eh",
+          "converged": true
+        }
+      },
+      "record_sha256": "27d963c63bdaf6af8b05d6973f80429004dbb53627ff91bdc2be45b0e392b7a7"
+    },
+    {
+      "case": "feII_carbonyl4",
+      "multiplicity": 5,
+      "profile_sha256": "e7bfcf3157d55ffce2be57719c1a4861a321c46a31e248145048f4ff36b46750",
+      "source_sha256": "10fead8ea1839455f3677f5f5d263d93e00f9a167e7bf7588b8b060195338604",
+      "energy_hartree": -26.732568118879776,
+      "density_solver": "unrestricted-orbital-minimization",
+      "orbital_stability": {
+        "status": "stable",
+        "sector": "integer-collinear-fixed-count",
+        "tangent_dimension": 820,
+        "lowest_preconditioned_curvature": 0.0030213535092209905,
+        "preconditioned_eigenpair_residual": 9.277192523078236e-11,
+        "mode_curvature_hartree": 6.685291910624202e-05,
+        "curvature_tolerance": 1e-07
+      },
+      "recovery": {
+        "strategy": "orbital-minimization",
+        "converged": true,
+        "temperature_kelvin": 0.0,
+        "diagnostics": {
+          "iteration": 44,
+          "density_residual": 3.746611206556505e-07,
+          "energy_residual_hartree": 3.552713678800501e-15,
+          "solver": "zero-temperature-orbital-minimization",
+          "physical_orbital_gradient_hartree": 1.1777063030127765e-08,
+          "convergence_criterion": "physical occupied-virtual energy gradient < 1e-6 Eh",
+          "converged": true
+        }
+      },
+      "record_sha256": "900b0546a5f447dfbafbe9893dfa4151cbf2861dbbe5431cf08f1c994ee7f799"
+    },
+    {
+      "case": "feII_carbonyl6",
+      "multiplicity": 1,
+      "profile_sha256": "e7bfcf3157d55ffce2be57719c1a4861a321c46a31e248145048f4ff36b46750",
+      "source_sha256": "10fead8ea1839455f3677f5f5d263d93e00f9a167e7bf7588b8b060195338604",
+      "energy_hartree": -39.16267220504295,
+      "density_solver": "unrestricted-diagonalization",
+      "orbital_stability": {
+        "status": "stable",
+        "sector": "restricted-singlet",
+        "tangent_dimension": 792,
+        "lowest_preconditioned_curvature": 0.7098065046960743,
+        "preconditioned_eigenpair_residual": 1.3113200682832572e-08,
+        "mode_curvature_hartree": 2.208315219864169,
+        "curvature_tolerance": 1e-07
+      },
+      "recovery": null,
+      "record_sha256": "14016f2f46685fedc274322b044b0908f663e80be5aa6f0678a5a9ccc22037ff"
+    },
+    {
+      "case": "feII_carbonyl6",
+      "multiplicity": 5,
+      "profile_sha256": "e7bfcf3157d55ffce2be57719c1a4861a321c46a31e248145048f4ff36b46750",
+      "source_sha256": "10fead8ea1839455f3677f5f5d263d93e00f9a167e7bf7588b8b060195338604",
+      "energy_hartree": -38.86505872636313,
+      "density_solver": "unrestricted-orbital-minimization",
+      "orbital_stability": {
+        "status": "stable",
+        "sector": "integer-collinear-fixed-count",
+        "tangent_dimension": 1576,
+        "lowest_preconditioned_curvature": 0.13882009185072236,
+        "preconditioned_eigenpair_residual": 1.0343057466724677e-08,
+        "mode_curvature_hartree": 0.0013024720187560367,
+        "curvature_tolerance": 1e-07
+      },
+      "recovery": {
+        "strategy": "orbital-minimization",
+        "converged": true,
+        "temperature_kelvin": 0.0,
+        "diagnostics": {
+          "iteration": 137,
+          "density_residual": 8.115730310009894e-14,
+          "energy_residual_hartree": 2.1316282072803006e-14,
+          "solver": "zero-temperature-orbital-minimization",
+          "physical_orbital_gradient_hartree": 1.955422103451421e-07,
+          "convergence_criterion": "physical occupied-virtual energy gradient < 1e-6 Eh",
+          "converged": true
+        }
+      },
+      "record_sha256": "3be65d2d267af1812c21c092a64a75fb962e20b2e37088125a3bd0caa96988fa"
+    }
+  ],
+  "spin_gap_fit_validated": false
+}

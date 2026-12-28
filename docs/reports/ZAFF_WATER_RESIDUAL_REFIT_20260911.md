@@ -117,7 +117,7 @@ pilot; no iteration-count efficiency comparison is made between them.
 
 Calculations ran on ORACLE only, at one OMP/OpenBLAS/MKL thread, with an
 additional threadpoolctl limit. The isolated source snapshot is
-`/example/compute-workspace/fast_scratch/zaff-refit.0mBX3x`. No production remote checkout,
+`/home/enzo/fast_scratch/zaff-refit.0mBX3x`. No production remote checkout,
 force-field library, or manuscript was changed; no commit/synchronization
 was performed in this task.
 

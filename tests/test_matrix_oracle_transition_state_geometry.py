@@ -38,6 +38,7 @@ def _prepare_xyzin(
     name: str,
     atoms: tuple[str, ...],
     coordinates: tuple[tuple[float, float, float], ...],
+    *, transitional_contact_policy="compact-protected",
 ) -> Path:
     source = tmp_path / f"{name}.xyz"
     source.write_text(
@@ -55,7 +56,7 @@ def _prepare_xyzin(
         encoding="utf-8",
     )
     target = tmp_path / f"{name}.xyzin"
-    preprocess_to_enriched_xyz(source, target)
+    preprocess_to_enriched_xyz(source, target, transitional_contact_policy=transitional_contact_policy)
     write_fragment_build_section(target)
     write_validation_section(target)
     return target
@@ -244,6 +245,7 @@ def test_reactive_ts_freezes_exact_kernel_and_pseudobonds(tmp_path: Path) -> Non
             (-1.50260694, -0.80537727, -1.31778380),
             (-2.00617117, -0.11970116, 0.16964455),
         ),
+        transitional_contact_policy="pauling-only",
     )
 
     contract = build_oracle_transition_state_geometry_contract_from_xyzin(target)

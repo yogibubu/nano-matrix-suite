@@ -6,12 +6,16 @@ The unstable diagonal alpha rows remain complex; a physical hybrid DeltaVib
 requires an explicit subsequent choice of omitted diagonal rows.
 """
 from dataclasses import dataclass
+from itertools import combinations, combinations_with_replacement
+from math import comb
 
 import numpy as np
 
 from matrix_chem import BOHR_TO_ANGSTROM
 from matrix_gf.harmonic import CM_PER_HARTREE
-from matrix_rovib.isotopic_cubic import rovibrational_kinematics_from_modes
+from matrix_rovib.isotopic_cubic import (
+    IsotopologueRovibrationalKinematics, rovibrational_kinematics_from_modes,
+)
 from .sonic_rovibrational import _ROTATIONAL_METRIC_CM, _CM_PER_MHZ
 
 
@@ -24,6 +28,114 @@ class RectilinearAlphaConstants:
     metric_first_cm: np.ndarray
     metric_second_diagonal_cm: np.ndarray
 
+
+def rectilinear_vibrational_metric_second(metric_zero_cm,metric_first_cm):
+    """Complete J=0 vibrational G'' from Eckart Coriolis metric derivatives.
+
+    The Cartesian-modal covariant vibrational block is constant. Inverting
+    the full vibration/rotation metric generates a nonzero quadratic
+    vibrational block, even though its first derivative vanishes. Keeping
+    only the constant vibrational metric omits this second-order term.
+    Inputs use the dimensionless-modal, cm-1 convention of the alpha result.
+    """
+    g0=np.asarray(metric_zero_cm,float);g1=np.asarray(metric_first_cm,float)
+    n=g1.shape[-1] if g1.ndim==3 else 0
+    if (not n or g0.shape!=(n+3,n+3) or g1.shape!=(n+3,n+3,n)
+            or not np.all(np.isfinite(g0)) or not np.all(np.isfinite(g1))):
+        raise ValueError('Complete finite nonlinear Eckart metric derivatives required')
+    if np.max(abs(g0[:n,n:]),initial=0)>1e-6 or np.max(abs(g1[:n,:n]),initial=0)>1e-6:
+        raise ValueError('Reference must use rectilinear Eckart vibrational modes')
+    rotational=g0[n:,n:]
+    if np.linalg.eigvalsh(rotational).min()<=0:raise ValueError('Positive rotational metric required')
+    coupled=g1[:n,n:,:]
+    block=np.einsum('iak,ab,jbl->ijkl',coupled,np.linalg.inv(rotational),coupled,optimize=True)
+    return block+block.swapaxes(2,3)
+
+
+def _rectilinear_velocity_jets(kinematics, masses, frequencies):
+    xyz = kinematics.coordinates_principal_A / float(BOHR_TO_ANGSTROM)
+    scale = np.sqrt(_ROTATIONAL_METRIC_CM / np.abs(frequencies))
+    displacements = kinematics.modes_principal_mw / np.sqrt(masses)[None, :, None]
+    displacements = displacements * scale[:, None, None]
+    velocities = np.concatenate((displacements, np.cross(np.eye(3)[:, None, :], xyz[None, :, :])))
+    derivatives = np.cross(np.eye(3)[None, :, None, :], displacements[:, None, :, :])
+    return scale, velocities, derivatives
+
+
+@dataclass(frozen=True)
+class RectilinearKineticTaylor:
+    """Packed Taylor coefficients of the full Watson metric and scalar term.
+
+    Keys are nondecreasing mode-index tuples. Values already include the
+    multiplicity factorials: e.g. G[(i,i)] multiplies q_i² directly.
+    Rows and columns are vibrational modes followed by principal axes a,b,c.
+    Frequencies and all Hamiltonian coefficients are in wavenumbers.
+    """
+
+    frequencies_cm: np.ndarray
+    kinematics: IsotopologueRovibrationalKinematics
+    metric_cm: dict
+    podolsky_cm: dict
+
+
+def rectilinear_kinetic_taylor(
+    coordinates_angstrom, masses_amu, modes_mw, frequencies_cm, *,
+    maximum_order=6, maximum_terms=100_000,
+):
+    """Expand the inverse mass metric of the linear Eckart displacement map.
+
+    The covariant mass metric is exactly quadratic. Its polynomial inverse
+    generates all higher tensor derivatives without displaced electronic
+    calculations or changes of body frame. The scalar Watson term is
+    -tr(Grr)/8. Input modes must be the full nonlinear Eckart vibration set.
+    """
+    masses = np.asarray(masses_amu, dtype=float)
+    frequencies = np.asarray(frequencies_cm, dtype=float)
+    if (not isinstance(maximum_order, (int, np.integer)) or maximum_order < 0
+            or not isinstance(maximum_terms, (int, np.integer)) or maximum_terms < 1
+            or frequencies.ndim != 1 or len(frequencies) < 1
+            or not np.all(np.isfinite(frequencies)) or np.any(frequencies <= 0)):
+        raise ValueError("positive harmonic frequencies and valid kinetic Taylor limits required")
+    kin = rovibrational_kinematics_from_modes(coordinates_angstrom, masses, modes_mw)
+    n = len(frequencies)
+    if n != 3 * len(masses.reshape(-1)) - 6 or n != len(kin.modes_principal_mw):
+        raise ValueError("full nonlinear Eckart normal modes required")
+    if comb(n + maximum_order, maximum_order) > maximum_terms:
+        raise MemoryError("kinetic Taylor term budget exceeded")
+    _, velocity, rotational = _rectilinear_velocity_jets(kin, masses.reshape(-1), frequencies)
+    derivatives = np.zeros((n, *velocity.shape))
+    derivatives[:, n:] = rotational
+
+    def gram(first, second):
+        return np.einsum("aic,i,bic->ab", first, masses.reshape(-1), second)
+
+    inverse = np.linalg.inv(gram(velocity, velocity))
+    equilibrium = _ROTATIONAL_METRIC_CM * inverse
+    if (np.max(np.abs(equilibrium[:n, n:])) > 1e-6
+            or not np.allclose(equilibrium[:n, :n], np.diag(frequencies), rtol=1e-8, atol=1e-6)):
+        raise ValueError("normal modes must be Eckart-projected at equilibrium")
+
+    first = [gram(d, velocity) for d in derivatives]
+    covariant = {(i,): block + block.T for i, block in enumerate(first)}
+    for i, j in combinations_with_replacement(range(n), 2):
+        block = gram(derivatives[i], derivatives[j])
+        covariant[i, j] = block if i == j else block + block.T
+
+    metric = {(): equilibrium}
+    for order in range(1, maximum_order + 1):
+        for word in combinations_with_replacement(range(n), order):
+            block = np.zeros_like(equilibrium)
+            for degree in (1, 2):
+                for key in sorted(set(combinations(word, degree))):
+                    remaining = list(word)
+                    for i in key:
+                        remaining.remove(i)
+                    block += covariant[key] @ metric[tuple(remaining)]
+            coefficient = -inverse @ block
+            metric[word] = (coefficient + coefficient.T) * .5
+
+    podolsky = {word: -float(np.trace(value[n:, n:])) / 8 for word, value in metric.items()}
+    return RectilinearKineticTaylor(frequencies.copy(), kin, metric, podolsky)
 
 def rectilinear_alpha_constants(
     coordinates_angstrom, masses_amu, modes_mw, frequencies_cm1,
@@ -54,18 +166,14 @@ def rectilinear_alpha_constants(
     kin = rovibrational_kinematics_from_modes(coordinates_angstrom, masses, modes_mw)
     if len(kin.modes_principal_mw) != n or n != 3*len(masses)-6:
         raise ValueError("nonlinear full vibrational mode set required")
-    xyz = kin.coordinates_principal_A / float(BOHR_TO_ANGSTROM)
-    scale = np.sqrt(_ROTATIONAL_METRIC_CM / abs(w))
-    displacements = kin.modes_principal_mw / np.sqrt(masses)[None,:,None]
-    displacements = displacements * scale[:,None,None]
-    velocities = np.concatenate((displacements, np.cross(np.eye(3)[:,None,:],xyz[None,:,:])))
+    scale, velocities, velocity_derivatives = _rectilinear_velocity_jets(kin, masses, w)
     covariant = np.einsum('aic,i,bic->ab', velocities, masses, velocities)
     inverse = np.linalg.inv(covariant)
     g0 = _ROTATIONAL_METRIC_CM * inverse
     g1 = np.empty((n+3,n+3,n)); g2 = np.empty_like(g1)
     for i in range(n):
         dv = np.zeros_like(velocities)
-        dv[n:] = np.cross(np.eye(3)[:,None,:], displacements[i][None,:,:])
+        dv[n:] = velocity_derivatives[i]
         first = np.einsum('aic,i,bic->ab',dv,masses,velocities)
         first = first + first.T
         second = 2*np.einsum('aic,i,bic->ab',dv,masses,dv)

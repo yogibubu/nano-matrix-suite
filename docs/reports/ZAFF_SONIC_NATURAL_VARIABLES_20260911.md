@@ -40,7 +40,7 @@ and the 28 new ZAFF tests, which passed on Oracle.
 
 All 28 chart/direct-bonded/flap tests also passed on Oracle with one thread,
 using an independently rebuilt isolated source snapshot at
-`/example/compute-workspace/fast_scratch/zaff-sonic-20260911.RjFoup`. A broader local selection
+`/home/enzo/fast_scratch/zaff-sonic-20260911.RjFoup`. A broader local selection
 including unchanged GFN-FF/native/backend regressions passed 71 tests.
 These new ZAFF changes are subsequent to the synchronized `8be0ee08`
 checkpoint; they are not part of that production commit.
@@ -152,7 +152,7 @@ coordinates, energy and directional derivatives after symmetry mapping,
 1024 disjoint coefficient blocks, fused-kernel parity, cutoff crossings,
 FMM/no-fallback policy and the full EEQ-response Hessian product.
 The same 76 tests passed on Oracle with one thread and a host-local C++
-rebuild in `/example/compute-workspace/fast_scratch/zaff-sonic-next.AqOX8y`. Only this isolated
+rebuild in `/home/enzo/fast_scratch/zaff-sonic-next.AqOX8y`. Only this isolated
 validation snapshot was updated; no commit or production synchronization
 was performed for steps 4 and 5. Performance benchmarking and integration
 with LINK's actual inverse geometry map remain subsequent tasks.
@@ -223,7 +223,7 @@ coefficient rows, iteration/memory guards, and a closed four-membered ring
 with a flap potential, dissociation switches and an extra out-of-plane term.
 The full selected regression is **87 passed locally and 87 on Oracle**, with
 one thread. The Oracle test snapshot is
-`/example/compute-workspace/fast_scratch/zaff-sonic-inverse.49u11S`; it reuses the previously
+`/home/enzo/fast_scratch/zaff-sonic-inverse.49u11S`; it reuses the previously
 validated host-native ZAFF extension and includes the new Python map/objective.
 No production checkout, commit or synchronization was performed. No molecular timing,
 optimization convergence advantage or end-to-end scaling claim follows from

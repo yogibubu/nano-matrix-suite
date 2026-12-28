@@ -146,3 +146,7 @@ __all__ = [
     "vpt2_vci_fortran_layout",
     "vpt2_vci_source_paths",
 ]
+
+# Explicit-parameter intermolecular backend, independent of force-field packages.
+from .exppe_gaussian import ExpPEGaussianBackend, ExpPEGaussianModel, ExpPEGaussianSession
+__all__ += ["ExpPEGaussianBackend", "ExpPEGaussianModel", "ExpPEGaussianSession"]

@@ -72,6 +72,27 @@ def test_calpgm_factorized_block_matches_dense_operator_sum():
     assert np.allclose(apply_operator(block.operator_model, vector, backend="python"), dense @ vector)
 
 
+def test_calpgm_catalog_keeps_absorption_to_smaller_j():
+    model = _rigid_model(A=281970.56, B=38833.99, C=34004.24)
+    solved = solve_calpgm_native(model, J_values=(3, 4))
+    lines = calpgm_transition_catalog(
+        solved, dipole_debye=(1.0, 0.0, 0.0), temperature_K=300.0
+    )
+    cross_ladder = [
+        row for row in lines
+        if row["lower_J"] == 4 and row["upper_J"] == 3
+        and 690_000 < row["frequency_MHz"] < 694_000
+    ]
+    assert len(cross_ladder) == 1
+    assert cross_ladder[0]["line_strength_D2"] > 0.0
+    ids = {
+        (row["lower_J"], row["lower_level"], row["upper_J"], row["upper_level"])
+        for row in lines
+    }
+    assert len(ids) == len(lines)
+    assert all((ju, u, jl, l) not in ids for jl, l, ju, u in ids)
+
+
 def test_coupled_calpgm_matrix_free_getqq_matches_dense_spin_solver():
     model = read_calpgm_parameters(FIXTURES / "ch3o_2025_spfit.par")
     aggregate = read_calpgm_aggregate_map(FIXTURES / "ch3o_2025_spfit.fit")
@@ -97,12 +118,15 @@ def test_coupled_calpgm_matrix_free_getqq_matches_dense_spin_solver():
         matrix_free_threshold=10_000,
         n_max=5,
     )
+    from matrix_rovib.adaptive_solver import AdaptiveSolverPolicy
+    # Resolve below the unchanged absolute residual gate in MHz.
     sparse_result = solve_calpgm_native(
         model,
         F_values=(2,),
         aggregate_map=aggregate,
         levels_per_block=8,
         matrix_free_threshold=1,
+        policy=AdaptiveSolverPolicy(dense_max_dimension=1, tolerance=1.0e-11),
         n_max=5,
     )
     assert "scipy-eigsh" in sparse_result.blocks[0].backend

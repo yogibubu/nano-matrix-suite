@@ -69,7 +69,9 @@ def _cylindrical_axes(representation):
     z = {(0,): 1}
     x = {(1,): .5, (2,): .5}
     y = {(1,): .5j, (2,): -.5j}
-    return (y, x, z) if representation == "Il" else (z, x, y)
+    if representation == "Il":
+        return y, x, z
+    return {"Ir": (z, x, y), "IIr": (y, z, x), "IIIr": (x, y, z)}[representation]
 
 
 def _to_cylindrical(words, axes):
@@ -89,8 +91,8 @@ def _to_cylindrical(words, axes):
 
 def _representation(value):
     representation = normalize_representation(value)
-    if representation not in {"Ir", "Il"}:
-        raise ValueError("Watson contact reduction requires the Ir or Il representation")
+    if representation not in {"Ir", "IIr", "IIIr", "Il"}:
+        raise ValueError("Watson contact reduction requires the Ir, IIr, IIIr or Il representation")
     return representation
 
 
@@ -105,11 +107,12 @@ def normal_order_angular(words, *, representation="Ir"):
     return _to_cylindrical(words, _cylindrical_axes(_representation(representation)))
 
 
-@lru_cache(maxsize=2)
-def _watson_basis(representation):
+@lru_cache(maxsize=8)
+def _watson_basis(representation, reduction, convention):
     cartesian = tuple(_RotationPolynomial({(a,): 1}) for a in range(3))
     distortion = _centrifugal_distortion_algebra(
-        cartesian, "A", representation, power=_RotationPolynomial.power, freeze=False,
+        cartesian, reduction, representation, power=_RotationPolynomial.power, freeze=False,
+        convention=convention,
     )
     return (
         {(): 1},
@@ -118,7 +121,7 @@ def _watson_basis(representation):
     )
 
 
-def _contact_generators(degree, axes):
+def _contact_generators(degree, axes, *, orthorhombic=False):
     """Yield i times the Hermitian Weyl monomials of odd degree."""
     @lru_cache(maxsize=None)
     def symmetrized(powers):
@@ -134,10 +137,15 @@ def _contact_generators(degree, axes):
     for order in range(1, degree, 2):
         for a in range(order + 1):
             for b in range(order - a + 1):
-                yield {word: 1j * value for word, value in symmetrized((a, b, order-a-b)).items()}
+                powers = a, b, order-a-b
+                # A half turn about any principal axis flips the other two.
+                # Odd invariant monomials therefore have three odd powers.
+                if orthorhombic and not all(power % 2 for power in powers):
+                    continue
+                yield {word: 1j * value for word, value in symmetrized(powers).items()}
 
 
-def _fit(target, basis, grade, tolerance):
+def _fit(target, basis, grade, tolerance, reduction):
     words = sorted(set(target).union(*(poly.keys() for poly in basis)))
     matrix = np.array([[poly.get(word, 0) for poly in basis] for word in words], dtype=complex)
     rhs = np.array([target.get(word, 0) for word in words], dtype=complex)
@@ -145,11 +153,11 @@ def _fit(target, basis, grade, tolerance):
     rhs = np.concatenate((rhs.real, rhs.imag))
     norms = np.linalg.norm(matrix, axis=0)
     if np.any(norms == 0):
-        raise ValueError(f"singular Watson A reduction at grade {grade}")
+        raise ValueError(f"singular Watson {reduction} reduction at grade {grade}")
     scaled = matrix / norms
     fitted, _, rank, _ = np.linalg.lstsq(scaled, rhs, rcond=tolerance)
     if rank != len(basis):
-        raise ValueError(f"ill-conditioned Watson A reduction at grade {grade}")
+        raise ValueError(f"ill-conditioned Watson {reduction} reduction at grade {grade}")
     if np.linalg.norm(scaled @ fitted - rhs) > tolerance * max(1., np.linalg.norm(rhs)):
         raise ValueError(f"incompatible isolated-state rotational operator at grade {grade}")
     return fitted / norms
@@ -161,6 +169,8 @@ class WatsonAReduction:
 
     representation: str
     coefficients_by_grade: tuple[tuple[float, ...], ...]
+    reduction: str = "A"
+    convention: str = "native"
 
     def coefficients(self, *, scale=1.0):
         """Return origin, A/B/C and quartic/sextic/octic coefficients in MHz."""
@@ -180,7 +190,8 @@ class WatsonAReduction:
         return NativeRotorParameters(
             *coefficients[1:4], quartic_MHz=tuple(coefficients[4:9]),
             sextic_MHz=tuple(coefficients[9:16]), octic_MHz=tuple(coefficients[16:]),
-            reduction="A", representation=self.representation,
+            reduction=self.reduction, representation=self.representation,
+            watson_convention=self.convention,
         )
 
     def hamiltonian(self, J, *, scale=1.0):
@@ -190,7 +201,8 @@ class WatsonAReduction:
         block = coefficients[0] * np.eye(rigid[0].shape[0], dtype=complex)
         operators = (
             *(axis @ axis for axis in rigid),
-            *centrifugal_distortion_operators(J, "A", self.representation),
+            *centrifugal_distortion_operators(J, self.reduction, self.representation,
+                                              convention=self.convention),
         )
         for coefficient, operator in zip(coefficients[1:], operators, strict=True):
             block += coefficient * operator
@@ -201,7 +213,7 @@ class WatsonAReduction:
 
 @dataclass(frozen=True)
 class WatsonASeries:
-    """Formal Taylor coefficients of the isolated-state Watson A reduction."""
+    """Formal Taylor coefficients of an isolated-state Watson reduction."""
 
     orders: tuple[WatsonAReduction, ...]
 
@@ -213,7 +225,9 @@ class WatsonASeries:
             raise ValueError("available Taylor order and finite Taylor scale required")
         values = sum(taylor_scale**i * np.asarray(order.coefficients_by_grade)
                      for i, order in enumerate(self.orders[:last + 1]))
-        return WatsonAReduction(self.orders[0].representation, tuple(map(tuple, values)))
+        first = self.orders[0]
+        return WatsonAReduction(first.representation, tuple(map(tuple, values)),
+                               first.reduction, first.convention)
 
 
 def _series_commutator(left, right):
@@ -226,17 +240,27 @@ def _series_commutator(left, right):
     return result
 
 
-def reduce_watson_a_series(
-    taylor_words, *, taylor_order, maximum_order=8, representation="Ir", tolerance=1e-10,
+def reduce_watson_series(
+    taylor_words, *, taylor_order, maximum_order=8, reduction="A",
+    representation="Ir", tolerance=1e-10,
 ):
     """Reduce a scalar effective Hamiltonian as a formal Taylor series.
 
     Input maps Taylor order to angular grade to Cartesian words with
     coefficients in MHz. Lower-length words can occur at a given angular
     grade. Each Taylor coefficient at angular grade two must be in the same
-    principal-axis frame. The zeroth-order rigid rotor must be asymmetric.
+    principal-axis frame, with Cartesian indices 0,1,2 along physical
+    principal axes a,b,c. The zeroth-order rigid rotor must be asymmetric.
+    Ir, IIr and IIIr use the spectroscopic Watson operators. Il is retained
+    for the existing A-reduced convention.
     """
     rep = _representation(representation)
+    reduction = str(reduction).strip().upper()
+    if reduction not in {"A", "S"}:
+        raise ValueError("Watson reduction must be A or S")
+    if reduction == "S" and rep == "Il":
+        raise ValueError("Watson S reduction supports Ir, IIr and IIIr")
+    convention = "native" if rep == "Il" or (rep == "Ir" and reduction == "A") else "spectroscopic"
     if (not isinstance(maximum_order, (int, np.integer))
             or maximum_order not in (4, 6, 8) or not 0 < tolerance < 1
             or not isinstance(taylor_order, (int, np.integer)) or taylor_order < 0):
@@ -248,20 +272,27 @@ def reduce_watson_a_series(
            for p, graded in taylor_words.items()):
         raise ValueError("finite coefficients and word lengths within formal grades required")
 
+    # For an invariant input, other symmetry sectors cannot contribute
+    # to the contact. Leave them out of S solves near double inertia roots.
+    orthorhombic = reduction == "S" and all(
+        word.count(0) % 2 == word.count(1) % 2 == word.count(2) % 2
+        for graded in taylor_words.values() for words in graded.values()
+        for word, value in words.items() if value
+    )
     current = [
         [normal_order_angular(taylor_words.get(p, {}).get(grade, {}), representation=rep)
          for p in range(taylor_order + 1)]
         for grade in range(maximum_order + 1)
     ]
-    basis = _watson_basis(rep)
+    basis = _watson_basis(rep, reduction, convention)
     coefficients = np.zeros((taylor_order + 1, maximum_order + 1, len(basis)))
     for grade, count in enumerate((1, 1, 4)):
         for p, target in enumerate(current[grade]):
             if target:
-                coefficients[p, grade, :count] = _fit(target, basis[:count], grade, tolerance)
+                coefficients[p, grade, :count] = _fit(target, basis[:count], grade, tolerance, reduction)
     rigid = coefficients[:, 2, 1:4]
     if min(rigid[0]) <= 0 or min(np.diff(np.sort(rigid[0]))) <= tolerance * max(rigid[0]):
-        raise ValueError("Watson A reduction requires positive, distinct leading rotational constants")
+        raise ValueError(f"Watson {reduction} reduction requires positive, distinct leading rotational constants")
 
     axes = _cylindrical_axes(rep)
     # Remove the central J² part of the quadratic at every Taylor order.
@@ -271,14 +302,15 @@ def reduce_watson_a_series(
             _add_scaled(poly, angular, value)
     for grade in range(3, maximum_order + 1):
         count = _PARAMETER_COUNTS[grade // 2 - 1]
-        generators = tuple(_contact_generators(grade - grade % 2, axes))
+        generators = tuple(_contact_generators(grade - grade % 2, axes,
+                                               orthorhombic=orthorhombic))
         columns = basis[:count] + tuple(_commutator(generator, quadratic[0]) for generator in generators)
         inverse_contact = []
         for p, polynomial in enumerate(current[grade]):
             rhs = polynomial.copy()
             for q, prior in enumerate(inverse_contact):
                 _add_scaled(rhs, _commutator(prior, quadratic[p - q]), 1)
-            expansion = _fit(rhs, columns, grade, tolerance) if any(rhs.values()) else np.zeros(len(columns))
+            expansion = _fit(rhs, columns, grade, tolerance, reduction) if any(rhs.values()) else np.zeros(len(columns))
             coefficients[p, grade, :count] = expansion[:count]
             generator = {}
             for weight, angular in zip(expansion[count:], generators, strict=True):
@@ -300,16 +332,34 @@ def reduce_watson_a_series(
         for p, polynomial in enumerate(current[grade]):
             for value, angular in zip(coefficients[p, grade, :count], basis[:count], strict=True):
                 _add_scaled(polynomial, angular, value)
-    return WatsonASeries(tuple(WatsonAReduction(rep, tuple(map(tuple, rows))) for rows in coefficients))
+    return WatsonASeries(tuple(
+        WatsonAReduction(rep, tuple(map(tuple, rows)), reduction, convention)
+        for rows in coefficients
+    ))
+
+
+def reduce_watson(graded_words, *, maximum_order=8, reduction="A", representation="Ir",
+                  tolerance=1e-10):
+    """Reduce an isolated scalar Hamiltonian in A or S at angular order 4, 6 or 8."""
+    return reduce_watson_series(
+        {0: graded_words}, taylor_order=0, maximum_order=maximum_order,
+        reduction=reduction, representation=representation, tolerance=tolerance,
+    ).orders[0]
+
+
+def reduce_watson_a_series(
+    taylor_words, *, taylor_order, maximum_order=8, representation="Ir", tolerance=1e-10,
+):
+    """Compatibility entry point for the Watson A Taylor series."""
+    return reduce_watson_series(
+        taylor_words, taylor_order=taylor_order, maximum_order=maximum_order,
+        reduction="A", representation=representation, tolerance=tolerance,
+    )
 
 
 def reduce_watson_a(graded_words, *, maximum_order=8, representation="Ir", tolerance=1e-10):
-    """Reduce an isolated scalar Hamiltonian through angular order 4, 6 or 8.
-
-    Input maps formal angular grade to Cartesian words with coefficients in
-    MHz. See reduce_watson_a_series for independent Taylor bookkeeping.
-    """
-    return reduce_watson_a_series(
-        {0: graded_words}, taylor_order=0, maximum_order=maximum_order,
+    """Compatibility entry point for Watson A reduction."""
+    return reduce_watson(
+        graded_words, maximum_order=maximum_order, reduction="A",
         representation=representation, tolerance=tolerance,
-    ).orders[0]
+    )

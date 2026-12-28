@@ -63,13 +63,13 @@ def test_three_mode_operational_route_is_reduced_and_shares_field(monkeypatch, m
     cache = {}
     for initial in reference:
         reduced = _curvilinear_basis_moments_by_order(result, derivatives, 3, field,
-            initial_state=initial, momentum=momentum, _reduced_cache=cache)
+            initial_state=initial, momentum=momentum, transition_backend="reduced", _reduced_cache=cache)
         np.testing.assert_allclose(reduced, reference[initial], atol=4e-12, rtol=4e-12)
     # The same field reduction serves different property component counts.
     for count in (6, 9, 27):
         other = cls(*(rng.normal(size=(count,) + (3,) * rank) for rank in (1, 2, 3)))
         values = _curvilinear_basis_moments_by_order(result, other, count, field,
-            initial_state=(1, 0, 0), momentum=momentum, _reduced_cache=cache)
+            initial_state=(1, 0, 0), momentum=momentum, transition_backend="reduced", _reduced_cache=cache)
         assert np.asarray(values).shape == (3, len(raw.states), count)
     assert len(calls) == 1
 
@@ -86,24 +86,41 @@ def test_exact_resonance_masks_only_selected_pairs_before_division(monkeypatch):
         candidate_states=((0, 0), (1, 0), (0, 1), (2, 0)))
     derivatives = SonicPropertyDerivatives(np.ones((3, 2)), np.ones((3, 2, 2)) * .1,
                                           np.ones((3, 2, 2, 2)) * .01)
+    forward_transition = None
     for initial in ((0, 0), (0, 1)):
         reduced = _curvilinear_basis_moments_by_order(result, derivatives, 3, field, initial_state=initial)
         full = _curvilinear_basis_moments_by_order(result, derivatives, 3, field,
                                                   initial_state=initial, explicit_formulas=False)
+        expected = np.asarray(full).copy()
         if initial == (0, 0):
-            resonant_fundamental = result.states.index((0, 1))
-            np.testing.assert_allclose(reduced[:2], full[:2], atol=3e-12)
-            retained = [index for index in range(len(result.states))
-                        if index != resonant_fundamental]
-            np.testing.assert_allclose(reduced[2][retained], full[2][retained], atol=3e-12)
-            # The closed L717 result removes the exact 1:2 pole before
-            # collecting its finite remainder; the generic contraction is
-            # intentionally retained only as a diagnostic reference.
-            assert not np.allclose(
-                reduced[2][resonant_fundamental], full[2][resonant_fundamental],
+            # For this field only F_001 and its permutations are nonzero.
+            # The SI rectilinear correction, after removing the 1:2 pole,
+            # leaves the sum-frequency term for the upper fundamental.
+            fundamental = result.states.index((0, 1))
+            linear = SonicPropertyDerivatives(derivatives.first,
+                                             np.zeros_like(derivatives.second),
+                                             np.zeros_like(derivatives.third))
+            generic_linear = _curvilinear_basis_moments_by_order(
+                result, linear, 3, field, initial_state=initial, explicit_formulas=False
+            )[2][fundamental]
+            sum_frequency = omega[1] + 2 * omega[0]
+            pole_first_linear = derivatives.first[:, 1] * f3[0, 0, 1]**2 / (32 * np.sqrt(2)) * (
+                1 / (omega[1] * sum_frequency) + 1 / sum_frequency**2
             )
+            replacement = pole_first_linear - generic_linear
+            assert np.max(abs(replacement)) > 1e-6
+            expected[2, fundamental] += replacement
+            forward_transition = np.asarray(reduced)[:, fundamental].copy()
         else:
-            np.testing.assert_allclose(reduced, full, atol=3e-12)
+            vacuum = result.states.index((0, 0))
+            # The same Hermitian coordinate operator supplies the reverse
+            # transition, including its collected analytic remainder.
+            expected[2, vacuum] += replacement.conjugate()
+            np.testing.assert_allclose(
+                np.asarray(reduced)[:, vacuum], forward_transition.conjugate(),
+                atol=3e-12, rtol=0.0,
+            )
+        np.testing.assert_allclose(reduced, expected, atol=3e-12)
         spectrum = sonic_gvpt2_spectrum(result, dipole=derivatives, field=field, initial_state=initial)
         assert np.all(np.isfinite(spectrum.ir_intensities_km_mol))
     complete = sonic_gvpt2_spectrum(result, dipole=derivatives, field=field)

@@ -1178,6 +1178,24 @@ def _primary_coordinate_domain(
         ring_index = _ring_membership_index(rings)
     if ring_edges is None:
         ring_edges = _ring_edge_index(rings)
+    if primitive.kind in {"signed_face_flap", "face_hinge"}:
+        def face_owner(vertices):
+            members = frozenset(vertices)
+            owners = [index for index, ring in enumerate(rings, start=1)
+                      if frozenset(ring) == members]
+            return str(owners[0]) if len(owners) == 1 else "ATOMS:" + "-".join(str(a+1) for a in sorted(members))
+
+        if primitive.kind == "signed_face_flap":
+            owner = face_owner((*primitive.atoms, *primitive.ref))
+            return f"PRIMARY_TOPOLOGY::FACE:{owner}::FLAP"
+        owners = sorted((face_owner(primitive.atoms), face_owner(primitive.ref)))
+        edge = "-".join(str(a+1) for a in sorted(primitive.frame_atoms))
+        return f"PRIMARY_TOPOLOGY::HINGE:{owners[0]}|{owners[1]}::EDGE:{edge}"
+    if primitive.kind == "out_of_plane_height" and len(atoms) == 4:
+        memberships = [ring_index.get(atom, set()) for atom in primitive.atoms]
+        owners = sorted(set.intersection(*memberships)) if memberships else []
+        if len(owners) == 1:
+            return f"PRIMARY_TOPOLOGY::RING:{owners[0]}::HEIGHT"
     if primitive.kind == "bond" and len(atoms) == 2:
         return f"PRIMARY_TOPOLOGY::BOND:{min(atoms)}-{max(atoms)}"
     if primitive.kind in {"angle", "linear_bend"} and len(atoms) == 3:

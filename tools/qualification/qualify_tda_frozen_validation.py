@@ -168,7 +168,7 @@ def calculate(method,basis):
         q.write_json(folder/"partial.json",record)
     for cutoff in (15,20):
         stage(f"std2 {cutoff} eV")
-        std,energies,vectors=q.std2_run(mf,folder/f"std2_{cutoff}",Path("/example/compute-workspace/.local/bin/std2"),ax,cutoff,
+        std,energies,vectors=q.std2_run(mf,folder/f"std2_{cutoff}",Path("/home/enzo/.local/bin/std2"),ax,cutoff,
             x,selected.excitation_energies_hartree)
         std["matched_to_selected"]=std.pop("matched_to_backend")
         mu=np.einsum("mi,dmn,na->dia",ref.coefficients[:,:no],ref.dipole_ao,ref.coefficients[:,no:]).reshape(3,-1)

@@ -1,0 +1,47 @@
+{
+  "schema": "matrix.keymaker.protocol_manifest.v1",
+  "protocol_id": "dvr-sparse-analytic-fit.v2",
+  "manifest_version": "2.0.0",
+  "status": "approved",
+  "owner_operation": "dvr",
+  "entrypoint": "KEYMAKER",
+  "title": "Qualified even rational and C2 scalar DVR potentials",
+  "summary": "User-approved finite-domain alternatives to global even polynomials; fixed sparse samples, reflection-safe held-out tests, unchanged energy gates, exact pole and C2 checks.",
+  "calculation_protocol": "spectroscopy.variational.v1",
+  "aliases": [],
+  "dependencies": [],
+  "routes": [],
+  "inputs": [
+    {
+      "name": "analytic_surface_request",
+      "schema": "matrix.dvr.analytic_surface_request.v1",
+      "required": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "analytic_surface_result",
+      "schema": "matrix.dvr.analytic_surface_result.v1",
+      "required": true
+    }
+  ],
+  "gates": [
+    "Freeze an explicit finite QM sample budget before acquisition",
+    "Use qualified electronic points with consistent state identity and coordinates",
+    "Fit and validate an appropriate analytic function with in-budget held-out samples",
+    "Generate all intermediate and dense DVR nodes exclusively by evaluating the fit",
+    "DVR grid/basis/domain convergence must not trigger QM midpoint or grid jobs",
+    "Fail a deficient fit without launching additional electronic calculations",
+    "For even rational degree 6/4 require a strictly positive denominator on the full Q-squared interval, using all stationary points and endpoints",
+    "For piecewise even cubic interpolation in Q-squared retain not-a-knot boundaries and C2 continuity",
+    "Hold out complete reflection orbits; retain the planar anchor and domain endpoints; no validation leakage",
+    "Use only the explicitly approved family; no automatic family selection or tolerance relaxation"
+  ],
+  "implementation": {
+    "owner_api": "matrix_dvr.analytic_surface",
+    "action": "run_analytic_surface_request"
+  },
+  "coordinate_policy": "Retain coordinate identity, sampled domain, units, state and boundary conditions; no unqualified extrapolation.",
+  "backend_policy": "This owner accepts existing sparse samples only and has no electronic backend callback. New electronic acquisition requires a separate explicitly authorized finite sample plan.",
+  "change_policy": "new_version_and_explicit_approval"
+}

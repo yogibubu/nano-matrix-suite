@@ -492,3 +492,4 @@ class SparseCentrifugalContraction:
             for key, coefficients in result.items():
                 result[key] = np.multiply(coefficients, phases[key[1] % 4], dtype=complex)
         return result
+

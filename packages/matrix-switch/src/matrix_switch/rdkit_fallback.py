@@ -111,11 +111,14 @@ def _rdkit_modules():
     return Chem, AllChem, rdBase
 
 
-def rdkit_reference_modules():
+def rdkit_reference_modules(*, include_bond_determination=False):
     """Expose optional RDKit modules to nonproduction reference benchmarks."""
     Chem, AllChem, _ = _rdkit_modules()
     from rdkit.Chem import rdMolDescriptors
 
+    if include_bond_determination:
+        from rdkit.Chem import rdDetermineBonds
+        return Chem, AllChem, rdMolDescriptors, rdDetermineBonds
     return Chem, AllChem, rdMolDescriptors
 
 

@@ -8,6 +8,8 @@ rotational constants for the structure handed to downstream tools.
 
 from __future__ import annotations
 
+from matrix_chem.topology.torsion_policy import SOFT_EXOCYCLIC_MAYER_ORDER_LIMIT
+
 from dataclasses import asdict, dataclass, replace
 import hashlib
 import json
@@ -322,7 +324,7 @@ def _rotor_type(constants):
     return "asymmetric_prolate" if (2.0 * b - a - c) / max(a - c, 1.0e-12) < 0 else "asymmetric_oblate"
 
 
-def _soft_torsion_protocol(geometry, *, central_bond_order_threshold: float = 1.25) -> dict[str, Any]:
+def _soft_torsion_protocol(geometry, *, central_bond_order_threshold: float = SOFT_EXOCYCLIC_MAYER_ORDER_LIMIT) -> dict[str, Any]:
     """Describe the primitive torsions that ZAFF-fast must relax first.
 
     The central-bond order is Mayer when supplied by an electronic record; for

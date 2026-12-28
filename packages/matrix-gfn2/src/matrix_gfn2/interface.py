@@ -42,6 +42,15 @@ class Result:
             raise KeyError(f"unsupported MATRIX-GFN2 result property: {name}") from error
         return value.copy() if isinstance(value, np.ndarray) else value
 
+    def optical_response(self, *, approximation="tda", **options):
+        """Return the optical response of this saved MOUSE result."""
+        from .optical_response import molecular_optical_response
+
+        if self._result.orbital_state is None:
+            raise RuntimeError("optical response requires retain-orbitals=true")
+        return molecular_optical_response(
+            self._result.orbital_state, approximation=approximation, **options)
+
     def write_wfn_xtb(self, path: str | Path = "wfn.xtb"):
         from .wfn_xtb import write_wfn_xtb
 

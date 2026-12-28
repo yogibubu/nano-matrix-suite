@@ -90,8 +90,8 @@ the common-state comparisons. QUEST provenance and CC BY-SA 4.0 attribution
 are in `../tda_jk_finalization_20261022/protocol.json` and `inputs/`.
 
 Run `tools/qualification/qualify_tda_long_range_exchange.py` in the isolated
-Oracle root `/example/compute-workspace/MATRIX-runs/tda-jk-qualification-20261022-v1`, using
-`/example/compute-workspace/.venvs/matrix/bin/python`. Then run
+Oracle root `/home/enzo/MATRIX-runs/tda-jk-qualification-20261022-v1`, using
+`/home/enzo/.venvs/matrix/bin/python`. Then run
 `tools/qualification/summarize_tda_long_range_exchange.py --plot`.
 `source_initial.py` preserves the source matching the original protocol hash;
 the later script adds the independent `--tail-only` diagnostic mode without

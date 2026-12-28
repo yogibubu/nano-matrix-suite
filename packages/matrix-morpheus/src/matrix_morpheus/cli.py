@@ -36,6 +36,8 @@ def main(argv: list[str] | None = None) -> int:
         return _doctor(arguments[1:])
     if arguments[0] == "examples":
         return _examples(arguments[1:])
+    if arguments[0] == "import-gaussian":
+        return _import_gaussian(arguments[1:])
     if arguments[0] in {"anharm-deltavib", "cubic-deltavib"}:
         return _cubic_deltavib(arguments[1:])
 
@@ -80,6 +82,7 @@ commands:
   ensemble-scan          scan ensemble prior strengths
   ensemble-synthon-scan  scan continuous synthon class thresholds
   benchmark              regenerate checked publication benchmark tables
+  import-gaussian       combine L9999 corrections with separate measured B0
   anharm-deltavib        reuse a parent Gaussian Freq=Anharm field for isotopologues
   examples DIRECTORY     copy the bundled standalone example
   doctor [--json]        check the clean installation
@@ -229,3 +232,22 @@ def _copy_resources(source, destination: Path) -> None:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+
+def _import_gaussian(arguments: list[str]) -> int:
+    from .gaussian_exchange import observations_with_gaussian_deltavib
+    from .geometry_input import read_geometry_input
+    from .io import read_observations, write_observations_csv
+
+    parser = argparse.ArgumentParser(prog="morpheus import-gaussian")
+    parser.add_argument("--geometry", type=Path, required=True)
+    parser.add_argument("--observations", type=Path, required=True)
+    parser.add_argument("--corrections", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args(arguments)
+    geometry = read_geometry_input(args.geometry)
+    observations = observations_with_gaussian_deltavib(
+        read_observations(args.observations), args.corrections, atoms=geometry.atoms)
+    write_observations_csv(args.output, observations)
+    print(f"Imported calculated DeltaVib for {len(observations)} isotopologues: {args.output}")
+    return 0

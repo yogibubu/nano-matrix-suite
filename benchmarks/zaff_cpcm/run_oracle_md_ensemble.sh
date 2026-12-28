@@ -5,10 +5,10 @@ set -euo pipefail
 # ORACLE has 64 physical cores (SMT2); cores 0-47 are used and 48-63 plus
 # their SMT siblings remain completely free.
 
-matrix_root=${MATRIX_ROOT:-/example/compute-workspace/MATRIX}
-python_bin=${MATRIX_PYTHON:-/example/compute-workspace/.venvs/zaff-mc/bin/python}
-run_root=${MATRIX_MD_RUN_ROOT:-/example/compute-workspace/runs/zaff-cpcm-20260725/pure-water-md/ensemble}
-initial_xyz=${MATRIX_MD_INITIAL_XYZ:-/example/compute-workspace/runs/zaff-cpcm-20260725/pure-water-md/initial.xyz}
+matrix_root=${MATRIX_ROOT:-/local/scratch/home/enzo/MATRIX}
+python_bin=${MATRIX_PYTHON:-/home/enzo/.venvs/zaff-mc/bin/python}
+run_root=${MATRIX_MD_RUN_ROOT:-/home/enzo/runs/zaff-cpcm-20260725/pure-water-md/ensemble}
+initial_xyz=${MATRIX_MD_INITIAL_XYZ:-/home/enzo/runs/zaff-cpcm-20260725/pure-water-md/initial.xyz}
 replica_count=${MATRIX_MD_REPLICAS:-48}
 launch_delay_seconds=${MATRIX_MD_LAUNCH_DELAY_SECONDS:-0.25}
 production_steps=${MATRIX_MD_PRODUCTION_STEPS:-20000}

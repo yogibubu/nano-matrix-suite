@@ -1,0 +1,46 @@
+{
+  "schema": "matrix.keymaker.protocol_manifest.v1",
+  "protocol_id": "trinity-complex-raman-sers.v1",
+  "manifest_version": "1.0.0",
+  "status": "approved",
+  "owner_operation": "trinity",
+  "entrypoint": "KEYMAKER",
+  "title": "Surface-enhanced Raman spectra with complex tensors",
+  "summary": "Compare complex and real-only Stokes spectra at identical local fields.",
+  "calculation_protocol": "spectroscopy.sers.v1",
+  "aliases": [],
+  "dependencies": [],
+  "routes": [
+    {
+      "menu": "prediction_assignment",
+      "action": "trinity.sers",
+      "option_equals": {}
+    }
+  ],
+  "inputs": [
+    {
+      "name": "request",
+      "schema": "matrix.trinity.sers_request.v1",
+      "required": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "result",
+      "schema": "matrix.trinity.sers_result.v1",
+      "required": true
+    }
+  ],
+  "gates": [
+    "Require a complete set of GDV tensors or LINK displacement responses at the specified laser wavelength.",
+    "Use identical complex excitation and reciprocal Stokes fields for both spectra.",
+    "Require optical data that cover the entire wavelength interval used."
+  ],
+  "implementation": {
+    "owner_api": "matrix_trinity.sers",
+    "action": "run_sers_protocol"
+  },
+  "coordinate_policy": "Use one Cartesian frame for the Raman tensors, normal and fields.",
+  "backend_policy": "Reuse completed GDV tensors or LINK displacement responses; submit no electronic calculation.",
+  "change_policy": "new_version_and_explicit_approval"
+}

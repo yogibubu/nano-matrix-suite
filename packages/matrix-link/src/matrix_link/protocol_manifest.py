@@ -909,6 +909,7 @@ def validate_runtime_optimizer_settings(settings: object) -> None:
     }
     initial_hessian_model = str(getattr(settings, "initial_hessian_model", "")).strip().lower()
     if initial_hessian_model not in {
+        "identity",
         "gfnff",
         "lindh_swart_special",
         "berny",
@@ -918,7 +919,7 @@ def validate_runtime_optimizer_settings(settings: object) -> None:
         "gfn2_xtb",
     }:
         raise ValueError(
-            "LINK initial_hessian_model must be 'gfnff', 'lindh_swart_special', 'berny', "
+            "LINK initial_hessian_model must be 'identity', 'gfnff', 'lindh_swart_special', 'berny', "
             "'almloef', 'hf_sto3g_fd', 'lda_sto3g_fd' or 'gfn2_xtb'"
         )
     if str(getattr(settings, "hessian_update", "")).strip().lower() not in {

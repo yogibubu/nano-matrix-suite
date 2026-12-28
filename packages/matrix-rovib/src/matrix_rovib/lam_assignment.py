@@ -149,16 +149,11 @@ def solve_transition_term_values(
         shape=(len(rhs), len(state_ids)),
         dtype=float,
     ).tocsr()
-    right_hand_side = np.asarray(rhs)
-    solver_options = dict(
-        atol=1.0e-14, btol=1.0e-14, conlim=1.0e14, maxiter=max(1000, 4 * len(state_ids)),
+    solved = lsmr(
+        matrix, np.asarray(rhs), atol=1.0e-14, btol=1.0e-14,
+        conlim=1.0e14, maxiter=max(1000, 4 * len(state_ids)),
     )
-    solved = lsmr(matrix, right_hand_side, **solver_options)
     values = np.asarray(solved[0])
-    # Refine against the small weighted residual. The original right-hand
-    # side can be large enough for LSMR to stop above the required precision.
-    refinement = lsmr(matrix, right_hand_side - matrix @ values, **solver_options)
-    values += refinement[0]
     residuals = tuple(
         float(values[state_index[upper]] - values[state_index[lower]] - frequency)
         for lower, upper, frequency, _sigma in edges
@@ -173,7 +168,7 @@ def solve_transition_term_values(
         floating_components=tuple(floating),
         transition_residuals_MHz=residuals,
         weighted_rms=float(np.sqrt(np.mean(normalized * normalized))),
-        iterations=int(solved[2] + refinement[2]),
+        iterations=int(solved[2]),
     )
 
 

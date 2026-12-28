@@ -461,41 +461,6 @@
       "coordinate_policy": "supplied_fragment_frames_and_complete_surface_kinetic_measure",
       "backend_policy": "qualified_resident_field_no_electronic_acquisition",
       "result_gate": "identical_field_qualification_restartable_flux_and_separate_convergence_assessment"
-    },
-    {
-      "id": "spectroscopy.continuum_response.v1",
-      "aliases": [],
-      "category": "spectroscopy",
-      "owner_operation": "sparks",
-      "stationary_point": "As recorded in the supplied molecular data.",
-      "topology_policy": "Use the molecular identity of the supplied data.",
-      "coordinate_policy": "Preserve the operator basis identity supplied with the response and potential vertices.",
-      "backend_policy": "Reuse the supplied electronic data. The SPARKS owner enforces the compute-host policy.",
-      "result_gate": "Require the stored response, interaction kernel, external potential and operator basis identity. Retain the backward error, operator basis identity and source fingerprint in the output. Run on a qualified compute host and write a new output file."
-    },
-    {
-      "id": "spectroscopy.photoelectron.v1",
-      "aliases": [],
-      "category": "spectroscopy",
-      "owner_operation": "sparks",
-      "stationary_point": "As recorded in the supplied molecular data.",
-      "topology_policy": "Use the molecular identity of the supplied data.",
-      "coordinate_policy": "Use the common coordinate frame, origin, mode signs and units identified by the inputs.",
-      "backend_policy": "Reuse the supplied electronic data. The SPARKS owner enforces the compute-host policy.",
-      "result_gate": "Require identical signed operator basis identities in the continuum and nuclear inputs. Require integer angular channels and a residual charge when requesting angular anisotropy. Retain the input fingerprints and write a new output on a qualified compute host."
-    },
-    {
-      "id": "optimization.dpcs3_bdpcs3.v1",
-      "aliases": [
-        "link_dpcs3_weighted_is1"
-      ],
-      "category": "optimization",
-      "owner_operation": "link",
-      "stationary_point": "requested_minimum_or_transition_state",
-      "topology_policy": "frozen_input_order_and_endpoint_bond_perception",
-      "coordinate_policy": "requested_LINK_chart_followed_by_weighted_IS1",
-      "backend_policy": "gas_phase_DPCS3_3F12_then_geometry_only_HBF1",
-      "result_gate": "converged_DPCS3_endpoint_then_qualified_BDPCS3_reconstruction"
     }
   ],
   "keymaker_routes": [
@@ -1225,33 +1190,27 @@
     },
     {
       "menu": "prediction_assignment",
-      "action": "sparks.continuum_response",
-      "option_equals": {},
-      "protocol": "spectroscopy.continuum_response.v1"
-    },
-    {
-      "menu": "prediction_assignment",
-      "action": "sparks.photoelectron",
-      "option_equals": {},
-      "protocol": "spectroscopy.photoelectron.v1"
-    },
-    {
-      "menu": "exploitation",
-      "action": "link.dpcs3_bdpcs3",
-      "option_equals": {},
-      "protocol": "optimization.dpcs3_bdpcs3.v1"
-    },
-    {
-      "menu": "prediction_assignment",
-      "action": "trinity.radiative_cascade",
+      "action": "seraph.solution_spectroscopy",
       "option_equals": {},
       "protocol": "spectroscopy.variational.v1"
     },
     {
       "menu": "prediction_assignment",
-      "action": "lock.thermal_rovibrational_absorption",
+      "action": "trinity.coupled_thermal_vibronic",
       "option_equals": {},
-      "protocol": "spectroscopy.rotational.v1"
+      "protocol": "spectroscopy.variational.v1"
+    },
+    {
+      "menu": "prediction_assignment",
+      "action": "trinity.coupled_thermal_fcht_dvr",
+      "option_equals": {},
+      "protocol": "spectroscopy.variational.v1"
+    },
+    {
+      "menu": "prediction_assignment",
+      "action": "trinity.relaxed_dvr_path",
+      "option_equals": {},
+      "protocol": "spectroscopy.variational.v1"
     }
   ],
   "execution_directives": [

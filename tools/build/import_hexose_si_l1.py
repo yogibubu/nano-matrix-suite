@@ -13,7 +13,7 @@ RECORDS = LIB / "l1_geometries" / "records"
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--si", type=Path, default=Path("/example/local-workspace/Desktop/zuccheri_hexoses/SI.tex"))
+    parser.add_argument("--si", type=Path, default=Path("/Users/vincenzobarone/Desktop/zuccheri_hexoses/SI.tex"))
     si = parser.parse_args().si.expanduser().resolve()
     text = si.read_text(encoding="utf-8")
     section = text.split(r"\subsection{DPCS3 Cartesian Coordinates}", 1)[1]

@@ -85,7 +85,7 @@ def test_dependency_outputs_only_propose_semantic_bindings():
 
 
 @pytest.mark.parametrize('objective,selected', [
-    ('Native harmonic FC HT vibronic spectroscopy', 'sati-harmonic-vibronic.v1'),
+    ('Native harmonic FC HT vibronic spectroscopy', None),
     ('spettro rotazionale', None), ('rotazionale', None), ('zzzzzzzz', None),
 ])
 def test_objective_retrieval_and_ambiguity(objective, selected):
@@ -97,6 +97,14 @@ def test_objective_retrieval_and_ambiguity(objective, selected):
         assert plan['steps'] == []
     if objective == 'spettro rotazionale':
         assert 'rotational' in plan['candidates'][0]['matched_terms']
+    if objective == 'Native harmonic FC HT vibronic spectroscopy':
+        # The unified catalog has several applicable vibronic protocols;
+        # ambiguity must stay explicit rather than selecting one silently.
+        assert 'sati-harmonic-vibronic.v1' in {row['protocol_id'] for row in plan['candidates']}
+        exact = build_scientific_plan(dict(schema=SCIENTIFIC_REQUEST_SCHEMA,
+            objective=objective, protocol_id='sati-harmonic-vibronic.v1'))
+        assert exact['selected_protocol_id'] == 'sati-harmonic-vibronic.v1'
+        assert exact['execution_authorized'] is False
 
 
 def test_alias_and_nonapproved_protocol_rejection():

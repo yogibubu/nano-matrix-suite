@@ -4,24 +4,25 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "matrix-gaussian"
-version = "0.1.0rc9"
+version = "0.1.0rc10"
 description = "Gaussian adapters for MATRIX"
 requires-python = ">=3.11"
 dependencies = [
-  "matrix-core==0.1.0rc9",
-  "matrix-chem==0.1.0rc9",
-  "matrix-qm==0.1.0rc9",
-  "matrix-rovib==0.1.0rc9",
+  "matrix-core==0.1.0rc10",
+  "matrix-chem==0.1.0rc10",
+  "matrix-qm==0.1.0rc10",
+  "matrix-rovib==0.1.0rc10",
   "numpy>=1.24",
 ]
 
 [project.optional-dependencies]
 spectroscopy = [
-  "matrix-apoc==0.1.0rc9",
-  "matrix-gf==0.1.0rc9",
-  "matrix-smith==0.1.0rc9",
-  "matrix-vpt2-vci==0.1.0rc9",
+  "matrix-apoc==0.1.0rc10",
+  "matrix-gf==0.1.0rc10",
+  "matrix-smith==0.1.0rc10",
+  "matrix-vpt2-vci==0.1.0rc10",
 ]
+integrations = ["matrix-apoc==0.1.0rc10"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

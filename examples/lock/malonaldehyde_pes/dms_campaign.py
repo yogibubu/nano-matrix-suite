@@ -19,7 +19,7 @@ from scipy.interpolate import RectBivariateSpline
 
 
 ROUTE = "#p B3LYP/6-31+G(d) SP NoSymm Int=UltraFine SCF=(Tight,XQC)"
-GDV = "/example/compute-workspace/gaussian_versions/gdv.j32/gdv/gdv"
+GDV = "/home/enzo/gaussian_versions/gdv.j32/gdv/gdv"
 SSH_OPTIONS = (
     "-o", "BatchMode=yes", "-o", "ControlMaster=auto", "-o", "ControlPersist=60",
     "-o", "ControlPath=/tmp/lock-malon-dms-%C",
@@ -154,7 +154,7 @@ def _run_point(root: Path, point_id: str, manifest: dict, timeout: float) -> dic
             "env", f"MATRIX_QM_NPROC={manifest['nproc']}",
             f"MATRIX_QM_MEM={manifest['memory']}",
             *(f"{key}={value}" for key, value in manifest.get("remote_environment", {}).items()),
-            *manifest.get("submit_command", ["/example/compute-workspace/matrix/bin/matrix-submit"]),
+            *manifest.get("submit_command", ["/home/enzo/matrix/bin/matrix-submit"]),
             "gdv32", f"{remote_dir}/{input_path.name}",
         ])
         match = re.search(r"^Workdir: (.+)$", submission, re.M)
@@ -282,7 +282,7 @@ def main() -> None:
     prepare_parser.add_argument("--nproc", type=int, default=4)
     prepare_parser.add_argument("--memory", default="4GB")
     prepare_parser.add_argument(
-        "--submit-command", nargs="+", default=["/example/compute-workspace/matrix/bin/matrix-submit"],
+        "--submit-command", nargs="+", default=["/home/enzo/matrix/bin/matrix-submit"],
         help="remote command used to submit one GDV input",
     )
     prepare_parser.add_argument(

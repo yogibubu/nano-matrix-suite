@@ -72,7 +72,7 @@ _EXPORTS: dict[str, tuple[str, str]] = {
     ),
     **_exports(
         "keymaker_protocol",
-        "FROZEN_KEYMAKER_STAGES frozen_keymaker_stage_labels validate_frozen_keymaker_stage_sequence",
+        "FROZEN_KEYMAKER_STAGES ZAFF_LEVELS ZAFF_PROMOTION_CERTIFICATION_SCHEMA frozen_keymaker_stage_labels validate_frozen_keymaker_stage_sequence validate_zaff_promotion_chain",
     ),
     **_exports(
         "architect_zaff_reference",
@@ -145,6 +145,10 @@ _EXPORTS: dict[str, tuple[str, str]] = {
     **_exports(
         "content_cache",
         "SCIENTIFIC_CACHE_ENVELOPE_SCHEMA SCIENTIFIC_STATE_SCHEMA ScientificStateManifest canonical_sha256 content_key get_json put_json scientific_cache_envelope scientific_state_key unwrap_scientific_cache",
+    ),
+    **_exports(
+        "zaff_field_contract",
+        "ZAFF_CONSUMERS ZAFF_OPERATIONAL_FIELD_SCHEMA ZaffOperationalFieldContract load_zaff_operational_field require_zaff_consumer write_zaff_operational_field",
     ),
     **_exports(
         "retry_routing",
@@ -234,6 +238,7 @@ _PUBLIC_MODULES = (
     "library_paths",
     "host_routing",
     "content_cache",
+    "zaff_field_contract",
     "retry_routing",
     "resource_estimation",
     "artifact_integrity",

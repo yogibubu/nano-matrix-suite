@@ -1,0 +1,50 @@
+{
+  "schema": "matrix.keymaker.protocol_manifest.v1",
+  "protocol_id": "sati-coupled-thermal-vibronic.v17",
+  "manifest_version": "17.0.0",
+  "status": "approved",
+  "owner_operation": "trinity",
+  "entrypoint": "KEYMAKER",
+  "title": "AS/AH coupled FCHT in state-displaced reference bases without DVR",
+  "summary": "Reuse the same minimum-to-minimum quadratic AS/AH Hamiltonian in state-displaced harmonic reference bases, with exact optical-source completion and unchanged convergence/resource controls.",
+  "calculation_protocol": "spectroscopy.variational.v1",
+  "aliases": [],
+  "dependencies": [
+    "sati-coupled-thermal-vibronic.v16"
+  ],
+  "routes": [],
+  "inputs": [
+    {
+      "name": "configuration",
+      "schema": "matrix.trinity.coupled_thermal_request.v17",
+      "required": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "result",
+      "schema": "matrix.trinity.coupled_thermal_result.v17",
+      "required": true
+    }
+  ],
+  "gates": [
+    "Same identified curvilinear AS/AH endpoint fields, MC-DFT energy anchors, 300 K temperature and FC/HT data in independent and coupled comparisons",
+    "No DVR block or promoted coordinate: every physical mode remains in the full quadratic oscillator model",
+    "Retain all quadratic potential and momentum terms and state-specific Wilson metrics",
+    "Joint signed optical and NAC phase qualification and single subtraction of retained-state curvature/HT response",
+    "Declare require_positive or retain_in_local_response for final curvatures; the initial thermal Hamiltonian remains stable",
+    "Checkpoint each optical recurrence and verify the optical sum rule, quadrature and coefficient-basis convergence without renormalizing missing intensity",
+    "Reuse only completed electronic data; new electronic acquisition is outside this protocol",
+    "Numerical basis translations do not change potential, kinetic, NAC, HT fields or MC-DFT energies",
+    "Use the stable S0 harmonic force balance for basis centres; auxiliary saddle fields retain their original signed curvatures",
+    "Complete the full FC/HT source span with explicit exterior residual vectors; do not rescale projected optical strength",
+    "Keep the previous occupation-space checkpoints immutable; transformed basis recurrences have distinct identities"
+  ],
+  "implementation": {
+    "owner_api": "matrix_trinity.coupled_extended_workflow",
+    "action": "run_extended_thermal_workflow"
+  },
+  "coordinate_policy": "Use the same SMITH curvilinear ESALC-I chart and LINK endpoint structures as the independent AS/AH references. No DVR coordinate or fitted profile is admitted.",
+  "backend_policy": "SATI consumes completed qualified Gaussian force/property fields and SA-CASSCF couplings on an authorized compute host; no electronic acquisition.",
+  "change_policy": "new_version_and_explicit_approval"
+}

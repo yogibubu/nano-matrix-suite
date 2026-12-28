@@ -75,6 +75,17 @@ class LinkPreprocessResult:
     geometry_identity: GeometryIdentityCertificate
 
 
+def resolve_transitional_contact_policy(source, requested=None):
+    """Retain an explicit serialized choice across preprocessing round trips."""
+    from .topology.discrete_graph import validate_transitional_contact_policy
+    if requested is None:
+        topology = section_content(read_sectioned_lines(Path(source)), "TOPOLOGY")
+        requested = next((line.split()[1] for line in topology
+                          if line.startswith("TRANSITIONAL_CONTACT_POLICY ")),
+                         "compact-protected")
+    return validate_transitional_contact_policy(requested)
+
+
 def preprocess_to_enriched_xyz(
     source: Path,
     target: Path,
@@ -87,6 +98,7 @@ def preprocess_to_enriched_xyz(
     charge_source: str = "ORACLE electronegativity estimate",
     bond_order_source: str = "ORACLE Pauling estimate",
     electronic_connectivity: bool = False,
+    transitional_contact_policy: str | None = None,
     molecular_charge: int | None = None,
     spin_multiplicity: int | None = None,
 ) -> LinkPreprocessResult:
@@ -95,6 +107,7 @@ def preprocess_to_enriched_xyz(
     Program-specific and SMILES adapters call into LINK once they have produced
     a `MolecularGeometry`.
     """
+    transitional_contact_policy = resolve_transitional_contact_policy(source, transitional_contact_policy)
     imported_geometry = read_geometry_with_kind(Path(source), source_kind)
     if molecular_charge is not None or spin_multiplicity is not None:
         imported_geometry = replace(
@@ -143,6 +156,7 @@ def preprocess_to_enriched_xyz(
         charge_source=charge_source,
         bond_order_source=bond_order_source,
         electronic_connectivity=electronic_connectivity,
+        transitional_contact_policy=transitional_contact_policy,
     )
     quasi_analysis = analyze_molecular_quasisymmetry(
         oriented_geometry,
@@ -168,6 +182,7 @@ def preprocess_to_enriched_xyz(
             charge_source=charge_source,
             bond_order_source=bond_order_source,
             electronic_connectivity=electronic_connectivity,
+            transitional_contact_policy=transitional_contact_policy,
         ) != (
             initial_topology_bonds,
             initial_topology_edge_labels,
@@ -312,6 +327,7 @@ def preprocess_to_enriched_xyz(
         charge_source=charge_source,
         bond_order_source=bond_order_source,
         electronic_connectivity=electronic_connectivity,
+        transitional_contact_policy=transitional_contact_policy,
     )
     point_group = symmetry.point_group
     write_basic_section_from_geometry(target, geometry=geometry, point_group=point_group)
@@ -334,6 +350,7 @@ def preprocess_to_enriched_xyz(
         charge_source=charge_source,
         bond_order_source=bond_order_source,
         electronic_connectivity=electronic_connectivity,
+        transitional_contact_policy=transitional_contact_policy,
     )
     return LinkPreprocessResult(
         path=Path(target),
@@ -359,6 +376,7 @@ def _primary_topology_signature(
     charge_source="ORACLE electronegativity estimate",
     bond_order_source="ORACLE Pauling estimate",
     electronic_connectivity=False,
+    transitional_contact_policy="compact-protected",
 ) -> tuple[tuple[tuple[int, int], ...], dict[tuple[int, int], str]]:
     atomic_numbers = tuple(_atomic_number(atom) for atom in geometry.atoms)
     _continuous, discrete, _rings, synthons, aromaticity = build_topology_objects(
@@ -369,6 +387,7 @@ def _primary_topology_signature(
         charge_source=charge_source,
         bond_order_source=bond_order_source,
         electronic_connectivity=electronic_connectivity,
+        transitional_contact_policy=transitional_contact_policy,
     )
     bonds = tuple(
         sorted(tuple(sorted((int(left), int(right)))) for left, right in discrete.bonds)
@@ -390,8 +409,10 @@ def write_primitive_coordinate_section(
     charge_source="ORACLE electronegativity estimate",
     bond_order_source="ORACLE Pauling estimate",
     electronic_connectivity=False,
+    transitional_contact_policy=None,
 ) -> None:
     """Freeze ORACLE redundant primitives and their reference Wilson matrix."""
+    transitional_contact_policy = resolve_transitional_contact_policy(path, transitional_contact_policy)
     # Build from the serialized Cartesian block, not the higher-precision import
     # object, so its fingerprints remain stable after the XYZ text round trip.
     serialized_geometry = read_geometry_with_kind(Path(path), "enriched_xyz")
@@ -411,6 +432,7 @@ def write_primitive_coordinate_section(
             bond_order_source if bond_order_overrides is not None else electronic["bond_order_source"]
         ),
         electronic_connectivity=electronic_connectivity,
+        transitional_contact_policy=transitional_contact_policy,
     )
     contract = build_primitive_contract(discrete, serialized_geometry.coordinates_angstrom)
     write_primitive_contract(Path(path), contract)
@@ -653,7 +675,9 @@ def write_topology_and_synthons_sections(
     charge_source="ORACLE electronegativity estimate",
     bond_order_source="ORACLE Pauling estimate",
     electronic_connectivity=False,
+    transitional_contact_policy=None,
 ) -> tuple[int, int]:
+    transitional_contact_policy = resolve_transitional_contact_policy(path, transitional_contact_policy)
     atomic_numbers = [_atomic_number(atom) for atom in geometry.atoms]
     electronic = electronic_population_overrides_from_xyzin(Path(path))
     selected_charges = external_charges if external_charges is not None else electronic["charges"]
@@ -670,10 +694,12 @@ def write_topology_and_synthons_sections(
             bond_order_source if bond_order_overrides is not None else electronic["bond_order_source"]
         ),
         electronic_connectivity=electronic_connectivity,
+        transitional_contact_policy=transitional_contact_policy,
     )
     topology_lines = [
         f"SCHEMA {MATRIX_XYZ_TOPOLOGY_SCHEMA}",
         "INDEXING ATOMS=ONE_BASED",
+        f"TRANSITIONAL_CONTACT_POLICY {transitional_contact_policy}",
         f"BOND_ORDER_SOURCE {synthons._bond_order_source}",
         "RING_BASIS_POLICY CHORDLESS_NONMETAL_MINIMUM_CYCLE_BASIS",
         *_ring_basis_diagnostic_lines(ringset),

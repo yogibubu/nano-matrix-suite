@@ -36,8 +36,8 @@ common tree hash above.
 
 Test-generated `state/` directories were moved, not deleted, to:
 
-- `/example/local-workspace/Documents/MATRIX-archives/release-nano-MATRIX-rc1-20260814/local-state/`
-- `/example/compute-workspace/MATRIX-archives/release-nano-MATRIX-rc1-20260814/oracle-state/`
-- `/example/local-workspace/MATRIX-archives/release-nano-MATRIX-rc1-20260814/mac-studio-state/`
+- `/Users/vincenzobarone/Documents/MATRIX-archives/release-nano-MATRIX-rc1-20260814/local-state/`
+- `/home/enzo/MATRIX-archives/release-nano-MATRIX-rc1-20260814/oracle-state/`
+- `/Users/vincenzobarone/MATRIX-archives/release-nano-MATRIX-rc1-20260814/mac-studio-state/`
 
 These archives remain outside the repository for later review or deletion.

@@ -11,7 +11,7 @@ and generated project outputs still belong outside git.
 Current import source:
 
 ```text
-/example/local-workspace/test_molecules
+/Users/vincenzobarone/test_molecules
 ```
 
 The copied corpus excludes local OS artifacts such as `.DS_Store`, but keeps
@@ -89,7 +89,7 @@ Use this corpus as an input library, not as a second implementation:
 Quick inventory:
 
 ```bash
-source /example/local-workspace/MATRIX/scripts/matrix_env.sh
+source /Users/vincenzobarone/MATRIX/scripts/matrix_env.sh
 matrix-gic-corpus-list
 ```
 

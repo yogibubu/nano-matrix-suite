@@ -6,7 +6,7 @@ scientific code is moved.
 ## Local Smoke Test
 
 ```bash
-cd /example/local-workspace/MATRIX
+cd /Users/vincenzobarone/MATRIX
 PYTHONPATH=packages/matrix-core/src python -m pytest
 ```
 
@@ -16,7 +16,7 @@ ORACLE provides sourceable shell helpers for environment setup, launch checks
 and tests:
 
 ```bash
-source /example/local-workspace/MATRIX/scripts/matrix_env.sh
+source /Users/vincenzobarone/MATRIX/scripts/matrix_env.sh
 matrix-set
 matrix-run --help
 matrix-run-check
@@ -28,7 +28,7 @@ See `docs/architecture/MATRIX_ENVIRONMENT.md`.
 ## Create A Workspace
 
 ```bash
-cd /example/local-workspace/MATRIX
+cd /Users/vincenzobarone/MATRIX
 matrix init /tmp/oracle-demo
 ```
 

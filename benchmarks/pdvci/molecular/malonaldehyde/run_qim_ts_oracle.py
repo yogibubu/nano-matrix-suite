@@ -25,8 +25,8 @@ from analyze_symmetric_internal_modes import symmetry_partner
 
 HERE = Path(__file__).resolve().parent
 RESULTS = HERE / "results"
-GDV = "/example/compute-workspace/matrix/bin/gdv32run"
-FORMCHK = "/example/compute-workspace/gaussian_versions/gdv.j32/gdv/formchk"
+GDV = "/home/enzo/matrix/bin/gdv32run"
+FORMCHK = "/home/enzo/gaussian_versions/gdv.j32/gdv/formchk"
 ATOMS = ("C", "H", "C", "H", "C", "H", "H", "O", "O")
 ROUTE = "#p B3LYP/6-31+G(d) EmpiricalDispersion=GD3BJ Force Int=UltraFine SCF=XQC Output=Pickett"
 

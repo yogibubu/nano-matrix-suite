@@ -15,7 +15,6 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--mpifort", default="mpifort")
     args = parser.parse_args()
     if socket.gethostname().split(".")[0].lower() != "oracle":
         raise RuntimeError("Run numerical qualification on Oracle")
@@ -40,7 +39,7 @@ def main():
     binary = args.output / "qualify.exe"
     subprocess.run(
         [
-            args.mpifort,
+            "/home/enzo/opt/openmpi/4.1.8/bin/mpifort",
             "-O2",
             "-fcheck=all",
             "-ffree-line-length-none",

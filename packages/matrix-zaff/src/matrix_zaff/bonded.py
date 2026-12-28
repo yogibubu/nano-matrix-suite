@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from math import cos, erf, exp, expm1, isfinite, sin, tanh
+from typing import Sequence
 
 import numpy as np
 
@@ -12,6 +13,10 @@ from matrix_chem.topology.descriptor_parameters import (
     BO_LAMBDA_STRONG,
     BO_LAMBDA_WEAK,
 )
+
+
+COMPACT_SUPPORT_ON_THRESHOLD = 0.10
+COMPACT_SUPPORT_OFF_THRESHOLD = 0.01
 
 
 @dataclass(frozen=True)
@@ -300,6 +305,8 @@ class BondOrderRadialFactor:
     strong_decay: float = BO_LAMBDA_STRONG
     weak_decay: float = BO_LAMBDA_WEAK
     switch_sharpness: float = ALPHA_LAMBDA
+    taper_start: float | None = None
+    taper_cutoff: float | None = None
 
     def __post_init__(self) -> None:
         values = (
@@ -311,6 +318,18 @@ class BondOrderRadialFactor:
         )
         if not all(isfinite(float(value)) and float(value) > 0.0 for value in values):
             raise ValueError("bond-order radial parameters must be finite and positive")
+        if (self.taper_start is None) != (self.taper_cutoff is None):
+            raise ValueError("compact bond support requires both taper radii")
+        if self.taper_start is not None:
+            start, cutoff = float(self.taper_start), float(self.taper_cutoff)
+            if not (
+                isfinite(start)
+                and isfinite(cutoff)
+                and self.reference_distance < start < cutoff
+            ):
+                raise ValueError(
+                    "compact bond support requires reference_distance < taper_start < taper_cutoff"
+                )
 
     def derivatives(self, distance: float) -> ScalarDerivatives:
         raw = _bond_order_radial_derivatives(
@@ -327,10 +346,20 @@ class BondOrderRadialFactor:
             self.weak_decay,
             self.switch_sharpness,
         ).value
-        return ScalarDerivatives(
+        normalized = ScalarDerivatives(
             raw.value / reference,
             raw.first / reference,
             raw.second / reference,
+        )
+        taper = _compact_c4_taper_derivatives(
+            float(distance), self.taper_start, self.taper_cutoff
+        )
+        return ScalarDerivatives(
+            normalized.value * taper.value,
+            normalized.first * taper.value + normalized.value * taper.first,
+            normalized.second * taper.value
+            + 2.0 * normalized.first * taper.first
+            + normalized.value * taper.second,
         )
 
     def value(self, distance: float) -> float:
@@ -350,7 +379,277 @@ class BondOrderRadialFactor:
             self.weak_decay,
             self.switch_sharpness,
         ).value
-        return float(raw / reference)
+        taper = _compact_c4_taper_derivatives(
+            float(distance), self.taper_start, self.taper_cutoff
+        )
+        return float(raw / reference * taper.value)
+
+
+@dataclass(frozen=True)
+class CompactPlateauRadialFactor:
+    """C4 dissociation support with an exactly flat covalent plateau."""
+
+    reference_distance: float
+    taper_start: float
+    taper_cutoff: float
+
+    def __post_init__(self) -> None:
+        if not (
+            isfinite(float(self.reference_distance))
+            and isfinite(float(self.taper_start))
+            and isfinite(float(self.taper_cutoff))
+            and 0.0 < self.reference_distance < self.taper_start < self.taper_cutoff
+        ):
+            raise ValueError(
+                "compact plateau requires 0 < reference < taper_start < taper_cutoff"
+            )
+
+    def derivatives(self, distance: float) -> ScalarDerivatives:
+        return _compact_c4_taper_derivatives(
+            float(distance), float(self.taper_start), float(self.taper_cutoff)
+        )
+
+    def value(self, distance: float) -> float:
+        return self.derivatives(distance).value
+
+
+@dataclass(frozen=True)
+class AsymptoticallyCorrectHydrogenBondPotential:
+    """Directional ZAFF hydrogen bond with a dissociative radial limit.
+
+    The H...A residual is a polynomial in the Morse exponential and therefore
+    vanishes at dissociation.  The D--H support removes the ordinary hydrogen
+    bond continuously when the donor bond breaks.  ``sin(theta/2)^(2p)`` is a
+    smooth, real directional selector: it is one for a linear D--H...A contact
+    and has zero value and derivatives at the collapsed angular boundary.
+    """
+
+    donor_support: BondOrderRadialFactor | CompactPlateauRadialFactor
+    reference_distance_angstrom: float
+    beta_per_angstrom: float
+    depth_hartree: float
+    angular_power: int = 4
+    polynomial_coefficients_hartree: tuple[float, ...] = ()
+
+    def __post_init__(self) -> None:
+        values = (
+            self.reference_distance_angstrom,
+            self.beta_per_angstrom,
+            self.depth_hartree,
+            *self.polynomial_coefficients_hartree,
+        )
+        if not all(isfinite(float(value)) for value in values):
+            raise ValueError("hydrogen-bond parameters must be finite")
+        if self.reference_distance_angstrom <= 0.0 or self.beta_per_angstrom <= 0.0:
+            raise ValueError("hydrogen-bond distance and decay must be positive")
+        if self.depth_hartree <= 0.0:
+            raise ValueError("hydrogen-bond depth must be positive")
+        if int(self.angular_power) < 2:
+            raise ValueError("hydrogen-bond angular power must be at least two")
+        object.__setattr__(self, "angular_power", int(self.angular_power))
+        object.__setattr__(
+            self,
+            "polynomial_coefficients_hartree",
+            tuple(float(value) for value in self.polynomial_coefficients_hartree),
+        )
+
+    def derivatives(
+        self,
+        donor_hydrogen_distance: float,
+        hydrogen_acceptor_distance: float,
+        donor_acceptor_distance: float,
+    ) -> InternalDerivatives:
+        """Return derivatives in the three triangle distances.
+
+        Expressing the directional factor through the law of cosines avoids
+        the singular Cartesian derivative of an angle primitive at 180
+        degrees, while remaining algebraically identical to the angular form.
+        """
+
+        x = float(donor_hydrogen_distance)
+        y = float(hydrogen_acceptor_distance)
+        z = float(donor_acceptor_distance)
+        if min(x, y, z) <= 0.0 or not all(isfinite(item) for item in (x, y, z)):
+            raise ValueError("hydrogen-bond triangle distances must be finite and positive")
+        support = self.donor_support.derivatives(x)
+        radial = self._radial_derivatives(y)
+        cosine = 0.5 * (x / y + y / x - z * z / (x * y))
+        cosine = min(1.0, max(-1.0, cosine))
+        cosine_gradient = np.asarray(
+            (
+                0.5 * (1.0 / y - y / x**2 + z**2 / (x**2 * y)),
+                0.5 * (1.0 / x - x / y**2 + z**2 / (x * y**2)),
+                -z / (x * y),
+            ),
+            dtype=float,
+        )
+        cosine_hessian = np.asarray(
+            (
+                (y / x**3 - z**2 / (x**3 * y),
+                 -0.5 * (1.0 / y**2 + 1.0 / x**2 + z**2 / (x**2 * y**2)),
+                 z / (x**2 * y)),
+                (-0.5 * (1.0 / y**2 + 1.0 / x**2 + z**2 / (x**2 * y**2)),
+                 x / y**3 - z**2 / (x * y**3),
+                 z / (x * y**2)),
+                (z / (x**2 * y), z / (x * y**2), -1.0 / (x * y)),
+            ),
+            dtype=float,
+        )
+        base = 0.5 * (1.0 - cosine)
+        power = self.angular_power
+        angular = base**power
+        angular_cosine_first = -0.5 * power * base ** (power - 1)
+        angular_cosine_second = 0.25 * power * (power - 1) * base ** (power - 2)
+        angular_gradient = angular_cosine_first * cosine_gradient
+        angular_hessian = (
+            angular_cosine_second * np.outer(cosine_gradient, cosine_gradient)
+            + angular_cosine_first * cosine_hessian
+        )
+
+        s, v = support, radial
+        gradient = np.asarray(
+            (
+                s.first * v.value * angular + s.value * v.value * angular_gradient[0],
+                s.value * v.first * angular + s.value * v.value * angular_gradient[1],
+                s.value * v.value * angular_gradient[2],
+            ),
+            dtype=float,
+        )
+        hessian = s.value * v.value * angular_hessian
+        hessian[0, 0] += (
+            s.second * v.value * angular
+            + 2.0 * s.first * v.value * angular_gradient[0]
+        )
+        hessian[1, 1] += (
+            s.value * v.second * angular
+            + 2.0 * s.value * v.first * angular_gradient[1]
+        )
+        hessian[0, 1] += (
+            s.first * v.first * angular
+            + s.first * v.value * angular_gradient[1]
+            + s.value * v.first * angular_gradient[0]
+        )
+        hessian[1, 0] = hessian[0, 1]
+        hessian[0, 2] += s.first * v.value * angular_gradient[2]
+        hessian[2, 0] = hessian[0, 2]
+        hessian[1, 2] += s.value * v.first * angular_gradient[2]
+        hessian[2, 1] = hessian[1, 2]
+        return InternalDerivatives(
+            float(s.value * v.value * angular), gradient, hessian
+        )
+
+    def energy(
+        self,
+        donor_hydrogen_distance: float,
+        hydrogen_acceptor_distance: float,
+        donor_acceptor_distance: float,
+    ) -> float:
+        x = float(donor_hydrogen_distance)
+        y = float(hydrogen_acceptor_distance)
+        z = float(donor_acceptor_distance)
+        cosine = min(1.0, max(-1.0, 0.5 * (x / y + y / x - z * z / (x * y))))
+        angular = (0.5 * (1.0 - cosine)) ** self.angular_power
+        return float(self.donor_support.value(x) * self._radial_derivatives(y).value * angular)
+
+    def _radial_derivatives(self, distance: float) -> ScalarDerivatives:
+        value = float(distance)
+        if not isfinite(value) or value <= 0.0:
+            raise ValueError("hydrogen-bond distance must be finite and positive")
+        coefficients = (
+            -2.0 * float(self.depth_hartree),
+            float(self.depth_hartree),
+            *self.polynomial_coefficients_hartree,
+        )
+        u = exp(-self.beta_per_angstrom * (value - self.reference_distance_angstrom))
+        energy = first = second = 0.0
+        for order, coefficient in enumerate(coefficients, start=1):
+            term = coefficient * u**order
+            energy += term
+            first -= self.beta_per_angstrom * order * term
+            second += self.beta_per_angstrom**2 * order**2 * term
+        return ScalarDerivatives(float(energy), float(first), float(second))
+
+
+
+def automatic_compact_support_radii(
+    reference_distance: float,
+    covalent_radius_sum: float,
+    *,
+    on_threshold: float = COMPACT_SUPPORT_ON_THRESHOLD,
+    off_threshold: float = COMPACT_SUPPORT_OFF_THRESHOLD,
+) -> tuple[float, float]:
+    """Derive reproducible taper radii from normalized bond-order thresholds."""
+
+    reference = float(reference_distance)
+    radius_sum = float(covalent_radius_sum)
+    on = float(on_threshold)
+    off = float(off_threshold)
+    if not (0.0 < off < on < 1.0):
+        raise ValueError("compact support thresholds must satisfy 0 < off < on < 1")
+    factor = BondOrderRadialFactor(reference, radius_sum)
+
+    def crossing(target: float, lower: float) -> float:
+        upper = max(lower + 0.25 * radius_sum, 1.25 * lower)
+        while factor.value(upper) > target:
+            upper *= 1.35
+            if upper > reference + 50.0 * radius_sum:
+                raise ValueError("bond-order support threshold could not be bracketed")
+        for _iteration in range(80):
+            middle = 0.5 * (lower + upper)
+            if factor.value(middle) > target:
+                lower = middle
+            else:
+                upper = middle
+        return 0.5 * (lower + upper)
+
+    start = crossing(on, reference)
+    cutoff = crossing(off, start)
+    return float(start), float(cutoff)
+
+
+def compact_c4_taper_jet(
+    distance: float,
+    start: float | None,
+    cutoff: float | None,
+) -> tuple[float, float, float, float, float]:
+    """Return the compact nonic taper and derivatives through order four."""
+
+    if start is None or cutoff is None or distance <= start:
+        return (1.0, 0.0, 0.0, 0.0, 0.0)
+    if distance >= cutoff:
+        return (0.0, 0.0, 0.0, 0.0, 0.0)
+    width = cutoff - start
+    x = (distance - start) / width
+    # 1 - smootherstep_9(x); derivatives through order four vanish at 0 and 1.
+    coefficients = (1.0, 0.0, 0.0, 0.0, 0.0, -126.0, 420.0, -540.0, 315.0, -70.0)
+    derivatives: list[float] = []
+    for order in range(5):
+        value = 0.0
+        for power in range(order, len(coefficients)):
+            falling = 1
+            for factor in range(order):
+                falling *= power - factor
+            value += coefficients[power] * falling * x ** (power - order)
+        derivatives.append(value / width**order)
+    return tuple(derivatives)  # type: ignore[return-value]
+
+
+def _compact_c4_taper_derivatives(
+    distance: float,
+    start: float | None,
+    cutoff: float | None,
+) -> ScalarDerivatives:
+    """Return a flat-inner, compact nonic taper and two derivatives.
+
+    The optional envelope is intended for valence and coupling support.  It
+    must not multiply a dissociative radial energy whose separated-atom limit
+    is fixed by ``D_e``.
+    """
+
+    value, first, second, _third, _fourth = compact_c4_taper_jet(
+        distance, start, cutoff
+    )
+    return ScalarDerivatives(value, first, second)
 
 
 @dataclass(frozen=True)
@@ -361,7 +660,11 @@ class BondOrderDampedAnglePotential:
     theta0: float
     bond1: BondOrderRadialFactor
     bond2: BondOrderRadialFactor
-    linear_sine_threshold: float = 1.0e-5
+    # Treat references within about nine degrees of 0 or pi with the regular
+    # sin(theta)^2 form.  The older 1e-5 switch left perfectly ordinary
+    # near-linear donor geometries in the cos-difference branch, whose
+    # normalization contains 1/sin(theta0)^2 and can become singular.
+    linear_sine_threshold: float = 1.5e-1
 
     def __post_init__(self) -> None:
         if not isfinite(self.force_constant) or self.force_constant < 0.0:
@@ -384,6 +687,16 @@ class BondOrderDampedAnglePotential:
     def derivatives(self, r1: float, r2: float, theta: float) -> InternalDerivatives:
         radial = (self.bond1.derivatives(r1), self.bond2.derivatives(r2))
         shape = self._angular_shape(theta)
+        return _product_term_derivatives(radial, shape, self.amplitude)
+
+    def cosine_derivatives(self, r1: float, r2: float, cosine: float) -> InternalDerivatives:
+        """Derivatives in (r1, r2, cos(theta)), finite for a straight angle."""
+        radial = (self.bond1.derivatives(r1), self.bond2.derivatives(r2))
+        if self.linear:
+            shape = ScalarDerivatives(1.0-cosine**2, -2.0*cosine, -2.0)
+        else:
+            delta = cosine - cos(self.theta0)
+            shape = ScalarDerivatives(delta**2, 2.0*delta, 2.0)
         return _product_term_derivatives(radial, shape, self.amplitude)
 
     def energy(self, r1: float, r2: float, theta: float) -> float:
@@ -420,6 +733,87 @@ class BondOrderDampedAnglePotential:
             -2.0 * difference * sine,
             2.0 * (sine**2 - difference * cosine),
         )
+
+
+@dataclass(frozen=True)
+class RingSupportedAngleCorrectionPotential:
+    """Ring-specific angle correction with a dissociative cycle support.
+
+    The intact-cycle limit replaces the acyclic angle by its ring-specific
+    donor.  The product of normalized bond-order factors over every edge of
+    the closing cycle makes the correction and its first two derivatives
+    vanish continuously when any edge opens, leaving the acyclic potential.
+    """
+
+    base_force_constant: float
+    base_theta0: float
+    ring_force_constant: float
+    ring_theta0: float
+    cycle_bonds: tuple[BondOrderRadialFactor | CompactPlateauRadialFactor, ...]
+    path_weight: float = 1.0
+
+    def __post_init__(self) -> None:
+        values = (
+            self.base_force_constant,
+            self.base_theta0,
+            self.ring_force_constant,
+            self.ring_theta0,
+            self.path_weight,
+        )
+        if not all(isfinite(float(value)) for value in values):
+            raise ValueError("ring-angle correction parameters must be finite")
+        if self.base_force_constant < 0.0 or self.ring_force_constant < 0.0:
+            raise ValueError("ring-angle force constants must be non-negative")
+        if self.path_weight <= 0.0:
+            raise ValueError("ring-angle path weight must be positive")
+        if len(self.cycle_bonds) < 3:
+            raise ValueError("ring-angle support requires a complete cycle")
+
+    def derivatives(self, distances: Sequence[float], theta: float) -> InternalDerivatives:
+        if len(distances) != len(self.cycle_bonds):
+            raise ValueError("ring-angle distance table has inconsistent dimensions")
+        radial = tuple(
+            factor.derivatives(float(distance))
+            for factor, distance in zip(self.cycle_bonds, distances, strict=True)
+        )
+        ring = _bare_angle_derivatives(
+            self.ring_force_constant, self.ring_theta0, theta
+        )
+        base = _bare_angle_derivatives(
+            self.base_force_constant, self.base_theta0, theta
+        )
+        difference = ScalarDerivatives(
+            ring.value - base.value,
+            ring.first - base.first,
+            ring.second - base.second,
+        )
+        return _product_term_derivatives(radial, difference, self.path_weight)
+
+
+def _bare_angle_derivatives(
+    force_constant: float,
+    theta0: float,
+    theta: float,
+) -> ScalarDerivatives:
+    """Return a ZAFF angle energy jet without radial support factors."""
+
+    sine0 = sin(float(theta0))
+    sine = sin(float(theta))
+    cosine = cos(float(theta))
+    if abs(sine0) <= 1.5e-1:
+        amplitude = 0.5 * float(force_constant)
+        return ScalarDerivatives(
+            amplitude * sine**2,
+            amplitude * 2.0 * sine * cosine,
+            amplitude * 2.0 * (cosine**2 - sine**2),
+        )
+    amplitude = float(force_constant) / (2.0 * sine0**2)
+    difference = cosine - cos(float(theta0))
+    return ScalarDerivatives(
+        amplitude * difference**2,
+        amplitude * -2.0 * difference * sine,
+        amplitude * 2.0 * (sine**2 - difference * cosine),
+    )
 
 
 @dataclass(frozen=True)
@@ -1127,6 +1521,34 @@ class BondOrderDampedTorsionPotential:
         return ScalarDerivatives(value, first, second)
 
 
+@dataclass(frozen=True)
+class BondOrderDampedTorsionPairPotential:
+    """A periodic two-torsion product with each supporting bond counted once."""
+
+    bond_factors: tuple
+    periodicities: tuple[int, int]
+    reference_phases: tuple[float, float]
+    kinds: tuple[str, str]
+    amplitude: float
+
+    def __post_init__(self):
+        if (len(self.periodicities) != 2 or any(int(n) != n or n < 1 for n in self.periodicities)
+                or len(self.reference_phases) != 2 or any(not isfinite(x) for x in self.reference_phases)
+                or len(self.kinds) != 2 or any(k not in {'cos', 'sin'} for k in self.kinds)
+                or not isfinite(self.amplitude)):
+            raise ValueError('invalid supported two-torsion Fourier product')
+
+    def derivatives(self, *values):
+        if len(values) != len(self.bond_factors)+2:
+            raise ValueError('torsion pair requires its bond lengths and two angles')
+        factors = [f.derivatives(r) for f,r in zip(self.bond_factors, values[:-2], strict=True)]
+        for phi,n,origin,kind in zip(values[-2:], self.periodicities, self.reference_phases, self.kinds, strict=True):
+            a=n*(phi-origin)
+            factors.append(ScalarDerivatives(cos(a)-1., -n*sin(a), -n*n*cos(a)) if kind=='cos'
+                           else ScalarDerivatives(sin(a), n*cos(a), -n*n*sin(a)))
+        return _product_term_derivatives(tuple(factors[:-1]), factors[-1], self.amplitude)
+
+
 def _bond_order_radial_derivatives(
     distance: float,
     radius_sum: float,
@@ -1199,3 +1621,25 @@ def _product_term_derivatives(
 
 def _periodic_displacement(value: float, reference: float) -> float:
     return (float(value) - float(reference) + np.pi) % (2.0 * np.pi) - np.pi
+
+
+@dataclass(frozen=True)
+class CenteredPeriodicTorsionCoordinate:
+    """Signed periodic response coordinate; supporting bonds are external.
+
+    Unlike an even out-of-plane coordinate this retains mixed odd torsional
+    products. It is a coordinate factor, not a replacement torsion energy.
+    """
+    reference: float
+    periodicity: int = 1
+
+    def __post_init__(self):
+        if not isfinite(self.reference) or type(self.periodicity) is not int or self.periodicity < 1:
+            raise ValueError('Finite torsional reference and positive integer periodicity required')
+
+    def derivatives(self, phi: float) -> ScalarDerivatives:
+        if not isfinite(float(phi)):
+            raise ValueError('Finite torsional angle required')
+        n=self.periodicity
+        phase=n*(float(phi)-self.reference)
+        return ScalarDerivatives(sin(phase)/n,cos(phase),-n*sin(phase))

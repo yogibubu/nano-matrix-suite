@@ -128,13 +128,32 @@ def common_quadratic_coefficients(state, reference_frequencies_cm):
     is x_i = length_i q_i. Off-diagonal kinetic terms are retained.
     """
     state.modes()
+    return quadratic_operator_coefficients(state,reference_frequencies_cm)
+
+
+def quadratic_operator_coefficients(state,reference_frequencies_cm):
+    """Prepare a quadratic operator without imposing separate-surface stability.
+
+    A coupled electronic Hamiltonian or a promoted DVR coordinate can be
+    bounded even when one local adiabatic curvature is negative. Validate the
+    complete F/G packet here; stability belongs to the assembled operator.
+    The established independent harmonic consumer retains its modes() gate.
+    """
     omega = np.asarray(reference_frequencies_cm, float)
     n = len(state.reference_esalc)
+    f=np.asarray(state.force_constants_hartree,float)
+    metric=np.asarray(state.metric_inverse_amu,float)
+    gradient=np.zeros(n) if state.gradient_hartree is None else np.asarray(state.gradient_hartree,float)
+    if (f.shape!=(n,n) or metric.shape!=(n,n) or gradient.shape!=(n,)
+            or not state.coordinate_identity or not all(np.isfinite(a).all() for a in (f,metric,gradient,state.reference_esalc))
+            or not np.allclose(f,f.T,atol=1e-14,rtol=1e-12)
+            or not np.allclose(metric,metric.T,atol=1e-14,rtol=1e-12)
+            or np.min(np.linalg.eigvalsh(metric))<=0):
+        raise ValueError('finite symmetric force field and positive kinetic metric required')
     if omega.shape != (n,) or np.any(omega <= 0) or not np.all(np.isfinite(omega)):
         raise ValueError('positive common reference frequencies required')
     c = HESSIAN_EIGENVALUE_TO_CM / np.sqrt(CM_PER_HARTREE)
-    f = np.asarray(state.force_constants_hartree)
-    g = np.zeros(n) if state.gradient_hartree is None else np.asarray(state.gradient_hartree)
+    g = gradient
     displacement = np.asarray(state.reference_esalc)
     length = c / np.sqrt(omega)
     kq = f * length[:, None] * length * CM_PER_HARTREE

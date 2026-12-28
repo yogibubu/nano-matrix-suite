@@ -127,7 +127,7 @@ def test_real_keymaker_dispatch_and_failed_closure(tmp_path, capsys):
     from matrix_gui.keymaker_cli import run
     library = load_keymaker_protocol_library()
     protocol = library.resolve_action('prediction_assignment','kinetics.complete_crp')
-    assert protocol.protocol_id == 'kinetics-complete-crp.v1'
+    assert protocol.protocol_id == 'kinetics-complete-crp.v2'
     r = request(); path = tmp_path/'crp.json'; path.write_text(json.dumps(r))
     assert run(['--kinetics-complete-crp', str(path)]) == 0
     assert json.loads(capsys.readouterr().out)['qualified']

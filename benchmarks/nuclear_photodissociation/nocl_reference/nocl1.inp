@@ -1,0 +1,55 @@
+########################################################################
+###              Photodissociation on NOCl S1 surface                ###
+###                                                                  ###
+###                              With CAP                            ###
+###  This example input file is a very explicit one with many        ###
+###  comments and redundant inputs (i.e. setting default values).    ###
+###                                                                  ###
+########################################################################
+                   
+RUN-SECTION
+name = nocl1 
+propagation    # relaxation, continuation, exact are possible keywords
+tinit  =  0.0  # start time of integration, tinit=0 is the default
+tfinal = 25.0  # Integration is stoped at t=tfinal
+tout   =  1.0  # Output is written at tout intervals
+tpsi   =  1.0  # Wavef. is written at tout intervals (default tpsi=tout)
+title  =  NOCl S1  Propagation, (sin,HO,Leg/36,24,60). CAP
+auto           # output autocorrelation function
+steps          # information on integrator steps
+stop           # allows to stop the job in a controled way
+gridpop        # grid population of the single-particle functions
+psi            # wavefunction will be written
+end-run-section
+
+OPERATOR-SECTION
+opname = nocl1
+alter-labels
+CAP_rd = CAP [ 5.0 0.3 3 ]   # starting point, strength, order
+end-alter-labels
+end-operator-section
+
+SPF-BASIS-SECTION
+rd    = 5     # define the number of single-particle functions for each
+rv    = 5     # mode; the mode lables (here: rd, rv, theta) must
+theta = 5     # coincide with those given in the operator file
+end-spf-basis-section
+
+PRIMITIVE-BASIS-SECTION
+#Label    DVR  N   Parameter
+   rd     sin  36  3.800   5.600                  # N, xi, xf
+   rv     HO   24  2.136   0.272,eV  7.4667,AMU   # N, x-eq, freq., mass
+   theta  Leg  60  0       all                    # N, l_z, sym
+end-primitive-basis-section
+
+INTEGRATOR-SECTION
+CMF/var = 0.5, 1.0d-5            # initial step size (fs), CMF-accuracy
+BS/spf  =  8 , 1.0d-6            # order, accuracy, [initial step size]
+SIL/A   = 15 , 1.0d-6, standard  # order, accuracy, error-estimate
+end-integrator-section 
+ 
+INIT_WF-SECTION
+file = nocl0   # read initial wavefunction from relaxation calculation
+end-init_wf-section
+
+end-input

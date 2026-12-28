@@ -1,0 +1,79 @@
+ZAFF local–normal reduced PDVCI protocol, version 2
+Approved scope: user instruction 24 November 2026.
+Scientific owners: matrix_gf.mixed_reference; matrix_zaff.reduced_internal;
+matrix_architect.reduced_internal_protocol; matrix_pdvci.algebraic.
+
+1. Freeze chemical connectivity and individual physical primitives. Terminal
+   stretches (any element), independent torsions and inversions are local.
+   All other independent motions form the curvilinear normal complement.
+   Automatic selection and explicit local primitive selection use the same
+   GF owner. Redundant dihedrals about one acyclic internal bond share one
+   representative; ring large-amplitude coordinates can be declared explicitly.
+   Selected primitive rows must be linearly independent. Do not construct
+   symmetry combinations of separate local bonds.
+2. Diagonalize only the normal complement. Save complete transformed F and G,
+   including every quadratic potential and kinetic coupling. Exclusion from
+   the reference-direction construction never deletes these physical terms.
+3. Acquire diagonal local/normal energies and gradients on a finite frozen
+   plan. Stretching diagonal quartics remain analytic one-dimensional VPT2.
+   They are protected under every selected-space promotion. Never solve a
+   variational diagonal quartic stretching ladder in this reduced protocol.
+4. Fit each extended LAM on its entire acquired domain with a qualified
+   nonpolynomial function; no extrapolation. Perform the existing 1D DVR,
+   retain converged low eigenstates, and save ordered q/p operator integrals.
+   Couple LAM blocks and prune low states before further SAM–LAM coupling.
+5. Preserve all quadratic terms. Extend the potential using chemically near
+   two-index cubic/quartic terms and geminal bond–bond–bend cubics. Freeze the
+   coupling inventory before acquiring data. Count potential coefficients and
+   electronic energies/gradients independently from selected CI products.
+   Geometric kinetic terms need no electronic acquisition; control their
+   representation separately and preserve operator ordering.
+6. Construct the complete analytic second-order reference and properties once.
+   Reuse X and saved generators. Promote selected interactions by subtracting
+   their existing internal perturbative contributions; no repeated external
+   SAM sums. Coordinate, Hamiltonian and transition conventions are common.
+7. Target preliminary computed GVPT2 assignments, not experimental agreement.
+   Use overlap and character for continuation. Candidate energy/occupation
+   limits and mixing screens are declared in advance; check enlargements.
+   Require frequency changes <=0.2 cm-1 and relative intensity changes <=1%
+   on substantial successive increments and independent domain controls.
+   Domain exhaustion is reported separately from convergence.
+8. A reference state decoupled in the saved normal form can remain analytic
+   while an excited polyad is refined. fixed_normal_form_states validates
+   this condition and excludes the same internal contact rotations in both
+   H and properties. A coupled reference state must join its reference polyad.
+   This is a declared partition, not a complete-VCI convergence assertion.
+9. Preserve checkpoint identities when the new classification selects exactly
+   the same physical rows and transformed arrays. Write a separate coordinate
+   selection audit. Changed physical coordinates require a new acquisition
+   identity, never silent relabeling or reuse at mismatched geometries.
+10. Heavy computation only on verified Oracle or Mac Studio. Existing
+    observations and reference operators are resumed. Count full acquisition,
+    operator preparation and selected-space elapsed costs separately.
+
+Reuse audit: the mixed GF solver already preserves off-diagonal F/G; the
+missing capability was chemical automatic selection and shared explicit
+selection. This version extends that owner, reuses the existing graph bridge
+routine and existing PDVCI projection/selection. Ordered kinetic compaction
+uses the native boson owner and preserves same-coordinate factor ordering.
+Old immutable KeyMaker v1 catalog entries remain unchanged; this v2 chemical
+selection is consumed directly by the production molecular adapters.
+
+Mandatory polyad membership uses the ACTUAL retained H1+H2 state coupling
+and the uncoupled harmonic/contracted-DVR energy separation, with initial
+ratio threshold 0.1. Exactly degenerate nonzero contacts remain compulsory.
+This bounds seed expansion, not the Hamiltonian or external dressing.
+The existing promotion ranker includes both the bare and saved normal-form
+residuals, so induced second-order resonances absent from the bare matrix
+remain visible. Refine against frequency/intensity tolerances and independent
+windows; threshold choice or resource exhaustion never certifies convergence.
+The generic PDVCI API preserves its legacy default; production target adapters
+select this state-specific policy explicitly by default.
+
+Targeted resonance expansion seeds only significant DIRECT target partners.
+It never recursively expands the entire graph of their weakly populated
+partners. Subsequent additions use the existing wavefunction-weighted PDVCI
+residual/generator ranker. Promoting selected states does not automatically
+flood their whole connected component. Legacy recursive closure remains an
+explicit compatibility option. The physical reference and all couplings are
+identical in either policy; frequency/intensity controls determine completion.

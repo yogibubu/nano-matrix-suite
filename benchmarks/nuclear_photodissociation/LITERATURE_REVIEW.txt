@@ -1,0 +1,58 @@
+PHOTODISSOCIATION — literature assessment, 7 November 2026
+
+The target goes beyond a radial absorption curve. Contemporary comparisons must
+include resolved internal states, multistate dynamics and actual resource cost.
+
+1. Pezzella, Yurchenko and Tennyson, PCCP 23, 16390–16400 (2021).
+   https://doi.org/10.1039/D1CP02162A
+   Variational bound/continuum discretization and smoothing for diatomics.
+   Public HCl potential and dipole tables have been retrieved from Europe PMC.
+   Use for external numerical checks; this is not the proposed novel application.
+
+2. Pezzella, Tennyson and Yurchenko, MNRAS 514, 4413–4425 (2022).
+   https://doi.org/10.1093/mnras/stac1634
+   Temperature-dependent HCl/HF photodissociation with several electronic states.
+   Establishes temperature and multiple states as baseline capabilities.
+
+3. Pezzella et al., PCCP 26, 27519–27529 (2024).
+   https://doi.org/10.1039/D4CP02771J
+   EVEREST/EXOCSMOOTH provides rotationally and vibrationally resolved HCN
+   spectra with experimental comparison. Exact internal-coordinate nuclear
+   dynamics and thermal spectra already exist for a triatomic molecule.
+
+4. Ni et al., RAS Techniques and Instruments 4, rzaf020 (2025).
+   https://doi.org/10.1093/rasti/rzaf020
+   ExoPhoto supplies temperature-dependent data from multiple theoretical and
+   experimental sources, including selected product branching information.
+   It is a comparison data source, not evidence that one solver is superior.
+
+5. Mant, Tran, Gomez, Cigrang and Worth, JCP 164, 084701 (2026).
+   https://doi.org/10.1063/5.0314493
+   Full-vibrational-dimensionality direct quantum dynamics of phenol/water
+   clusters connects nonadiabatic state crossings to H-loss probability.
+   A few-mode adiabatic spectrum would not match this physical coverage.
+
+6. Ma and Worth, PCCP 28, 25748–25763 (2026).
+   https://doi.org/10.1039/D6CP02996E
+   Eight-state, nine-coordinate CH2OO direct quantum dynamics examines the
+   preparation of coupled potentials. Explicit quantitative fragment flux
+   remains a useful observable for a controlled independent comparison.
+
+7. del Mazo-Sevillano, Gomez-Carrasco, Aguado and Roncero, PCCP 28,
+   12973–12981 (2026). https://doi.org/10.1039/D6CP01221C
+   Multistate diabatic neural potentials and quantum nonadiabatic CH2+ dynamics.
+   Smooth electronic character and interstate couplings are already central
+   to current dissociation calculations and must enter any multistate comparison.
+
+8. RmatReact formulation, primary article:
+   https://pmc.ncbi.nlm.nih.gov/articles/PMC6710894/
+   Inner-region nuclear states coupled to outer scattering channels are
+   established. Reusing that architecture is sound, but not itself a novelty.
+
+Comparison decision
+Use published frozen surfaces first. Match the Hamiltonian and initial state,
+including rotational factors, before comparing solvers or wall time. Then test
+our existing V2PTD+DVR/dressed-VCI contraction at equal error in the physical
+observables: absolute cross section, fragment vibrational populations, threshold
+behavior, resonance positions/widths and thermal or flux-weighted yields.
+A prospective efficiency advantage must be demonstrated, not assumed.

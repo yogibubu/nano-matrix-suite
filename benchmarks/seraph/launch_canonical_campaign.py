@@ -8,11 +8,11 @@ import argparse
 
 
 ROOT = Path(__file__).resolve().parent
-PYTHON = "/example/local-workspace/.venvs/matrix/bin/python3"
+PYTHON = "/Users/vincenzobarone/.venvs/matrix/bin/python3"
 RUNNER = ROOT / "run_multiseed_ga.py"
 _LOCAL_FRAGMENTS = ROOT / "rigid_fragments"
 _MANUSCRIPT_FRAGMENTS = (
-    Path("/example/local-workspace/Documents/git/manuscripts/SERAPH/references")
+    Path("/Users/vincenzobarone/Documents/git/manuscripts/SERAPH/references")
 )
 FRAGMENTS = (
     _LOCAL_FRAGMENTS

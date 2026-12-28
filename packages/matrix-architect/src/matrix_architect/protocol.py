@@ -11,7 +11,7 @@ from enum import Enum
 from typing import Any, Mapping
 
 
-ZAFF_PROTOCOL_SCHEMA = "matrix.architect.zaff_force_field_protocol.v1"
+ZAFF_PROTOCOL_SCHEMA = "matrix.architect.zaff_force_field_protocol.v2"
 ZAFF_PROTOCOL_NORMATIVE = True
 _LEVEL_ORDER = {
     "ZAFF0": 0,
@@ -25,23 +25,19 @@ _LEVEL_ORDER = {
 def available_zaff_levels(force_field: Any) -> tuple[ZaffFieldLevel, ...]:
     """Return the compiled ZAFF levels exposed by an ARCHITECT field."""
 
-    # ZAFF0 is the rigid exploration projection.  A QM-Hessian-backed build
-    # exposes both the fitted diagonal ZAFF1 field and the complete harmonic
-    # ZAFF2 field.  Planned points alone never promote a field to ZAFF3.
     levels = [ZaffFieldLevel.ZERO]
-    if (
-        force_field.metadata.get("source_xyzin")
-        and getattr(force_field,"hessian_hartree_per_bohr2",None) is not None
-    ):
-        levels.extend((ZaffFieldLevel.ONE, ZaffFieldLevel.TWO))
+    if force_field.metadata.get("source_xyzin"):
+        levels.append(ZaffFieldLevel.ONE)
+    if force_field.hessian_hartree_per_bohr2 is not None:
+        levels.append(ZaffFieldLevel.TWO)
     model = getattr(force_field, "anharmonic_model", None)
     if str(getattr(model, "status", "")).upper() == "COMPILED":
         levels.append(ZaffFieldLevel.THREE)
-    if getattr(force_field,"native_zaff4_runtime",False):
-        certificate=force_field.metadata.get("zaff4_certificate",{})
-        required=("parent_zaff3_qualified","local_derivatives_passed","reference_jet_preserved","independent_holdouts_passed","asymptotic_controls_passed","rank_support_verified")
-        if certificate.get("status")=="qualified" and all(certificate.get(k) is True for k in required):
-            levels=list(ZaffFieldLevel)
+    if (
+        ZaffFieldLevel.THREE in levels
+        and bool(force_field.metadata.get("zaff4_rank_complete", False))
+    ):
+        levels.append(ZaffFieldLevel.FOUR)
     return tuple(levels)
 
 
@@ -55,8 +51,8 @@ def select_zaff_level(
         return available[-1]
     value = requested.value if isinstance(requested, ZaffFieldLevel) else str(requested).strip()
     aliases = {
-        "Z0": "ZAFF0", "FAST": "ZAFF0", "ZAFF-FAST": "ZAFF0",
-        "Z1": "ZAFF1", "Z2": "ZAFF2", "Z3": "ZAFF3", "Z4": "ZAFF4",
+        "FAST": "ZAFF0", "ZAFF-FAST": "ZAFF0",
+        **{f"Z{index}": f"ZAFF{index}" for index in range(5)},
     }
     value = aliases.get(value.upper(), value)
     try:
@@ -79,7 +75,7 @@ class GeometrySource(str, Enum):
 
 class ZaffFieldLevel(str, Enum):
     ZERO = "ZAFF0"
-    FAST = "ZAFF0"  # compatibility alias for the former public name
+    FAST = "ZAFF0"  # Backward-compatible name; ZAFF0 is the canonical level.
     ONE = "ZAFF1"
     TWO = "ZAFF2"
     THREE = "ZAFF3"
@@ -102,6 +98,7 @@ class ZaffProtocolManifest:
     qm_hessian_available: bool = False
     anharmonic_available: bool = False
     targeted_qm_calculations: tuple[Mapping[str, Any], ...] = ()
+    promotion_certifications: tuple[Mapping[str, Any], ...] = ()
     schema: str = ZAFF_PROTOCOL_SCHEMA
     primitive_contract_hash: str = ""
     sonic_contract_hash: str = ""
@@ -141,20 +138,23 @@ class ZaffProtocolManifest:
         level_order = tuple(_LEVEL_ORDER[level.value] for level in levels)
         if len(set(level_order)) != len(level_order) or level_order != tuple(sorted(level_order)):
             raise ValueError("ZAFF field levels must be unique and monotonically ordered")
-        if (ZaffFieldLevel.ONE in levels or ZaffFieldLevel.TWO in levels) and not (
-            self.qm_geometry_available or self.qm_hessian_available
-        ):
-            raise ValueError("ZAFF1 and ZAFF2 require QM geometry or Hessian provenance")
-        if ZaffFieldLevel.TWO in levels and ZaffFieldLevel.ONE not in levels:
-            raise ValueError("ZAFF2 requires ZAFF1")
+        if ZaffFieldLevel.ONE in levels and not self.qm_geometry_available:
+            raise ValueError("ZAFF1 requires reference-geometry provenance")
+        if ZaffFieldLevel.TWO in levels and not self.qm_hessian_available:
+            raise ValueError("ZAFF2 requires complete QM-Hessian provenance")
         if ZaffFieldLevel.THREE in levels and not self.anharmonic_available:
             raise ValueError("ZAFF3 requires anharmonic provenance")
-        if ZaffFieldLevel.THREE in levels and ZaffFieldLevel.TWO not in levels:
-            raise ValueError("ZAFF3 requires ZAFF2")
-        if ZaffFieldLevel.FOUR in levels:
-            if ZaffFieldLevel.THREE not in levels:raise ValueError("ZAFF4 requires ZAFF3")
-            required={"rank_support_verified","four_primitive_native_support","reference_jet_preserved","independent_holdouts_passed","asymptotic_controls_passed"}
-            if not all(diagnostics.get(k) is True for k in required):raise ValueError("ZAFF4 promotion requires native support, invariant reference jet and independent validation")
+        for lower, upper in zip(ZaffFieldLevel, tuple(ZaffFieldLevel)[1:]):
+            if upper in levels and lower not in levels:
+                raise ValueError(f"{upper.value} requires {lower.value}")
+        certified_targets = {
+            str(item.get("target_level", "")): bool(item.get("passed", False))
+            for item in self.promotion_certifications
+            if item.get("schema") == "matrix.architect.zaff_promotion_certification.v1"
+        }
+        for level in levels[1:]:
+            if certified_targets.get(level.value) is not True:
+                raise ValueError(f"{level.value} requires a passed promotion certificate")
         for calculation in self.targeted_qm_calculations:
             mode = str(calculation.get("geometry_mode", "")).upper()
             terms = calculation.get("terms", ())
@@ -199,6 +199,7 @@ class ZaffProtocolManifest:
             "qm_hessian_available": self.qm_hessian_available,
             "anharmonic_available": self.anharmonic_available,
             "targeted_qm_calculations": [dict(item) for item in self.targeted_qm_calculations],
+            "promotion_certifications": [dict(item) for item in self.promotion_certifications],
             "primitive_contract_hash": self.primitive_contract_hash,
             "sonic_contract_hash": self.sonic_contract_hash,
             "ring_contract_hash": self.ring_contract_hash,

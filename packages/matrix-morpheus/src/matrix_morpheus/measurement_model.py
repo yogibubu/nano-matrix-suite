@@ -66,6 +66,11 @@ from .coordinate_model import (
     _incremental_column_rank,
 )
 
+# Hertz-level rotational convergence requires a tighter internal-coordinate
+# realization than LINK's general optimization default (1e-9). Keep the
+# ESALC targets and their back-transformation accurate on the same scale.
+GIC_BACKTRANSFORM_TOLERANCE = 1.0e-12
+
 SEMIEXP_CHECKPOINT_SCHEMA = "oracle.semiexp.checkpoint.v1"
 SUPPORTED_SEMIEXP_CHECKPOINT_SCHEMAS = (SEMIEXP_CHECKPOINT_SCHEMA,)
 ROTATIONAL_COMPONENTS = ("A", "B", "C")
@@ -394,6 +399,7 @@ def _displace_along_gics(
             coords,
             target_q,
             evaluate,
+            tolerance=GIC_BACKTRANSFORM_TOLERANCE,
         )
         if result.converged:
             return result.coordinates_angstrom
@@ -404,12 +410,14 @@ def _displace_along_gics(
             result.coordinates_angstrom,
             target_q,
             evaluate,
+            tolerance=GIC_BACKTRANSFORM_TOLERANCE,
         )
     else:
         result = nonlinear_internal_coordinate_step(
             coords,
             target_q,
             evaluate,
+            tolerance=GIC_BACKTRANSFORM_TOLERANCE,
             cartesian_from_q=cartesian_from_q,
         )
     if not result.converged:

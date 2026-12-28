@@ -985,6 +985,10 @@ def _handler_for(state: KeymakerApplicationState):
                     result = state.run_refine_structure(payload)
                 elif self.path == "/api/build-peptide":
                     result = state.run_build_peptide(payload)
+                elif self.path == "/api/esalc-input":
+                    from .esalc_editor import prepare_esalc_input
+
+                    result = prepare_esalc_input(payload)
                 elif self.path == "/api/pipeline":
                     result = state.update_pipeline(payload)
                 elif self.path == "/api/seraph":

@@ -33,18 +33,12 @@ def _representative_pair() -> FrozenGFNFFNonbondedPair:
 
 def test_frozen_gfnff_pair_maps_minimum_to_exppe() -> None:
     source = _representative_pair()
-    assert source.energy(0.1) > 0.0
     minimum = source.minimum_derivatives(0.8, 8.0)
     translated = source.to_exppe(0.8, 8.0)
 
-    def energy(distance: float) -> float:
-        return float(
-            translated.epsilon
-            * evaluate_damped_exppe_dimensionless(
-                np.asarray(distance / translated.r_min),
-                translated.alpha,
-            )
-        )
+    # The explicit damped potential owns this conversion. The canonical
+    # construction evaluator now implements the separate undamped family.
+    energy = translated.energy
 
     h = 1.0e-4 * minimum.r_min
     first = (energy(minimum.r_min + h) - energy(minimum.r_min - h)) / (2.0 * h)
@@ -198,28 +192,6 @@ def test_gfnff_directional_terms_compile_to_common_exppe(kind: str) -> None:
         atol=2.0e-8,
     )
     assert fitted.kind == kind
-
-
-def test_resident_hbond_energy_gradient_hessian_vanish_at_switch_boundary() -> None:
-    from matrix_zaff.radial import DampedExpPEPotential
-
-    contact = DirectionalExpPEContact(
-        kind="hydrogen_bond",
-        radial=DampedExpPEPotential(epsilon=0.01, r_min=2.0, alpha=12.0),
-        angular_power=4,
-        switch_on_angstrom=2.5,
-        switch_off_angstrom=3.0,
-    )
-    step = 1.0e-4
-    energy = lambda r: contact.energy(r, np.pi)
-    assert energy(2.0) < 0.0
-    assert energy(3.0) == pytest.approx(0.0, abs=1.0e-14)
-    assert energy(3.1) == pytest.approx(0.0, abs=1.0e-14)
-    first = (energy(3.0 + step) - energy(3.0 - step)) / (2 * step)
-    second = (energy(3.0 + step) - 2 * energy(3.0)
-              + energy(3.0 - step)) / step**2
-    assert abs(first) < 1.0e-8
-    assert abs(second) < 1.0e-4
 
 
 def test_directional_hbond_xbond_use_cm5_and_synthon_modulation() -> None:

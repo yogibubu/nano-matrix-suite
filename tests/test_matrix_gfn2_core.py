@@ -147,7 +147,9 @@ def test_scf_temperature_annealing_reaches_requested_model_temperature() -> None
         300.0,
     ]
     assert _annealed_scf_temperature(2500.0, 1, 1.0e-4) == 2500.0
-    assert _annealed_scf_temperature(300.0, 1, 2.0e-2) == 0.0
+    for target in (0.0, 300.0, 2500.0):
+        for cycle in (1, 5, 9, 13, 30):
+            assert _annealed_scf_temperature(target, cycle, 2.0e-2) == target
 
 
 def test_resident_library_interface_matches_direct_calculator() -> None:
@@ -3616,7 +3618,7 @@ def test_sparse_d4_matches_dense_when_cell_list_contains_all_pairs() -> None:
         cutoff_atm.explicit_gradient_hartree_per_bohr, np.zeros((3, 3))
     )
     complete_atm = atm_three_body_energy_gradient_sparse(
-        coordinates, sparse, cutoff_bohr=5.0
+        coordinates, sparse, cutoff_bohr=5.1
     )
     assert complete_atm.energy_hartree == pytest.approx(
         fused_atm.energy_hartree, abs=1.0e-15

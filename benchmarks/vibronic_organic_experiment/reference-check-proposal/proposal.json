@@ -1,0 +1,26 @@
+{
+  "status": "prepared-awaiting-finite-budget-approval",
+  "new_electronic_job_budget": 2,
+  "total_new_electronic_budget_after_revision": 26,
+  "protocol": "dvr-sparse-analytic-fit.v1",
+  "threads_per_job": 32,
+  "memory_gb_per_job": 128,
+  "maximum_concurrent_jobs": 2,
+  "purpose": "Check energy and gradient compatibility of the supplied equilibrium anchors with the 24 completed scan points; no optimization, midpoint or dense-grid acquisition",
+  "files": [
+    {
+      "file": "pterphenyl-S0-reference-check.gjf",
+      "sha256": "0d6f134fce37f68a00ca032f9534b4837b3acf1735c92608579484a831bfaf62",
+      "state": "S0",
+      "source_sha256": "c3bff0376853b67ee938524eca58f1d53fec59b7e9d3fb281e80d7a40102e934",
+      "route": "#p PBE1PBE/6-31G(d,p) Force"
+    },
+    {
+      "file": "pterphenyl-S1-reference-check.gjf",
+      "sha256": "91089aaa613fafae31ee98ab686edc26e0630e90775a2ee2ac8f231bda245bff",
+      "state": "S1",
+      "source_sha256": "2abca981dd783543da6ba8d8d731653002557e0d5f3c376fd891482a5f224379",
+      "route": "#p PBE1PBE/6-31G(d,p) TD=(Singlets,Root=1) Force"
+    }
+  ]
+}

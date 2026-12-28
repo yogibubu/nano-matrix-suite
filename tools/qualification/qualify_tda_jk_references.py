@@ -21,7 +21,7 @@ from pyscf import scf,symm
 
 np=q.np
 REPORT=q.ROOT/"docs/reports/tda_jk_finalization_20261022"
-TRAIN=Path("/example/compute-workspace/MATRIX-runs/tda-dft-independent-20261022-v1/docs/reports/independent_dft_tda_20261022")
+TRAIN=Path("/home/enzo/MATRIX-runs/tda-dft-independent-20261022-v1/docs/reports/independent_dft_tda_20261022")
 
 
 def symmetry_states(mol,reference,vectors):
@@ -151,7 +151,7 @@ def calculate(system,method,basis):
         stage("std2 comparison")
         previous=None
         for cutoff in (15,20):
-            std,se,sx=q.std2_run(mf,folder/f"std2_{cutoff}",Path("/example/compute-workspace/.local/bin/std2"),
+            std,se,sx=q.std2_run(mf,folder/f"std2_{cutoff}",Path("/home/enzo/.local/bin/std2"),
                 ax,cutoff,x,baseline.excitation_energies_hartree)
             std["matched_to_baseline"]=std.pop("matched_to_backend")
             if previous is not None:std["previous_cutoff_to_current"]=q.assignment(previous[1],sx,previous[0]*q.EV,se*q.EV)

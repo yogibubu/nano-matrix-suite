@@ -1,7 +1,7 @@
 """Numerical compatibility at the scientific merge boundaries."""
 from importlib.util import module_from_spec, spec_from_loader
 from pathlib import Path
-import subprocess
+import hashlib
 import sys
 
 import numpy as np
@@ -14,9 +14,9 @@ ROOT = Path(__file__).resolve().parents[1]
 def main_rotor():
     name = "_matrix_reference_main_rotor"
     module = module_from_spec(spec_from_loader(name, loader=None))
-    source = subprocess.check_output([
-        "git", "show", "df97fb4dc52577127e1d66601254e5708c9e80b2:packages/matrix-rovib/src/matrix_rovib/native_rotor.py",
-    ], cwd=ROOT, text=True)
+    raw = (ROOT / 'tests/reference/rotor_main_df97fb4.py').read_bytes()
+    assert hashlib.sha256(raw).hexdigest() == 'e10ef72664355eef0a1b901606d5945e0947f480022ea30093bf5e68d109bca6'
+    source = raw.decode('utf-8')
     sys.modules[name] = module
     try:
         exec(compile(source, "<pinned main rotor>", "exec"), module.__dict__)

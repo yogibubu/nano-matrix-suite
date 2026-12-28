@@ -5,6 +5,7 @@ stencils determine relative phases for modes whose diagonal inertia derivative
 vanishes by symmetry. No electronic calculation or observable fitting is used.
 """
 from hashlib import sha256
+from itertools import permutations
 from pathlib import Path
 import re
 
@@ -41,24 +42,50 @@ def align_gaussian_normal_field(log_path, fchk_path, normal_derivatives, *, anha
     starts = [i for i,l in enumerate(lines) if 'Inertia Moments Derivatives w.r.t. Normal Modes' in l]
     if not starts:
         raise ValueError('Gaussian anharmonic inertia derivatives required for source gauge')
+    # Printed inertia rows use Cartesian x,y,z; the kinematic owner uses
+    # principal a,b,c. Read the explicit Gaussian axis labels before using
+    # these rows as signs. This applies to every source-mode permutation.
+    axis_order = None
+    for line in lines[starts[-1]+1:]:
+        axes = re.findall(r'[ABC]\(([xyz])\)', line)
+        if len(axes) == 3:
+            axis_order = ['xyz'.index(axis) for axis in axes]
+            break
+    if axis_order is None or sorted(axis_order) != [0, 1, 2]:
+        raise ValueError('explicit principal-axis labels required for inertia phase anchors')
     source = np.zeros((n,3)); seen=set()
     for line in lines[starts[-1]+1:]:
         match=re.match(r'\s*Q\(\s*(\d+)\)\s+(.+)',line)
         if not match: continue
         a=int(match[1]); h=mapping[a-1]-1
         if h in seen:raise ValueError('duplicate inertia derivative mode')
-        source[h]=np.asarray([float(v) for v in match[2].split()[:6]])[[0,2,5]]
+        source[h]=np.asarray([float(v) for v in match[2].split()[:6]])[[0,2,5]][axis_order]
         seen.add(h)
         if len(seen)==n:break
     if len(seen)!=n:raise ValueError('incomplete inertia derivative mode table')
     kin=rovibrational_kinematics_from_modes(xyz,masses,modes)
     target=kin.inertia_derivatives_amu_sqrt_ang[:3].T
-    for i in range(n):
-        if max(abs(source[i]))>1e-4:
-            phase=int(np.sign(source[i]@target[i]))
-            if phase==0 or not np.allclose(source[i]*phase,target[i],rtol=2e-4,atol=2e-5):
-                raise ValueError('inertia derivatives and FCHK modes disagree beyond print precision')
-            anchors[i]=phase
+    # Gaussian can print the inertia tensor in a different principal-axis
+    # order. Match one axis permutation globally before comparing mode phases.
+    active = np.max(abs(source), axis=1) > 1e-4
+    axis_orders = [
+        order for order in permutations(range(3))
+        if np.allclose(abs(source[active]), abs(target[active][:, order]),
+                       rtol=2e-4, atol=2e-5)
+    ]
+    phase_candidates = []
+    for order in axis_orders:
+        reference = target[active][:, order]
+        signs = np.sign(np.einsum("ij,ij->i", source[active], reference)).astype(int)
+        if np.all(signs) and np.allclose(source[active] * signs[:, None], reference,
+                                        rtol=2e-4, atol=2e-5):
+            phase_candidates.append((order, signs))
+    if not phase_candidates:
+        raise ValueError('inertia derivatives and FCHK modes disagree beyond print precision')
+    axis_order, phases_from_inertia = phase_candidates[0]
+    if any(not np.array_equal(signs, phases_from_inertia) for _, signs in phase_candidates):
+        raise ValueError('inertia-axis ordering leaves ambiguous source mode phases')
+    anchors.update(zip(np.flatnonzero(active), phases_from_inertia, strict=True))
     # The saved numerical-displacement directions provide signed source-mode
     # evidence even when Gaussian truncates its printed displaced Hessians.
     # Verify every direction against the same-checkpoint mass metric; reject
@@ -186,6 +213,8 @@ def align_gaussian_normal_field(log_path, fchk_path, normal_derivatives, *, anha
         'log_sha256':sha256(log_path.read_bytes()).hexdigest(),
         'fchk_sha256':sha256(fchk_path.read_bytes()).hexdigest(),
         'phases_harmonic_order':phases.tolist(),
+        'printed_inertia_cartesian_to_principal_permutation':axis_order,
+        'inertia_axis_order': [int(i) for i in axis_order],
         'inertia_phase_anchors':int(np.count_nonzero(np.max(abs(source),axis=1)>1e-4)),
         'checkpoint_displacement_phase_anchors':displacement_anchors,
         'hessian_phase_constraints':len(edges),

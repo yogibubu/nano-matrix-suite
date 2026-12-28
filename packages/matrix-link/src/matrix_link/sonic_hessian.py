@@ -674,6 +674,44 @@ def sonic_hessian_from_cartesian_gradients(
     return hessian
 
 
+def _project_sonic_energy_curvatures(
+    plan: SonicHessianPlan,
+    definition,
+    coordinates_angstrom: np.ndarray,
+    masses_amu: np.ndarray,
+    energies: Mapping[str, float],
+    intrinsic_hessian: np.ndarray,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Project the SONIC energy derivatives through the mass-weighted tangent."""
+    from matrix_zaff.bmatrix_derivative import build_sparse_gic_b_matrix_derivative
+
+    slopes = np.zeros(plan.coordinate_count)
+    for row in plan.coordinates:
+        key = f"q{row.index + 1:03d}"
+        plus = energies[f"{key}-plus"]
+        minus = energies.get(f"{key}-minus", plus)
+        slopes[row.index] = (plus - minus) / (2 * row.step)
+
+    b = np.asarray(build_gic_b_matrix(definition, coordinates_angstrom=coordinates_angstrom).rows)
+    inverse_sqrt_mass = np.repeat(1 / np.sqrt(masses_amu), 3)
+    weighted_b = b * inverse_sqrt_mass
+    if np.linalg.matrix_rank(weighted_b) != plan.coordinate_count:
+        raise ValueError("SONIC energy projection requires a full-rank Wilson matrix")
+    lift = inverse_sqrt_mass[:, None] * np.linalg.pinv(weighted_b)
+    derivative = build_sparse_gic_b_matrix_derivative(
+        definition, coordinates_angstrom=coordinates_angstrom
+    )
+    geometric = lift.T @ derivative.contract_internal_gradient(slopes) @ lift
+    projected = intrinsic_hessian.copy()
+    projected[np.diag_indices_from(projected)] += np.diag(geometric)
+    for point in plan.points:
+        if point.role == "mixed-plus-plus":
+            left, right = point.active_coordinates
+            projected[left, right] += (geometric[left, right] + geometric[right, left]) / 2
+            projected[right, left] = projected[left, right]
+    return projected, slopes
+
+
 def acquire_sonic_hessian(
     xyzin_path: Path | str,
     *,
@@ -775,6 +813,10 @@ def acquire_sonic_hessian(
         point.key: np.asarray(evaluation.coordinates_angstrom, dtype=float)
         for point, evaluation in evaluated
     }
+    definition = read_gic_definition_from_xyzin(source)
+    intrinsic_force = slopes = None
+    numbers = np.asarray([atomic_number(atom) or 0 for atom in geometry.atoms], dtype=int)
+    masses = np.asarray([atomic_mass(int(number)) for number in numbers], dtype=float)
     if plan.property_source == "cartesian-gradient":
         gradients = {}
         for point, evaluation in evaluated:
@@ -784,7 +826,6 @@ def acquire_sonic_hessian(
                     f"backend returned no Cartesian gradient at {point.key}"
                 )
             gradients[point.key] = np.asarray(gradient, dtype=float)
-        definition = read_gic_definition_from_xyzin(source)
         force_constants = sonic_hessian_from_cartesian_gradients(
             plan,
             definition,
@@ -792,10 +833,11 @@ def acquire_sonic_hessian(
             gradients,
         )
     else:
-        force_constants = sonic_hessian_from_energies(plan, energies)
+        intrinsic_force = sonic_hessian_from_energies(plan, energies)
+        force_constants, slopes = _project_sonic_energy_curvatures(
+            plan, definition, geometry.coordinates_angstrom, masses, energies, intrinsic_force
+        )
 
-    numbers = np.asarray([atomic_number(atom) or 0 for atom in geometry.atoms], dtype=int)
-    masses = np.asarray([atomic_mass(int(number)) for number in numbers], dtype=float)
     coordinates_bohr = np.asarray(geometry.coordinates_angstrom, dtype=float) / BOHR_TO_ANGSTROM
     ncart = coordinates_bohr.size
     geometry_input = HessianInput(
@@ -819,7 +861,7 @@ def acquire_sonic_hessian(
     )
     b_matrix = np.asarray(
         build_gic_b_matrix(
-            read_gic_definition_from_xyzin(source),
+            definition,
             coordinates_angstrom=np.asarray(geometry.coordinates_angstrom, dtype=float),
         ).rows,
         dtype=float,
@@ -850,6 +892,12 @@ def acquire_sonic_hessian(
         "normal_mode_basis_contract": "mass-weighted orthonormal Cartesian modes; 3N-6 rows",
         "gf_block_labels": list(gf.block_labels),
     }
+    if intrinsic_force is not None:
+        payload.update(
+            curvature_frame="cartesian_projected_in_sonic_basis",
+            intrinsic_force_constants_hartree_per_sonic_unit2=intrinsic_force.tolist(),
+            energy_gradient_hartree_per_sonic_unit=slopes.tolist(),
+        )
     result_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
     return SonicHessianResult(
         plan=plan,

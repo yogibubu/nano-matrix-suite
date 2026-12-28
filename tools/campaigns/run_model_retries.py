@@ -16,7 +16,7 @@ import time
 
 
 PRESETS = Path(__file__).with_name("model_retry_presets.json")
-DEFAULT_ROOT = Path("/example/compute-workspace/Documents/MATRIX-projects/systematic-five-models-20260910")
+DEFAULT_ROOT = Path("/home/enzo/Documents/MATRIX-projects/systematic-five-models-20260910")
 
 
 def load_presets() -> dict:

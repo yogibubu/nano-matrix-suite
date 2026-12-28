@@ -106,6 +106,10 @@ def hydrogen_abstraction_contacts(contract, *, abstractor_fragment_id,
 
 def reaction_contacts_from_request(contract, request):
     """Public reaction-intent adapter; new reactions add providers, not pivot input."""
+    if request.get('kind') == 'trigonal-carbon-addition':
+        return trigonal_carbon_addition_contacts(contract,
+            attacking_fragment_id=request['attacking_fragment_id'],
+            attacking_atomic_numbers=request['attacking_atomic_numbers'])
     if request.get('kind') == 'oracle-contacts':
         return contacts_from_oracle_channels(contract,
             channel_by_contact=request['channel_by_contact'],
@@ -116,6 +120,62 @@ def reaction_contacts_from_request(contract, request):
         abstractor_fragment_id=request['abstractor_fragment_id'],
         abstractor_atomic_numbers=request['abstractor_atomic_numbers'],
         donor_channels=request['donor_channels'])
+
+
+def trigonal_carbon_addition_contacts(contract, *, attacking_fragment_id,
+                                      attacking_atomic_numbers):
+    """Enumerate a declared addition family from the frozen primary graph.
+
+    Both three-coordinate carbons of every eligible C--C bond are retained,
+    independently of their separation from the attacking fragment. This is a
+    reaction-intent adapter, not an inference of reaction feasibility or of
+    electronic bond orders from the intermolecular reference geometry.
+    """
+    topology = contract.primary_topology
+    fragments = {f.fragment_id: set(f.atoms) for f in topology.fragments}
+    if attacking_fragment_id not in fragments:
+        raise ValueError('attacking fragment is absent from the frozen topology')
+    elements = tuple(attacking_atomic_numbers)
+    if not elements or any(not isinstance(z, int) or z <= 0 for z in elements):
+        raise ValueError('explicit attacking elements required')
+    source = fragments[attacking_fragment_id]
+    numbers = topology.atomic_numbers
+    attackers = {a for a in source if numbers[a-1] in elements}
+    if not attackers:
+        raise ValueError('attacking elements have no sites in their fragment')
+    adjacency = {a: set() for a in range(1, topology.natoms+1)}
+    for a, b in topology.bonds:
+        adjacency[a].add(b); adjacency[b].add(a)
+    pairs = [tuple(sorted((a, b))) for a, b in topology.bonds
+             if a not in source and b not in source and numbers[a-1] == numbers[b-1] == 6
+             and len(adjacency[a]) == len(adjacency[b]) == 3]
+    provenance = {}
+    for primitive in contract.primitive_candidates:
+        if primitive.function == 'R' and len(primitive.atoms) == 2:
+            provenance.setdefault(frozenset(primitive.atoms), []).append(primitive.candidate_id)
+    targets = {a for pair in pairs for a in pair}
+    permutations = topology.symmetry_permutations or (tuple(range(1, topology.natoms+1)),)
+    contacts = []
+    for target in sorted(targets):
+        ids = tuple(sorted({p for pair in pairs if target in pair
+                            for p in provenance.get(frozenset(pair), ())}))
+        if not ids:
+            raise ValueError('eligible C-C bond lacks frozen primitive provenance')
+        for attacker in sorted(attackers):
+            orbit = {(perm[target-1], perm[attacker-1]) for perm in permutations}
+            if any(a not in targets or b not in attackers for a, b in orbit):
+                raise ValueError('addition intent splits a stored symmetry orbit')
+            orbit_id = hashlib.sha256(json.dumps(sorted(orbit)).encode()).hexdigest()[:16]
+            contacts.append(ReactionContact(
+                contact_id=f'ADDITION:{target:06d}:{attacker:06d}',
+                endpoint_a=ContactEndpoint('ATOM', str(target)),
+                endpoint_b=ContactEndpoint('ATOM', str(attacker)),
+                channel_id='CC-addition', symmetry_orbit_id='REACTION:'+orbit_id,
+                primitive_candidate_ids=ids, provider='ORACLE_FROZEN_TRIGONAL_CARBON_ADDITION',
+                provenance='declared three-coordinate C-C addition family; frozen bonds; no distance filter'))
+    if not contacts:
+        raise ValueError('no eligible three-coordinate C-C addition sites')
+    return OracleReactionContacts(topology.topology_hash, contract.reference_geometry_sha256, tuple(contacts))
 
 
 def contacts_from_oracle_channels(contract, *, channel_by_contact, distance_scales=None):

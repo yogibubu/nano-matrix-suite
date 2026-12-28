@@ -1,0 +1,54 @@
+{
+  "schema": "matrix.keymaker.protocol_manifest.v1",
+  "protocol_id": "sati-coupled-thermal-vibronic.v19",
+  "manifest_version": "19.0.0",
+  "status": "approved",
+  "owner_operation": "trinity",
+  "entrypoint": "KEYMAKER",
+  "title": "Reference-completed AS/AH with an exact shared Gaussian optical span",
+  "summary": "Complete both optical banks exactly in a shared independent-state eigenbasis; converge only the coupled-minus-independent response while preserving original controls.",
+  "calculation_protocol": "spectroscopy.variational.v1",
+  "aliases": [],
+  "dependencies": [
+    "sati-coupled-thermal-vibronic.v18"
+  ],
+  "routes": [],
+  "inputs": [
+    {
+      "name": "configuration",
+      "schema": "matrix.trinity.coupled_thermal_request.v19",
+      "required": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "result",
+      "schema": "matrix.trinity.coupled_thermal_result.v19",
+      "required": true
+    }
+  ],
+  "gates": [
+    "Same identified curvilinear AS/AH endpoint fields, MC-DFT energy anchors, 300 K temperature and FC/HT data in independent and coupled comparisons",
+    "No DVR block or promoted coordinate: every physical mode remains in the full quadratic oscillator model",
+    "Retain all quadratic potential and momentum terms and state-specific Wilson metrics",
+    "Joint signed optical and NAC phase qualification and single subtraction of retained-state curvature/HT response",
+    "Declare require_positive or retain_in_local_response for final curvatures; the initial thermal Hamiltonian remains stable",
+    "Checkpoint each optical recurrence and verify the optical sum rule, quadrature and coefficient-basis convergence without renormalizing missing intensity",
+    "Reuse only completed electronic data; new electronic acquisition is outside this protocol",
+    "Use the actual eigenfrequencies, centres and complete mode transformations of every independent surface, including the identical auxiliary state in both comparisons",
+    "Electronic couplings conserve the auxiliary occupation exactly; store only equal-occupation Gaussian blocks with no coefficient cutoff",
+    "Use rho0_exact + rho_coupled_basis - rho_independent_basis with both coefficients fixed at one and no amplitude rescaling",
+    "Retain the original memory, state, quadrature and spectral-basis tolerances; require independent optical completeness and nonnegative-area checks",
+    "Preserve old checkpoints and fingerprint the new numerical basis separately",
+    "Complete the union of original and response-subtracted optical banks as explicit Gaussian residual vectors, preserving exactly the same coefficient basis in coupled and independent measures",
+    "Project the Hamiltonian action on Gaussian sources analytically, retaining exterior oscillator contributions and the full optical norm without rescaling",
+    "Qualify Gaussian-source action against an independently projected larger Fock space and optical first moments against a physical thermal eigensystem"
+  ],
+  "implementation": {
+    "owner_api": "matrix_trinity.independent_reference_workflow",
+    "action": "run_independent_reference_workflow"
+  },
+  "coordinate_policy": "Use the same SMITH curvilinear ESALC-I chart and LINK endpoint structures as the independent AS/AH references. No DVR coordinate or fitted profile is admitted.",
+  "backend_policy": "SATI consumes completed qualified Gaussian force/property fields and SA-CASSCF couplings on an authorized compute host; no electronic acquisition.",
+  "change_policy": "new_version_and_explicit_approval"
+}

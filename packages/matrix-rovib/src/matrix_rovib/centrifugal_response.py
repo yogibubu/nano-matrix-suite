@@ -23,7 +23,13 @@ class CentrifugalResponse:
     excited: dict[int, OrderedEffectiveHamiltonian]
 
     def watson_a_difference(self, state: int, *, representation="Ir", tolerance=1e-10):
-        """Return signed native operator-coefficient differences in MHz.
+        """Return signed Watson A distortion differences in MHz."""
+        return self.watson_difference(
+            state, reduction="A", representation=representation, tolerance=tolerance,
+        )
+
+    def watson_difference(self, state: int, *, reduction="A", representation="Ir", tolerance=1e-10):
+        """Return signed A or S operator-coefficient differences in MHz.
 
         Quartic, sextic and octic tuples appear in that order when available.
         The conventional Watson quartic D constants are the negatives of the
@@ -32,8 +38,8 @@ class CentrifugalResponse:
         excited = self.excited[state]
         if excited.maximum_order != self.reference.maximum_order:
             raise ValueError("both vibrational states must use the same maximum order")
-        target = excited.watson_a(representation=representation, tolerance=tolerance)
-        origin = self.reference.watson_a(representation=representation, tolerance=tolerance)
+        target = excited.watson(reduction=reduction, representation=representation, tolerance=tolerance)
+        origin = self.reference.watson(reduction=reduction, representation=representation, tolerance=tolerance)
         difference = target.coefficients() - origin.coefficients()
         counts = {4: (9,), 6: (9, 16), 8: (9, 16, 25)}[self.reference.maximum_order]
         return tuple(tuple(difference[start:stop]) for start, stop in zip((4, 9, 16), counts))

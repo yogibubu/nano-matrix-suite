@@ -101,7 +101,7 @@ def test_matrix_link_core_install_does_not_require_matrix_xtb() -> None:
 
     assert "matrix-xtb" not in core_dependencies
     assert "tblite" not in core_dependencies.casefold()
-    version = (Path(__file__).resolve().parents[1] / "VERSION").read_text(encoding="utf-8").strip()
+    version = (Path(__file__).resolve().parents[1] / 'VERSION').read_text().strip()
     assert f'"matrix-gfn2=={version}"' in core_dependencies
 
 

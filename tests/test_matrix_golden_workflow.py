@@ -18,7 +18,10 @@ SPEC.loader.exec_module(MODULE)
 
 
 def test_golden_workflow_crosses_all_public_stage_boundaries(tmp_path):
-    result = MODULE.run_workflow(tmp_path / "workflow")
+    # Preserve the molecular numerical reference with its original field.
+    # The canonical compiler hierarchy has a separate, explicitly selected prior.
+    result = MODULE.run_workflow(tmp_path / "workflow", seed_reference=
+        ROOT / "tests/fixtures/golden_corpus/zaff_water_b6dd.json")
     reference = json.loads(
         (ROOT / "tests" / "fixtures" / "golden_corpus" / "matrix_golden_workflow.json").read_text(
             encoding="utf-8"

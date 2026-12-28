@@ -1,0 +1,15 @@
+%oldchk=/local/scratch/home/enzo/matrix/jobs/20261022-063034-gdv32-4pyrone_S0_B3LYP_631plusGd_opt_vpt2/4pyrone_S0_B3LYP_631plusGd.chk
+%chk=4pyrone-S2-FCHT-TI.chk
+%mem=128GB
+%nprocshared=1
+#p Freq=(FCHT,ReadFC,ReadFCHT) Geom=AllCheck
+
+Method=AH
+Temperature=Value=298.15
+Final=Source=Chk
+Spectrum=(Lower=-1000,Upper=14000,Grain=2,HWHM=117.741002251547)
+Prescreening=(MaxC1=30,MaxC2=30,MaxInt=1)
+Print=(Spectra=All,Matrix=JK)
+
+/local/scratch/home/enzo/matrix_jobs/vibronic_4pyrone_S2_B3LYP_20261027/follow-imaginary-plus/4pyrone_S2_B3LYP_631plusGd.chk
+

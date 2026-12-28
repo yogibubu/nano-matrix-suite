@@ -165,6 +165,9 @@ def _continuous_principal_axis_body_frame(
     return centered @ best_frame
 
 
+GDV_INVERSE_DISTANCE_POWERS = {"IR": 1, "IR3": 3, "IR6": 6}
+
+
 GDV_LENGTH_COORDINATE_FUNCTIONS = frozenset(
     {
         "R",
@@ -525,8 +528,8 @@ class OptimizerSettings:
     transition_mode_overlap_threshold: float = 0.50
     transition_index_probe_rms_angstrom: float = 0.005
     compute_final_hessian: bool = False
-    require_exact_final_hessian: bool = True
-    verify_irc: bool = True
+    require_exact_final_hessian: bool | None = None
+    verify_irc: bool = False
     irc_step_size: float = 0.05
     irc_max_steps: int = 64
     irc_gradient_tolerance: float = 1.0e-4
@@ -542,6 +545,17 @@ class OptimizerSettings:
     lbfgs_min_active_coordinates: int = 512
     lbfgs_dense_memory_limit_mb: float = 256.0
     optimizer_checkpoint_interval: int = 10
+    profile_trust_solver: str = "off"
+    standard_trust_solver: str = "rfo"
+    fd_calibrated_steps_bohr: tuple[tuple[str, float], ...] = ()
+    fd_calibrated_signed_coordinates: tuple[str, ...] = ()
+    fd_forward_error_budget_hartree: float | None = None
+
+    @property
+    def exact_final_hessian_requested(self) -> bool:
+        if self.require_exact_final_hessian is None:
+            return self.compute_final_hessian or self.verify_irc
+        return self.require_exact_final_hessian
 
     def __post_init__(self) -> None:
         for name in (
@@ -751,6 +765,32 @@ class OptimizerSettings:
             object.__setattr__(self, "final_gradient_verification", False)
         if self.max_steps <= 0:
             raise ValueError("max_steps must be positive")
+        profile_solver = str(self.profile_trust_solver).strip().lower()
+        object.__setattr__(self, "profile_trust_solver", profile_solver)
+        if profile_solver not in {"off", "rfo", "newton"}:
+            raise ValueError("profile_trust_solver must be 'off', 'rfo' or 'newton'")
+        if profile_solver != "off" and (
+            self.step_model != "quadraticized_rfo"
+            or self.stationary_point != "minimum"
+            or self.coordinate_schedule != "joint"
+            or not self.prefer_analytic_gradient
+        ):
+            raise ValueError("profile trust requires joint quadraticized minimization with analytic gradients")
+        standard_solver = str(self.standard_trust_solver).strip().lower()
+        object.__setattr__(self, "standard_trust_solver", standard_solver)
+        if standard_solver not in {"rfo", "newton"}:
+            raise ValueError("standard_trust_solver must be 'rfo' or 'newton'")
+        if standard_solver == "newton" and (
+            self.step_model != "quadraticized_rfo"
+            or self.stationary_point != "minimum"
+            or self.coordinate_schedule != "joint"
+            or not self.prefer_analytic_gradient
+            or profile_solver != "off"
+        ):
+            raise ValueError(
+                "standard-trust Newton requires joint quadraticized minima with analytic gradients"
+                " and profile trust disabled"
+            )
         if self.step_model not in {"dense_rfo", "quadraticized_rfo", "lbfgs", "auto"}:
             raise ValueError(
                 "step_model must be 'dense_rfo', 'quadraticized_rfo', 'lbfgs' or 'auto'"
@@ -796,7 +836,7 @@ class OptimizerSettings:
         if self.irc_continuation_report and (
             not self.verify_irc
             or self.stationary_point != "transition_state"
-            or not self.require_exact_final_hessian
+            or not self.exact_final_hessian_requested
         ):
             raise ValueError(
                 "IRC continuation requires exact-Hessian transition-state IRC validation"
@@ -914,6 +954,7 @@ class OptimizerSettings:
             )
         if self.initial_hessian_model not in {
             "auto",
+            "identity",
             "gfnff",
             "lindh_swart_special",
             "berny",
@@ -923,6 +964,11 @@ class OptimizerSettings:
             "lda_sto3g_fd",
         }:
             raise ValueError("unsupported initial_hessian_model")
+        if self.initial_hessian_model == "identity" and (
+            self.step_model not in {"dense_rfo", "quadraticized_rfo"}
+            or self.stationary_point != "minimum"
+        ):
+            raise ValueError("the identity seed is supported for dense minimum optimizations")
         if self.initial_hessian_pair_tolerance is not None and (
             not math.isfinite(self.initial_hessian_pair_tolerance)
             or self.initial_hessian_pair_tolerance <= 0
@@ -935,6 +981,41 @@ class OptimizerSettings:
             or self.final_hessian_rescale_max < self.final_hessian_rescale_min
         ):
             raise ValueError("invalid final Hessian rescale bounds")
+        calibrated_steps = tuple(
+            (str(label), float(length)) for label, length in self.fd_calibrated_steps_bohr
+        )
+        if calibrated_steps:
+            if (
+                self.step_model != "quadraticized_rfo"
+                or self.stationary_point != "minimum"
+                or self.prefer_analytic_gradient
+                or self.fd_stencil_policy == "one_sided_only"
+            ):
+                raise ValueError("calibrated steps require quadraticized minima with centered numerical gradients")
+            if (
+                len(dict(calibrated_steps)) != len(calibrated_steps)
+                or any(not label or not math.isfinite(length) or length <= 0.0
+                       for label, length in calibrated_steps)
+            ):
+                raise ValueError("calibrated gradient steps require unique labels and positive bohr lengths")
+        object.__setattr__(self, "fd_calibrated_steps_bohr", calibrated_steps)
+        signed_coordinates = tuple(str(label) for label in self.fd_calibrated_signed_coordinates)
+        if len(set(signed_coordinates)) != len(signed_coordinates) or set(signed_coordinates).difference(
+            dict(calibrated_steps)
+        ):
+            raise ValueError("signed calibrated coordinates must each have one calibrated gradient step")
+        object.__setattr__(self, "fd_calibrated_signed_coordinates", signed_coordinates)
+        if self.fd_forward_error_budget_hartree is not None:
+            forward_budget = float(self.fd_forward_error_budget_hartree)
+            if not math.isfinite(forward_budget) or forward_budget <= 0.0:
+                raise ValueError("the forward energy error budget must be positive and finite")
+            if (
+                self.step_model != "quadraticized_rfo"
+                or self.stationary_point != "minimum"
+                or self.prefer_analytic_gradient
+            ):
+                raise ValueError("the calibrated forward step requires a quadraticized numerical minimum")
+            object.__setattr__(self, "fd_forward_error_budget_hartree", forward_budget)
         if self.fd_hard_characteristic_scale <= 0.0 or self.fd_soft_characteristic_scale <= 0.0:
             raise ValueError("hard and soft characteristic scales must be positive")
         if self.selective_min_refresh_fraction < 0.0 or self.selective_min_refresh_fraction > 1.0:
@@ -1295,6 +1376,7 @@ class OptimizerResult:
     optimizer_wall_seconds: float = 0.0
     calculator_wall_seconds: float = 0.0
     coordinate_realization_wall_seconds: float = 0.0
+    profile_trust: dict[str, object] | None = None
 
 
 class EvaluationCache:
@@ -4193,7 +4275,9 @@ class GeometryEvaluationService:
         functions = self._gdv_internal_coordinate_functions()
         scales = []
         for function in functions:
-            if function in GDV_LENGTH_COORDINATE_FUNCTIONS:
+            if function in GDV_INVERSE_DISTANCE_POWERS:
+                scales.append(ANGSTROM_TO_BOHR ** -GDV_INVERSE_DISTANCE_POWERS[function])
+            elif function in GDV_LENGTH_COORDINATE_FUNCTIONS:
                 scales.append(ANGSTROM_TO_BOHR)
             elif function in GDV_ANGULAR_COORDINATE_FUNCTIONS:
                 scales.append(1.0)
@@ -4229,13 +4313,15 @@ class GeometryEvaluationService:
             primitive = primitive_by_id.get(components[0][0])
             if len(components) == 1 and primitive is not None and str(
                 primitive.function
-            ).upper() in {"SOOP", "SYCART"}:
+            ).upper() in {"SOOP", "SYCART", *GDV_INVERSE_DISTANCE_POWERS}:
                 function = str(primitive.function).upper()
             elif policy is None:
                 function = self._gdv_derived_function(gic, definition)
             else:
                 function = str(policy.function).upper()
-            if function in GDV_LENGTH_COORDINATE_FUNCTIONS:
+            if function in GDV_INVERSE_DISTANCE_POWERS:
+                scales.append(ANGSTROM_TO_BOHR ** -GDV_INVERSE_DISTANCE_POWERS[function])
+            elif function in GDV_LENGTH_COORDINATE_FUNCTIONS:
                 scales.append(ANGSTROM_TO_BOHR)
             elif function in GDV_ANGULAR_COORDINATE_FUNCTIONS:
                 scales.append(1.0)
@@ -4277,7 +4363,7 @@ class GeometryEvaluationService:
                 primitive = primitive_by_id.get(components[0][0])
                 if len(components) == 1 and primitive is not None and str(
                     primitive.function
-                ).upper() in {"SOOP", "SYCART"}:
+                ).upper() in {"SOOP", "SYCART", *GDV_INVERSE_DISTANCE_POWERS}:
                     functions.append(str(primitive.function).upper())
                     continue
             if policy is None:
@@ -4319,7 +4405,8 @@ class GeometryEvaluationService:
             raise RuntimeError("derived SONIC row references an unknown primitive")
         primitive_function = str(getattr(primitive, "function", "")).upper()
         if (
-            primitive_function in GDV_LENGTH_COORDINATE_FUNCTIONS
+            primitive_function in GDV_INVERSE_DISTANCE_POWERS
+            or primitive_function in GDV_LENGTH_COORDINATE_FUNCTIONS
             or primitive_function in GDV_ANGULAR_COORDINATE_FUNCTIONS
             or primitive_function == "DIMENSIONLESS"
         ):
@@ -5271,7 +5358,33 @@ class GeometryEvaluationService:
         result: PointEvaluationResult,
         coordinates_angstrom: np.ndarray | None = None,
     ) -> PointEvaluationResult:
-        """Project gradients with the symmetry contract of the active workflow."""
+        """Remove rigid drift and apply the point group of the active workflow."""
+        if (
+            result.gradient_hartree_per_bohr is not None
+            and coordinates_angstrom is not None
+            and getattr(self, "backend", None) is not None
+            and self.coordinate_model.kind != "cartesian"
+            and not self.settings.fixed_atoms
+            and not self.settings.rigid_reference_groups
+            and getattr(self, "_periodic_pes_adapter", None) is None
+            and not getattr(self, "_matrix_free_sycart", False)
+        ):
+            from .sycart_matrix_free import _external_motion_rows
+
+            gradient = np.asarray(result.gradient_hartree_per_bohr, dtype=float)
+            rows = _external_motion_rows(coordinates_angstrom)
+            flat = gradient.reshape(-1)
+            removed = rows.T @ (rows @ flat)
+            execution = dict(result.execution)
+            execution.setdefault(
+                "gradient_removed_rigid_component_max_hartree_per_bohr",
+                float(np.max(np.abs(removed))),
+            )
+            result = replace(
+                result,
+                gradient_hartree_per_bohr=(flat - removed).reshape(gradient.shape),
+                execution=execution,
+            )
         if self.settings.symmetry_lowered_branch_all_irreps:
             return replace(
                 result,
@@ -8058,6 +8171,16 @@ def _optimizer_cache_contract(
     dynamic_chart_lifecycle: bool,
 ) -> dict[str, object]:
     settings_identity = asdict(settings)
+    if not settings.fd_calibrated_steps_bohr:
+        settings_identity.pop("fd_calibrated_steps_bohr")
+    if not settings.fd_calibrated_signed_coordinates:
+        settings_identity.pop("fd_calibrated_signed_coordinates")
+    if settings.fd_forward_error_budget_hartree is None:
+        settings_identity.pop("fd_forward_error_budget_hartree")
+    if settings.profile_trust_solver == "off":
+        settings_identity.pop("profile_trust_solver")
+    if settings.standard_trust_solver == "rfo":
+        settings_identity.pop("standard_trust_solver")
     for execution_only in (
         "resume",
         "max_steps",
@@ -8437,6 +8560,56 @@ def _automatic_sonic_condition_gate(
             f"invalid:condition_gate={condition:.12g}>{maximum:.12g}",
         )
     return True, condition, str(status)
+
+
+def _terminal_sonic_handoff_policy(
+    terminal_force: float,
+    force_limit: float,
+) -> dict[str, object]:
+    """Describe the terminal SYCART-to-SONIC handoff decision.
+
+    The force gate remains an audit quantity.  Exhausting the SYCART budget
+    must not prevent a certified SONIC stage from being attempted; SONIC
+    convergence remains an independent requirement.
+    """
+
+    force = float(terminal_force)
+    limit = float(force_limit)
+    if not np.isfinite(force) or not np.isfinite(limit) or limit <= 0.0:
+        raise ValueError("terminal force and force limit must be finite and positive")
+    satisfied = bool(force <= limit)
+    return {
+        "terminal_force_gate_satisfied": satisfied,
+        "terminal_force_gate_exceeded_by": max(0.0, force - limit),
+        "terminal_route": (
+            "sycart_then_sonic"
+            if satisfied
+            else "sycart_budget_exhausted_before_force_gate_terminal_sonic_attempt"
+        ),
+    }
+
+
+def _adaptive_sonic_force_limit(
+    default_force_limit: float,
+    initial_gradient_inf: float | None,
+    *,
+    fullerene_chart: bool = False,
+) -> float:
+    """Set a chart-aware handoff force without weakening final convergence."""
+
+    default = float(default_force_limit)
+    if not np.isfinite(default) or default <= 0.0:
+        raise ValueError("default force limit must be finite and positive")
+    if fullerene_chart:
+        if initial_gradient_inf is None or not np.isfinite(initial_gradient_inf):
+            return default
+        return max(default, min(0.20, max(0.10, 0.25 * float(initial_gradient_inf))))
+    if initial_gradient_inf is None or not np.isfinite(initial_gradient_inf):
+        return default
+    # Once the certified chart is regular and SYCART has reduced the initial
+    # force by about one quarter, SONIC can use its own trust region more
+    # efficiently than another full SYCART probe block.
+    return max(default, min(0.10, 0.75 * float(initial_gradient_inf)))
 
 
 def optimize_geometry_hybrid(
@@ -9161,13 +9334,10 @@ def optimize_geometry_hybrid(
                 # as the Cartesian force has fallen by roughly one order of
                 # magnitude; waiting for the generic molecular limit
                 # discards the useful SONIC part of the route.
-                force_limit = (
-                    max(
-                        default_force_limit,
-                        min(0.20, max(0.10, 0.25 * float(initial_gradient_inf))),
-                    )
-                    if fullerene_chart
-                    else default_force_limit
+                force_limit = _adaptive_sonic_force_limit(
+                    default_force_limit,
+                    initial_gradient_inf,
+                    fullerene_chart=fullerene_chart,
                 )
                 if not chart_probe_service._matrix_free_sonic and not fullerene_chart:
                     chart_status = "invalid:matrix_free_sonic_unavailable_for_frozen_symmetry"
@@ -9296,31 +9466,13 @@ def optimize_geometry_hybrid(
                     np.max(np.abs(np.asarray(terminal_result.final_gradient, dtype=float)))
                 )
                 automatic_audit["terminal_sycart_force"] = terminal_force
-                if terminal_force > force_limit:
-                    automatic_audit["terminal_route"] = (
-                        "sycart_stopped_before_sonic_force_gate"
-                    )
-                    (root / "hybrid_handoff.json").write_text(
-                        json.dumps(
-                            {
-                                "schema": "matrix.link.hybrid_sycart_sonic.v1",
-                                "first_coordinate_kind": "sycart",
-                                "second_coordinate_kind": None,
-                                "first_steps": len(terminal_result.iterations),
-                                "second_steps": 0,
-                                "automatic_sycarts": automatic_audit,
-                            },
-                            indent=2,
-                            sort_keys=True,
-                        )
-                        + "\n",
-                        encoding="utf-8",
-                    )
-                    raise RuntimeError(
-                        "SYCART exhausted its optimization budget before the "
-                        f"SONIC force gate ({terminal_force:.6g} > {force_limit:.6g} "
-                        "hartree/bohr); SONIC was not started"
-                    )
+                # Keep the force gate as a diagnostic quantity while allowing
+                # the terminal SONIC stage to use its own trust region and
+                # convergence tests.  This prevents a slow SYCART approach
+                # from becoming a premature route-selection failure.
+                automatic_audit.update(
+                    _terminal_sonic_handoff_policy(terminal_force, force_limit)
+                )
                 # The force gate is satisfied but the retained chart was not
                 # certified.  Rebuild once from the accepted SYCART geometry
                 # and enter SONIC only if that final chart is usable.
@@ -9984,8 +10136,27 @@ def optimize_geometry(
     chart_lifecycle_controller: ChartLifecycleController | None = None,
     frozen_chart_reference: FrozenChartReference | None = None,
     allow_native_sycart: bool = True,
+    profile_trust_backend: QMScanBackend | None = None,
 ) -> OptimizerResult:
     settings = settings or OptimizerSettings()
+    if settings.profile_trust_solver == "off":
+        if profile_trust_backend is not None:
+            raise ValueError("profile_trust_backend requires an enabled profile trust solver")
+    elif profile_trust_backend is None:
+        if backend is None or _normalized_backend_name(backend.name) == "matrix_gfn2":
+            raise ValueError("profile trust requires a separate, cheaper gradient backend")
+        if backend.electronic_state:
+            raise ValueError("excited-state profile trust requires an explicit gradient backend")
+        profile_trust_backend = QMScanBackend(
+            "matrix_gfn2", charge=backend.charge, multiplicity=backend.multiplicity,
+        )
+    if profile_trust_backend is not None and backend is not None:
+        if profile_trust_backend == backend:
+            raise ValueError("profile trust requires a separate, cheaper gradient backend")
+        if (profile_trust_backend.charge, profile_trust_backend.multiplicity) != (
+            backend.charge, backend.multiplicity
+        ):
+            raise ValueError("profile and optimization backends must use the same charge and multiplicity")
     from .protocol_manifest import (
         load_link_optimizer_protocol,
         runtime_method_payload,
@@ -10095,6 +10266,10 @@ def optimize_geometry(
             and str(coordinate_kind).strip().lower().replace("-", "_")
             in {"sonic", "sycart", "cartesian_symmetry", "simple_redundant", "hessian_modes"}
             and settings.step_model != "dense_rfo"
+            and settings.profile_trust_solver == "off"
+            and settings.standard_trust_solver == "rfo"
+            and not settings.fd_calibrated_steps_bohr
+            and settings.fd_forward_error_budget_hartree is None
         ),
         pair_error_tolerance=settings.initial_hessian_pair_tolerance,
     )
@@ -10218,19 +10393,22 @@ def optimize_geometry(
             backend,
             resume_completed_composite_terms=bool(settings.resume),
         )
+    cache_contract = _optimizer_cache_contract(
+        xyzin_path=xyzin_path,
+        model=model,
+        backend=backend,
+        engine_command=engine_command,
+        settings=settings,
+        protocol_sha256=protocol.sha256,
+        initial_hessian=initial_hessian,
+        dynamic_chart_lifecycle=chart_lifecycle_controller is not None,
+    )
+    if profile_trust_backend is not None:
+        cache_contract["profile_trust_backend_sha256"] = _restart_identity_sha256(profile_trust_backend)
     _prepare_optimizer_cache_contract(
         root / "optimizer_cache_contract.json",
         root / "optimizer_cache.jsonl",
-        _optimizer_cache_contract(
-            xyzin_path=xyzin_path,
-            model=model,
-            backend=backend,
-            engine_command=engine_command,
-            settings=settings,
-            protocol_sha256=protocol.sha256,
-            initial_hessian=initial_hessian,
-            dynamic_chart_lifecycle=chart_lifecycle_controller is not None,
-        ),
+        cache_contract,
         resume=bool(settings.resume),
     )
     if evaluation_service is None:
@@ -10401,6 +10579,8 @@ def optimize_geometry(
         if chart_lifecycle_controller is not None:
             raise ValueError("quadraticized RFO currently requires an immutable SONIC chart")
         quadraticized_map = _build_quadraticized_coordinate_map(service, settings)
+    if settings.standard_trust_solver == "newton" and quadraticized_map is None:
+        raise ValueError("standard-trust Newton requires an active quadraticized coordinate map")
     # A dense SH supplied by the outer workflow is normally incompatible with
     # limited-memory LINK.  Matrix-free SONIC is the qualified exception:
     # ORACLE/SMITH have already converted the same SH into a certified local
@@ -10421,7 +10601,7 @@ def optimize_geometry(
         (initial_hessian is not None and not matrix_free_sonic_seed)
         or refine_initial_qm_hessian_with_b_prime
         or initial_symmetry_breaking_mode_displacement is not None
-        or (settings.compute_final_hessian and not settings.require_exact_final_hessian)
+        or (settings.compute_final_hessian and not settings.exact_final_hessian_requested)
     )
     if step_model_selection.selected == "lbfgs" and incompatible_limited_memory_seed:
         reason = "limited_memory_forbids_dense_approximate_hessian_seed_or_output"
@@ -10751,6 +10931,39 @@ def optimize_geometry(
         final_hessian_path, hessian, model, source=hessian_source,
         q=q, coordinates_angstrom=current.coordinates_angstrom,
     )
+    profile_metric = None
+    profile_trust = None
+    if profile_trust_backend is not None:
+        if quadraticized_map is None or current.gradient_hartree_per_bohr is None:
+            raise ValueError("profile trust requires an active quadraticized map and a Cartesian gradient")
+        quadraticized_map = _build_quadraticized_coordinate_map(
+            service, settings, coordinates_angstrom=current.coordinates_angstrom
+        )
+        profile_started = time.perf_counter()
+        profile_settings = replace(
+            service.settings,
+            adaptive_electronic_accuracy=False,
+            gaussian_first_point_relaxed_accuracy=False,
+        )
+        profile_service = GeometryEvaluationService(
+            xyzin_path=xyzin_path,
+            run_dir=root / "trust-profile",
+            coordinate_model=model,
+            backend=profile_trust_backend,
+            timeout=timeout,
+            settings=profile_settings,
+        )
+        profile_service.initialize_coordinate_projector(q, current.coordinates_angstrom)
+        try:
+            profile_metric, profile_trust = _calibrate_gradient_profile_metric(
+                quadraticized_map, profile_service, current.coordinates_angstrom, q,
+                trust_radius, profile_settings,
+            )
+        finally:
+            profile_service.cache.flush()
+        profile_trust["wall_seconds"] = time.perf_counter() - profile_started
+        atomic_json_write(root / "profile_trust.json", profile_trust)
+
     for iteration in range(1, settings.max_steps + 1):
         if (
             current.gradient_hartree_per_bohr is None
@@ -10951,6 +11164,12 @@ def optimize_geometry(
                 settings,
             )
         elif quadraticized_map is not None:
+            if getattr(quadraticized_map, "model_metadata", None):
+                # The cosine origin and primitive tangent follow the current
+                # accepted geometry, while the frozen SONIC atlas is retained.
+                quadraticized_map = _build_quadraticized_coordinate_map(
+                    service, settings, coordinates_angstrom=current.coordinates_angstrom
+                )
             proposal, quadraticized_phase_hessian = (
                 _quadraticized_geometric_trust_region_step(
                     quadraticized_map,
@@ -10961,8 +11180,12 @@ def optimize_geometry(
                     phase_gradient,
                     trust_radius,
                     settings,
-                    metric=service.optimizer_metric(current.coordinates_angstrom),
+                    metric=(
+                        service.optimizer_metric(current.coordinates_angstrom)
+                        if profile_metric is None else profile_metric
+                    ),
                     damping=current_damping,
+                    transition_mode_reference=transition_mode_reference,
                 )
             )
         else:
@@ -11040,7 +11263,10 @@ def optimize_geometry(
                 phase_gradient,
                 gdiis_hessian,
                 gdiis_settings,
-                metric=service.optimizer_metric(current.coordinates_angstrom),
+                metric=(
+                    service.optimizer_metric(current.coordinates_angstrom)
+                    if profile_metric is None else profile_metric
+                ),
                 damping=model_proposal.damping_shift,
             )
             if gdiis_result.discarded_history_size:
@@ -11160,11 +11386,28 @@ def optimize_geometry(
                 return _enforce_proposal_cartesian_trust(
                     fallback, service, current, q, trust_radius, settings
                 )
-            return _enforce_proposal_cartesian_trust(
+            fallback = _enforce_proposal_cartesian_trust(
                 fallback, service, current, q, trust_radius, settings
             )
+            if profile_metric is not None:
+                fallback = replace(
+                    fallback,
+                    step=_cap_profile_step(
+                        quadraticized_map, fallback.step, profile_metric, trust_radius,
+                        len(service.atoms),
+                    ),
+                )
+            return fallback
 
         try:
+            if profile_metric is not None:
+                proposal = replace(
+                    proposal,
+                    step=_cap_profile_step(
+                        quadraticized_map, proposal.step, profile_metric, trust_radius,
+                        len(service.atoms),
+                    ),
+                )
             proposal = (
                 _enforce_proposal_cartesian_trust(
                     proposal, service, current, q, trust_radius, settings
@@ -11249,6 +11492,14 @@ def optimize_geometry(
                 convergence_gradient,
                 trust_radius,
                 settings,
+            )
+        if profile_metric is not None:
+            proposal = replace(
+                proposal,
+                step=_cap_profile_step(
+                    quadraticized_map, proposal.step, profile_metric, trust_radius,
+                    len(service.atoms),
+                ),
             )
         current_damping = proposal.damping_shift
         step = proposal.step
@@ -11392,6 +11643,11 @@ def optimize_geometry(
                     trust_radius,
                     settings,
                 )
+                if profile_metric is not None:
+                    descent = _cap_profile_step(
+                        quadraticized_map, descent, profile_metric, trust_radius,
+                        len(service.atoms),
+                    )
                 descent_coordinates = service.coordinates_from_q(q + descent)
                 descent_cartesian_step = (
                     aligned_cartesian_displacement(
@@ -11426,6 +11682,7 @@ def optimize_geometry(
                         iteration=iteration,
                         far_from_minimum=far_from_minimum,
                         prediction_function=proposal.prediction_function,
+                        profile_coordinate_map=quadraticized_map if profile_metric is not None else None,
                     )
                 )
             except (FloatingPointError, RuntimeError, ValueError, np.linalg.LinAlgError):
@@ -11454,6 +11711,7 @@ def optimize_geometry(
                     iteration=iteration,
                     far_from_minimum=far_from_minimum,
                     prediction_function=proposal.prediction_function,
+                    profile_coordinate_map=quadraticized_map if profile_metric is not None else None,
                 )
             )
         step_norm = float(np.linalg.norm(step))
@@ -11723,7 +11981,7 @@ def optimize_geometry(
                 _quadraticized_metric_step_angstrom(
                     quadraticized_map,
                     q - old_q,
-                    service.optimizer_metric(old_coordinates),
+                    service.optimizer_metric(old_coordinates) if profile_metric is None else profile_metric,
                     atom_count=len(service.atoms),
                 )
                 if quadraticized_map is not None
@@ -12054,7 +12312,8 @@ def optimize_geometry(
                     _quadraticized_metric_step_angstrom(
                         quadraticized_map,
                         step,
-                        service.optimizer_metric(current.coordinates_angstrom),
+                        service.optimizer_metric(current.coordinates_angstrom)
+                        if profile_metric is None else profile_metric,
                         atom_count=len(service.atoms),
                     )
                     if quadraticized_map is not None
@@ -12297,7 +12556,7 @@ def optimize_geometry(
     elif (
         settings.stationary_point == "minimum"
         and settings.compute_final_hessian
-        and settings.require_exact_final_hessian
+        and settings.exact_final_hessian_requested
         and converged
     ):
         (
@@ -12406,6 +12665,7 @@ def optimize_geometry(
         optimizer_wall_seconds=time.perf_counter() - optimization_started,
         calculator_wall_seconds=service.calculator_wall_seconds,
         coordinate_realization_wall_seconds=service.coordinate_realization_wall_seconds,
+        profile_trust=profile_trust,
     )
     _write_final_matrix_gfn2_scaling_observables(
         service,
@@ -12426,6 +12686,11 @@ def optimize_geometry(
 
 def _limited_memory_settings_digest(settings: OptimizerSettings) -> str:
     payload = asdict(settings)
+    payload.pop("profile_trust_solver", None)
+    payload.pop("standard_trust_solver", None)
+    payload.pop("fd_calibrated_steps_bohr", None)
+    payload.pop("fd_calibrated_signed_coordinates", None)
+    payload.pop("fd_forward_error_budget_hartree", None)
     # These controls do not alter an already accepted trajectory state.
     payload.pop("max_steps", None)
     payload.pop("resume", None)
@@ -14406,19 +14671,27 @@ def _optimize_geometry_limited_memory(
 def optimizer_result_to_json(result: OptimizerResult) -> dict[str, object]:
     from .chart_lifecycle import chart_lifecycle_result_to_json
 
+    profile_seconds = float((result.profile_trust or {}).get("wall_seconds", 0.0))
     return {
         "schema": OPTIMIZER_SUMMARY_SCHEMA,
         "converged": result.converged,
         "status": result.status,
         "requested_step_model": result.settings.step_model,
+        "profile_trust_solver": result.settings.profile_trust_solver,
+        "standard_trust_solver": result.settings.standard_trust_solver,
+        "fd_calibrated_steps_bohr": dict(result.settings.fd_calibrated_steps_bohr),
+        "fd_calibrated_signed_coordinates": list(result.settings.fd_calibrated_signed_coordinates),
+        "fd_forward_error_budget_hartree": result.settings.fd_forward_error_budget_hartree,
+        "profile_trust": result.profile_trust,
         "selected_step_model": result.selected_step_model,
         "step_model_selection_reason": result.step_model_selection_reason,
         "timing": {
             "optimizer_wall_seconds": result.optimizer_wall_seconds,
             "calculator_wall_seconds": result.calculator_wall_seconds,
+            "profile_preparation_wall_seconds": profile_seconds,
             "optimizer_overhead_wall_seconds": max(
                 0.0,
-                result.optimizer_wall_seconds - result.calculator_wall_seconds,
+                result.optimizer_wall_seconds - result.calculator_wall_seconds - profile_seconds,
             ),
             "coordinate_realization_wall_seconds": (result.coordinate_realization_wall_seconds),
             "optimizer_wall_seconds_per_iteration": (
@@ -14427,7 +14700,7 @@ def optimizer_result_to_json(result: OptimizerResult) -> dict[str, object]:
             "optimizer_overhead_wall_seconds_per_iteration": (
                 max(
                     0.0,
-                    result.optimizer_wall_seconds - result.calculator_wall_seconds,
+                    result.optimizer_wall_seconds - result.calculator_wall_seconds - profile_seconds,
                 )
                 / len(result.iterations)
                 if result.iterations
@@ -14684,22 +14957,20 @@ def _validate_final_transition_state(
     Path | None,
     dict[str, bool],
 ]:
-    """Require an exact first-order saddle and verify both IRC branches."""
+    """Classify the final TS with a Cartesian Hessian and follow IRC when requested."""
 
     if model.kind == "constrained_sonic":
         return _validate_constrained_transition_state(service, current, q, settings, tracked_mode, root)
 
     validation = {
-        "exact_hessian": not settings.require_exact_final_hessian,
-        "one_imaginary_frequency": not settings.require_exact_final_hessian,
-        "exact_mode_overlap": not settings.require_exact_final_hessian,
+        "exact_hessian": not settings.exact_final_hessian_requested,
+        "one_imaginary_frequency": not settings.exact_final_hessian_requested,
+        "exact_mode_overlap": not settings.exact_final_hessian_requested,
         "irc": not settings.verify_irc,
     }
-    # Reduced-coordinate TS searches (RAMA rigid torsions, PIC/SONIC scans)
-    # deliberately certify the updated internal Hessian without requesting a
-    # Cartesian backend Hessian.  This is distinct from the normal exact TS
-    # path, which continues below unchanged.
-    if not settings.require_exact_final_hessian and not settings.verify_irc:
+    # Without an explicit validation request, retain the internal Hessian
+    # from the optimizer and do not make another electronic evaluation.
+    if not settings.exact_final_hessian_requested and not settings.verify_irc:
         return (
             approximate_hessian,
             False,
@@ -18564,6 +18835,8 @@ def _initial_optimizer_hessian_selection(
     """Return the initial Hessian and its exact deterministic provenance."""
 
     if initial_hessian is None:
+        if settings.initial_hessian_model == "identity":
+            return np.eye(len(model.labels), dtype=float), "identity"
         if model.simple_chart_runtime is not None:
             if settings.initial_hessian_model not in {"auto", "lindh_swart_special"}:
                 raise ValueError("simple charts require the exact ORACLE xTB Hessian")
@@ -19146,7 +19419,7 @@ def _matrix_free_sycart_davidson_preconditioner(
     )
     compiled_primitives = tuple(
         replace(primitive, function="R")
-        if str(getattr(primitive, "function", "")).upper() in {"IR", "IR3", "ER"}
+        if str(getattr(primitive, "function", "")).upper() in {"IR", "IR3", "IR6", "ER"}
         else primitive
         for primitive in combined_primitives
     )
@@ -19447,7 +19720,7 @@ def _berny_swart_primitive_curvature(
         xyzin_path=xyzin_path,
     )
     function = str(getattr(primitive, "function", "")).upper()
-    if function in {"IR", "IR3", "ER"} and len(getattr(primitive, "atoms", ())) == 2:
+    if function in {"IR", "IR3", "IR6", "ER"} and len(getattr(primitive, "atoms", ())) == 2:
         i, j = (int(atom) - 1 for atom in primitive.atoms)
         distance = float(
             np.linalg.norm(
@@ -19458,6 +19731,8 @@ def _berny_swart_primitive_curvature(
             curvature *= distance**-4
         elif function == "IR3":
             curvature *= distance**-8
+        elif function == "IR6":
+            curvature *= 36.0 * distance**-14
         else:
             curvature *= math.exp(-2.0 * distance)
     return curvature
@@ -19538,7 +19813,7 @@ def _swart_lindh_primitive_curvature(
     indices = tuple(int(index) for index in getattr(primitive, "atoms", ()))
     if function in {"R", "A", "L", "D", "U", "IMPD"}:
         return basic(function, indices)
-    if function in {"IR", "IR3", "ER"} and len(indices) == 2:
+    if function in {"IR", "IR3", "IR6", "ER"} and len(indices) == 2:
         # Radial reparameterizations retain the underlying bond curvature;
         # their analytic Jacobian is handled by the coordinate B row.
         return basic("R", indices)
@@ -20705,6 +20980,7 @@ def _refine_hessian_diagonals_from_two_sided_energies(
             np.maximum(settings.fd_min_step, np.abs(steps)),
         )
     new_diagonal = np.zeros(ncoord, dtype=float)
+    energy_gradient = np.zeros(ncoord, dtype=float)
     extra_points = 0
     from matrix_numerics import scalar_finite_difference
 
@@ -20730,22 +21006,24 @@ def _refine_hessian_diagonals_from_two_sided_energies(
         if difference.curvature is None:
             raise RuntimeError("two-sided curvature protocol returned no curvature")
         new_diagonal[index] = difference.curvature
+        energy_gradient[index] = difference.gradient
         extra_points += int(not plus_eval.cache_hit) + int(not minus_eval.cache_hit)
     bprime_correction = np.zeros(ncoord, dtype=float)
-    if service.coordinate_model.kind == "sonic" and current.gradient_hartree_per_bohr is not None:
+    if service.coordinate_model.kind == "sonic":
         # Direct energy curvatures are second derivatives of E(q), whereas
         # the optimizer Hessian is the physical Wilson/GF curvature.  At a
         # non-stationary point the two differ by the exact g B' chain-rule
         # term.  ARCHITECT already owns the validated B' transformation;
         # using it here prevents spurious negative modal curvatures.
-        bprime_hessian = optimizer_hessian_from_cartesian(
-            np.zeros((current.coordinates_angstrom.size, current.coordinates_angstrom.size)),
+        bprime_hessian = _initial_qm_b_prime_correction(
             service.coordinate_model,
-            cartesian_gradient_hartree_per_bohr=current.gradient_hartree_per_bohr,
-            coordinates_angstrom=current.coordinates_angstrom,
+            current.coordinates_angstrom,
+            current.gradient_hartree_per_bohr,
+            optimizer_gradient=energy_gradient,
         )
-        bprime_correction = np.diag(bprime_hessian)
-        new_diagonal = new_diagonal - bprime_correction
+        if bprime_hessian is not None:
+            bprime_correction = np.diag(bprime_hessian)
+            new_diagonal = new_diagonal - bprime_correction
     old_diagonal = np.diag(matrix).copy()
     refined = matrix.copy()
     np.fill_diagonal(refined, new_diagonal)
@@ -21125,6 +21403,14 @@ def _gradient_in_coordinate_space(
     force_two_sided: bool = False,
     two_sided_latched: bool = False,
 ) -> tuple[np.ndarray, dict[str, object]]:
+    if settings.fd_calibrated_steps_bohr or settings.fd_forward_error_budget_hartree is not None:
+        backend = getattr(service, "backend", None)
+        if (
+            backend is not None
+            and _normalized_backend_name(backend.name) == "linear_composite"
+            and str(backend.gradient_mode).strip().casefold() == "sonic_one_sided_hybrid"
+        ):
+            raise ValueError("the composite gradient has its own fixed numerical stencil")
     composite_gradient = _frozen_composite_sonic_gradient(
         service,
         current,
@@ -21264,6 +21550,10 @@ def _gradient_in_coordinate_space(
     def finite_difference_step(index: int) -> float:
         hii = max(abs(float(hessian[index, index])), settings.min_abs_metric_diagonal)
         two_sided = str(fd_modes[index]) == "two-sided"
+        forward_budget = settings.fd_forward_error_budget_hartree
+        if not two_sided and forward_budget is not None:
+            # Balance the leading Taylor error with the error in the energy difference.
+            return min(settings.fd_max_step, math.sqrt(2.0 * forward_budget / hii))
         if settings.adaptive_fd_mode and two_sided:
             scale = (
                 settings.fd_soft_characteristic_scale
@@ -21280,8 +21570,34 @@ def _gradient_in_coordinate_space(
         return min(settings.fd_max_step, max(settings.fd_min_step, step))
 
     indices = [int(index) for index in np.flatnonzero(refresh_mask)]
+    calibrated_steps = {}
+    mapped_indices = set()
+    coordinate_map = None
+    if settings.fd_calibrated_steps_bohr:
+        lengths = dict(settings.fd_calibrated_steps_bohr)
+        labels = service.coordinate_model.labels
+        unknown = set(lengths).difference(labels)
+        if unknown:
+            raise ValueError("unknown calibrated gradient coordinate(s): " + ", ".join(sorted(unknown)))
+        matched = [index for index in indices if use_central and labels[index] in lengths]
+        signed_labels = set(settings.fd_calibrated_signed_coordinates)
+        mapped_indices = {index for index in matched if labels[index] not in signed_labels}
+        if mapped_indices:
+            coordinate_map = _build_quadraticized_coordinate_map(
+                service, settings, coordinates_angstrom=current.coordinates_angstrom
+            )
+            if coordinate_map is None:
+                raise ValueError("calibrated quadraticized steps require an active coordinate map")
+        if matched:
+            metric = service.optimizer_metric(current.coordinates_angstrom)
+            calibrated_steps = {
+                index: lengths[labels[index]] / math.sqrt(metric[index, index])
+                for index in matched
+            }
     for index in indices:
-        steps[index] = finite_difference_step(index)
+        steps[index] = (
+            calibrated_steps[index] if index in calibrated_steps else finite_difference_step(index)
+        )
     point_requests: list[tuple[int, int, np.ndarray, str]] = []
     for index in indices:
         plus_q = q.copy()
@@ -21302,8 +21618,17 @@ def _gradient_in_coordinate_space(
             int(backend.state_tracking_max_displacement_halvings) if backend is not None else 0
         )
         for halving in range(maximum_halvings + 1):
-            displaced_q = q.copy()
-            displaced_q[index] += sign * active_step
+            if index in mapped_indices:
+                increment = np.zeros_like(q)
+                increment[index] = sign * active_step
+                increment, scale = coordinate_map.inverse(increment)
+                if scale < 1.0:
+                    label = service.coordinate_model.labels[index]
+                    raise ValueError(f"calibrated central step leaves the map domain for {label}")
+                displaced_q = q + increment
+            else:
+                displaced_q = q.copy()
+                displaced_q[index] += sign * active_step
             try:
                 evaluation = service.evaluate(
                     displaced_q,
@@ -21340,6 +21665,16 @@ def _gradient_in_coordinate_space(
         if str(fd_modes[index]) == "two-sided":
             minus_step = realized_steps[(index, -1)]
             minus_energy = energies[(index, -1)]
+            if index in calibrated_steps:
+                if step == minus_step:
+                    gradient[index] = (plus_energy - minus_energy) / (2.0 * step)
+                else:
+                    gradient[index] = (
+                        (minus_step / step) * (plus_energy - current_energy)
+                        - (step / minus_step) * (minus_energy - current_energy)
+                    ) / (minus_step + step)
+                steps[index] = min(step, minus_step)
+                continue
             gradient[index] = (
                 -step / (minus_step * (minus_step + step)) * minus_energy
                 + (step - minus_step) / (minus_step * step) * current_energy
@@ -21397,6 +21732,11 @@ def _gradient_in_coordinate_space(
         "soft_coordinate_count": int(np.count_nonzero(soft & refresh_mask)),
         "near_minimum": near_minimum,
         "coordinate_steps": steps.tolist(),
+        "calibrated_step_coordinates": [service.coordinate_model.labels[i] for i in calibrated_steps],
+        "calibrated_step_maps": {
+            service.coordinate_model.labels[i]: "quadraticized" if i in mapped_indices else "signed"
+            for i in calibrated_steps
+        },
         "state_displacement_halvings": {
             f"q{index + 1}:{'plus' if sign > 0 else 'minus'}": count
             for (index, sign), count in state_halvings.items()
@@ -22037,6 +22377,8 @@ def _transformed_primitive_sh_diagonal(
 def _build_quadraticized_coordinate_map(
     service: GeometryEvaluationService,
     settings: OptimizerSettings,
+    *,
+    coordinates_angstrom: np.ndarray | None = None,
 ):
     """Classify direct SONIC variables for the quadraticized-RFO option."""
 
@@ -22135,11 +22477,11 @@ def _build_quadraticized_coordinate_map(
             primitive = primitive_by_id.get(str(primitive_id))
             if primitive is not None:
                 atoms.update(int(atom) for atom in getattr(primitive, "atoms", ()))
-        # A local valence unit contains at most one centre and its first
-        # neighbours (four atoms for the common tetra-coordinate case).
-        # Combinations spanning more atoms are molecular/ring collective
-        # modes even when their coefficient participation happens to be low.
-        if len(atoms) > 4:
+        # A tetra-coordinate local unit contains one centre and four
+        # neighbours: five atoms. In particular the three O-C-H bends in
+        # methanol remain local even though their union spans five atoms.
+        # Larger supports retain the existing collective-map boundary.
+        if len(atoms) > 5:
             return True
         norm2 = float(weights @ weights)
         participation = norm2 * norm2 / max(float(np.sum(weights**4)), 1.0e-30)
@@ -22205,7 +22547,8 @@ def _build_quadraticized_coordinate_map(
         else service.gdv_internal_coordinate_scales(),
         dtype=float,
     )
-    if unit_scales.shape != (len(indices),) or np.any(unit_scales <= 0.0):
+    if (unit_scales.shape != (len(indices),) or np.any(~np.isfinite(unit_scales))
+            or np.any(unit_scales <= 0.0)):
         raise RuntimeError("quadraticized RFO requires valid SONIC unit scales")
     # A fully delocalized chart has already distributed the local
     # anharmonicity.  Applying a second component-wise nonlinear map is both
@@ -22233,7 +22576,8 @@ def _build_quadraticized_coordinate_map(
         )
         force_constants, _sh_audit = _transformed_primitive_sh_diagonal(service, source_model)
         force_constants = np.asarray(force_constants, dtype=float).reshape(-1)
-        if force_constants.shape != (len(indices),) or np.any(force_constants <= 0.0):
+        if (force_constants.shape != (len(indices),) or np.any(~np.isfinite(force_constants))
+                or np.any(force_constants <= 0.0)):
             raise ValueError("invalid SH force-constant diagonal")
         reference_force_constant = float(np.median(force_constants))
         force_alpha = np.sqrt(force_constants / max(reference_force_constant, 1.0e-12))
@@ -22244,6 +22588,8 @@ def _build_quadraticized_coordinate_map(
         force_alpha = np.ones(len(indices), dtype=float)
     alphas = unit_scales * force_alpha
     kinds: list[str] = []
+    angular_indices: list[int] = []
+    angular_primitive_ids: set[str] = set()
     periods = np.full(len(indices), np.nan, dtype=float)
     for active_index, definition_index in enumerate(indices):
         gic = definition.gics[definition_index]
@@ -22257,6 +22603,42 @@ def _build_quadraticized_coordinate_map(
         # Morse/Gaussian maps as for other SONIC variables and reserve the
         # periodic map for the exocyclic low-order torsions tagged by ORACLE.
         family = str(getattr(gic, "family", "")).strip().upper()
+        expression = str(getattr(gic, "gaussian_expression", "")).upper()
+        if family in {"COSINE_BEND", "COSINE_TORSION", "COSINE_POWER"} or expression.strip().startswith("COS("):
+            # A requested physical cosine chart already has the desired
+            # variable. Do not apply a second nonlinear function to it.
+            kinds.append(LINEAR)
+            continue
+        components = tuple(getattr(gic, "coefficients", ())) or (
+            (str(getattr(gic, "primitive_id", "")), 1.0),
+        )
+        functions = {
+            str(getattr(primitive_by_id.get(identifier), "function", "")).upper()
+            for identifier, coefficient in components if abs(float(coefficient)) > 1.0e-14
+        }
+        if functions.intersection({"A", "D"}) and len(functions) > 1:
+            raise ValueError(
+                "angular quadraticization requires family-separated primitive channels; "
+                f"mixed primitive functions in {getattr(gic, 'identifier', active_index)}: "
+                f"{sorted(functions)}"
+            )
+        if functions == {"L"}:
+            raise ValueError(
+                "cosine-power quadraticization is singular for a linear valence angle; "
+                "its regular transverse bending components require an explicit model"
+            )
+        if functions == {"A"}:
+            # Keep the ordinary valence angle as the working coordinate.
+            kinds.append(LINEAR)
+            continue
+        if functions == {"D"}:
+            # Cosine powers define a local angular chart, including stiff and
+            # endocyclic dihedrals. They do not request periodic wrapping.
+            angular_indices.append(active_index)
+            angular_primitive_ids.update(str(identifier) for identifier, coefficient in components
+                                         if abs(float(coefficient)) > 1.0e-14)
+            kinds.append(LINEAR)  # replaced by the primitive cosine block below
+            continue
         if family in {
             "RING_PUCKER_PHASE",
             "RING_PUCKER_COMPONENT",
@@ -22286,6 +22668,14 @@ def _build_quadraticized_coordinate_map(
     component_map = QuadraticizedCoordinateMap(
         tuple(kinds), 1.0 / alphas, periods, alphas=alphas
     )
+    if angular_indices:
+        from .cosine_power_maps import build_cosine_power_angular_map
+
+        return build_cosine_power_angular_map(
+            service, component_map, angular_indices,
+            primitive_ids=angular_primitive_ids,
+            coordinates_angstrom=coordinates_angstrom,
+        )
     if projection is None:
         return component_map
     from .quadraticized_coordinates import ProjectedQuadraticizedCoordinateMap
@@ -22305,8 +22695,9 @@ def _quadraticized_geometric_trust_region_step(
     *,
     metric: np.ndarray | None = None,
     damping: float = 0.0,
+    transition_mode_reference: TransitionModeReference | None = None,
 ) -> tuple[StepProposal, np.ndarray]:
-    """Run the existing RFO in variables that quadraticize each diagonal."""
+    """Solve the local optimization step in variables that quadraticize each diagonal."""
 
     transformed_hessian = coordinate_map.hessian_at_origin(gradient, hessian)
     transformed = _geometric_trust_region_step(
@@ -22319,6 +22710,8 @@ def _quadraticized_geometric_trust_region_step(
         settings,
         metric=metric,
         damping=damping,
+        transition_mode_reference=transition_mode_reference,
+        profile_solver=settings.profile_trust_solver,
     )
     physical_step, domain_scale = coordinate_map.inverse(transformed.step)
     model_gradient = np.asarray(gradient, dtype=float).copy()
@@ -22327,7 +22720,10 @@ def _quadraticized_geometric_trust_region_step(
     def prediction(realized_step: np.ndarray) -> float:
         return coordinate_map.predicted_reduction(realized_step, model_gradient, model_hessian)
 
-    policy = f"quadraticized_morse_gaussian_periodic:{transformed.policy}"
+    component_map = getattr(coordinate_map, "components", coordinate_map)
+    family_label = ("cosine_power" if {"cosine_power", "planar_cosine_linear"}.intersection(component_map.kinds)
+                    else "morse_gaussian_periodic")
+    policy = f"quadraticized_{family_label}:{transformed.policy}"
     if domain_scale < 1.0:
         policy += f":coordinate_domain_scale={domain_scale:.6g}"
     return (
@@ -22367,6 +22763,122 @@ def _quadraticized_metric_step_angstrom(
     )
 
 
+def _calibrate_gradient_profile_metric(
+    coordinate_map,
+    service: GeometryEvaluationService,
+    coordinates_angstrom: np.ndarray,
+    q: np.ndarray,
+    radius: float,
+    settings: OptimizerSettings,
+) -> tuple[np.ndarray, dict[str, object]]:
+    """Choose semiaxes using one consistent low-level energy and gradient surface."""
+    before = service.qm_evaluations
+    current = service.evaluate(
+        q, tag="trust-profile-center", requested_properties=("energy", "gradient"),
+        realized_coordinates_angstrom=coordinates_angstrom,
+    )
+    if current.gradient_hartree_per_bohr is None:
+        raise RuntimeError("analytic gradient missing from the trust-profile center")
+    gradient = service.optimizer_covector_from_cartesian(
+        current.gradient_hartree_per_bohr, current.coordinates_angstrom
+    )
+    total_radius = radius * ANGSTROM_TO_BOHR * math.sqrt(len(service.atoms))
+    tangent_scales = np.sqrt(np.diag(service.optimizer_metric(current.coordinates_angstrom)))
+    axes = total_radius / tangent_scales
+    records = []
+    defect_tolerance = 0.1
+    for index, initial_axis in enumerate(axes.copy()):
+        h = 0.5 * float(initial_axis)
+        direction = np.zeros_like(gradient)
+        for _ in range(8):
+            direction[index] = h
+            minus, minus_scale = coordinate_map.inverse(-direction)
+            plus, plus_scale = coordinate_map.inverse(direction)
+            if (
+                min(minus_scale, plus_scale) >= 1.0
+                and not _candidate_geometry_rejection(service, q + minus, settings)
+                and not _candidate_geometry_rejection(service, q + plus, settings)
+            ):
+                break
+            h *= 0.5
+        else:
+            records.append({
+                "coordinate": index + 1,
+                "status": "no_symmetric_probe",
+                "semiaxis": float(initial_axis),
+            })
+            continue
+
+        def sample(displacement, sign):
+            result = service.evaluate(
+                q + displacement, tag=f"trust-profile-{index + 1}-{sign}",
+                requested_properties=("energy", "gradient"),
+            )
+            if result.gradient_hartree_per_bohr is None:
+                raise RuntimeError("analytic gradient missing from trust-profile evaluation")
+            covector = service.optimizer_covector_from_cartesian(
+                result.gradient_hartree_per_bohr, result.coordinates_angstrom
+            )
+            transformed = coordinate_map.covector_to_transformed(result.q - q, covector)
+            return result.energy_hartree - current.energy_hartree, float(transformed[index])
+
+        em, gm = sample(minus, "minus")
+        ep, gp = sample(plus, "plus")
+        force_curvature = (gp - gm) / (2.0 * h)
+        energy_curvature = (ep + em) / (h * h)
+        curvature = 2.0 * energy_curvature - force_curvature
+        cubic = (gp + gm - 2.0 * gradient[index]) / (h * h)
+        quartic = 12.0 * (force_curvature - energy_curvature) / (h * h)
+        status = "resolved"
+        if curvature > 2.0 * settings.energy_noise / (h * h):
+            linear = abs(cubic) / (3.0 * curvature)
+            quadratic = abs(quartic) / (12.0 * curvature)
+            if linear * (2.0 * h) + quadratic * (2.0 * h)**2 > defect_tolerance:
+                axes[index] = 2.0 * defect_tolerance / (
+                    linear + math.sqrt(linear**2 + 4.0 * quadratic * defect_tolerance)
+                )
+            else:
+                axes[index] = 2.0 * h
+        else:
+            axes[index] = h
+            status = "unresolved_or_nonpositive_curvature"
+        records.append({
+            "coordinate": index + 1, "status": status, "probe": h,
+            "curvature": curvature, "cubic": float(cubic), "quartic": quartic,
+            "semiaxis": float(axes[index]),
+        })
+    payload = {
+        "solver": settings.profile_trust_solver,
+        "radius_angstrom_equivalent": radius,
+        "fractional_energy_defect": defect_tolerance,
+        "backend": service.backend.name,
+        "method": service.backend.method or service.backend.route,
+        "basis": service.backend.basis,
+        "qm_evaluations": service.qm_evaluations,
+        "new_qm_evaluations": service.qm_evaluations - before,
+        "gradient_evaluations": service.gradient_evaluations,
+        "calculator_wall_seconds": service.calculator_wall_seconds,
+        "axes": records,
+    }
+    return np.diag((total_radius / axes)**2), payload
+
+
+def _cap_profile_step(
+    coordinate_map,
+    step: np.ndarray,
+    metric: np.ndarray,
+    radius: float,
+    atom_count: int,
+) -> np.ndarray:
+    distance = _quadraticized_metric_step_angstrom(
+        coordinate_map, step, metric, atom_count=atom_count
+    )
+    if distance <= radius:
+        return step
+    capped, _ = coordinate_map.inverse(coordinate_map.forward(step) * (radius / distance))
+    return capped
+
+
 def _quadraticized_gdiis_history(
     coordinate_map,
     history: Sequence[tuple[np.ndarray, float, np.ndarray]],
@@ -22378,13 +22890,18 @@ def _quadraticized_gdiis_history(
     transformed = []
     for history_q, energy, history_gradient in history:
         displacement = np.asarray(history_q, dtype=float).reshape(-1) - origin
-        transformed.append(
-            (
+        try:
+            point = (
                 coordinate_map.forward(displacement),
                 float(energy),
                 coordinate_map.covector_to_transformed(displacement, history_gradient),
             )
-        )
+        except (ValueError, FloatingPointError, OverflowError, np.linalg.LinAlgError):
+            # A historical point outside the current regular branch is not
+            # a valid covector sample. Retain only the subsequent local suffix.
+            transformed.clear()
+            continue
+        transformed.append(point)
     return transformed
 
 
@@ -22400,10 +22917,11 @@ def _geometric_trust_region_step(
     metric: np.ndarray | None = None,
     damping: float = 0.0,
     transition_mode_reference: TransitionModeReference | None = None,
+    profile_solver: str = "off",
 ) -> StepProposal:
-    """Restricted-step RFO in the supplied positive-definite local metric.
+    """Solve a restricted minimum step in the supplied positive-definite local metric.
 
-    The RFO level shift is determined in the orthonormal full-metric chart.
+    The level shift is determined in the orthonormal full-metric chart.
     Ordinary coordinate models subsequently use the shared nonlinear
     Cartesian trust enforcer. Quadraticized RFO instead interprets this same
     quadratic constraint as the exact geodesic ball of its designed local
@@ -22461,8 +22979,19 @@ def _geometric_trust_region_step(
     def physical_step(step: np.ndarray) -> np.ndarray:
         return inverse_sqrt_metric @ np.asarray(step, dtype=float)
 
+    solve_step = rfo_step
+    solve_newton = profile_solver == "newton" or settings.standard_trust_solver == "newton"
+    if solve_newton:
+        eigenvalues, eigenvectors = np.linalg.eigh(effective_hessian)
+        eigen_gradient = eigenvectors.T @ gradient_vector
+
+        def newton_step(shift: float) -> np.ndarray:
+            return -eigenvectors @ (eigen_gradient / (eigenvalues + shift))
+
+        solve_step = newton_step
+
     shift = max(float(damping), 0.0)
-    step = rfo_step(shift)
+    step = solve_step(shift)
     # In the orthonormal metric chart, ||step|| is the total metric distance in
     # bohr-equivalent units. LINK reports the radius per atom in angstrom-
     # equivalent units, hence the sqrt(natom) conversion. For ordinary charts
@@ -22474,20 +23003,21 @@ def _geometric_trust_region_step(
         * math.sqrt(max(int(current.coordinates_angstrom.shape[0]), 1))
     )
     step_norm = float(np.linalg.norm(step))
-    active = not np.isfinite(step_norm) or step_norm > 1.1 * metric_target
+    boundary = metric_target if profile_solver != "off" else 1.1 * metric_target
+    active = not np.isfinite(step_norm) or step_norm > boundary
     if active:
         lower = shift
         upper = max(1.0e-8, 2.0 * max(shift, floor))
-        upper_step = rfo_step(upper)
+        upper_step = solve_step(upper)
         for _ in range(32):
             upper_norm = float(np.linalg.norm(upper_step))
             if np.isfinite(upper_norm) and upper_norm <= metric_target:
                 break
             lower = upper
             upper *= 2.0
-            upper_step = rfo_step(upper)
+            upper_step = solve_step(upper)
         else:
-            raise RuntimeError("unable to bracket an RS-RFO metric-trust step")
+            raise RuntimeError("unable to bracket the metric-trust step")
         # The shifted positive quadratic model has a monotonically decreasing
         # norm.  A loose 10% algebraic target mirrors the established
         # geomeTRIC strategy; exact finite-chart enforcement happens once in
@@ -22495,7 +23025,7 @@ def _geometric_trust_region_step(
         step = upper_step
         for _ in range(32):
             shift = 0.5 * (lower + upper)
-            step = rfo_step(shift)
+            step = solve_step(shift)
             step_norm = float(np.linalg.norm(step))
             if np.isfinite(step_norm) and 0.9 * metric_target <= step_norm <= metric_target:
                 break
@@ -22505,8 +23035,12 @@ def _geometric_trust_region_step(
                 upper = shift
         if not np.isfinite(step_norm) or step_norm > metric_target:
             shift = upper
-            step = rfo_step(shift)
-    policy = "rs_rfo_cartesian_trust"
+            step = solve_step(shift)
+    policy = {
+        "off": "newton_standard_trust" if solve_newton else "rs_rfo_cartesian_trust",
+        "rfo": "rs_rfo_profile_trust",
+        "newton": "newton_profile_trust",
+    }[profile_solver]
     if active:
         policy += "_restricted"
     if minimum < -settings.min_hessian_eigenvalue:
@@ -23810,9 +24344,12 @@ def _evaluate_step_trials(
     iteration: int,
     far_from_minimum: bool = False,
     prediction_function: Callable[[np.ndarray], float] | None = None,
+    profile_coordinate_map=None,
 ) -> tuple[OptimizerEvaluation, np.ndarray, float, float, float, bool, str, int]:
     current_energy = current.energy_hartree
     candidate_step = np.asarray(step, dtype=float).reshape(-1)
+    if profile_coordinate_map is not None:
+        transformed_step = profile_coordinate_map.forward(candidate_step)
     # Backtrack the initial minimum step while the secant model is empty.
     # Once L-BFGS has accepted curvature pairs, repeated inner energy/gradient
     # trials duplicate calculator work and suppress the quasi-Newton step;
@@ -23841,6 +24378,8 @@ def _evaluate_step_trials(
     factor = 1.0
     for attempt in range(reductions + 1):
         realized_request = candidate_step * factor
+        if profile_coordinate_map is not None and factor < 1.0:
+            realized_request, _ = profile_coordinate_map.inverse(transformed_step * factor)
         candidate_q = q + realized_request
         geometry_message = _candidate_geometry_rejection(service, candidate_q, settings)
         if geometry_message:

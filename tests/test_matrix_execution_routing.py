@@ -193,7 +193,7 @@ def test_qm_backend_request_keeps_all_qualified_remote_candidates():
         _target(
             "ORACLE",
             "remote",
-            host="oracle.example.invalid",
+            host="oracle-enzo",
             cpu=128,
             memory=1007.0,
             programs=("pyscf", "xtb", "mrcc"),
@@ -201,7 +201,7 @@ def test_qm_backend_request_keeps_all_qualified_remote_candidates():
         _target(
             "MAC-STUDIO",
             "remote",
-            host="mac-studio.example.invalid",
+            host="mac-studio-homenet",
             cpu=32,
             memory=512.0,
             programs=("pyscf", "xtb"),
@@ -229,7 +229,7 @@ def test_explicit_execution_target_is_mandatory_not_advisory():
         _target(
             "ORACLE",
             "remote",
-            host="oracle.example.invalid",
+            host="oracle-enzo",
             cpu=128,
             memory=1007.0,
             programs=("gdv",),
@@ -237,7 +237,7 @@ def test_explicit_execution_target_is_mandatory_not_advisory():
         _target(
             "MAC-STUDIO",
             "remote",
-            host="mac-studio.example.invalid",
+            host="mac-studio-homenet",
             cpu=32,
             memory=512.0,
             programs=("gdv",),
@@ -271,7 +271,7 @@ def test_qm_backend_request_uses_the_other_qualified_node_when_one_is_busy():
         _target(
             "ORACLE",
             "remote",
-            host="oracle.example.invalid",
+            host="oracle-enzo",
             cpu=128,
             memory=1007.0,
             programs=("pyscf", "xtb"),
@@ -279,7 +279,7 @@ def test_qm_backend_request_uses_the_other_qualified_node_when_one_is_busy():
         _target(
             "MAC-STUDIO",
             "remote",
-            host="mac-studio.example.invalid",
+            host="mac-studio-homenet",
             cpu=32,
             memory=512.0,
             programs=("pyscf", "xtb"),

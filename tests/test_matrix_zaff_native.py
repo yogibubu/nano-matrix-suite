@@ -11,6 +11,7 @@ from matrix_numerics import resolve_native_backend
 from matrix_zaff import native_zaff_backend, native_zaff_build_info
 from matrix_zaff.bonded import GFNFFDynamicGaussianBondModel, GaussianBondPotential
 from matrix_zaff.native_kernels import (
+    direct_gaussian_hessian,
     dynamic_gaussian_bond_energy_gradient,
     dynamic_gaussian_bond_hessian_vector,
     gaussian_bond_energy_gradient,
@@ -152,7 +153,14 @@ def test_native_materialized_hessian_is_symmetric_and_matches_python(monkeypatch
 
     reference = materialize("python")
     accelerated = materialize("compiled")
+    operator = PersistentGaussianElectrostaticOperator(
+        charges, numbers, backend="direct"
+    )
+    dense = direct_gaussian_hessian(
+        coordinates, operator.charges, operator.widths_bohr
+    )
     np.testing.assert_allclose(accelerated, reference, atol=2.0e-13, rtol=2.0e-13)
+    np.testing.assert_allclose(dense, reference, atol=2.0e-13, rtol=2.0e-13)
     np.testing.assert_allclose(
         accelerated,
         accelerated.T,
@@ -477,6 +485,34 @@ def test_native_damped_exppe_preserves_all_seed_derivative_tiers(monkeypatch):
     )
 
 
+def test_all_pair_inverse_distance_wall_is_smooth_and_backend_invariant(
+    monkeypatch,
+):
+    _require_native()
+    from copy import deepcopy
+
+    from matrix_architect import compile_zaff_seed_model
+    from matrix_zaff.seed_runtime import (
+        _seed_energy_gradient,
+    )
+
+    reference = np.asarray(((0.0, 0.0, 0.0), (0.74, 0.0, 0.0)))
+    model = compile_zaff_seed_model(("H", "H"), reference, (0.0, 0.0))
+    nonbonded = deepcopy(model)
+    nonbonded["bonds"] = []
+    collapsed = np.asarray(((0.0, 0.0, 0.0), (0.30, 0.0, 0.0)))
+    values = {}
+    for backend in ("python", "compiled"):
+        monkeypatch.setenv("MATRIX_NUMERICAL_BACKEND", backend)
+        values[backend] = _seed_energy_gradient(nonbonded, collapsed)
+    assert values["python"][0] > 1.0e-3
+    assert np.max(np.abs(values["python"][1])) > 1.0e-2
+    assert values["compiled"][0] == pytest.approx(values["python"][0], abs=2.0e-12)
+    np.testing.assert_allclose(
+        values["compiled"][1], values["python"][1], atol=2.0e-11, rtol=2.0e-11
+    )
+
+
 def test_gfnff_gaussian_bond_record_preserves_seed_runtime_parity(monkeypatch):
     _require_native()
     from matrix_architect import compile_zaff_seed_model
@@ -567,14 +603,20 @@ def test_native_coupled_angle_torsion_derivatives_match_python():
         {
             "reference_distance_angstrom": 1.38,
             "covalent_radius_sum_angstrom": 1.52,
+            "taper_start_angstrom": 1.45,
+            "taper_cutoff_angstrom": 2.20,
         },
         {
             "reference_distance_angstrom": 1.42,
             "covalent_radius_sum_angstrom": 1.50,
+            "taper_start_angstrom": 1.48,
+            "taper_cutoff_angstrom": 2.25,
         },
         {
             "reference_distance_angstrom": 1.44,
             "covalent_radius_sum_angstrom": 1.53,
+            "taper_start_angstrom": 1.47,
+            "taper_cutoff_angstrom": 2.30,
         },
     )
     angle_record = {
@@ -617,6 +659,8 @@ def test_native_coupled_angle_torsion_derivatives_match_python():
         BondOrderRadialFactor(
             item["reference_distance_angstrom"],
             item["covalent_radius_sum_angstrom"],
+            taper_start=item["taper_start_angstrom"],
+            taper_cutoff=item["taper_cutoff_angstrom"],
         )
         for item in radial
     )
@@ -686,3 +730,121 @@ def test_native_coupled_angle_torsion_derivatives_match_python():
         atol=2.0e-11,
         rtol=2.0e-11,
     )
+
+
+def test_native_linear_bend_hessian_is_regular_at_180_degrees():
+    _require_native()
+    from matrix_zaff.native_kernels import (
+        local_valence_energy_gradient,
+        local_valence_hessian,
+    )
+    from matrix_zaff.seed_runtime import _seed_local_valence_arrays
+
+    coordinates = np.asarray(((-1.1, 0.0, 0.0), (0.0, 0.0, 0.0),
+                              (1.2, 0.0, 0.0)))
+    radial = [
+        {
+            "reference_distance_angstrom": distance,
+            "covalent_radius_sum_angstrom": 1.5,
+            "taper_start_angstrom": 1.8,
+            "taper_cutoff_angstrom": 2.5,
+        }
+        for distance in (1.1, 1.2)
+    ]
+    arrays = _seed_local_valence_arrays(
+        {
+            "angles": ({
+                "atoms": [0, 1, 2],
+                "k_hartree_per_radian2": 0.06,
+                "theta0_radian": np.pi,
+                "radial_factors": radial,
+            },),
+            "torsions": (),
+        }
+    )
+    energy, gradient, count = local_valence_energy_gradient(coordinates, *arrays)
+    hessian = local_valence_hessian(coordinates, *arrays)
+    assert count == 1
+    assert energy == pytest.approx(0.0, abs=1.0e-15)
+    np.testing.assert_allclose(gradient, 0.0, atol=1.0e-14)
+    assert np.all(np.isfinite(hessian))
+    np.testing.assert_allclose(hessian, hessian.T, atol=1.0e-14)
+    assert np.linalg.eigvalsh(hessian)[-1] > 0.0
+
+
+def test_small_ring_angle_donor_has_complete_cycle_dissociation_support():
+    from copy import deepcopy
+
+    from matrix_architect import compile_zaff_seed_model
+    from matrix_zaff.seed_runtime import evaluate_zaff_seed_energy
+
+    atoms = ("C", "C", "C", "H", "H", "H", "H", "H", "H")
+    coordinates = np.asarray(
+        (
+            (0.000000, 0.867815, 0.000000),
+            (0.751550, -0.433908, 0.000000),
+            (-0.751550, -0.433908, 0.000000),
+            (0.000000, 1.448806, 0.909344),
+            (0.000000, 1.448806, -0.909344),
+            (1.254703, -0.724403, 0.909344),
+            (1.254703, -0.724403, -0.909344),
+            (-1.254703, -0.724403, 0.909344),
+            (-1.254703, -0.724403, -0.909344),
+        )
+    )
+    model = compile_zaff_seed_model(atoms, coordinates)
+    assert {record["functional_form"] for record in model["bonds"]} == {
+        "INVERSE_POWER_STRETCH"
+    }
+    corrections = model["ring_angle_corrections"]
+    assert len(corrections) == 3
+    assert {item["ring_size"] for item in corrections} == {3}
+    assert all(len(item["cycle_bonds"]) == 3 for item in corrections)
+    assert all(
+        sum(
+            bond["radial_factor"].get("support_mode") == "COMPACT_C4_PLATEAU"
+            for bond in item["cycle_bonds"]
+        )
+        == 3
+        for item in corrections
+    )
+    assert all(
+        np.degrees(item["ring_theta0_radian"]) == pytest.approx(60.0, abs=0.1)
+        for item in corrections
+    )
+
+    acyclic = deepcopy(model)
+    acyclic["ring_angle_corrections"] = []
+    intact_delta = (
+        evaluate_zaff_seed_energy(model, coordinates)[0]
+        - evaluate_zaff_seed_energy(acyclic, coordinates)[0]
+    )
+    assert abs(intact_delta) > 1.0e-3
+
+    from matrix_zaff.nonbonded import BOHR_TO_ANGSTROM
+    from matrix_zaff.seed_runtime import evaluate_zaff_seed_model
+
+    direction = np.random.default_rng(17).normal(size=coordinates.shape)
+    direction /= np.linalg.norm(direction)
+    step = 1.0e-6
+    analytic = evaluate_zaff_seed_model(model, coordinates)
+    directional_gradient = float(
+        np.sum(
+            analytic.gradient_hartree_per_bohr.reshape(coordinates.shape)
+            * direction
+        )
+        / BOHR_TO_ANGSTROM
+    )
+    numerical_gradient = (
+        evaluate_zaff_seed_energy(model, coordinates + step * direction)[0]
+        - evaluate_zaff_seed_energy(model, coordinates - step * direction)[0]
+    ) / (2.0 * step)
+    assert directional_gradient == pytest.approx(numerical_gradient, abs=2.0e-8)
+
+    opened = coordinates.copy()
+    opened[1, 0] += 8.0
+    opened_delta = (
+        evaluate_zaff_seed_energy(model, opened)[0]
+        - evaluate_zaff_seed_energy(acyclic, opened)[0]
+    )
+    assert opened_delta == pytest.approx(0.0, abs=1.0e-14)

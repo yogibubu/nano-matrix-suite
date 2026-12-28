@@ -242,7 +242,8 @@ def test_heteroleptic_and_near_tie_cases_do_not_create_false_equivalence() -> No
 def test_covalent_boundary_is_reported_as_topology_transition() -> None:
     geometry = np.asarray(((0.0, 0.0, 0.0), (1.86, 0.0, 0.0)))
     audit = audit_perception_robustness(
-        (6, 6), geometry, _noise(2, 5.0e-2, count=2), symmetry_decision="RETAIN"
+        (6, 6), geometry, _noise(2, 5.0e-2, count=2), symmetry_decision="RETAIN",
+        policy=PerceptionAuditPolicy(transitional_contact_policy="pauling-only")
     )
     assert audit.status == "TOPOLOGY_TRANSITION"
     assert "TOPOLOGY_TRANSITION TRUE" in audit.diagnostics

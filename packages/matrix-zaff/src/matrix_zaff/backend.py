@@ -19,7 +19,8 @@ from .artifact import ZaffArtifact, load_zaff_artifact
 from .gfnff_runtime import GFNFFDynamicsRuntime
 from .nonbonded import BOHR_TO_ANGSTROM as GFNFF_BOHR_TO_ANGSTROM
 from .seed_runtime import (
-    ZaffSecondOrderAnchoredSeedRuntime,
+    ZaffSeedDynamicsRuntime,
+    evaluate_zaff_seed_energy,
 )
 from .sonic_runtime import ZaffSonicRuntime
 
@@ -43,7 +44,7 @@ class ZaffBackend:
         if model is None or not str(model).strip():
             raise ValueError("ZAFF backend requires a compiled artifact path")
         settings = dict(options or {})
-        allowed = {"zoom_level", "xyzin", "b_derivative_workers", "truncation"}
+        allowed = {"zoom_level", "xyzin", "b_derivative_workers"}
         unknown = sorted(set(settings) - allowed)
         if unknown:
             raise ValueError(f"unsupported ZAFF backend options: {', '.join(unknown)}")
@@ -67,7 +68,6 @@ class ZaffBackend:
                 artifact=artifact,
                 xyzin=str(settings["xyzin"]),
                 b_derivative_workers=int(settings.get("b_derivative_workers", 0)),
-                truncation=settings.get("truncation"),
             )
         if seed_model is not None:
             if seed_model.get("functional_profile") == "GFNFF_NATIVE_MIGRATION":
@@ -259,9 +259,6 @@ class ZaffHarmonicSession:
                 "artifact_loaded_once": True,
                 "batch": batch,
                 "zoom_level": self._selected_zoom,
-                "requested_derivative_order": order.name,
-                "used_derivative_order": order.name,
-                "derivative_fallback": None,
             },
         ).validate_for_system(self.system)
 
@@ -283,14 +280,8 @@ class ZaffSeedSession:
         self.artifact = artifact
         self.model = dict(model)
         self.zoom_level = zoom_level
-        self.harmonic = ZaffHarmonicSession(
-            system=system,
-            artifact=artifact,
-            zoom_level=zoom_level,
-        )
-        self.runtime = ZaffSecondOrderAnchoredSeedRuntime(
+        self.runtime = ZaffSeedDynamicsRuntime(
             self.model,
-            artifact.reference_coordinates_angstrom,
             zoom_level=zoom_level,
         )
 
@@ -306,8 +297,8 @@ class ZaffSeedSession:
             resident=True,
             persistent_neighbor_list=True,
             persistent_fmm=(
-                self.runtime.runtime.electrostatics.persistent_fmm
-                if self.runtime.runtime.gfnff_eeq is None
+                self.runtime.electrostatics.persistent_fmm
+                if self.runtime.gfnff_eeq is None
                 else False
             ),
             polarization=self.zoom_level is None,
@@ -321,64 +312,44 @@ class ZaffSeedSession:
         )
 
     def energy(self, coordinates_angstrom: np.ndarray) -> PotentialEvaluation:
-        harmonic = self.harmonic.energy(coordinates_angstrom)
-        residual = self.runtime.evaluate(coordinates_angstrom)
+        energy, execution = evaluate_zaff_seed_energy(
+            self.model,
+            coordinates_angstrom,
+            zoom_level=self.zoom_level,
+            neighbor_list=self.runtime.neighbor_list,
+            electrostatic_operator=self.runtime.electrostatics,
+            charge_response_model=self.runtime.charge_response_model,
+            shared_valence_model=self.runtime.shared_valence,
+            shared_nci_model=self.runtime.shared_nci,
+            gfnff_eeq_session=self.runtime.gfnff_eeq,
+        )
         return self._evaluation(
-            harmonic.energy_hartree + residual.energy_hartree,
+            energy,
             DerivativeOrder.ENERGY,
-            execution=self._anchored_execution(
-                residual.execution, derivative_order=DerivativeOrder.ENERGY
-            ),
+            execution=execution,
         )
 
     def energy_gradient(self, coordinates_angstrom: np.ndarray) -> PotentialEvaluation:
-        harmonic = self.harmonic.energy_gradient(coordinates_angstrom)
-        residual = self.runtime.evaluate(coordinates_angstrom)
+        result = self.runtime.evaluate(coordinates_angstrom)
         return self._evaluation(
-            harmonic.energy_hartree + residual.energy_hartree,
+            result.energy_hartree,
             DerivativeOrder.GRADIENT,
-            gradient=(
-                harmonic.gradient_hartree_per_bohr
-                + residual.gradient_hartree_per_bohr
-            ),
-            execution=self._anchored_execution(
-                residual.execution, derivative_order=DerivativeOrder.GRADIENT
-            ),
+            gradient=result.gradient_hartree_per_bohr,
+            execution=result.execution,
         )
 
     def energy_gradient_hessian(
         self,
         coordinates_angstrom: np.ndarray,
     ) -> PotentialEvaluation:
-        harmonic = self.harmonic.energy_gradient_hessian(coordinates_angstrom)
-        residual = self.runtime.evaluate(coordinates_angstrom)
+        result = self.runtime.energy_gradient_hessian(coordinates_angstrom)
         return self._evaluation(
-            harmonic.energy_hartree + residual.energy_hartree,
+            result.energy_hartree,
             DerivativeOrder.HESSIAN,
-            gradient=(
-                harmonic.gradient_hartree_per_bohr
-                + residual.gradient_hartree_per_bohr
-            ),
-            hessian=(
-                harmonic.hessian_hartree_per_bohr2
-                + self.runtime.hessian(coordinates_angstrom)
-            ),
-            execution=self._anchored_execution(
-                residual.execution, derivative_order=DerivativeOrder.HESSIAN
-            ),
+            gradient=result.gradient_hartree_per_bohr,
+            hessian=result.hessian_hartree_per_bohr2,
+            execution=result.execution,
         )
-
-    @staticmethod
-    def _anchored_execution(
-        execution: Mapping[str, Any], *, derivative_order: DerivativeOrder
-    ) -> dict[str, Any]:
-        anchored = {
-            **dict(execution),
-            "runtime": "harmonic_plus_second_order_anchored_seed",
-        }
-        if derivative_order is DerivativeOrder.ENERGY:
-            anchored["coordinate_transform_backend"] = "NONE_ENERGY_ONLY"
-        return anchored
 
     def evaluate_batch(
         self,
@@ -418,9 +389,6 @@ class ZaffSeedSession:
                 "resident": True,
                 "artifact_loaded_once": True,
                 "derivative_order": order.name,
-                "requested_derivative_order": order.name,
-                "used_derivative_order": order.name,
-                "derivative_fallback": None,
             },
         ).validate_for_system(self.system)
 
@@ -571,7 +539,6 @@ class ZaffSonicSession:
         artifact: ZaffArtifact,
         xyzin: str,
         b_derivative_workers: int = 0,
-        truncation: Mapping[str, Any] | str | None = None,
     ) -> None:
         self.system = system
         self.artifact = artifact
@@ -579,7 +546,7 @@ class ZaffSonicSession:
         self.b_derivative_workers = int(b_derivative_workers)
         if self.b_derivative_workers < 0:
             raise ValueError("SONIC B-derivative worker count cannot be negative")
-        self.runtime = ZaffSonicRuntime(artifact, xyzin, truncation=truncation)
+        self.runtime = ZaffSonicRuntime(artifact, xyzin)
 
     @property
     def model_identifier(self) -> str:
@@ -597,10 +564,7 @@ class ZaffSonicSession:
             reaction_field=False,
             thread_safe=True,
             devices=("cpu",),
-            metadata={
-                "runtime": "compiled-local-sonic",
-                "truncation_level": self.runtime.truncation.level,
-            },
+            metadata={"runtime": "compiled-local-sonic"},
         )
 
     def energy(self, coordinates_angstrom: np.ndarray) -> PotentialEvaluation:

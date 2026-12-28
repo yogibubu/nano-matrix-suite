@@ -31,7 +31,20 @@ class NativeRotorParameters:
     representation: str = "Ir"
     octic_MHz: tuple[float, float, float, float, float, float, float, float, float] = (0.0,) * 9
 
+    # Real Weyl monomials (power_a, power_b, power_c, coefficient_MHz).
+    # Used for symmetric-top nonaxial terms in the same molecular frame.
+    angular_terms_MHz: tuple[tuple[int, int, int, float], ...] = ()
+
+    watson_convention: str = "native"
+
     def __post_init__(self) -> None:
+        # JSON arrays must also be hashable when used as eigensolver cache keys.
+        for field in ("quartic_MHz", "sextic_MHz", "octic_MHz"):
+            object.__setattr__(self, field, tuple(getattr(self, field)))
+        object.__setattr__(
+            self, "angular_terms_MHz", tuple(tuple(term) for term in self.angular_terms_MHz)
+        )
+        _watson_axes(normalize_representation(self.representation), self.watson_convention)
         values = np.asarray((self.A_MHz, self.B_MHz, self.C_MHz), dtype=float)
         if not np.all(np.isfinite(values)) or np.any(values <= 0.0):
             raise ValueError("positive finite rotational constants are required")
@@ -42,7 +55,11 @@ class NativeRotorParameters:
             raise ValueError("distortion constants must be finite")
         if self.reduction.upper() not in {"A", "S"}:
             raise ValueError("Watson reduction must be A or S")
-        normalize_representation(self.representation)
+        _watson_axes(normalize_representation(self.representation), self.watson_convention)
+        for term in self.angular_terms_MHz:
+            if (len(term) != 4 or any(isinstance(v, bool) or int(v) != v or v < 0 for v in term[:3])
+                    or sum(term[:3]) > 8 or sum(term[:3]) % 2 or not np.isfinite(term[3])):
+                raise ValueError("finite even Weyl angular monomials through degree eight required")
 
 
 @dataclass(frozen=True)
@@ -119,13 +136,16 @@ def rotational_hamiltonian(parameters: NativeRotorParameters, J: int) -> np.ndar
     A, B, C = parameters.A_MHz, parameters.B_MHz, parameters.C_MHz
     H = A * Ja2 + B * Jb2 + C * Jc2
     distortion = centrifugal_distortion_operators(
-        J, parameters.reduction, parameters.representation
+        J, parameters.reduction, parameters.representation, convention=parameters.watson_convention
     )
     for coefficient, operator in zip(
         parameters.quartic_MHz + parameters.sextic_MHz + parameters.octic_MHz,
         distortion, strict=True,
     ):
         H += coefficient * operator
+    if parameters.angular_terms_MHz:
+        H += angular_polynomial_hamiltonian(J, parameters.angular_terms_MHz,
+                                            representation=parameters.representation)
     result = _hermitian(H)
     result.setflags(write=False)
     return result
@@ -141,7 +161,7 @@ def rotational_energy_levels(parameters: NativeRotorParameters, J: int) -> np.nd
     if isinstance(J, (bool, np.bool_)) or int(J) != J or J < 0:
         raise ValueError('J must be a nonnegative integer')
     J = int(J)
-    if any(parameters.quartic_MHz + parameters.sextic_MHz + parameters.octic_MHz):
+    if parameters.angular_terms_MHz or any(parameters.quartic_MHz + parameters.sextic_MHz + parameters.octic_MHz):
         return np.linalg.eigvalsh(rotational_hamiltonian(parameters, J)).real
     from scipy.linalg import eigh_tridiagonal
 
@@ -163,9 +183,21 @@ def rotational_energy_levels(parameters: NativeRotorParameters, J: int) -> np.nd
     return np.sort(np.concatenate(blocks))
 
 
+def _watson_axes(rep, convention):
+    """Return physical z, x, y axes for the selected operator convention."""
+    if convention == "native":
+        return ("c", "b", "a") if rep.endswith("l") else ("a", "b", "c")
+    if convention in {"spectroscopic", "principal-native"}:
+        axes = {"Ir": ("a", "b", "c"), "IIr": ("b", "c", "a"), "IIIr": ("c", "a", "b")}
+        if rep in axes:
+            return axes[rep]
+        raise ValueError("the spectroscopic Watson convention supports Ir, IIr and IIIr")
+    raise ValueError("Watson convention must be native, principal-native or spectroscopic")
+
+
 @lru_cache(maxsize=512)
 def centrifugal_distortion_operators(
-    J: int, reduction: str = "S", representation: str = "Ir"
+    J: int, reduction: str = "S", representation: str = "Ir", *, convention: str = "native",
 ) -> tuple[np.ndarray, ...]:
     """Return the 5 quartic, 7 sextic, and 9 octic Watson operators."""
     reduction = str(reduction).upper()
@@ -173,15 +205,15 @@ def centrifugal_distortion_operators(
         raise ValueError("Watson reduction must be A or S")
     rep = normalize_representation(representation)
     Ja, Jb, Jc = angular_momentum_operators(J, rep)
-    return _centrifugal_distortion_algebra((Ja,Jb,Jc), reduction, rep)
+    return _centrifugal_distortion_algebra((Ja,Jb,Jc), reduction, rep, convention=convention)
 
 
 def _centrifugal_distortion_algebra(angular_operators, reduction, rep, *,
-                                    power=np.linalg.matrix_power, freeze=True):
+                                    power=np.linalg.matrix_power, freeze=True, convention="native"):
     """Shared Watson algebra for numerical matrices and ordered words."""
     Ja,Jb,Jc = angular_operators
     J2 = Ja @ Ja + Jb @ Jb + Jc @ Jc
-    z_axis, x_axis, y_axis = ("c", "b", "a") if rep.endswith("l") else ("a", "b", "c")
+    z_axis, x_axis, y_axis = _watson_axes(rep, convention)
     angular = {"a": Ja, "b": Jb, "c": Jc}
     K2 = angular[z_axis] @ angular[z_axis]
     Jx, Jy = angular[x_axis], angular[y_axis]
@@ -202,7 +234,11 @@ def _centrifugal_distortion_algebra(angular_operators, reduction, rep, *,
         -2.0 * (J2 @ asymmetry),
         2.0 * fourth if reduction == "S" else -2.0 * _symmetrize(K2, asymmetry),
     )
-    if reduction == "S":
+    if reduction == "S" and convention == "spectroscopic":
+        # U_m = J_+^(2m) + J_-^(2m); the three multipliers are X²U_1, XU_2, U_3.
+        u1 = -2.0 * asymmetry
+        lower_order_sextic = (J2 @ J2 @ u1, 2.0 * (J2 @ fourth), -2.0 * sixth)
+    elif reduction == "S":
         lower_order_sextic = (
             2.0 * (J2 @ fourth),
             2.0 * _symmetrize(K2, fourth),
@@ -221,11 +257,16 @@ def _centrifugal_distortion_algebra(angular_operators, reduction, rep, *,
         power(K2, 3),
         *lower_order_sextic,
     )
-    if reduction == "S":
+    if reduction == "S" and convention == "spectroscopic":
         lower_order_octic = (
+            power(J2, 3) @ u1, 2.0 * (J2 @ J2 @ fourth),
+            -2.0 * (J2 @ sixth), 2.0 * eighth,
+        )
+    elif reduction == "S":
+        lower_order_octic = (
+            -2.0 * (power(J2, 3) @ asymmetry),
             2.0 * (J2 @ J2 @ fourth),
-            2.0 * (J2 @ _symmetrize(K2, fourth)),
-            2.0 * _symmetrize(K2 @ K2, fourth),
+            -2.0 * (J2 @ sixth),
             2.0 * eighth,
         )
     else:
@@ -352,7 +393,9 @@ def dipole_transition_matrix(
             elif role == "x":
                 factor = -q / math.sqrt(2.0) if abs(q) == 1 else 0.0
             else:
-                factor = 1.0j / math.sqrt(2.0) if abs(q) == 1 else 0.0
+                # Match the body-fixed angular generators and the x/z phases.
+                # Reversing only this component changes Coriolis interference.
+                factor = -1.0j / math.sqrt(2.0) if abs(q) == 1 else 0.0
             if factor == 0.0:
                 continue
             matrix[i, j] = (
@@ -529,3 +572,39 @@ __all__ = [
     "rotational_hamiltonian",
     "simulate_native_rotor",
 ]
+
+
+def angular_polynomial_hamiltonian(J, terms, *, representation="Ir"):
+    """Evaluate real Weyl angular monomials in the physical principal frame."""
+    if isinstance(J, bool) or int(J) != J or not 0 <= J <= 100:
+        raise ValueError("integer J between zero and 100 required")
+    angular = angular_momentum_operators(J, representation)
+    size = 2 * int(J) + 1
+    diagonals = tuple(tuple((offset, np.diag(axis, offset)) for offset in (-1, 0, 1))
+                      for axis in angular)
+
+    @lru_cache(maxsize=None)
+    def symmetrize(powers):
+        degree = sum(powers)
+        if not degree:
+            return np.eye(size)
+        matrix = np.zeros((size, size), dtype=complex)
+        for axis, power in enumerate(powers):
+            if power:
+                lower = list(powers)
+                lower[axis] -= 1
+                op = symmetrize(tuple(lower))
+                for offset, entries in diagonals[axis]:
+                    row = slice(max(0, -offset), min(size, size - offset))
+                    col = slice(max(0, offset), min(size, size + offset))
+                    matrix[row] += (power / degree) * entries[:, None] * op[col]
+        return matrix
+
+    result = np.zeros((size, size), dtype=complex)
+    for a, b, c, value in terms:
+        if any(isinstance(v, bool) or int(v) != v or v < 0 for v in (a, b, c)) or a+b+c > 8 or not np.isfinite(value):
+            raise ValueError("finite angular monomials through degree eight required")
+        result += value * symmetrize((int(a), int(b), int(c)))
+    result = _hermitian(result)
+    result.setflags(write=False)
+    return result

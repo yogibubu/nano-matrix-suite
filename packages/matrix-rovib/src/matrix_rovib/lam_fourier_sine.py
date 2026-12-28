@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from itertools import product
 from types import SimpleNamespace
+import math
 
 import numpy as np
 from matrix_numerics import diagonalize_hermitian
@@ -14,7 +15,8 @@ from matrix_numerics import diagonalize_hermitian
 SAMPLING = "matrix.lock.fourier_sine_quadrature.v1"
 
 
-def _axes(bounds, counts, quadratures, periodic, orders):
+def _axes(bounds, counts, quadratures, periodic, orders, *, analytic_sines=False):
+    from matrix_dvr.sine_galerkin import sine_product_quadrature
     if not 1 <= len(counts) <= 4 or not (
         len(bounds) == len(quadratures) == len(periodic) == len(orders) == len(counts)
     ):
@@ -36,18 +38,23 @@ def _axes(bounds, counts, quadratures, periodic, orders):
             second = values * (2 * np.pi * modes / width)**2
             sectors = modes % order
         else:
-            from matrix_dvr.sine_galerkin import sine_product_quadrature
-
             if order != 1:
                 raise ValueError("Confined coordinates have no cyclic translation order")
             rule = sine_product_quadrature([wall], [count], [nq])
             nodes = rule["points"][:, 0]
             values, momentum = rule["values"], rule["momenta"][:, 0]
             numbers = np.arange(1, count + 1) * np.pi / width
-            raw = np.sqrt(2 / width) * np.sin((nodes[:, None] - wall[0]) * numbers)
-            raw *= np.sqrt(rule["weights"])[:, None]
-            transform = np.linalg.lstsq(raw, values, rcond=None)[0]
-            second = (raw * numbers**2) @ transform
+            phase = (nodes[:, None] - wall[0]) * numbers
+            normalization = np.sqrt(2 * rule["weights"] / width)[:, None]
+            if analytic_sines:
+                values = normalization * np.sin(phase)
+                momentum = -1j * normalization * np.cos(phase) * numbers
+                second = values * numbers**2
+            else:
+                raw = np.sqrt(2 / width) * np.sin(phase)
+                raw *= np.sqrt(rule["weights"])[:, None]
+                transform = np.linalg.lstsq(raw, values, rcond=None)[0]
+                second = (raw * numbers**2) @ transform
             sectors = np.zeros(count, int)
         axes.append(dict(nodes=nodes, values=values, momentum=momentum,
                          second=second, sectors=sectors))
@@ -55,12 +62,24 @@ def _axes(bounds, counts, quadratures, periodic, orders):
 
 
 def fourier_sine_lam_surface(*, bounds, basis_counts, quadrature_counts,
-                            periodic, fields, symmetry_orders=None, **surface_options):
+                            periodic, fields, symmetry_orders=None,
+                            potential_moments_MHz=None, **surface_options):
     """Sample analytic fields; each field is an array or callable(points).
 
-    Required fields are potential_MHz, F_MHz, rho and R_MHz. All sampled
-    fields use a flattened point dimension followed by their tensor dimensions.
-    No electronic acquisition or interpolation is performed.
+    Required fields are F_MHz, rho, R_MHz and either a sampled potential_MHz
+    or the separate potential_moments_MHz tensor. All sampled fields use a
+    flattened point dimension followed by their tensor dimensions.
+
+    Each moment multiplies the potential by the product of exp(-2*pi*i*k
+    * order*(q-lower)/width) on periodic axes and cos(n*pi*(q-lower)/width)
+    on confined axes. Apply an integral normalization of 1/width per
+    periodic axis and 2/width per confined axis, using the reference
+    quadrature weights for discrete moments. Indices are ordered by
+    coordinate. Each periodic axis
+    stores signed k=-K,...,K with K=(basis_count-1)//order, and each
+    confined axis stores n=0,...,2*basis_count. Supply the whole tensor
+    in MHz, with geometric scalar terms in geometric_potential_MHz.
+    The moment route uses the analytic sine normalization on the box.
     """
     from .lam_rotation import LAMRotationSurface
 
@@ -74,12 +93,52 @@ def fourier_sine_lam_surface(*, bounds, basis_counts, quadrature_counts,
         if value.ndim < 1 or len(value) != len(points):
             raise ValueError("Every field needs one leading sample per quadrature point")
         sampled[name] = value.reshape(nq + value.shape[1:])
+    if potential_moments_MHz is not None:
+        if "potential_MHz" in sampled:
+            raise ValueError("Supply either sampled potential_MHz or potential_moments_MHz")
+        sampled["potential_MHz"] = np.zeros(nq)
     metadata = dict(surface_options.pop("metadata", {}) or {})
     metadata.update(coordinate_sampling=SAMPLING, bounds=np.asarray(bounds).tolist(),
                     basis_counts=list(counts), quadrature_counts=list(nq))
     return LAMRotationSurface(tuple(a["nodes"] for a in axes), periodic=cyclic,
                               lam_symmetry_orders=orders, metadata=metadata,
+                              potential_moments_MHz=potential_moments_MHz,
                               **sampled, **surface_options)
+
+
+def _validated_potential_moments(values, counts, periodic, orders):
+    shape = tuple(
+        2 * ((count - 1) // order) + 1 if cyclic else 2 * count + 1
+        for count, cyclic, order in zip(counts, periodic, orders, strict=True)
+    )
+    moments = np.array(values, dtype=complex, copy=True)
+    if moments.shape != shape or not np.all(np.isfinite(moments)):
+        raise ValueError(f"potential_moments_MHz must be finite with shape {shape}")
+    reversed_modes = tuple(slice(None, None, -1) if cyclic else slice(None) for cyclic in periodic)
+    if not np.allclose(moments, moments[reversed_modes].conj(), rtol=1e-12, atol=1e-9):
+        raise ValueError("Potential moments must obey conjugate symmetry under periodic index reversal")
+    moments.setflags(write=False)
+    return moments
+
+
+def _potential_moment_block(moments, columns, counts, periodic, orders):
+    """Project a real scalar onto the selected tensor-product sector."""
+    shape = tuple(map(len, columns))
+    indices = np.unravel_index(np.arange(math.prod(shape)), shape)
+    choices = []
+    for axis, (count, cyclic, order) in enumerate(zip(counts, periodic, orders, strict=True)):
+        modes = columns[axis][indices[axis]]
+        difference = modes[:, None] - modes
+        if cyclic:
+            choices.append(((difference // order + (count - 1) // order, 1.),))
+        else:
+            # The stored sine columns are zero-based, while sine indices start at one.
+            choices.append(((abs(difference), .5), (modes[:, None] + modes + 2, -.5)))
+    block = np.zeros((math.prod(shape),) * 2, complex)
+    for term in product(*choices):
+        index, weight = zip(*term, strict=True)
+        block += math.prod(weight) * moments[index]
+    return block
 
 
 def _products(axes, key="values", derivative_axis=None, columns=None):
@@ -101,8 +160,11 @@ def solve_fourier_sine_lam_basis(
 
     metadata = surface.metadata or {}
     counts = tuple(metadata["basis_counts"])
+    moments = surface.potential_moments_MHz
+    if moments is not None and cut_product_count is not None:
+        raise ValueError("Frozen-coordinate cut pruning requires sampled potential values")
     axes = _axes(metadata["bounds"], counts, tuple(metadata["quadrature_counts"]),
-                 surface.periodic, surface.symmetry_orders)
+                 surface.periodic, surface.symmetry_orders, analytic_sines=moments is not None)
     for expected, supplied in zip(axes, surface.coordinates, strict=True):
         if not np.allclose(expected["nodes"], supplied, atol=1e-12, rtol=1e-12):
             raise ValueError("Surface nodes differ from the declared Fourier--sine quadrature")
@@ -161,6 +223,9 @@ def solve_fourier_sine_lam_basis(
         # Translation validation makes the omitted inter-sector blocks exactly
         # zero. Build the weak form only in the selected primitive product.
         block = np.asarray(values.conj().T @ (flat_potential * values), complex)
+        if moments is not None:
+            block += _potential_moment_block(moments, columns, counts, surface.periodic,
+                                             surface.symmetry_orders)
         for mu, left in enumerate(momenta):
             for nu, right in enumerate(momenta):
                 block += left.conj().T @ (metric[:, mu, nu, None] * right)

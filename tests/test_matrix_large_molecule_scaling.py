@@ -308,6 +308,12 @@ def test_large_legacy_sonic_is_end_to_end_matrix_free(tmp_path, monkeypatch) -> 
             {"schema": "test", "dense_matrix_materialized": False},
         ),
     )
+    # Keep the existing primitive-SH test reference. Conditioning of ORACLE's
+    # newer model has its own controls and is not this routing/memory fixture.
+    from matrix_smith.primitive_hessian import build_primitive_sh
+    def retained_sh(path, *, coordinates_angstrom, pair_error_tolerance=None):
+        return build_primitive_sh(path, coordinates_angstrom=coordinates_angstrom)
+    monkeypatch.setattr("matrix_smith.sonic_hessian.build_sonic_hessian", retained_sh)
     result = optimize_geometry(
         xyzin,
         run_dir=tmp_path / "optimization",

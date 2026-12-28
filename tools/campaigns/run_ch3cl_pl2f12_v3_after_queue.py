@@ -13,7 +13,7 @@ else:
 
 
 CAMPAIGN_ROOT = Path(
-    "/example/compute-workspace/Documents/MATRIX-projects/ch3cl-pl2f12-v3-from-l2f12-20260911"
+    "/home/enzo/Documents/MATRIX-projects/ch3cl-pl2f12-v3-from-l2f12-20260911"
 )
 def main() -> int:
     CAMPAIGN_ROOT.mkdir(parents=True, exist_ok=True)

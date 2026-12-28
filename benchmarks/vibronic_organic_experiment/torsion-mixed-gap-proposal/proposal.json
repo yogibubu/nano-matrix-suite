@@ -1,0 +1,125 @@
+{
+  "status": "proposed-awaiting-explicit-approval",
+  "host": "oracle.sns.it",
+  "protocol": "dvr-sparse-analytic-fit.v1",
+  "new_electronic_job_budget": 6,
+  "existing_equilibrium_anchors": 2,
+  "threads_per_job": 32,
+  "memory_gb_per_job": 128,
+  "maximum_concurrent_jobs": 2,
+  "source_sha256": {
+    "S1": "2abca981dd783543da6ba8d8d731653002557e0d5f3c376fd891482a5f224379"
+  },
+  "central_bonds": [
+    [
+      1,
+      7
+    ],
+    [
+      10,
+      13
+    ]
+  ],
+  "rotating_atom_indices_zero_based": [
+    [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      18,
+      19,
+      20,
+      21,
+      22
+    ],
+    [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      27,
+      28,
+      29,
+      30,
+      31
+    ]
+  ],
+  "fit": "Augment S1 training data only; retain its four original reserved geometries. All S0 work is complete and preserved",
+  "nuclear_model": "Two coupled periodic torsions with the remaining modes as a harmonic bath",
+  "dense_grid_policy": "Evaluate analytic fit only; no additional QM points for DVR grid convergence",
+  "files": [
+    {
+      "file": "pterphenyl-S1-fit-085-090.gjf",
+      "sha256": "e8cbd36c0dcbeccf2d4b55ff336c69d1bd7ff4f47074bab727f12fbda9c562af",
+      "state": "S1",
+      "purpose": "fit",
+      "relative_angles_deg": [
+        85,
+        90
+      ],
+      "route": "#p PBE1PBE/6-31G(d,p) TD=(Singlets,Root=1) Force"
+    },
+    {
+      "file": "pterphenyl-S1-fit-095-090.gjf",
+      "sha256": "9e0f75134e9a7c69c642571eed2a1965d5f014c8ac297e50049171701fa715b3",
+      "state": "S1",
+      "purpose": "fit",
+      "relative_angles_deg": [
+        95,
+        90
+      ],
+      "route": "#p PBE1PBE/6-31G(d,p) TD=(Singlets,Root=1) Force"
+    },
+    {
+      "file": "pterphenyl-S1-fit-090-085.gjf",
+      "sha256": "d43ff0821bc141688226857d41cc21084ed22ca5aa277292fa71cb21f28737d6",
+      "state": "S1",
+      "purpose": "fit",
+      "relative_angles_deg": [
+        90,
+        85
+      ],
+      "route": "#p PBE1PBE/6-31G(d,p) TD=(Singlets,Root=1) Force"
+    },
+    {
+      "file": "pterphenyl-S1-fit-090-095.gjf",
+      "sha256": "6b92fe5eed0fbf7d8e07c33c048459c350b466d84552b265734094245cdb222b",
+      "state": "S1",
+      "purpose": "fit",
+      "relative_angles_deg": [
+        90,
+        95
+      ],
+      "route": "#p PBE1PBE/6-31G(d,p) TD=(Singlets,Root=1) Force"
+    },
+    {
+      "file": "pterphenyl-S1-fit-030-060.gjf",
+      "sha256": "6d41893e8017c083b6f0be82c3176e0005b3d08b0f1a67945b40720ebadede2b",
+      "state": "S1",
+      "purpose": "fit",
+      "relative_angles_deg": [
+        30,
+        60
+      ],
+      "route": "#p PBE1PBE/6-31G(d,p) TD=(Singlets,Root=1) Force"
+    },
+    {
+      "file": "pterphenyl-S1-fit-060-030.gjf",
+      "sha256": "73d616ce89eb7b8c42d86adc937401bf18fb5861e33fb20d0605225da447120a",
+      "state": "S1",
+      "purpose": "fit",
+      "relative_angles_deg": [
+        60,
+        30
+      ],
+      "route": "#p PBE1PBE/6-31G(d,p) TD=(Singlets,Root=1) Force"
+    }
+  ],
+  "existing_completed_electronic_jobs": 34,
+  "total_electronic_budget_after_revision": 40,
+  "purpose": "Resolve the S1 mixed torsional response and local shape around the reserved (90,90) near-degenerate S1/S2 geometry; do not acquire or fit any original reserved geometry"
+}

@@ -17,7 +17,7 @@ in `.csv`, safety and fit comparison `.json`, HTML report, standalone LaTeX,
 and compiled PDF. The HTML and PDF reports contain the complete fit details.
 `canonical_chain_summary.json` records the later single-plan run through
 SWITCH, ORACLE, SMITH, LINK, APOC, TRINITY harmonic, and MORPHEUS using the
-verified Hessian on `oracle.example.invalid`. LINK's GFN2 minimum differs from the
+verified Hessian on `oracle.sns.it`. LINK's GFN2 minimum differs from the
 FCHK/MSR reference by up to 0.221926 Å in pairwise distances; their
 electronic observables are recorded separately. The chain is a technical
 routing result with geometry review still required.

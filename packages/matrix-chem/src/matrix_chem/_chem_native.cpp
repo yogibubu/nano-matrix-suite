@@ -125,17 +125,6 @@ LocalDual dual_exp(const LocalDual& value) {
     return result;
 }
 
-LocalDual dual_acos(const LocalDual& value) {
-    LocalDual result;
-    const double clipped = std::max(-1.0, std::min(1.0, value.value));
-    result.value = std::acos(clipped);
-    const double denominator = std::sqrt(std::max(1.0 - clipped * clipped, 1.0e-16));
-    for (std::size_t i = 0; i < LOCAL_DERIVATIVE_DIMENSION; ++i) {
-        result.derivative[i] = -value.derivative[i] / denominator;
-    }
-    return result;
-}
-
 LocalDual dual_asin(const LocalDual& value) {
     LocalDual result;
     const double clipped = std::max(-0.999999, std::min(0.999999, value.value));
@@ -196,9 +185,10 @@ LocalVector vector_unit(const LocalVector& vector) {
 
 LocalDual local_angle(
     const LocalVector& first, const LocalVector& center, const LocalVector& last) {
-    return dual_acos(vector_dot(
-        vector_unit(vector_subtract(first, center)),
-        vector_unit(vector_subtract(last, center))));
+    const LocalVector left = vector_subtract(first, center);
+    const LocalVector right = vector_subtract(last, center);
+    const LocalVector cross = vector_cross(left, right);
+    return dual_atan2(dual_sqrt(vector_dot(cross, cross)), vector_dot(left, right));
 }
 
 LocalDual local_dihedral(
@@ -226,7 +216,7 @@ LocalDual evaluate_local_primitive(
             vector_subtract(points[0], points[1]),
             vector_subtract(points[0], points[1])));
     }
-    if (kind == 7 || kind == 8 || kind == 9) {
+    if (kind == 7 || kind == 8 || kind == 9 || kind == 10) {
         const LocalDual radius = dual_sqrt(vector_dot(
             vector_subtract(points[0], points[1]),
             vector_subtract(points[0], points[1])));
@@ -235,6 +225,10 @@ LocalDual evaluate_local_primitive(
             return dual_divide(
                 dual_constant(1.0),
                 dual_multiply(dual_multiply(radius, radius), radius));
+        }
+        if (kind == 10) {
+            const auto r3 = dual_multiply(dual_multiply(radius, radius), radius);
+            return dual_divide(dual_constant(1.0), dual_multiply(r3, r3));
         }
         return dual_exp(dual_scale(radius, -1.0));
     }
@@ -326,12 +320,13 @@ double scalar_dihedral(const ScalarVector& a, const ScalarVector& b,
 double evaluate_local_primitive_value(npy_intp kind, npy_intp atom_count,
                                       npy_intp mode,
                                       const std::array<ScalarVector, 4>& p) {
-    if (kind == 1 || kind == 7 || kind == 8 || kind == 9) {
+    if (kind == 1 || kind == 7 || kind == 8 || kind == 9 || kind == 10) {
         const ScalarVector delta = scalar_subtract(p[0], p[1]);
         const double radius = std::sqrt(scalar_dot(delta, delta));
         if (kind == 1) return radius;
         if (kind == 7) return 1.0 / radius;
         if (kind == 8) return 1.0 / (radius * radius * radius);
+        if (kind == 10) return std::pow(radius, -6.0);
         return std::exp(-radius);
     }
     if (kind == 2) return scalar_angle(p[0], p[1], p[2]);
@@ -1211,7 +1206,7 @@ PyObject* local_primitive_values_sparse_gradients(PyObject*, PyObject* args) {
     const auto* mode_data = static_cast<const npy_intp*>(PyArray_DATA(modes));
     for (npy_intp row = 0; row < primitive_count; ++row) {
         const npy_intp count = count_data[row];
-        if (kind_data[row] < 1 || kind_data[row] > 9 || count < 2 || count > 4) {
+        if (kind_data[row] < 1 || kind_data[row] > 10 || count < 2 || count > 4) {
             Py_DECREF(coordinates);
             Py_DECREF(kinds);
             Py_DECREF(atoms);

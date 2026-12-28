@@ -1,0 +1,59 @@
+PHOTODISSOCIATION — scientific plan, 7 November 2026
+
+Physical question
+Connect the absorbed photon to a dissociation probability, a kinetic-energy
+distribution and the internal quantum states of the molecular fragments.
+The rate additionally requires a declared photon flux. A decaying bound-state
+population alone does not identify a product channel or an absolute cross section.
+
+Internal molecular motion
+Reuse the established V2PTD+DVR, dressed VCI and anharmonic vibronic descriptions.
+Their mechanical and transition-property operators must be transported together.
+Do not replace them with new harmonic spectator models or a new internal solver.
+The dissociation coordinate is an internal bond/fragment-separation coordinate
+with a physical long-range potential. A Taylor expansion about the bound minimum
+cannot define the dissociation asymptote.
+
+Contracted channels
+Write Psi(R,q)=sum_a F_a(R) Phi_a(q). Internal Phi_a come from the existing owners.
+In a fixed internal basis, retain the full contracted H_ab(R), including off-
+diagonal interactions and any supplied kinetic operators. Diagonal fragment
+limits identify thresholds and product states. If the internal basis depends
+on R, its derivative connections and the induced scalar/kinetic terms must be
+retained; an R-dependent diagonalization alone does not define the Hamiltonian.
+Dressed perturbative energies must be accompanied by the corresponding effective
+operators. Do not add the same correction again to a variational Hamiltonian.
+
+Ownership
+matrix_trinity.curvilinear_vpt2 / gvpt2_operator: perturbative effective operators.
+matrix_trinity.selected_vci / common_mode_vci: selected/dressed variational states.
+matrix_trinity.vibronic_contracted_basis.ContractedModeProduct: existing projectors.
+matrix_dvr: internal-coordinate DVR, measures, metrics and analytic surfaces.
+matrix_sparks.nuclear_continuum: added radial outgoing conditions and continuum
+normalization, reusing continuum.fedvr, spectral and resolvent without changing them.
+matrix_trinity.photophysical_protocols: existing acquisition/provider preflight.
+The established KeyMaker protocol is preserved; a general molecular capability
+must not be advertised from the restricted radial checks.
+
+Verification hierarchy
+1. Analytic half-line source: mass scaling, delta(E-E') normalization, completeness,
+   spectral/sparse agreement, flux conservation and independent TD correlation.
+2. Coupled open/closed channels and invariance under an internal basis rotation.
+3. HCl on published electronic curves: match radial representation, dipoles,
+   rotation and polarization before claiming an input-matched external benchmark.
+4. A polyatomic reference with accessible full potential/dipole and established
+   quantum dynamics. NOCl is a candidate for a first three-coordinate comparison;
+   inspect source availability and conventions before selecting the final case.
+5. Replace the full internal space by the existing anharmonic retained states;
+   converge the observable by enlarging that space. Benchmark against the full
+   reference Hamiltonian at identical inputs and hardware resources.
+6. Add multiple product/electronic channels, resonances and thermal populations,
+   with channel-resolved flux and agreement between total and summed partial yields.
+
+Measurable contribution
+Target accurate fragment-resolved observables at lower total cost through the
+existing internal-state contraction and sparse outgoing solves. Neither the
+single-coordinate benchmark, R-matrix matching, DVR, nor TI/TD equivalence is
+claimed as a new physical method. Compare with established quantum calculations.
+New electronic acquisitions require a finite explicit plan and keyword approval.
+All numerical work is remote; preserve the current SPARKS public release and paper.

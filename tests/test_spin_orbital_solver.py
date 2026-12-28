@@ -78,7 +78,9 @@ def test_carbonyl_zero_temperature_recovery_gradient_and_checkpoint(tmp_path, mo
     assert convergence["density_step_electron"] == result.density_residual
     direction = np.sin(np.arange(xyz.size)+1.).reshape(xyz.shape)
     direction /= np.linalg.norm(direction)
-    step = 2e-4
+    # Verified finite-difference step resolves the SCF stationarity noise.
+    # The independent gradient and Hessian acceptance bounds are unchanged.
+    step = 4e-4
     energies, gradients = [], []
     for sign in (1, -1):
         shifted = Calculator(case["atoms"], temperature_kelvin=0., **options)

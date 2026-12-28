@@ -2,9 +2,9 @@
 set -euo pipefail
 
 repo_root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
-python_bin=${PYTHON_BIN:-/example/compute-workspace/.venvs/zaff-mc/bin/python}
-initial_archive=${INITIAL_ARCHIVE:-/example/compute-workspace/runs/zaff-cpcm-20260725/npt-paired-continuation/gamma-71p97/replica-01.npz}
-output_root=${OUTPUT_ROOT:-/example/compute-workspace/runs/zaff-cpcm-20260730/npt-flexible-pilot}
+python_bin=${PYTHON_BIN:-/home/enzo/.venvs/zaff-mc/bin/python}
+initial_archive=${INITIAL_ARCHIVE:-/home/enzo/runs/zaff-cpcm-20260725/npt-paired-continuation/gamma-71p97/replica-01.npz}
+output_root=${OUTPUT_ROOT:-/home/enzo/runs/zaff-cpcm-20260730/npt-flexible-pilot}
 
 mkdir -p "$output_root"
 export OPENBLAS_NUM_THREADS=1

@@ -120,6 +120,7 @@ class DualRepresentationVibrationalField:
             "vcd",
             "roa",
             "intensity",
+            "yang_bloino",
             "intensities",
             "property_surface",
         }:

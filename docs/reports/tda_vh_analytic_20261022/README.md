@@ -6,7 +6,7 @@ connects complete relaxed second matrix derivatives to the existing TDA root
 Hessian layer, including ALPB configured as for the ground state.
 
 The calculations run in the isolated Oracle snapshot
-`/example/compute-workspace/MATRIX-runs/tda-vh-analytic-20261022-v1`. The native Linux extension
+`/home/enzo/MATRIX-runs/tda-vh-analytic-20261022-v1`. The native Linux extension
 was compiled there from the matching C++ source. The ordinary Oracle checkout
 is untouched. Source and binary hashes are retained in `source_hashes.json`.
 

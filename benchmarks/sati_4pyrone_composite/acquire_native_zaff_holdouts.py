@@ -17,8 +17,8 @@ from matrix_chem.topology.elements import atomic_symbol
 from composite_frequency_fgr_proxy import S0_FCHK,T1_FCHK
 if socket.gethostname().split('.')[0]!='oracle':raise RuntimeError('Oracle required')
 OUT=ROOT/'native_zaff_4pyrone_20261023/gdv_holdouts';OUT.mkdir(parents=True,exist_ok=True)
-GDV=Path('/example/compute-workspace/gaussian_versions/gdv.j32/gdv')
-checks={'S0':Path('/example/compute-workspace/matrix/jobs/20261022-063034-gdv32-4pyrone_S0_B3LYP_631plusGd_opt_vpt2/4pyrone_S0_B3LYP_631plusGd.chk'),'T1':Path('/example/compute-workspace/matrix/jobs/20261022-083023-gdv32-4pyrone_T1_B3LYP_631plusGd_C2v_opt_vpt2/4pyrone_T1_B3LYP_631plusGd_C2v_opt_vpt2.chk')}
+GDV=Path('/home/enzo/gaussian_versions/gdv.j32/gdv')
+checks={'S0':Path('/home/enzo/matrix/jobs/20261022-063034-gdv32-4pyrone_S0_B3LYP_631plusGd_opt_vpt2/4pyrone_S0_B3LYP_631plusGd.chk'),'T1':Path('/home/enzo/matrix/jobs/20261022-083023-gdv32-4pyrone_T1_B3LYP_631plusGd_C2v_opt_vpt2/4pyrone_T1_B3LYP_631plusGd_C2v_opt_vpt2.chk')}
 
 def run_point(record):
  state=record['state'];directory=OUT/record['name'];directory.mkdir(exist_ok=True)

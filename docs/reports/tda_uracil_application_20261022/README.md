@@ -183,8 +183,8 @@ the factor 0.9. The correlated benchmark supports a mean vertical-energy improve
 
 The production source snapshot is commit c609f5455. Calculations and raw
 orbital/eigenvector archives are preserved at
-`/example/compute-workspace/MATRIX-runs/tda-uracil-application-20261022-v1` on Oracle.
-The existing `/example/compute-workspace/.venvs/matrix/bin/python` environment is used.
+`/home/enzo/MATRIX-runs/tda-uracil-application-20261022-v1` on Oracle.
+The existing `/home/enzo/.venvs/matrix/bin/python` environment is used.
 Run `tools/qualification/qualify_tda_uracil_application.py`, followed by
 `tools/qualification/summarize_tda_uracil_application.py --basis-overlap --plot`.
 No production defaults, original TDA-XTB derivatives or manuscript are changed

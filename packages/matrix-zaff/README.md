@@ -197,3 +197,51 @@ boundary acts on each molecular center of mass and propagates analytic
 derivatives to all atomic sites. TIP3P-FB remains the default resident water
 model, while `spc_water` is available for exact reproduction of the 2015 GLOB
 fit.
+
+## Lanthanide source priors from xTB 6.8.0
+
+`matrix_zaff.lanthanides` provides pinned La--Lu bond-reference and EEQ source
+data from xTB 6.8.0 (upstream PR #1103), with file hashes and license provenance.
+These fitted bond radii are not covalent radii, van der Waals radii or atomic
+polarizabilities. The missing-bond prior in ARCHITECT resolves the length and
+Ln-halide factors once from intrinsic covalent synthon coordination, then
+uses ZAFF's own depth/curvature prior and inverse-power stretching form.
+Existing MM3/library bonds and compiled artifacts are not overwritten.
+
+CM5 charges, fixed synthon types, Exp-PE and the ORACLE covalent graph remain
+ZAFF quantities. In particular, the GFN-FF EEQ threshold for removing Ln--H
+neighbors is not applied to CM5. No actinide extension is enabled by this
+La--Lu update. The translated prior remains explicitly unqualified until
+independent electronic refinement/validation.
+
+For an explicitly selected ZAFF/GFN-FF EEQ hybrid, ARCHITECT's
+`update_gfnff_lanthanide_eeq_layer(numbers, reference_layer)` applies the La--Lu
+6.7.1-to-6.8.0 source deltas while retaining the caller's frozen molecular
+corrections and ligand parameters. It accounts for the EEQ right-hand-side
+sign and squared Gaussian widths; it does not rebuild a full 6.8 GFN-FF
+topology or run automatically in CM5-based ZAFF.
+
+### Independently qualified finite radial artifacts
+
+The optional compiled library in `data/lanthanide_qualified_radial.json` keeps
+refined CM5 LnX3 artifacts separate from the elemental source priors.
+`available_qualified_lanthanide_radial_cases()` lists the accepted artifacts;
+`load_qualified_lanthanide_radial_model(case).evaluate(radius_angstrom)` returns
+relative energy, the collective radial gradient and radial curvature. The
+loader verifies model/reference fingerprints and every qualification gate,
+and rejects radii outside the certified interval.
+
+These certificates apply to the frozen neutral La/Gd/Lu fluoride/chloride
+artifacts, their declared scalar-relativistic electronic states and symmetric
+radial coordinate. They do not certify angular motion, other coordination
+states, elemental transfer or the optional GFN-FF EEQ hybrid. CM5 populations,
+charge-response sites, covalent graph and nonbonded parameters remain frozen.
+The refinement retains ZAFF's existing inverse-distance SPF form and fits the
+bond coefficients plus the metal bend-prior amplitude.
+
+In nano-MATRIX, ARCHITECT owns `lanthanide_refinement` and
+`lanthanide_qualification`. The reproducible acquisition and fitting tools are
+`tools/validation/run_zaff_lanthanide_qualification.py` and
+`tools/validation/refine_zaff_lanthanide_spf.py`. Electronic points come from
+fixed geometric designs, with distinct training and final-control sets;
+SPF degree selection uses only training cross-validation, including curvature.

@@ -30,6 +30,12 @@ def run(branch: str, request: Path | str, output: Path | str) -> int:
             output.parent.mkdir(parents=True,exist_ok=True)
             output.write_text(json.dumps(result,indent=2)+"\n")
             return 0
+        if isinstance(payload, dict) and payload.get("schema") == "matrix.bane.keck_analysis_request.v1":
+            from .vrc_first_passage import run_keck_analysis
+            result = run_keck_analysis(request)
+            output.parent.mkdir(parents=True, exist_ok=True)
+            output.write_text(json.dumps(result, indent=2, allow_nan=False)+"\n")
+            return 0
         from .vrc_cli import main
 
         return main([str(request), str(output)])

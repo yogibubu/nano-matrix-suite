@@ -33,7 +33,9 @@ from matrix_gui.web_app import run as run_web_app
 
 
 def test_keymaker_discovers_programs_and_records_machine_limits(tmp_path, monkeypatch):
-    monkeypatch.delenv("MATRIX_PSI4_EXE", raising=False)
+    # Operational launchers must not override this fixture's synthetic PATH.
+    for key in ("MATRIX_ORCA_EXE", "MATRIX_XTB_EXE", "MATRIX_PSI4_EXE", "MATRIX_AVOGADRO2_EXE"):
+        monkeypatch.delenv(key, raising=False)
     bin_dir = tmp_path / "bin"
     bin_dir.mkdir()
     for name in ("orca", "xtb", "psi4", "avogadro2"):
@@ -119,24 +121,24 @@ def test_remote_machine_resolution_uses_logical_name_or_canonical_ssh_alias(tmp_
         remote_machines=(
             RemoteMachine(
                 "ORACLE",
-                "oracle.example.invalid",
+                "oracle-enzo",
                 engines=("gdv", "orca"),
             ),
             RemoteMachine(
                 "MAC-STUDIO",
-                "mac-studio.example.invalid",
+                "mac-studio-homenet",
                 engines=("gdv", "orca", "pyscf"),
             ),
         ),
     )
     profile_path = write_environment(profile, tmp_path / "environment.json")
 
-    assert profile.remote_machine("oracle").host == "oracle.example.invalid"
-    assert profile.remote_machine("mac-studio.example.invalid").name == "MAC-STUDIO"
+    assert profile.remote_machine("oracle").host == "oracle-enzo"
+    assert profile.remote_machine("mac-studio-homenet").name == "MAC-STUDIO"
     assert profile.remote_machine(engine="pyscf").name == "MAC-STUDIO"
-    assert configured_remote_machine("MAC-STUDIO", path=profile_path).host == "mac-studio.example.invalid"
+    assert configured_remote_machine("MAC-STUDIO", path=profile_path).host == "mac-studio-homenet"
     with pytest.raises(ValueError, match="not an enabled logical name or SSH alias"):
-        profile.remote_machine("researcher@oracle.example.invalid")
+        profile.remote_machine("enzo@oracle")
 
 
 def test_remote_machine_identifiers_cannot_be_ambiguous(tmp_path):
@@ -161,8 +163,8 @@ def test_remote_machine_identifiers_cannot_be_ambiguous(tmp_path):
         profile.__class__(
             **common,
             remote_machines=(
-                RemoteMachine("ORACLE", "oracle.example.invalid"),
-                RemoteMachine("oracle.example.invalid", "mac-studio.example.invalid"),
+                RemoteMachine("ORACLE", "oracle-enzo"),
+                RemoteMachine("oracle-enzo", "mac-studio-homenet"),
             ),
         )
 
@@ -365,7 +367,7 @@ def test_environment_migrates_legacy_keymaker_only_deployments(tmp_path):
     payload["remote_machines"] = [
         {
             "name": "ORACLE",
-            "host": "oracle.example.invalid",
+            "host": "oracle-enzo",
             "remote_root": "~/MATRIX-keymaker",
             "qm_root": "~/matrix",
             "runtime_venv": "~/.venvs/matrix-keymaker",
@@ -387,7 +389,7 @@ def test_environment_migrates_legacy_keymaker_only_deployments(tmp_path):
 
 def test_new_keymaker_only_deployments_are_rejected():
     with pytest.raises(ValueError, match="Keymaker-only deployment"):
-        RemoteMachine("ORACLE", "oracle.example.invalid", remote_root="~/MATRIX-keymaker")
+        RemoteMachine("ORACLE", "oracle-enzo", remote_root="~/MATRIX-keymaker")
 
 
 def test_shell_runtime_check_reports_all_native_extensions():
@@ -716,7 +718,7 @@ def test_noninteractive_setup_preserves_existing_remote_profile(tmp_path):
         remote_machines=(
             RemoteMachine(
                 "oracle",
-                "researcher@oracle.example.invalid",
+                "enzo@oracle.sns.it",
                 requires_vpn=True,
                 limits=MachineLimits(
                     processors=32,

@@ -44,7 +44,7 @@ ROOT = Path(__file__).resolve().parent
 OPTIMIZED = Path(os.environ.get("MATRIX_NH3_OPTIMIZED_FCHK",
                                 "/tmp/matrix-nh3-b3lyp-tight/ammonia.fchk"))
 GDV = Path(os.environ.get("MATRIX_NH3_GDV", shutil.which("gdv") or
-                           "/example/local-workspace/gdv_j32p/gdv/gdv"))
+                           "/Users/vincenzobarone/gdv_j32p/gdv/gdv"))
 FORMCHK = Path(os.environ.get("MATRIX_NH3_FORMCHK", shutil.which("formchk") or
                                str(GDV.with_name("formchk"))))
 STEP = float(os.environ.get("MATRIX_NH3_STEP", "0.16"))

@@ -34,6 +34,32 @@ def _coefficients(factors, scalar):
     )
 
 
+def _isolated_band_tensor(direct, columns, gaps):
+    return direct+np.real(np.einsum('ai,bi,i->ab',columns.conj(),columns,1/gaps))
+
+
+def isolated_band_rotational_tensor(energies, linear, quadratic, *, band=0):
+    """Existing isolated-band contraction for already diagonal scalar blocks.
+
+    Arrays are in a common energy unit; quadratic[a,b] multiplies Ja Jb
+    with both ordered angular indices included. The virtual sum retains all
+    supplied same-sector scalar states. The caller qualifies its truncation.
+    """
+    e=np.asarray(energies,float);l=np.asarray(linear,complex);q=np.asarray(quadratic,complex)
+    n=len(e)
+    if (e.ndim!=1 or not n or not 0<=band<n or l.shape!=(3,n,n) or q.shape!=(3,3,n,n)
+            or not all(np.all(np.isfinite(a)) for a in (e,l,q))
+            or not np.allclose(l,l.conj().swapaxes(-1,-2),atol=1e-9)
+            or not np.allclose(q,q.conj().swapaxes(-1,-2),atol=1e-9)
+            or not np.allclose(q,q.swapaxes(0,1),atol=1e-9)):
+        raise ValueError('Matching finite Hermitian band operators required')
+    other=np.arange(n)!=band;gaps=e[band]-e[other]
+    if np.any(abs(gaps)<=max(1e-8,128*np.spacing(max(1.,abs(e).max())))):
+        raise ValueError('degenerate LAM band cannot be exported as scalar A/B/C')
+    columns=l[:,other,band]
+    return _isolated_band_tensor(q[:,:,band,band].real,columns,gaps)
+
+
 def lam_rotational_observables(surface, request, values=None, *, lam_state=0, workspace=None):
     """Return A/B/C and analytic sensitivities for an isolated LAM band.
 
@@ -120,9 +146,10 @@ def lam_rotational_observables(surface, request, values=None, *, lam_state=0, wo
 
     columns = [operator @ v for operator in linear]
     responses = [resolvent(z) for z in columns]
-    for k, (a, b) in enumerate(_PAIRS):
-        direct = np.real(np.vdot(v, coefficients[3 + k] @ v)) / (1 if a == b else 2)
-        tensor[a, b] = tensor[b, a] = direct + np.real(np.vdot(columns[a], responses[b]))
+    direct=np.zeros((3,3))
+    for k,(a,b) in enumerate(_PAIRS):
+        direct[a,b]=direct[b,a]=np.real(np.vdot(v,coefficients[3+k]@v))/(1 if a==b else 2)
+    tensor=_isolated_band_tensor(direct,np.array([other_vectors.conj().T@z for z in columns]),gaps)
     constants, axes = np.linalg.eigh(tensor)
     order = np.argsort(constants)[::-1]
     constants = constants[order]

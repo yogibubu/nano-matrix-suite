@@ -1,0 +1,29 @@
+{
+  "status": "approved",
+  "molecule": "(1S,4S)-(-)-camphor",
+  "atom_count": 27,
+  "vibrational_modes": 75,
+  "host": "oracle.sns.it",
+  "memory_GB_per_job": 128,
+  "threads_per_job": 32,
+  "maximum_simultaneous_jobs": 2,
+  "finite_electronic_budget": 3,
+  "routes": {
+    "S0_opt_freq": "#p B3LYP/def2TZVP EmpiricalDispersion=GD3BJ Opt Freq",
+    "S1_opt_freq": "#p B3LYP/def2TZVP EmpiricalDispersion=GD3BJ TD=(Singlets,Root=1) Opt Freq",
+    "S1_properties_at_S0": "#p B3LYP/def2TZVP EmpiricalDispersion=GD3BJ TD=(Singlets,Root=1) Freq"
+  },
+  "geometry_source": "https://arxiv.org/src/2405.12893v1/anc/suppmat.pdf Table III",
+  "reference": "https://doi.org/10.1002/cphc.202400898",
+  "corrigendum": "https://doi.org/10.1002/cphc.70539",
+  "notes": [
+    "Property-job coordinates will be replaced by the converged S0 coordinates, preserving its route.",
+    "Do not impose a planar S1 structure or replace imaginary curvature by its absolute value.",
+    "If a double well is present, prepare a separate finite analytic-fit DVR proposal before acquiring any scan.",
+    "Track normal-mode phases and electric/magnetic electronic phase, gauge and origin consistently.",
+    "Compute absorption, ECD and dissymmetry with both electric and magnetic linear HT terms.",
+    "Compare enantiomer sign reversal and TI/TD using existing general optical tools."
+  ],
+  "approved_at_utc": "2026-11-01T18:16:25.203433+00:00",
+  "authorization": "User: Autorizzo i tre calcoli (1 November 2026)"
+}

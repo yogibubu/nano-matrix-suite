@@ -1,0 +1,43 @@
+[hidden] { display: none !important; }
+.esalc-shell { max-width: 1220px; margin: auto; padding: 34px clamp(16px, 4vw, 46px) 56px; }
+.esalc-header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 18px; margin: 20px 0 24px; }
+.esalc-header h1 { margin: 0; font-size: clamp(2rem, 3.8vw, 3rem); }
+.km-esalc-links { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.km-esalc-links a { color: var(--cyan-soft); text-decoration: none; }
+.km-esalc-links a[aria-current] { color: var(--gold); }
+.esalc-layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.esalc-card { display: grid; align-content: start; gap: 15px; margin: 0; min-width: 0; }
+.esalc-card h2, .esalc-card h3, .esalc-card p { margin: 0; }
+.esalc-full { grid-column: 1 / -1; }
+.esalc-stack { display: grid; gap: 12px; }
+.esalc-shapes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.esalc-card textarea, .esalc-card pre {
+  width: 100%; padding: 12px; border: 1px solid var(--line); border-radius: 9px;
+  color: var(--text); background: var(--bg); font: .9rem/1.5 ui-monospace, monospace;
+}
+.esalc-card textarea { resize: vertical; }
+.esalc-card pre { overflow: auto; max-height: 270px; margin: 8px 0 0; }
+.esalc-card :is(details, summary) { min-width: 0; }
+.esalc-card summary { cursor: pointer; color: var(--cyan-soft); margin: 0 0 10px; }
+.esalc-file-picker {
+  position: relative; display: flex !important; align-items: center; gap: 10px;
+  min-height: 46px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 9px;
+  background: var(--bg);
+}
+.esalc-file-picker input[type=file] {
+  position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer;
+}
+.esalc-file-picker:focus-within { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.esalc-file-button {
+  flex: none; padding: 2px 7px; border: 1px solid var(--line-strong); border-radius: 5px;
+  color: var(--cyan-soft); background: var(--surface-2);
+}
+.esalc-file-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.esalc-card [data-error=true] { color: var(--danger); }
+.esalc-table { overflow-x: auto; }
+.esalc-table table { width: 100%; border-collapse: collapse; }
+.esalc-table :is(th, td) { text-align: left; padding: 7px 10px; white-space: nowrap; border-bottom: 1px solid var(--line); }
+#output-section { margin-top: 24px; scroll-margin-top: 16px; }
+@media (max-width: 790px) {
+  .esalc-layout, .esalc-shapes { grid-template-columns: 1fr; }
+}

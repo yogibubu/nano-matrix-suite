@@ -1113,9 +1113,6 @@ def test_link_optimizer_follows_one_mode_to_first_order_saddle(tmp_path):
             gradient_tolerance=1.0e-8,
             step_tolerance=1.0e-6,
             energy_tolerance=1.0e-10,
-            compute_final_hessian=False,
-            require_exact_final_hessian=False,
-            verify_irc=False,
         ),
         initial_hessian=np.diag((-0.25, 2.0, 2.0)),
         initial_hessian_source="analytic-saddle",
@@ -1127,6 +1124,9 @@ def test_link_optimizer_follows_one_mode_to_first_order_saddle(tmp_path):
     assert approximate.converged is True
     assert approximate.final_hessian_index == 1
     assert approximate.final_hessian_kind == "approximate"
+    assert approximate_summary["exact_final_hessian"] is False
+    assert approximate.irc_path is None
+    assert approximate.gradient_evaluations + 1 == result.gradient_evaluations
     assert approximate_summary["final_hessian_index"] == 1
     assert approximate_summary["final_hessian_kind"] == "approximate"
     assert approximate_summary["final_convergence"]["hessian_index"] is True
@@ -2802,7 +2802,10 @@ def test_fischer_almloef_hessian_is_positive_and_transformed_to_sonic(
         atol=1.e-9,
     )
     assert not np.allclose(auto, hessian)
-    np.testing.assert_allclose(auto, berny, atol=1.e-14)
+    from matrix_link.optimizer import _gaussian_berny_pseudobond_hessian
+    np.testing.assert_allclose(berny,
+        _gaussian_berny_pseudobond_hessian(model, ("O", "H", "H"), coordinates,
+            xyzin_path=xyzin, require_pseudobonds=False), atol=1.e-14)
 
 
 def test_fischer_almloef_stretch_curvature_uses_sonic_angstrom_units(tmp_path):

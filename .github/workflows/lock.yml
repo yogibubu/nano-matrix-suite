@@ -77,7 +77,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-15]
+        os: [ubuntu-latest, macos-14]
         python: ["3.11", "3.12", "3.13"]
     steps:
       - uses: actions/checkout@v7
@@ -101,7 +101,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-15]
+        os: [ubuntu-latest, macos-14]
     env:
       MATRIX_VENV: ${{ github.workspace }}/.venv-lock
       MPLBACKEND: Agg
@@ -180,7 +180,7 @@ jobs:
             --output /tmp/lock-scientific-suite3.json --check
           python tools/validation/validate_lock_scientific_suite4.py \
             --out /tmp/lock-scientific-suite4.json --check
-          python tools/validation/validate_lock_fad_multidimensional.py --portable \
+          python tools/validation/validate_lock_fad_multidimensional.py \
             --out /tmp/lock-fad-multidimensional.json --check
           python tools/validation/qualify_lock_predictive_uncertainty.py \
             --out /tmp/lock-predictive-uncertainty.json --check
@@ -200,7 +200,7 @@ jobs:
             --F-values 0,8,12,16 --out /tmp/lock-calpgm-scaling.json --check
           python tools/validation/validate_lock_ch3o_spcat_intensity.py \
             --out /tmp/lock-ch3o-spcat-intensity.json --check
-          python tools/validation/freeze_lock_release_candidate.py --publication --check
+          python tools/validation/freeze_lock_release_candidate.py --check
       - name: Full native CH3O fit qualification
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         shell: bash
@@ -246,5 +246,4 @@ jobs:
             /tmp/lock-ch3o-native-fit.json
             /tmp/lock-wheel/*.whl
             docs/releases/lock-0.1.0rc8-manifest.json
-            docs/releases/lock-publication-source-manifest.json
           if-no-files-found: warn

@@ -18,6 +18,17 @@ class FourierForceFitTests(TestCase):
             for actual,expected in zip(surface.derivatives(point),source.derivatives(point)):
                 np.testing.assert_allclose(actual,expected,atol=1e-13)
 
+    def test_noisy_energy_gradient_damps_the_high_harmonic(self):
+        phases = np.linspace(0.0, 2 * np.pi, 96, endpoint=False)
+        energies = np.cos(phases) + 0.1 * np.cos(20 * phases) + 0.01 * np.cos(7 * phases)
+        gradients = -np.sin(phases)
+        surface, _ = fit_fourier_energy_gradient(
+            phases[:, None], energies, gradients[:, None], [(1,), (20,)],
+            derivative_weight_radian=0.02,
+        )
+        self.assertAlmostEqual(surface.cosine_coefficients_hartree[0], 1.0, places=6)
+        self.assertLess(abs(surface.cosine_coefficients_hartree[1]), 0.01)
+
     def test_invalid_and_rank_deficient(self):
         with self.assertRaises(ValueError):
             fit_fourier_energy_gradient([[0.]],[1.],[[0.]],[(1,),(2,)])

@@ -1,3 +1,5 @@
+> Historical initial qualification. Its numerical limitations are resolved by the completed [GDV/native follow-up](../qmqm_gdv_20261023/README.md).
+
 # Excited-state capped QM/QM′ connection — 2026-10-23
 
 ## Implemented scope
@@ -64,7 +66,7 @@ low_model = QMScanBackend(name="matrix_gfn2", electronic_state=1)
 high_model = QMScanBackend(
     name="gaussian", electronic_state=1, excited_states=6,
     route="#p B3LYP/6-31G(d) TDA=(NStates=6,Root=1) Force",
-    executable="/example/local-workspace/bin/matrix-gdv",
+    executable="/Users/vincenzobarone/bin/matrix-gdv",
 )
 backend = QMScanBackend(
     name="capped_subtractive",
@@ -85,7 +87,7 @@ This example documents the interface; it is not a completed GDV benchmark.
 Command (source paths are installed by `tests/conftest.py`):
 
 ```
-/example/local-workspace/.venvs/matrix/bin/python -m pytest -q \
+/Users/vincenzobarone/.venvs/matrix/bin/python -m pytest -q \
   tests/test_matrix_qmqm_excited.py tests/test_matrix_fragment_oniom.py \
   tests/test_link_native_hessian_certification.py
 ```

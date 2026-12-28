@@ -133,3 +133,42 @@ def gaussian_overlap_on_lowering_closures(initial, final, matrix, linear, ground
     return table[np.ix_(ftake, itake)], dict(gaussian_grid_entries=len(i)*len(f),
         initial_lowering_closure_size=len(i), final_lowering_closure_size=len(f),
         overlap_algorithm='exact rectangular lowering closures')
+
+
+@njit(cache=True)
+def _insert_linear_table(table, initial, ilower, final, flower, itake, ftake,
+                         constant, insertion):
+    n=initial.shape[1]
+    result=np.empty((len(ftake),len(itake)),np.complex128)
+    for row in range(len(ftake)):
+        f=ftake[row]
+        for column in range(len(itake)):
+            i=itake[column];value=constant*table[f,i]
+            for k in range(n):
+                if initial[i,k]:value+=insertion[k]*np.sqrt(initial[i,k])*table[f,ilower[i,k]]
+                if final[f,k]:value+=insertion[n+k]*np.sqrt(final[f,k])*table[flower[f,k],i]
+            result[row,column]=value
+    return result
+
+
+def gaussian_linear_on_lowering_closures(initial,final,generator,constant,insertion,*,maximum_entries):
+    """Project a linear operator using the same exact rectangular FC cache.
+
+    The auxiliary thermal occupation is conserved by an electronic coupling.
+    Callers can therefore contract each equal-occupation sector separately,
+    without allocating the square of the complete thermofield basis. Exterior
+    oscillator insertions are included by the Gaussian generating function.
+    """
+    n=np.asarray(initial).shape[1]
+    f,fl,ftake=gaussian_lowering_closure(np.asarray(final),maximum_states=max(1,maximum_entries//len(initial)))
+    i,il,itake=gaussian_lowering_closure(np.asarray(initial),maximum_states=max(1,maximum_entries//len(f)))
+    if len(i)*len(f)>maximum_entries:raise MemoryError('linear Gaussian rectangular closure exceeds entry budget')
+    matrix=np.asarray(generator['matrix'],complex);linear=np.asarray(generator['linear'],complex)
+    h=np.asarray(insertion,complex)
+    if matrix.shape!=(2*n,2*n) or linear.shape!=(2*n,) or h.shape!=(2*n,):
+        raise ValueError('matching finite linear Gaussian generator required')
+    if not all(np.isfinite(a).all() for a in (matrix,linear,h,np.asarray(constant))):
+        raise ValueError('finite Gaussian operator coefficients required')
+    table=_rectangular_overlap(i,il,f,fl,matrix[:n,:n],matrix[n:,n:],matrix[:n,n:],
+        linear[:n],linear[n:],complex(np.exp(generator['log_ground'])))
+    return _insert_linear_table(table,i,il,f,fl,itake,ftake,constant,h)

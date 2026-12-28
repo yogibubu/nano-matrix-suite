@@ -3,7 +3,7 @@
 ## Dati e scelta del riferimento
 
 - Geometria: `smith.xyzin` prodotto dal percorso KeyMaker della saccarina, SHA-256 `8dbdedaa699821f8c14420cb2c32ab031f19d205ac59caf8b891b2d849a8a723`.
-- Hessiano: `/example/local-workspace/Desktop/saccharin/quantum_chemistry/saccharin_mp2_def2tzvp_opt_freq.log`, SHA-256 `01d749a416f2897dd97422a9a241ce86a07f470fac66c54ee9cfd09fbac9f843`.
+- Hessiano: `/Users/vincenzobarone/Desktop/saccharin/quantum_chemistry/saccharin_mp2_def2tzvp_opt_freq.log`, SHA-256 `01d749a416f2897dd97422a9a241ce86a07f470fac66c54ee9cfd09fbac9f843`.
 - Protocollo immutabile `zaff-gfn2-residual-fit.v2`, SHA-256 `0ab993ed93b15419a74f440148c24f95e9f740b06158ec3c685993ca36792ed8`.
 - Il primo modo del riferimento, −18,04249354 cm⁻¹ dopo l'allineamento, è stato sostituito con una curvatura positiva corrispondente a **+18,00000000 cm⁻¹**. L'operazione è una sostituzione di rango uno nell'Hessiano pesato per le masse; il log QM sorgente non è modificato. Gli altri modi del riferimento rimangono quelli dell'Hessiano sorgente.
 
@@ -34,7 +34,7 @@ Riproduzione del fit tramite KeyMaker:
 ```sh
 matrix-keymaker --fit-gfn2-residual-zaff \
   --zaff-smith-xyzin /tmp/keymaker-saccharin-gfn2-residual-20261004/smith.xyzin \
-  --zaff-hessian /example/local-workspace/Desktop/saccharin/quantum_chemistry/saccharin_mp2_def2tzvp_opt_freq.log \
+  --zaff-hessian /Users/vincenzobarone/Desktop/saccharin/quantum_chemistry/saccharin_mp2_def2tzvp_opt_freq.log \
   --zaff-soft-mode-target-frequency-cm1 18 \
   --zaff-fit-output /tmp/saccharin-primitive-v2-plus18-fit.json
 ```

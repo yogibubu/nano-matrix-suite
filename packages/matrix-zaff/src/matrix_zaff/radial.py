@@ -10,8 +10,10 @@ generic, provided they are used consistently for the derivatives.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from math import exp, isfinite, log, sqrt
+from math import comb, exp, fsum, isfinite, log, log1p, sqrt
 
+import numpy as np
+from scipy.optimize import brentq, least_squares
 
 
 @dataclass(frozen=True)
@@ -49,68 +51,6 @@ class MinimumDerivatives:
         if self.third is None:
             return None
         return self.third * self.r_min**3 / self.epsilon
-
-
-@dataclass(frozen=True)
-class ContactCapturePotential:
-    """Finite-domain exp/4/6 contact well with an independent COM dipole tail.
-
-    A rigid radial translation gives d(R)^2=(R+s)^2+t. The attractive
-    contact terms are an effective finite-distance fit, not separately
-    identified multipole constants. No short-range extrapolation is allowed.
-    """
-
-    asymptote: float
-    c3: float
-    contact_parallel_offset: float
-    contact_perpendicular_squared: float
-    reference_contact: float
-    minimum_radius: float
-    exponent: float
-    repulsion: float
-    attraction4: float
-    attraction6: float
-
-    def __post_init__(self):
-        if (not all(isfinite(v) for v in self.__dict__.values())
-                or self.contact_perpendicular_squared < 0
-                or min(self.reference_contact, self.minimum_radius, self.exponent) <= 0
-                or min(self.repulsion, self.attraction4, self.attraction6) < 0):
-            raise ValueError('finite geometry, positive scales and nonnegative amplitudes required')
-
-    def derivatives(self, distance: float) -> RadialDerivatives:
-        r = _validate_distance(distance)
-        if r < self.minimum_radius:
-            raise ValueError('contact capture potential cannot extrapolate below its acquired domain')
-        z = r + self.contact_parallel_offset
-        t = self.contact_perpendicular_squared
-        d = sqrt(z*z+t)
-        if d <= 0:
-            raise ValueError('positive contact distance required')
-        f = [self.repulsion*_exp(-self.exponent*(d-self.reference_contact))
-             *(-self.exponent)**k for k in range(4)]
-        for n, amplitude in ((4, self.attraction4), (6, self.attraction6)):
-            term = -amplitude*(self.reference_contact/d)**n
-            for k in range(4):
-                if k:
-                    term *= -(n+k-1)/d
-                f[k] += term
-        d1, d2, d3 = z/d, t/d**3, -3*t*z/d**5
-        return RadialDerivatives(
-            self.asymptote+self.c3/r**3+f[0],
-            -3*self.c3/r**4+f[1]*d1,
-            12*self.c3/r**5+f[2]*d1*d1+f[1]*d2,
-            -60*self.c3/r**6+f[3]*d1**3+3*f[2]*d1*d2+f[1]*d3,
-        )
-
-    def to_dict(self):
-        return dict(schema='matrix.zaff.contact_capture.v1', **self.__dict__)
-
-    @classmethod
-    def from_dict(cls, value):
-        if value.get('schema') != 'matrix.zaff.contact_capture.v1':
-            raise ValueError('unsupported contact capture potential')
-        return cls(**{name: float(value[name]) for name in cls.__dataclass_fields__})
 
 
 @dataclass(frozen=True)
@@ -166,6 +106,11 @@ class ExpPEPotential:
         polynomial = x**4 - 2.0 * x**2 + 3.0
         return float(self.epsilon * (exp_full - polynomial * exp_half))
 
+    @property
+    def minimum(self) -> MinimumDerivatives:
+        values = self.derivatives(self.r_min)
+        return MinimumDerivatives(self.epsilon, self.r_min, values.second, values.third)
+
     def energies(self, distances):
         """Energy-only NumPy batches with the same scalar Exp-PE convention."""
         import numpy as np
@@ -176,15 +121,15 @@ class ExpPEPotential:
         return self.epsilon * (np.exp(self.alpha*(1-x))
             - (x**4-2*x**2+3)*np.exp(.5*self.alpha*(1-x)))
 
-    @property
-    def minimum(self) -> MinimumDerivatives:
-        values = self.derivatives(self.r_min)
-        return MinimumDerivatives(self.epsilon, self.r_min, values.second, values.third)
-
 
 @dataclass(frozen=True)
 class DampedExpPEPotential:
-    """Legacy name for the undamped resident Exp-PE radial potential."""
+    """Runtime Exp-PE including the short-range rational damping factor.
+
+    ``epsilon`` and ``r_min`` are fitted scale parameters; unlike the undamped
+    class, callers must not interpret them directly as the realized well depth
+    and minimum position.
+    """
 
     epsilon: float
     r_min: float
@@ -193,7 +138,7 @@ class DampedExpPEPotential:
     def __post_init__(self) -> None:
         _validate_well(self.epsilon, self.r_min)
         if not isfinite(self.alpha) or self.alpha <= 4.0:
-            raise ValueError("Exp-PE alpha must exceed 4")
+            raise ValueError("damped Exp-PE alpha must exceed 4")
 
     def energy(self, distance: float) -> float:
         r = _validate_distance(distance)
@@ -201,7 +146,7 @@ class DampedExpPEPotential:
         exp_full = _exp(self.alpha * (1.0 - x))
         exp_half = _exp(0.5 * self.alpha * (1.0 - x))
         polynomial = x**4 - 2.0 * x**2 + 3.0
-        return float(self.epsilon * (exp_full - polynomial * exp_half))
+        return float(self.epsilon * (exp_full - polynomial * exp_half) / (1.0 + (0.72 / x) ** 8))
 
 
 @dataclass(frozen=True)
@@ -231,6 +176,219 @@ class MorsePotential:
             4.0 * b**2 * second_exp - 2.0 * b**2 * first_exp,
             -8.0 * b**3 * second_exp + 2.0 * b**3 * first_exp,
         )
+
+
+@dataclass(frozen=True)
+class SignedInversePowerPotential:
+    """Continuous signed inverse powers with a fixed dissociation energy.
+
+    ``V(r) = asymptote + sum(a * (reference / r)**nu)``.  Positive
+    exponents guarantee the limit, not a single well or a repulsive core.
+    The compiler must retain its independent shape and total-field checks.
+    ``reference`` is a scale, not necessarily a stationary radial center.
+    """
+
+    reference: float
+    asymptote: float
+    powers: tuple[float, ...]
+    coefficients: tuple[float, ...]
+
+    def __post_init__(self) -> None:
+        _validate_distance(self.reference)
+        powers = tuple(float(value) for value in self.powers)
+        coefficients = tuple(float(value) for value in self.coefficients)
+        if not isfinite(self.asymptote):
+            raise ValueError("inverse-power asymptote must be finite")
+        if not powers or len(powers) != len(coefficients):
+            raise ValueError("inverse-power exponents and coefficients must have equal nonzero length")
+        if not all(isfinite(value) and value > 0.0 for value in powers):
+            raise ValueError("inverse-power exponents must be finite and positive")
+        if not all(isfinite(value) for value in coefficients):
+            raise ValueError("inverse-power coefficients must be finite")
+        object.__setattr__(self, "powers", powers)
+        object.__setattr__(self, "coefficients", coefficients)
+
+    def derivative(self, distance: float, order: int = 0) -> float:
+        """Evaluate an analytic radial derivative, including the fourth."""
+        r = _validate_distance(distance)
+        if isinstance(order, bool) or not isinstance(order, int) or order < 0:
+            raise ValueError("derivative order must be a nonnegative integer")
+        values = []
+        for power, coefficient in zip(self.powers, self.coefficients):
+            value = coefficient * (self.reference / r) ** power
+            for index in range(order):
+                value *= -(power + index) / r
+            values.append(value)
+        if order == 0:
+            values.append(self.asymptote)
+        return fsum(values)
+
+    def jet(self, distance: float, maximum_order: int = 4) -> tuple[float, ...]:
+        """Evaluate energy and consecutive derivatives reusing each radial power."""
+        r = _validate_distance(distance)
+        if isinstance(maximum_order, bool) or not isinstance(maximum_order, int) or maximum_order < 0:
+            raise ValueError("maximum derivative order must be a nonnegative integer")
+        columns = [[] for _ in range(maximum_order+1)]
+        for power, coefficient in zip(self.powers, self.coefficients):
+            value = coefficient*(self.reference/r)**power
+            columns[0].append(value)
+            for order in range(1,maximum_order+1):
+                value *= -(power+order-1)/r
+                columns[order].append(value)
+        columns[0].append(self.asymptote)
+        return tuple(fsum(values) for values in columns)
+
+    def energy(self, distance: float) -> float:
+        return self.derivative(distance)
+
+    def derivatives(self, distance: float) -> RadialDerivatives:
+        return RadialDerivatives(*self.jet(distance, 3))
+
+    def with_anchored_correction(
+        self, power: int, decay: float, coefficient: float
+    ) -> SignedInversePowerPotential:
+        """Add ``c*(1-reference/r)**power*(reference/r)**decay`` exactly.
+
+        Orders below ``power`` at the reference and the asymptote are
+        preserved.  This algebraic conversion does not certify global shape.
+        """
+        if isinstance(power, bool) or not isinstance(power, int) or power < 1:
+            raise ValueError("anchored correction order must be a positive integer")
+        if not isfinite(decay) or decay <= 0.0 or not isfinite(coefficient):
+            raise ValueError("correction requires positive finite decay and finite coefficient")
+        terms = {}
+        for exponent, value in zip(self.powers, self.coefficients):
+            terms.setdefault(exponent, []).append(value)
+        for index in range(power + 1):
+            terms.setdefault(decay + index, []).append(
+                coefficient * (-1) ** index * comb(power, index)
+            )
+        powers = tuple(sorted(terms))
+        return SignedInversePowerPotential(
+            self.reference, self.asymptote, powers,
+            tuple(fsum(terms[exponent]) for exponent in powers),
+        )
+
+
+def signed_inverse_power_derivative_matrix(
+    reference: float, powers: tuple[float, ...], maximum_order: int = 4
+) -> np.ndarray:
+    """Linear coefficient constraints for an energy/gradient/Hessian jet.
+
+    Rows are actual derivatives at ``reference``.  For row zero subtract
+    the fixed asymptote from the target energy.  Nonzero local gradients
+    are allowed to balance the restored nonlocal and coupled field.
+    """
+    potential = SignedInversePowerPotential(reference, 0.0, powers, (0.0,) * len(powers))
+    if isinstance(maximum_order, bool) or not isinstance(maximum_order, int) or maximum_order < 0:
+        raise ValueError("maximum derivative order must be a nonnegative integer")
+    matrix = np.ones((maximum_order + 1, len(potential.powers)))
+    for order in range(1, maximum_order + 1):
+        matrix[order] = -matrix[order - 1] * (
+            np.asarray(potential.powers) + order - 1
+        ) / reference
+    return matrix
+
+
+@dataclass(frozen=True)
+class AnchoredSignedInversePowerPotential:
+    """Stable residual view of a signed radial field near its reference.
+
+    Coefficient n multiplies (1-reference/r)**n * (reference/r)**decay.
+    These are exact binomial combinations in the same signed-power family.
+    """
+
+    parent: SignedInversePowerPotential
+    decay: float
+    amplitudes: tuple[float, ...]
+
+    def __post_init__(self):
+        if not isfinite(self.decay) or self.decay <= 0:
+            raise ValueError("anchored decay must be positive and finite")
+        if not all(isfinite(v) for v in self.amplitudes):
+            raise ValueError("anchored amplitudes must be finite")
+        object.__setattr__(self, "amplitudes", tuple(float(v) for v in self.amplitudes))
+        polynomials = [self.amplitudes]
+        for order in range(4):
+            old = polynomials[-1]
+            polynomials.append(tuple((self.decay+order+k)*value
+                - ((k+1)*old[k+1] if k+1 < len(old) else 0.)
+                for k,value in enumerate(old)))
+        object.__setattr__(self, "_derivative_polynomials", tuple(polynomials))
+
+    @property
+    def reference(self):
+        return self.parent.reference
+
+    @property
+    def asymptote(self):
+        return self.parent.asymptote
+
+    def jet(self, distance: float, maximum_order: int = 4) -> tuple[float, ...]:
+        """Stable fused jet of x**decay P(1-x), x=reference/r.
+
+        P[j+1]=(decay+j)P[j]-(1-y)P[j]' is precomputed through order four.
+        Each derivative is (-1/r)**j*x**decay*P[j](y); Horner evaluation
+        avoids expanding the large cancelling inverse-power coefficients.
+        """
+        r = _validate_distance(distance)
+        if isinstance(maximum_order,bool) or not isinstance(maximum_order,int) or maximum_order < 0:
+            raise ValueError("maximum derivative order must be a nonnegative integer")
+        polynomials = list(self._derivative_polynomials[:maximum_order+1])
+        for order in range(len(polynomials)-1,maximum_order):
+            old = polynomials[-1]
+            polynomials.append(tuple((self.decay+order+k)*value
+                - ((k+1)*old[k+1] if k+1 < len(old) else 0.)
+                for k,value in enumerate(old)))
+        base = self.parent.jet(r,maximum_order)
+        y = (r-self.reference)/r
+        scale = (self.reference/r)**self.decay
+        values = []
+        for order,coefficients in enumerate(polynomials):
+            value = 0.
+            for coefficient in reversed(coefficients):
+                value = value*y+coefficient
+            values.append(fsum((base[order],scale*value)))
+            scale /= -r
+        return tuple(values)
+
+    def derivative(self, distance: float, order: int = 0) -> float:
+        return self.jet(distance,order)[order]
+
+    def energy(self, distance: float) -> float:
+        return self.jet(distance,0)[0]
+
+    def derivatives(self, distance: float) -> RadialDerivatives:
+        return RadialDerivatives(*self.jet(distance,3))
+
+    def as_signed_inverse_power(self) -> SignedInversePowerPotential:
+        terms = {}
+        for power,value in zip(self.parent.powers,self.parent.coefficients):
+            terms.setdefault(power,[]).append(value)
+        for n,amplitude in enumerate(self.amplitudes):
+            for j in range(n+1):
+                terms.setdefault(self.decay+j,[]).append(amplitude*(-1)**j*comb(n,j))
+        powers = tuple(sorted(terms))
+        return SignedInversePowerPotential(self.reference,self.asymptote,powers,
+            tuple(fsum(terms[p]) for p in powers))
+
+
+def signed_radial_from_fit_record(payload):
+    """Load an accepted radial component without depending on its fitter."""
+    if payload.get("schema") != "matrix.architect.signed_radial_fit.result.v1" or not payload.get("accepted"):
+        raise ValueError("radial fit has not passed promotion")
+    def signed(record):
+        return SignedInversePowerPotential(float(record["reference"]),float(record["asymptote"]),
+            tuple(record["powers"]),tuple(record["coefficients"]))
+    positive = payload.get("positive_force_evaluation")
+    if positive:
+        from .radial_positive import PositiveForceInversePowerPotential
+        return PositiveForceInversePowerPotential(**positive)
+    anchored = payload.get("anchored_evaluation")
+    if anchored:
+        return AnchoredSignedInversePowerPotential(signed(anchored["parent"]),
+            float(anchored["decay"]),tuple(anchored["amplitudes"]))
+    return signed(payload["field"])
 
 
 @dataclass(frozen=True)
@@ -267,6 +425,13 @@ class InversePowerStretchPotential:
             2.0 * depth * shape * shape_1,
             2.0 * depth * (shape_1**2 + shape * shape_2),
             2.0 * depth * (3.0 * shape_1 * shape_2 + shape * shape_3),
+        )
+
+    def as_signed_inverse_power(self) -> SignedInversePowerPotential:
+        """Exact coefficient view; keep the factored evaluator near the minimum."""
+        return SignedInversePowerPotential(
+            self.r0, self.depth, (self.exponent, 2.0 * self.exponent),
+            (-2.0 * self.depth, self.depth),
         )
 
 
@@ -312,6 +477,102 @@ class SPFStretchPotential:
             polynomial[2] * y_1**2 + polynomial[1] * y_2,
             (polynomial[3] * y_1**3 + 3.0 * polynomial[2] * y_1 * y_2 + polynomial[1] * y_3),
         )
+
+    def as_signed_inverse_power(self) -> SignedInversePowerPotential:
+        """Exact binomial conversion of the historical polynomial coefficient view."""
+        maximum = len(self.coefficients) + 1
+        coefficients = tuple(
+            fsum(
+                coefficient * (-1) ** exponent * comb(power, exponent)
+                for power, coefficient in enumerate(self.coefficients, start=2)
+                if power >= exponent
+            )
+            for exponent in range(1, maximum + 1)
+        )
+        return SignedInversePowerPotential(
+            self.r0, fsum(self.coefficients), tuple(range(1, maximum + 1)), coefficients
+        )
+
+
+def constrained_spf_from_morse(
+    depth: float,
+    r0: float,
+    alpha: float,
+    *,
+    maximum_auxiliary_degree: int = 8,
+) -> SPFStretchPotential:
+    """Return a globally stable inverse-distance polynomial matching a Morse well.
+
+    With ``y = 1-r0/r``, the potential is written ``V = depth*f(y)**2`` and
+    ``f'(y) = z*h(y)**2``, where ``z=alpha*r0``.  The first three coefficients
+    of ``h`` impose the Morse quadratic, cubic, and quartic derivatives.  The
+    remaining coefficient along the least-norm polynomial direction is fixed
+    by ``f(1)=1``.  Consequently the construction reproduces ``F2``, ``F3``,
+    ``F4`` and the dissociation energy exactly.  Its squared derivative makes
+    the dissociation branch monotone, while the odd degree of ``f`` supplies a
+    positive repulsive wall as ``r`` tends to zero.
+    """
+
+    _validate_well(depth, r0)
+    if not isfinite(float(alpha)) or float(alpha) <= 0.0:
+        raise ValueError("constrained SPF alpha must be positive")
+    if int(maximum_auxiliary_degree) < 3:
+        raise ValueError("constrained SPF auxiliary degree must be at least three")
+    z = float(alpha) * float(r0)
+    linear = 0.5 * (2.0 - z)
+    quadratic = (z * z - 8.0 * z + 8.0) / 8.0
+    fixed = np.asarray([1.0, linear, quadratic], dtype=float)
+    target_norm = 1.0 / z
+    base_norm = float(
+        sum(
+            fixed[left] * fixed[right] / (left + right + 1.0)
+            for left in range(len(fixed))
+            for right in range(len(fixed))
+        )
+    )
+    selected: np.ndarray | None = None
+    for degree in range(3, int(maximum_auxiliary_degree) + 1):
+        powers = np.arange(len(fixed), degree + 1, dtype=float)
+        gram = 1.0 / (powers[:, None] + powers[None, :] + 1.0)
+        projection = np.asarray(
+            [
+                sum(
+                    fixed[index] / (power + index + 1.0)
+                    for index in range(len(fixed))
+                )
+                for power in powers
+            ],
+            dtype=float,
+        )
+        minimum_point = -np.linalg.solve(gram, projection)
+        reduction = float(minimum_point @ gram @ minimum_point)
+        minimum_norm = base_norm - reduction
+        if target_norm < minimum_norm - 1.0e-13:
+            continue
+        if reduction <= 0.0:
+            continue
+        offset = max(0.0, (target_norm - minimum_norm) / reduction)
+        roots = (1.0 - sqrt(offset), 1.0 + sqrt(offset))
+        scale = min(roots, key=abs)
+        selected = np.concatenate((fixed, scale * minimum_point))
+        break
+    if selected is None:
+        raise ValueError(
+            "the requested Morse derivatives require a higher constrained SPF degree"
+        )
+    derivative_polynomial = z * np.convolve(selected, selected)
+    f_coefficients = np.zeros(len(derivative_polynomial) + 1, dtype=float)
+    divisors = np.arange(1, len(f_coefficients), dtype=float)
+    f_coefficients[1:] = derivative_polynomial / divisors
+    normalization_error = float(np.sum(f_coefficients) - 1.0)
+    if abs(normalization_error) > 2.0e-12:
+        raise RuntimeError("constrained SPF dissociation normalization failed")
+    energy_coefficients = float(depth) * np.convolve(
+        f_coefficients, f_coefficients
+    )
+    return SPFStretchPotential(
+        float(r0), tuple(float(value) for value in energy_coefficients[2:])
+    )
 
 
 @dataclass(frozen=True)
@@ -393,13 +654,83 @@ def exppe_from_minimum(target: MinimumDerivatives) -> ExpPEPotential:
 
 
 def damped_exppe_from_minimum(target: MinimumDerivatives) -> DampedExpPEPotential:
-    """Legacy entry point preserving the undamped Exp-PE minimum and curvature."""
+    """Fit parameters of the damped runtime Exp-PE to source minimum data.
 
-    potential = exppe_from_minimum(target)
+    The returned ``r_min`` is the Exp-PE radial scale. The minimum of the
+    *damped* evaluated potential is exactly the target distance within the
+    numerical fit tolerance.
+    """
+
+    initial = exppe_from_minimum(target)
+    reference = float(target.r_min)
+    # A 1e-4 scale makes the five-point curvature residual cancellation-bound
+    # on some x86_64 libm/BLAS combinations, which can stop least_squares at a
+    # false platform-specific minimum.  The 1e-3 scale retains ample local
+    # accuracy while producing stable residual Jacobians on x86_64 and ARM64.
+    step = max(1.0e-7, 1.0e-3 * reference)
+
+    def values(parameters: np.ndarray, distance: float) -> float:
+        epsilon = np.exp(parameters[0])
+        radial_scale = np.exp(parameters[1])
+        alpha = 4.0 + np.exp(parameters[2])
+        x = distance / radial_scale
+        undamped = np.exp(alpha * (1.0 - x)) - (x**4 - 2.0 * x**2 + 3.0) * np.exp(
+            0.5 * alpha * (1.0 - x)
+        )
+        return float(epsilon * undamped / (1.0 + (0.72 / x) ** 8))
+
+    def residual(parameters: np.ndarray) -> np.ndarray:
+        fm2 = values(parameters, reference - 2.0 * step)
+        fm1 = values(parameters, reference - step)
+        f0 = values(parameters, reference)
+        fp1 = values(parameters, reference + step)
+        fp2 = values(parameters, reference + 2.0 * step)
+        first = (fm2 - 8.0 * fm1 + 8.0 * fp1 - fp2) / (12.0 * step)
+        second = (-fp2 + 16.0 * fp1 - 30.0 * f0 + 16.0 * fm1 - fm2) / (12.0 * step**2)
+        return np.asarray(
+            (
+                (f0 + target.epsilon) / target.epsilon,
+                first * reference / target.epsilon,
+                (second - target.second) * reference**2 / target.epsilon,
+            )
+        )
+
+    fit = least_squares(
+        residual,
+        np.asarray(
+            (
+                np.log(initial.epsilon),
+                np.log(initial.r_min),
+                np.log(initial.alpha - 4.0),
+            )
+        ),
+        bounds=(
+            np.asarray(
+                (
+                    np.log(target.epsilon * 0.05),
+                    np.log(target.r_min * 0.5),
+                    np.log(0.05),
+                )
+            ),
+            np.asarray(
+                (
+                    np.log(target.epsilon * 20.0),
+                    np.log(target.r_min * 1.5),
+                    np.log(100.0),
+                )
+            ),
+        ),
+        xtol=1.0e-13,
+        ftol=1.0e-13,
+        gtol=1.0e-13,
+        max_nfev=2000,
+    )
+    if not fit.success or float(np.max(np.abs(residual(fit.x)))) > 2.0e-5:
+        raise RuntimeError("damped Exp-PE minimum-preserving fit failed")
     return DampedExpPEPotential(
-        epsilon=potential.epsilon,
-        r_min=potential.r_min,
-        alpha=potential.alpha,
+        epsilon=float(np.exp(fit.x[0])),
+        r_min=float(np.exp(fit.x[1])),
+        alpha=float(4.0 + np.exp(fit.x[2])),
     )
 
 
@@ -407,6 +738,45 @@ def morse_from_minimum(target: MinimumDerivatives) -> MorsePotential:
     """Construct standard Morse preserving ``epsilon``, ``r_min`` and curvature."""
     beta = sqrt(0.5 * target.dimensionless_second)
     return MorsePotential(target.epsilon, target.r_min, beta)
+
+
+def inverse_power_stretch_from_fixed_depth_jet(
+    reference: float,
+    depth: float,
+    gradient: float,
+    curvature: float,
+) -> InversePowerStretchPotential:
+    """Match known D, first and second derivatives at a nonstationary reference.
+
+    This calibrates the existing positive inverse-power family; it does not
+    fit a new polynomial or alter the supplied molecular geometry. The
+    functional minimum r0 may differ from the reference distance.
+
+    With a=g*r/(2D), b=k*r²/(2D), v=1-(r0/r)**p, the exact equations reduce
+    to (1-v)*v² = a²/(a+b)*(1-2v). Scaling v avoids cancellation near v=0.
+    The sign of v is fixed by g; the root is unique on the physical branch.
+    """
+    r = _validate_distance(reference)
+    _validate_well(depth, r)
+    g, k = float(gradient), float(curvature)
+    if not isfinite(g) or not isfinite(k) or k <= 0:
+        raise ValueError("fixed-depth inverse-power matching needs finite g and k > 0")
+    if g == 0:
+        return InversePowerStretchPotential(float(depth), r, r*sqrt(k/(2*depth)))
+    a, b = g*r/(2*depth), k*r*r/(2*depth)
+    if not isfinite(a+b) or a+b <= 0:
+        raise ValueError("local jet is incompatible with a positive inverse-power exponent")
+    scale = abs(a)/sqrt(a+b)
+    sign = 1.0 if a > 0 else -1.0
+    upper = min(1.0, .5/scale) if a > 0 else 2.0
+    def equation(s):
+        v = sign*scale*s
+        return (1-v)*s*s-(1-2*v)
+    s = brentq(equation, 0., upper, xtol=1e-14, rtol=1e-14)
+    v = sign*scale*s
+    exponent = sqrt(a+b)/((1-v)*s)
+    minimum = r*exp(log1p(-v)/exponent)
+    return InversePowerStretchPotential(float(depth), minimum, exponent)
 
 
 def inverse_power_stretch_from_local_derivatives(
@@ -443,64 +813,26 @@ def spf_stretch_from_local_derivatives(
     curvature: float,
     cubic: float,
     *,
-    quartic: float | None = None,
     higher_coefficients: tuple[float, ...] = (),
-    asymptotic_depth: float | None = None,
 ) -> SPFStretchPotential:
-    """Build an SPF series whose supplied derivatives through fourth are exact.
+    """Build an SPF series whose quadratic and cubic derivatives are exact.
 
-    ``quartic`` fixes the coefficient of ``y**4`` after including the
-    chain-rule contributions from the quadratic and cubic terms.  Extra
-    coefficients then start at fifth order.  When ``asymptotic_depth`` is
-    supplied, one final coefficient enforces ``sum(c_n) = D_e`` and therefore
-    ``V(r -> infinity) = D_e`` without changing derivatives through fourth
-    order.
+    Extra coefficients start at fourth order and therefore leave ``k2`` and
+    ``k3`` unchanged.  They can be obtained from higher derivatives or chosen
+    by the global stability audit.
     """
 
     reference = _validate_distance(r0)
     k2 = float(curvature)
     k3 = float(cubic)
-    k4 = None if quartic is None else float(quartic)
     extras = tuple(float(value) for value in higher_coefficients)
-    if not isfinite(k2) or k2 <= 0.0 or not isfinite(k3) or (k4 is not None and not isfinite(k4)):
-        raise ValueError("SPF construction requires finite derivatives and k2 > 0")
+    if not isfinite(k2) or k2 <= 0.0 or not isfinite(k3):
+        raise ValueError("SPF construction requires finite k2 > 0 and finite k3")
     if not all(isfinite(value) for value in extras):
         raise ValueError("higher SPF coefficients must be finite")
-    depth = None if asymptotic_depth is None else float(asymptotic_depth)
-    if depth is not None and (not isfinite(depth) or depth <= 0.0):
-        raise ValueError("SPF asymptotic depth must be finite and positive")
     c2 = 0.5 * k2 * reference**2
     c3 = k2 * reference**2 + k3 * reference**3 / 6.0
-    coefficients = (c2, c3)
-    if k4 is not None:
-        c4 = 1.5 * k2 * reference**2 + 0.5 * k3 * reference**3 + k4 * reference**4 / 24.0
-        coefficients += (c4,)
-    coefficients += extras
-    if depth is not None:
-        coefficients += (depth - sum(coefficients),)
-    return SPFStretchPotential(reference, coefficients)
-
-
-def inverse_power_stretch_from_morse_prior(
-    depth: float,
-    r0: float,
-    alpha: float,
-) -> InversePowerStretchPotential:
-    """Translate one Morse prior to the permanent monotone ``1/r`` base.
-
-    With ``p = alpha*r0``, ``D_e[1-(r0/r)**p]**2`` preserves the Morse
-    minimum, dissociation depth, and harmonic curvature. Higher acquired
-    derivatives are represented by additional inverse-distance corrections;
-    the base function is never replaced at a later ZAFF zoom.
-    """
-
-    well = float(depth)
-    reference = float(r0)
-    exponent = float(alpha)
-    _validate_well(well, reference)
-    if not isfinite(exponent) or exponent <= 0.0:
-        raise ValueError("Morse-to-inverse-power translation requires alpha > 0")
-    return InversePowerStretchPotential(well, reference, exponent * reference)
+    return SPFStretchPotential(reference, (c2, c3) + extras)
 
 
 def morse_from_zero_crossing(
@@ -601,6 +933,91 @@ def _exp(value: float) -> float:
     return exp(value)
 
 
+def inverse_power_stretch_from_morse_prior(
+    depth: float,
+    r0: float,
+    alpha: float,
+) -> InversePowerStretchPotential:
+    """Translate one Morse prior to the permanent monotone ``1/r`` base.
+
+    With ``p = alpha*r0``, ``D_e[1-(r0/r)**p]**2`` preserves the Morse
+    minimum, dissociation depth, and harmonic curvature. Higher acquired
+    derivatives are represented by additional inverse-distance corrections;
+    the base function is never replaced at a later ZAFF zoom.
+    """
+
+    well = float(depth)
+    reference = float(r0)
+    exponent = float(alpha)
+    _validate_well(well, reference)
+    if not isfinite(exponent) or exponent <= 0.0:
+        raise ValueError("Morse-to-inverse-power translation requires alpha > 0")
+    return InversePowerStretchPotential(well, reference, exponent * reference)
+
+
+@dataclass(frozen=True)
+class ContactCapturePotential:
+    """Finite-domain exp/4/6 contact well with an independent COM dipole tail.
+
+    A rigid radial translation gives d(R)^2=(R+s)^2+t. The attractive
+    contact terms are an effective finite-distance fit, not separately
+    identified multipole constants. No short-range extrapolation is allowed.
+    """
+
+    asymptote: float
+    c3: float
+    contact_parallel_offset: float
+    contact_perpendicular_squared: float
+    reference_contact: float
+    minimum_radius: float
+    exponent: float
+    repulsion: float
+    attraction4: float
+    attraction6: float
+
+    def __post_init__(self):
+        if (not all(isfinite(v) for v in self.__dict__.values())
+                or self.contact_perpendicular_squared < 0
+                or min(self.reference_contact, self.minimum_radius, self.exponent) <= 0
+                or min(self.repulsion, self.attraction4, self.attraction6) < 0):
+            raise ValueError('finite geometry, positive scales and nonnegative amplitudes required')
+
+    def derivatives(self, distance: float) -> RadialDerivatives:
+        r = _validate_distance(distance)
+        if r < self.minimum_radius:
+            raise ValueError('contact capture potential cannot extrapolate below its acquired domain')
+        z = r + self.contact_parallel_offset
+        t = self.contact_perpendicular_squared
+        d = sqrt(z*z+t)
+        if d <= 0:
+            raise ValueError('positive contact distance required')
+        f = [self.repulsion*_exp(-self.exponent*(d-self.reference_contact))
+             *(-self.exponent)**k for k in range(4)]
+        for n, amplitude in ((4, self.attraction4), (6, self.attraction6)):
+            term = -amplitude*(self.reference_contact/d)**n
+            for k in range(4):
+                if k:
+                    term *= -(n+k-1)/d
+                f[k] += term
+        d1, d2, d3 = z/d, t/d**3, -3*t*z/d**5
+        return RadialDerivatives(
+            self.asymptote+self.c3/r**3+f[0],
+            -3*self.c3/r**4+f[1]*d1,
+            12*self.c3/r**5+f[2]*d1*d1+f[1]*d2,
+            -60*self.c3/r**6+f[3]*d1**3+3*f[2]*d1*d2+f[1]*d3,
+        )
+
+    def to_dict(self):
+        return dict(schema='matrix.zaff.contact_capture.v1', **self.__dict__)
+
+    @classmethod
+    def from_dict(cls, value):
+        if value.get('schema') != 'matrix.zaff.contact_capture.v1':
+            raise ValueError('unsupported contact capture potential')
+        return cls(**{name: float(value[name]) for name in cls.__dataclass_fields__})
+
+
+
 @dataclass(frozen=True)
 class PiecewiseInverseDistancePotential:
     """Piecewise analytic radial expansion in u=r0/r.
@@ -646,6 +1063,7 @@ class PiecewiseInverseDistancePotential:
             values[3]*u1**3+3*values[2]*u1*u2+values[1]*u3)
 
 
+
 def inverse_distance_potential_from_jets(r0, radii, radial_jets, *,
                                          dissociation_energy, c6):
     """Interpolate fixed radial jets in 1/R, preserving supplied derivatives.
@@ -682,3 +1100,4 @@ def inverse_distance_potential_from_jets(r0, radii, radial_jets, *,
     coefficients[0][:7] = [jets[0][n]/factorial(n) for n in range(7)]
     return PiecewiseInverseDistancePotential(float(r0),tuple(knots),
         tuple(tuple(row) for row in coefficients))
+

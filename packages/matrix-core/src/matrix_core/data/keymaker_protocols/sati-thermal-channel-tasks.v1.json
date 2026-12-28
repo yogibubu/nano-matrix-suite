@@ -1,0 +1,45 @@
+{
+  "schema": "matrix.keymaker.protocol_manifest.v1",
+  "protocol_id": "sati-thermal-channel-tasks.v1",
+  "manifest_version": "1.0.0",
+  "status": "approved",
+  "owner_operation": "trinity",
+  "entrypoint": "KEYMAKER",
+  "title": "Independent optical-channel tasks of an unchanged thermal request",
+  "summary": "Distribute the independent polarization quadratures using the original full fields, original Gibbs checkpoint, identical recurrence identities and unchanged convergence thresholds. Each result is explicitly a partial trace.",
+  "calculation_protocol": "spectroscopy.variational.v1",
+  "aliases": [],
+  "dependencies": [
+    "sati-coupled-thermal-vibronic.v6"
+  ],
+  "routes": [],
+  "inputs": [
+    {
+      "name": "configuration",
+      "schema": "matrix.trinity.thermal_channel_task.v1",
+      "required": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "result",
+      "schema": "matrix.trinity.thermal_channel_task_result.v1",
+      "required": true
+    }
+  ],
+  "gates": [
+    "Validate the complete original request and all existing molecular qualifications through the established full correlated owner",
+    "Keep every initial/final Hamiltonian and FC/HT source unchanged; selection changes only which independent polarization is executed",
+    "Bind recurrence identities to all original source columns, the full operator and unchanged quadrature controls",
+    "Selected coefficient budgets must belong to the unchanged original plan; reuse the identified Gibbs state and completed recurrences",
+    "Use private task directories or a single-writer handoff; preserve checkpoints and prevent concurrent writers to the same channel",
+    "Return partial_optical_channels_only; require every original channel and the separate basis/partition tests before qualifying the total spectrum"
+  ],
+  "implementation": {
+    "owner_api": "matrix_trinity.correlated_thermal_workflow",
+    "action": "run_thermal_channel_task"
+  },
+  "coordinate_policy": "SMITH ESALC-I and LINK retain the approved finite DVR path. All AH/VH fields, signed couplings and optical operators must be transported to one identified nuclear/electronic reference before spectral assembly.",
+  "backend_policy": "SATI consumes completed qualified Gaussian fields and analytic DVR operators on the authorized compute host. New electronic data follow separate approved acquisition protocols.",
+  "change_policy": "new_version_and_explicit_approval"
+}

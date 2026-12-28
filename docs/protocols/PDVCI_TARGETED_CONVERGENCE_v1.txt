@@ -1,0 +1,38 @@
+Targeted PDVCI continuation and stopping control, version 1
+Scientific owners: matrix_pdvci.algebraic, matrix_pdvci.algebraic_selection,
+matrix_pdvci.recycled_roots; existing molecular iteration driver.
+
+A. Freeze the complete perturbative Hamiltonian and property reference, X,
+   generators, coordinate/DVR definitions and admissible excitations. Preserve
+   the analytic stretching diagonals and external terms under every update.
+B. Form the direct target resonance seed from retained coupling / uncoupled
+   energy gap (initial threshold 0.1). Exact nonzero degeneracies are retained.
+   Do not recursively expand the graph of weakly populated partner states.
+C. Rank later additions using the existing wavefunction-weighted first/second
+   generator, physical residual, retained normal-form residual and requested
+   transition-property criteria. Retain induced resonances absent in the bare
+   Hamiltonian. No external state sums are repeated.
+D. Require frequency changes <=0.2 cm-1 and relative intensity changes <=1%
+   on two substantial successive increments. A substantial increment grows
+   the previous selected space by at least 50% and at least 16 products;
+   ranker batches use the same growth rule. Small nearly stationary batches
+   alone are insufficient evidence of convergence. Exhausting the complete
+   declared candidate set is a separate exact finite-domain result.
+E. Enlarge nested candidate windows and carry the selected basis, tracked
+   target vectors and previous observables forward. Resonance anchors remain
+   the requested target states, not all retained basis states. An enlargement
+   must not reseed a different branch or recursively flood its partner graph.
+F. Match states by embedded overlap and coordinate character. Require a
+   squared overlap >=0.5 plus the frequency/intensity tolerances in the final
+   two nested windows. Shared character is reported explicitly. No measured
+   band positions, signs or intensities are used to choose states or couplings.
+G. Resource limits never certify convergence. Exhausting the candidate domain
+   is not a resource failure. Check saved states against the declared domain
+   before repairing an older erroneous resource-status label. Save all source
+   identities, eigenvectors, target moments and continuation histories.
+H. Reuse a loaded immutable coefficient reference across window controls and
+   reuse completed checkpoints. Remote verified compute hosts only.
+
+This protocol extends the existing selected-space controller and root tracking;
+it introduces no alternative electronic acquisition or vibrational solver.
+Changes require a new version and explicit user instruction.

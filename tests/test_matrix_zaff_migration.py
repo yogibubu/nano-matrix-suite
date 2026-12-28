@@ -95,9 +95,7 @@ def test_only_compatibility_adapter_contains_the_retired_name():
         capture_output=True,
         text=True,
     )
-    # Audit snapshots preserve historical package names as evidence.
-    matches = tuple(line for line in completed.stdout.splitlines()
-                    if line.strip() and not line.startswith("docs/audit/reference/"))
+    matches = tuple(line for line in completed.stdout.splitlines() if line.strip())
     adapter = (
         root
         / "packages"

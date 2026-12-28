@@ -21,8 +21,9 @@ from matrix_gf.harmonic import CM_PER_HARTREE
 from matrix_qm import HESSIAN_EIGENVALUE_TO_CM
 from .local_quadratic import _maximum_overlap_assignment
 from .resonance_screening import (
-    PROFILE_ID as INTENSITY_RESONANCE_PROFILE, IntensityResonanceCriteria,
-    pair_decision,
+    AUTOMATIC_GVPT2, PROFILE_ID as INTENSITY_RESONANCE_PROFILE,
+    IntensityResonanceCriteria, automatic_dd_selected, martin_selected, pair_decision,
+    COEFFICIENT_POLICIES, YANG_BLOINO_PROFILE_ID,
 )
 
 
@@ -710,6 +711,15 @@ def _fermi_martin(
     )
 
 
+def _gdv_regularized_product(numerator: float, gap: float) -> float:
+    """Return the signed regularized contribution, including exact degeneracy."""
+    if numerator == 0.0 or gap == 0.0:
+        return 0.0
+    half = abs(gap) / 2
+    return float(np.sign(numerator * gap) * abs(numerator)
+                 / (sqrt(abs(numerator) + half * half) + half))
+
+
 def _gdv_overtone_dd_coupling(
     left: tuple[int, ...], right: tuple[int, ...], frequencies: np.ndarray,
     f3: np.ndarray, f4: np.ndarray, g1: np.ndarray, g2: np.ndarray,
@@ -735,9 +745,7 @@ def _gdv_overtone_dd_coupling(
 
     def regularized(i: int, j: int, m: int, numerator: float) -> float:
         gap = float(frequencies[i] + frequencies[j] - frequencies[m])
-        half = abs(gap) / 2
-        return float(np.sign(numerator * gap) * abs(numerator)
-                     / (sqrt(abs(numerator) + half * half) + half))
+        return _gdv_regularized_product(numerator, gap)
 
     eta_dd = (
         f4[k, k, l, l] - g2[k, k, l, l] - g2[l, l, k, k]
@@ -781,9 +789,7 @@ def _gdv_combination_overtone_dd_coupling(
 
     def regularized(i: int, j: int, n: int, numerator: float) -> float:
         gap = float(frequencies[i] + frequencies[j] - frequencies[n])
-        half = abs(gap) / 2
-        return float(np.sign(numerator * gap) * abs(numerator)
-                     / (sqrt(abs(numerator) + half * half) + half))
+        return _gdv_regularized_product(numerator, gap)
 
     eta_dd = (
         f4[k, k, l, m] - g2[k, k, l, m] - g2[l, m, k, k]
@@ -830,9 +836,7 @@ def _gdv_fundamental_dd_coupling(
 
     def regularized(i: int, j: int, l: int, numerator: float) -> float:
         gap = float(frequencies[i] + frequencies[j] - frequencies[l])
-        half = abs(gap) / 2
-        return float(np.sign(numerator * gap) * abs(numerator)
-                     / (sqrt(abs(numerator) + half * half) + half))
+        return _gdv_regularized_product(numerator, gap)
 
     kkkm = eta(k, k, m, k) / 6
     kmmm = eta(k, m, m, m) / 6
@@ -907,14 +911,15 @@ def _tars_auto_fermi_states(
                 continue
             rho = f3[j, k, i] - g1[j, k, i] + g1[j, i, k] + g1[k, i, j]
             coupling = float(rho) / (4 if j == k else sqrt(8))
-            martin = abs(coupling)**4 / gap**3 if gap > 0 else (
-                np.inf if coupling else 0.0
+            selected = martin_selected(
+                gap, coupling, window_cm=fermi_window_cm,
+                threshold_cm=martin_threshold_cm,
             )
             wavefunction = abs(coupling) / gap if gap > 0 else (
                 np.inf if coupling else 0.0
             )
             if abs(coupling) >= numerical_zero_cm and (
-                martin >= martin_threshold_cm
+                selected
                 or wavefunction_threshold is not None
                 and wavefunction >= wavefunction_threshold
             ):
@@ -1019,7 +1024,9 @@ def _gvpt2_report(
                          f"{item['coefficient_abs_reverse']}; pole={item['coefficient_pole']}; "
                          f"selected by energy/coefficient={item['energy_selected']}/"
                          f"{item['coefficient_selected']}")
-    if not resonances:
+    if diagnostics.get('resonance_recording',{}).get('retained')=='accepted_only':
+        lines.append("  Only accepted couplings are listed; rejected decisions are counted in diagnostics.")
+    elif not resonances:
         lines.append("  No supported resonance candidates.")
     lines.extend(("", "Polyads and eigenstates [cm^-1]"))
     for number, block in enumerate(blocks, 1):
@@ -1049,7 +1056,8 @@ def solve_sonic_gvpt2(
     field: SonicVPT2Input, *, max_quanta: int = 3, max_states: int = 30000,
     resonance_policy: str = "auto", fermi_window_cm: float = 200.0,
     dd_window_cm: float = 100.0, martin_threshold_cm: float = 1.0,
-    dd_coupling_threshold_cm: float = 3.0,
+    dd_coupling_threshold_cm: float | None = None,
+    allow_missing_quartic_dd: bool = False,
     numerical_zero_cm: float | None = None,
     denominator_tolerance_cm: float = 1e-6,
     fermi_basis_policy: str = "complete",
@@ -1060,9 +1068,15 @@ def solve_sonic_gvpt2(
     symmetry_actions: tuple[np.ndarray, ...] | None = None,
     resonance_criteria: Mapping[str, float] | None = None,
     targeted_polyad_options: Mapping[str, object] | None = None,
+    retain_rejected_resonances: bool = True,
     _workspace: dict[str, object] | None = None,
+    _effective_operator_factory: Callable[..., object] | None = None,
 ) -> SonicGVPT2Result:
     """Build deperturbed SONIC GVPT2 polyads and diagonalize them.
+
+    The "auto" and "gdv" policies use harmonic gaps and normalized
+    resonance elements in either coordinate system. "gdv_legacy"
+    selects with the historical amplitude and mixing tests.
 
     ``targeted_polyad_options`` enables the shared target-directed cubic
     refinement, including resource guards and consistent property columns.
@@ -1072,18 +1086,25 @@ def solve_sonic_gvpt2(
     Darling--Dennison policy: arbitrary four-distinct-index couplings are
     possible. Individual edges with a repeated index need only the matching
     semidiagonal elements; see the versioned VP2TD polyad protocol.
+    With ``allow_missing_quartic_dd``, the automatic policy retains the
+    available kinetic and cubic contributions when the direct quartic
+    derivative with four distinct indices is absent.
     A supplied chart connection and complete real group action close and
     transport selected polyads before returning the normal PT2D result.
     """
     if (chart_connection is None) != (symmetry_actions is None):
         raise ValueError("common-gauge PT2D requires both chart and group action")
-    if resonance_policy not in {"auto", "all", "fermi", "fermi_auto", "gdv", "intensity", "none"}:
+    if resonance_policy not in {"auto", "all", "fermi", "fermi_auto", "gdv", "gdv_legacy", "intensity", "yang_bloino", "none"}:
         raise ValueError("unsupported SONIC GVPT2 resonance policy")
-    if resonance_criteria is not None and resonance_policy != "intensity":
+    if resonance_criteria is not None and resonance_policy not in COEFFICIENT_POLICIES:
         raise ValueError("resonance_criteria requires the intensity resonance policy")
+    if allow_missing_quartic_dd and resonance_policy not in AUTOMATIC_GVPT2:
+        raise ValueError("allow_missing_quartic_dd requires an automatic GVPT2 policy")
     criteria = IntensityResonanceCriteria.from_options(resonance_criteria)
     if numerical_zero_cm is None:
-        numerical_zero_cm = 1e-12 if resonance_policy == "intensity" else 0.01
+        numerical_zero_cm = 1e-12 if resonance_policy in COEFFICIENT_POLICIES else 0.01
+    if dd_coupling_threshold_cm is None:
+        dd_coupling_threshold_cm = 10.0 if resonance_policy == "yang_bloino" else 3.0
     if field.quartic_coverage not in {"complete", "semidiagonal"}:
         raise ValueError("SONIC GVPT2 field has an unknown quartic coverage")
     if field.quartic_coverage != "complete" and resonance_policy == "all":
@@ -1124,14 +1145,14 @@ def solve_sonic_gvpt2(
     elif fermi_basis_policy == "complete":
         states = _gvpt2_states(len(frequencies), max_quanta, max_states)
     elif fermi_basis_policy == "tars_auto":
-        if resonance_policy not in {"fermi_auto", "gdv"} or max_quanta != 2:
+        if resonance_policy not in {"fermi_auto", "gdv", "gdv_legacy"} or max_quanta != 2:
             raise ValueError("TARS Fermi state screening requires fermi_auto or gdv and max_quanta=2")
         states = _tars_auto_fermi_states(
             frequencies, f3q, g1q, fermi_window_cm=fermi_window_cm,
             martin_threshold_cm=martin_threshold_cm,
             numerical_zero_cm=numerical_zero_cm, max_states=max_states,
-            wavefunction_threshold=0.1 if resonance_policy == "gdv" else None,
-            dd_window_cm=dd_window_cm if resonance_policy == "gdv" else None,
+            wavefunction_threshold=0.1 if resonance_policy == "gdv_legacy" else None,
+            dd_window_cm=dd_window_cm if resonance_policy != "fermi_auto" else None,
         )
     else:
         raise ValueError("unsupported Fermi basis policy")
@@ -1151,13 +1172,26 @@ def solve_sonic_gvpt2(
             cubic_cache[state] = _cubic_couplings(state, f3q, g1q, 0.0, terms=cubic_terms)
         h3.append(cubic_cache[state])
     quartic_terms: _OperatorTerms | None = workspace.get("quartic_terms")
+    if not isinstance(retain_rejected_resonances,(bool,np.bool_)):
+        raise ValueError('retain_rejected_resonances must be boolean')
     candidates: list[dict[str, object]] = []
+    decision_counts: dict[str,int] = {}
+    def record_candidate(item):
+        if retain_rejected_resonances:
+            candidates.append(item)
+        else:
+            decision=str(item['decision'])
+            decision_counts[decision]=decision_counts.get(decision,0)+1
+            if decision=='accepted':candidates.append(item)
     candidate_count = 0
 
     from .gvpt2_operator import GVPT2EffectiveOperator
-    effective_operator=GVPT2EffectiveOperator(field,workspace=workspace,
+    operator_factory = GVPT2EffectiveOperator if _effective_operator_factory is None else _effective_operator_factory
+    effective_operator=operator_factory(field,workspace=workspace,
         resonance_policy=resonance_policy,fermi_window_cm=fermi_window_cm,
         dd_window_cm=dd_window_cm,martin_threshold_cm=martin_threshold_cm,
+        dd_coupling_threshold_cm=dd_coupling_threshold_cm,
+        allow_missing_quartic_dd=allow_missing_quartic_dd,
         numerical_zero_cm=numerical_zero_cm,denominator_tolerance_cm=denominator_tolerance_cm,
         polyad_excluded_modes=polyad_excluded_modes,resonance_criteria=resonance_criteria)
     resonant_fermi=effective_operator.resonant_fermi
@@ -1177,22 +1211,20 @@ def solve_sonic_gvpt2(
             accepted = resonant_fermi(a, b, coupling)
             decision = "accepted" if accepted else (
                 "policy" if resonance_policy == "none" else
-                "outside window" if gap > fermi_window_cm and resonance_policy in {"auto", "fermi_auto", "gdv", "intensity"} else
-                "resonance test" if resonance_policy in {"auto", "fermi_auto", "gdv", "intensity"} else
+                "outside window" if gap >= fermi_window_cm and resonance_policy in {"auto", "fermi_auto", "gdv", "gdv_legacy", "intensity"} else
+                "resonance test" if resonance_policy in {"auto", "fermi_auto", "gdv", "gdv_legacy", "intensity"} else
                 "numerical zero"
             )
             screen = (pair_decision(
                 kind=kind, gap_cm=gap, coupling_cm=coupling, numerators_cm=None,
                 criteria=criteria, denominator_tolerance_cm=denominator_tolerance_cm,
-                numerical_zero_cm=numerical_zero_cm,
-            ) if resonance_policy == "intensity" else {})
-            candidates.append({"i": i, "j": j, "kind": kind, "gap_cm": gap,
+                numerical_zero_cm=numerical_zero_cm, policy=resonance_policy,
+                martin_threshold_cm=martin_threshold_cm,
+            ) if resonance_policy in COEFFICIENT_POLICIES else {})
+            record_candidate({"i": i, "j": j, "kind": kind, "gap_cm": gap,
                                "coupling_cm": coupling, "reduced_coupling_cm": reduced,
                                "martin_cm": martin, "wavefunction_ratio": mixing,
                                **screen, "decision": decision})
-
-    def directed_second(i: int, j: int) -> tuple[complex,complex]:
-        return effective_operator.directed_second(states[i],states[j])
 
     def second_order(i: int,j: int) -> complex:
         return effective_operator.second_order(states[i],states[j])
@@ -1220,58 +1252,55 @@ def solve_sonic_gvpt2(
             gap = abs(harmonic[i] - harmonic[j])
             if resonance_policy in {"none", "fermi", "fermi_auto"}:
                 continue
-            if resonance_policy in {"auto", "fermi", "gdv", "intensity"} and gap > dd_window_cm:
-                candidates.append({"i": i, "j": j, "kind": kind, "gap_cm": gap,
+            if (resonance_policy in AUTOMATIC_GVPT2 and gap >= dd_window_cm
+                    or resonance_policy in {"gdv_legacy", "intensity"} and gap > dd_window_cm):
+                record_candidate({"i": i, "j": j, "kind": kind, "gap_cm": gap,
                                    "coupling_cm": 0.0, "decision": "outside window"})
                 continue
-            if (field.quartic_coverage == "semidiagonal"
-                    and not _semidiagonal_quartic_edge_available(a, b, kind)):
-                candidates.append({
+            partial_quartic = (field.quartic_coverage == "semidiagonal"
+                               and not _semidiagonal_quartic_edge_available(a, b, kind))
+            if partial_quartic and not allow_missing_quartic_dd:
+                record_candidate({
                     "i": i, "j": j, "kind": kind, "gap_cm": gap,
                     "coupling_cm": 0.0, "decision": "not_acquired",
                 })
                 continue
             coupling = dd_coupling(i, j, kind)
             screening_coupling = abs(coupling) * (
-                sqrt(8) if kind == "2-2" and ((2 in a) != (2 in b)) else 1.0
+                sqrt(8) if resonance_policy == "gdv_legacy"
+                and kind == "2-2" and ((2 in a) != (2 in b)) else 1.0
             )
             mixing = abs(coupling) / max(
                 abs(diagonal[i] - diagonal[j]), denominator_tolerance_cm,
             )
             accepted = (
-                resonance_policy in {"auto", "all", "gdv"}
+                resonance_policy in {"auto", "all", "gdv", "gdv_legacy"}
                 and (
                     resonance_policy == "all"
-                    or resonance_policy == "gdv" and (
+                    or resonance_policy == "gdv_legacy" and (
                         screening_coupling >= 10.0
                         or kind == "1-1" and mixing >= 0.3
                     )
-                    or resonance_policy == "auto" and abs(coupling) >= dd_coupling_threshold_cm
+                    or resonance_policy in AUTOMATIC_GVPT2 and automatic_dd_selected(
+                        gap, coupling, window_cm=dd_window_cm,
+                        threshold_cm=dd_coupling_threshold_cm,
+                    )
                 )
                 and abs(coupling) >= numerical_zero_cm
             )
             screen = {}
-            if resonance_policy == "intensity":
-                forward, reverse = directed_second(i, j)
-                difference = (forward - np.conjugate(reverse)) / 2
-                numerators = (coupling + difference, coupling - np.conjugate(difference))
-                screen = pair_decision(
-                    kind=kind, gap_cm=gap, coupling_cm=coupling,
-                    numerators_cm=numerators, criteria=criteria,
-                    denominator_tolerance_cm=denominator_tolerance_cm,
-                    numerical_zero_cm=numerical_zero_cm,
-                )
-                screen["numerator_forward_cm"] = float(np.real_if_close(numerators[0]).real)
-                screen["numerator_reverse_cm"] = float(np.real_if_close(numerators[1]).real)
+            if resonance_policy in COEFFICIENT_POLICIES:
+                screen = effective_operator.dd_decision(a, b, kind, coupling)
                 accepted = screen["decision"] == "accepted"
             decision = "accepted" if accepted else (
                 "policy" if resonance_policy in {"none", "fermi"} else
-                "coupling test" if abs(coupling) < dd_coupling_threshold_cm
-                and resonance_policy == "auto" else "numerical zero"
+                "coupling test" if abs(coupling) <= dd_coupling_threshold_cm
+                and resonance_policy in AUTOMATIC_GVPT2 else "numerical zero"
             )
-            candidates.append({"i": i, "j": j, "kind": kind,
+            record_candidate({"i": i, "j": j, "kind": kind,
                                "gap_cm": gap, "coupling_cm": coupling,
                                "screening_coupling_cm": screening_coupling,
+                               "partial_quartic": partial_quartic,
                                "wavefunction_ratio": mixing,
                                "decision": decision, **screen})
             if accepted:
@@ -1310,13 +1339,11 @@ def solve_sonic_gvpt2(
                     coupling = edge_values[(i, j)]
                     local[positions[i], positions[j]] = coupling
                     local[positions[j], positions[i]] = coupling
-        # A weak 1:1 coupling between fundamentals already in the same
-        # polyad still belongs to its effective Hamiltonian.  Do not extend
-        # this closure to arbitrary two-quantum spectator-state pairs: those
-        # are not the selected 2:2 Darling–Dennison resonances.
+        # Retain the historical 1:1 closure for compatibility policies.
+        # Automatic Mendolicchio screening keeps only selected edges.
         for position, i in enumerate(members):
             for j in members[position + 1:]:
-                if (i, j) in edge_values:
+                if resonance_policy in AUTOMATIC_GVPT2 or (i, j) in edge_values or resonance_policy == "yang_bloino":
                     continue
                 if (sum(states[i]) != 1 or sum(states[j]) != 1
                         or abs(harmonic[i] - harmonic[j]) > dd_window_cm):
@@ -1333,7 +1360,7 @@ def solve_sonic_gvpt2(
         blocks.append({"indices": tuple(members), "hamiltonian_cm": local,
                        "eigenvalues_cm": eigenvalues, "eigenvectors": eigenvectors,
                        "basis_to_root": basis_to_root})
-        if resonance_policy == "intensity":
+        if resonance_policy in COEFFICIENT_POLICIES:
             blocks[-1]["direct_resonance_states"] = tuple(
                 (states[i], states[j]) for i, j, _coupling in edges if i in component and j in component
             )
@@ -1352,6 +1379,8 @@ def solve_sonic_gvpt2(
     diagnostics = {
         "effective_operator_profile":dict(resonance_policy=resonance_policy,
             fermi_window_cm=fermi_window_cm,dd_window_cm=dd_window_cm,
+            dd_coupling_threshold_cm=dd_coupling_threshold_cm,
+            allow_missing_quartic_dd=allow_missing_quartic_dd,
             martin_threshold_cm=martin_threshold_cm,numerical_zero_cm=numerical_zero_cm,
             denominator_tolerance_cm=denominator_tolerance_cm,
             polyad_excluded_modes=polyad_excluded_modes,resonance_criteria=resonance_criteria),
@@ -1370,12 +1399,17 @@ def solve_sonic_gvpt2(
             "polyad_diagonalization": diagonalization_time,
         },
     }
-    if resonance_policy == "intensity":
+    if not retain_rejected_resonances:
+        diagnostics['resonance_recording']=dict(retained='accepted_only',decision_counts=decision_counts,
+            omitted_rejected_count=sum(count for decision,count in decision_counts.items() if decision!='accepted'))
+    if resonance_policy in COEFFICIENT_POLICIES:
         diagnostics["resonance_screening"] = {
-            "profile": INTENSITY_RESONANCE_PROFILE,
-            "energy_tolerance_cm": criteria.energy_tolerance_cm,
+            "profile": YANG_BLOINO_PROFILE_ID if resonance_policy == "yang_bloino" else INTENSITY_RESONANCE_PROFILE,
+            "energy_tolerance_cm": martin_threshold_cm if resonance_policy == "yang_bloino" else criteria.energy_tolerance_cm,
             "first_order_limit": criteria.first_order_limit,
             "second_order_limit": criteria.second_order_limit,
+            **({"dd11_hamiltonian_threshold_cm": dd_coupling_threshold_cm,
+                "dd22_hamiltonian_threshold_cm": 20.0} if resonance_policy == "yang_bloino" else {}),
             "fermi_window_cm": fermi_window_cm, "dd_window_cm": dd_window_cm,
             "numerical_zero_cm": numerical_zero_cm,
             "denominator_tolerance_cm": denominator_tolerance_cm,
@@ -1429,7 +1463,7 @@ def _resonance_neighbors(
     n = len(state)
     criteria = IntensityResonanceCriteria.from_options(resonance_criteria)
     if numerical_zero_cm is None:
-        numerical_zero_cm = 1e-12 if resonance_policy == "intensity" else 0.01
+        numerical_zero_cm = 1e-12 if resonance_policy in COEFFICIENT_POLICIES else 0.01
     neighbors: set[tuple[int, ...]] = set()
     classes = ((1, 2, fermi_window_cm), (2, 1, fermi_window_cm))
     if include_dd:
@@ -1460,7 +1494,7 @@ def _resonance_neighbors(
                         raise ValueError("Fermi screening requires both F3 and G'")
                     gap = abs(float(np.dot(frequencies, np.subtract(state, candidate))))
                     reduced = abs(_fermi_reduced_coupling(state, candidate, f3, g1))
-                    if resonance_policy == "intensity":
+                    if resonance_policy in COEFFICIENT_POLICIES:
                         occupation_factor = sqrt(np.prod([
                             factorial(max(a, b)) / (factorial(min(a, b)) * factorial(abs(a - b)))
                             for a, b in zip(state, candidate, strict=True)
@@ -1469,18 +1503,22 @@ def _resonance_neighbors(
                             kind="1-2", gap_cm=gap, coupling_cm=reduced * occupation_factor,
                             numerators_cm=None, criteria=criteria,
                             denominator_tolerance_cm=denominator_tolerance_cm,
-                            numerical_zero_cm=numerical_zero_cm,
+                            numerical_zero_cm=numerical_zero_cm, policy=resonance_policy,
+                            martin_threshold_cm=martin_threshold_cm,
                         )
                         if decision["decision"] != "accepted":
                             continue
                     martin = reduced**4 / gap**3 if gap > 0 else (
                         np.inf if reduced else 0.0
                     )
-                    if (resonance_policy == "gdv" and martin < martin_threshold_cm
+                    if (resonance_policy == "gdv_legacy" and martin < martin_threshold_cm
                             and reduced / max(gap, 1e-6) < 0.1):
                         continue
-                    if (resonance_policy in {"auto", "fermi_auto"}
-                            and martin < martin_threshold_cm):
+                    if (resonance_policy in AUTOMATIC_GVPT2 | {"fermi_auto"}
+                            and not martin_selected(
+                                gap, reduced, window_cm=fermi_window_cm,
+                                threshold_cm=martin_threshold_cm,
+                            )):
                         continue
                 neighbors.add(candidate)
                 if len(neighbors) > max_candidates:
@@ -2209,6 +2247,7 @@ def acquire_sonic_gvpt2_from_hessians(**kwargs: object) -> SonicGVPT2Result:
         "max_quanta", "max_states", "resonance_policy", "fermi_window_cm",
         "dd_window_cm", "martin_threshold_cm", "dd_coupling_threshold_cm",
         "numerical_zero_cm", "resonance_criteria", "targeted_polyad_options",
+        "allow_missing_quartic_dd",
     ) if name in options}
     if "denominator_tolerance_cm" in options:
         solver_options["denominator_tolerance_cm"] = options["denominator_tolerance_cm"]
@@ -2399,7 +2438,7 @@ def acquire_sonic_vpt2_from_cartesian_evaluator(
     Each displaced Hessian is transformed with SMITH's full curvature term.
     """
     from matrix_chem import BOHR_TO_ANGSTROM
-    from matrix_smith import curvilinear_hessian
+    from matrix_smith.curvilinear_hessian import curvilinear_hessian
 
     n = int(coordinate_count)
     h = float(geometry_derivative_step_s)
@@ -2541,6 +2580,7 @@ def acquire_sonic_gvpt2_from_cartesian_evaluator(**kwargs: object) -> SonicGVPT2
         "max_quanta", "max_states", "resonance_policy", "fermi_window_cm",
         "dd_window_cm", "martin_threshold_cm", "dd_coupling_threshold_cm",
         "numerical_zero_cm", "resonance_criteria", "targeted_polyad_options",
+        "allow_missing_quartic_dd",
     ) if name in options}
     if "denominator_tolerance_cm" in options:
         solver_options["denominator_tolerance_cm"] = options["denominator_tolerance_cm"]

@@ -1,0 +1,57 @@
+{
+  "schema": "matrix.keymaker.protocol_manifest.v1",
+  "protocol_id": "sati-coupled-thermal-vibronic.v13",
+  "manifest_version": "13.0.0",
+  "status": "approved",
+  "owner_operation": "trinity",
+  "entrypoint": "KEYMAKER",
+  "title": "Planar adiabatic-shift and DVR thermal comparisons",
+  "summary": "AS uses the supplied planar minimum displacements and S0 curvatures; AS+DVR replaces the promoted potential once. Retain the full thermal trace, mixed fields, optical phases and MC vertical references, with unchanged numerical controls.",
+  "calculation_protocol": "spectroscopy.variational.v1",
+  "aliases": [],
+  "dependencies": [
+    "sati-coupled-thermal-vibronic.v6",
+    "sati-coupled-thermal-vibronic.v12"
+  ],
+  "routes": [],
+  "inputs": [
+    {
+      "name": "configuration",
+      "schema": "matrix.trinity.coupled_thermal_request.v13",
+      "required": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "result",
+      "schema": "matrix.trinity.coupled_thermal_result.v13",
+      "required": true
+    }
+  ],
+  "gates": [
+    "Qualified common ESALC-I reference, electronic phases and single-counted diabatic AH/VH FC/HT/DVR fields",
+    "Retain the complete initial mixed coordinate and momentum operators on both physical and auxiliary spaces",
+    "Prepare Gibbs purification with H0_phys-Href_aux, propagate with Hfinal_phys-H0_aux",
+    "Keep all auxiliary DVR sectors coherent; do not use a factorized initial-state trace",
+    "Converge imaginary-time action, spectral quadrature, full coefficient basis, Gibbs normalization and external DVR basis/domain separately",
+    "No new electronic acquisition, automatic resource increase or deletion of imaginary curvatures",
+    "Require explicit final_curvature_policy: require_positive or retain_in_local_response",
+    "Retaining signed final curvatures does not change frequencies, couplings, kinetic metrics, initial Gibbs preparation or numerical tolerances",
+    "Require positive initial SAM frequencies, positive final kinetic metric and Hermitian operators in both policies",
+    "Qualify the finite-basis local absorption response; do not infer a globally bound excited-state potential or an excited-state Gibbs distribution",
+    "VG requires S0 SAM curvature and metric before the retained-state response subtraction; its diagonal forces and optical fields are those at S0.",
+    "The standard vertical_gradient_dvr_partition producer retains the common gauge and complete mixed fields; the qualified DVR replaces its promoted potential once.",
+    "Keep the fully harmonic VG control distinct from the VG-plus-DVR control.",
+    "An all-harmonic VG request has no promoted coordinate; its 1x1 algebraic factor carries no hidden DVR levels or mixed interactions.",
+    "AS producer uses the existing constrained minimum positions with initial-state force constants and Wilson metric; auxiliary states retain their explicitly declared local reference",
+    "Before reusing S0 thermal data independently align all local potential, momentum, tuning and optical fields to the frozen initial reference; preserve the promoted coordinate and reject a changed initial Hamiltonian",
+    "Keep the entirely harmonic AS and AS+DVR controls distinct, with the same vertical origins in every coupled and uncoupled comparison"
+  ],
+  "implementation": {
+    "owner_api": "matrix_trinity.correlated_thermal_workflow",
+    "action": "run_correlated_thermal_workflow"
+  },
+  "coordinate_policy": "SMITH ESALC-I and LINK retain the approved finite DVR path. All AH/VH fields, signed couplings and optical operators must be transported to one identified nuclear/electronic reference before spectral assembly.",
+  "backend_policy": "SATI consumes completed qualified Gaussian fields and analytic DVR operators on the authorized compute host. New electronic data follow separate approved acquisition protocols.",
+  "change_policy": "new_version_and_explicit_approval"
+}

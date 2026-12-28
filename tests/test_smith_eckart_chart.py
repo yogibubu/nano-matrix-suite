@@ -16,6 +16,31 @@ from matrix_smith import (
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def test_analytic_coordinate_two_jet_off_origin_with_mixed_directions(tmp_path):
+    from matrix_dvr.eckart_jet import audit_coordinate_jet
+    source = ROOT / "data/lcb26/geometries/PCS2/acetic_acid.xyz"
+    definition = write_sonic_build_sections_from_cartesian(
+        source, tmp_path / "acetic_acid.xyzin", source_kind="xyz", symmetrize=True,
+    )
+    reference = np.asarray(definition.reference_coordinates_angstrom)
+    masses = np.array([12., 12., 1., 1., 1., 15.9949, 15.9949, 1.])
+    chart = build_eckart_constrained_gic_chart(
+        definition, reference, masses, tolerance=1e-12, max_iterations=80,
+    )
+    mapping = np.random.default_rng(81).normal(size=(definition.rank, 2)) * .08
+    q = np.array([.02, -.03])
+    position, first, second = chart.cartesian_jet(q, mapping)
+    check = audit_coordinate_jet(
+        lambda delta: chart.geometry_at_displacement_angstrom(mapping @ (q + delta)).ravel(),
+        first, second, step=3e-4,
+    )
+    assert check['passed'], check
+    b = np.asarray(build_gic_b_matrix(definition, coordinates_angstrom=position).rows)
+    np.testing.assert_allclose(b @ first, mapping, atol=1e-12)
+    np.testing.assert_allclose(chart.rigid_constraint_rows @ second.reshape(reference.size, -1),
+                               0., atol=1e-12)
+
+
 def test_soop_and_eckart_constraints_are_solved_together(tmp_path):
     source = ROOT / "data/lcb26/geometries/PCS2/acetic_acid.xyz"
     definition = write_sonic_build_sections_from_cartesian(

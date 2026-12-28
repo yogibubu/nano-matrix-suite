@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 
 
-def test_glob_library_contains_the_published_solvent_fits() -> None:
+def test_glob_library_retains_organic_solvents_and_explicit_spc_recipe() -> None:
     from matrix_zaff import available_glob_solvents, glob_solvent_model
 
     assert available_glob_solvents() == (
@@ -17,54 +17,8 @@ def test_glob_library_contains_the_published_solvent_fits() -> None:
     )
     assert glob_solvent_model("CHCl3").name == "chloroform"
     assert glob_solvent_model("CCl4").name == "carbon_tetrachloride"
-    assert glob_solvent_model("SPC").name == "spc_water"
-    dmso = glob_solvent_model("DMSO")
-    assert dmso.site_count == 4
-    assert not dmso.requires_adaptive_uvdw
-    assert dmso.record["force_field"]["name"] == "Bordat-2003-united-atom"
-    assert dmso.record["uvdw_policy"]["status"] == "frozen-resident"
-    assert len(dmso.record["uvdw"]["source_polynomial_coefficients_ascending"]) == 10
-
-
-def test_resident_dmso_polynomial_wall_is_available_for_production_use() -> None:
-    from matrix_zaff import glob_source_uvdw_kj_per_mol, glob_uvdw_confinement
-
-    assert np.isfinite(glob_source_uvdw_kj_per_mol("DMSO", 1.0))
-    wall = glob_uvdw_confinement(
-        "DMSO", np.zeros(3), np.full(3, 25.0 / 0.529177210903), np.eye(3)
-    )
-    assert wall.__class__.__name__ == "PolynomialMolecularUvdwConfinement"
-
-
-def test_resident_dmso_polynomial_wall_has_analytic_gradient() -> None:
-    from matrix_zaff import glob_uvdw_confinement
-    from matrix_zaff.tip3p_fb import ANGSTROM_TO_BOHR
-
-    radius = 25.0 * ANGSTROM_TO_BOHR
-    wall = glob_uvdw_confinement(
-        "DMSO", np.zeros(3), np.full(3, radius), np.eye(3)
-    )
-    xyz = np.zeros((1, 4, 3))
-    xyz[:, :, 0] = radius - 7.0 * ANGSTROM_TO_BOHR
-    analytic = wall.evaluate(xyz)
-    epsilon = 1.0e-5
-    plus, minus = xyz.copy(), xyz.copy()
-    plus[0, 0, 0] += epsilon
-    minus[0, 0, 0] -= epsilon
-    finite = (wall.energy(plus) - wall.energy(minus)) / (2.0 * epsilon)
-    assert analytic.gradient_hartree_per_bohr[0, 0] == pytest.approx(
-        finite, rel=2.0e-6, abs=2.0e-9
-    )
-    assert np.all(np.isfinite(analytic.gradient_hartree_per_bohr))
-
-
-def test_methanol_profile_can_seed_dmso_confinement() -> None:
-    from matrix_zaff import glob_uvdw_confinement_from_profile
-
-    field = glob_uvdw_confinement_from_profile(
-        "DMSO", "methanol", np.zeros(3), np.full(3, 100.0), np.eye(3)
-    )
-    assert field.solvent.name == "dimethyl_sulfoxide"
+    with pytest.raises(KeyError):
+        glob_solvent_model("water")
 
 
 @pytest.mark.parametrize(
@@ -74,7 +28,6 @@ def test_methanol_profile_can_seed_dmso_confinement() -> None:
         ("carbon_tetrachloride", 0.0008, 0.003),
         ("methanol", 0.0002, 0.0011),
         ("acetonitrile", 0.0080, 0.067),
-        ("spc_water", 0.0005, 0.006),
     ],
 )
 def test_morse_gaussian_fits_reproduce_compact_glob_polynomials(

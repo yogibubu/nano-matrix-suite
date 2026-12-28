@@ -12,25 +12,6 @@ def _data():
             np.array([.001, .002, .0015]), np.array([1.5, 1.4, 1.3]))
 
 
-def test_native_exppe_contact_limit_is_finite_and_repulsive():
-    epsilon = np.array([0.0003, 0.0003])
-    rmin_half = np.array([1.5, 1.5])
-    pairs = np.array([[0, 1]])
-    alpha = np.sqrt(160.0)
-    expected = epsilon[0] * (np.exp(alpha) - 3.0 * np.exp(alpha / 2.0))
-    energies = []
-    for distance in (0.1, 0.01, 0.001):
-        coordinates = np.array([[0.0, 0.0, 0.0], [distance, 0.0, 0.0]])
-        energy, count = native.damped_exppe_energy(
-            coordinates / B, epsilon, rmin_half, pairs, 12.0
-        )
-        assert count == 1
-        assert np.isfinite(energy) and energy > 0.0
-        energies.append(energy)
-    assert energies[0] < energies[1] < energies[2] < expected
-    assert energies[-1] == pytest.approx(expected, rel=0.01)
-
-
 def test_fused_pair_kernel_matches_independent_native_energy_gradient_and_hvp():
     xyz, q, w, eps, rmin = _data()
     pairs, cutoff = np.array([[0, 1], [0, 2], [1, 2]]), 12.

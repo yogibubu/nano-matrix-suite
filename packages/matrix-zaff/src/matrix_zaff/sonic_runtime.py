@@ -28,6 +28,7 @@ from .radial import (
     InversePowerStretchPotential,
     MorsePotential,
     SPFStretchPotential,
+    signed_radial_from_fit_record,
 )
 from .sonic_definition import build_zaff_runtime_sonic_definition
 from .sonic_model import ZaffRuntimeSonicModel
@@ -36,11 +37,11 @@ from .truncation import ZaffTruncationPolicy, zaff_truncation_contract
 
 @dataclass(frozen=True)
 class ZaffSonicPolynomialValue:
-    """Energy and gradient of the SONIC polynomial before Cartesian mapping."""
+    """Requested polynomial derivatives before Cartesian mapping; omitted arrays are None."""
 
     energy_hartree: float
-    gradient_internal: np.ndarray
-    hessian_internal: np.ndarray
+    gradient_internal: np.ndarray | None
+    hessian_internal: np.ndarray | None
 
 
 @dataclass(frozen=True)
@@ -70,13 +71,20 @@ class ZaffPhysicalDiagonalTerm:
     reference_energy: float
     reference_first: float
 
-    def correction(self, value: float) -> ScalarDerivatives:
-        """Return physical minus k2/k3/k4 Taylor derivatives at ``value``."""
+    def correction(self, value: float, *, derivative_order: int = 2) -> ScalarDerivatives:
+        """Return the requested physical-minus-Taylor jet; omitted scalar entries are zero."""
 
+        if derivative_order not in (0, 1, 2):
+            raise ValueError("derivative_order must be 0, 1 or 2")
         displacement = float(value) - self.reference_value
-        physical = _scalar_derivatives(
-            self.potential.derivatives(float(value) + self.argument_offset)
-        )
+        argument = float(value) + self.argument_offset
+        if callable(getattr(self.potential, "jet", None)):
+            jet = self.potential.jet(argument, derivative_order)
+            physical = ScalarDerivatives(*(tuple(jet) + (0.0,) * (3-len(jet))))
+        elif derivative_order == 0 and callable(getattr(self.potential, "energy", None)):
+            physical = ScalarDerivatives(self.potential.energy(argument), 0.0, 0.0)
+        else:
+            physical = _scalar_derivatives(self.potential.derivatives(argument))
         taylor_energy = (
             0.5 * self.quadratic * displacement**2
             + self.cubic * displacement**3 / 6.0
@@ -95,8 +103,8 @@ class ZaffPhysicalDiagonalTerm:
             - self.reference_energy
             - self.reference_first * displacement
             - taylor_energy,
-            physical.first - self.reference_first - taylor_first,
-            physical.second - taylor_second,
+            physical.first - self.reference_first - taylor_first if derivative_order >= 1 else 0.0,
+            physical.second - taylor_second if derivative_order >= 2 else 0.0,
         )
 
 
@@ -105,15 +113,20 @@ def evaluate_zaff_sonic_polynomial(
     quadratic: np.ndarray,
     semidiagonal_cubic_i_j_j: np.ndarray,
     diagonal_quartic: np.ndarray,
+    *,
+    derivative_order: int = 2,
 ) -> ZaffSonicPolynomialValue:
     r"""Evaluate harmonic, two-index cubic and diagonal-quartic SONIC terms.
 
     ``semidiagonal_cubic_i_j_j[i, j]`` is the symmetric Taylor derivative
     :math:`\Phi_{i j j}`.  For ``i != j`` its energy contribution is
     :math:`\Phi_{i j j} q_i q_j^2/2`; a diagonal element contributes
-    :math:`\Phi_{i i i} q_i^3/6`.
+    :math:`\Phi_{i i i} q_i^3/6`.  The default returns all derivatives;
+    lower orders omit the unrequested arrays rather than constructing them.
     """
 
+    if derivative_order not in (0, 1, 2):
+        raise ValueError("derivative_order must be 0, 1 or 2")
     q = np.asarray(displacement, dtype=float).reshape(-1)
     force = np.asarray(quadratic, dtype=float)
     cubic = np.asarray(semidiagonal_cubic_i_j_j, dtype=float)
@@ -127,26 +140,26 @@ def evaluate_zaff_sonic_polynomial(
         raise ValueError("ZAFF SONIC polynomial contains non-finite values")
 
     symmetric_force = 0.5 * (force + force.T)
-    gradient = symmetric_force @ q
-    hessian = symmetric_force.copy()
-    energy = 0.5 * float(q @ symmetric_force @ q)
+    force_q = symmetric_force @ q
     diagonal_cubic = np.diag(cubic)
-    energy += float(np.dot(diagonal_cubic, q**3)) / 6.0
-    gradient += diagonal_cubic * q**2 / 2.0
-    hessian[np.diag_indices(count)] += diagonal_cubic * q
-
     off_diagonal_cubic = cubic.copy()
     off_diagonal_cubic[np.diag_indices(count)] = 0.0
     squared = q**2
-    energy += 0.5 * float(q @ (off_diagonal_cubic @ squared))
-    gradient += 0.5 * (off_diagonal_cubic @ squared)
-    gradient += q * (off_diagonal_cubic.T @ q)
-    mixed = off_diagonal_cubic * q[None, :]
-    hessian += mixed + mixed.T
-    hessian[np.diag_indices(count)] += off_diagonal_cubic.T @ q
-    energy += float(np.dot(quartic, q**4)) / 24.0
-    gradient += quartic * q**3 / 6.0
-    hessian[np.diag_indices(count)] += quartic * q**2 / 2.0
+    cubic_squared = off_diagonal_cubic @ squared
+    energy = (0.5 * float(q @ force_q)
+              + float(np.dot(diagonal_cubic, q**3)) / 6.0
+              + 0.5 * float(q @ cubic_squared)
+              + float(np.dot(quartic, q**4)) / 24.0)
+    gradient = hessian = None
+    if derivative_order >= 1:
+        transpose_q = off_diagonal_cubic.T @ q
+        gradient = (force_q + diagonal_cubic * squared / 2.0
+                    + 0.5 * cubic_squared + q * transpose_q + quartic * q**3 / 6.0)
+    if derivative_order >= 2:
+        mixed = off_diagonal_cubic * q[None, :]
+        hessian = symmetric_force + mixed + mixed.T
+        hessian[np.diag_indices(count)] += (
+            diagonal_cubic * q + transpose_q + quartic * squared / 2.0)
     return ZaffSonicPolynomialValue(float(energy), gradient, hessian)
 
 
@@ -330,6 +343,8 @@ class ZaffSonicTaylorRuntime:
     def _evaluate_internal(
         self,
         coordinates_angstrom: np.ndarray,
+        *,
+        derivative_order: int = 2,
     ) -> tuple[np.ndarray, ZaffSonicPolynomialValue]:
         coordinates = np.asarray(coordinates_angstrom, dtype=float)
         if coordinates.shape != self.force_field.reference_coordinates_angstrom.shape:
@@ -344,30 +359,37 @@ class ZaffSonicTaylorRuntime:
             self.quadratic,
             self.cubic,
             self.diagonal_quartic,
+            derivative_order=derivative_order,
         )
         internal_energy = internal.energy_hartree + float(np.dot(self.linear, displacement))
-        internal_gradient = internal.gradient_internal.copy() + self.linear
-        internal_hessian = internal.hessian_internal.copy()
+        internal_gradient = (internal.gradient_internal + self.linear
+                             if derivative_order >= 1 else None)
+        internal_hessian = internal.hessian_internal
         for physical in self.physical_diagonal_terms:
-            correction = physical.correction(float(values[physical.coordinate_index]))
+            correction = physical.correction(float(values[physical.coordinate_index]),
+                                             derivative_order=derivative_order)
             internal_energy += correction.value
-            internal_gradient[physical.coordinate_index] += correction.first
-            internal_hessian[physical.coordinate_index, physical.coordinate_index] += (
-                correction.second
-            )
+            if derivative_order >= 1:
+                internal_gradient[physical.coordinate_index] += correction.first
+            if derivative_order >= 2:
+                internal_hessian[physical.coordinate_index, physical.coordinate_index] += correction.second
         for indices, potential in self.coupled_terms:
             contribution = potential.anharmonic_correction_derivatives(
                 *(float(values[index]) for index in indices)
             )
             internal_energy += contribution.energy
-            internal_gradient[np.asarray(indices)] += contribution.gradient
-            internal_hessian[np.ix_(indices, indices)] += contribution.hessian
+            if derivative_order >= 1:
+                internal_gradient[np.asarray(indices)] += contribution.gradient
+            if derivative_order >= 2:
+                internal_hessian[np.ix_(indices, indices)] += contribution.hessian
         for surface in self.ring_puckering_surfaces:
             indices = np.asarray(surface.chart.source_coordinate_indices, dtype=int)
             contribution = surface.correction(values[indices])
             internal_energy += contribution.energy_hartree
-            internal_gradient[indices] += contribution.gradient_native
-            internal_hessian[np.ix_(indices, indices)] += contribution.hessian_native
+            if derivative_order >= 1:
+                internal_gradient[indices] += contribution.gradient_native
+            if derivative_order >= 2:
+                internal_hessian[np.ix_(indices, indices)] += contribution.hessian_native
         internal = ZaffSonicPolynomialValue(
             float(internal_energy), internal_gradient, internal_hessian
         )
@@ -376,7 +398,7 @@ class ZaffSonicTaylorRuntime:
     def energy(self, coordinates_angstrom: np.ndarray) -> float:
         """Evaluate SONIC energy without building B or B-prime."""
 
-        _coordinates, internal = self._evaluate_internal(coordinates_angstrom)
+        _coordinates, internal = self._evaluate_internal(coordinates_angstrom, derivative_order=0)
         return float(
             self.force_field.energy_reference_hartree + internal.energy_hartree
         )
@@ -388,7 +410,8 @@ class ZaffSonicTaylorRuntime:
         include_hessian: bool = False,
         b_derivative_workers: int = 0,
     ) -> ZaffSonicEvaluation:
-        coordinates, internal = self._evaluate_internal(coordinates_angstrom)
+        coordinates, internal = self._evaluate_internal(
+            coordinates_angstrom, derivative_order=2 if include_hessian else 1)
         b_matrix = np.asarray(
             build_gic_b_matrix(self.definition, coordinates_angstrom=coordinates).rows,
             dtype=float,
@@ -462,6 +485,18 @@ def _build_physical_diagonal_term(
             float(parameters["r0"]),
             float(parameters["beta_dimensionless"]),
         )
+    elif form == "SIGNED_INVERSE_POWER_STRETCH":
+        fit = parameters["radial_fit"]
+        units = fit.get("units", {})
+        if str(units.get("energy", "")).lower() not in {"hartree", "eh"} or str(
+            units.get("distance", "")).lower() != "angstrom":
+            raise ValueError("molecular radial terms require Hartree and Angstrom units")
+        potential = signed_radial_from_fit_record(fit)
+        for order, target in ((3, float(term.cubic)), (4, float(term.quartic))):
+            if len(fit["reference_derivatives"]) > order and abs(
+                potential.derivative(reference_value, order)-target
+            ) > max(2e-7, 2e-6*abs(target)):
+                raise ValueError("physical signed radial term does not preserve its declared local derivatives")
     elif form == "INVERSE_POWER_STRETCH":
         potential = InversePowerStretchPotential(
             float(parameters["depth"]),

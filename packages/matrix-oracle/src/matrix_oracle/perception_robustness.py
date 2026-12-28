@@ -68,8 +68,11 @@ class PerceptionAuditPolicy:
     atom_class_thresholds: SynthonAtomClassThresholds = SynthonAtomClassThresholds()
     local_perception_settings: LocalPerceptionSettings = LocalPerceptionSettings()
     contact_settings: AuxiliaryContactProviderSettings = AuxiliaryContactProviderSettings()
+    transitional_contact_policy: str = "compact-protected"
 
     def __post_init__(self) -> None:
+        from matrix_chem.topology.discrete_graph import validate_transitional_contact_policy
+        validate_transitional_contact_policy(self.transitional_contact_policy)
         if not 0.0 < self.minimum_stability_fraction <= 1.0:
             raise ValueError("minimum stability fraction must lie in (0, 1]")
         if (
@@ -319,7 +322,8 @@ def perceive_oracle_state(
     numbers, xyz = _validated_geometry(atomic_numbers, coordinates_angstrom)
     options = policy or PerceptionAuditPolicy()
     continuous, discrete, ringset, synthons, aromaticity = build_topology_objects(
-        xyz, numbers, candidate_pairs=candidate_pairs
+        xyz, numbers, candidate_pairs=candidate_pairs,
+        transitional_contact_policy=options.transitional_contact_policy
     )
     bonds = tuple(sorted(tuple(sorted(map(int, pair))) for pair in discrete.bonds))
     rings = tuple(
@@ -558,6 +562,8 @@ def _finalize_perception_state(
         "primitive_candidates": signatures["primitives"],
         "cycle_ranks": (cycle_rank, auxiliary_cycle_rank),
     }
+    if options.transitional_contact_policy != "compact-protected":
+        identity["transitional_contact_policy"] = options.transitional_contact_policy
     state_hash = _stable_sha256(identity)
     return OraclePerceptionState(
         topology_hash=topology_hash,

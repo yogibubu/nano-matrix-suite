@@ -14,6 +14,7 @@ from scipy.sparse.csgraph import connected_components
 
 from .curvilinear_vpt2 import SonicGVPT2Result, _modalize_sonic_field, _maximum_overlap_assignment, _candidate_state_pairs
 from .gvpt2_operator import GVPT2EffectiveOperator
+from .resonance_screening import AUTOMATIC_GVPT2
 from .mode_blocks import VibrationalModePartition, _column, _integer
 
 
@@ -123,7 +124,7 @@ def solve_vacuum_dressed_mode_blocks(field, partition, *, coordinate_id,
         actions=tuple(np.linalg.solve(displacement,a@displacement) for a in field.symmetry_actions)
         partition.validate_symmetry(actions,tolerance=field.symmetry_tolerance)
     op=GVPT2EffectiveOperator(field,workspace=workspace,**dict(solver_options or {}))
-    if op.policy not in {'gdv','none','fermi','fermi_auto'}:
+    if op.policy not in AUTOMATIC_GVPT2 | {'gdv_legacy','none','fermi','fermi_auto'}:
         raise ValueError('effective blocks currently require GDV or Fermi/none screening')
     vacuum=(0,)*partition.mode_count
     origin=op.diagonal(vacuum)
@@ -159,7 +160,7 @@ def solve_vacuum_dressed_mode_blocks(field, partition, *, coordinate_id,
                 i,j=high,low
                 candidate_pair_count+=1
                 h[i,j]=op.coupling(embedded[i],embedded[j])
-                if h[i,j] and kind in {'1-1','2-2','1-3'}:
+                if op.policy == 'gdv_legacy' and h[i,j] and kind in {'1-1','2-2','1-3'}:
                     screening=abs(h[i,j])*(np.sqrt(8) if kind=='2-2' and ((2 in embedded[i])!=(2 in embedded[j])) else 1.)
                     mixing=abs(h[i,j])/max(abs(diagonal[i]-diagonal[j]),op.denominator_tolerance)
                     if not (screening>=10. or kind=='1-1' and mixing>=.3):
@@ -170,9 +171,10 @@ def solve_vacuum_dressed_mode_blocks(field, partition, *, coordinate_id,
         for label in range(count):
             indices=np.flatnonzero(labels==label)
             if len(indices)==1:continue
-            # The complete solver closes weak 1:1 contacts between fundamental
-            # roots already joined by accepted resonances. Keep the same rule.
-            for offset,i in enumerate(indices):
+            # The historical selection can add weak fundamental contacts
+            # after assembling a component. Automatic GVPT2 uses its edges.
+            closure = () if op.policy in AUTOMATIC_GVPT2 else enumerate(indices)
+            for offset,i in closure:
                 for j in indices[offset+1:]:
                     a,b=embedded[i],embedded[j]
                     if (h[i,j] or sum(a)!=1 or sum(b)!=1

@@ -94,6 +94,8 @@ def perceive_capture_electronic_sites(topology, xyz, *, spin=None, orders=None, 
         normal = axes[-1]
         group = groups[atom]
         bond_order = sum(max(1., order(atom, n)) if orders is not None else 1. for n in adjacent)
+        if group == 14 and len(adjacent) == 3 and planar:
+            add(atom, 'pi-site', (normal, -normal), 'three frozen bond directions and local planarity')
         if group in (15, 16, 17) and len(adjacent) <= valence[group] and bond_order < valence[group]+.5:
             if group == 16 and len(adjacent) == 2 and planar and np.linalg.norm(outward) > 1.e-7:
                 bisector = outward/np.linalg.norm(outward)

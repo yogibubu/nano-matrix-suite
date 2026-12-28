@@ -37,6 +37,10 @@ if MATRIX_CORE_SRC.exists() and str(MATRIX_CORE_SRC) not in sys.path:
 if MATRIX_CHEM_SRC.exists() and str(MATRIX_CHEM_SRC) not in sys.path:
     sys.path.insert(0, str(MATRIX_CHEM_SRC))
 
+MATRIX_GF_SRC = MATRIX_ROOT / "packages" / "matrix-gf" / "src"
+if MATRIX_GF_SRC.exists() and str(MATRIX_GF_SRC) not in sys.path:
+    sys.path.insert(0, str(MATRIX_GF_SRC))
+
 from matrix_numerics import diagonalize_hermitian
 from matrix_chem.isotopologues import parse_substitutions
 from matrix_chem.isotopes_table import get_default_isotope, get_isotope
@@ -2040,6 +2044,7 @@ def interpolate_on_dvr_grid(
     n_grid: int,
     repeat: int,
     endpoint_mode: str,
+    analytic_potential: bool = False,
 ) -> tuple[np.ndarray, np.ndarray]:
     x = s_au - s_au[0]
     if np.any(np.diff(x) <= 0.0):
@@ -2052,10 +2057,16 @@ def interpolate_on_dvr_grid(
         length = period * repeat
         grid = np.linspace(0.0, length, n_grid, endpoint=False)
         phase = np.mod(grid, period)
+        if analytic_potential:
+            from matrix_dvr.analytic_surface import generate_analytic_values
+            return grid, generate_analytic_values(x, y, phase, periodic=True)
         interpolator = PchipInterpolator(x, y)
         return grid, interpolator(phase)
 
     grid = np.linspace(float(x[0]), float(x[-1]), n_grid, endpoint=True)
+    if analytic_potential:
+        from matrix_dvr.analytic_surface import generate_analytic_values
+        return grid, generate_analytic_values(x, y, grid)
     interpolator = PchipInterpolator(x, y)
     return grid, interpolator(grid)
 
@@ -3303,6 +3314,7 @@ def build_1d_grid_model(
             n_grid=n_grid,
             repeat=repeat,
             endpoint_mode=args.periodic_endpoints,
+            analytic_potential=True,
         )
         potential_grid_cm = potential_grid_cm - float(np.min(potential_grid_cm))
         model_values[:, 0] = model_values[:, 0] - float(np.min(model_values[:, 0]))
@@ -3550,28 +3562,9 @@ def handy_morse_derivative_potential(
     f3: float,
     f4: float,
 ) -> tuple[np.ndarray, dict[str, float | int | str]]:
-    if f2 <= 0.0:
-        raise ValueError("Handy Morse-like coordinate requires positive second derivative")
-    if abs(f3) < 1.0e-14:
-        raise ValueError("Handy Morse-like coordinate requires non-zero third derivative")
-    alpha = -f3 / (3.0 * f2)
-    y = 1.0 - np.exp(np.clip(-alpha * q, -100.0, 100.0))
-    c2 = 0.5 * f2 / (alpha * alpha)
-    c3 = 0.5 * f2 / (alpha * alpha) + f3 / (6.0 * alpha**3)
-    c4 = (
-        11.0 * f2 / (24.0 * alpha * alpha)
-        + f3 / (4.0 * alpha**3)
-        + f4 / (24.0 * alpha**4)
-    )
-    potential = c2 * y * y + c3 * y**3 + c4 * y**4
-    info = {
-        "handy_morse_alpha": float(alpha),
-        "handy_morse_y2_coeff_cm-1": float(c2),
-        "handy_morse_y3_coeff_cm-1": float(c3),
-        "handy_morse_y4_coeff_cm-1": float(c4),
-        "handy_morse_reference": "Burcl-Carter-Handy CPL 373, Eqs. 6 and 10-13",
-    }
-    return potential, info
+    """Shared regularizer; keep the historical DVR entry point."""
+    from matrix_gf.regularization import handy_morse_derivative_potential as shared
+    return shared(q, f2, f3, f4)
 
 
 def handy_gaussian_derivative_potential(
@@ -3580,21 +3573,9 @@ def handy_gaussian_derivative_potential(
     f4: float,
     beta: float,
 ) -> tuple[np.ndarray, dict[str, float | int | str]]:
-    if f2 <= 0.0:
-        raise ValueError("Handy Gauss-like coordinate requires positive second derivative")
-    if beta <= 0.0:
-        raise ValueError("Handy Gauss-like coordinate requires positive beta")
-    z2 = 1.0 - np.exp(np.clip(-beta * q * q, -100.0, 100.0))
-    c2 = 0.5 * f2 / beta
-    c4 = 0.25 * f2 / beta + f4 / (24.0 * beta * beta)
-    potential = c2 * z2 + c4 * z2 * z2
-    info = {
-        "handy_gaussian_beta": float(beta),
-        "handy_gaussian_z2_coeff_cm-1": float(c2),
-        "handy_gaussian_z4_coeff_cm-1": float(c4),
-        "handy_gaussian_reference": "Burcl-Carter-Handy CPL 373, Eqs. 19-22",
-    }
-    return potential, info
+    """Shared regularizer; keep the historical DVR entry point."""
+    from matrix_gf.regularization import handy_gaussian_derivative_potential as shared
+    return shared(q, f2, f4, beta)
 
 
 def inverse_power_coefficients(
@@ -5001,10 +4982,12 @@ def read_2d_csv(args: argparse.Namespace) -> Grid2DData:
         }
         metric_note = "ESALC Wilson G(q) with rigorous Laplace-Beltrami volume element"
     interpolation_factor = max(1, int(getattr(args, "interpolation_factor", 1)))
+    if interpolation_factor == 1:
+        potential = interpolate_rectangular_surface(q1, q2, potential, q1, q2, analytic_potential=True)
     if interpolation_factor > 1:
         q1_dense = np.linspace(q1[0], q1[-1], (len(q1) - 1) * interpolation_factor + 1)
         q2_dense = np.linspace(q2[0], q2[-1], (len(q2) - 1) * interpolation_factor + 1)
-        potential = interpolate_rectangular_surface(q1, q2, potential, q1_dense, q2_dense)
+        potential = interpolate_rectangular_surface(q1, q2, potential, q1_dense, q2_dense, analytic_potential=True)
         properties = {
             key: interpolate_rectangular_surface(q1, q2, values, q1_dense, q2_dense)
             for key, values in properties.items()
@@ -5037,10 +5020,16 @@ def interpolate_rectangular_surface(
     values: np.ndarray,
     q1_target: np.ndarray,
     q2_target: np.ndarray,
+    *, analytic_potential: bool = False,
 ) -> np.ndarray:
-    """Interpolate a complete PES/property/metric surface on a denser grid."""
+    """Fit PES analytically; retain interpolation for properties/metrics."""
     if values.shape != (len(q1), len(q2)):
         raise ValueError("rectangular interpolation requires a complete 2D surface")
+    if analytic_potential:
+        from matrix_dvr.analytic_surface import generate_analytic_values
+        nodes = np.stack(np.meshgrid(q1, q2, indexing="ij"), axis=-1).reshape(-1, 2)
+        target = np.stack(np.meshgrid(q1_target, q2_target, indexing="ij"), axis=-1).reshape(-1, 2)
+        return generate_analytic_values(nodes, np.asarray(values).ravel(), target).reshape(len(q1_target), len(q2_target))
     spline = RectBivariateSpline(
         q1,
         q2,

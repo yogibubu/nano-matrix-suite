@@ -79,6 +79,7 @@ def compressed_product_sum_mpo(
     maximum_workspace_bytes=4 * 1024**3,
     checkpoint=None,
     callback=None,
+    suffix_norm="frobenius",
 ):
     """Stream shared operator suffixes into a compressed tensor train.
 
@@ -90,6 +91,8 @@ def compressed_product_sum_mpo(
     from scipy.linalg.blas import get_blas_funcs
 
     qtn = _backend()
+    if suffix_norm not in {"frobenius", "spectral"}:
+        raise ValueError("Explicit Frobenius or spectral suffix norm required")
     terms = tuple(terms)
     if not terms or operator_error_tolerance <= 0 or maximum_bond is not None and maximum_bond < 1:
         raise ValueError("Invalid compressed operator request")
@@ -99,6 +102,8 @@ def compressed_product_sum_mpo(
     factors = [[] for _ in dims]
     paths = []
     digest = hashlib.sha256(repr((operator_error_tolerance, maximum_bond)).encode())
+    if suffix_norm != "frobenius":
+        digest.update(suffix_norm.encode())
     dtype = np.result_type(
         *[a.dtype for t in terms for a in t.factors],
         *[np.asarray(t.coefficient).dtype for t in terms],
@@ -118,6 +123,10 @@ def compressed_product_sum_mpo(
             ids.append(banks[i][key])
         paths.append(tuple(ids))
     signature = digest.hexdigest()
+    spectral_norms = (
+        [[np.linalg.norm(a, ord=2) for a in bank] for bank in factors]
+        if suffix_norm == "spectral" else None
+    )
     arrays = []
     records = []
     start = 0
@@ -157,7 +166,13 @@ def compressed_product_sum_mpo(
             weights = np.ones(cols)
             for j, p in enumerate(next_paths):
                 for k, index in enumerate(p, i + 1):
-                    weights[j] *= np.linalg.norm(factors[k][index])
+                    # The residual prefix has a Frobenius bound. For each
+                    # product suffix its spectral norm gives the tighter
+                    # valid operator-norm bound, without a sqrt(d) penalty
+                    # for every identity site. The default retains the
+                    # historical Frobenius certificate and checkpoints.
+                    weights[j] *= (spectral_norms[k][index] if spectral_norms is not None
+                                   else np.linalg.norm(factors[k][index]))
             residual = matrix.copy(order="F")
             vectors = []
             projections = []
@@ -234,11 +249,111 @@ def compressed_product_sum_mpo(
         operator_error_bound=error,
         qualified=error <= operator_error_tolerance,
         requested_operator_error=operator_error_tolerance,
+        suffix_norm=suffix_norm,
         maximum_bond=operator.max_bond(),
         records=records,
         operator_parameters=sum(a.size for a in arrays),
         uses_full_product_allocation=False,
     )
+
+def exact_product_sum_mpo(terms, *, maximum_workspace_bytes=4*1024**3,
+        checkpoint=None, callback=None):
+    """Factor a product sum algebraically, with no numerical rank truncation.
+
+    At each cut, a bipartite vertex cover factors the sparse coefficient
+    matrix by selected rows and columns. Each original entry belongs to
+    exactly one selected row or column, so no small coefficient is dropped.
+    Unlike Frobenius-canonical compression, identity strings do not generate
+    exponentially large prefix norms. Floating-point addition remains
+    explicit; zero truncation error is not a claim of exact arithmetic.
+    """
+    import networkx as nx
+    qtn=_backend();terms=tuple(terms)
+    if not terms:raise ValueError('nonempty product sum required')
+    dims=tuple(a.shape[0] for a in terms[0].factors);length=len(dims)
+    dtype=np.result_type(*[a.dtype for t in terms for a in t.factors],
+        *[np.asarray(t.coefficient).dtype for t in terms])
+    banks=[{} for _ in dims];factors=[[] for _ in dims];words={}
+    digest=hashlib.sha256(b'exact_product_sum_mpo.vertex_cover.v1')
+    for t in terms:
+        if tuple(a.shape[0] for a in t.factors)!=dims:raise ValueError('inconsistent modal dimensions')
+        ids=[];digest.update(np.asarray(t.coefficient,dtype=complex).tobytes())
+        for k,a in enumerate(t.factors):
+            a=np.ascontiguousarray(a,dtype=dtype);key=a.tobytes();digest.update(key)
+            if key not in banks[k]:banks[k][key]=len(factors[k]);factors[k].append(a)
+            ids.append(banks[k][key])
+        key=(0,tuple(ids));words[key]=words.get(key,0)+t.coefficient
+    signature=digest.hexdigest();arrays=[];records=[];start=0;left=1
+    path=None if checkpoint is None else Path(checkpoint)
+    if path is not None and path.exists():
+        with path.open('rb') as f:saved=pickle.load(f)
+        if saved['signature']!=signature:raise ValueError('exact MPO checkpoint mismatch')
+        arrays=saved['arrays'];records=saved['records'];words=saved['words'];start=saved['next_site'];left=saved['left']
+    for k in range(start,length):
+        edges={}
+        for (bond,word),coefficient in words.items():
+            if coefficient==0:continue
+            row=(bond,word[0]);suffix=word[1:];key=(row,suffix)
+            edges[key]=edges.get(key,0)+coefficient
+        edges={key:c for key,c in edges.items() if c!=0}
+        if k==length-1:
+            core=np.zeros((left,1,dims[k],dims[k]),dtype=dtype)
+            for ((bond,op),suffix),coefficient in edges.items():core[bond,0]+=coefficient*factors[k][op]
+            right=1;words={}
+        else:
+            rows=sorted({row for row,suffix in edges});suffixes=sorted({suffix for row,suffix in edges})
+            graph=nx.Graph();row_nodes={row:('r',j) for j,row in enumerate(rows)}
+            col_nodes={word:('c',j) for j,word in enumerate(suffixes)}
+            graph.add_nodes_from(row_nodes.values(),bipartite=0);graph.add_nodes_from(col_nodes.values(),bipartite=1)
+            graph.add_edges_from((row_nodes[row],col_nodes[word]) for row,word in edges)
+            matching=nx.algorithms.bipartite.maximum_matching(graph,top_nodes=set(row_nodes.values()))
+            # One alternating-path search constructs Konig's cover. The
+            # generic per-vertex connectivity routine repeats this search
+            # for every suffix and dominates long molecular strings.
+            from collections import deque
+            upper=set(row_nodes.values());reached=upper-set(matching);queue=deque(reached)
+            while queue:
+                node=queue.popleft()
+                if node in upper:
+                    neighbours=(other for other in graph[node] if matching.get(node)!=other)
+                else:
+                    neighbours=() if node not in matching else (matching[node],)
+                for other in neighbours:
+                    if other not in reached:reached.add(other);queue.append(other)
+            cover=(upper-reached)|(reached-upper)
+            if len(cover)!=len(matching)//2 or any(a not in cover and b not in cover for a,b in graph.edges):
+                raise ArithmeticError('invalid exact operator vertex cover')
+            picked_rows=[row for row in rows if row_nodes[row] in cover]
+            picked_cols=[word for word in suffixes if col_nodes[word] in cover]
+            right=len(picked_rows)+len(picked_cols)
+            required=(sum(a.nbytes for a in arrays)+left*right*dims[k]**2*np.dtype(dtype).itemsize)*4
+            if required>maximum_workspace_bytes:raise MemoryError('exact operator tensor exceeds workspace budget')
+            core=np.zeros((left,right,dims[k],dims[k]),dtype=dtype);words={}
+            row_index={row:j for j,row in enumerate(picked_rows)}
+            col_index={word:len(picked_rows)+j for j,word in enumerate(picked_cols)}
+            for (bond,op),j in row_index.items():core[bond,j]+=factors[k][op]
+            for (row,word),coefficient in edges.items():
+                if row in row_index:
+                    key=(row_index[row],word);words[key]=words.get(key,0)+coefficient
+                else:
+                    j=col_index[word];bond,op=row;core[bond,j]+=coefficient*factors[k][op]
+            for word,j in col_index.items():words[j,word]=1.
+        arrays.append(core[0,0] if length==1 else core[0] if k==0 else core[:,0] if k==length-1 else core)
+        record=dict(site=k,bond=right,symbolic_entries=len(edges),operator_truncation_error_bound=0.,
+            stored_bytes=sum(a.nbytes for a in arrays));records.append(record)
+        left=right
+        if callback:callback(record)
+        if path is not None:
+            path.parent.mkdir(parents=True,exist_ok=True);temporary=path.with_suffix('.tmp')
+            with temporary.open('wb') as f:pickle.dump(dict(signature=signature,arrays=arrays,records=records,
+                words=words,next_site=k+1,left=left),f,pickle.HIGHEST_PROTOCOL)
+            temporary.replace(path)
+    operator=qtn.MatrixProductOperator(arrays,shape='lrud')
+    return operator,dict(qualified=True,operator_error_bound=0.,operator_truncation_error_bound=0.,
+        construction='exact bipartite vertex-cover factorization',coefficient_pruning_used=False,
+        floating_point_arithmetic=True,maximum_bond=operator.max_bond(),records=records,
+        operator_parameters=sum(a.size for a in arrays),uses_full_product_allocation=False)
+
 
 
 @dataclass(frozen=True)

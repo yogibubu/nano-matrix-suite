@@ -1,0 +1,48 @@
+{
+  "schema": "matrix.keymaker.protocol_manifest.v1",
+  "protocol_id": "sati-coupled-thermal-vibronic.v9",
+  "manifest_version": "9.0.0",
+  "status": "approved",
+  "owner_operation": "trinity",
+  "entrypoint": "KEYMAKER",
+  "title": "Qualified tensor-product thermal optical response pilot",
+  "summary": "Represent the unchanged SATI thermal fields as a matrix-product operator and propagate the complete FC/HT source by short-iterative Lanczos with independent vector, operator, time and modal-space checks.",
+  "calculation_protocol": "spectroscopy.variational.v1",
+  "aliases": [],
+  "dependencies": [
+    "sati-coupled-thermal-vibronic.v6"
+  ],
+  "routes": [],
+  "inputs": [
+    {
+      "name": "configuration",
+      "schema": "matrix.trinity.coupled_thermal_request.v9",
+      "required": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "result",
+      "schema": "matrix.trinity.coupled_thermal_result.v9",
+      "required": true
+    }
+  ],
+  "gates": [
+    "Retain the complete common electronic and nuclear gauge, signed potential and kinetic matrices, MC vertical references, FC/HT fields and both DVR sectors",
+    "Project local q2 and p2 operator products before truncating their exterior ladder state",
+    "Qualify the sum-of-products MPO in operator norm; retain its error certificate and all source strengths without renormalization",
+    "Use the same Gaussian linewidth, temperature and declared spectral, initial-state and basis tolerances",
+    "Compare with exact physical Boltzmann spectra, the previous finite operators and the analytic VG TD reference",
+    "Prepare only separable initial harmonic/DVR states at this qualification stage; reject nonzero initial cross operators rather than factorizing them",
+    "Converge local modal spaces and tensor approximation independently; numerical response convergence alone never qualifies a molecular spectrum",
+    "Preserve time-packet checkpoints with identified input and operator hashes; no completed propagation is restarted",
+    "No new electronic points, fit changes or deletion of negative final curvatures; obey the existing workspace and Krylov action limits"
+  ],
+  "implementation": {
+    "owner_api": "matrix_trinity.thermal_tensor_response",
+    "action": "run_tensor_thermal_workflow"
+  },
+  "coordinate_policy": "SMITH ESALC-I and LINK retain the approved finite DVR path. All AH/VH fields, signed couplings and optical operators must be transported to one identified nuclear/electronic reference before spectral assembly.",
+  "backend_policy": "SATI consumes completed qualified Gaussian fields and analytic DVR operators on the authorized compute host. New electronic data follow separate approved acquisition protocols.",
+  "change_policy": "new_version_and_explicit_approval"
+}

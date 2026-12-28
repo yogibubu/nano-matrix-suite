@@ -4,7 +4,7 @@ import json, re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-SI = Path('/example/local-workspace/Documents/git/manuscripts/NewVenusSpecies/SI_optimized_structures.tex')
+SI = Path('/Users/vincenzobarone/Documents/git/manuscripts/NewVenusSpecies/SI_optimized_structures.tex')
 OUT = ROOT / 'data' / 'lcb26' / 'venus_clso'
 
 def main() -> None:

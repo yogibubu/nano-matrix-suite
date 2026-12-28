@@ -402,7 +402,7 @@ protocollo rimangono quelle dei rispettivi file sorgente.
 
   ```text
   OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python benchmarks/matrix_gfn2_tblite_scaling/sparse_lmo_end_to_end.py --residues 8 --output docs/reports/fast_xtb_sparse_lmo_glycine8_cutoff30_20261001.json
-  OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python benchmarks/matrix_gfn2_tblite_scaling/sparse_lmo_end_to_end.py --residues 16 --glycine-script /example/local-workspace/Documents/git/manuscripts/FAST_XTB/scripts/benchmark_extended_glycine.py --output docs/reports/fast_xtb_sparse_lmo_glycine16_cutoff30_20261001.json
+  OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python benchmarks/matrix_gfn2_tblite_scaling/sparse_lmo_end_to_end.py --residues 16 --glycine-script /Users/vincenzobarone/Documents/git/manuscripts/FAST_XTB/scripts/benchmark_extended_glycine.py --output docs/reports/fast_xtb_sparse_lmo_glycine16_cutoff30_20261001.json
   ```
 
   La geometria (Gly)8 ha SHA256

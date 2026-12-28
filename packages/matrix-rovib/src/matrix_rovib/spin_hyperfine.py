@@ -699,8 +699,9 @@ def solve_spin_hyperfine_rotor(
     assembly_backend: str | None = None,
     diagonalizer_backend: str | None = None,
     workers: int = 1,
+    linear: bool = False,
 ) -> SpinHyperfineResult:
-    """Solve field-free fine/hyperfine blocks for a native LOCK rotor."""
+    """Solve fine/hyperfine blocks, retaining only K=0 for a linear rotor."""
     raw_values = tuple(n_values)
     if not raw_values or any(
         isinstance(value, bool) or int(value) != value or value < 0 for value in raw_values
@@ -750,6 +751,7 @@ def solve_spin_hyperfine_rotor(
             levels_per_f,
             assembly_backend,
             diagonalizer_backend,
+            linear,
         )
         for two_F in sorted(basis_by_f)
     ]
@@ -1205,12 +1207,17 @@ def _solve_f_block(
     levels_per_f: int | None,
     assembly_backend: str | None,
     diagonalizer_backend: str | None,
+    linear: bool = False,
 ) -> SpinHyperfineBlock:
-    dimension = len(basis)
     hamiltonian, selected_assembly = _assemble_f_block_hamiltonian(
         parameters, model, two_spins, two_F, basis, groups, assembly_backend
     )
 
+    if linear:
+        k_zero = [group.start + group.N for group in groups]
+        hamiltonian = hamiltonian[np.ix_(k_zero, k_zero)]
+
+    dimension = hamiltonian.shape[0]
     raw_error = float(np.max(np.abs(hamiltonian - hamiltonian.conj().T), initial=0.0))
     scale = max(1.0, float(np.max(np.abs(hamiltonian), initial=0.0)))
     if raw_error > 2.0e-10 * scale:
@@ -1245,7 +1252,11 @@ def _solve_f_block(
             "spin/hyperfine eigensystem failed qualification: "
             f"residual={scaled_residual:.3e}, orthogonality={gram_error:.3e}"
         )
-    levels = _assign_levels(parameters, two_F, energies, vectors, groups)
+    if linear:
+        expanded = np.zeros((len(basis), vectors.shape[1]), dtype=complex)
+        expanded[k_zero, :] = vectors
+        vectors = expanded
+    levels = _assign_levels(parameters, two_F, energies, vectors, groups, linear=linear)
     energies.setflags(write=False)
     vectors.setflags(write=False)
     return SpinHyperfineBlock(
@@ -2035,6 +2046,8 @@ def _assign_levels(
     energies: np.ndarray,
     vectors: np.ndarray,
     groups: tuple[_BasisGroup, ...],
+    *,
+    linear: bool = False,
 ) -> tuple[SpinHyperfineLevel, ...]:
     levels: list[SpinHyperfineLevel] = []
     for index, energy in enumerate(energies):
@@ -2044,11 +2057,14 @@ def _assign_levels(
         )
         group_index = int(np.argmax(weights))
         group = groups[group_index]
-        coefficients = vector[group.start : group.stop]
-        rotor = diagonalize_rotor(parameters, group.N)
-        parent_amplitudes = rotor.vectors.conj().T @ coefficients
-        parent = int(np.argmax(np.abs(parent_amplitudes) ** 2))
-        Ka, Kc, _tau = rotor.assignments[parent]
+        if linear:
+            Ka, Kc = 0, group.N
+        else:
+            coefficients = vector[group.start : group.stop]
+            rotor = diagonalize_rotor(parameters, group.N)
+            parent_amplitudes = rotor.vectors.conj().T @ coefficients
+            parent = int(np.argmax(np.abs(parent_amplitudes) ** 2))
+            Ka, Kc, _tau = rotor.assignments[parent]
         levels.append(
             SpinHyperfineLevel(
                 energy_MHz=float(energy),
@@ -2547,9 +2563,10 @@ def _quadrupole_scalar_factor(
             )
             for spin_index in range(left.shape[1])
         )
-    # The nuclear tensor already carries the Pickett reduced-spin factor used
-    # by the reference engine; applying a second Cartesian normalization here
-    # would rescale the direct-F recoupling scalar.
+    # Body blocks divide out the Pickett reduced spin factor, while the
+    # nuclear tensor above restores it. Their product leaves a unit-reduced
+    # Wigner tensor, which still needs the physical Cartesian chi scale.
+    total *= _quadrupole_cartesian_normalization(two_spins[active_index])
     value = complex(np.real_if_close(total, tol=1000))
     return complex(value.real if abs(value.imag) < 1.0e-13 else value)
 

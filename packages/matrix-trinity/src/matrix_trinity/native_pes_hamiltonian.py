@@ -23,6 +23,28 @@ class NativeModalAction:
     operator_cm: object
     diagnostics: dict
 
+
+def harmonic_oscillator_quadrature(quadrature_points, levels):
+    """Shared native-projection Hermite recurrence, including exact HO slopes.
+
+    Values and slopes include the square root of the flat quadrature weight.
+    The extra polynomial is retained before taking derivatives.
+    """
+    if (type(quadrature_points) is not int or type(levels) is not int
+            or not 1<=levels<=quadrature_points):
+        raise ValueError('positive Hermite level count within the quadrature required')
+    axis,weights=roots_hermite(quadrature_points)
+    p=np.empty((levels+1,quadrature_points))
+    p[0]=np.pi**(-.25)
+    p[1]=np.sqrt(2)*axis*p[0]
+    for n in range(2,len(p)):
+        p[n]=np.sqrt(2/n)*axis*p[n-1]-np.sqrt((n-1)/n)*p[n-2]
+    f=p*np.sqrt(weights)
+    derivative=np.empty((levels,quadrature_points))
+    for n in range(levels):
+        derivative[n]=(np.sqrt(n/2)*f[n-1] if n else 0)-np.sqrt((n+1)/2)*f[n+1]
+    return axis,f[:levels].T,derivative.T
+
 def build_native_modal_hamiltonian(frequencies_cm, potential_evaluator, *,
         potential_identifier, maximum_total_quanta, maximum_harmonic_energy_cm,
         quadrature_points, maximum_states=4096, maximum_grid_points=1000000,
@@ -78,15 +100,8 @@ def build_native_modal_hamiltonian(frequencies_cm, potential_evaluator, *,
     workspace = (0 if action_only else 64*len(rows)**2) + 32*batch_size*len(rows) + 16*size*len(frequencies)
     if workspace>maximum_workspace_bytes:
         raise MemoryError('direct native matrix exceeds the declared workspace budget')
-    axis, weights = roots_hermite(quadrature_points)
-    polynomials = np.empty((int(maximum_powers.max())+1,quadrature_points))
-    polynomials[0] = np.pi**(-.25)
-    if len(polynomials)>1:
-        polynomials[1] = np.sqrt(2)*axis*polynomials[0]
-    for n in range(2,len(polynomials)):
-        polynomials[n] = (np.sqrt(2/n)*axis*polynomials[n-1]
-                          -np.sqrt((n-1)/n)*polynomials[n-2])
-    functions = polynomials*np.sqrt(weights)
+    axis, values_1d, _ = harmonic_oscillator_quadrature(quadrature_points,int(maximum_powers.max())+1)
+    functions = values_1d.T
     gram_error = float(np.max(abs(functions@functions.T-np.eye(len(functions)))))
     if gram_error>1e-10:
         raise ArithmeticError('Gauss--Hermite basis orthogonality failed')

@@ -4,6 +4,8 @@ from itertools import combinations, product
 from math import factorial
 
 import numpy as np
+
+from matrix_numerics.fourier_fit import fourier_roughness_weights, solve_fourier_least_squares, FOURIER_REGULARIZATION
 from numpy.polynomial import polynomial as poly
 from scipy.optimize import lsq_linear
 
@@ -24,11 +26,12 @@ class InternalCoordinate:
     unit: str | None = None
 
     def __post_init__(self):
-        if not self.identifier or self.kind not in {"inverse_distance", "cosine_angle", "periodic"}:
+        if not self.identifier or self.kind not in {"inverse_distance", "cosine_angle", "periodic", "local_polynomial"}:
             raise ValueError("Each fit variable must identify one physical internal coordinate")
         if self.unit is None:
-            object.__setattr__(self, "unit", "angstrom" if self.kind=="inverse_distance" else "radian")
-        allowed_units={"angstrom","bohr"} if self.kind=="inverse_distance" else {"radian"}
+            object.__setattr__(self, "unit", "angstrom" if self.kind=="inverse_distance" else "dimensionless" if self.kind=="local_polynomial" else "radian")
+        allowed_units=({"angstrom","bohr"} if self.kind=="inverse_distance" else
+                       {"dimensionless"} if self.kind=="local_polynomial" else {"radian"})
         if self.unit not in allowed_units:
             raise ValueError("Coordinate units must match their physical family")
         lo, hi = self.interval
@@ -70,9 +73,14 @@ class InternalCoordinate:
             raise ValueError("Supported derivative orders are zero through four")
         if not self.contains(value):
             raise ValueError(f"Coordinate {self.identifier} leaves its acquired interval")
-        variable = NaturalSonicVariable(self.kind, self.reference, self.scale)
         n = derivative
-        if self.kind == "periodic":
+        if self.kind == "local_polynomial":
+            # A local Taylor increment in an already qualified curvilinear
+            # chart. This does not replace a nonpolynomial diagonal DVR cut.
+            u=np.zeros(n+1);u[0]=(value-self.reference)/self.scale
+            if n:u[1]=1/self.scale
+            series=[poly.polypow(u,degree)[:n+1]for degree in range(1,self.degree+1)]
+        elif self.kind == "periodic":
             phase = value-self.reference
             series = []
             for harmonic in range(1, self.degree+1):
@@ -87,6 +95,7 @@ class InternalCoordinate:
                         jet[0] -= 1.
                     series.append(jet)
         else:
+            variable = NaturalSonicVariable(self.kind, self.reference, self.scale)
             u = np.empty(n+1)
             u[0] = variable.forward(value)
             for k in range(1, n+1):
@@ -361,18 +370,34 @@ def fit_incremental_potential(coordinates, energy_reference, samples, *,
         condition = singular[0]/singular[-1] if len(singular)>=len(keys) else np.inf
         if not np.isfinite(condition) or condition>condition_limit:
             raise ValueError("Incremental fit is underdetermined or ill-conditioned")
+        waves = [[axes[i].orders[k] if axes[i].kind == "periodic" else 0
+                  for i, k in key] for key in keys]
+        penalty = fourier_roughness_weights(waves) / scale
         if degree==1:
             bounds = np.full(len(keys),-np.inf)
             for key,k in index.items():
                 i,feature = key[0]
                 if axes[i].kind=="inverse_distance" and feature==axes[i].degree-1:
                     bounds[k] = 0.
-            fit = lsq_linear(normalized,rhs,bounds=(bounds,np.inf),tol=1e-13,lsmr_tol=1e-13)
-            if not fit.success:
-                raise ValueError("Radial constrained fit failed")
-            coefficients = fit.x/scale
+            if np.any(penalty):
+                trial = solve_fourier_least_squares(normalized, rhs, penalty)
+                if np.any(trial < bounds):
+                    regularized = np.vstack((normalized, np.diag(np.sqrt(FOURIER_REGULARIZATION) * penalty)))
+                    augmented_rhs = np.r_[rhs, np.zeros(len(keys))]
+                else:
+                    regularized = None
+            else:
+                regularized, augmented_rhs = normalized, rhs
+            if regularized is not None:
+                fit = lsq_linear(regularized, augmented_rhs, bounds=(bounds, np.inf),
+                                 tol=1e-13, lsmr_tol=1e-13)
+                if not fit.success:
+                    raise ValueError("Radial constrained fit failed")
+                trial = fit.x
+            coefficients = trial / scale
         else:
-            coefficients = np.linalg.lstsq(normalized,rhs,rcond=None)[0]/scale
+            coefficients = (solve_fourier_least_squares(normalized, rhs, penalty) if np.any(penalty)
+                            else np.linalg.lstsq(normalized, rhs, rcond=None)[0]) / scale
         for words in features.values():
             for word in words:
                 terms.append(IncrementalTerm(word,float(coefficients[index[_canonical(word,group)]])))

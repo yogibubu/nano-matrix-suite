@@ -11,6 +11,56 @@ from scipy.optimize import minimize
 from scipy.spatial.transform import Rotation
 
 
+class CaptureBasinCore:
+    """Invariant cores around certified minima, for first-passage fate tracking.
+
+    Every interfragment nuclear distance must lie within the supplied width of
+    one reference; the energy must retain the specified fraction of that
+    reference's binding. Core geometry and escaped-reactant boundaries are
+    separately controlled. An entered complex is a capture state, not products.
+    """
+
+    def __init__(self, geometries_angstrom, energies_hartree, fragments):
+        x = np.asarray(geometries_angstrom, float)
+        e = np.asarray(energies_hartree, float)
+        groups = tuple(np.asarray(g, int) for g in fragments)
+        if (x.ndim != 3 or x.shape[-1] != 3 or not len(x)
+                or e.shape != (len(x),) or not np.isfinite(x).all()
+                or not np.isfinite(e).all() or np.any(e >= 0)
+                or len(groups) != 2 or any(not len(g) for g in groups)
+                or sorted(np.concatenate(groups).tolist()) != list(range(x.shape[1]))):
+            raise ValueError('negative certified references and a complete fragment partition required')
+        self.fragments = groups
+        self.energies_hartree = e.copy()
+        self.signatures = np.array([self.observation(y, v)[1:] for y, v in zip(x, e)])
+
+    def observation(self, xyz_angstrom, energy_hartree):
+        x = np.asarray(xyz_angstrom, float)
+        a, b = self.fragments
+        distances = np.linalg.norm(x[a, None]-x[None, b], axis=-1).ravel()
+        result = np.r_[energy_hartree, distances]
+        if not np.isfinite(result).all():
+            raise ValueError('finite basin observation required')
+        return result
+
+    def classify(self, observation, *, width_angstrom, binding_fraction, escape_angstrom):
+        if not (width_angstrom > 0 and 0 < binding_fraction < 1 and escape_angstrom > 0):
+            raise ValueError('positive core/escape distances and a binding fraction in (0,1) required')
+        v = np.asarray(observation, float)
+        if v.shape != (self.signatures.shape[1]+1,) or not np.isfinite(v).all():
+            raise ValueError('compatible finite invariant basin observation required')
+        close = np.max(abs(self.signatures-v[None, 1:]), axis=1) <= width_angstrom
+        core = close & (v[0] <= binding_fraction*self.energies_hartree)
+        escaped = np.min(v[1:]) >= escape_angstrom
+        if escaped and np.any(core):
+            raise ValueError('complex cores and escaped-reactant region overlap')
+        if np.any(core):
+            return 'complex_basin', 'complex_core'
+        if escaped:
+            return None, 'reactants'
+        return ('complex_neighborhood' if np.any(close) else None), None
+
+
 def discover_rigid_capture_basins(binding, field, references, *, qualification, radius_min,
         radius_max, translation_bound=1.5, rotation_bound=np.pi/2,
         maximum_iterations=150, gradient_tolerance=1.e-6,

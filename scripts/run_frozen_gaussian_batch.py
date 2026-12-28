@@ -4,8 +4,10 @@ import argparse
 import hashlib
 import json
 import os
+import platform
 from pathlib import Path
 import re
+import socket
 import subprocess
 from time import perf_counter
 
@@ -29,9 +31,15 @@ def main():
     p.add_argument("--formchk", type=Path, required=True)
     p.add_argument('--require-ept-roots', action='store_true')
     a = p.parse_args()
-    from matrix_numerics.compute_hosts import verify_compute_host
-
-    host = verify_compute_host()["fqdn"]
+    host = socket.getfqdn().lower()
+    allowed = host == "oracle.sns.it"
+    if not allowed and platform.system() == "Darwin":
+        name = subprocess.check_output(["scutil", "--get", "ComputerName"],text=True).lower()
+        model = subprocess.check_output(["sysctl", "-n", "hw.model"],text=True).strip()
+        allowed = "mac studio" in name and model in {
+            "Mac13,1", "Mac13,2", "Mac14,13", "Mac14,14", "Mac15,14", "Mac16,9"}
+    if not allowed:
+        raise RuntimeError("Verified Oracle or MAC-STUDIO required; laptops are forbidden")
     root = a.plan.resolve().parent
     plan = json.loads(a.plan.read_text())
     auth = json.loads(a.authorization.read_text())

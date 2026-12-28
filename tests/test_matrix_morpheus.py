@@ -309,8 +309,9 @@ def test_morpheus_uses_link_hybrid_sonic_backtransform_before_generic(monkeypatc
         lambda _prims, _u_matrix, trial: np.asarray((float(trial[0, 0]),)),
     )
 
-    def hybrid(received_definition, received_coordinates, target, evaluate):
+    def hybrid(received_definition, received_coordinates, target, evaluate, *, tolerance):
         calls.append("hybrid")
+        assert tolerance == fit_module.GIC_BACKTRANSFORM_TOLERANCE
         assert received_definition is definition
         assert received_coordinates is coordinates
         assert target == pytest.approx((0.01,))

@@ -468,7 +468,7 @@ def solve_calpgm_native(
             ))
             problem_metadata.append((J, indices))
     selected_policy = policy or AdaptiveSolverPolicy(
-        dense_max_dimension=matrix_free_threshold,
+        dense_max_dimension=matrix_free_threshold
     )
     thread_limit = blas_threads if blas_threads is not None else (1 if workers > 1 else None)
     try:
@@ -704,7 +704,7 @@ def calpgm_transition_catalog(
     lines = []
     for lower_J, lower in blocks.items():
         for upper_J, upper in blocks.items():
-            if upper_J < lower_J or abs(upper_J - lower_J) > 1:
+            if abs(upper_J - lower_J) > 1:
                 continue
             if coupled:
                 lower_compiled = result.compiled_blocks[lower_J].coupled_block
@@ -729,6 +729,8 @@ def calpgm_transition_catalog(
                     amplitudes += dipole[axis] * (lower.vectors.conj().T @ primitive @ upper.vectors)
             for lower_index, lower_energy in enumerate(lower.energies_MHz):
                 for upper_index, upper_energy in enumerate(upper.energies_MHz):
+                    # The energy order can differ from the J order on
+                    # transitions between asymmetric-top K ladders.
                     frequency = float(upper_energy - lower_energy)
                     strength = float(abs(amplitudes[lower_index, upper_index]) ** 2)
                     if frequency <= 0.0 or strength <= 1.0e-24:
@@ -972,6 +974,58 @@ def _calpgm_ratio_response(
 
 
 def fit_calpgm_native(
+    model: Mapping[str, Any],
+    request: Mapping[str, Any],
+    *,
+    checkpoint: Path | str | None = None,
+    aggregate_map: Mapping[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Start an assigned rotational fit with the identifiable low-J constants."""
+    starting = {"status": "inapplicable"}
+    working = request
+    if checkpoint is not None and Path(checkpoint).is_file():
+        starting = {"status": "resumed"}
+    elif request.get("schema") == CALPGM_NATIVE_FIT_SCHEMA and not any(
+        calpgm_spin_twice_from_model(model)
+    ):
+        parameters = tuple(model.get("parameters", ()))
+        keys = _parameter_keys(parameters)
+        relations = _calpgm_ratio_relations(parameters, keys, request.get("ratio_constraints"))
+        free = request.get("variables")
+        if free is None:
+            free = {name for name, row in zip(keys, parameters, strict=True)
+                    if abs(float(row.get("uncertainty_or_constraint", 1.0e35))) >= 1.0e20}
+        rotation = [axis for axis in ("A", "B", "C")
+                    if axis in free and axis in keys and axis not in relations]
+        rows = list(request.get("observations", ()))
+        low = [row for row in rows
+               if all(max(component[0], component[2]) <= 6
+                      for component in _fit_observation(row)[0])]
+        starting = {"status": "insufficient_low_J", "J_max": 6, "observations": len(low),
+                    "variables": rotation}
+        if rotation and len(low) >= len(rotation):
+            if len(low) == len(rows) and set(free) == set(rotation):
+                starting["status"] = "rotational_only"
+            else:
+                first = dict(request, observations=low, variables=rotation)
+                trial = _fit_calpgm_native(model, first, aggregate_map=aggregate_map)
+                rank = trial["identifiability"]["rank"]
+                starting.update(rank=rank, rms_MHz=trial["rms_residual_MHz"])
+                if trial["status"] == "converged" and rank == len(rotation):
+                    values = {axis: trial["parameters"][axis] for axis in rotation}
+                    if all(math.isfinite(value) and value > 0. for value in values.values()):
+                        starting.update(status="converged", parameters=values)
+                        initial = {**request.get("initial_parameters", {}), **values}
+                        working = dict(request, initial_parameters=initial)
+                if starting["status"] != "converged":
+                    starting["status"] = "unresolved"
+
+    result = _fit_calpgm_native(model, working, checkpoint=checkpoint, aggregate_map=aggregate_map)
+    result["rotational_initialization"] = starting
+    return result
+
+
+def _fit_calpgm_native(
     model: Mapping[str, Any],
     request: Mapping[str, Any],
     *,

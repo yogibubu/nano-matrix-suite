@@ -13,7 +13,7 @@ from scipy.stats import t
 
 ROOT = Path(__file__).resolve().parents[2]
 RESULTS = Path(__file__).resolve().parent/'results'
-REMOTE = '/example/compute-workspace/matrix_jobs/sati_s0_basis_20261022_2040'
+REMOTE = '/home/enzo/matrix_jobs/sati_s0_basis_20261022_2040'
 MANIFEST = RESULTS/'s0_basis_oracle_20261022_campaign.json'
 sys.path[:0] = [str(p) for p in (ROOT/'packages').glob('*/src')]
 from matrix_trinity.vibronic_rates import GOLDEN_RULE_FACTOR

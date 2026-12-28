@@ -39,7 +39,7 @@ Sixteen selected refit/construction tests pass, including an explicit regression
 that the SE angular override does not change O-H targets or mutate the donor.
 
 New raw result: `benchmarks/zaff/water_refit_20260911/oracle-se-angle.json`;
-remote result: `/example/compute-workspace/fast_scratch/zaff-refit.0mBX3x/results-se-angle.json`.
+remote result: `/home/enzo/fast_scratch/zaff-refit.0mBX3x/results-se-angle.json`.
 The angle comparison against LCB25 is now a calibration check, not independent
 validation. No global library or production checkout has been overwritten.
 
@@ -110,8 +110,8 @@ values is not permitted by the caller contract.
 
 ## Water qualification on ORACLE
 
-Run on `oracle.example.invalid`, one BLAS/OpenMP thread, in the isolated directory
-`/example/compute-workspace/fast_scratch/zaff-refit.0mBX3x`, without changing the production checkout.
+Run on `oracle.sns.it`, one BLAS/OpenMP thread, in the isolated directory
+`/home/enzo/fast_scratch/zaff-refit.0mBX3x`, without changing the production checkout.
 The input is `benchmarks/zaff/adaptive_water_20260911/input.json`, SHA256
 `70d4f119457364bf8204a733f69c74f8dcf3d76b66eb7a19636dbc3d966867fa`.
 

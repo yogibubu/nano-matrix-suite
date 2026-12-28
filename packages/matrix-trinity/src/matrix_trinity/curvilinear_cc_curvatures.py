@@ -28,6 +28,44 @@ def characteristic_length_bohr(frequency_cm: float) -> float:
     return 0.9
 
 
+def _project_energy_curvatures(rows, masses, tangents, geometry_at_q, *, include_fast=False):
+    """Keep the internal derivatives and also report their Cartesian projection."""
+    origin = np.zeros(len(tangents))
+    center = np.asarray(geometry_at_q(origin), dtype=float)
+    if center.shape != (len(masses), 3) or not np.all(np.isfinite(center)):
+        raise ValueError("Invalid origin for Cartesian curvature projection")
+    root_mass = np.repeat(np.sqrt(masses), 3)
+    weighted = tangents.reshape(len(tangents), -1) * root_mass
+    accelerations = []
+    for mode, tangent in enumerate(tangents):
+        length = np.linalg.norm(tangent)
+        if length == 0:
+            raise ValueError(f"Missing Cartesian tangent for mode {mode}")
+        delta = origin.copy()
+        delta[mode] = 1.0e-3 / length
+        plus = np.asarray(geometry_at_q(delta), dtype=float)
+        minus = np.asarray(geometry_at_q(-delta), dtype=float)
+        if plus.shape != center.shape or minus.shape != center.shape:
+            raise ValueError("Cartesian path and its tangent have different shapes")
+        observed = (plus - minus) / (2 * delta[mode])
+        if not np.all(np.isfinite(observed)) or np.linalg.norm(observed - tangent) > 1e-4 * length:
+            raise ValueError("Cartesian modal tangents must match the realized path and frame")
+        accelerations.append(((plus - center) + (minus - center)).ravel() / delta[mode]**2)
+    ordered = sorted(rows, key=lambda row: row["mode_index_zero_based"])
+    fields = ("", "fast_") if include_fast else ("",)
+    for prefix in fields:
+        slopes = [row[f"{prefix}slope_hartree_per_q"] for row in ordered]
+        gradient, _, rank, _ = np.linalg.lstsq(weighted, slopes, rcond=1e-10)
+        if rank != len(tangents):
+            raise ValueError("Cartesian curvature projection requires independent modal tangents")
+        for row, acceleration in zip(ordered, accelerations, strict=True):
+            term = float((root_mass * gradient) @ acceleration)
+            row[f"{prefix}cartesian_path_term_hartree_per_q2"] = term
+            row[f"{prefix}cartesian_projected_curvature_hartree_per_q2"] = (
+                row[f"{prefix}curvature_hartree_per_q2"] - term
+            )
+
+
 def acquire_curvilinear_cc_curvatures(
     *,
     frequencies_cm: np.ndarray,
@@ -37,6 +75,7 @@ def acquire_curvilinear_cc_curvatures(
     revdsd_energy_hartree: Callable[[np.ndarray], float],
     coupled_cluster_energy_hartree: Callable[[np.ndarray], float],
     mode_indices: tuple[int, ...] | None = None,
+    project_cartesian: bool | None = None,
 ) -> dict:
     """Acquire selected diagonal F2 and F1 in the original q normalization.
 
@@ -44,6 +83,8 @@ def acquire_curvilinear_cc_curvatures(
     The back-transform returns Cartesian bohr for every displacement,
     and both electronic evaluators take those identical Cartesian geometries.
     Evaluators can replay completed points or delegate to any backend.
+    A complete modal stencil also reports projected Cartesian diagonals.
+    Set project_cartesian=False for a constrained or intrinsic-only field.
     """
     from matrix_core.protocol_library import load_keymaker_protocol_library
 
@@ -61,6 +102,10 @@ def acquire_curvilinear_cc_curvatures(
     if (not indices or len(indices) != len(set(indices))
             or any(not isinstance(i, (int, np.integer)) or not 0 <= i < frequencies.size for i in indices)):
         raise ValueError("Require unique valid mode indices")
+    if project_cartesian is None:
+        project_cartesian = len(indices) == frequencies.size
+    if project_cartesian and len(indices) != frequencies.size:
+        raise ValueError("Cartesian curvature projection requires the complete modal gradient")
     zero = np.zeros(frequencies.size)
 
     def coordinates(q):
@@ -152,6 +197,8 @@ def acquire_curvilinear_cc_curvatures(
                   protocol_id=PROTOCOL_ID, protocol_sha256=protocol.sha256,
                   mode_level="revDSD", coordinates="frozen_curvilinear_normal_modes",
                   rows=rows, points=points)
+    if project_cartesian:
+        _project_energy_curvatures(rows, masses, tangents, coordinates)
     result["evidence_sha256"] = hashlib.sha256(
         json.dumps(result, sort_keys=True, allow_nan=False).encode()).hexdigest()
     return result
@@ -175,7 +222,9 @@ def assemble_curvilinear_cc_field(request, source_jet, **acquisition):
     expected = np.diag(HESSIAN_EIGENVALUE_TO_CM**2 / (CM_PER_HARTREE * abs(frequencies)))
     if not np.allclose(metric, expected, rtol=1e-5, atol=1e-8):
         raise ValueError("Acquisition tangents do not match the frozen dimensionless q normalization")
-    evidence = acquire_curvilinear_cc_curvatures(**acquisition)
+    evidence = acquire_curvilinear_cc_curvatures(
+        **{"project_cartesian": False, **acquisition}
+    )
     directions = [
         dict(
             mode_index_zero_based=row["mode_index_zero_based"],

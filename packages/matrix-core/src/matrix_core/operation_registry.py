@@ -81,7 +81,6 @@ OPERATION_CONTRACTS: tuple[OperationContract, ...] = (
     _operation("architect", "matrix-architect", "matrix_architect.build_zaff_force_field", "coordinates", "Field fitting and parameter authoring."),
     _operation("zaff", "matrix-zaff", "matrix_zaff.ZaffBackend", "coordinates", "Resident field evaluation."),
     _operation("link", "matrix-link", "matrix_link.GeometryEvaluationService", "coordinates", "Geometry realization and optimization."),
-    _operation("neo", "matrix-neo", "matrix_neo.predict", "coordinates", "Pretrained equilibrium geometry correction."),
     _operation("sentinel", "matrix-sentinel", "matrix_sentinel.GeneticStrategy", "exploration", "Sampling and search strategy."),
     _operation("mifune", "matrix-mifune", "matrix_mifune.run_dynamics", "exploration", "Molecular dynamics and Monte Carlo propagation."),
     _operation("seraph", "matrix-seraph", "matrix_seraph.SeraphBuilder", "exploration", "Solvent and environment construction."),

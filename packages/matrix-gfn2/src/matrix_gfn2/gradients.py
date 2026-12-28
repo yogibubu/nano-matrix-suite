@@ -16,7 +16,10 @@ except ImportError:  # pragma: no cover - portable source-tree fallback
     _gfn2_native = None
 
 from .hamiltonian import AtomParameters, _atom_values, coordination_numbers
-from .dispersion import D4CoefficientDirection, SparseATMResult, SparseD4Result
+from .dispersion import (
+    D4CoefficientDirection, SparseATMResult, SparseD4Result,
+    smooth_dispersion_cutoff, _atm_cutoff_factors,
+)
 from .locality import LocalizedOrbitalDomains
 from .localized_solver import SparseSymmetricMatrix
 from .multipole import AnisotropicParameters, AtomicMultipoles
@@ -1054,6 +1057,28 @@ def frozen_d4_two_body_gradient(
     )
 
 
+def _switched_d4_radial(distance, ratio, d4, s6, s8, s10, a1, a2):
+    """Unit-C6 switched pair energy and its first two radial derivatives."""
+    radius = a1 * np.sqrt(ratio) + a2
+    energy = np.zeros_like(distance)
+    first = np.zeros_like(distance)
+    second = np.zeros_like(distance)
+    for order, scale in ((6, s6), (8, s8 * ratio),
+                         (10, s10 * (49.0 / 40.0) * ratio**2)):
+        denominator = distance**order + radius**order
+        energy -= scale / denominator
+        first += scale * order * distance**(order - 1) / denominator**2
+        second += scale * order * (
+            (order - 1) * distance**(order - 2) / denominator**2
+            - 2.0 * order * distance**(2 * order - 2) / denominator**3
+        )
+    switch, ds, dds = smooth_dispersion_cutoff(
+        distance, d4.cutoff_bohr, d4.cutoff_width_bohr
+    )
+    return (energy * switch, first * switch + energy * ds,
+            second * switch + 2.0 * first * ds + energy * dds)
+
+
 def frozen_d4_two_body_gradient_sparse(
     coordinates_bohr: np.ndarray,
     d4: SparseD4Result,
@@ -1070,14 +1095,10 @@ def frozen_d4_two_body_gradient_sparse(
     left, right = d4.rows, d4.columns
     displacement = coordinates[left] - coordinates[right]
     distance = np.linalg.norm(displacement, axis=1)
-    critical = np.sqrt(d4.c8 / d4.c6)
-    cutoff = a1 * critical + a2
-    derivative = (
-        s6 * d4.c6 * 6.0 * distance**5 / (distance**6 + cutoff**6) ** 2
-        + s8 * d4.c8 * 8.0 * distance**7 / (distance**8 + cutoff**8) ** 2
-        + s10 * (49.0 / 40.0) * d4.c8**2 / d4.c6
-        * 10.0 * distance**9 / (distance**10 + cutoff**10)**2
+    _, first, _ = _switched_d4_radial(
+        distance, d4.c8 / d4.c6, d4, s6, s8, s10, a1, a2
     )
+    derivative = d4.c6 * first
     contribution = derivative[:, None] * displacement / distance[:, None]
     return _pair_antisymmetric_gradient(
         left, right, contribution, len(coordinates)
@@ -1154,26 +1175,15 @@ def frozen_d4_two_body_hessian_vector_product_sparse(
     left, right = d4.rows, d4.columns
     displacement = coordinates[left] - coordinates[right]
     distance = np.linalg.norm(displacement, axis=1)
-    cutoff = a1 * np.sqrt(d4.c8 / d4.c6) + a2
-
-    def radial_term(order: int, scale: float, coefficient: np.ndarray):
-        denominator = distance**order + cutoff**order
-        first = scale * coefficient * order * distance ** (order - 1) / denominator**2
-        second = scale * coefficient * order * (
-            (order - 1) * distance ** (order - 2) / denominator**2
-            - 2.0 * order * distance ** (2 * order - 2) / denominator**3
-        )
-        return first, second
-
-    first6, second6 = radial_term(6, s6, d4.c6)
-    first8, second8 = radial_term(8, s8, d4.c8)
-    first10, second10 = radial_term(10, s10, (49.0 / 40.0) * d4.c8**2 / d4.c6)
+    _, first, second = _switched_d4_radial(
+        distance, d4.c8 / d4.c6, d4, s6, s8, s10, a1, a2
+    )
     return _radial_pair_hessian_vector_product(
         left,
         right,
         displacement,
-        first6 + first8 + first10,
-        second6 + second8 + second10,
+        d4.c6 * first,
+        d4.c6 * second,
         direction,
         len(coordinates),
     )
@@ -1218,22 +1228,10 @@ def d4_two_body_hessian_vector_product_sparse(
     left, right = d4.rows, d4.columns
     displacement = coordinates[left] - coordinates[right]
     distance = np.linalg.norm(displacement, axis=1)
-    cutoff = a1 * np.sqrt(d4.c8 / d4.c6) + a2
-    coefficient_radial = (
-        s6
-        * coefficient_direction.c6_derivative
-        * 6.0
-        * distance**5
-        / (distance**6 + cutoff**6) ** 2
-        + s8
-        * coefficient_direction.c8_derivative
-        * 8.0
-        * distance**7
-        / (distance**8 + cutoff**8) ** 2
-        + s10 * (49.0 / 40.0) * (d4.c8 / d4.c6)**2
-        * coefficient_direction.c6_derivative * 10.0 * distance**9
-        / (distance**10 + cutoff**10)**2
+    _, radial_first, _ = _switched_d4_radial(
+        distance, d4.c8 / d4.c6, d4, s6, s8, s10, a1, a2
     )
+    coefficient_radial = coefficient_direction.c6_derivative * radial_first
     result += _pair_antisymmetric_gradient(
         left,
         right,
@@ -1253,13 +1251,7 @@ def d4_two_body_hessian_vector_product_sparse(
     distance_direction = np.einsum(
         "pk,pk->p", displacement, relative_direction
     ) / distance
-    radial_factor_direction = distance_direction * (
-        s6 * 6.0 * distance**5 / (distance**6 + cutoff**6)**2
-        + s8 * (d4.c8 / d4.c6) * 8.0 * distance**7
-        / (distance**8 + cutoff**8)**2
-        + s10 * (49.0 / 40.0) * (d4.c8 / d4.c6)**2
-        * 10.0 * distance**9 / (distance**10 + cutoff**10)**2
-    )
+    radial_factor_direction = distance_direction * radial_first
     coordination_potential_direction = np.array(
         coefficient_direction.coordination_potential_derivative, copy=True
     )
@@ -1708,14 +1700,22 @@ def atm_three_body_gradient_sparse(
         ) / r5
         return (c9 * (-dang * fdmp + angular * dfdmp) / ra)[:, None] * vector
 
-    dgij = pair_gradient(r2ij, r2jk, r2ik, vij)
-    dgik = pair_gradient(r2ik, r2jk, r2ij, vik)
-    dgjk = pair_gradient(r2jk, r2ik, r2ij, vjk)
+    distances = np.sqrt(np.column_stack((r2ij, r2ik, r2jk)))
+    switch, switch_first, _ = _atm_cutoff_factors(
+        distances, atm.cutoff_bohr, atm.cutoff_width_bohr
+    )
+    def switched_pair(ra, rb, rc, vector, edge):
+        raw = pair_gradient(ra, rb, rc, vector)
+        return (switch[:, None] * raw
+                - (de * switch_first[:, edge] / distances[:, edge])[:, None] * vector)
+    dgij = switched_pair(r2ij, r2jk, r2ik, vij, 0)
+    dgik = switched_pair(r2ik, r2jk, r2ij, vik, 1)
+    dgjk = switched_pair(r2jk, r2ik, r2ij, vjk, 2)
     np.add.at(gradient, iat, -(dgij + dgik))
     np.add.at(gradient, jat, dgij - dgjk)
     np.add.at(gradient, kat, dgik + dgjk)
     dedcn = np.zeros(natoms, dtype=float)
-    coefficient = -0.5 * de
+    coefficient = -0.5 * de * switch
     np.add.at(dedcn, iat, coefficient * dcij_i / c6ij)
     np.add.at(dedcn, jat, coefficient * dcij_j / c6ij)
     np.add.at(dedcn, iat, coefficient * dcik_i / c6ik)
@@ -1792,6 +1792,8 @@ def atm_three_body_hessian_vector_product_sparse(
                 coefficient_direction.c6_coordination_left_derivative,
                 coefficient_direction.c6_coordination_right_derivative,
                 float(s9), float(a1), float(a2), float(alpha),
+                0.0 if atm.cutoff_bohr is None else float(atm.cutoff_bohr),
+                float(atm.cutoff_width_bohr),
             )
         )
         result += coordination_response_hessian_vector_product_sparse(
@@ -1930,17 +1932,36 @@ def atm_three_body_hessian_vector_product_sparse(
             coefficient_dot[:, None] * vector + coefficient[:, None] * vector_dot,
         )
 
-    _, dgij = pair_gradient_and_direction(a, c, b, adot, cdot, bdot, vij, vij_dot)
-    _, dgik = pair_gradient_and_direction(b, c, a, bdot, cdot, adot, vik, vik_dot)
-    _, dgjk = pair_gradient_and_direction(c, b, a, cdot, bdot, adot, vjk, vjk_dot)
+    distances = np.sqrt(np.column_stack((a, b, c)))
+    distance_dot = 0.5 * np.column_stack((adot, bdot, cdot)) / distances
+    switch, switch_first, switch_second = _atm_cutoff_factors(
+        distances, atm.cutoff_bohr, atm.cutoff_width_bohr
+    )
+    switch_dot = np.sum(switch_first * distance_dot, axis=1)
+    first_dot = np.einsum("tij,tj->ti", switch_second, distance_dot)
+    def switched_pair(ra, rb, rc, radot, rbdot, rcdot, vector, vector_dot, edge):
+        raw, raw_dot = pair_gradient_and_direction(
+            ra, rb, rc, radot, rbdot, rcdot, vector, vector_dot
+        )
+        correction = -energy * switch_first[:, edge] / distances[:, edge]
+        correction_dot = (
+            -(energy_dot * switch_first[:, edge] + energy * first_dot[:, edge])
+            / distances[:, edge]
+            + energy * switch_first[:, edge] * distance_dot[:, edge] / distances[:, edge]**2
+        )
+        return (switch[:, None] * raw_dot + switch_dot[:, None] * raw
+                + correction_dot[:, None] * vector + correction[:, None] * vector_dot)
+    dgij = switched_pair(a, c, b, adot, cdot, bdot, vij, vij_dot, 0)
+    dgik = switched_pair(b, c, a, bdot, cdot, adot, vik, vik_dot, 1)
+    dgjk = switched_pair(c, b, a, cdot, bdot, adot, vjk, vjk_dot, 2)
     np.add.at(result, iat, -(dgij + dgik))
     np.add.at(result, jat, dgij - dgjk)
     np.add.at(result, kat, dgik + dgjk)
 
     cn_coefficient = np.zeros(natoms, dtype=float)
     cn_coefficient_dot = np.zeros(natoms, dtype=float)
-    prefactor = -0.5 * energy
-    prefactor_dot = -0.5 * energy_dot
+    prefactor = -0.5 * energy * switch
+    prefactor_dot = -0.5 * (energy_dot * switch + energy * switch_dot)
 
     def add_cn(atom, coefficient, coefficient_dot, c6, c6dot):
         ratio = coefficient / c6

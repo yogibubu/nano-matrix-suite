@@ -608,8 +608,10 @@ def detach_ring_system_substituents(
 
     xyz = _coordinates(coordinates)
     ordered_rings = tuple(tuple(int(atom) for atom in ring) for ring in rings)
-    if not ordered_rings or any(len(ring) < 4 for ring in ordered_rings):
-        raise ValueError("rings must contain ordered cycles of at least four atoms")
+    # Three-membered rings have no independent puckering coordinate, but
+    # their atoms and local attachment frames still belong to the ring system.
+    if not ordered_rings or any(len(ring) < 3 for ring in ordered_rings):
+        raise ValueError("rings must contain ordered cycles of at least three atoms")
     if selected_ring_index < 0 or selected_ring_index >= len(ordered_rings):
         raise IndexError("selected ring index lies outside the connected ring system")
     protected = set().union(*(set(ring) for ring in ordered_rings))

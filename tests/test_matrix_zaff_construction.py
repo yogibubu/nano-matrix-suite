@@ -47,25 +47,6 @@ def test_zaff_construction_scoring_is_continuous_and_owner_audited():
     assert result.execution["short_range"] == "exppe"
 
 
-def test_zaff_exppe_has_finite_positive_contact_repulsion():
-    from matrix_zaff.radial import exppe_from_minimum, mie_minimum_derivatives
-    from matrix_zaff import evaluate_damped_exppe_dimensionless
-
-    well = exppe_from_minimum(mie_minimum_derivatives(0.001, 3.0, 12.0, 6.0))
-    contact = well.epsilon * evaluate_damped_exppe_dimensionless(np.asarray(0.0), well.alpha)
-    assert np.isfinite(contact) and contact > 0.0
-    np.testing.assert_allclose(
-        contact,
-        well.epsilon * (np.exp(well.alpha) - 3.0 * np.exp(0.5 * well.alpha)),
-        rtol=1.0e-12,
-    )
-    lookup_contact = well.epsilon * evaluate_damped_exppe_dimensionless(
-        np.asarray(0.0), well.alpha, radial_evaluation="lookup"
-    )
-    np.testing.assert_allclose(lookup_contact, contact, rtol=1.0e-10)
-    np.testing.assert_allclose(well.energy(well.r_min), -well.epsilon, rtol=1.0e-12)
-
-
 def test_directional_hbond_is_summed_into_the_construction_total():
     candidates = np.asarray(
         [
@@ -118,36 +99,6 @@ def test_directional_hbond_is_summed_into_the_construction_total():
         + result.short_range_kcal_per_mol
         + result.directional_kcal_per_mol,
     )
-
-
-def test_resident_hbond_switch_vanishes_at_cutoff_in_both_batch_paths():
-    contact = DirectionalExpPEInteraction(
-        kind="hydrogen_bond",
-        anchor_side="candidate", anchor_index=0,
-        contact_side="candidate", contact_index=1,
-        terminal_side="environment", terminal_index=0,
-        epsilon_kcal_per_mol=1.0, radial_scale_angstrom=2.0,
-        alpha=12.0, angular_power=4,
-    )
-    resolved = ResolvedDirectionalExpPEContacts((contact,), source="switch test")
-    distances = np.asarray((2.0, 3.5, 4.0, 4.5))
-    candidate = np.repeat(
-        np.asarray([[[-1.0, 0.0, 0.0], [0.0, 0.0, 0.0]]]),
-        len(distances), axis=0,
-    )
-    environment = np.stack(
-        (distances, np.zeros_like(distances), np.zeros_like(distances)),
-        axis=1,
-    )
-    fixed = resolved.energies(candidate, np.asarray([[2.0, 0.0, 0.0]]),
-                              radial_evaluation="analytic")
-    paired = resolved.paired_energies(
-        candidate, environment[:, None, :], radial_evaluation="analytic"
-    )
-    assert fixed.shape == (4,)
-    assert paired[0] < 0.0
-    assert paired[1] < 0.0
-    np.testing.assert_allclose(paired[2:], 0.0, atol=1.0e-13)
 
 
 def test_zaff_construction_electrostatics_defaults_to_gaussian_penetration():

@@ -28,9 +28,9 @@ def test_release_manifest_records_the_complete_synchronized_suite():
 
     assert payload["schema"] == "matrix.release.manifest.v1"
     assert payload["version"] == (ROOT / "VERSION").read_text(encoding="utf-8").strip()
-    assert payload["package_count"] == len(package_files) == 41
-    assert len(payload["package_manifests"]) == 41
-    assert len({entry["name"] for entry in payload["package_manifests"]}) == 41
+    assert payload["package_count"] == len(package_files) == 43
+    assert len(payload["package_manifests"]) == 43
+    assert len({entry["name"] for entry in payload["package_manifests"]}) == 43
     assert all(entry["version"] == payload["version"] for entry in payload["package_manifests"])
     assert all(len(entry["sha256"]) == 64 for entry in payload["package_manifests"])
 

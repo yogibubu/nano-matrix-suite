@@ -36,6 +36,10 @@ _RESIDUES = np.array(
     ]
 )
 _INFINITY = 2.124853710495224e-16
+# Shifted-system errors accumulate through the partial-fraction recurrence.
+# Reserve accuracy for that accumulation instead of spending the full public
+# linear tolerance in every pole solve, particularly for weak populations.
+_SHIFTED_RELATIVE_ACCURACY_BUDGET = 1e-14
 
 
 def _complex_action(operator, value):
@@ -56,6 +60,13 @@ class ShiftedThermalSolver:
         ):
             raise ValueError("maximum iterations must be a positive integer")
         self.equation = equation
+        # Moderate shifted explicit systems can be factored accurately without
+        # a Krylov stopping norm hiding small population components. Large or
+        # highly stiff systems retain the equilibrium-preserving split below.
+        self.explicit_generator = (
+            equation.generator if issparse(equation.generator) and equation.size <= 2048 else None
+        )
+        self.direct_solves = 0
         self.n = equation.size
         chemical = getattr(equation, "chemical", equation)
         if chemical.diagnostics()["detailed_balance_relative"] > 1e-10:
@@ -113,6 +124,7 @@ class ShiftedThermalSolver:
         self.gauge = np.zeros(self.groups)
         np.maximum.at(self.gauge, component, self.departure)
         self.rtol = relative_tolerance
+        self.krylov_rtol = min(relative_tolerance, _SHIFTED_RELATIVE_ACCURACY_BUDGET)
         self.maximum_iterations = maximum_iterations
         self.maximum_residual = 0.0
         self.iterations = 0
@@ -131,6 +143,18 @@ class ShiftedThermalSolver:
             raise ValueError("finite complex source matching state dimension required")
         if not np.any(rhs):
             return np.zeros(self.n, complex)
+        if self.explicit_generator is not None and np.max(self.departure) <= 1e4 * abs(shift):
+            shifted = shift * eye(self.n, format="csc") - self.explicit_generator
+            factor = splu(shifted)
+            solution = factor.solve(rhs)
+            defect = rhs - shifted @ solution
+            # Refine with the same factorization and check the supplied operator.
+            solution += factor.solve(defect)
+            residual = np.linalg.norm(shifted @ solution - rhs) / np.linalg.norm(rhs)
+            if np.all(np.isfinite(solution)) and residual <= max(50 * np.finfo(float).eps, 10 * self.krylov_rtol):
+                self.maximum_residual = max(self.maximum_residual, float(residual))
+                self.direct_solves += 1
+                return solution
         e = self.embedding
         r = self.projection
         g = self.groups
@@ -172,7 +196,7 @@ class ShiftedThermalSolver:
             operator,
             target,
             M=inverse,
-            rtol=self.rtol,
+            rtol=self.krylov_rtol,
             atol=0,
             restart=min(self.n, 100),
             maxiter=self.maximum_iterations,
@@ -232,7 +256,8 @@ def rational_evolution(equation, initial, times, source, counters, *, relative_t
         saved.append(state.copy())
         previous = time
     return np.stack(saved), dict(
-        method="rational-16 thermal split",
+        method=("rational-16 direct shifted solves" if solver.direct_solves else "rational-16 thermal split"),
+        direct_shifted_solves=solver.direct_solves,
         maximum_linear_residual=solver.maximum_residual,
         shifted_solve_iterations=solver.iterations,
     )

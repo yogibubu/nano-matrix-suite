@@ -126,6 +126,7 @@ def analyze_structure(
     validate: bool = True,
     cartesian_symmetrization: str = "inspect",
     bond_order_model: str = "auto",
+    transitional_contact_policy: str | None = None,
     population_method: str | None = None,
     population_basis: str | None = None,
     charge: int | None = None,
@@ -140,6 +141,8 @@ def analyze_structure(
     population_checkpoint_directory: Path | None = None,
 ) -> OracleAnalysis:
     """Run ORACLE perception and write a versioned enriched molecular state."""
+    from matrix_chem.link import resolve_transitional_contact_policy
+    transitional_contact_policy = resolve_transitional_contact_policy(source, transitional_contact_policy)
     settings = _coerce_config(config)
     thresholds = SymmetryThresholds(
         distance_angstrom=(
@@ -237,6 +240,7 @@ def analyze_structure(
         _continuous, graph, _rings, synthons, _aromaticity = build_topology_objects(
             population_geometry.coordinates_angstrom,
             numbers,
+            transitional_contact_policy=transitional_contact_policy,
         )
         edges = set(graph.bonds) | set(graph.transitional_contacts)
         coordinates = np.asarray(population_geometry.coordinates_angstrom, dtype=float)
@@ -266,6 +270,7 @@ def analyze_structure(
     result = preprocess_to_enriched_xyz(
         source_path,
         output_path,
+        transitional_contact_policy=transitional_contact_policy,
         source_kind=source_kind,
         symmetry_thresholds=thresholds,
         cartesian_symmetrization=cartesian_symmetrization,

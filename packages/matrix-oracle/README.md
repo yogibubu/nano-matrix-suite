@@ -59,6 +59,46 @@ the standard economical population reference.  Overlapping fragment results
 may be synthesized only when every atom and perceived bond is covered and
 every fragment uses the same declared level.
 
+### Promotion of isomers from L0 to L1
+
+Use the [CYPHER reduction of MOUSE endpoints](../matrix-cypher/README.md)
+before acquiring L1 single points. ORACLE consumes the retained
+representatives and the independent graph starts.
+
+`oracle screen-isomers screening.json -o waves.json` plans successive
+optimization waves for an isomer search. Supply one `candidates` array with
+unique `id` values and canonical `connectivity` labels shared by the L0
+endpoints and the original enumerated graphs.
+
+- Set `source` to `endpoint` for distinct, symmetry-deduplicated L0 geometries.
+  Supply `status: "ok"` and the L1 single-point `energy_hartree`. Use
+  `single_point_failed` for a geometry that needs follow-up or `geometry_review`
+  for one that needs repair and a fresh score. An optional
+  `chemistry_family` label reserves one start for each independently
+  identified electronic or synthon family within the same connectivity.
+- Set `source` to `graph` and `status` to `unscored` for independent graph
+  starts. Use `scope` equal to `core` or `expanded`. Use `stratum` to encode
+  the graph family and L0 outcome for stratified controls.
+
+Run the primary wave with one best-scored endpoint per connectivity. The
+reserve wave promotes the second-ranked endpoints, other endpoints within
+`--energy-window-kcal-mol` of the best score for their connectivity, and one
+rescue start for each uncovered core graph. Prepare graph rescue geometries
+at L0 and release any restraints before the L1 optimization. Later control
+waves rotate through the remaining strata in batches of
+`--control-batch-size`. Use the L1 geometry, energy and harmonic evidence
+to assign equivalent optimized endpoints the same minimum identity.
+
+Add an optional `outcomes` object mapping attempted candidates to those
+minimum IDs or to null for an attempt yielding no new minimum. Include
+technical failures in `inconclusive_ids`. With this evidence the command
+also reports recovery after each wave and the first control wave satisfying
+`--clean-control-batches` consecutive fully evaluated batches without a
+new minimum or an inconclusive outcome. For a retrospective comparison, set
+`reference_complete` to true only when the full broad reference has finished.
+The report counts saved optimizations for selections with outcomes for
+every selected seed.
+
 ### Native xTB populations
 
 ORACLE also supports the separate `XTB` population level. Select
@@ -291,3 +331,32 @@ forward the same flags. A reused population workflow transports the electronic
 guess between nearby geometries while recalculating all observables. See the
 [spin workflow and chemical qualification](../../docs/maintenance/oracle-spin-workflows-20261126.md)
 for the independent radical/ionic/iron controls and quantitative spin-gap limits.
+
+### Systematic connectivity seeds
+
+```sh
+oracle connectivity-seeds C O S Cl Cl --max-degree C=4 --max-degree O=2 \
+  --max-degree S=4 --max-degree Cl=1 --starts 12 --seed 20261220 -o seeds.json
+```
+
+This enumerates all connected simple element-colored graphs within explicit
+degree bounds, including cycles. Repeated elements are interchangeable.
+Optional minimum degrees and allowed element pairs constrain the search; omit
+`--allow-pair` to allow every pair. Use `--graphs-only` to skip embedding.
+The search budget is explicit: an exhausted budget gives an error without a
+partial inventory.
+
+For systems through six atoms the default strategy uses degree pruning and
+canonical comparison of the decided edge prefix, avoiding completion of
+provably redundant graphs. For larger systems, the general strategy grows
+connected graphs vertex by vertex, groups candidates by a quick invariant, and
+uses exact colored graph isomorphism within each group. Both strategies can
+be compared on the same small input. The output records the strategy and
+graph counts can grow exponentially with the scope.
+
+Cartesian starts are deterministic distance fits in Å with an analytic
+Jacobian and per-embedding quality diagnostics. Graph edges specify a
+starting guess; they are not bond orders, stationary structures, or
+constraints for later optimization. This command launches no electronic
+calculations. Cite ORACLE following [`CITATION.cff`](../../CITATION.cff)
+and report the degree bounds and number of starts.

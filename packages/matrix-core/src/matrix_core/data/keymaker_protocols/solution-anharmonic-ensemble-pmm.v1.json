@@ -1,0 +1,60 @@
+{
+  "schema": "matrix.keymaker.protocol_manifest.v1",
+  "protocol_id": "solution-anharmonic-ensemble-pmm.v1",
+  "manifest_version": "1.0.0",
+  "status": "approved",
+  "owner_operation": "seraph",
+  "entrypoint": "KEYMAKER",
+  "title": "Solution spectroscopy from perception to anharmonic reference and PMM ensemble",
+  "summary": "Execute owner handoffs for ORACLE perception, spherical-library solvent cavity/ellipsoid construction, MIFUNE equilibration and production, conditional CYPHER clustering, LINK/TRINITY representative requirements and finite-temperature reference-plus-PMM assembly. Integration success is not a molecular accuracy certificate.",
+  "calculation_protocol": "spectroscopy.variational.v1",
+  "aliases": [
+    "solution_spectroscopy",
+    "anharmonic_solution_ensemble"
+  ],
+  "dependencies": [
+    "beyond-pmm-tight-binding.v1",
+    "trinity-matched-vibrational-spectrum.v1"
+  ],
+  "routes": [
+    {
+      "menu": "prediction_assignment",
+      "action": "seraph.solution_spectroscopy",
+      "option_equals": {}
+    }
+  ],
+  "inputs": [
+    {
+      "name": "request",
+      "schema": "matrix.seraph.solution_protocol_request.v1",
+      "required": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "stage_result",
+      "schema": "matrix.seraph.solution_protocol_stage_result.v1",
+      "required": true
+    }
+  ],
+  "gates": [
+    "Perceive the solute before whole-solvent-molecule cavity carving; freeze atomic and isotope order.",
+    "Pure-solvent boundary parameters are calibrated in a sphere; preserve the atomistic model and test density after transfer to the solute ellipsoid.",
+    "MIFUNE receives a frozen identified analytic field, explicit integration settings, equilibration evidence and restart metadata.",
+    "Cluster within conformational basins and hard quantum-shell membership; use physical conditional probabilities, never GA counts.",
+    "LINK owns reference refinement and ONIOM. TRINITY owns the anharmonic Hamiltonian and jointly transported operators. Missing representative calculations are pending requirements, not completed spectra.",
+    "Use GVPT2 for small amplitudes; use Fourier/DVR for explicit quantum large amplitudes or declared classical sampling, with disjoint coordinate partitions.",
+    "GVPT2+DVR and small-P PDVCI retain perturbative stretches and external dressing; no full-CI promotion is authorized.",
+    "Apply the same motion and operator consistency requirements to each vibronic surface.",
+    "Average finite-temperature anharmonic reference spectra before explicit frame-minus-reference PMM fluctuations. Preserve signed observables and complex operator phases.",
+    "PMM perturbations use an immutable reference basis and shell; reference corrections vanish on both surfaces.",
+    "Finite retained-model thermal populations are distinct from conformer/solvent weights; no unprovided infinite-basis or molecular accuracy certificate is inferred."
+  ],
+  "implementation": {
+    "owner_api": "matrix_seraph.solution_protocol",
+    "action": "run_solution_protocol"
+  },
+  "coordinate_policy": "Explicit rectilinear/curvilinear basis identity, force-field and kinetic hashes, small/large/classical partition and isotope frame on every surface; no implicit operator remapping.",
+  "backend_policy": "Existing owners and parameter libraries only. Production calculations run on verified Oracle or MAC-STUDIO; reuse completed artifacts/checkpoints. The integration contract does not acquire new electronic points by itself.",
+  "change_policy": "new_version_and_explicit_approval"
+}

@@ -5,7 +5,7 @@
 - Charge/multiplicity: 0/1
 - Energy: -74.963063130292 Eh
 - Conversion: `orca_2mkl water -molden`
-- Generated on `oracle.example.invalid` on 2026-07-18.
+- Generated on `oracle.sns.it` on 2026-07-18.
 
 The Molden file deliberately retains ORCA's normalized primitive coefficients.
 It therefore exercises APOC's ORCA-to-common-AO normalization path rather than

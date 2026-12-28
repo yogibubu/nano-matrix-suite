@@ -39,6 +39,8 @@ from matrix_smith import (
     sonic_definition_identity_sha256,
 )
 
+from matrix_chem.topology.torsion_policy import SOFT_EXOCYCLIC_MAYER_ORDER_LIMIT
+
 from .model import save_force_field
 from .protocol import GeometrySource, ZaffFieldLevel, ZaffProtocolManifest
 from .seed_compiler import build_zaff_seed_force_field
@@ -46,7 +48,6 @@ from .seed_compiler import build_zaff_seed_force_field
 
 INITIAL_ZAFF0_SCHEMA = "matrix.architect.initial_zaff0.v1"
 WHOLE_MOLECULE_L0_MAX_HEAVY_ATOMS = 60
-SOFT_EXOCYCLIC_MAYER_ORDER_LIMIT = 1.25
 ZAFF_FAST_MAX_BOND_DRIFT_ANGSTROM = 0.002
 ZAFF_FAST_MAX_ANGLE_DRIFT_DEGREES = 0.2
 # Backward-compatible name retained for callers of the first implementation.

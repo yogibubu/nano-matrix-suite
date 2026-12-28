@@ -565,7 +565,8 @@ def test_architect_diagonal_fit_accepts_molecular_primitive_rank(tmp_path: Path)
         _verify_architect_fit(tmp_path / "fit.json", protocol.sha256)
 
 
-def test_architect_water_mp2_reference_keeps_bending_mode_in_fit(tmp_path: Path) -> None:
+@pytest.mark.parametrize('seed_source', ('canonical', 'archived_19040caa5'))
+def test_architect_water_mp2_reference_keeps_bending_mode_in_fit(tmp_path: Path, seed_source: str) -> None:
     from matrix_architect.diagonal_harmonic import (
         DiagonalHarmonicFitRequest, _normal_modes, fit_diagonal_harmonic_zaff,
     )
@@ -610,7 +611,12 @@ def test_architect_water_mp2_reference_keeps_bending_mode_in_fit(tmp_path: Path)
     cm5 = tmp_path / "cm5.json"
     cm5.write_text(json.dumps({"raw_cm5_charges_e": charges.tolist()}))
     seed = tmp_path / "seed.json"
-    seed.write_text(json.dumps(compile_zaff_seed_model(reference["atoms"], coordinates, charges)))
+    if seed_source == 'archived_19040caa5':
+        seed.write_bytes((root/'tests/fixtures/zaff/water-legacy-seed-19040caa5.json').read_bytes())
+        diagonal_reference, coupling_reference = 49.8194688, -0.01700307
+    else:
+        seed.write_text(json.dumps(compile_zaff_seed_model(reference["atoms"], coordinates, charges)))
+        diagonal_reference, coupling_reference = 47.866680287557095, -0.01633603435011309
     stationarity_geometry = write_xyz(
         tmp_path / "water_stationarity.xyzin",
         reference["atoms"],
@@ -625,7 +631,7 @@ def test_architect_water_mp2_reference_keeps_bending_mode_in_fit(tmp_path: Path)
         engine="xyzin",
     ))
     assert fit["excluded_large_amplitude_modes"] == []
-    assert fit["ordinary_mode_metrics"]["rms_error_cm-1"] == pytest.approx(49.8194688, abs=0.01)
+    assert fit["ordinary_mode_metrics"]["rms_error_cm-1"] == pytest.approx(diagonal_reference, abs=0.01)
     assert fit["mode_overlap"]["mean_assigned_overlap"] == pytest.approx(0.9988614, abs=0.001)
     assert fit["pareto"]["acceptance_reached"] is False
     assert fit["stationarity"]["geometry"] == str(stationarity_geometry)
@@ -647,11 +653,11 @@ def test_architect_water_mp2_reference_keeps_bending_mode_in_fit(tmp_path: Path)
     assert coupled_fit["frequency_rms_error_cm-1"] < 1.0e-6
     assert coupled_fit["mean_assigned_mode_overlap"] > 0.99
     assert len(coupled_fit["geminal_xh_couplings"]) == 1
-    assert coupled_fit["geminal_xh_couplings"][0]["force_constant_hartree_per_bohr2"] == pytest.approx(-0.01700307, abs=1.0e-5)
+    assert coupled_fit["geminal_xh_couplings"][0]["force_constant_hartree_per_bohr2"] == pytest.approx(coupling_reference, abs=1.0e-5)
     from matrix_architect.model import load_force_field
     fitted_field = load_force_field(coupled_fit["fitted_field"])
     assert len(fitted_field.geminal_xh_couplings) == 1
-    assert fitted_field.geminal_xh_couplings[0].force_constant_hartree_per_bohr2 == pytest.approx(-0.01700307, abs=1.0e-5)
+    assert fitted_field.geminal_xh_couplings[0].force_constant_hartree_per_bohr2 == pytest.approx(coupling_reference, abs=1.0e-5)
     from matrix_core.canonical_toolchain import _verify_geminal_coupled_fit
 
     _verify_geminal_coupled_fit(coupled, coupled_fit["protocol"]["sha256"])

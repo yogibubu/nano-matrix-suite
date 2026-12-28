@@ -435,7 +435,7 @@ def main() -> None:
         "external_solvator": {
             "program": "ORCA",
             "version": "6.1.1 RELEASE",
-            "host": "Oracle",
+            "host": "oracle.sns.it",
         },
         "coverage_reference_distance_angstrom": REFERENCE_DISTANCE_ANGSTROM,
         "records": records,

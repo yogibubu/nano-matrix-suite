@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "matrix.trinity.solution_reference.v1",
+  "type": "object",
+  "required": [
+    "schema",
+    "basis_id",
+    "coordinate_model",
+    "nuclear_model",
+    "motion_partition",
+    "force_field_sha256",
+    "kinetic_sha256",
+    "producer",
+    "environment_id",
+    "geometry_id",
+    "hamiltonian_cm",
+    "operators"
+  ],
+  "properties": {
+    "schema": {
+      "const": "matrix.trinity.solution_reference.v1"
+    },
+    "basis_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "coordinate_model": {
+      "enum": [
+        "curvilinear",
+        "rectilinear"
+      ]
+    },
+    "nuclear_model": {
+      "enum": [
+        "gvpt2+dvr",
+        "pdvci"
+      ]
+    },
+    "motion_partition": {
+      "type": "object",
+      "required": [
+        "small_amplitude_gvpt2",
+        "large_amplitude_quantum",
+        "classical"
+      ],
+      "properties": {
+        "small_amplitude_gvpt2": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "large_amplitude_quantum": {
+          "type": "object",
+          "additionalProperties": {
+            "enum": [
+              "fourier",
+              "dvr"
+            ]
+          }
+        },
+        "classical": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "stretching_modes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "variational_policy": {
+          "const": "essential_resonance_block_with_perturbative_external_dressing"
+        }
+      }
+    },
+    "force_field_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "kinetic_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "producer": {
+      "type": "string",
+      "minLength": 1
+    },
+    "environment_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "geometry_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "hamiltonian_cm": {
+      "oneOf": [
+        {
+          "type": "array"
+        },
+        {
+          "type": "object",
+          "required": [
+            "real",
+            "imag"
+          ]
+        }
+      ]
+    },
+    "operators": {
+      "type": "object",
+      "minProperties": 1
+    },
+    "thermal_retained_probability": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "exclusiveMinimum": 0,
+      "maximum": 1
+    },
+    "thermal_temperature_K": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "final_surface": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false
+}

@@ -8,6 +8,7 @@ built. The separate full contraction is a test reference only.
 from __future__ import annotations
 
 from functools import lru_cache
+from itertools import islice
 from operator import add, sub
 
 import numpy as np
@@ -100,7 +101,7 @@ def _annihilation_allowed(power, n):
 
 
 def _shift(key):
-    return tuple(u - v for u, v in zip(*key, strict=True))
+    return tuple(map(sub, *key))
 
 
 def _plus(a, b):
@@ -113,8 +114,22 @@ def _minus(a, b):
     return tuple(map(sub, a, b))
 
 
-def _groups(polynomial):
+def _groups(polynomial, *, compact=False):
     groups = {}
+    if compact:
+        # Native packing needs integer shifts, not Python arithmetic on tuples.
+        # Compute exact signed byte differences in bounded batches, retaining
+        # the original primitive-term order within every shift group.
+        iterator = iter(polynomial.items())
+        while batch := list(islice(iterator, 16384)):
+            n = len(batch[0][0][0])
+            powers = np.frombuffer(b''.join(p for key, _ in batch for p in key),
+                                   dtype=np.uint8).reshape(-1, 2, n)
+            shifts = np.subtract(powers[:, 0], powers[:, 1], dtype=np.int8).tobytes()
+            for i, (key, value) in enumerate(batch):
+                shift = shifts[i*n:(i+1)*n]
+                groups.setdefault(shift, {})[key] = value
+        return groups
     for key, value in polynomial.items():
         groups.setdefault(_shift(key), {})[key] = value
     return groups
@@ -148,25 +163,45 @@ def _gf2_reduce(mask, basis):
 class PairReducedField:
     """Field-only coefficients shared by every property and initial state."""
 
-    def __init__(self, frequencies, f3, f4, g1, g2, exclusions, *, tolerance=1e-6):
+    def __init__(self, frequencies, f3, f4, g1, g2, exclusions, *, tolerance=1e-6,
+                 prepare_codes=True, fermi_shifts=(), fermi_numerical_zero_cm=.01):
         self.frequencies = np.asarray(frequencies)
         self.exclusions = {tuple(n): frozenset(map(tuple, partners))
                            for n, partners in exclusions.items()}
         self.tolerance = tolerance
+        # A declared Hamiltonian Fermi partition applies to every virtual
+        # occupation, including spectators beyond the finite root catalog.
+        if not np.isfinite(fermi_numerical_zero_cm) or fermi_numerical_zero_cm < 0:
+            raise ValueError('finite nonnegative Fermi amplitude tolerance required')
+        patterns = set()
+        for raw in fermi_shifts:
+            shift = np.asarray(raw)
+            if (shift.shape != self.frequencies.shape or not np.all(np.isfinite(shift))
+                    or not np.all(shift == np.floor(shift))
+                    or {int(shift[shift>0].sum()), int(-shift[shift<0].sum())} != {1,2}):
+                raise ValueError('integer Fermi 1:2 shifts matching the modes required')
+            key = tuple(map(int, shift)); patterns.add(key); patterns.add(tuple(-v for v in key))
+        self.fermi_shifts = frozenset(patterns)
+        self.fermi_numerical_zero_cm = float(fermi_numerical_zero_cm)
+        self.compact_shifts = not prepare_codes
         cubic, quartic = _hamiltonian_coefficients(f3, f4, g1, g2)
-        self.base = {'c': _groups(cubic), 'h': _groups(quartic)}
+        self.base = {'c': _groups(cubic, compact=self.compact_shifts),
+                     'h': _groups(quartic, compact=self.compact_shifts)}
         self.support = {'c': tuple(self.base['c']), 'h': tuple(self.base['h'])}
         for name in ('a', 'd', 'ad'):
             self.support[name] = self.support['c']
         # Integer codes are additive and unique on every shift reachable at
         # this perturbative order. They screen impossible products before
         # constructing full mode tuples or recursively reducing coefficients.
-        degree=max((sum(map(abs,s)) for shifts in self.support.values() for s in shifts),default=0)
+        degree = (max((sum(map(abs, s)) for name in ('c', 'h') for s in self.support[name]), default=0)
+                  if prepare_codes else 0)
         self.shift_bits=max(1,(2*(2*degree+3)+1).bit_length())
         self.shift_codes={}
-        self.shift_codes={s:self.encode_shift(s) for shifts in self.support.values() for s in shifts}
-        self.support_codes={name:frozenset(self.encode_shift(s) for s in shifts)
-                            for name,shifts in self.support.items()}
+        self.support_codes = {}
+        if prepare_codes:
+            self.shift_codes={s:self.encode_shift(s) for name in ('c', 'h') for s in self.support[name]}
+            self.support_codes={name:frozenset(self.shift_codes[s] for s in shifts)
+                                for name,shifts in self.support.items()}
         self.cache = {}
         self.active_support_cache = {}
         self.coded_support_cache = {}
@@ -185,7 +220,16 @@ class PairReducedField:
 
     def internal(self, n, shift):
         target = _plus(n, shift)
-        return target == n or target in self.exclusions.get(n, ())
+        if target == n or target in self.exclusions.get(n, ()):
+            return True
+        if tuple(shift) not in self.fermi_shifts or min(target) < 0:
+            return False
+        key = np.asarray(shift, np.int8).tobytes() if self.compact_shifts else tuple(shift)
+        polynomial = self.base['c'].get(key, {})
+        if not polynomial:
+            return False
+        value = np.asarray(evaluate_reduced_transition(polynomial, n, target, 1)).item()
+        return abs(value) >= self.fermi_numerical_zero_cm
 
     @staticmethod
     def prune(polynomial, n):
@@ -319,16 +363,18 @@ class PairReducedField:
 class PairReducedProperty:
     """Explicit order-zero/one/two coefficients for one property surface."""
 
-    def __init__(self, field, first, second, third, *, momentum=False):
+    def __init__(self, field, first, second, third, *, momentum=False, prepare_codes=True,
+                 prepare_symmetry=True):
         self.field = field
         self.components = len(first)
-        self.base = {f'p{rank}': _groups(values) for rank, values in enumerate(
+        self.base = {f'p{rank}': _groups(values, compact=field.compact_shifts) for rank, values in enumerate(
             _property_coefficients(first, second, third, momentum))}
         self.support = dict(field.support)
         self.support.update({name: tuple(groups) for name, groups in self.base.items()})
         self.support_codes=dict(field.support_codes)
-        self.support_codes.update({name:frozenset(field.encode_shift(s) for s in shifts)
-                                   for name,shifts in self.support.items() if name in self.base})
+        if prepare_codes:
+            self.support_codes.update({name:frozenset(field.encode_shift(s) for s in shifts)
+                                       for name,shifts in self.support.items() if name in self.base})
         self.p0a_support_cache={}
         self.coded_support_cache = {}
         self._p0a_possible = lru_cache(maxsize=262144)(self._p0a_possible)
@@ -342,11 +388,11 @@ class PairReducedProperty:
         h_basis = _gf2_basis(
             _parity_mask(shift)
             for name in ("c", "h") for shift in field.support[name]
-        )
+        ) if prepare_symmetry else ()
         self.allowed_property_cosets = frozenset(
             _gf2_reduce(_parity_mask(shift), h_basis)
             for name in ("p0", "p1", "p2") for shift in self.support[name]
-        )
+        ) if prepare_symmetry else frozenset()
         self.h_symmetry_basis = h_basis
 
     def may_have_code(self, name, code):

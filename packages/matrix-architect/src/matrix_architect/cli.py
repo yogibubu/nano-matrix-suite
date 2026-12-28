@@ -31,6 +31,7 @@ from .model import (
     save_force_field,
     validate_force_field_derivatives,
 )
+from .parameter_optimizer import ParameterOptimizationProblem, optimize_parameters
 from .library import (
     add_force_field_to_library,
     create_zaff_library,
@@ -140,6 +141,12 @@ def _parser() -> argparse.ArgumentParser:
     )
     build.add_argument("--apoc-grid-level", type=int, default=4)
     build.add_argument("--apoc-charge", type=int)
+    build.add_argument(
+        "--charge",
+        type=int,
+        default=0,
+        help="molecular charge used to audit an explicit CM5 charge file",
+    )
     build.add_argument("--charges-file", type=Path)
     build.add_argument(
         "--charge-model",
@@ -308,12 +315,23 @@ def _parser() -> argparse.ArgumentParser:
     )
     surface_fit.add_argument("problem", type=Path)
     surface_fit.add_argument("--output", type=Path, required=True)
+    radial_fit = sub.add_parser(
+        "fit-radial", help="Select and audit a constrained signed inverse-power radial field")
+    radial_fit.add_argument("problem", type=Path)
+    radial_fit.add_argument("--output", type=Path, required=True)
+    radial_fit.add_argument("--summary", type=Path, help="Write compact acceptance evidence as JSON")
     property_fit = sub.add_parser(
         "fit-property-surface",
         help="Fit scalar, vector or tensor property surfaces with exact constraints",
     )
     property_fit.add_argument("problem", type=Path)
     property_fit.add_argument("--output", type=Path, required=True)
+    parameter_fit = sub.add_parser(
+        "optimize-parameters",
+        help="Optimize a constrained parameter update with molecule-group validation",
+    )
+    parameter_fit.add_argument("problem", type=Path)
+    parameter_fit.add_argument("--output", type=Path, required=True)
     uff_compile = sub.add_parser(
         "uff-compile",
         help="Compile an ARCHITECT UFF model from an ORACLE-enriched geometry",
@@ -556,6 +574,21 @@ def main(argv: Sequence[str] | None = None) -> int:
             f"{result.diagnostics.maximum_constraint_error:.3e}"
         )
         return 0
+    if args.command == "fit-radial":
+        from .radial_fit import fit_signed_radial_surface
+
+        result = fit_signed_radial_surface(json.loads(args.problem.read_text(encoding="utf-8")))
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(json.dumps(result, indent=2, sort_keys=True, allow_nan=False) + "\n",
+                               encoding="utf-8")
+        print(args.output)
+        if args.summary:
+            args.summary.parent.mkdir(parents=True, exist_ok=True)
+            args.summary.write_text(json.dumps(result["summary"], indent=2, allow_nan=False) + "\n",
+                                    encoding="utf-8")
+        print("radial field accepted" if result["accepted"] else "radial field rejected")
+        print(json.dumps(result["summary"], sort_keys=True, allow_nan=False))
+        return 0 if result["accepted"] else 2
     if args.command == "fit-property-surface":
         payload = json.loads(args.problem.read_text(encoding="utf-8"))
         result = fit_property_surface(PropertySurfaceProblem.from_dict(payload))
@@ -572,6 +605,22 @@ def main(argv: Sequence[str] | None = None) -> int:
             f"{diagnostics.free_dimension_after_constraints}; "
             f"weighted RMS {diagnostics.weighted_rms:.8g}; "
             f"max constraint error {diagnostics.maximum_constraint_error:.3e}"
+        )
+        return 0
+    if args.command == "optimize-parameters":
+        payload = json.loads(args.problem.read_text(encoding="utf-8"))
+        result = optimize_parameters(ParameterOptimizationProblem.from_dict(payload))
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(
+            json.dumps(result.to_dict(), indent=2, sort_keys=True) + "\n",
+            encoding="utf-8",
+        )
+        print(args.output)
+        print(
+            f"ridge {result.selected_ridge:.6g}; "
+            f"group-CV RMS {result.cross_validation_rms:.8g}; "
+            f"training RMS {result.training_rms_before:.8g} -> "
+            f"{result.training_rms_after:.8g}"
         )
         return 0
     if args.command == "uff-compile":

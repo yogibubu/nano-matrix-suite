@@ -14,7 +14,7 @@ import numpy as np
 from .advanced_tunneling import rates_from_cumulative_probability
 from .master_equation.molecular_inputs import MicrocanonicalFlux, ResolvedMicrocanonicalFlux
 
-PROTOCOL_ID = 'kinetics-complete-crp.v1'
+PROTOCOL_ID = 'kinetics-complete-crp.v2'
 SCHEMA = 'matrix.kinetics.complete_crp.request.v1'
 
 
@@ -208,14 +208,14 @@ def verify_complete_crp_lock():
     manifest = next(m for m in library.manifests if m.protocol_id == PROTOCOL_ID)
     prefix = 'Implementation lock SHA-256: '
     pins = [gate[len(prefix):] for gate in manifest.payload['gates'] if gate.startswith(prefix)]
-    raw = resources.files('matrix_core').joinpath('data/complete_crp_v1.lock.json').read_bytes()
+    raw = resources.files('matrix_core').joinpath('data/complete_crp_v2.lock.json').read_bytes()
     if len(pins) != 1 or hashlib.sha256(raw).hexdigest() != pins[0]:
         raise RuntimeError('complete CRP implementation lock differs from frozen protocol')
     lock = json.loads(raw)
     for module, expected in lock['modules'].items():
         spec = util.find_spec(module)
         if spec is None or spec.origin is None or hashlib.sha256(Path(spec.origin).read_bytes()).hexdigest() != expected:
-            raise RuntimeError(f'complete CRP scientific owner differs from immutable v1: {module}')
+            raise RuntimeError(f'complete CRP scientific owner differs from immutable v2: {module}')
     return lock
 
 

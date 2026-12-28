@@ -12,7 +12,8 @@ from pathlib import Path
 
 import numpy as np
 
-from .calculator import ANGSTROM_TO_BOHR, GFN2Calculator
+from .calculator import ANGSTROM_TO_BOHR, GFN2Calculator, GFN2Result
+from .sparse_observables import LazyAtomicPairMatrix
 
 
 BOHR_TO_ANGSTROM = 1.0 / ANGSTROM_TO_BOHR
@@ -46,6 +47,17 @@ class OptimizationStep:
 
 
 @dataclass(frozen=True)
+class OptimizationPopulation:
+    charges_electron: np.ndarray
+    bond_orders: np.ndarray | LazyAtomicPairMatrix
+    spin_populations: np.ndarray | None
+
+    @classmethod
+    def from_result(cls, result: GFN2Result) -> OptimizationPopulation:
+        return cls(result.charges_electron, result.bond_orders, result.spin_populations)
+
+
+@dataclass(frozen=True)
 class OptimizationResult:
     coordinates_angstrom: np.ndarray
     energy_hartree: float
@@ -53,6 +65,7 @@ class OptimizationResult:
     iterations: int
     converged: bool
     trajectory: tuple[OptimizationStep, ...]
+    population: OptimizationPopulation | None = None
 
 
 @dataclass(frozen=True)
@@ -343,8 +356,9 @@ def optimize_geometry(
     gradient_tolerance_hartree_per_bohr: float = 3.0e-4,
     maximum_iterations: int = 100,
     maximum_atom_step_bohr: float = 0.20,
+    retain_population: bool = False,
 ) -> OptimizationResult:
-    """Minimize with translation-free Cartesian inverse-BFGS and line search."""
+    """Minimize with inverse-BFGS and optionally retain the final SCC population."""
 
     coordinates = np.asarray(coordinates_angstrom, dtype=float) * ANGSTROM_TO_BOHR
     if coordinates.shape != (len(calculator.atoms), 3):
@@ -355,6 +369,13 @@ def optimize_geometry(
     result = (
         calculator.evaluate(coordinates * BOHR_TO_ANGSTROM)
         if calculator.nn_enabled else calculator._single_point(coordinates)
+    )
+    if not result.converged:
+        raise RuntimeError("Initial electronic state did not converge for geometry optimization")
+    restart_fields = (
+        "_previous_density", "_previous_orthogonal_density",
+        "_previous_coordinates_bohr", "_previous_orbital_energies",
+        "_previous_occupations",
     )
     symmetry_adapter = None
     symmetry_projector = np.eye(dimension)
@@ -385,6 +406,7 @@ def optimize_geometry(
                 iteration,
                 True,
                 tuple(trajectory),
+                OptimizationPopulation.from_result(result) if retain_population else None,
             )
         if iteration == maximum_iterations:
             break
@@ -402,6 +424,10 @@ def optimize_geometry(
         directional_derivative = float(flat_gradient @ direction)
         scale = 1.0
         accepted = None
+        # All line-search trials use the last accepted electronic reference.
+        restart = {name: None if getattr(calculator, name, None) is None
+                   else getattr(calculator, name).copy()
+                   for name in restart_fields}
         while scale >= 1.0e-4:
             trial_coordinates = coordinates + scale * direction.reshape(-1, 3)
             if symmetry_adapter is not None:
@@ -415,9 +441,14 @@ def optimize_geometry(
                 calculator.evaluate(trial_coordinates * BOHR_TO_ANGSTROM)
                 if calculator.nn_enabled else calculator._single_point(trial_coordinates)
             )
-            if trial.energy_hartree <= result.energy_hartree + 1.0e-4 * scale * directional_derivative:
+            if (trial.converged and trial.energy_hartree <= result.energy_hartree
+                    + 1.0e-4 * scale * directional_derivative):
                 accepted = (trial_coordinates, trial)
                 break
+            # A failed electronic solve cannot define a geometry step or a
+            # Hessian update. Backtrack with the original restart instead.
+            for name, value in restart.items():
+                setattr(calculator, name, None if value is None else value.copy())
             scale *= 0.5
         if accepted is None:
             break

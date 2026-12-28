@@ -606,7 +606,7 @@ def add_commands(sub, *, root: Path) -> None:
     link_optimize_run.add_argument(
         "--compute-final-hessian",
         action="store_true",
-        help="Explicitly request the final Hessian and its finite-difference energies",
+        help="Calculate and classify the final Cartesian Hessian",
     )
     link_optimize_run.add_argument(
         "--minimum-recovery",
@@ -665,7 +665,11 @@ def add_commands(sub, *, root: Path) -> None:
             "frequency separation is at most this value (default: 10.0)"
         ),
     )
-    link_optimize_run.add_argument("--skip-irc", action="store_true")
+    irc_options = link_optimize_run.add_mutually_exclusive_group()
+    irc_options.add_argument(
+        "--verify-irc", action="store_true", help="Verify both IRC branches after optimization"
+    )
+    irc_options.add_argument("--skip-irc", action="store_true", help="Skip IRC verification (default)")
     link_optimize_run.add_argument("--irc-step-size", type=float, default=0.05)
     link_optimize_run.add_argument("--irc-max-steps", type=int, default=64)
     link_optimize_run.add_argument("--irc-gradient-tolerance", type=float, default=1.0e-4)
@@ -701,6 +705,18 @@ def add_commands(sub, *, root: Path) -> None:
     link_optimize_run.add_argument("--max-displacement-tolerance", type=float)
     link_optimize_run.add_argument("--rms-displacement-tolerance", type=float)
     link_optimize_run.add_argument("--fd-step", type=float, default=0.005)
+    link_optimize_run.add_argument(
+        "--fd-calibrated-step", action="append", nargs=2, default=[], metavar=("LABEL", "BOHR"),
+        help="Set the centered gradient step for a quadraticized direction along its normalized tangent",
+    )
+    link_optimize_run.add_argument(
+        "--fd-calibrated-signed-step", action="append", nargs=2, default=[], metavar=("LABEL", "BOHR"),
+        help="Set a centered gradient step on the signed ESALC-I coordinate, as in the parabolic model",
+    )
+    link_optimize_run.add_argument(
+        "--fd-forward-error-budget", type=float, metavar="HARTREE",
+        help="Calibrate the forward gradient step using the energy-difference error budget",
+    )
     link_optimize_run.add_argument("--fd-hard-characteristic-scale", type=float, default=0.05)
     link_optimize_run.add_argument("--fd-soft-characteristic-scale", type=float, default=0.20)
     link_optimize_run.add_argument("--fd-min-step", type=float, default=2.0e-3)
@@ -768,6 +784,7 @@ def add_commands(sub, *, root: Path) -> None:
     link_optimize_run.add_argument(
         "--initial-hessian-model",
         choices=(
+            "identity",
             "lindh_swart_special",
             "berny",
             "almloef",
@@ -791,6 +808,26 @@ def add_commands(sub, *, root: Path) -> None:
             "Dense RFO (default), Morse/Gaussian/periodic quadraticized RFO, "
             "bounded L-BFGS, or property-gated automatic selection"
         ),
+    )
+    link_optimize_run.add_argument(
+        "--standard-trust-solver",
+        choices=("rfo", "newton"),
+        default="rfo",
+        help="Choose the minimum step solver in quadraticized coordinates with standard trust",
+    )
+    link_optimize_run.add_argument(
+        "--profile-trust-solver",
+        choices=("off", "rfo", "newton"),
+        default="off",
+        help=(
+            "For quadraticized minima, choose RFO or Newton with trust semiaxes "
+            "estimated on a separate GFN2-xTB energy and gradient surface"
+        ),
+    )
+    link_optimize_run.add_argument(
+        "--profile-trust-backend",
+        choices=("matrix-gfn2", "hf-sto-3g"),
+        help="Low-level energy and gradient surface for the trust profiles (default: GFN2-xTB)",
     )
     link_optimize_run.add_argument("--lbfgs-history", type=int, default=8)
     link_optimize_run.add_argument("--lbfgs-min-active-coordinates", type=int, default=512)
@@ -1073,8 +1110,16 @@ def add_commands(sub, *, root: Path) -> None:
     link_optimize_gf.add_argument("--transition-mode", type=int, default=1)
     link_optimize_gf.add_argument("--transition-mode-overlap-threshold", type=float, default=0.5)
     link_optimize_gf.add_argument("--allow-approximate-final-hessian", action="store_true")
-    link_optimize_gf.add_argument("--compute-final-hessian", action="store_true")
-    link_optimize_gf.add_argument("--skip-irc", action="store_true")
+    link_optimize_gf.add_argument(
+        "--compute-final-hessian",
+        action="store_true",
+        help="Calculate and classify the final Cartesian Hessian",
+    )
+    irc_options = link_optimize_gf.add_mutually_exclusive_group()
+    irc_options.add_argument(
+        "--verify-irc", action="store_true", help="Verify both IRC branches after optimization"
+    )
+    irc_options.add_argument("--skip-irc", action="store_true", help="Skip IRC verification (default)")
     link_optimize_gf.add_argument("--irc-step-size", type=float, default=0.05)
     link_optimize_gf.add_argument("--irc-max-steps", type=int, default=64)
     link_optimize_gf.add_argument("--irc-gradient-tolerance", type=float, default=1.0e-4)

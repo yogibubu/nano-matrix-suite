@@ -91,7 +91,15 @@ class GaussianPolynomialField:
 def fit_gaussian_polynomial_field(coordinates, orders, observations, *, lengthscales,
                                   relative_ridge, parity=0, zero_jet_orders=(),
                                   derivative_weights=None, interaction_order=0,
-                                  degree=12,gaussian_envelope=True,maximum_interaction_degree=None):
+                                  degree=12,gaussian_envelope=True,maximum_interaction_degree=None,
+                                  observation_mask=None):
+    """Fit measured jets; a mask leaves unavailable derivatives unobserved.
+
+    The mask has shape (derivative order, geometry), shared by vector outputs.
+    Masked values may be NaN and never enter the regression or its diagnostics.
+    This allows existing Hessians at a few references to supplement energies
+    and gradients at other geometries without inventing derivative values.
+    """
     q = np.asarray(coordinates, float); y = np.asarray(observations, float)
     if q.ndim != 2:raise ValueError('Coordinate matrix required')
     ell = np.asarray(lengthscales, float); d = q.shape[1]
@@ -101,10 +109,16 @@ def fit_gaussian_polynomial_field(coordinates, orders, observations, *, lengthsc
     expected = {o for o in product(range(jets+1), repeat=d) if sum(o) <= jets} if jets >= 0 else set()
     if set(zero) != expected:
         raise ValueError('Explicit features require a complete zero reference jet')
+    observed=(np.ones((len(orders),len(q)),dtype=bool) if observation_mask is None
+              else np.asarray(observation_mask))
+    if (observed.dtype!=np.dtype(bool) or observed.shape!=(len(orders),len(q))
+            or not np.all(np.any(observed,axis=0))):
+        raise ValueError('Boolean derivative mask must observe every supplied geometry')
     if (q.ndim != 2 or y.ndim != 3 or y.shape[:2] != (len(orders), len(q))
             or ell.shape != (d,) or np.any(ell <= 0) or parity not in (-1, 0, 1)
             or not 0 < relative_ridge < 1 or not 0 <= interaction_order <= d or degree <= jets
-            or not all(np.all(np.isfinite(v)) for v in (q, y, ell))):
+            or not all(np.all(np.isfinite(v)) for v in (q, ell))
+            or not np.all(np.isfinite(y[observed]))):
         raise ValueError('Finite matching Gaussian-polynomial Hermite data required')
     components = (tuple(range(d)),) if not interaction_order else tuple(
         a for n in range(1, interaction_order+1) for a in combinations(range(d), n))
@@ -121,16 +135,20 @@ def fit_gaussian_polynomial_field(coordinates, orders, observations, *, lengthsc
     weights = np.ones(len(orders)) if derivative_weights is None else np.asarray(derivative_weights, float)
     if weights.shape != (len(orders),) or np.any(weights <= 0):
         raise ValueError('Positive derivative weights required')
-    w = np.repeat(weights, len(q)); A *= w[:, None]
+    selected=observed.ravel()
+    target=y.reshape(-1,y.shape[-1])[selected]
+    A=A[selected]
+    w = np.repeat(weights, len(q))[selected]; A *= w[:, None]
     if A.shape[1]==0:
         return GaussianPolynomialField(ell,tuple(blocks),np.zeros((0,y.shape[-1])),parity,jets,gaussian_envelope),dict(feature_count=0,effective_rank=0,reference_jet_policy='No residual features of declared degree and parity')
     U, singular, Vt = np.linalg.svd(A, full_matrices=False)
     ridge = relative_ridge*singular[0]**2
-    coefficients = Vt.T @ ((singular/(singular**2+ridge))[:, None]*(U.T @ (y.reshape(len(A), -1)*w[:, None])))
+    coefficients = Vt.T @ ((singular/(singular**2+ridge))[:, None]*(U.T @ (target*w[:, None])))
     model = GaussianPolynomialField(ell, tuple(blocks), coefficients, parity, jets,gaussian_envelope)
-    error = A@coefficients-y.reshape(len(A), -1)*w[:, None]
+    error = A@coefficients-target*w[:, None]
     return model, dict(weighted_training_RMS=float(np.sqrt(np.mean(error**2))),
                        feature_count=A.shape[1], degree=degree,
                        effective_rank=int(np.sum(singular**2 > ridge)),
+                       observed_jet_count=int(sum(selected)),
                        relative_ridge=float(relative_ridge), ridge=float(ridge),
                        reference_jet_policy='Exact by minimum feature degree; no kernel subtraction')

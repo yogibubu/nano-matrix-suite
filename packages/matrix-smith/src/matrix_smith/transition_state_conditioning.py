@@ -117,19 +117,41 @@ def _b_orthogonal_salc_block_candidate(
     definition: GICDefinition,
     *,
     block_families: tuple[str, ...],
+    require_same_domain: bool = False,
 ) -> GICDefinition | None:
-    """B-orthogonalize one declared macrofamily, separately in every irrep."""
+    """B-orthogonalize a declared block within its irrep/domain contract.
+
+    Domain ownership is frozen ORACLE metadata, separate from a primitive's
+    semantic label. A composite with missing or inequivalent source domains
+    is ineligible for a domain-local block. TS_RADIAL explicitly relaxes
+    domain equality; its material-gain/locality gate is unchanged.
+    """
 
     primitive_by_id = {
         primitive.identifier: primitive for primitive in definition.primitives
     }
     family_set = frozenset(block_families)
     family_order = {family: index for index, family in enumerate(block_families)}
-    groups: dict[str, list[int]] = {}
+    groups: dict[tuple[str, str], list[int]] = {}
     for index, gic in enumerate(definition.gics):
         families = _gic_source_families(gic, primitive_by_id=primitive_by_id)
+        terms = gic.coefficients or ((gic.primitive_id, 1.0),)
+        if any(primitive_by_id[primitive_id].semantic_type in {"DISTANCE_ONLY", "TS_SUPPORT_DISTANCE"}
+               for primitive_id, coefficient in terms if coefficient != 0.0):
+            continue
         if families and families.issubset(family_set):
-            groups.setdefault(gic.irrep, []).append(index)
+            domain = ""
+            if require_same_domain:
+                terms = gic.coefficients or ((gic.primitive_id, 1.0),)
+                domains = {
+                    primitive_by_id[primitive_id].domain_id
+                    for primitive_id, coefficient in terms
+                    if coefficient != 0.0
+                }
+                if len(domains) != 1 or "" in domains:
+                    continue
+                domain = next(iter(domains))
+            groups.setdefault((gic.irrep, domain), []).append(index)
     if not any(len(indices) > 1 for indices in groups.values()):
         return None
 
@@ -255,6 +277,7 @@ def _condition_transition_state_salc_blocks(
             candidate = _b_orthogonal_salc_block_candidate(
                 current,
                 block_families=block.families,
+                require_same_domain=block.require_same_domain,
             )
             if candidate is None:
                 continue
@@ -769,10 +792,30 @@ def _with_prescribed_distance_only_primitives(
 def _with_transition_state_reaction_distance_family(
     candidates: tuple[GICPrimitive, ...],
     pairs: tuple[tuple[int, int], ...],
+    *,
+    coordinate_atlas_contract: OracleCoordinateAtlasContract | None = None,
 ) -> tuple[GICPrimitive, ...]:
     """Keep ORACLE's reaction kernel separate from ordinary valence stretches."""
 
     reaction_pairs = {tuple(sorted(pair)) for pair in pairs}
+    distance_only_pairs = set()
+    support_pairs = set()
+    if coordinate_atlas_contract is not None:
+        from matrix_chem.coordinate_atlas_contract import (
+            COORDINATE_REACTION_DISTANCE_ONLY, COORDINATE_TS_SUPPORT,
+        )
+
+        for decision in coordinate_atlas_contract.interactions:
+            if decision.coordinate_role in {COORDINATE_REACTION_DISTANCE_ONLY, COORDINATE_TS_SUPPORT}:
+                if decision.endpoint_a[0] != "ATOM" or decision.endpoint_b[0] != "ATOM":
+                    raise GICForgeContractError("distance-only kernel needs atom endpoints")
+                pair = tuple(sorted((int(decision.endpoint_a[1]), int(decision.endpoint_b[1]))))
+                target = distance_only_pairs if decision.coordinate_role == COORDINATE_REACTION_DISTANCE_ONLY else support_pairs
+                target.add(pair)
+        if distance_only_pairs.intersection(support_pairs):
+            raise GICForgeContractError("a TS pair has conflicting direct-only/support roles")
+        if not (distance_only_pairs | support_pairs).issubset(reaction_pairs):
+            raise GICForgeContractError("distance-only pairs are missing from the frozen TS kernel")
     if not reaction_pairs:
         return candidates
     count = 0
@@ -796,7 +839,9 @@ def _with_transition_state_reaction_distance_family(
                 family="TS_REACTION_DISTANCE",
                 provenance="ORACLE_TS_CONTRACT",
                 semantic_id=f"TS_REACTION_DISTANCE_{pair[0]}_{pair[1]}",
-                semantic_type="REACTION_DISTANCE",
+                semantic_type=("DISTANCE_ONLY" if pair in distance_only_pairs
+                               else "TS_SUPPORT_DISTANCE" if pair in support_pairs
+                               else "REACTION_DISTANCE"),
             )
         )
     if materialized != reaction_pairs:

@@ -1,0 +1,18 @@
+# Unified local and normal X–H spectroscopy protocol
+
+Version: `trinity-local-normal-vcd.v1`. Changes require a new version and explicit user approval. The executable owner is `matrix_trinity.local_xh_protocol`; KeyMaker exposes `--qualify-xh-spectrum`. Its numerical limits are frozen with the installed protocol fingerprint.
+
+1. Define individual curvilinear X–H distances and a curvilinear normal complement. Exclude mixed quadratic terms only while constructing independent local directions. Retain the complete quadratic force and kinetic matrices for the subsequent Hamiltonian. Record units, geometry, stereochemistry and operator phases.
+2. Acquire the common quartic and property fields. Apply electronic curvature replacements to the same coordinate directions and preserve any residual forces. Jointly transport potential, kinetic and property operators when changing the reference; stationary use requires a qualified stationary reference.
+3. Build VP2TD once, including the full anharmonicity matrix X, resonance polyads and signed electric/magnetic transition operators. Use its energies, couplings and intensities to choose a limited promotion set before consulting experiment. Never recompute external small-amplitude states during refinement.
+4. For each promoted X–H distance preserve K2, K3 and K4 analytically in inverse distance, with De = 9 K2³/(2 K3²). Use `zaff-inverse-distance-morse-depth.v1`; no wider radial fit, chosen dissociation depth or additional electronic radial points are allowed. Solve the analytic one-dimensional potential, save its low eigenvectors, and project coordinate/momentum products before pruning. Contract coupled blocks again before adding further couplings.
+5. Subtract only the promoted perturbative contributions and restore those interactions variationally, including the mixed quadratic terms. Retain the external contribution through the saved X matrix. Reuse checkpoints. Count each physical eigenstate once even if several perturbative seeds reach it.
+6. Compute infrared and vibrational circular dichroism strengths from the same Hamiltonian, eigenstates and reference ground. An atomic axial tensor contracts velocity: the canonical magnetic operator uses B(q) = A(q)G(q) and the Hermitian product {B(q),p}/2. Replacing G(q) by fixed harmonic frequencies away from the reference is forbidden. Preserve the declared handedness and sign convention; verify them independently against the source calculation.
+
+## Mandatory numerical qualification
+
+The executable gate independently computes original-Hamiltonian residuals, orthogonality, common-ground identity, unchanged X, radial and coupled-basis convergence, signed-intensity convergence, harmonic/operator-reference controls and agreement with an independently converged property-driven spectral response. Missing arrays or a failed check raise an error. The owner writes a qualified spectrum only after every check passes; failed requests never overwrite a final result.
+
+The standard bounds are 1e-5 cm⁻¹ for Ritz residuals, 1e-8 for orthonormality, 0.01 cm⁻¹ for radial origins, 0.15 cm⁻¹ for coupled origins, 2% for both infrared and signed circular-dichroism basis controls, 1% for targeted spectral completeness and 0.2% for the independent response control. Match states or whole interacting polyads before comparing bases. All controls use identical potential, kinetic and property models and identical broadening, with no empirical shifts, sign changes or intensity rescaling.
+
+Agreement with experiment is a separate scientific result. Passing numerical controls never authorizes a claim of experimental agreement. Keep calculations failing these controls outside the final molecular validation.

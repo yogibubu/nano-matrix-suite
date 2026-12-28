@@ -235,3 +235,55 @@ def test_metric_hot_fermi_neighbors_and_solver_agree():
                                resonance_policy="intensity", max_quanta=4)
     edge = next(e for e in result.resonances if {result.states[e["i"]], result.states[e["j"]]} == {a, b})
     assert edge["coefficient_max"] == pytest.approx(actual / 50)
+
+
+def test_yang_bloino_published_selection_scores():
+    def screen(kind, gap, coupling, numerators=None):
+        return pair_decision(
+            kind=kind, gap_cm=gap, coupling_cm=coupling, numerators_cm=numerators,
+            criteria=IntensityResonanceCriteria(), denominator_tolerance_cm=1e-9,
+            numerical_zero_cm=1e-12, policy="yang_bloino",
+        )
+
+    fermi = screen("1-2", 10., 6.)
+    assert fermi["energy_score_cm"] == pytest.approx(6.**4 / 10.**3)
+    assert fermi["energy_selected"]
+    assert not _decision("1-2", 10., 6.)["energy_selected"]
+    weak_dd = screen("1-1", 5., 2., (2., 2.))
+    assert weak_dd["coefficient_selected"] and not weak_dd["energy_selected"]
+    dd22 = screen("2-2", 1., 12., (12., 12.))
+    assert dd22["decision"] != "accepted"
+    assert screen("2-2", 1., 21., (21., 21.))["energy_selected"]
+    assert screen("1-3", 5., 2., (2., 2.))["coefficient_selected"]
+
+
+def test_yang_bloino_hybrid_cubic_product_with_sign_and_far_limit():
+    from matrix_trinity.resonance_screening import hybrid_dd_term
+
+    gap = 0.2
+    corrected = np.hypot(gap / 2, 3.) - gap / 2
+    assert hybrid_dd_term(9., gap) == pytest.approx(corrected)
+    assert hybrid_dd_term(-9., -gap) == pytest.approx(corrected)
+    assert hybrid_dd_term(9j, gap) == pytest.approx(1j * corrected)
+    assert hybrid_dd_term(9., 0.) == 0
+    assert hybrid_dd_term(9., 1e6) == pytest.approx(9e-6)
+
+
+def test_yang_bloino_profile_in_full_and_adaptive_solvers():
+    f3, f4 = np.zeros((2,) * 3), np.zeros((2,) * 4)
+    for indices in set(permutations((0, 0, 0, 1))):
+        f4[indices] = 24.
+    field = _field((1000., 1005.), f3, f4)
+    policy = {"resonance_policy": "yang_bloino"}
+    fixed = solve_sonic_gvpt2(field, max_quanta=2, **policy)
+    adaptive = solve_sonic_gvpt2_adaptive(field, max_total_quanta=2, energy_tolerance_cm=0.01, **policy)
+    assert np.allclose(fixed.fundamentals_cm, adaptive.fundamentals_cm, atol=1e-10)
+    for result in (fixed, adaptive):
+        assert result.diagnostics["resonance_screening"]["profile"] == "yang-bloino-2022"
+        assert result.diagnostics["resonance_screening"]["dd11_hamiltonian_threshold_cm"] == 10.
+        edge = next(row for row in result.resonances
+                    if {result.states[row["i"]], result.states[row["j"]]} == {(1, 0), (0, 1)})
+        assert edge["decision"] == "accepted" and edge["coefficient_selected"]
+        assert not edge["energy_selected"]
+        exclusions = _direct_polyad_exclusions(result)
+        assert (0, 1) in exclusions[(1, 0)]

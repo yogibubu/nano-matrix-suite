@@ -32,6 +32,68 @@ class PureModeDisplacementFit:
     success: bool
 
 
+@dataclass(frozen=True)
+class ModeSubspaceDisplacement:
+    """Deterministic Cartesian displacement in a selected normal-mode subspace."""
+
+    coordinates_angstrom: np.ndarray
+    coefficients: np.ndarray
+    maximum_atom_displacement_angstrom: float
+
+
+def build_mode_subspace_displacement(
+    source_coordinates_angstrom: np.ndarray,
+    cartesian_modes: np.ndarray,
+    coefficients: Sequence[float],
+    *,
+    maximum_atom_displacement_angstrom: float,
+) -> ModeSubspaceDisplacement:
+    """Build a mass-unweighted, bounded displacement from selected modes.
+
+    ``cartesian_modes`` may be shaped as ``(n_modes, 3N)`` or ``(n_modes, N, 3)``.
+    The coefficient vector defines the direction within the supplied subspace;
+    its overall scale is removed and the resulting Cartesian displacement is
+    normalized to the requested maximum per-atom amplitude.  This keeps the
+    construction independent of the arbitrary normalization and sign of
+    degenerate eigenvectors while leaving the selected subspace explicit.
+    """
+
+    source = np.asarray(source_coordinates_angstrom, dtype=float)
+    modes = np.asarray(cartesian_modes, dtype=float)
+    weights = np.asarray(coefficients, dtype=float).reshape(-1)
+    if source.ndim != 2 or source.shape[1] != 3:
+        raise ValueError("source coordinates must have shape (N, 3)")
+    if modes.ndim == 3:
+        if modes.shape[1:] != source.shape:
+            raise ValueError("mode array has the wrong atom dimension")
+        modes = modes.reshape((modes.shape[0], -1))
+    if modes.ndim != 2 or modes.shape[1] != source.size:
+        raise ValueError("cartesian modes must have shape (n_modes, 3N)")
+    if weights.shape != (modes.shape[0],):
+        raise ValueError("coefficient count must equal the number of modes")
+    if not np.all(np.isfinite(source)) or not np.all(np.isfinite(modes)):
+        raise ValueError("source coordinates and modes must be finite")
+    if not np.all(np.isfinite(weights)) or np.linalg.norm(weights) <= 1.0e-14:
+        raise ValueError("mode coefficients must be finite and nonzero")
+    amplitude = float(maximum_atom_displacement_angstrom)
+    if not np.isfinite(amplitude) or amplitude <= 0.0:
+        raise ValueError("maximum atom displacement must be positive")
+    weights = weights / np.linalg.norm(weights)
+    direction = weights @ modes
+    direction = direction.reshape(source.shape)
+    maximum = float(np.max(np.linalg.norm(direction, axis=1), initial=0.0))
+    if not np.isfinite(maximum) or maximum <= 1.0e-14:
+        raise ValueError("selected mode subspace has zero Cartesian displacement")
+    displacement = amplitude * direction / maximum
+    return ModeSubspaceDisplacement(
+        coordinates_angstrom=source + displacement,
+        coefficients=weights,
+        maximum_atom_displacement_angstrom=float(
+            np.max(np.linalg.norm(displacement, axis=1), initial=0.0)
+        ),
+    )
+
+
 def fit_pure_mode_displacement(
     source_coordinates_angstrom: np.ndarray,
     target_coordinates_angstrom: np.ndarray,
@@ -224,9 +286,11 @@ def distort_index_two_transition_state(
 
 
 __all__ = [
+    "ModeSubspaceDisplacement",
     "PureModeDisplacementFit",
     "TransitionStateModeDistortion",
     "assign_mode_irreps_by_overlap",
     "distort_index_two_transition_state",
     "fit_pure_mode_displacement",
+    "build_mode_subspace_displacement",
 ]

@@ -3,6 +3,7 @@
 
 import argparse
 import json
+import socket
 from pathlib import Path
 from time import perf_counter
 
@@ -64,9 +65,9 @@ if __name__ == "__main__":
     p.add_argument("--polar", type=int, default=120)
     p.add_argument("--quadrature", type=int, default=40)
     a = p.parse_args()
-    from matrix_sparks.execution import require_compute_host
-
-    host = require_compute_host()
+    host = socket.gethostname().lower()
+    if "oracle" not in host and host != "mac.homenet.telecomitalia.it":
+        raise SystemExit(f"Unverified compute host: {host}")
     tick = perf_counter()
     r = read_continuum(a.directory / "fort.20")
     initial = assemble([(l, 0) for l in [0, 2, 4, 6, 8]], 1, a.polar, a.quadrature)

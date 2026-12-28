@@ -35,6 +35,18 @@ def prepare_mcpdft_reference(atoms, coordinates_angstrom, *, basis, charge,
               basis=basis, charge=int(charge), spin=int(multiplicity)-1,
               symmetry=True, symmetry_subgroup=symmetry_subgroup,
               verbose=4, max_memory=int(memory_mb))
+    # Real open-shell components of a degenerate linear/atomic irrep need
+    # distinct Abelian labels to avoid occupation swapping in ROHF. Retain
+    # the detected full molecular symmetry and use the resident backend's
+    # subgroup representation. Explicit/common-state symmetry remains input.
+    representation = dict(requested_subgroup=symmetry_subgroup,
+                          detected_full_group=mol.topgroup, automatic=False)
+    if symmetry_subgroup is None and electronic_reference_checkpoint is None and mol.spin:
+        subgroup = {'Coov': 'C2v', 'Dooh': 'D2h', 'SO3': 'D2h'}.get(mol.groupname)
+        if subgroup is not None:
+            mol.build(symmetry_subgroup=subgroup)
+            representation['automatic'] = True
+    representation['calculation_group'] = mol.groupname
     mf = scf.ROHF(mol) if mol.spin else scf.RHF(mol)
     if checkpoint is not None:
         from pathlib import Path
@@ -62,6 +74,7 @@ def prepare_mcpdft_reference(atoms, coordinates_angstrom, *, basis, charge,
         from pyscf.scf.hf_symm import get_wfnsym
         mc.fcisolver.wfnsym = get_wfnsym(mf)
     return mc, dict(electronic_reference=state_reference,
+                    electronic_symmetry_representation=representation,
                     reference_internal_stability=stability_record,
                     reference_scf_solver=reference_solver)
 
