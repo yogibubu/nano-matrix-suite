@@ -1,0 +1,162 @@
+{
+  "status": "PASS",
+  "host": "Mac-2.homenet.telecomitalia.it",
+  "backend": "mps",
+  "gates": {
+    "native_map_max_bohr": 1e-10,
+    "fp32_max_force_Eh_per_bohr": 1e-05,
+    "fp32_energy_per_water_kcal_mol": 0.001,
+    "nve_range_kcal_mol_per_water": 0.01,
+    "nve_steps": 200,
+    "timestep_fs": 0.5,
+    "parity_steps": 20
+  },
+  "prepared_sha256": "976f45500f02df663dcae345b5810df37caac65e98801b702e23371fa97c58c4",
+  "parameters_sha256": "1039df9a213e47c8ea820854acadfee8cf5f61119d0981256c782f3978e56616",
+  "source_sha256": {
+    "water": "ac21d7cc2c58d5d50e286bb36a7491412368c7592a7c998fa923a70b7159ddea",
+    "nonbonded": "814da4c5711e5f5ff5dc0cc6481f4c91825003a804d3d43618a2bb40b98bb53b",
+    "rigid": "5b2f43d522bff0c129bfc7d54fead67c318a127a83448e256034cae520a499e8",
+    "gpu": "f914c286a0f26da0bfe8399a13942812630d89f5dbee37d937e4347ac9976768",
+    "evaluator": "0137f44fcceb0f522bc0ea09706cc83e3dfa0b13419cd9a3bdb98f2d0929f052",
+    "evaluator_base": "0137f44fcceb0f522bc0ea09706cc83e3dfa0b13419cd9a3bdb98f2d0929f052",
+    "extension": "c023f82dc728915d7e9bd3d0e46205a38731fc41c6baf5cab3d817ed3fa652aa"
+  },
+  "reference_rigid_sha256": "e2826fa4a13fe6ef6fdf5b807c9fc2b834e39aba0cd0cbb7b799eb9e7b59bb48",
+  "build": {
+    "implementation": "cpp",
+    "architecture": "arm64",
+    "compiler": "clang-21.0",
+    "openmp": false,
+    "maximum_threads": 1,
+    "precision": "float64",
+    "extension": "matrix_mifune._mifune_native",
+    "available": true
+  },
+  "replicas": [
+    {
+      "replica": 1,
+      "water_count": 235,
+      "initial_state_sha256": "58ff5ef2aaafadee1b6a2e4b0730cdcccf51b67db8e56949c1e15494ce8a40f3",
+      "native_map_errors": {
+        "coordinates": 7.105427357601002e-15,
+        "velocities": 5.963111948670274e-19,
+        "momenta": 1.0746958878371515e-13
+      },
+      "old_steps_per_second": 10.09811687674108,
+      "compiled_steps_per_second": 70.95960446303128,
+      "nve": [
+        {
+          "backend": "fmm",
+          "energy_range_per_water_kcal_mol": 0.00010139893463328025,
+          "max_energy_error_per_water_kcal_mol": 0.0,
+          "max_force_error_Eh_per_bohr": 0.0,
+          "steps_per_second": 75.07105003751474
+        },
+        {
+          "backend": "mps",
+          "energy_range_per_water_kcal_mol": 0.00010613021376820179,
+          "max_energy_error_per_water_kcal_mol": 5.921979141734837e-06,
+          "max_force_error_Eh_per_bohr": 1.6743289528442507e-07,
+          "steps_per_second": 146.55828025021955
+        }
+      ],
+      "bitwise_stochastic_restart": true,
+      "fixed_solute": true,
+      "status": "PASS"
+    },
+    {
+      "replica": 2,
+      "water_count": 233,
+      "initial_state_sha256": "f4ca59ad5375b1f06ad2a6e3add772ed7529b898b44187b9bbe46e1a00d55231",
+      "native_map_errors": {
+        "coordinates": 8.881784197001252e-15,
+        "velocities": 6.505213034913027e-19,
+        "momenta": 9.059419880941277e-14
+      },
+      "old_steps_per_second": 10.618356687659189,
+      "compiled_steps_per_second": 72.84900795619671,
+      "nve": [
+        {
+          "backend": "fmm",
+          "energy_range_per_water_kcal_mol": 9.239375630791001e-05,
+          "max_energy_error_per_water_kcal_mol": 0.0,
+          "max_force_error_Eh_per_bohr": 0.0,
+          "steps_per_second": 77.00955965223753
+        },
+        {
+          "backend": "mps",
+          "energy_range_per_water_kcal_mol": 9.567327961408902e-05,
+          "max_energy_error_per_water_kcal_mol": 6.023502285650566e-06,
+          "max_force_error_Eh_per_bohr": 1.6032711086522156e-07,
+          "steps_per_second": 148.70367101852514
+        }
+      ],
+      "bitwise_stochastic_restart": true,
+      "fixed_solute": true,
+      "status": "PASS"
+    },
+    {
+      "replica": 3,
+      "water_count": 233,
+      "initial_state_sha256": "08e4cd92066f6ee89e93464331d9306e8f3beee94ce7c530d5f819a8093e3a28",
+      "native_map_errors": {
+        "coordinates": 7.105427357601002e-15,
+        "velocities": 5.149960319306146e-19,
+        "momenta": 7.993605777301127e-14
+      },
+      "old_steps_per_second": 10.649828348677396,
+      "compiled_steps_per_second": 72.6807019817266,
+      "nve": [
+        {
+          "backend": "fmm",
+          "energy_range_per_water_kcal_mol": 0.00013964152578906306,
+          "max_energy_error_per_water_kcal_mol": 0.0,
+          "max_force_error_Eh_per_bohr": 0.0,
+          "steps_per_second": 76.60164711560455
+        },
+        {
+          "backend": "mps",
+          "energy_range_per_water_kcal_mol": 0.00014616242157142892,
+          "max_energy_error_per_water_kcal_mol": 5.442720052156139e-06,
+          "max_force_error_Eh_per_bohr": 1.5677401073166397e-07,
+          "steps_per_second": 146.4899631134441
+        }
+      ],
+      "bitwise_stochastic_restart": true,
+      "fixed_solute": true,
+      "status": "PASS"
+    },
+    {
+      "replica": 4,
+      "water_count": 238,
+      "initial_state_sha256": "448aeb74c49e5f70ba748db85fbda9ab6f6122c20b1e6bcfb454c177a5774cff",
+      "native_map_errors": {
+        "coordinates": 7.105427357601002e-15,
+        "velocities": 1.0367683274392636e-18,
+        "momenta": 1.1746159600534156e-13
+      },
+      "old_steps_per_second": 9.921588036996106,
+      "compiled_steps_per_second": 71.39112309068265,
+      "nve": [
+        {
+          "backend": "fmm",
+          "energy_range_per_water_kcal_mol": 0.00011124037814045714,
+          "max_energy_error_per_water_kcal_mol": 0.0,
+          "max_force_error_Eh_per_bohr": 0.0,
+          "steps_per_second": 75.80054735972618
+        },
+        {
+          "backend": "mps",
+          "energy_range_per_water_kcal_mol": 0.00011720650945669738,
+          "max_energy_error_per_water_kcal_mol": 5.4996631213945196e-06,
+          "max_force_error_Eh_per_bohr": 1.6631007199868764e-07,
+          "steps_per_second": 144.86759021332247
+        }
+      ],
+      "bitwise_stochastic_restart": true,
+      "fixed_solute": true,
+      "status": "PASS"
+    }
+  ]
+}

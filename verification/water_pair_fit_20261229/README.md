@@ -43,3 +43,40 @@ The fit records bind the selected parent and replacement to a parameter hash.
 Electronic E/G qualification remains separate from physical Cartesian-force,
 virtual-site and composed-minimum checks. This contact-channel qualification
 does not launch or claim a new solvent production trajectory.
+
+## Qualified molecular contact fields
+
+Both final ten-retained/four-excluded fits passed the unchanged E/G gates,
+physical Cartesian-force checks, rigid-motion covariance and composed-well
+checks. Full coefficients, identities and all individual residuals are in
+`indole_fit.json` / `pyridine_fit.json`; the corresponding `*_request.json`
+files reproduce the fitting input through the registered owner.
+
+| Dimer | Maximum excluded energy error / Eh | Maximum excluded scan-gradient error / Eh bohr^-1 | Cartesian FD error / Eh bohr^-1 |
+| --- | ---: | ---: | ---: |
+| Indole--water | 1.32932e-5 | 2.89322e-5 | 1.34849e-11 |
+| Pyridine--water | 6.87402e-6 | 3.42485e-5 | 2.68761e-11 |
+
+The radial minima are 2.09198935 angstrom, -5.00214646 kcal/mol (indole),
+and 1.97018145 angstrom, -8.08399080 kcal/mol (pyridine). The unchanged
+water reference fixes the energy multiplier to 1.4295895934.
+
+## Explicitly authorized new pyridine MD
+
+The user's subsequent instruction authorized four further replicas with the
+qualified parameters. `pyridine_MD_plan.json` records that authorization,
+the preserved original production checkpoints and the standard KeyMaker
+protocol. `pyridine_MD_qualification.json` records all four passing actual
+systems on Mac Studio, with the original 200-step NVE, CPU/MPS parity and
+bitwise stochastic-restart gates. The isolated runtime uses source
+`cba8df38`; installed shared packages and original trajectories are untouched.
+
+The new phase-space states retain positions, velocities, angular momenta and
+random-number streams from each completed original 200 ps run. Cached E/G
+are cleared for the new Hamiltonian; the new local segment clock starts at
+zero. Each replica has 100 ps re-equilibration and 100 ps production under
+the unchanged 0.5 fs, 300 K protocol. Two bounded workers call the existing
+KeyMaker launcher and qualified production handoff, with replicas 3 and 4
+queued after 1 and 2. The runtime directory is
+`/Users/vincenzobarone/Compute/pyridine-water-refined-md-20261229` on Mac Studio.
+MD launch/qualification is not a statement that production is completed.
