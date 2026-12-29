@@ -793,6 +793,15 @@ def write_topology_and_synthons_sections(
             f"{signature_text}"
         )
     replace_section(Path(path), "SYNTHONS", synthon_lines)
+    from .topology.metal_coordination import metal_coordination_section_lines
+    metal_lines = metal_coordination_section_lines(continuous)
+    if metal_lines:
+        replace_section(Path(path), "METAL_COORDINATION", metal_lines)
+    else:
+        lines = read_sectioned_lines(Path(path))
+        from matrix_core import remove_section_from_lines, section_header
+        if any(line.strip().upper() == section_header("METAL_COORDINATION") for line in lines):
+            write_sectioned_lines(Path(path), remove_section_from_lines(lines, "METAL_COORDINATION"))
     return len(discrete.bonds), len(ringset.rings)
 
 

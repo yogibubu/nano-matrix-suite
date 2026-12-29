@@ -18,6 +18,16 @@ except ImportError:
 NATIVE_TOPOLOGY_EXTENSION = "matrix_chem._chem_native"
 
 
+def has_compiled_coordination_switch() -> bool:
+    return _chem_native is not None and hasattr(_chem_native, "coordination_switch_jets")
+
+
+def compiled_coordination_switch_jets(values: np.ndarray) -> np.ndarray:
+    if not has_compiled_coordination_switch():
+        raise RuntimeError("compiled metal-coordination switch is unavailable; rebuild matrix-chem")
+    return np.asarray(_chem_native.coordination_switch_jets(np.asarray(values, dtype=float)))
+
+
 def native_topology_backend(
     workload_size: int,
     requested: str | None = None,
@@ -109,6 +119,8 @@ def compiled_continuous_graph(
 
 
 __all__ = [
+    "has_compiled_coordination_switch",
+    "compiled_coordination_switch_jets",
     "NATIVE_TOPOLOGY_EXTENSION",
     "compiled_elementary_cycle_basis",
     "compiled_continuous_graph",

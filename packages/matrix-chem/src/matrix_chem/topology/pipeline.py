@@ -34,6 +34,8 @@ def build_topology_objects(
     electronic_connectivity=False,
     candidate_pairs=None,
     transitional_contact_policy="compact-protected",
+    metal_bulk_references=None,
+    metal_pair_references=None,
 ):
     """
     Build all topology-related objects from Cartesian coordinates.
@@ -61,7 +63,9 @@ def build_topology_objects(
     # --------------------------------------------------------
     # Perceive connectivity from geometry alone. Electronic observables never
     # create or delete graph edges.
-    cg = ContinuousGraph(coords, Z, candidate_pairs_override=candidate_pairs)
+    cg = ContinuousGraph(coords, Z, candidate_pairs_override=candidate_pairs,
+                         metal_bulk_references=metal_bulk_references,
+                         metal_pair_references=metal_pair_references)
 
     # --------------------------------------------------------
     # Discrete topology (H-robust)
@@ -88,6 +92,8 @@ def build_topology_objects(
             bond_order_overrides=selected_orders,
             connectivity_overrides=(selected_orders if electronic_connectivity else None),
             candidate_pairs_override=candidate_pairs,
+            metal_bulk_references=metal_bulk_references,
+            metal_pair_references=metal_pair_references,
         )
         dg = DiscreteGraph(cg, transitional_contact_policy=transitional_contact_policy)
 
@@ -105,6 +111,7 @@ def build_topology_objects(
         coords=cg.coords,
         neighbors=neighbors,
         coordination_numbers=cg.coordination_numbers,
+        metal_coordination_provider=cg._get_metal_coordination,
     )
     synthons._external_charges = selected_charges or None
     synthons._external_bond_orders = selected_orders or None

@@ -1899,6 +1899,55 @@ PyObject* csr_support_certificate(PyObject*, PyObject* args) {
     return result;
 }
 
+PyObject* coordination_switch_jets(PyObject*, PyObject* args) {
+    PyObject* object;
+    if (!PyArg_ParseTuple(args, "O", &object)) {
+        return nullptr;
+    }
+    auto* input = reinterpret_cast<PyArrayObject*>(
+        PyArray_FROM_OTF(object, NPY_DOUBLE, NPY_ARRAY_IN_ARRAY));
+    if (input == nullptr) {
+        return nullptr;
+    }
+    if (PyArray_NDIM(input) != 2 || PyArray_DIM(input, 1) != 3) {
+        Py_DECREF(input);
+        PyErr_SetString(PyExc_ValueError, "coordination switch requires an (n,3) array");
+        return nullptr;
+    }
+    const npy_intp count = PyArray_DIM(input, 0);
+    const auto* values = static_cast<const double*>(PyArray_DATA(input));
+    for (npy_intp i = 0; i < count; ++i) {
+        const double r = values[3*i], on = values[3*i+1], off = values[3*i+2];
+        if (!std::isfinite(r) || !std::isfinite(on) || !std::isfinite(off) ||
+                r < 0.0 || on <= 0.0 || off <= on) {
+            Py_DECREF(input);
+            PyErr_SetString(PyExc_ValueError, "invalid metal-coordination distance or reference");
+            return nullptr;
+        }
+    }
+    npy_intp dimensions[] = {count, 3};
+    auto* result = reinterpret_cast<PyArrayObject*>(PyArray_SimpleNew(2, dimensions, NPY_DOUBLE));
+    if (result == nullptr) {
+        Py_DECREF(input);
+        return nullptr;
+    }
+    auto* out = static_cast<double*>(PyArray_DATA(result));
+    Py_BEGIN_ALLOW_THREADS
+    for (npy_intp i = 0; i < count; ++i) {
+        const double length = values[3*i+2] - values[3*i+1];
+        const double t = std::clamp((values[3*i] - values[3*i+1])/length, 0.0, 1.0);
+        const double u = 1.0 - t;
+        // The same C2 plateau polynomial as the Python owner; references and
+        // pair screening are supplied by that owner, never redefined here.
+        out[3*i] = u*u*u * (1.0 + 3.0*t + 6.0*t*t);
+        out[3*i+1] = -30.0*t*t*u*u / length;
+        out[3*i+2] = -60.0*t*u*(1.0 - 2.0*t) / (length*length);
+    }
+    Py_END_ALLOW_THREADS
+    Py_DECREF(input);
+    return reinterpret_cast<PyObject*>(result);
+}
+
 PyObject* build_info(PyObject*, PyObject*) {
 #if defined(__aarch64__) || defined(_M_ARM64)
     const char* architecture = "arm64";
@@ -1928,6 +1977,8 @@ PyObject* build_info(PyObject*, PyObject*) {
 }
 
 PyMethodDef methods[] = {
+    {"coordination_switch_jets", coordination_switch_jets, METH_VARARGS,
+     "Compact C2 coordination weights and radial first/second derivatives."},
     {"perceive_continuous_graph", perceive_continuous_graph, METH_VARARGS,
      "Continuous geometry-first graph perception primitives."},
     {"elementary_cycle_basis", elementary_cycle_basis_native, METH_VARARGS,

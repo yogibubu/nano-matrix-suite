@@ -1,5 +1,14 @@
 """Atoms, geometry, topology, rings, symmetry and synthons for MATRIX."""
 
+from .topology.metal_coordination import (
+    BULK_COORDINATION_REFERENCES,
+    METAL_COORDINATION_SCHEMA,
+    BulkCoordinationReference,
+    CoordinationReference,
+    MetalCoordination,
+    calculate_metal_coordination,
+)
+
 from .permutation_inversion import (
     ORACLE_PI_SCHEMA,
     ORACLE_PI_SECTION,
@@ -592,6 +601,12 @@ from .topology.snapshot import (
 from .permutation_inversion_scan import extend_permutation_inversion_from_scan
 
 __all__ = [
+    "BULK_COORDINATION_REFERENCES",
+    "METAL_COORDINATION_SCHEMA",
+    "BulkCoordinationReference",
+    "CoordinationReference",
+    "MetalCoordination",
+    "calculate_metal_coordination",
     "extend_permutation_inversion_from_scan",
     "ORACLE_PI_GRID_SCHEMA",
     "PermutationInversionGridAction",

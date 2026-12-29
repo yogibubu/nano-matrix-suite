@@ -7,7 +7,7 @@ All parameters are collected here to allow easy optimization.
 # Continuous Coordination Number (CNA)
 # ------------------------------------------------------------
 #
-# The continuous coordination number is computed as:
+# Historical proposed covalent definition (not the operative legacy CNA):
 #
 #   g = 0.5 * [ 1 - erf( CNA_ALPHA * ( R / Reff - 1 ) ) ]
 #
@@ -17,7 +17,13 @@ All parameters are collected here to allow easy optimization.
 #
 # The scaling factor CNA_SCALE follows the Grimme philosophy
 # (4/3 in early works) and ensures that
-# standard covalent bonds give g ≈ 1.
+# standard covalent bonds give g ≈ 1. The established covalent graph/synthon
+# path instead uses 0.5*(1+erf(CNA_ALPHA*(Rcov_i+Rcov_j-R))), with distances
+# in angstrom and CNA_ALPHA in inverse angstrom. That path is retained for
+# compatibility. continuous_nonbonded uses CNA_SCALE for its distinct edge
+# exclusion weight, not for covalent CNA. Bulk and metal-ligand coordination
+# are separately defined by topology.metal_coordination; none of these three
+# quantities may silently substitute for another.
 #
 # ------------------------------------------------------------
 

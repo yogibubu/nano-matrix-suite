@@ -10,7 +10,9 @@ Provides:
 - a continuous connectivity weight used only to perceive the graph
 - one chemical bond order: Mayer when supplied, otherwise Pauling
 
-All quantities are continuous and suitable for differentiation.
+Pair CNA weights are smooth. Discrete graph thresholds and legacy downstream
+descriptor branches are not globally differentiable. Bulk/ligand metal
+coordination is exposed separately, with compact C2 weights.
 """
 
 from dataclasses import dataclass
@@ -100,6 +102,8 @@ class ContinuousGraph:
         bond_order_overrides=None,
         connectivity_overrides=None,
         candidate_pairs_override=None,
+        metal_bulk_references=None,
+        metal_pair_references=None,
     ):
         self.coords = np.array(coords, dtype=float, copy=True)
         self.Z = np.array(Z, dtype=int, copy=True)
@@ -375,6 +379,48 @@ class ContinuousGraph:
         self._BO_PI: np.ndarray | None = None
         self._BO_PI_PI: np.ndarray | None = None
         self._standard_radii = standard_radii
+        self._metal_coordination = None
+        self._metal_bulk_references = None if metal_bulk_references is None else dict(metal_bulk_references)
+        self._metal_pair_references = None if metal_pair_references is None else dict(metal_pair_references)
+        self._metal_coordination_missing_reference = None
+        from .metals import is_metal_atomic_number
+        if any(is_metal_atomic_number(number) for number in self.Z):
+            from .metal_coordination import MissingMetalCoordinationReference
+            try:
+                self._get_metal_coordination()
+            except MissingMetalCoordinationReference as exc:
+                # Preserve perception for unsupported bulk phases, but mark the
+                # new channel unavailable rather than emitting a false count.
+                self._metal_coordination_missing_reference = str(exc)
+
+    def _get_metal_coordination(self):
+        """Pickle-safe provider shared by the graph and its atomic synthons."""
+        return self.metal_coordination
+
+    @property
+    def metal_coordination(self):
+        # Bulk and ligand coordination are separate observables. In particular,
+        # do not replace legacy CNA here: its radii, organic topology and
+        # calibrated synthon properties must remain numerically unchanged.
+        if self._metal_coordination is None:
+            from .metal_coordination import (
+                MissingMetalCoordinationReference, calculate_metal_coordination,
+            )
+            if self._metal_coordination_missing_reference is not None:
+                raise MissingMetalCoordinationReference(self._metal_coordination_missing_reference)
+            self._metal_coordination = calculate_metal_coordination(
+                self.coords, self.Z, bulk_references=self._metal_bulk_references,
+                pair_references=self._metal_pair_references,
+            )
+        return self._metal_coordination
+
+    @property
+    def metal_coordination_numbers(self):
+        return self.metal_coordination.metal_metal
+
+    @property
+    def metal_ligand_coordination_numbers(self):
+        return self.metal_coordination.metal_ligand
 
     @property
     def candidate_pairs(self) -> tuple[tuple[int, int], ...]:
@@ -738,7 +784,7 @@ def continuous_coordination_number(i, Z, coords, neighbors, *, distances=None):
 
 
 # ============================================================
-# Effective covalent radius (Pyykkö, C¹ interpolation)
+# Effective covalent radius (legacy tabulated interpolation)
 # ============================================================
 
 

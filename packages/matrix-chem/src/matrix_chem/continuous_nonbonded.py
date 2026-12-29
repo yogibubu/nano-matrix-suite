@@ -42,8 +42,9 @@ def continuous_topology_scaled_pair_derivatives(
 ) -> tuple[float, np.ndarray, np.ndarray]:
     """Evaluate all pairs with smooth 1-2/1-3/1-4 path attenuation.
 
-    Edge membership is the same error-function contribution used in ORACLE's
-    continuous coordination number.  Soft unions of one-, two- and three-edge
+    Edge membership uses a scaled covalent reference for exclusions; it is
+    distinct from legacy covalent CNA and bulk metal coordination. Soft unions
+    of one-, two- and three-edge
     paths replace discrete topological exclusions.  A sparse second-order
     algebra carries the complete analytic chain rule through the path weights.
     """

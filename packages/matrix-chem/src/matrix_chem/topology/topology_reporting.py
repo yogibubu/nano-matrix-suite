@@ -327,6 +327,25 @@ def print_topology_report(
         fh.write(f"Atomic charges source: {charge_source}\n")
         fh.write(f"Bond-order source: {bo_source}\n")
 
+        from .metals import is_metal_atomic_number
+        if any(is_metal_atomic_number(number) for number in Z):
+            fh.write("\nSEPARATE METAL COORDINATION (distances in angstrom)\n")
+            fh.write("Legacy CNA, graph and calibrated synthon properties are unchanged.\n")
+            try:
+                metal = cg.metal_coordination
+            except ValueError as exc:
+                # Missing bulk data are explicit, not zero coordination or a
+                # silently substituted sum of covalent radii.
+                fh.write(f"Metal coordination unavailable: {exc}\n")
+            else:
+                for pair, reference in metal.references.items():
+                    fh.write(f"Z={pair}: plateau={reference.inner_angstrom:.6f}, "
+                             f"cutoff={reference.outer_angstrom:.6f}; {reference.source}\n")
+                for atom, number in enumerate(Z):
+                    if is_metal_atomic_number(number) or metal.metal_ligand[atom] != 0:
+                        fh.write(f"Atom {atom + 1}: metal-metal={metal.metal_metal[atom]:.6f}, "
+                                 f"metal-ligand={metal.metal_ligand[atom]:.6f}\n")
+
         # ========================================================
         # Bonded pairs and bond orders
         # ========================================================

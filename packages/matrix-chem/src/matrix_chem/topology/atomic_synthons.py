@@ -67,7 +67,8 @@ def nval_main_group(Z):
 
 
 class AtomicSynthons:
-    def __init__(self, Z, coords, neighbors, coordination_numbers=None):
+    def __init__(self, Z, coords, neighbors, coordination_numbers=None,
+                 metal_coordination_provider=None):
         self.Z = Z
         self.coords = coords
         self.neighbors = neighbors
@@ -82,6 +83,26 @@ class AtomicSynthons:
         self._bond_order_cache = {}
         self._bond_order_components_cache = {}
         self._effective_radius_cache = np.full(self.natoms, np.nan)
+        self._metal_coordination_provider = metal_coordination_provider
+        self._metal_coordination = None
+
+    @property
+    def metal_coordination(self):
+        if self._metal_coordination is None:
+            if self._metal_coordination_provider is not None:
+                self._metal_coordination = self._metal_coordination_provider()
+            else:
+                from .metal_coordination import calculate_metal_coordination
+                self._metal_coordination = calculate_metal_coordination(self.coords, self.Z)
+        return self._metal_coordination
+
+    def cna_metal(self, i):
+        """Bulk-referenced metal-metal count; never a replacement for cna()."""
+        return float(self.metal_coordination.metal_metal[i])
+
+    def cna_metal_ligand(self, i):
+        """Chemical metal-ligand count, separate from both covalent and bulk CNA."""
+        return float(self.metal_coordination.metal_ligand[i])
 
     # --------------------------------------------------------
     # Continuous coordination number (CNA)
