@@ -1,6 +1,7 @@
 import json
 
 import numpy as np
+import pytest
 from scipy.optimize import minimize
 
 from matrix_sentinel import BasinHoppingStrategy, PointEvaluation, strategy_from_config
@@ -44,3 +45,32 @@ def test_finds_the_lennard_jones_icosahedron_and_resumes():
     energies = [e for e, _ in first.minima]
     assert abs(min(energies) - (-44.326801)) < 1e-3  # Wales and Doye, LJ13
     assert abs(min(e for e, _ in resumed.minima) - min(energies)) < 1e-6
+
+
+def test_unevaluated_checkpoint_is_strict_json_and_resumes_pending_proposals():
+    strategy = BasinHoppingStrategy(np.zeros(9), walkers=2)
+    pending = strategy.propose()
+    saved = json.loads(json.dumps(strategy.state_dict(), allow_nan=False))
+    assert saved["energies"] == [None, None]
+    assert saved["best"] == [None, None]
+    resumed = BasinHoppingStrategy(np.zeros(9), walkers=2)
+    resumed.load_state_dict(saved)
+    assert resumed.propose() == ()  # pending work must not be submitted twice
+    xyz = (0., 0., 0., 2.9, 0., 0., 1.45, 2.5, 0.)
+    evaluations = [PointEvaluation(p.point_id, -1., active_variable_values=xyz) for p in pending]
+    strategy.update(evaluations)
+    resumed.update(evaluations)
+    assert resumed.propose() == strategy.propose()
+
+
+@pytest.mark.parametrize("controls", [
+    {"walkers": 0.5}, {"walkers": True}, {"walkers": "2"},
+    {"steps": 0}, {"steps": 1.5}, {"steps": np.inf},
+    {"restart_after": -1}, {"restart_after": 1.5}, {"seed": -1},
+    {"temperature_hartree": np.nan}, {"temperature_hartree": np.inf},
+    {"nearest_neighbor_angstrom": np.nan}, {"nearest_neighbor_angstrom": 0.},
+    {"energy_resolution_hartree": -1.}, {"rmsd_threshold_angstrom": 0.},
+])
+def test_invalid_basin_hopping_controls_are_rejected(controls):
+    with pytest.raises(ValueError):
+        BasinHoppingStrategy(np.zeros(9), **controls)

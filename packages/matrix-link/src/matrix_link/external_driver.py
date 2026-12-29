@@ -38,6 +38,7 @@ from .sentinel_protocol import (
     contract_digest,
     validate_request,
     validate_response,
+    validate_local_optimization_settings,
 )
 
 
@@ -59,6 +60,8 @@ class ExternalDriverPoint:
     evaluation_owner: str = "link"
     requested_properties: tuple[str, ...] = ("energy",)
     calculator_id: str = "link-default"
+    cartesian_coordinates_angstrom: np.ndarray | None = None
+    local_optimization: Mapping[str, object] | None = None
 
     def __post_init__(self) -> None:
         q = np.asarray(self.q, dtype=float).reshape(-1)
@@ -76,6 +79,16 @@ class ExternalDriverPoint:
         if not calculator_id:
             raise ValueError("calculator_id must be nonempty")
         object.__setattr__(self, "calculator_id", calculator_id)
+        if self.cartesian_coordinates_angstrom is not None:
+            xyz = np.asarray(self.cartesian_coordinates_angstrom, dtype=float)
+            if xyz.ndim != 2 or xyz.shape[1:] != (3,) or not np.isfinite(xyz).all():
+                raise ValueError("local-minimization coordinates must be finite natoms x 3")
+            if owner != "link" or properties != ("energy",):
+                raise ValueError("local minimization needs a LINK-owned energy result")
+            object.__setattr__(self, "cartesian_coordinates_angstrom", xyz)
+            object.__setattr__(self, "local_optimization", validate_local_optimization_settings(self.local_optimization))
+        elif self.local_optimization is not None:
+            raise ValueError("local optimization requires Cartesian coordinates")
 
 
 @dataclass(frozen=True)
@@ -301,6 +314,7 @@ def run_external_driver_loop(
             "restart": {"resumed": bool(resume), "attempt": 1},
             "capabilities": {
                 "batch": True,
+                "cartesian_local_minimization": True,
                 "partial_optimization": True,
                 "scans": ["one-dimensional", "multidimensional"],
                 "link_calculators": sorted(services),
@@ -459,6 +473,7 @@ def _realize_and_evaluate_points(
         and len(calculator_ids) == 1
         and len(property_sets) == 1
         and geometry_filter is None
+        and all(point.local_optimization is None for point in points)
     ):
         calculator_id = next(iter(calculator_ids))
         evaluation_service = services.get(calculator_id)
@@ -504,6 +519,26 @@ def _realize_and_evaluate_points(
                 raise ValueError(f"unknown LINK calculator_id: {point.calculator_id}")
             if evaluation_service.backend is None and not evaluation_service.engine_command.strip():
                 raise ValueError("LINK-owned evaluation needs --backend or --engine-command")
+            if point.cartesian_coordinates_angstrom is not None:
+                from .local_minimum import minimize_cartesian_candidate
+
+                rejection = geometry_filter_rejection(
+                    evaluation_service, point.cartesian_coordinates_angstrom, geometry_filter,
+                )
+                if rejection is not None:
+                    raise ValueError(f"local-minimization candidate rejected: {rejection}")
+                coordinates, result = minimize_cartesian_candidate(
+                    evaluation_service,
+                    point.cartesian_coordinates_angstrom,
+                    point_id=point.point_id,
+                    cycle=cycle,
+                    settings=dict(point.local_optimization),
+                )
+                return _point_record(
+                    point, q=evaluation_service.actual_q(coordinates),
+                    reference_values=reference_values, coordinates=coordinates,
+                    atoms=service.atoms, result=result, service=evaluation_service,
+                )
             coordinates = evaluation_service.coordinates_from_q(point.q)
             rejection = geometry_filter_rejection(
                 evaluation_service,
@@ -881,7 +916,9 @@ def _parse_next_points(
             variable_labels
         ):
             raise ValueError("SENTINEL variable labels do not match the frozen LINK contract")
-        if "variable_values" in raw:
+        if "cartesian_coordinates_angstrom" in raw:
+            q = np.zeros_like(variable_reference_values)
+        elif "variable_values" in raw:
             q = (
                 np.asarray(raw["variable_values"], dtype=float).reshape(-1)
                 - variable_reference_values
@@ -932,6 +969,8 @@ def _parse_next_points(
                 evaluation_owner=evaluation_owner,
                 requested_properties=tuple(raw.get("requested_properties", ("energy",))),
                 calculator_id=calculator_id,
+                cartesian_coordinates_angstrom=raw.get("cartesian_coordinates_angstrom"),
+                local_optimization=raw.get("local_optimization"),
             )
         )
     return tuple(points)
@@ -1081,13 +1120,17 @@ def _write_json(path: Path, payload: dict[str, object]) -> Path:
 
 
 def _point_checkpoint_payload(point: ExternalDriverPoint) -> dict[str, object]:
-    return {
+    payload = {
         "point_id": point.point_id,
         "q": point.q.tolist(),
         "evaluation_owner": point.evaluation_owner,
         "requested_properties": list(point.requested_properties),
         "calculator_id": point.calculator_id,
     }
+    if point.cartesian_coordinates_angstrom is not None:
+        payload["cartesian_coordinates_angstrom"] = point.cartesian_coordinates_angstrom.tolist()
+        payload["local_optimization"] = dict(point.local_optimization)
+    return payload
 
 
 def _point_from_checkpoint(payload: object) -> ExternalDriverPoint:
@@ -1099,6 +1142,8 @@ def _point_from_checkpoint(payload: object) -> ExternalDriverPoint:
         evaluation_owner=str(payload["evaluation_owner"]),
         requested_properties=tuple(str(item) for item in payload["requested_properties"]),
         calculator_id=str(payload.get("calculator_id", "link-default")),
+        cartesian_coordinates_angstrom=payload.get("cartesian_coordinates_angstrom"),
+        local_optimization=payload.get("local_optimization"),
     )
 
 

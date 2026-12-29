@@ -48,6 +48,17 @@ def run_protocol_cycle(
 
     active = request["coordinate_contract"]["active_variables"]
     reference = tuple(float(value) for value in active["reference_values"])
+    basin_hopping = str(config.get("strategy", "")).strip().lower().replace("_", "-") in {
+        "basin-hopping", "bh",
+    }
+    if basin_hopping:
+        if request.get("capabilities", {}).get("cartesian_local_minimization") is not True:
+            raise ValueError("basin hopping requires LINK Cartesian local-minimization support")
+        cartesian = request["points"][0]["cartesian"]
+        atoms = tuple(cartesian["atoms"])
+        if len(atoms) < 3 or len(set(atoms)) != 1:
+            raise ValueError("basin hopping requires a homogeneous cluster of >= 3 atoms")
+        reference = tuple(np.asarray(cartesian["coordinates_angstrom"], dtype=float).ravel())
     strategy = strategy_from_config(
         config,
         reference,
@@ -80,25 +91,30 @@ def run_protocol_cycle(
         config=config,
     )
     proposals = strategy.propose()
+    next_points = []
+    for proposal in proposals:
+        point = {
+            "point_id": proposal.point_id,
+            "evaluation_owner": "link",
+            "calculator_id": proposal.calculator_id or calculator_id,
+            "requested_properties": list(strategy.requested_properties),
+        }
+        if basin_hopping:
+            point["cartesian_coordinates_angstrom"] = np.asarray(proposal.values).reshape(-1, 3).tolist()
+            point["local_optimization"] = config.get("local_optimizer", {})
+        else:
+            point["labels"] = active["variable_labels"]
+            point["variable_values"] = list(proposal.values)
+        next_points.append(point)
     response: dict[str, object] = {
         "schema": "matrix.link.sentinel.response.v1",
-        "protocol_version": "1.0",
+        "protocol_version": "1.1" if basin_hopping else "1.0",
         "run_id": request["run_id"],
         "transaction_id": request["transaction_id"],
         "cycle": request["cycle"],
         "status": "continue" if proposals else "complete",
         "evaluations": [],
-        "next_points": [
-            {
-                "point_id": proposal.point_id,
-                "labels": active["variable_labels"],
-                "variable_values": list(proposal.values),
-                "evaluation_owner": "link",
-                "calculator_id": proposal.calculator_id or calculator_id,
-                "requested_properties": list(strategy.requested_properties),
-            }
-            for proposal in proposals
-        ],
+        "next_points": next_points,
     }
     checkpoint = {
         "strategy": str(config.get("strategy", "")),
@@ -138,9 +154,17 @@ def _evaluations_from_request(
 ) -> tuple[PointEvaluation, ...]:
     evaluations: list[PointEvaluation] = []
     for point in request.get("points", []):
+        basin_hopping = str(config.get("strategy", "")).strip().lower().replace("_", "-") in {
+            "basin-hopping", "bh",
+        }
         properties = point.get("properties", {})
         energy = properties.get("energy_hartree", point.get("energy_hartree"))
         if energy is not None and point.get("status", "completed") == "completed":
+            if basin_hopping:
+                if point["point_id"] == "reference":
+                    continue  # the unrelaxed bootstrap geometry is not a basin minimum
+                if point.get("execution", {}).get("local_optimization", {}).get("converged") is not True:
+                    raise ValueError("basin hopping requires a converged LINK local minimum")
             feature_energy, features = feature_objective_hartree(
                 point,
                 config=config,
@@ -149,6 +173,8 @@ def _evaluations_from_request(
             gradient = properties.get("active_variable_gradient_hartree")
             active = point.get("active_variables", {})
             values = active.get("values") if isinstance(active, dict) else None
+            if basin_hopping:
+                values = np.asarray(point["cartesian"]["coordinates_angstrom"], dtype=float).ravel()
             evaluations.append(
                 PointEvaluation(
                     str(point["point_id"]),

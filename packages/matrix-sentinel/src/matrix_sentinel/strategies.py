@@ -2778,7 +2778,10 @@ def strategy_from_config(
     if kind in {"basin-hopping", "bh"}:
         from .basin_hopping import BasinHoppingStrategy
 
-        options = {key: value for key, value in config.items() if key != "strategy"}
+        options = {
+            key: value for key, value in config.items()
+            if key not in {"strategy", "local_optimizer"}
+        }
         return BasinHoppingStrategy(reference, **options)
     bounds = config.get("bounds")
     if not isinstance(bounds, list):

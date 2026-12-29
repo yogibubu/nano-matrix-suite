@@ -79,7 +79,9 @@ def conformer_rmsd(
     ambiguity and the explicitly declared equivalent atoms/fragments.
     Enantiomers belong to one family by default, so improper axis signs are
     included unless ``enantiomer_equivalent`` is false.  Kabsch rotations are
-    not applied to the final structural distance.
+    used only to resolve degenerate or nearly degenerate cluster frames.
+    Homogeneous atomic clusters infer their identical-atom equivalence; other
+    molecular comparisons retain the explicitly declared groups.
     """
 
     first_coordinates = np.asarray(first["coordinates_angstrom"], dtype=float)
@@ -93,6 +95,14 @@ def conformer_rmsd(
         or not np.all(np.isfinite(second_coordinates))
     ):
         raise ValueError("archive RMSD coordinates must be finite Cartesian arrays")
+    first_atoms = tuple(str(atom) for atom in first.get("atoms", ()))
+    second_atoms = tuple(str(atom) for atom in second.get("atoms", ()))
+    if (
+        not equivalent_atom_groups and not equivalent_fragment_groups
+        and len(first_atoms) == len(first_coordinates)
+        and first_atoms == second_atoms and len(set(first_atoms)) == 1
+    ):
+        equivalent_atom_groups = (tuple(range(index_base, index_base + len(first_atoms))),)
     first_oriented, first_moments = _principal_axis_coordinates(
         first,
         first_coordinates,
@@ -172,26 +182,15 @@ def conformer_rmsd(
             moving = second_oriented[candidate][list(selected)]
             best = min(
                 best,
-                _principal_frame_rmsd(
+                _permutation_frame_rmsd(
                     reference,
                     moving,
                     first_moments,
                     second_moments,
                     enantiomer_equivalent=enantiomer_equivalent,
+                    resolve_cluster_frame=len(candidates) > 1,
                 ),
             )
-            if len(candidates) > 1 and (
-                _has_degenerate_principal_axes(first_moments, tolerance=0.05)
-                or _has_degenerate_principal_axes(second_moments, tolerance=0.05)
-            ):
-                # Nearly symmetric tops have principal axes that a small
-                # distortion rotates arbitrarily within the quasi-degenerate space.
-                images = [moving]
-                if enantiomer_equivalent:
-                    images.append(moving * np.array((1.0, 1.0, -1.0)))
-                for image in images:
-                    difference = kabsch_align(image, reference) - reference
-                    best = min(best, float(np.sqrt(np.mean(np.sum(difference**2, axis=1)))))
         return best
 
     mappings = [np.arange(len(first_coordinates), dtype=int)]
@@ -218,17 +217,22 @@ def conformer_rmsd(
         mappings = expanded
 
     reference = first_oriented[list(selected)]
+    interchangeable_cluster = (
+        not normalized_fragment_groups and len(normalized_groups) == 1
+        and set(normalized_groups[0]) == set(range(len(first_coordinates)))
+    )
     best = float("inf")
     for mapping in mappings:
         moving = second_oriented[mapping][list(selected)]
         best = min(
             best,
-            _principal_frame_rmsd(
+            _permutation_frame_rmsd(
                 reference,
                 moving,
                 first_moments,
                 second_moments,
                 enantiomer_equivalent=enantiomer_equivalent,
+                resolve_cluster_frame=interchangeable_cluster,
             ),
         )
     return best
@@ -423,6 +427,33 @@ def _has_degenerate_principal_axes(moments: np.ndarray, *, tolerance: float = 1.
     ordered = np.sort(np.asarray(moments, dtype=float).reshape(3))
     scale = max(float(np.max(np.abs(ordered))), 1.0)
     return bool(np.any(np.diff(ordered) <= tolerance * scale))
+
+
+def _permutation_frame_rmsd(
+    reference: np.ndarray,
+    moving: np.ndarray,
+    reference_moments: np.ndarray,
+    moving_moments: np.ndarray,
+    *,
+    enantiomer_equivalent: bool,
+    resolve_cluster_frame: bool,
+) -> float:
+    """Reuse the existing near-degenerate cluster rule at every cluster size."""
+    best = _principal_frame_rmsd(
+        reference, moving, reference_moments, moving_moments,
+        enantiomer_equivalent=enantiomer_equivalent,
+    )
+    if resolve_cluster_frame and (
+        _has_degenerate_principal_axes(reference_moments, tolerance=0.05)
+        or _has_degenerate_principal_axes(moving_moments, tolerance=0.05)
+    ):
+        images = [moving]
+        if enantiomer_equivalent:
+            images.append(moving * np.array((1.0, 1.0, -1.0)))
+        for image in images:
+            difference = kabsch_align(image, reference) - reference
+            best = min(best, float(np.sqrt(np.mean(np.sum(difference**2, axis=1)))))
+    return best
 
 
 def _iterative_equivalent_mapping(

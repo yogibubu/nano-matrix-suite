@@ -9,6 +9,7 @@ from typing import Any
 
 
 PROTOCOL_VERSION = "1.0"
+LOCAL_MINIMIZATION_PROTOCOL_VERSION = "1.1"
 REQUEST_SCHEMA = "matrix.link.sentinel.request.v1"
 RESPONSE_SCHEMA = "matrix.link.sentinel.response.v1"
 ACTIVE_VARIABLES_SCHEMA = "matrix.link.active_variables.v1"
@@ -25,6 +26,21 @@ _POINT_FORMS = (
 
 class ProtocolValidationError(ValueError):
     """A LINK-SENTINEL v1 message violates the frozen wire contract."""
+
+
+def validate_local_optimization_settings(payload: object) -> dict[str, Any]:
+    """Validate the bounded LINK minimum settings exposed by the v1.1 action."""
+    settings = dict(_object(payload, "local_optimization"))
+    allowed = {"max_steps", "gradient_tolerance", "step_tolerance", "energy_tolerance"}
+    if set(settings) - allowed:
+        raise ProtocolValidationError("unsupported local_optimization settings")
+    for name, value in settings.items():
+        if name == "max_steps":
+            if isinstance(value, bool) or not isinstance(value, int) or value <= 0:
+                raise ProtocolValidationError("local_optimization max_steps must be a positive integer")
+        elif isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value <= 0:
+            raise ProtocolValidationError(f"local_optimization {name} must be positive and finite")
+    return settings
 
 
 def contract_digest(coordinate_contract: Mapping[str, Any]) -> str:
@@ -179,6 +195,29 @@ def validate_response(
             raise ProtocolValidationError(f"duplicate next point_id: {point_id}")
         next_ids.add(point_id)
         forms = [name for name in _POINT_FORMS if name in point]
+        cartesian_action = "cartesian_coordinates_angstrom" in point
+        if cartesian_action:
+            if message.get("protocol_version") != LOCAL_MINIMIZATION_PROTOCOL_VERSION:
+                raise ProtocolValidationError("Cartesian local minimization requires protocol 1.1")
+            if point.get("evaluation_owner", "link") != "link":
+                raise ProtocolValidationError("Cartesian local minimization is owned by LINK")
+            if point.get("requested_properties") != ["energy"]:
+                raise ProtocolValidationError("Cartesian local minimization returns an energy result")
+            validate_local_optimization_settings(point.get("local_optimization"))
+            xyz = point["cartesian_coordinates_angstrom"]
+            if not isinstance(xyz, list) or len(xyz) < 3 or any(
+                len(_number_list(row, "Cartesian coordinates")) != 3 for row in xyz
+            ):
+                raise ProtocolValidationError("Cartesian coordinates must have shape natoms x 3")
+            if request is not None:
+                if request.get("capabilities", {}).get("cartesian_local_minimization") is not True:
+                    raise ProtocolValidationError("LINK has not advertised Cartesian local minimization")
+                atoms = request["points"][0]["cartesian"]["atoms"]
+                if len(xyz) != len(atoms):
+                    raise ProtocolValidationError("Cartesian local-minimization atom count differs")
+            forms.append("cartesian_coordinates_angstrom")
+        elif "local_optimization" in point:
+            raise ProtocolValidationError("local_optimization requires Cartesian coordinates")
         nested_forms = []
         for name in ("active_variables", "sonic"):
             nested = point.get(name)
@@ -233,7 +272,9 @@ def load_and_validate(path: Path | str, *, kind: str) -> dict[str, Any]:
 
 
 def _optional_envelope(message: Mapping[str, Any]) -> None:
-    if "protocol_version" in message and message["protocol_version"] != PROTOCOL_VERSION:
+    if "protocol_version" in message and message["protocol_version"] not in (
+        PROTOCOL_VERSION, LOCAL_MINIMIZATION_PROTOCOL_VERSION,
+    ):
         raise ProtocolValidationError("unsupported protocol_version")
     for name in ("run_id", "transaction_id"):
         if name in message:

@@ -10,6 +10,7 @@ minima and keeps the distinct ones.  Coordinates are in angstrom.
 from __future__ import annotations
 
 from typing import Sequence
+from numbers import Integral, Real
 
 import numpy as np
 
@@ -39,8 +40,26 @@ class BasinHoppingStrategy:
         points = np.asarray(reference, dtype=float).reshape(-1)
         if points.size % 3 or points.size < 9 or not np.all(np.isfinite(points)):
             raise ValueError("basin hopping needs finite Cartesian coordinates of >= 3 atoms")
-        if walkers <= 0 or steps <= 0 or temperature_hartree <= 0 or nearest_neighbor_angstrom <= 0:
-            raise ValueError("basin-hopping controls must be positive")
+        for name, value, minimum in (
+            ("walkers", walkers, 1), ("steps", steps, 1),
+            ("restart_after", restart_after, 0), ("seed", seed, 0),
+        ):
+            if (
+                isinstance(value, (bool, np.bool_))
+                or not isinstance(value, Real)
+                or (not isinstance(value, Integral) and not np.isfinite(value))
+                or value < minimum
+                or int(value) != value
+            ):
+                raise ValueError(f"{name} must be an integer >= {minimum}")
+        for name, value in (
+            ("temperature_hartree", temperature_hartree),
+            ("nearest_neighbor_angstrom", nearest_neighbor_angstrom),
+            ("energy_resolution_hartree", energy_resolution_hartree),
+            ("rmsd_threshold_angstrom", rmsd_threshold_angstrom),
+        ):
+            if isinstance(value, (bool, np.bool_)) or not isinstance(value, Real) or not np.isfinite(value) or value <= 0:
+                raise ValueError(f"{name} must be positive and finite")
         if initialization not in {"random", "reference"}:
             raise ValueError("initialization must be random or reference")
         self.atoms = points.size // 3
@@ -54,7 +73,7 @@ class BasinHoppingStrategy:
         self.rmsd_threshold = float(rmsd_threshold_angstrom)
         self.initialization = initialization
         self.calculator_id = calculator_id
-        self.rng = np.random.default_rng(seed)
+        self.rng = np.random.default_rng(int(seed))
         self.step = 0
         self.current: list[np.ndarray | None] = [None] * self.walkers
         self.energies = [float("inf")] * self.walkers
@@ -129,10 +148,11 @@ class BasinHoppingStrategy:
     def state_dict(self) -> dict[str, object]:
         return {
             "strategy": "basin-hopping",
+            "reference": self.reference.tolist(),
             "step": self.step,
             "current": [None if x is None else x.tolist() for x in self.current],
-            "energies": list(self.energies),
-            "best": list(self.best),
+            "energies": [e if np.isfinite(e) else None for e in self.energies],
+            "best": [e if np.isfinite(e) else None for e in self.best],
             "stall": list(self.stall),
             "minima": [[energy, x.tolist()] for energy, x in self.minima],
             "awaiting": dict(self.awaiting),
@@ -143,9 +163,11 @@ class BasinHoppingStrategy:
         if state.get("strategy") != "basin-hopping":
             raise ValueError("not a basin-hopping checkpoint")
         self.step = int(state["step"])
+        if "reference" in state:
+            self.reference = np.asarray(state["reference"], dtype=float).reshape(self.atoms, 3)
         self.current = [None if x is None else np.asarray(x) for x in state["current"]]
-        self.energies = list(state["energies"])
-        self.best = list(state["best"])
+        self.energies = [float("inf") if e is None else float(e) for e in state["energies"]]
+        self.best = [float("inf") if e is None else float(e) for e in state["best"]]
         self.stall = list(state["stall"])
         self.minima = [(float(e), np.asarray(x)) for e, x in state["minima"]]
         self.awaiting = dict(state["awaiting"])
