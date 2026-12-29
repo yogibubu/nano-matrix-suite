@@ -19,7 +19,7 @@ from matrix_dvr.field_symmetry import qualify_reflected_path
 from matrix_link.optimizer import coordinate_model_from_xyzin,GeometryEvaluationService,OptimizerSettings
 from matrix_link.optimizer import OptimizerEvaluation
 from matrix_link.scan import QMScanBackend,read_point_result
-from matrix_link.scan_restart import accepted_scan_checkpoint,prepare_relaxed_scan_continuation,scan_continuation_evaluations
+from matrix_link.scan_restart import accepted_scan_checkpoint,prepare_relaxed_scan_continuation,scan_continuation_evaluations,curvilinear_scan_seed
 from matrix_qm import cartesian_normal_modes_from_hessian
 from .vibronic_gaussian import read_gaussian_vibronic_data,align_gaussian_vibronic_data
 from .vibronic_workflow import vibronic_json_value
@@ -42,7 +42,7 @@ def _source(record):
 def _write_xyz(path,atomic_numbers,coordinates):
     from matrix_chem.topology.elements import atomic_symbol
     symbols=[atomic_symbol(int(z)) for z in atomic_numbers]
-    path.write_text(str(len(symbols))+'\nApproved shared-S0 DVR path\n'+'\n'.join(
+    path.write_text(str(len(symbols))+'\nApproved constrained internal-coordinate path\n'+'\n'.join(
         f'{s} {a:.15f} {b:.15f} {c:.15f}' for s,(a,b,c) in zip(symbols,coordinates))+'\n')
 
 
@@ -124,8 +124,12 @@ def _point(ctx,index,xyz,seed):
     source=root/'source.xyz';xyzin=root/'source.xyzin'
     if not source.exists():
         _write_xyz(source,raw['atomic_numbers'],xyz)
+    if not xyzin.exists():
         preprocess_to_enriched_xyz(source,xyzin,cartesian_symmetrization='retain')
-        if write_validation_section(xyzin,require_fragments=False).status!='PASS':raise RuntimeError('displaced ORACLE validation failed')
+    # A failed preparation may leave its geometry file behind. Re-check it on
+    # every call; file existence must never bypass chemical validation.
+    if write_validation_section(xyzin,require_fragments=False).status!='PASS':raise RuntimeError('displaced ORACLE validation failed')
+    if not (root/'seed.json').exists():
         _write(root/'seed.json',dict(path=str(seed)))
     rows=[line.split() for line in source.read_text().splitlines()[2:] if line.strip()]
     original=np.array([[float(x) for x in line[1:4]] for line in rows])
@@ -135,7 +139,7 @@ def _point(ctx,index,xyz,seed):
     return root,xyzin,model,pose,Path(json.loads((root/'seed.json').read_text())['path'])
 
 
-def prepare_scan_bfgs_continuation(ctx,index,xyz,seed,*,previous=None,current=None,repair_legacy_seed=None):
+def prepare_scan_bfgs_continuation(ctx,index,xyz,seed,*,previous=None,current=None,repair_legacy_seed=None,seed_policy='curvilinear',target_value=None):
     """Prepare one scan point from its own accepted BFGS state or its predecessor.
 
     Current-point secants take precedence. Re-centering preserves the frozen
@@ -143,7 +147,9 @@ def prepare_scan_bfgs_continuation(ctx,index,xyz,seed,*,previous=None,current=No
     This function prepares data only and performs no electronic calculation.
     """
     record=current if current is not None else previous
-    initial=None;matrix=None;proof=None;active_ctx=ctx;electronic_reference=None
+    initial=None;matrix=None;proof=None;active_ctx=ctx;electronic_reference=None;seed_proof=None
+    if seed_policy not in {'curvilinear','legacy_cartesian'}:
+        raise ValueError('declare the curvilinear or preserved legacy scan seed policy')
     if record is not None:
         saved=accepted_scan_checkpoint(record['LINK_directory'])
         old=read_point_result(saved['result_path'])
@@ -156,18 +162,38 @@ def prepare_scan_bfgs_continuation(ctx,index,xyz,seed,*,previous=None,current=No
             parent=ctx['root']/'continuations'/saved['hessian_sha256'][:16]
             parent.mkdir(parents=True,exist_ok=True)
             active_ctx=dict(ctx,root=parent)
+        elif seed_policy=='curvilinear':
+            promoted=ctx['audit']['promoted_full_index']
+            requested=(float(evaluate_gic_values(ctx['definition'],coordinates_angstrom=xyz)[promoted])
+                if target_value is None else float(target_value))
+            original=(np.asarray(old.backend_coordinates_angstrom)-np.asarray(old_pose['translation_angstrom']))@np.asarray(old_pose['rotation']).T
+            xyz,seed_proof=curvilinear_scan_seed(ctx['definition'],original,promoted,requested)
+            # Keep every earlier input, including a failed Cartesian guess.
+            digest=hashlib.sha256(np.round(xyz,12).tobytes()).hexdigest()[:16]
+            parent=ctx['root']/'curvilinear_seeds'/digest;parent.mkdir(parents=True,exist_ok=True)
+            active_ctx=dict(ctx,root=parent)
+    elif seed_policy=='curvilinear':
+        promoted=ctx['audit']['promoted_full_index']
+        requested=(float(evaluate_gic_values(ctx['definition'],coordinates_angstrom=xyz)[promoted])
+            if target_value is None else float(target_value))
+        xyz,seed_proof=curvilinear_scan_seed(ctx['definition'],
+            np.asarray(ctx['definition'].reference_coordinates_angstrom),promoted,requested)
+        digest=hashlib.sha256(np.round(xyz,12).tobytes()).hexdigest()[:16]
+        parent=ctx['root']/'curvilinear_seeds'/digest;parent.mkdir(parents=True,exist_ok=True)
+        active_ctx=dict(ctx,root=parent)
     point,local,model,pose,seed=_point(active_ctx,index,xyz,seed)
     if record is not None:
         continuation_request=dict(
-            schema='matrix.link.relaxed_scan_continuation_request.v1',same_point=current is not None,
+            schema='matrix.link.relaxed_scan_continuation_request.v2' if seed_policy=='curvilinear' else 'matrix.link.relaxed_scan_continuation_request.v1',same_point=current is not None,
             current=current,previous=previous,target_xyzin=str(local),source_pose=old_pose,target_pose=pose,
-            repair_legacy_seed=repair_legacy_seed)
+            repair_legacy_seed=repair_legacy_seed,seed_qualification=seed_proof)
         _write(point/'scan_continuation_request.json',continuation_request)
         prepared=prepare_relaxed_scan_continuation(continuation_request)
         _write(point/'scan_continuation_prepared.json',prepared)
         matrix=np.asarray(prepared['initial_hessian']);proof=prepared['qualification']
         electronic_reference,initial=scan_continuation_evaluations(prepared)
         _write(point/'bfgs_reuse_qualification.json',proof)
+        if seed_proof is not None:_write(point/'curvilinear_seed_qualification.json',seed_proof)
     return dict(point=point,xyzin=local,model=model,pose=pose,seed=seed,
         initial_hessian=matrix,qualification=proof,initial_evaluation=initial,
         electronic_reference=electronic_reference)
@@ -191,7 +217,7 @@ def run_relaxed_dvr_path_workflow(request,*,prepare_only=False,report_only=False
         total_limit=request['maximum_gradient_evaluations_total'],previous_counts=counts)
     reuse_bfgs=bool(request.get('reuse_bfgs_hessian',False))
     protocol=resolve_keymaker_protocol('sati-relaxed-dvr-path.v1')
-    if reuse_bfgs:status_reuse_protocol=resolve_keymaker_protocol('link-relaxed-scan-hessian-continuation.v1')
+    if reuse_bfgs:status_reuse_protocol=resolve_keymaker_protocol('link-relaxed-scan-hessian-continuation.v2')
     statusfile=root/'path_status.json'
     if statusfile.exists():
         status=json.loads(statusfile.read_text())
@@ -218,7 +244,10 @@ def run_relaxed_dvr_path_workflow(request,*,prepare_only=False,report_only=False
     if reuse_bfgs:status['scan_continuation_protocol']=dict(protocol_id=status_reuse_protocol.protocol_id,sha256=status_reuse_protocol.sha256)
     if prepare_only:
         probe=int(request['point_order'][1]);xyz=np.array(definition.reference_coordinates_angstrom)+amplitudes[probe]*direction/np.sqrt(masses)[:,None]
-        point,xyzin,model,pose,seed=_point(ctx,probe,xyz,ctx['backend'].initial_scf_density_artifact)
+        if reuse_bfgs:
+            prepared=prepare_scan_bfgs_continuation(ctx,probe,xyz,ctx['backend'].initial_scf_density_artifact)
+            point,xyzin,model,pose,seed=(prepared[k] for k in ('point','xyzin','model','pose','seed'))
+        else:point,xyzin,model,pose,seed=_point(ctx,probe,xyz,ctx['backend'].initial_scf_density_artifact)
         service=GeometryEvaluationService(xyzin_path=xyzin,run_dir=point/'preflight',coordinate_model=model,backend=ctx['backend'],settings=ctx['settings'])
         check=qualify_frozen_dvr_constraint(service,promoted_index=index,target_value=float(amplitudes[probe]))
         result=dict(status='PREPARED_NOT_LAUNCHED',constraint_qualification=check,pose_transport=pose,coordinate_audit=audit,

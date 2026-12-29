@@ -14,6 +14,54 @@ from pathlib import Path
 import numpy as np
 
 
+def curvilinear_scan_seed(definition, source_coordinates_angstrom, coordinate_index,
+                         target_value):
+    """Change one scan coordinate through LINK's existing nonlinear inverse.
+
+    All other internal values are retained for the initial guess only. The
+    subsequent constrained optimization still relaxes its full active tangent.
+    No distance-perception thresholds or chemical bonds are overridden.
+    """
+    from matrix_smith import build_gic_b_matrix, evaluate_gic_values
+    from .internal_coordinates import nonlinear_internal_coordinate_step
+
+    xyz = np.asarray(source_coordinates_angstrom, dtype=float)
+    if xyz.ndim != 2 or xyz.shape[1] != 3 or not np.isfinite(xyz).all():
+        raise ValueError("a finite preceding-point molecular geometry is required")
+    original = np.asarray(evaluate_gic_values(definition, coordinates_angstrom=xyz))
+    index = int(coordinate_index)
+    if (not 0 <= index < len(original) or not np.isfinite(target_value)
+            or len(original) != definition.rank):
+        raise ValueError("an independent frozen internal basis and valid scan coordinate are required")
+    target = original.copy()
+    target[index] = float(target_value)
+    def values(x):
+        return np.asarray(evaluate_gic_values(definition, coordinates_angstrom=x))
+    def evaluate(x):
+        return values(x), np.asarray(build_gic_b_matrix(definition, coordinates_angstrom=x).rows)
+    result = nonlinear_internal_coordinate_step(xyz, target, evaluate, evaluate_values=values)
+    if not result.converged:
+        raise ValueError("curvilinear scan seed did not realize the requested internal values")
+    realized = values(result.coordinates_angstrom)
+    residual = float(np.max(np.abs(realized-target)))
+    if residual > 1e-8:
+        raise ValueError("curvilinear scan seed violates the fixed internal-coordinate target")
+    bond_errors = []
+    for primitive in definition.primitives:
+        if primitive.function == "R" and len(primitive.atoms) == 2:
+            left, right = (int(i)-1 for i in primitive.atoms)
+            old_length = np.linalg.norm(xyz[left]-xyz[right])
+            new_length = np.linalg.norm(result.coordinates_angstrom[left]-result.coordinates_angstrom[right])
+            bond_errors.append(abs(float(new_length-old_length)))
+    proof = dict(status="PASS", owner="LINK nonlinear_internal_coordinate_step",
+        seed_policy="curvilinear", coordinate_index=index, source_value=float(original[index]),
+        target_value=float(target_value), realized_value=float(realized[index]),
+        maximum_internal_residual=residual, iterations=int(result.iterations),
+        maximum_primitive_bond_length_change_angstrom=max(bond_errors, default=0.),
+        initial_guess_only=True, optimization_constraints_unchanged=True, new_QM=0)
+    return result.coordinates_angstrom, proof
+
+
 def accepted_scan_checkpoint(run_directory):
     """Find the native gradient matching the latest accepted Hessian geometry."""
     from .scan import read_point_result
@@ -106,7 +154,9 @@ def prepare_relaxed_scan_continuation(request):
     from .optimizer import coordinate_model_from_xyzin
     from .scan import read_point_result
 
-    if request.get("schema") != "matrix.link.relaxed_scan_continuation_request.v1":
+    schema = request.get("schema")
+    if schema not in {"matrix.link.relaxed_scan_continuation_request.v1",
+                      "matrix.link.relaxed_scan_continuation_request.v2"}:
         raise ValueError("a general LINK scan-continuation request is required")
     current = bool(request.get("same_point", False))
     # A caller with work already accepted at the current amplitude must not
@@ -129,6 +179,25 @@ def prepare_relaxed_scan_continuation(request):
              - np.asarray(old_pose["translation_angstrom"]) @ rotation)
     matrix, proof = reuse_scan_bfgs_hessian(saved["hessian_path"], source, target,
         rotation=rotation, translation_angstrom=shift)
+    if schema.endswith(".v2") and not current:
+        from matrix_smith import evaluate_gic_values
+        seed_proof = request.get("seed_qualification")
+        if not seed_proof or seed_proof.get("seed_policy") != "curvilinear":
+            raise ValueError("a new v2 scan point requires its curvilinear seed qualification")
+        before = np.asarray(evaluate_gic_values(source.sonic_definition,
+            coordinates_angstrom=np.asarray(old.backend_coordinates_angstrom)))
+        target_xyz = np.asarray(read_enriched_xyz(target_path).coordinates_angstrom)
+        realized = np.asarray(evaluate_gic_values(target.sonic_definition,
+            coordinates_angstrom=target_xyz))
+        expected = before.copy()
+        index = int(seed_proof["coordinate_index"])
+        if not 0 <= index < len(expected):
+            raise ValueError("curvilinear scan seed coordinate is outside the frozen basis")
+        expected[index] = float(seed_proof["target_value"])
+        residual = float(np.max(np.abs(realized-expected)))
+        if not np.isfinite(residual) or residual > 1e-8:
+            raise ValueError("imported scan seed changed its transverse internal values")
+        proof["imported_seed_internal_value_error"] = residual
     repair = request.get("repair_legacy_seed")
     if repair is not None:
         if not current or request.get("previous") is None:
@@ -154,15 +223,19 @@ def prepare_relaxed_scan_continuation(request):
             raise ValueError("same-point continuation changed the accepted geometry")
         cached = dict(coordinates_angstrom=coords.tolist(),
             gradient_hartree_per_bohr=(np.asarray(old.gradient_hartree_per_bohr).reshape(-1, 3) @ rotation).ravel().tolist())
-    protocol = resolve_keymaker_protocol("link-relaxed-scan-hessian-continuation.v1")
+    version = "v2" if schema.endswith(".v2") else "v1"
+    protocol = resolve_keymaker_protocol("link-relaxed-scan-hessian-continuation."+version)
     proof.update(current_point_precedence=request.get("current") is not None,
         electronic_checkpoint=saved["electronic_checkpoint"], source_result=saved["result_path"])
-    return dict(schema="matrix.link.relaxed_scan_continuation_result.v1",
+    result = dict(schema="matrix.link.relaxed_scan_continuation_result."+version,
         status="PREPARED_NO_QM", protocol_id=protocol.protocol_id,
         protocol_sha256=protocol.sha256, initial_hessian=matrix.tolist(),
         electronic_checkpoint=saved["electronic_checkpoint"],
         electronic_reference_result=saved["result_path"], cached_evaluation=cached,
         qualification=proof, new_QM=0)
+    if version == "v2":
+        result["seed_qualification"] = request.get("seed_qualification")
+    return result
 
 
 def repair_scan_bfgs_seed(inherited_hessian, archived_hessian, legacy_initial_hessian,

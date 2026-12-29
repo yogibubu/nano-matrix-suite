@@ -87,3 +87,36 @@ def test_legacy_seed_repair_retains_secants_and_rejects_an_incomplete_history():
     assert proof['accepted_updates_retained']==1 and proof['new_QM']==0
     with pytest.raises(ValueError,match='does not reproduce'):
         repair_scan_bfgs_seed(inherited,archived+.1*np.eye(2),legacy,secants)
+
+
+def test_curvilinear_seed_changes_only_the_scan_coordinate_and_preserves_bonds(tmp_path):
+    from matrix_link.scan_restart import curvilinear_scan_seed
+    from matrix_smith import evaluate_gic_values
+    definition,masses,direction=reference(tmp_path)
+    definition,audit=promoted_out_of_plane_definition(definition,direction,masses)
+    xyz=np.asarray(definition.reference_coordinates_angstrom)
+    values=np.asarray(evaluate_gic_values(definition,coordinates_angstrom=xyz))
+    moved,proof=curvilinear_scan_seed(definition,xyz,audit['promoted_full_index'],.25)
+    expected=values.copy();expected[audit['promoted_full_index']]=.25
+    np.testing.assert_allclose(evaluate_gic_values(definition,coordinates_angstrom=moved),expected,atol=1e-8)
+    assert proof['maximum_primitive_bond_length_change_angstrom']<1e-8
+    assert proof['new_QM']==0 and proof['optimization_constraints_unchanged']
+    # The corresponding straight normal displacement stretches C-H bonds.
+    linear=xyz+.25*direction.reshape(-1,3)/np.sqrt(masses)[:,None]
+    bond_drift=max(abs(np.linalg.norm(linear[int(p.atoms[0])-1]-linear[int(p.atoms[1])-1])
+        -np.linalg.norm(xyz[int(p.atoms[0])-1]-xyz[int(p.atoms[1])-1]))
+        for p in definition.primitives if p.function=='R')
+    assert bond_drift>1e-4
+
+
+def test_existing_failed_geometry_never_bypasses_oracle_validation(tmp_path,monkeypatch):
+    import matrix_trinity.relaxed_dvr_path_workflow as workflow
+    from types import SimpleNamespace
+    root=tmp_path/'Q03';root.mkdir();(root/'source.xyz').write_text('existing failed input')
+    (root/'source.xyzin').write_text('preserved validation failure')
+    monkeypatch.setattr(workflow,'write_validation_section',lambda *a,**k:SimpleNamespace(status='FAIL'))
+    ctx=dict(root=tmp_path,definition=None,raw={},audit={})
+    with pytest.raises(RuntimeError,match='validation failed'):
+        workflow._point(ctx,3,np.zeros((1,3)),tmp_path/'saved.chk')
+    assert (root/'source.xyz').read_text()=='existing failed input'
+    assert not (root/'seed.json').exists()

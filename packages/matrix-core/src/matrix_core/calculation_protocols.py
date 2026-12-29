@@ -13,10 +13,10 @@ from .operation_registry import operation_contract
 
 
 CALCULATION_PROTOCOL_ATLAS_SCHEMA = "matrix.calculation_protocol_atlas.v1"
-CALCULATION_PROTOCOL_ATLAS_ID = "nano-matrix-calculation-protocols-v49"
-CALCULATION_PROTOCOL_ATLAS_VERSION = "49.0.0"
+CALCULATION_PROTOCOL_ATLAS_ID = "nano-matrix-calculation-protocols-v50"
+CALCULATION_PROTOCOL_ATLAS_VERSION = "50.0.0"
 EXPECTED_CALCULATION_PROTOCOL_ATLAS_SHA256 = (
-    "6f504c598d1dd19e46f60b0b85b38282d803bf8d989fcc77662a211ba1f58532"
+    "1488262312e77de8d6fd346a290d5603ea1dd6ba6ee10595789c44185a8dfa72"
 )
 CALCULATION_LIFECYCLE = (
     "request",
@@ -190,7 +190,7 @@ class CalculationProtocolAtlas:
 
 
 def load_calculation_protocol_atlas() -> CalculationProtocolAtlas:
-    resource = resources.files("matrix_core").joinpath("data/calculation_protocol_atlas_v49.json")
+    resource = resources.files("matrix_core").joinpath("data/calculation_protocol_atlas_v50.json")
     raw = resource.read_bytes()
     digest = hashlib.sha256(raw).hexdigest()
     if digest != EXPECTED_CALCULATION_PROTOCOL_ATLAS_SHA256:

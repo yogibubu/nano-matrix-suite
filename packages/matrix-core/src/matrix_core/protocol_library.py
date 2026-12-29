@@ -34,10 +34,11 @@ TWO_MORSE_GFN2_ZAFF_FIT_PROTOCOL_IDS = frozenset({
     "zaff-gfn2-residual-fit.v3", ACTIVE_GFN2_ZAFF_FIT_PROTOCOL_ID,
 })
 EXPECTED_KEYMAKER_PROTOCOL_LIBRARY_SHA256 = (
-    "d912b3e4f26f440894cc16645ecae76946012bbe4285926d6f7907d68026dd48"
+    "3b3b20773949a5c834b3a879888dfed3fafa5aa8e47787b5c32cd8f5ceeae58f"
 )
-EXPECTED_KEYMAKER_PROTOCOL_CATALOG_SHA256 = "70d9ba6c860b72e5de84a4f1cb0591e3e6017b8438a3c57496d19b5288eb9eff"
+EXPECTED_KEYMAKER_PROTOCOL_CATALOG_SHA256 = "e6ee6a398821b6babeba21eb47404ab1bcae1644400ec519490ebffb14eac983"
 KNOWN_KEYMAKER_PROTOCOL_LIBRARY_SHA256S = frozenset({
+    "3b3b20773949a5c834b3a879888dfed3fafa5aa8e47787b5c32cd8f5ceeae58f",
     "d912b3e4f26f440894cc16645ecae76946012bbe4285926d6f7907d68026dd48",
     "cb4c9bf13a4ce03d39b8fece23f91ceb1e759194b6ab36c94accd42c78fe9228",
     "0483555e5fbd2a2a7600bb0708e8801fa7a68547d030086436c8bcd4ba98f7d9",
@@ -641,7 +642,7 @@ def load_keymaker_protocol_library() -> KeymakerProtocolLibrary:
 def _validate_catalog_index(library: KeymakerProtocolLibrary) -> dict[str, Any]:
     """Bind the installed manifest set and calculation atlas to one frozen index."""
     raw = resources.files("matrix_core").joinpath(
-        "data/keymaker_protocol_catalog_v64.json"
+        "data/keymaker_protocol_catalog_v65.json"
     ).read_bytes()
     if hashlib.sha256(raw).hexdigest() != EXPECTED_KEYMAKER_PROTOCOL_CATALOG_SHA256:
         raise RuntimeError("installed KEYMAKER protocol catalog differs from its frozen fingerprint")

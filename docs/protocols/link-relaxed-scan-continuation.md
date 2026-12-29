@@ -49,3 +49,20 @@ existing BFGS update routine and requires reproduction of the archived matrix
 to 1e-8. It then applies exactly the same accepted secants to the inherited
 previous-point matrix. This repairs the seed while retaining completed work;
 a missing or inconsistent history blocks the repair.
+
+## Curvilinear input generation (v2)
+
+`link-relaxed-scan-hessian-continuation.v2` adds the general LINK
+`curvilinear_scan_seed` operation. The existing nonlinear internal-coordinate
+inverse changes the requested coordinate while retaining the other internal
+values in the **initial guess**. Subsequent relaxation still optimizes the
+same active directions. This avoids artificial bond stretching caused by a
+straight Cartesian normal-mode shift before chemical perception.
+
+The imported seed is checked again for its complete internal values and then
+passes the unchanged ORACLE validation. No bond, valence, distance-perception
+or electronic convergence threshold is relaxed. New and reused files are
+validated on every preparation; mere file existence cannot bypass a prior
+failure. Corrected seeds use content-identified directories so original failed
+inputs and all electronic checkpoints remain available. V1 remains accessible
+for reproducing the earlier explicit seed policy.
