@@ -320,6 +320,10 @@ def _parser() -> argparse.ArgumentParser:
     radial_fit.add_argument("problem", type=Path)
     radial_fit.add_argument("--output", type=Path, required=True)
     radial_fit.add_argument("--summary", type=Path, help="Write compact acceptance evidence as JSON")
+    water_pair = sub.add_parser(
+        "fit-water-pair", help="Fit a selected solute site--water pair to saved quantum E/G data")
+    water_pair.add_argument("request", type=Path)
+    water_pair.add_argument("--output", type=Path, required=True)
     property_fit = sub.add_parser(
         "fit-property-surface",
         help="Fit scalar, vector or tensor property surfaces with exact constraints",
@@ -574,6 +578,14 @@ def main(argv: Sequence[str] | None = None) -> int:
             f"{result.diagnostics.maximum_constraint_error:.3e}"
         )
         return 0
+    if args.command == "fit-water-pair":
+        from .water_pair_fit import run_water_pair_fit
+
+        result = run_water_pair_fit(args.request)
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
+        print(args.output)
+        return 0 if result["accepted"] else 2
     if args.command == "fit-radial":
         from .radial_fit import fit_signed_radial_surface
 

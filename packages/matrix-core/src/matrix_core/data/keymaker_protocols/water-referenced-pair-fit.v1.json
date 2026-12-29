@@ -1,0 +1,53 @@
+{
+  "schema": "matrix.keymaker.protocol_manifest.v1",
+  "protocol_id": "water-referenced-pair-fit.v1",
+  "manifest_version": "1.0.0",
+  "status": "approved",
+  "owner_operation": "architect",
+  "entrypoint": "KEYMAKER",
+  "title": "Water-referenced selected contact pairs",
+  "summary": "Fit selected solute site-water pairs from frozen quantum E/G records, retaining the published water model and all unselected terms.",
+  "calculation_protocol": "field.fit.v1",
+  "aliases": [
+    "water_referenced_pair_fit"
+  ],
+  "dependencies": [],
+  "routes": [
+    {
+      "menu": "prediction_assignment",
+      "action": "architect.water_pair_fit",
+      "option_equals": {}
+    }
+  ],
+  "inputs": [
+    {
+      "name": "request",
+      "schema": "matrix.architect.water_pair_fit.problem.v1",
+      "required": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "result",
+      "schema": "matrix.architect.water_pair_fit.result.v1",
+      "required": true
+    }
+  ],
+  "gates": [
+    "Explicit unchanged water-water reference and positive quantum/MM well depths; preserve the quantum solute-water to water-water depth ratio",
+    "Direct quantum equilibrium distance; no water-derived distance translation",
+    "Subtract the unchanged remainder and replace the old selected pair once; charges and water-water terms are untouched",
+    "Immutable retained and excluded geometry identities; excluded E/G values do not determine coefficients or interpolation jets",
+    "Reuse ARCHITECT constrained fitting or conservative C2 reconstruction, with ZAFF analytic radial evaluation",
+    "Original energy and projected-gradient limits remain 1e-4 atomic units; a failed check rejects the candidate",
+    "Verify Cartesian forces, physical-atom pullback of virtual-site forces, composed dimer minima and declared finite radial support",
+    "Electronic acquisition is a separate finite explicitly approved plan; this entry point launches no electronic job"
+  ],
+  "implementation": {
+    "owner_api": "matrix_architect.water_pair_fit",
+    "action": "run_water_pair_fit"
+  },
+  "coordinate_policy": "Reuse fixed SMITH scans and the published atom/virtual-site map. Convert scan gradients by the exact site-pair Jacobian; the host retains virtual-site coordinate derivatives.",
+  "backend_policy": "Saved quantum E/G records, explicit compute host and native matrix_qm/matrix_zaff owners. No solvent-model or electronic-method substitution.",
+  "change_policy": "new_version_and_explicit_approval"
+}

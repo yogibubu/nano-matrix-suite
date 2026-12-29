@@ -1031,6 +1031,27 @@ class PiecewiseInverseDistancePotential:
     knots: tuple[float, ...]
     coefficients: tuple[tuple[float, ...], ...]
 
+    @property
+    def reference(self):
+        return self.r0
+
+    @property
+    def asymptote(self):
+        return self.coefficients[0][0]
+
+    def jet(self, distance: float, maximum_order: int = 3) -> tuple[float, ...]:
+        """Use the resident analytic chain rule through its supported order."""
+        if isinstance(maximum_order, bool) or maximum_order not in (0, 1, 2, 3):
+            raise ValueError('piecewise radial jets are available through third order')
+        value = self.derivatives(distance)
+        return (value.energy, value.first, value.second, value.third)[:maximum_order+1]
+
+    def derivative(self, distance: float, order: int = 0) -> float:
+        return self.jet(distance, order)[order]
+
+    def energy(self, distance: float) -> float:
+        return self.derivative(distance)
+
     def __post_init__(self) -> None:
         if not isfinite(self.r0) or self.r0 <= 0:
             raise ValueError('positive finite radial reference required')
@@ -1074,8 +1095,11 @@ def inverse_distance_potential_from_jets(r0, radii, radial_jets, *,
     """
     from math import factorial
     from scipy.interpolate import BPoly,PPoly
-    if not isfinite(c6) or c6 <= 0 or not isfinite(dissociation_energy):
-        raise ValueError('finite asymptote and positive C6 required')
+    # A non-dispersive virtual site has no inherited C6. The zero limit
+    # retains the same endpoint construction and leaves the physical
+    # atom--atom dispersion tail with its original owner.
+    if not isfinite(c6) or c6 < 0 or not isfinite(dissociation_energy):
+        raise ValueError('finite asymptote and nonnegative C6 required')
     if len(radii) != len(radial_jets) or len(radii) == 0:
         raise ValueError('paired nonempty radii and jets required')
     r0 = _validate_distance(r0)
