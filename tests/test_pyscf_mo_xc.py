@@ -96,3 +96,30 @@ def test_same_sized_grid_blocks_reuse_work_arrays_without_retaining_old_values()
     second=gga_mo_action(o,v,kernel,2*x,packed=_pack_gga_vectors(2*x,2,3),work=work)
     assert ids=={name:id(value) for name,value in work.items() if isinstance(value,np.ndarray)}
     np.testing.assert_allclose(second,2*first,rtol=3e-13,atol=3e-13)
+
+
+def test_parallel_grid_blocks_match_complete_grid_and_preserve_saved_bytes(tmp_path,monkeypatch):
+    from pyscf import lib
+    from matrix_pyscf.mo_xc import GGAOrbitalGridResponse
+    import hashlib
+    rng=np.random.default_rng(625);o=rng.normal(size=(4,113,2));v=rng.normal(size=(4,113,3))
+    kernel=rng.normal(size=(4,4,113));x=rng.normal(size=(7,6))+1j*rng.normal(size=(7,6))
+    cache=object.__new__(GGAOrbitalGridResponse)
+    cache.no=2;cache.nv=3;cache.n=6;cache.directory=tmp_path;cache.state={'blocks':[]}
+    for start in range(0,113,11):
+        stop=min(113,start+11);cache.state['blocks'].append({'start':start})
+        for name,value in [('occ',o[:,start:stop]),
+                           ('vir',v[:,start:stop]),('kernel',kernel[:,:,start:stop])]:
+            np.save(tmp_path/f'{name}-{start}.npy',value)
+    before={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in tmp_path.glob('*.npy')}
+    prior=lib.num_threads();lib.num_threads(3)
+    try:
+        monkeypatch.setenv('MATRIX_PYSCF_GGA_GRID_CONTRACTION','serial')
+        reference=cache.apply(x)
+        monkeypatch.setenv('MATRIX_PYSCF_GGA_GRID_CONTRACTION','parallel')
+        actual=cache.apply(x)
+        np.testing.assert_allclose(actual,reference,rtol=4e-12,atol=4e-12)
+        np.testing.assert_allclose(actual,gga_mo_action(o,v,kernel,x),rtol=4e-12,atol=4e-12)
+        np.testing.assert_allclose(cache.apply(2*x),2*actual,rtol=4e-12,atol=4e-12)
+    finally:lib.num_threads(prior)
+    assert before=={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in tmp_path.glob('*.npy')}

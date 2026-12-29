@@ -10,6 +10,7 @@ TRINITY_LONG_NAME = (
 
 
 _LAZY_EXPORT_GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
+    ('electronic_spectrum', ('run_electronic_spectrum',)),
     ("algebraic_vibrot", ("AlgebraicH31Coefficients", "rectilinear_h31_algebraic", "AlgebraicHWDipoleOrders", "algebraic_hw_dipole_orders")),
     ("curvilinear_cc_curvatures", ("acquire_curvilinear_cc_curvatures", "assemble_curvilinear_cc_field")),
     ("polyspherical_kinetic", ("BondFixedKinetic", "SeparableFunction", "ModalProduct", "project_kinetic_sop", "apply_modal_products", "modal_product_matrix", "pdvci_operator_from_modal_products")),
@@ -578,3 +579,4 @@ __all__.extend(("symmetry_forbidden_scalar", "frozen_born_huang_operator", "symm
 __all__.extend(("ContractedQuadratureBlock", "RovibPointField", "ContractedProductRule", "ContractedRovibStates", "FullMetricWeakForm", "sample_contracted_product_indices"))
 
 __all__.extend(("TransitionBlock", "transition_block_lanczos"))
+__all__.append('run_electronic_spectrum')

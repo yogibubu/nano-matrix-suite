@@ -201,6 +201,53 @@ def transition_isometry(occupied_overlap, virtual_overlap,
 
 
 
+def factorized_transition_projection(occupied_overlap, virtual_overlap,
+                                    parent_occupied, parent_virtual,
+                                    local_occupied, local_virtual, *, tolerance=2e-6):
+    """Isometric same-orbital-frame embedding without a dense pair-space SVD.
+
+    Unlike transition_isometry this requires complete, equal orbital spaces.
+    Polar factors remove only AO-metric roundoff; selected local transitions
+    must lie wholly inside the retained parent symmetry sector.
+    """
+    from scipy.linalg import polar
+    from scipy.sparse.linalg import LinearOperator
+    so = _real_array(occupied_overlap, 2, 'occupied overlap')
+    sv = _real_array(virtual_overlap, 2, 'virtual overlap')
+    for overlap in (so, sv):
+        if (overlap.shape[0] != overlap.shape[1] or
+                np.max(abs(overlap.T@overlap-np.eye(len(overlap)))) > tolerance):
+            raise ValueError('Factorized projection requires identical complete orbital spaces')
+    so, sv = polar(so)[0], polar(sv)[0]
+    indices = []
+    for raw, maximum in ((parent_occupied,len(so)), (parent_virtual,len(sv)),
+                         (local_occupied,len(so)), (local_virtual,len(sv))):
+        raw = np.asarray(raw)
+        if (raw.ndim != 1 or raw.dtype.kind not in 'iu' or not len(raw)
+                or np.any(raw < 0) or np.any(raw >= maximum)):
+            raise ValueError('Invalid transition indices')
+        indices.append(raw)
+    po, pv, lo, lv = indices
+    if len(po)!=len(pv) or len(lo)!=len(lv):
+        raise ValueError('Incompatible transition indices')
+    if any(len(set(zip(i,j))) != len(i) for i,j in ((po,pv),(lo,lv))):
+        raise ValueError('Transition indices must be unique')
+    mask = np.zeros((len(so),len(sv)))
+    mask[po,pv] = 1.
+    contained = so.T**2 @ mask @ sv**2
+    if np.max(abs(contained[lo,lv]-1)) > tolerance:
+        raise ValueError('Local transitions leave the complete parent sector')
+    def lift(value):
+        local = np.zeros_like(mask, dtype=complex)
+        local[lo,lv] = np.asarray(value).reshape(-1)
+        return (so@local@sv.T)[po,pv]
+    def project(value):
+        parent = np.zeros_like(mask, dtype=complex)
+        parent[po,pv] = np.asarray(value).reshape(-1)
+        return (so.T@parent@sv)[lo,lv]
+    return LinearOperator((len(po),len(lo)),matvec=lift,rmatvec=project,dtype=complex)
+
+
 def project_tda_response(model, transition_map):
     """Project a high-level operator and its dipole onto the common local space."""
     u = transition_map.matrix

@@ -73,6 +73,46 @@ class FullOpticalResponseModel:
     def solve(self):
         return self.poles
 
+    def shifted_inverse(self, shift):
+        """Apply (H+shift I)^-1 for H=[[A,B],[-B,-A]].
+
+        Reuse the qualified positive reduction, including restored checkpoints;
+        no new diagonalization is required after restoration. This inverse may
+        precondition a larger response without truncating its final equation.
+        """
+        from scipy.linalg import solve_triangular
+        from scipy.sparse.linalg import LinearOperator
+        if not np.isfinite(shift):
+            raise ValueError('A finite complex response shift is required')
+        lower, energy, vectors = self._positive_eigensystem
+        n = len(energy)
+        z = -complex(shift)
+        denominator = energy**2-z*z
+        if np.any(denominator == 0):
+            raise ValueError('The shifted response inverse is singular')
+
+        def multiply(matrix, value):
+            # Keep checkpoint factors real: casting a large real matrix to
+            # complex for each Krylov vector needlessly copies its full bytes.
+            return matrix@value.real+1j*(matrix@value.imag)
+
+        def triangular(matrix, value, *, lower):
+            parts = solve_triangular(matrix, np.column_stack((value.real,value.imag)),
+                                     lower=lower, check_finite=False)
+            return parts[:,0]+1j*parts[:,1]
+
+        def apply(value):
+            value = np.asarray(value, complex).reshape(-1)
+            if value.shape != (2*n,) or not np.isfinite(value).all():
+                raise ValueError('Incompatible finite full-response vector')
+            p, q = value[:n]+value[n:], value[:n]-value[n:]
+            a = triangular(lower, p, lower=True)
+            v = multiply(vectors, multiply(vectors.T,multiply(lower.T,q)+z*a)/denominator)
+            s = multiply(lower,v)
+            t = triangular(lower.T, a+z*v, lower=False)
+            return np.r_[(s+t)*.5, (s-t)*.5]
+        return LinearOperator((2*n, 2*n), matvec=apply, dtype=complex)
+
     def configuration_response(self, photon_energy_hartree, damping_hartree, *, dipole_scaling=None):
         """Induced singlet configuration amplitudes for three incident fields.
 

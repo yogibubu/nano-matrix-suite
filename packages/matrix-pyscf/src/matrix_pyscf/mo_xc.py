@@ -6,6 +6,7 @@ changes. All occupied/virtual orbitals and quadrature points are retained.
 from pathlib import Path
 import hashlib
 import json
+import os
 import shutil
 
 import numpy as np
@@ -149,14 +150,42 @@ class GGAOrbitalGridResponse:
             packed=_pack_gga_vectors(subset,self.no,self.nv) if required<=remaining else None
             if packed is not None:remaining-=required
             groups.append((first,subset,packed))
-        workspaces={}
-        for record in self.state['blocks']:
+        def contract(record,workspaces,target=None):
             start=record['start']
             occupied=np.load(self.directory/f'occ-{start}.npy',mmap_mode='r')
             virtual=np.load(self.directory/f'vir-{start}.npy',mmap_mode='r')
             kernel=np.load(self.directory/f'kernel-{start}.npy',mmap_mode='r')
+            block_result=np.zeros_like(result) if target is None else target
             for first,subset,packed in groups:
                 work=workspaces.setdefault(len(subset),{})
-                result[first:first+len(subset)]+=gga_mo_action(
+                block_result[first:first+len(subset)]+=gga_mo_action(
                     occupied,virtual,kernel,subset,packed=packed,work=work)
+            return block_result
+        execution=os.environ.get('MATRIX_PYSCF_GGA_GRID_CONTRACTION','serial').lower()
+        if execution not in ('serial','parallel'):
+            raise ValueError('GGA grid contraction must be serial or parallel')
+        from pyscf import lib
+        workers=min(lib.num_threads(),len(self.state['blocks'])) if execution=='parallel' else 1
+        if workers<=1:
+            workspaces={}
+            for record in self.state['blocks']:contract(record,workspaces,result)
+            return result
+        from collections import deque
+        from concurrent.futures import ThreadPoolExecutor
+        from threading import local
+        from threadpoolctl import ThreadpoolController
+        from .df_tda import _BLAS_LOCK
+        scratch=local()
+        def worker(record):
+            if not hasattr(scratch,'workspaces'):scratch.workspaces={}
+            return contract(record,scratch.workspaces)
+        # Bound both submitted blocks and output buffers. Ordered consumption
+        # keeps exactly the original quadrature-block accumulation order.
+        with _BLAS_LOCK,ThreadpoolController().limit(limits=1,user_api='blas'),ThreadPoolExecutor(max_workers=workers) as pool:
+            records=iter(self.state['blocks'])
+            pending=deque(pool.submit(worker,next(records)) for _ in range(workers))
+            while pending:
+                result+=pending.popleft().result()
+                record=next(records,None)
+                if record is not None:pending.append(pool.submit(worker,record))
         return result

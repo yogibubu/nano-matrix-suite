@@ -117,6 +117,82 @@ PyObject* exchange(PyObject*, PyObject* args) {
     return PyLong_FromLong(used);
 }
 
+PyObject* crossed_exchange(PyObject*, PyObject* args) {
+    PyObject *q_object, *x_object, *out_object;
+    int threads;
+    if (!PyArg_ParseTuple(args, "OOOi", &q_object, &x_object, &out_object,
+                          &threads)) return nullptr;
+    Buffer q, x, out;
+    if (!q.acquire(q_object) || !x.acquire(x_object)
+        || !out.acquire(out_object, true)) return nullptr;
+    const int np = static_cast<int>(q.value.shape[0]);
+    const int no = static_cast<int>(q.value.shape[1]);
+    const int nv = static_cast<int>(q.value.shape[2]);
+    const int batch = static_cast<int>(x.value.shape[0]);
+    if (threads < 1 || x.value.shape[1] != no || x.value.shape[2] != nv
+        || out.value.shape[0] != batch || out.value.shape[1] != no || out.value.shape[2] != nv) {
+        PyErr_SetString(PyExc_ValueError, "Incompatible crossed exchange buffers or thread budget");
+        return nullptr;
+    }
+    threads = std::min(threads, np);
+#ifndef _OPENMP
+    threads = 1;
+#endif
+    const size_t size = static_cast<size_t>(no) * nv;
+    const size_t square = static_cast<size_t>(no) * no;
+    const size_t maximum = std::numeric_limits<size_t>::max() / sizeof(double) / threads;
+    if (size > maximum / batch || square > maximum) {
+        PyErr_SetString(PyExc_OverflowError, "Crossed exchange scratch space overflow");
+        return nullptr;
+    }
+    std::vector<double> partial, temporary;
+    try {
+        partial.assign(static_cast<size_t>(threads) * batch * size, 0.);
+        temporary.resize(static_cast<size_t>(threads) * square);
+    } catch (const std::bad_alloc&) { return PyErr_NoMemory(); }
+    int used = 1;
+    Py_BEGIN_ALLOW_THREADS
+#ifdef _OPENMP
+#pragma omp parallel num_threads(threads)
+#endif
+    {
+        int thread = 0;
+#ifdef _OPENMP
+        thread = omp_get_thread_num();
+#pragma omp single
+        used = omp_get_num_threads();
+#endif
+        double* work = temporary.data() + static_cast<size_t>(thread) * square;
+        double* sum = partial.data() + static_cast<size_t>(thread) * batch * size;
+        char normal = 'N', transpose = 'T';
+        int rows_occ = no, rows_vir = nv;
+        double one = 1., zero = 0.;
+#ifdef _OPENMP
+#pragma omp for schedule(static)
+#endif
+        for (int p = 0; p < np; ++p) {
+            double* factor = q.data() + static_cast<size_t>(p) * size;
+            for (int b = 0; b < batch; ++b) {
+                double* input = x.data() + static_cast<size_t>(b) * size;
+                // work=(Q X^T)^T=X Q^T in column-major storage.
+                gemm(&transpose, &normal, &rows_occ, &rows_occ, &rows_vir, &one,
+                     input, &rows_vir, factor, &rows_vir, &zero, work, &rows_occ);
+                // (Q X^T Q)^T=Q^T work, accumulated per auxiliary worker.
+                gemm(&normal, &normal, &rows_vir, &rows_occ, &rows_occ, &one,
+                     factor, &rows_vir, work, &rows_occ, &one,
+                     sum + static_cast<size_t>(b) * size, &rows_vir);
+            }
+        }
+    }
+    std::fill(out.data(), out.data() + static_cast<size_t>(batch) * size, 0.);
+    for (int thread = 0; thread < used; ++thread) {
+        const double* sum = partial.data() + static_cast<size_t>(thread) * batch * size;
+        for (size_t j = 0; j < static_cast<size_t>(batch) * size; ++j) out.data()[j] += sum[j];
+    }
+    Py_END_ALLOW_THREADS
+    return PyLong_FromLong(used);
+}
+
 PyObject* parallel_available(PyObject*, PyObject*) {
 #ifdef _OPENMP
     Py_RETURN_TRUE;
@@ -127,6 +203,7 @@ PyObject* parallel_available(PyObject*, PyObject*) {
 
 PyMethodDef methods[] = {
     {"exchange", exchange, METH_VARARGS, "Apply exact fitted MO exchange using bounded thread-local buffers."},
+    {"crossed_exchange", crossed_exchange, METH_VARARGS, "Apply exact crossed OV exchange using auxiliary-parallel BLAS."},
     {"parallel_available", parallel_available, METH_NOARGS, "Report OpenMP availability."},
     {nullptr, nullptr, 0, nullptr}
 };

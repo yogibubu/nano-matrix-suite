@@ -10,6 +10,28 @@ from ..command_helpers import UNHANDLED
 
 
 def dispatch(args: argparse.Namespace, parser: argparse.ArgumentParser, root: Path):
+    if args.command=='trinity' and args.trinity_command=='electronic-spectrum-compare':
+        from matrix_trinity.electronic_spectrum import compare_retained_electronic_spectra
+        result=compare_retained_electronic_spectra(json.loads(args.configuration.read_text()))
+        from matrix_core.atomic_io import atomic_json_write
+        atomic_json_write(args.out,result,allow_nan=False)
+        print(f'TRINITY retained spectrum comparison: {args.out}')
+        return 0
+    if args.command=='trinity' and args.trinity_command=='electronic-spectrum-plot':
+        from matrix_trinity.electronic_spectrum import export_electronic_spectrum
+        export_electronic_spectrum(args.spectrum,args.qualification,args.out,
+                                   title=args.title,working=args.working)
+        print(f'TRINITY qualified electronic spectrum: {args.out}')
+        return 0
+    if args.command=='trinity' and args.trinity_command=='electronic-spectrum':
+        from matrix_trinity import run_electronic_spectrum
+        result=run_electronic_spectrum(json.loads(args.configuration.read_text()))
+        args.out.parent.mkdir(parents=True,exist_ok=True)
+        temporary=args.out.with_name(args.out.name+'.tmp')
+        temporary.write_text(json.dumps(result,indent=2,allow_nan=False)+'\n')
+        temporary.replace(args.out)
+        print(f'TRINITY full electronic spectrum: {args.out}')
+        return 0 if result.get('complete') or result.get('mode') in ('audit','qualify') else 2
     if args.command == 'trinity' and args.trinity_command == 'transition-state':
         from matrix_trinity import run_transition_state_workflow
         result = run_transition_state_workflow(json.loads(args.configuration.read_text()))

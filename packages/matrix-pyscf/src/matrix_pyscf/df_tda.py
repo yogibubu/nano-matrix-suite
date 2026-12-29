@@ -308,6 +308,38 @@ class DFCoulombTensor:
         _release_resident_pages(self.values)
         return result
 
+    def apply_crossed_exchange(self,vectors,*,occupied,virtual):
+        """B-block exchange from the same exact fitted OV charges.
+
+        K_B(v)[i,a] = sum(P,j,b) B[P,i,b] v[j,b] B[P,j,a].
+        This is the crossed exchange, without a hybrid-functional weight.
+        """
+        values=np.asarray(vectors)
+        no,nv=int(occupied),int(virtual)
+        if (min(no,nv)<1 or no*nv!=self.n or values.ndim!=3
+                or values.shape[1:]!=(no,nv) or not np.isfinite(values).all()):
+            raise ValueError('Complete finite occupied/virtual amplitudes required')
+        if np.iscomplexobj(values):
+            result=self.apply_crossed_exchange(np.concatenate([values.real,values.imag]),
+                                               occupied=no,virtual=nv)
+            return result[:len(values)]+1j*result[len(values):]
+        factors=self.values.reshape(self.naux,no,nv)
+        from .native_df_exchange import use_compiled_exchange,compiled_crossed_exchange
+        from pyscf import lib
+        threads=lib.num_threads();work=2*len(values)*self.naux*no*no*nv
+        if use_compiled_exchange(threads,work,crossed=True):
+            try:
+                return compiled_crossed_exchange(factors,values,threads=threads)
+            finally:
+                _release_resident_pages(self.values)
+        result=np.zeros_like(values,dtype=float)
+        for start in range(0,self.naux,self.blocksize):
+            block=np.asarray(factors[start:start+self.blocksize])
+            for k,value in enumerate(values):
+                result[k]+=np.matmul(np.matmul(block,value.T),block).sum(axis=0)
+        _release_resident_pages(self.values)
+        return result
+
 
 def cached_df_action(mean_field, directory, *, blocksize=32):
     """Keep native J/XC and add back the algebraically identical MO exchange."""

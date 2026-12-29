@@ -262,12 +262,17 @@ class RecycledShiftedResponse:
 
     def __init__(self, action, diagonal, *, target, space=20, restart=40,
                  max_cycles=30, energies=None, vectors=None,
-                 initial_vectors=None, initial_products=None,preconditioner_strategy='bfgs'):
+                 initial_vectors=None, initial_products=None,preconditioner_strategy='bfgs',
+                 hermitian=True,archive_capacity=None,inverse_factory=None):
         self.action = action
+        self.inverse_factory = inverse_factory
         self.diagonal = np.asarray(diagonal, float)
         self.target = float(target)
-        if preconditioner_strategy not in ('spectral','bfgs'):
-            raise ValueError('Select the spectral or block-BFGS preconditioner')
+        if preconditioner_strategy not in ('spectral','bfgs','least_residual'):
+            raise ValueError('Select spectral, block-BFGS or least-residual preconditioning')
+        self.hermitian=bool(hermitian)
+        if not self.hermitian and preconditioner_strategy!='least_residual':
+            raise ValueError('Non-Hermitian response requires least-residual preconditioning')
         self.preconditioner_strategy=preconditioner_strategy
         self.preconditioner_fallbacks=0
         self.last_preconditioner='diagonal'
@@ -279,6 +284,10 @@ class RecycledShiftedResponse:
         self.space = min(int(space), len(self.diagonal))
         self.restart, self.max_cycles = int(restart), int(max_cycles)
         self.archive_capacity=max(self.space,4*self.restart)
+        if archive_capacity is not None:
+            if int(archive_capacity)!=archive_capacity or archive_capacity<self.space:
+                raise ValueError('Archive capacity must be an integer at least the recycling space')
+            self.archive_capacity=int(archive_capacity)
         self.archive_vectors,self.archive_products=[],[]
         self.coarse_vectors,self.coarse_products=[],[]
         self._archive_ready=False
@@ -319,6 +328,22 @@ class RecycledShiftedResponse:
             self.search, self.images = [], []
             self.archive_vectors,self.archive_products=[],[]
             self.coarse_vectors,self.coarse_products=[],[]
+            self._archive_ready=True
+            return
+        if not self.hermitian:
+            aq=solve_triangular(r[:rank,:rank].T,ax[:,pivots[:rank]].T,
+                                lower=True,check_finite=False).T
+            retained=min(rank,self.archive_capacity)
+            self.archive_vectors=list(x[:,pivots[:retained]].T.copy())
+            self.archive_products=list(ax[:,pivots[:retained]].T.copy())
+            self.coarse_vectors=list(q[:,:retained].T.copy())
+            self.coarse_products=list(aq[:,:retained].T.copy())
+            keep=min(rank,self.space)
+            self.vectors=q[:,:keep]
+            self.search=list(self.vectors.T.copy())
+            self.images=list(aq[:,:keep].T.copy())
+            self.energies=None
+            self.last_ritz_energies=[]
             self._archive_ready=True
             return
         # Check the supplied images before conditioning can amplify roundoff.
@@ -395,6 +420,17 @@ class RecycledShiftedResponse:
         def update(_,checkpoint_pairs=checkpoint_pairs):
             self._refresh()
             checkpoint_pairs[:]=zip(self.archive_vectors,self.archive_products)
+            if self.preconditioner_strategy=='least_residual':
+                columns=(np.empty((len(rhs),0),complex) if self.vectors is None
+                         else self.vectors)
+                images=(np.empty_like(columns) if not self.images
+                        else np.asarray(self.images).T)
+                holder[0]=least_residual_diagonal_inverse(self.diagonal,columns,
+                    images,shift=shift,base_inverse=(None if self.inverse_factory is None
+                                                   else self.inverse_factory(shift)))
+                self.last_preconditioner=('least-residual coarse plus diagonal' if self.inverse_factory is None
+                                         else 'least-residual coarse plus retained response inverse')
+                return
             if self.preconditioner_strategy=='bfgs' and self.images:
                 try:
                     holder[0]=block_bfgs_diagonal_inverse(self.diagonal,self.vectors,
@@ -482,6 +518,71 @@ class RecycledShiftedResponse:
             matrix_products=self.matvecs-start,
             laser_ritz_energies_hartree=self.last_ritz_energies,
             solver='scipy GCROT with original-operator recycling')
+
+
+def least_residual_diagonal_inverse(diagonal,vectors,products,*,shift=0j,base_inverse=None):
+    """Two-level inverse for arbitrary retained original-operator pairs.
+
+    QR of G=(A+shift)U gives M G=U. The diagonal inverse acts on the
+    orthogonal complement of range(G); no Hermitian or curvature assumption
+    is made. This is a preconditioner, never a replacement of A.
+    """
+    from scipy.linalg import qr,solve_triangular
+    d=np.asarray(diagonal);u=np.asarray(vectors);au=np.asarray(products)
+    if (d.ndim!=1 or u.ndim!=2 or au.shape!=u.shape or u.shape[0]!=len(d)
+            or not np.isfinite(shift) or
+            any(not np.isfinite(v).all() for v in (d,u,au))):
+        raise ValueError('Finite diagonal and original-operator columns required')
+    gaps=d+shift
+    if np.any(abs(gaps)==0):raise ValueError('A diagonal denominator is zero')
+    inverse=1/gaps
+    base = (lambda x: inverse*x) if base_inverse is None else (lambda x: base_inverse @ x)
+    if not u.shape[1]:
+        return LinearOperator((len(d),len(d)),matvec=base,dtype=complex)
+    g=au+shift*u
+    w,r,pivots=qr(g,mode='economic',pivoting=True,check_finite=False)
+    threshold=max(g.shape)*np.finfo(float).eps*max(abs(np.diag(r)))
+    rank=int(np.count_nonzero(abs(np.diag(r))>threshold))
+    if not rank:raise ValueError('No independent shifted recycle images remain')
+    w=w[:,:rank];r=r[:rank,:rank];columns=u[:,pivots[:rank]]
+    def apply(value):
+        value=np.asarray(value,dtype=complex).reshape(-1)
+        if value.shape!=d.shape or not np.isfinite(value).all():
+            raise ValueError('Invalid preconditioner vector')
+        projected=w.conj().T@value
+        return (base(value-w@projected)+
+                columns@solve_triangular(r,projected,check_finite=False))
+    return LinearOperator((len(d),len(d)),matvec=apply,dtype=complex)
+
+
+def shifted_product_projection(vectors,products,rhs,shifts):
+    """Compress repeated least-residual guesses with one full-space QR.
+
+    Returns the retained basis, coefficients and true compressed residuals.
+    Every result is an initial guess until its original action is qualified.
+    """
+    from scipy.linalg import qr,lstsq,solve_triangular
+    v,av,b,z=map(np.asarray,(vectors,products,rhs,shifts))
+    if (v.ndim!=2 or av.shape!=v.shape or b.shape!=(v.shape[1],)
+            or z.ndim!=1 or not len(v) or
+            any(not np.isfinite(x).all() for x in (v,av,b,z))):
+        raise ValueError('Compatible finite original pairs, source and shifts required')
+    q,r,pivots=qr(v.T,mode='economic',pivoting=True,check_finite=False)
+    cutoff=max(max(v.shape)*np.finfo(float).eps,np.sqrt(np.finfo(float).eps))*max(abs(np.diag(r)))
+    rank=int(np.count_nonzero(abs(np.diag(r))>cutoff))
+    if not rank:raise ValueError('No independent saved directions remain')
+    q=q[:,:rank]
+    aq=solve_triangular(r[:rank,:rank].T,av[pivots[:rank]],lower=True,
+                        check_finite=False).T
+    _,small=qr(np.column_stack([aq,q,b]),mode='economic',check_finite=False)
+    target=small[:,-1];coefficients=[];residuals=[]
+    denominator=np.linalg.norm(b) or 1.
+    for shift in z:
+        operator=small[:,:rank]+shift*small[:,rank:2*rank]
+        c,_,_,_=lstsq(operator,target,cond=1e-12,lapack_driver='gelsy')
+        coefficients.append(c)
+        residuals.append(float(np.linalg.norm(operator@c-target)/denominator))
+    return q,aq,np.column_stack(coefficients),np.asarray(residuals)
 
 
 def shifted_product_initial_guess(vectors, products, rhs, *, shift):
