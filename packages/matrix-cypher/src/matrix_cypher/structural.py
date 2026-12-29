@@ -153,15 +153,46 @@ def conformer_rmsd(
             normalized_groups,
             normalized_fragment_groups,
         )
+        candidates = [mapping]
+        if not normalized_fragment_groups:
+            # Highly symmetric or homoatomic systems can trap the alternating
+            # assignment started from the input labels.
+            anchored = _anchored_atom_mapping(
+                first_oriented,
+                second_oriented,
+                selected,
+                normalized_groups,
+                enantiomer_equivalent=enantiomer_equivalent,
+            )
+            if anchored is not None:
+                candidates.append(anchored)
         reference = first_oriented[list(selected)]
-        moving = second_oriented[mapping][list(selected)]
-        return _principal_frame_rmsd(
-            reference,
-            moving,
-            first_moments,
-            second_moments,
-            enantiomer_equivalent=enantiomer_equivalent,
-        )
+        best = float("inf")
+        for candidate in candidates:
+            moving = second_oriented[candidate][list(selected)]
+            best = min(
+                best,
+                _principal_frame_rmsd(
+                    reference,
+                    moving,
+                    first_moments,
+                    second_moments,
+                    enantiomer_equivalent=enantiomer_equivalent,
+                ),
+            )
+            if len(candidates) > 1 and (
+                _has_degenerate_principal_axes(first_moments, tolerance=0.05)
+                or _has_degenerate_principal_axes(second_moments, tolerance=0.05)
+            ):
+                # Nearly symmetric tops have principal axes that a small
+                # distortion rotates arbitrarily within the quasi-degenerate space.
+                images = [moving]
+                if enantiomer_equivalent:
+                    images.append(moving * np.array((1.0, 1.0, -1.0)))
+                for image in images:
+                    difference = kabsch_align(image, reference) - reference
+                    best = min(best, float(np.sqrt(np.mean(np.sum(difference**2, axis=1)))))
+        return best
 
     mappings = [np.arange(len(first_coordinates), dtype=int)]
     for group in normalized_fragment_groups:
@@ -388,10 +419,10 @@ def _principal_frame_rmsd(
     return best
 
 
-def _has_degenerate_principal_axes(moments: np.ndarray) -> bool:
+def _has_degenerate_principal_axes(moments: np.ndarray, *, tolerance: float = 1.0e-10) -> bool:
     ordered = np.sort(np.asarray(moments, dtype=float).reshape(3))
     scale = max(float(np.max(np.abs(ordered))), 1.0)
-    return bool(np.any(np.diff(ordered) <= 1.0e-10 * scale))
+    return bool(np.any(np.diff(ordered) <= tolerance * scale))
 
 
 def _iterative_equivalent_mapping(
@@ -485,6 +516,108 @@ def _iterative_equivalent_mapping(
             break
         mapping = updated
     return mapping
+
+
+def _anchored_atom_mapping(
+    reference: np.ndarray,
+    moving: np.ndarray,
+    selected: Sequence[int],
+    atom_groups: Sequence[Sequence[int]],
+    *,
+    enantiomer_equivalent: bool,
+    anchor_tolerance: float = 0.5,
+) -> np.ndarray | None:
+    """Assign equivalent atoms from rotations fixed by two anchor atoms.
+
+    Two reference atoms of equivalent groups define a frame about the centroid.
+    Every pair of equivalent moving atoms with compatible radii and separation
+    defines a trial rotation, followed by a Hungarian assignment per group and
+    Kabsch updates.  The result is independent of the input atom order.
+    """
+
+    selected_array = np.asarray(selected, dtype=int)
+    chosen = set(int(index) for index in selected_array)
+    groups = [
+        np.asarray([index for index in group if index in chosen], dtype=int)
+        for group in atom_groups
+    ]
+    groups = [group for group in groups if len(group) > 1]
+    if not groups:
+        return None
+    reference_c = reference - reference[selected_array].mean(axis=0)
+    moving_c = moving - moving[selected_array].mean(axis=0)
+    pool = np.concatenate(groups)
+    owner = {int(index): number for number, group in enumerate(groups) for index in group}
+    first = int(pool[np.argmax(np.linalg.norm(reference_c[pool], axis=1))])
+    areas = np.linalg.norm(np.cross(reference_c[first], reference_c[pool]), axis=1)
+    second = int(pool[np.argmax(areas)])
+    if np.max(areas) < 1.0e-6:
+        return None
+
+    def frame(u: np.ndarray, v: np.ndarray, handedness: float) -> np.ndarray | None:
+        e1 = u / np.linalg.norm(u)
+        e2 = v - np.dot(v, e1) * e1
+        norm = np.linalg.norm(e2)
+        if norm < 1.0e-6:
+            return None
+        e2 = e2 / norm
+        return np.stack((e1, e2, handedness * np.cross(e1, e2)))
+
+    target = frame(reference_c[first], reference_c[second], 1.0)
+    radii = np.linalg.norm(moving_c, axis=1)
+    radius_first = np.linalg.norm(reference_c[first])
+    radius_second = np.linalg.norm(reference_c[second])
+    separation = np.linalg.norm(reference_c[first] - reference_c[second])
+    handednesses = (1.0, -1.0) if enantiomer_equivalent else (1.0,)
+    best_score, best_mapping = float("inf"), None
+    for i in groups[owner[first]]:
+        if radius_first <= 0 or abs(radii[i] - radius_first) > anchor_tolerance:
+            continue
+        for j in groups[owner[second]]:
+            if (
+                i == j
+                or abs(radii[j] - radius_second) > anchor_tolerance
+                or abs(np.linalg.norm(moving_c[i] - moving_c[j]) - separation)
+                > anchor_tolerance
+            ):
+                continue
+            for handedness in handednesses:
+                source = frame(moving_c[i], moving_c[j], handedness)
+                if source is None:
+                    continue
+                aligned = moving_c @ (source.T @ target)
+                mapping = np.arange(len(reference), dtype=int)
+                for _iteration in range(5):
+                    updated = np.arange(len(reference), dtype=int)
+                    for group in groups:
+                        cost = np.sum(
+                            (reference_c[group, None, :] - aligned[group][None, :, :]) ** 2,
+                            axis=2,
+                        )
+                        rows, columns = linear_sum_assignment(cost)
+                        updated[group[rows]] = group[columns]
+                    if np.array_equal(updated, mapping) and _iteration:
+                        break
+                    mapping = updated
+                    moved = moving_c[mapping][selected_array]
+                    rotation = kabsch_rotation(moved, reference_c[selected_array])
+                    proper = (moving_c - moved.mean(axis=0)) @ rotation
+                    if handedness > 0:
+                        aligned = proper
+                    else:
+                        mirrored = moving_c * np.array((1.0, 1.0, -1.0))
+                        rotation = kabsch_rotation(
+                            mirrored[mapping][selected_array], reference_c[selected_array]
+                        )
+                        aligned = (
+                            mirrored - mirrored[mapping][selected_array].mean(axis=0)
+                        ) @ rotation
+                score = float(
+                    np.sum((reference_c[selected_array] - aligned[mapping][selected_array]) ** 2)
+                )
+                if score < best_score:
+                    best_score, best_mapping = score, mapping
+    return best_mapping
 
 
 def reduce_structural_ensemble(

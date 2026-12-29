@@ -31,7 +31,7 @@ def test_finds_the_lennard_jones_icosahedron_and_resumes():
     config = {
         "strategy": "basin-hopping", "steps": 150, "walkers": 2,
         "temperature_hartree": 0.8, "nearest_neighbor_angstrom": 1.12,
-        "energy_resolution_hartree": 1e-3, "distance_resolution_angstrom": 0.02,
+        "energy_resolution_hartree": 1e-3, "rmsd_threshold_angstrom": 0.05,
     }
     first = strategy_from_config(config, np.zeros(39))
     assert isinstance(first, BasinHoppingStrategy)

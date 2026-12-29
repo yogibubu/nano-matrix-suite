@@ -13,6 +13,8 @@ from typing import Sequence
 
 import numpy as np
 
+from matrix_cypher.structural import conformer_rmsd
+
 from .strategies import BOLTZMANN_HARTREE_PER_KELVIN, PointEvaluation, PointProposal
 
 __all__ = ["BasinHoppingStrategy"]
@@ -29,7 +31,7 @@ class BasinHoppingStrategy:
         nearest_neighbor_angstrom: float = 2.9,
         restart_after: int = 120,
         energy_resolution_hartree: float = 4.0e-5,
-        distance_resolution_angstrom: float = 0.03,
+        rmsd_threshold_angstrom: float = 0.1,
         initialization: str = "random",
         calculator_id: str | None = None,
         seed: int = 61453,
@@ -49,7 +51,7 @@ class BasinHoppingStrategy:
         self.spacing = float(nearest_neighbor_angstrom)
         self.restart_after = int(restart_after)
         self.energy_resolution = float(energy_resolution_hartree)
-        self.distance_resolution = float(distance_resolution_angstrom)
+        self.rmsd_threshold = float(rmsd_threshold_angstrom)
         self.initialization = initialization
         self.calculator_id = calculator_id
         self.rng = np.random.default_rng(seed)
@@ -149,19 +151,19 @@ class BasinHoppingStrategy:
         self.awaiting = dict(state["awaiting"])
         self.rng.bit_generator.state = state["rng"]
 
-    # Permutation- and rotation-invariant identity of two minima.  CYPHER's
-    # principal-axis RMSD does not yet handle many equivalent atoms.
-    def _spectrum(self, x: np.ndarray) -> np.ndarray:
-        distances = np.linalg.norm(x[:, None] - x[None, :], axis=-1)
-        return np.sort(distances[np.triu_indices(self.atoms, 1)])
-
+    # Identity of two minima: CYPHER RMSD over all permutations of equal atoms.
     def _archive(self, energy: float, x: np.ndarray) -> None:
-        spectrum = self._spectrum(x)
+        everything = [list(range(1, self.atoms + 1))]
         for index, (other_energy, other) in enumerate(self.minima):
             if abs(energy - other_energy) > 25 * self.energy_resolution:
                 continue
-            rms = float(np.sqrt(np.mean((spectrum - self._spectrum(other)) ** 2)))
-            if rms < self.distance_resolution:
+            rmsd = conformer_rmsd(
+                {"coordinates_angstrom": x},
+                {"coordinates_angstrom": other},
+                atom_indices=range(1, self.atoms + 1),
+                equivalent_atom_groups=everything,
+            )
+            if rmsd < self.rmsd_threshold:
                 if energy < other_energy:
                     self.minima[index] = (energy, x)
                 return
