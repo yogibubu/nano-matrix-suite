@@ -1,0 +1,164 @@
+{
+  "model": {
+    "schema": "matrix.dvr.asymptotic_barrier.v1",
+    "family": "exponential_two_channel_barrier",
+    "coefficients_cm": [
+      16432.57027464192,
+      -12247.992637615063,
+      3372.5060181828444,
+      2129.398260245712,
+      -79.62265691575983,
+      539.6206711516855,
+      1192.7451562044205,
+      -109.7785352825081,
+      729.4214557351303,
+      -46.22100384403964,
+      549.2216017644258,
+      94.22037434473293,
+      249.0343960678253,
+      29.86041855236056,
+      171.89633577291266,
+      26.703795090098208,
+      90.0903611489551
+    ],
+    "center": -0.08194043298307266,
+    "inverse_length": 2.48805737573358,
+    "asymmetry": 0.12056193382325794,
+    "left_limit_cm": 1009.5414438789776,
+    "right_limit_cm": 0.0,
+    "sampled_domain": [
+      -2.3728911323366106,
+      3.965090135453943
+    ],
+    "formula": "z=a*(s-s0); t=expit(z+b*log(cosh(z))); V=EL+(ER-EL)*t^2*(3-2*t)+t*(1-t)*sum(c_k*T_k(2*t-1))",
+    "remote_tail_accuracy_qualified": false,
+    "grid_source": "frozen_analytic_function_only",
+    "protocol_id": "dvr-sparse-analytic-fit.v1",
+    "policy_sha256": "dd6b95c7133f4b04bf69a93b3e8b156dc6b3a2c4ef9220609a99035d988e2058"
+  },
+  "fit": {
+    "validation_indices": [
+      3,
+      7,
+      11,
+      16,
+      20,
+      25
+    ],
+    "validation_residuals_cm": [
+      1.552172164804233,
+      2.738918220350115,
+      4.361349842750315,
+      7.64626565500248,
+      8.669131390155826,
+      2.2094183324043115
+    ],
+    "max_validation_error_cm": 8.669131390155826,
+    "max_fit_error_cm": 5.9536783359427865,
+    "sample_count": 30,
+    "sample_budget": 30,
+    "degree": 16,
+    "native_gradients_used": true,
+    "gradient_length_scale": 0.1,
+    "new_PES_evaluations_for_generated_grids": 0,
+    "fit_validated": true
+  },
+  "grid_controls": [
+    {
+      "spacing_A_sqrt_amu": 0.008,
+      "maximum_flux_error": 2.695683676279259e-10,
+      "grid_points": 2501,
+      "scaled_electronic_thermal_integrals_cm": [
+        3584.747855541176,
+        1553.0729033603861,
+        1027.3249135304097,
+        827.168875283845,
+        737.2969288604629,
+        695.7237354884128
+      ],
+      "relative_change_to_finest": [
+        0.0006785381110776534,
+        0.0002972850281095507,
+        0.000128079005007109,
+        4.6042576584692796e-05,
+        3.1723679789763537e-06,
+        -2.0426473227197484e-05
+      ]
+    },
+    {
+      "spacing_A_sqrt_amu": 0.004,
+      "maximum_flux_error": 9.837963776959668e-10,
+      "grid_points": 5001,
+      "scaled_electronic_thermal_integrals_cm": [
+        3582.8035041276544,
+        1552.7038065204445,
+        1027.2197669033665,
+        827.1384841380581,
+        737.2951178806226,
+        695.7351555349891
+      ],
+      "relative_change_to_finest": [
+        0.00013577448907020617,
+        5.9558540120852044e-05,
+        2.5715971916362435e-05,
+        9.299722759203988e-06,
+        7.161179735870604e-07,
+        -4.012180135792853e-06
+      ]
+    },
+    {
+      "spacing_A_sqrt_amu": 0.002,
+      "maximum_flux_error": 2.9678921542597436e-09,
+      "grid_points": 10001,
+      "scaled_electronic_thermal_integrals_cm": [
+        3582.3171168514264,
+        1552.6113352559414,
+        1027.1933516279832,
+        827.1307920510063,
+        737.2945898907149,
+        695.7379469609596
+      ],
+      "relative_change_to_finest": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "source_kind": "frozen electronic CBE one-dimensional path; no ZPE, HDC or molecular rates inferred",
+  "historical_external_validation": {
+    "sample_count": 83,
+    "max_error_cm": 7.438290758814048
+  },
+  "fit_coordinate": "r(H-H)-r(C-H), Angstrom",
+  "kinetic_coordinate": "physical mass-weighted IRC, Bohr sqrt(amu)",
+  "geometric_coordinate_map": "Hermite curve of frozen coordinates and kinematic derivatives; linear fragment limits",
+  "exact_asymptote_check_cm": [
+    1009.5414438789776,
+    0.0
+  ],
+  "molecular_rate_qualified": false,
+  "new_PES_evaluations": 0,
+  "new_electronic_evaluations": 0,
+  "native_CBE_evaluations_at_existing_coordinates": 30,
+  "new_sample_geometries": 0,
+  "keymaker_request": "docs/reports/clary_applications_20261024/hch4_frozen_asymptotic_fit/keymaker_asymptotic_request.json",
+  "regression": {
+    "tests": 78,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "source_sha256": {
+    "packages/matrix-dvr/src/matrix_dvr/analytic_surface.py": "f7f84de8780afa61a7c15ffa5885b5088870b7a630c77922bd61bc4a1a4d213a",
+    "packages/matrix-dvr/src/matrix_dvr/asymptotic_surface.py": "efd9ae24a8b458c33197a8341469e8156c05c02412138b530c0c012eb91cb30a",
+    "benchmarks/clary_tunneling/fit_hch4_asymptotic_path.py": "ddac8c2e4229f6d4d31528e3b80533d5c566d589aced8ed5779d877f1863d18d",
+    "benchmarks/clary_tunneling/cbe_frozen_gradients.py": "7a840da6236b3e5d0337e5b8ad3c5ba28a099ea608b357b01c02d1c9297ded58",
+    "tests/test_asymptotic_dvr_surface.py": "d8eec5172deb07e5b7f180bd30adc09ea0e4c02279dce06152c503be9f172005"
+  },
+  "shared_keymaker_owner_passed": true,
+  "status": "asymptotic electronic path fit and 1D propagation qualified; complete molecular rates not yet qualified"
+}
