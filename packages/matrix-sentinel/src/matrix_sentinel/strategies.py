@@ -2775,6 +2775,11 @@ def strategy_from_config(
         if len(strategy.points[0]) != len(tuple(reference)):
             raise ValueError("sequential point dimension differs from active-variable contract")
         return strategy
+    if kind in {"basin-hopping", "bh"}:
+        from .basin_hopping import BasinHoppingStrategy
+
+        options = {key: value for key, value in config.items() if key != "strategy"}
+        return BasinHoppingStrategy(reference, **options)
     bounds = config.get("bounds")
     if not isinstance(bounds, list):
         raise ValueError(f"{kind or 'sampling'} strategy needs bounds")

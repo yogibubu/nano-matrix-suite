@@ -3,6 +3,7 @@
 from matrix_cypher import conformer_rmsd
 
 from .archive import periodic_coordinate_distance
+from .basin_hopping import BasinHoppingStrategy
 from .driver import run_protocol_cycle
 from .diagnostics import effective_sample_size, integrated_autocorrelation_time
 from .features import (
@@ -117,6 +118,7 @@ from .zaff_cavity import (
 )
 
 __all__ = [
+    "BasinHoppingStrategy",
     'evaluate_rigid_water_population',
     "GeneticStrategy",
     "GeneticObjective",
