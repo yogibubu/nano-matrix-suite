@@ -8,6 +8,10 @@ from pathlib import Path
 
 def add_commands(sub, *, root: Path) -> None:
     link_sub = sub.choices["link"]._matrix_link_subparsers
+    continuation = link_sub.add_parser("scan-continuation",
+        help="Prepare a general relaxed-scan restart with the accepted BFGS state")
+    continuation.add_argument("request", type=Path)
+    continuation.add_argument("--output", type=Path, required=True)
     bdpcs3 = link_sub.add_parser(
         "bdpcs3",
         help="Apply HBF1 bond corrections and weighted IS1 reconstruction to a DPCS3 XYZ",

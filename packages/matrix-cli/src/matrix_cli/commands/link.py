@@ -341,6 +341,12 @@ def _initial_symmetry_breaking_mode_displacement(args):
 
 
 def dispatch(args: argparse.Namespace, parser: argparse.ArgumentParser, root: Path):
+    if args.command == "link" and args.link_command == "scan-continuation":
+        from matrix_link.scan_restart import prepare_relaxed_scan_continuation
+        result = prepare_relaxed_scan_continuation(json.loads(args.request.read_text()))
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(json.dumps(result, indent=2, allow_nan=False)+'\n')
+        return 0
     if args.command == "link" and args.link_command == "bdpcs3":
         from matrix_chem.geometry_io import read_xyz_atoms_coords, write_xyz
         from matrix_link.bdpcs3 import refine_bdpcs3_hbf1

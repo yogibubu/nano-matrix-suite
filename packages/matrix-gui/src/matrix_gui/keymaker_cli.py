@@ -18,6 +18,9 @@ import tarfile
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Start a guided MATRIX project with Keymaker")
+    parser.add_argument("--relaxed-scan-continuation", type=Path,
+                        help="Prepare a general LINK scan restart with geometry, electronic state and BFGS reuse")
+    parser.add_argument("--scan-continuation-output", type=Path)
     parser.add_argument("--adiabatic-shift-analysis", type=Path)
     parser.add_argument("--adiabatic-shift-analysis-output", type=Path)
     parser.add_argument("--ground-vpt2-control", type=Path)
@@ -844,6 +847,18 @@ def run(argv: list[str] | None = None) -> int:
             return 0
         except (ImportError, OSError, ValueError, KeyError, RuntimeError) as error:
             print(f'Keymaker analytic DVR fit: {error}', file=sys.stderr)
+            return 2
+    if args.relaxed_scan_continuation is not None:
+        try:
+            from matrix_link.scan_restart import prepare_relaxed_scan_continuation
+            if args.scan_continuation_output is None:
+                raise ValueError("--scan-continuation-output is required")
+            result = prepare_relaxed_scan_continuation(json.loads(args.relaxed_scan_continuation.read_text()))
+            args.scan_continuation_output.parent.mkdir(parents=True, exist_ok=True)
+            args.scan_continuation_output.write_text(json.dumps(result, indent=2, allow_nan=False)+'\n')
+            return 0
+        except (ImportError, OSError, ValueError, KeyError, RuntimeError) as error:
+            print(f'Keymaker LINK scan continuation: {error}', file=sys.stderr)
             return 2
     if args.relaxed_dvr_path is not None:
         try:

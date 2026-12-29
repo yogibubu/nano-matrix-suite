@@ -138,7 +138,9 @@ class BudgetedLINKService(GeometryEvaluationService):
 
 
 def acquire_relaxed_dvr_point(*,xyzin_path,run_dir,coordinate_model,backend,settings,
-        acquisition_budget,point_id,promoted_index,target_value,constraint_tolerance=1e-8):
+        acquisition_budget,point_id,promoted_index,target_value,constraint_tolerance=1e-8,
+        initial_hessian=None,initial_hessian_source='metric-diagonal',initial_evaluation=None,
+        electronic_reference=None):
     """Relax only the transverse ESALC-I coordinates at one approved Q."""
     definition=coordinate_model.sonic_definition
     if definition is None or not settings.freeze_inactive_sonic or settings.compute_final_hessian:
@@ -149,6 +151,21 @@ def acquire_relaxed_dvr_point(*,xyzin_path,run_dir,coordinate_model,backend,sett
     service=BudgetedLINKService(xyzin_path=xyzin_path,run_dir=run_dir,
         coordinate_model=coordinate_model,backend=backend,settings=settings,
         acquisition_budget=acquisition_budget,point_id=point_id)
+    if electronic_reference is not None:
+        service.accept_electronic_state(electronic_reference)
+    if initial_evaluation is not None:
+        # A re-centred restart already has a qualified native gradient at q=0.
+        # Reusing it must consume neither another SCF nor another QM attempt.
+        if (np.max(np.abs(initial_evaluation.q))>1e-12
+                or not np.allclose(service.coordinates_from_q(initial_evaluation.q),
+                    initial_evaluation.coordinates_angstrom,atol=1e-8,rtol=0)):
+            raise ValueError('cached scan restart is not at the new coordinate origin')
+        service.cache.add(initial_evaluation)
+        service.cache.flush()
+        service.accept_electronic_state(initial_evaluation)
+        from matrix_link.scan import write_point_result
+        points=Path(run_dir)/'points';points.mkdir(exist_ok=True)
+        write_point_result(points/'reused_initial.json',initial_evaluation.result)
     original=service.coordinates_from_q
     def checked(q):
         xyz=original(q)
@@ -159,7 +176,8 @@ def acquire_relaxed_dvr_point(*,xyzin_path,run_dir,coordinate_model,backend,sett
     service.coordinates_from_q=checked
     checked(np.zeros(len(coordinate_model.labels)))
     result=optimize_geometry(xyzin_path,run_dir=run_dir,coordinate_model=coordinate_model,
-        backend=backend,settings=settings,evaluation_service=service,allow_native_sycart=False)
+        backend=backend,settings=settings,evaluation_service=service,allow_native_sycart=False,
+        initial_hessian=initial_hessian,initial_hessian_source=initial_hessian_source)
     value=float(evaluate_gic_values(definition,coordinates_angstrom=result.final_coordinates_angstrom)[promoted_index])
     if abs(value-target_value)>constraint_tolerance:
         raise RuntimeError('final relaxed geometry violates the fixed DVR coordinate')

@@ -1,0 +1,26 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________ test_calculation_protocol_atlas_freezes_gateway_and_lifecycle _________
+
+    def test_calculation_protocol_atlas_freezes_gateway_and_lifecycle() -> None:
+        from matrix_core.calculation_protocols import EXPECTED_CALCULATION_PROTOCOL_ATLAS_SHA256
+    
+        atlas = load_calculation_protocol_atlas()
+        assert atlas.sha256 == EXPECTED_CALCULATION_PROTOCOL_ATLAS_SHA256
+    
+        assert atlas.payload["entrypoint_policy"] == (
+            "keymaker_is_the_only_user_facing_calculation_launcher"
+        )
+        assert atlas.payload["scientific_decision_policy"] == "scientific_owner_only"
+        assert tuple(atlas.payload["lifecycle"]) == CALCULATION_LIFECYCLE
+        assert len(atlas.protocols) == 37
+        # The single-mode ESALC-I route is versioned separately from the complete route.
+>       assert len(atlas.keymaker_routes) == 122
+E       AssertionError: assert 123 == 122
+E        +  where 123 = len((KeymakerProtocolRoute(menu='exploitation', action='apoc.analyze_electronic_state', option_equals={}, protocol_id='ana...ediction_assignment', action='epoc.solvent_scf', option_equals={}, protocol_id='solvation.state_specific_scf.v1'), ...))
+E        +    where (KeymakerProtocolRoute(menu='exploitation', action='apoc.analyze_electronic_state', option_equals={}, protocol_id='ana...ediction_assignment', action='epoc.solvent_scf', option_equals={}, protocol_id='solvation.state_specific_scf.v1'), ...) = CalculationProtocolAtlas(protocols=(CalculationProtocol(protocol_id='input.switch.v1', aliases=('switch_normalization'...le'], 'forbidden_keywords': ['CalcFC'], 'writer_policy': 'writer_validates_declared_directive_but_never_selects_it'}]}).keymaker_routes
+
+tests/test_matrix_calculation_protocol_atlas.py:28: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_matrix_calculation_protocol_atlas.py::test_calculation_protocol_atlas_freezes_gateway_and_lifecycle
+1 failed in 0.05s

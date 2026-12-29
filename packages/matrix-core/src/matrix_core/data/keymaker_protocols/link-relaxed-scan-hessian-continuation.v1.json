@@ -1,0 +1,55 @@
+{
+  "schema": "matrix.keymaker.protocol_manifest.v1",
+  "protocol_id": "link-relaxed-scan-hessian-continuation.v1",
+  "manifest_version": "1.0.0",
+  "status": "approved",
+  "owner_operation": "link",
+  "entrypoint": "KEYMAKER",
+  "title": "Relaxed scans with continuous geometry, electronic and BFGS checkpoints",
+  "summary": "Retain the latest accepted point state on restart and carry its accumulated BFGS Hessian into each new constrained amplitude using the same frozen SMITH scalar coordinates.",
+  "calculation_protocol": "optimization.minimum.v1",
+  "aliases": [
+    "relaxed_scan_bfgs_continuation"
+  ],
+  "dependencies": [
+    "link-minimum-optimization.v1"
+  ],
+  "routes": [
+    {
+      "menu": "exploitation",
+      "action": "link.relaxed_scan_continuation",
+      "option_equals": {}
+    }
+  ],
+  "inputs": [
+    {
+      "name": "configuration",
+      "schema": "matrix.link.relaxed_scan_continuation_request.v1",
+      "required": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "result",
+      "schema": "matrix.link.relaxed_scan_continuation_result.v1",
+      "required": true
+    }
+  ],
+  "gates": [
+    "Explicit user-approved finite amplitudes, electronic model and convergence criteria",
+    "Current-point accepted BFGS updates take precedence over a previous-point seed",
+    "Every new amplitude inherits the preceding accepted BFGS matrix, geometry and electronic checkpoint; only the first point may use a configured initial model",
+    "Require identical active scalar GIC definitions, proper rigid input poses and independent value/covector covariance checks before reusing a Hessian",
+    "Recenter partial points at the accepted Hessian geometry, retain the native gradient in the cache and preserve the original source files",
+    "Retain the electronic-state fingerprint as the APOC reference at the next amplitude",
+    "Retain all spent QM attempts, checkpoints and per-point/total budgets; no silent model-Hessian reinitialization after the first point",
+    "An explicit legacy-seed repair must first reproduce the archived BFGS matrix using the original LINK update owner, then replay the same accepted secants on the inherited previous-point seed; no repeated QM"
+  ],
+  "implementation": {
+    "owner_api": "matrix_link.scan_restart",
+    "action": "prepare_relaxed_scan_continuation"
+  },
+  "coordinate_policy": "Reuse the accumulated approximate BFGS seed in the same frozen scalar ESALC-I basis. A laboratory-pose change rotates Cartesian covectors; it does not change scalar Hessian entries. Reject incompatible coordinates.",
+  "backend_policy": "Existing Gaussian adapter, checkpoint restart and APOC; no new electronic calculations for the Hessian transfer itself.",
+  "change_policy": "new_version_and_explicit_approval"
+}

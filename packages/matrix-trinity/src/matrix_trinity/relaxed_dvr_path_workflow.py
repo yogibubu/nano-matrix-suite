@@ -17,7 +17,9 @@ from matrix_smith import write_gicforge_build_sections,retained_sonic_definition
 from matrix_smith import build_gic_b_matrix
 from matrix_dvr.field_symmetry import qualify_reflected_path
 from matrix_link.optimizer import coordinate_model_from_xyzin,GeometryEvaluationService,OptimizerSettings
-from matrix_link.scan import QMScanBackend
+from matrix_link.optimizer import OptimizerEvaluation
+from matrix_link.scan import QMScanBackend,read_point_result
+from matrix_link.scan_restart import accepted_scan_checkpoint,prepare_relaxed_scan_continuation,scan_continuation_evaluations
 from matrix_qm import cartesian_normal_modes_from_hessian
 from .vibronic_gaussian import read_gaussian_vibronic_data,align_gaussian_vibronic_data
 from .vibronic_workflow import vibronic_json_value
@@ -133,6 +135,44 @@ def _point(ctx,index,xyz,seed):
     return root,xyzin,model,pose,Path(json.loads((root/'seed.json').read_text())['path'])
 
 
+def prepare_scan_bfgs_continuation(ctx,index,xyz,seed,*,previous=None,current=None,repair_legacy_seed=None):
+    """Prepare one scan point from its own accepted BFGS state or its predecessor.
+
+    Current-point secants take precedence. Re-centering preserves the frozen
+    scalar GICs; the existing LINK owner verifies their pose and matrix identity.
+    This function prepares data only and performs no electronic calculation.
+    """
+    record=current if current is not None else previous
+    initial=None;matrix=None;proof=None;active_ctx=ctx;electronic_reference=None
+    if record is not None:
+        saved=accepted_scan_checkpoint(record['LINK_directory'])
+        old=read_point_result(saved['result_path'])
+        electronic_reference=OptimizerEvaluation(q=np.zeros(len(ctx['audit']['transverse_labels'])),
+            coordinates_angstrom=np.asarray(old.backend_coordinates_angstrom),result=old)
+        old_pose=json.loads(Path(record['pose_path']).read_text())
+        seed=Path(saved['electronic_checkpoint'])
+        if current is not None:
+            xyz=(np.asarray(old.backend_coordinates_angstrom)-np.asarray(old_pose['translation_angstrom']))@np.asarray(old_pose['rotation']).T
+            parent=ctx['root']/'continuations'/saved['hessian_sha256'][:16]
+            parent.mkdir(parents=True,exist_ok=True)
+            active_ctx=dict(ctx,root=parent)
+    point,local,model,pose,seed=_point(active_ctx,index,xyz,seed)
+    if record is not None:
+        continuation_request=dict(
+            schema='matrix.link.relaxed_scan_continuation_request.v1',same_point=current is not None,
+            current=current,previous=previous,target_xyzin=str(local),source_pose=old_pose,target_pose=pose,
+            repair_legacy_seed=repair_legacy_seed)
+        _write(point/'scan_continuation_request.json',continuation_request)
+        prepared=prepare_relaxed_scan_continuation(continuation_request)
+        _write(point/'scan_continuation_prepared.json',prepared)
+        matrix=np.asarray(prepared['initial_hessian']);proof=prepared['qualification']
+        electronic_reference,initial=scan_continuation_evaluations(prepared)
+        _write(point/'bfgs_reuse_qualification.json',proof)
+    return dict(point=point,xyzin=local,model=model,pose=pose,seed=seed,
+        initial_hessian=matrix,qualification=proof,initial_evaluation=initial,
+        electronic_reference=electronic_reference)
+
+
 def run_relaxed_dvr_path_workflow(request,*,prepare_only=False,report_only=False):
     if report_only:
         if prepare_only:raise ValueError('choose preparation or reporting, not both')
@@ -149,7 +189,9 @@ def run_relaxed_dvr_path_workflow(request,*,prepare_only=False,report_only=False
         _source(prior['last_scf_checkpoint'])
     budget=ElectronicAcquisitionBudget(root/'electronic_budget.json',{str(i):request['maximum_gradient_evaluations_per_geometry'] for i in range(len(amplitudes))},
         total_limit=request['maximum_gradient_evaluations_total'],previous_counts=counts)
+    reuse_bfgs=bool(request.get('reuse_bfgs_hessian',False))
     protocol=resolve_keymaker_protocol('sati-relaxed-dvr-path.v1')
+    if reuse_bfgs:status_reuse_protocol=resolve_keymaker_protocol('link-relaxed-scan-hessian-continuation.v1')
     statusfile=root/'path_status.json'
     if statusfile.exists():
         status=json.loads(statusfile.read_text())
@@ -173,6 +215,7 @@ def run_relaxed_dvr_path_workflow(request,*,prepare_only=False,report_only=False
                 coordinates_angstrom=xyz.tolist(),energy_hartree=old['energy_hartree'],qualification=qualification,source=native['source_directory'])
     status.update(protocol_id=protocol.protocol_id,keymaker_protocol_sha256=protocol.sha256,
         request_sha256=hashlib.sha256(json.dumps(request,sort_keys=True).encode()).hexdigest())
+    if reuse_bfgs:status['scan_continuation_protocol']=dict(protocol_id=status_reuse_protocol.protocol_id,sha256=status_reuse_protocol.sha256)
     if prepare_only:
         probe=int(request['point_order'][1]);xyz=np.array(definition.reference_coordinates_angstrom)+amplitudes[probe]*direction/np.sqrt(masses)[:,None]
         point,xyzin,model,pose,seed=_point(ctx,probe,xyz,ctx['backend'].initial_scf_density_artifact)
@@ -182,9 +225,18 @@ def run_relaxed_dvr_path_workflow(request,*,prepare_only=False,report_only=False
             source_imaginary_frequency_cm=ctx['source_imaginary_frequency_cm'],keymaker_protocol_sha256=protocol.sha256,
             symmetry_reduction=ctx['symmetry_reduction'],reused_point_qualification={k:v.get('qualification') for k,v in status['points'].items()})
         _write(root/'standard_protocol_preflight.json',result);return vibronic_json_value(result)
+    previous_restart=None
     for i in request['point_order']:
         if ctx['symmetry_reduction'] is not None and i not in ctx['symmetry_reduction']['independent_indices']:continue
-        if status['points'].get(str(i),{}).get('status') in {'PASS','REUSED_COMPLETED'}:continue
+        if status['points'].get(str(i),{}).get('status') in {'PASS','REUSED_COMPLETED'}:
+            if reuse_bfgs:
+                previous_restart=status['points'][str(i)].get('bfgs_restart')
+                if previous_restart is None:
+                    old_point=root/f'Q{i:02d}'
+                    previous_restart=dict(LINK_directory=str(old_point/'LINK'),
+                        source_xyzin=str(old_point/'source.xyzin'),pose_path=str(old_point/'pose_transport.json'))
+                accepted_scan_checkpoint(previous_restart['LINK_directory'])
+            continue
         target=float(amplitudes[i]);seed=ctx['backend'].initial_scf_density_artifact
         if str(i) in status['points']:
             xyz=np.array(status['points'][str(i)]['coordinates_angstrom'])
@@ -200,18 +252,38 @@ def run_relaxed_dvr_path_workflow(request,*,prepare_only=False,report_only=False
         else:xyz=np.array(definition.reference_coordinates_angstrom)
         actual=float(evaluate_gic_values(definition,coordinates_angstrom=xyz)[index])
         xyz+=(target-actual)*direction/np.sqrt(masses)[:,None]
-        point,xyzin,model,pose,seed=_point(ctx,i,xyz,seed)
+        initial_hessian=None;initial_evaluation=None;reuse_proof=None;electronic_reference=None
+        if reuse_bfgs:
+            current=status['points'].get(str(i),{}).get('bfgs_restart')
+            if current is None:
+                old_point=root/f'Q{i:02d}'
+                if (old_point/'LINK/optimizer_hessian.json').exists() and list((old_point/'LINK/points').glob('*.json')):
+                    current=dict(LINK_directory=str(old_point/'LINK'),source_xyzin=str(old_point/'source.xyzin'),pose_path=str(old_point/'pose_transport.json'))
+            prepared=prepare_scan_bfgs_continuation(ctx,i,xyz,seed,previous=previous_restart,current=current)
+            point,xyzin,model,pose,seed=(prepared[k] for k in ('point','xyzin','model','pose','seed'))
+            initial_hessian=prepared['initial_hessian'];initial_evaluation=prepared['initial_evaluation'];reuse_proof=prepared['qualification']
+            electronic_reference=prepared['electronic_reference']
+        else:point,xyzin,model,pose,seed=_point(ctx,i,xyz,seed)
+        restart=dict(LINK_directory=str(point/'LINK'),source_xyzin=str(xyzin),pose_path=str(point/'pose_transport.json'))
+        if reuse_bfgs:
+            status['points'][str(i)]=dict(status='RUNNING',Q_requested=target,
+                coordinates_angstrom=xyz.tolist(),bfgs_restart=restart)
         status.update(status='RUNNING_LINK',active_point=i);status.pop('error',None);_write(statusfile,status)
         try:
             cache=point/'LINK/optimizer_cache.jsonl'
             result=acquire_relaxed_dvr_point(xyzin_path=xyzin,run_dir=point/'LINK',coordinate_model=model,
                 backend=replace(ctx['backend'],initial_scf_density_artifact=seed),settings=replace(ctx['settings'],resume=cache.exists() and cache.stat().st_size>0),
-                acquisition_budget=budget,point_id=i,promoted_index=index,target_value=target)
+                acquisition_budget=budget,point_id=i,promoted_index=index,target_value=target,
+                initial_hessian=initial_hessian,initial_evaluation=initial_evaluation,
+                electronic_reference=electronic_reference,
+                initial_hessian_source='previous-accepted-scan-BFGS' if initial_hessian is not None else 'metric-diagonal')
             if not result.converged:raise RuntimeError('LINK did not converge within the approved finite budget')
             restored=(result.final_coordinates_angstrom-np.asarray(pose['translation_angstrom']))@np.asarray(pose['rotation']).T
             status['points'][str(i)]=dict(status='PASS',Q_requested=target,
                 Q_actual=float(evaluate_gic_values(definition,coordinates_angstrom=restored)[index]),coordinates_angstrom=restored.tolist(),
-                energy_hartree=result.final_energy_hartree,LINK_summary=str(result.summary_path),gradient_evaluations=result.gradient_evaluations)
+                energy_hartree=result.final_energy_hartree,LINK_summary=str(result.summary_path),gradient_evaluations=result.gradient_evaluations,
+                bfgs_restart=restart,bfgs_reuse_qualification=reuse_proof)
+            previous_restart=restart
             _write(statusfile,status)
         except Exception as error:
             status.update(status='STOPPED_FOR_QUALIFICATION',error=str(error));_write(statusfile,status);raise
