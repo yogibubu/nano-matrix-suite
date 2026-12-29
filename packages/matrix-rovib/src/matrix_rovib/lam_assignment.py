@@ -82,6 +82,8 @@ def lam_idiag_energy_order_level(
 def solve_transition_term_values(
     transitions: Iterable[Mapping[str, Any]],
     anchors: Iterable[Mapping[str, Any]] = (),
+    *,
+    solver_tolerance: float = 1.0e-14,
 ) -> TransitionTermValueResult:
     """Solve ``E_upper - E_lower = frequency`` as a sparse weighted network.
 
@@ -90,7 +92,10 @@ def solve_transition_term_values(
     supply ``state_id``, ``energy_MHz`` and optionally ``uncertainty_MHz`` and
     ``weight``.  A disconnected component without an anchor is assigned an
     explicit zero of energy and reported in ``floating_components``.
+    ``solver_tolerance`` sets the existing LSMR absolute and relative tolerances.
     """
+    if not np.isfinite(solver_tolerance) or solver_tolerance <= 0.0:
+        raise ValueError("solver_tolerance must be positive and finite")
     edges = tuple(_network_edge(item, index) for index, item in enumerate(transitions))
     fixed = tuple(_network_anchor(item, index) for index, item in enumerate(anchors))
     if not edges:
@@ -150,7 +155,7 @@ def solve_transition_term_values(
         dtype=float,
     ).tocsr()
     solved = lsmr(
-        matrix, np.asarray(rhs), atol=1.0e-14, btol=1.0e-14,
+        matrix, np.asarray(rhs), atol=solver_tolerance, btol=solver_tolerance,
         conlim=1.0e14, maxiter=max(1000, 4 * len(state_ids)),
     )
     values = np.asarray(solved[0])

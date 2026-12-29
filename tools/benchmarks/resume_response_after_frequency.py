@@ -30,7 +30,7 @@ def migrate(args,command):
     if os.uname().nodename.casefold()!=args.compute_host.casefold():raise RuntimeError('Compute-host identity mismatch')
     directory=args.directory.resolve();identity=process_start(args.pid)
     if not identity:raise RuntimeError('Legacy process is absent; refuse blind relaunch')
-    current=subprocess.check_output(['ps','-p',str(args.pid),'-o','command='],text=True)
+    current=subprocess.check_output(['ps','-ww','-p',str(args.pid),'-o','command='],text=True)
     if args.expected_command not in current:raise RuntimeError('Legacy command identity differs')
     if not command or not all(isinstance(s,str) and s for s in command):raise ValueError('Explicit replacement argument vector required')
     start=time.monotonic()

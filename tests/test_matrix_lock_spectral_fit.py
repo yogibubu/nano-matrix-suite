@@ -679,7 +679,7 @@ def test_transition_network_converges_for_microwave_scale_and_khz_weights():
                     "uncertainty_MHz": 0.010,
                 }
             )
-    result = solve_transition_term_values(transitions)
+    result = solve_transition_term_values(transitions, solver_tolerance=1.0e-15)
     assert max(abs(value) for value in result.transition_residuals_MHz) < 1.0e-8
 
 

@@ -148,7 +148,8 @@ def test_legacy_migration_requires_both_qualified_artifacts(tmp_path):
     assert not module.frequency_ready(tmp_path,0)
 
 
-def test_qualified_frequency_migration_preserves_data_and_process_identity(tmp_path):
+def test_qualified_frequency_migration_preserves_data_and_process_identity(tmp_path, monkeypatch):
+    monkeypatch.setenv("COLUMNS", "40")
     import importlib.util,subprocess,sys,time,platform,argparse
     script=Path(__file__).resolve().parents[1]/'tools/benchmarks/resume_response_after_frequency.py'
     spec=importlib.util.spec_from_file_location('response_migration_execution_test',script)
